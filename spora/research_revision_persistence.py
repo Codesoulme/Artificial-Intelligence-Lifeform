@@ -34,6 +34,9 @@ def load_revision_state(path, expected_head_sha256):
     state.events = [dict(event) for event in values.get('events', ()) if isinstance(event, dict)]
     state.sources = dict(values.get('sources', {}))
     state.timestamps = dict(values.get('timestamps', {}))
+    state.conflicts = {
+        key: dict(value) for key, value in values.get('conflicts', {}).items()
+    }
     if state.events and (
             not state.sources or not state.timestamps
             or set(state.sources) != set(state.timestamps)):
@@ -63,6 +66,7 @@ def save_revision_state(path, state, expected_head_sha256, revision):
             'events': state.events,
             'sources': state.sources,
             'timestamps': state.timestamps,
+            'conflicts': state.conflicts,
         },
     }
     temporary = path.with_name(path.name + '.tmp')

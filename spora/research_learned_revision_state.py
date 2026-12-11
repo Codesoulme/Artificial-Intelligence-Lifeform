@@ -299,6 +299,9 @@ class LearnedRevisionState:
         if self.state_path is not None:
             with self._write_lock():
                 pass
+        clarification = self.state.clarification(question)
+        if clarification is not None:
+            return clarification
         if self.tensor_primary:
             result = self._tensor_answer(question)
             if result is not None:

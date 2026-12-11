@@ -264,6 +264,27 @@ class RevisionProjectionTests(unittest.TestCase):
             self.assertEqual(restored.answer('赵晴现在负责什么？'), '赵晴签到。')
             self.assertTrue((root / 'state.json.lock').exists())
 
+    def test_conflict_survives_restart_and_requires_choice(self):
+        with TemporaryDirectory() as directory:
+            state_path = Path(directory) / 'state.json'
+            state = RevisionState()
+            state.observe('赵晴负责签到。')
+            state.observe('苏瑶负责签到。')
+            learned = LearnedRevisionState(
+                state, None, None, None,
+                state_path=state_path, head_sha256='a' * 64,
+            )
+            learned._save()
+            restored = LearnedRevisionState(
+                RevisionState(), None, None, None,
+                state_path=state_path, head_sha256='a' * 64,
+            )
+            self.assertIn('role:签到', restored.state.conflicts)
+            self.assertEqual(
+                restored.answer('现在谁负责签到？'),
+                '签到由赵晴还是苏瑶负责？',
+            )
+
 
 if __name__ == '__main__':
     unittest.main()

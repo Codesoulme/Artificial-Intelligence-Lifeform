@@ -40,6 +40,7 @@ class RevisionState:
     events: list[dict] = field(default_factory=list)
     sources: dict[str, str] = field(default_factory=dict)
     timestamps: dict[str, str] = field(default_factory=dict)
+    conflicts: dict[str, dict] = field(default_factory=dict)
 
     @property
     def focus(self):
@@ -60,6 +61,7 @@ class RevisionState:
         self.events.clear()
         self.sources.clear()
         self.timestamps.clear()
+        self.conflicts.clear()
 
     def snapshot(self):
         return {
@@ -69,6 +71,7 @@ class RevisionState:
             'names': sorted(self.names),
             'role_focus': self.role_focus,
             'holder_focus': self.holder_focus,
+            'conflicts': {key: dict(value) for key, value in self.conflicts.items()},
         }
 
     def restore(self, snapshot):
@@ -78,6 +81,9 @@ class RevisionState:
         self.names = set(snapshot['names'])
         self.role_focus = snapshot.get('role_focus')
         self.holder_focus = snapshot.get('holder_focus')
+        self.conflicts = {
+            key: dict(value) for key, value in snapshot.get('conflicts', {}).items()
+        }
 
     def ledger_snapshot(self):
         return {
@@ -120,6 +126,34 @@ class RevisionState:
                 (event for event in reversed(self.events) if event['key'] == key),
                 None,
             )
+            explicit_correction = bool(re.search(
+                r"换成|改为|改由|不是|纠正|更正|更新|接替|取消|为准",
+                text,
+            ))
+            valid_handoff = (
+                entity_kind == 'item'
+                and prior is not None
+                and prior['new_value'] == old_value
+                and (
+                    old_value in text
+                    or bool(re.search(r"还给|退回|交回", text))
+                )
+            )
+            if (prior is not None and old_value is not None and new_value is not None
+                    and old_value != new_value and source_kind == 'user_statement'
+                    and not explicit_correction and not valid_handoff):
+                candidates = [old_value, new_value]
+                subject = '负责' if entity_kind == 'role' else '拿着'
+                self.conflicts[key] = {
+                    'key': key,
+                    'entity_kind': entity_kind,
+                    'entity': entity,
+                    'candidates': candidates,
+                    'event_sequences': [prior['sequence'], len(self.events) + 1],
+                    'question': f'{entity}由{candidates[0]}还是{candidates[1]}{subject}？',
+                }
+            elif explicit_correction or valid_handoff:
+                self.conflicts.pop(key, None)
             event = make_event(
                 len(self.events) + 1, update_number, entity_kind, entity, old_value, new_value,
                 source_kind=source_kind, text=text,
@@ -130,6 +164,40 @@ class RevisionState:
         if changed:
             self.rebuild_provenance()
         return changed
+
+    def clarification(self, question):
+        if re.search(r"来源|来自哪|谁告诉|谁说的|什么时候|哪一次更新|哪次更新|第几次|之前|原来|上一版|以前|上一个|上一次", question):
+            return None
+        if not self.conflicts:
+            return None
+        matched = [
+            conflict for conflict in self.conflicts.values()
+            if (conflict['entity'] in question
+                or any(candidate in question for candidate in conflict['candidates']))
+        ]
+        selected = matched[0] if matched else next(iter(self.conflicts.values()))
+        return selected['question']
+
+    def resolve_conflicts(self, text):
+        if not self.conflicts or not re.search(r"为准|不是", text):
+            return 0
+        resolved = 0
+        for key, conflict in list(self.conflicts.items()):
+            candidates = [
+                candidate for candidate in conflict['candidates'] if candidate in text
+            ]
+            if not candidates:
+                continue
+            chosen = max(candidates, key=text.rfind)
+            if conflict['entity_kind'] == 'role':
+                self.roles[conflict['entity']] = chosen
+                self.role_focus = chosen
+            else:
+                self.holders[conflict['entity']] = chosen
+                self.holder_focus = chosen
+            self.conflicts.pop(key, None)
+            resolved += 1
+        return resolved
 
     def undo(self):
         if not self.history:
@@ -142,6 +210,7 @@ class RevisionState:
     def observe_spans(self, text, spans):
         """Apply state updates from learned non-overlapping spans."""
         before = self.snapshot()
+        self.resolve_conflicts(text)
         ordered = sorted(spans, key=lambda span: (span.start, span.end))
         triggers = [span for span in ordered if span.kind == 'trigger']
         people = [span for span in ordered if span.kind == 'person']
@@ -228,6 +297,7 @@ class RevisionState:
         if re.search(r"谁|什么|多少|哪里|哪一|吗|？|\?", text):
             return
         before = self.snapshot()
+        self.resolve_conflicts(text)
         for match in ROLE_ASSIGNMENT.finditer(text):
             name, task = match.groups()
             self.names.add(name)
@@ -315,6 +385,9 @@ class RevisionState:
             return f"{event['time_label']}。" if event else None
         if re.search(r"之前|原来|上一版|以前|上一个|上一次", question):
             return self.historical_answer(question)
+        clarification = self.clarification(question)
+        if clarification is not None:
+            return clarification
 
         if "负责什么" in question:
             focus_requested = any(pronoun in question for pronoun in PRONOUNS)

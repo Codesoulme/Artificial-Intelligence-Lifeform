@@ -19,6 +19,7 @@ class RevisionStateTests(unittest.TestCase):
         state.observe("阿青把一本杂志借给小陈；小陈把一支钢笔借给阿青。")
         self.assertEqual(state.answer("谁借出了杂志？"), "阿青。")
         self.assertEqual(state.answer("谁拿着钢笔？"), "阿青。")
+        self.assertFalse(state.conflicts)
 
     def test_unrelated_question_does_not_replace_model_answer(self):
         state = RevisionState()
@@ -179,6 +180,19 @@ class RevisionStateTests(unittest.TestCase):
         self.assertEqual(state.events[-1]['old_value'], '叶岚')
         self.assertEqual(state.events[-1]['new_value'], '闻舟')
         self.assertEqual(state.answer('这条记忆来自哪里？'), '你刚才的撤回指令。')
+
+    def test_equal_authority_contradiction_requires_clarification(self):
+        state = RevisionState()
+        state.observe('赵晴负责签到。')
+        state.observe('苏瑶负责签到。')
+        self.assertIn('role:签到', state.conflicts)
+        self.assertEqual(
+            state.answer('现在谁负责签到？'),
+            '签到由赵晴还是苏瑶负责？',
+        )
+        state.observe('不是赵晴，是苏瑶负责签到。')
+        self.assertFalse(state.conflicts)
+        self.assertEqual(state.answer('现在谁负责签到？'), '苏瑶签到。')
 
     def test_state_update_is_acknowledged_once(self):
         state = RevisionState()

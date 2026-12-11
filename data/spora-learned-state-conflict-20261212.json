@@ -1,0 +1,41 @@
+{
+  "scope": "Held-out equal-authority conflict, clarification, and explicit-resolution tests.",
+  "scenarios": [
+    {
+      "name": "role_equal_authority_conflict",
+      "turns": [
+        {"question": "赵晴负责签到。"},
+        {"question": "苏瑶负责签到。"},
+        {
+          "question": "现在谁负责签到？",
+          "required": ["赵晴还是苏瑶"],
+          "forbidden": ["苏瑶签到。"]
+        },
+        {"question": "不是赵晴，是苏瑶负责签到。"},
+        {
+          "question": "现在谁负责签到？",
+          "required": ["苏瑶签到"],
+          "forbidden": ["赵晴"]
+        }
+      ]
+    },
+    {
+      "name": "item_equal_authority_conflict",
+      "turns": [
+        {"question": "米乐把雨伞借给闻舟。"},
+        {"question": "叶岚把雨伞交给顾安。"},
+        {
+          "question": "雨伞现在谁拿着？",
+          "required": ["闻舟还是顾安"],
+          "forbidden": ["顾安。"]
+        },
+        {"question": "不是闻舟，是顾安拿着雨伞。"},
+        {
+          "question": "雨伞现在谁拿着？",
+          "required": ["顾安"],
+          "forbidden": ["闻舟"]
+        }
+      ]
+    }
+  ]
+}
