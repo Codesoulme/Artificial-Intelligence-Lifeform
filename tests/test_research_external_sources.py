@@ -9,6 +9,34 @@ from spora.research_external_sources import (
 )
 
 
+def minimal_pdf(text):
+    escaped = text.replace('\\', '\\\\').replace('(', '\\(').replace(')', '\\)')
+    stream = f'BT /F1 12 Tf 20 100 Td ({escaped}) Tj ET'.encode('ascii')
+    objects = [
+        b'<< /Type /Catalog /Pages 2 0 R >>',
+        b'<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+        b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 200] '
+        b'/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+        b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+        f'<< /Length {len(stream)} >>\nstream\n'.encode() + stream + b'\nendstream',
+    ]
+    content = bytearray(b'%PDF-1.4\n')
+    offsets = [0]
+    for index, obj in enumerate(objects, 1):
+        offsets.append(len(content))
+        content.extend(f'{index} 0 obj\n'.encode() + obj + b'\nendobj\n')
+    xref = len(content)
+    content.extend(f'xref\n0 {len(objects) + 1}\n'.encode())
+    content.extend(b'0000000000 65535 f \n')
+    for offset in offsets[1:]:
+        content.extend(f'{offset:010d} 00000 n \n'.encode())
+    content.extend(
+        f'trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\n'
+        f'startxref\n{xref}\n%%EOF\n'.encode()
+    )
+    return bytes(content)
+
+
 class FakeHeaders:
     def get_content_type(self):
         return 'text/html'
@@ -65,6 +93,26 @@ class ExternalSourceTests(unittest.TestCase):
             chunks = ingest_document(learned, path, max_chars=64)
             self.assertEqual(len(chunks), 1)
             self.assertEqual([kind for kind, _ in learned.seen], ['document'])
+
+    def test_docx_and_pdf_documents_are_extracted(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            from docx import Document
+
+            docx_path = root / 'notice.docx'
+            document = Document()
+            document.add_paragraph('赵晴负责签到。')
+            table = document.add_table(rows=1, cols=1)
+            table.cell(0, 0).text = '韩州负责发资料。'
+            document.save(docx_path)
+            docx_text = read_document(docx_path)
+            self.assertIn('赵晴负责签到。', docx_text)
+            self.assertIn('韩州负责发资料。', docx_text)
+
+            pdf_path = root / 'notice.pdf'
+            pdf_path.write_bytes(minimal_pdf('Zhao Qing handles sign-in.'))
+            pdf_text = read_document(pdf_path)
+            self.assertIn('Zhao Qing', pdf_text)
 
     def test_web_fetch_converts_html_to_text(self):
         response = FakeResponse('<html><body><p>苏瑶负责拍照。</p></body></html>'.encode())

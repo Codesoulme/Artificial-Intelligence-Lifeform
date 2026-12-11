@@ -116,7 +116,10 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 
 新增本地文档和网页导入链路：
 
-- 文档必须是 UTF-8 文本，拒绝二进制和超过 2MB 的文件。
+- 支持 UTF-8 纯文本、Markdown、DOCX 和 PDF。
+- DOCX 提取正文段落和表格单元格。
+- PDF 逐页提取文本，拒绝加密文件。
+- 所有文档限制为原始文件 2MB、提取文本最多 5M 字。
 - 网页只允许无用户信息的 HTTP/HTTPS URL，响应上限 2MB。
 - HTML 使用标准库解析正文，跳过 script、style、noscript 和 SVG。
 - 长文本按句子和段落分块，单块默认最多 384 字，可配置 64 到 2048。
@@ -134,6 +137,16 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 新增候选 2
 当前角色状态保持为空
 候选来源 document
+```
+
+真实 DOCX 导入：
+
+```text
+文本块 1
+字符 19
+提取跨度 6
+新增候选 2
+当前角色状态保持为空
 ```
 
 实现见 [修订状态](../spora/research_revision_state.py)、[事件结构](../spora/research_revision_events.py) 与 [学习式控制器](../spora/research_learned_revision_state.py)。
@@ -209,7 +222,7 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 | 聊天回归 | 21/21 自然结束，9/9 明确约束 |
 | 双档案运行中 | 6/6 |
 | 双档案重启恢复 | 6/6 |
-| 单元测试 | 84/84 |
+| 单元测试 | 85/85 |
 
 结果见 [状态合并结果](D:/SPORA/runs/research/spora-learned-state-tensor-suite-v11/result.json)、[聊天结果](D:/SPORA/runs/research/spora-chat-regression-tensor-primary-v8/result.json) 与 [双档案结果](D:/SPORA/runs/research/spora-revision-profile-isolation-v7/result.json)。
 
@@ -219,11 +232,11 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 - 工具回执尚未接入真实工具体，目前只有写入 API 和持久化语义。
 - 会话号是进程启动时生成的本地标识，不是认证身份。
 - 候选确认只覆盖角色负责人和物品持有人。
-- 文档适配器只支持 UTF-8 纯文本；网页适配器不执行 JavaScript，也不处理登录、Cookie 或 PDF。
+- 扫描版 PDF 尚未接 OCR；网页适配器不执行 JavaScript，也不处理登录或 Cookie。
 
 ## 下一步
 
 1. 增加跨组织根信任声明和策略分发签名。
 2. 为来源配置更细的最小权限范围，例如只允许候选、只允许只读或允许直接写入。
-3. 增加 PDF、DOCX 和浏览器渲染页导入。
+3. 增加扫描 PDF OCR 和浏览器渲染页导入。
 4. 将全局锁细分为字段或主题级锁，降低并发阻塞。

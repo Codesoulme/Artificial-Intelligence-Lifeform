@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 
 DEFAULT_MAX_BYTES = 2 * 1024 * 1024
 DEFAULT_MAX_CHARS = 384
+DEFAULT_MAX_EXTRACTED_CHARS = 5 * 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -97,20 +98,69 @@ def chunk_text(text, *, max_chars=DEFAULT_MAX_CHARS):
     return chunks
 
 
-def read_document(path, *, max_bytes=DEFAULT_MAX_BYTES):
+def _read_docx(path, max_chars):
+    from docx import Document
+
+    document = Document(path)
+    parts = [paragraph.text for paragraph in document.paragraphs if paragraph.text.strip()]
+    for table in document.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                if cell.text.strip():
+                    parts.append(cell.text)
+    text = normalize_text('\n'.join(parts))
+    if len(text) > max_chars:
+        raise ValueError('DOCX extracted text exceeds limit')
+    return text
+
+
+def _read_pdf(path, max_chars):
+    from pypdf import PdfReader
+
+    reader = PdfReader(str(path))
+    if reader.is_encrypted and reader.decrypt('') == 0:
+        raise ValueError('Encrypted PDF documents are not supported')
+    parts = []
+    total = 0
+    for page_number in range(len(reader.pages)):
+        text = reader.pages[page_number].extract_text() or ''
+        total += len(text)
+        if total > max_chars:
+            raise ValueError('PDF extracted text exceeds limit')
+        if text.strip():
+            parts.append(text)
+    return normalize_text('\n\n'.join(parts))
+
+
+def read_document(path, *, max_bytes=DEFAULT_MAX_BYTES, max_chars=DEFAULT_MAX_EXTRACTED_CHARS):
     path = Path(path)
     if not path.is_file():
         raise ValueError('Document path is not a file')
+    if not isinstance(max_chars, int) or not 1024 <= max_chars <= 20 * 1024 * 1024:
+        raise ValueError('Invalid extracted document size limit')
     raw = path.read_bytes()
     if len(raw) > max_bytes:
         raise ValueError('Document exceeds external source size limit')
-    if b'\x00' in raw:
-        raise ValueError('Binary documents are not supported')
-    try:
-        text = raw.decode('utf-8-sig')
-    except UnicodeDecodeError as error:
-        raise ValueError('Document must be UTF-8') from error
-    return normalize_text(text)
+    suffix = path.suffix.lower()
+    if suffix == '.docx':
+        text = _read_docx(path, max_chars)
+    elif suffix == '.pdf':
+        text = _read_pdf(path, max_chars)
+    elif suffix not in {'.txt', '.md', ''}:
+        raise ValueError('Unsupported document format')
+    else:
+        if b'\x00' in raw:
+            raise ValueError('Binary documents are not supported')
+        try:
+            text = raw.decode('utf-8-sig')
+        except UnicodeDecodeError as error:
+            raise ValueError('Document must be UTF-8') from error
+        text = normalize_text(text)
+    if len(text) > max_chars:
+        raise ValueError('Extracted document text exceeds limit')
+    if not text:
+        raise ValueError('Document contains no extractable text')
+    return text
 
 
 def fetch_web_text(url, *, timeout=20, max_bytes=DEFAULT_MAX_BYTES):
