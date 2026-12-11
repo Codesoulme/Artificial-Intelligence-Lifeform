@@ -8,7 +8,10 @@ from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_projection import build_projection, load_projection, save_projection
 from spora.research_revision_spans import RevisionSpan
 from spora.research_revision_state import RevisionState
-from spora.research_source_receipt import create_receipt, load_or_create_receipt_key, verify_receipt
+from spora.research_source_receipt import (
+    create_ed25519_receipt, create_receipt, load_or_create_ed25519_keypair,
+    load_or_create_receipt_key, verify_receipt,
+)
 
 
 class CharacterTokenizer:
@@ -354,6 +357,47 @@ class RevisionProjectionTests(unittest.TestCase):
                     RevisionSpan('trigger', 2, 4),
                     RevisionSpan('task', 4, 6),
                 ], source_kind='tool_receipt', receipt=receipt, receipt_key=b'x' * 32)
+
+    def test_ed25519_receipt_verifies_signer_and_tampering(self):
+        text = '苏瑶负责签到。'
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            private_key, public_key = load_or_create_ed25519_keypair(
+                root / 'private.pem', root / 'public.pem',
+            )
+            receipt = create_ed25519_receipt(
+                text, source_kind='tool_receipt',
+                private_key=private_key, signer_id='tool-a',
+            )
+            self.assertTrue(verify_receipt(
+                receipt, text, public_key=public_key,
+                expected_source_kind='tool_receipt',
+                expected_signer_id='tool-a',
+            ))
+            self.assertFalse(verify_receipt(
+                receipt, text + '篡改', public_key=public_key,
+                expected_source_kind='tool_receipt',
+            ))
+            self.assertFalse(verify_receipt(
+                receipt, text, public_key=public_key,
+                expected_source_kind='tool_receipt',
+                expected_signer_id='tool-b',
+            ))
+
+            learned = LearnedRevisionState(
+                RevisionState(), None, None, None,
+                state_path=root / 'state.json', head_sha256='a' * 64,
+            )
+            learned.observe_source(text, [
+                RevisionSpan('person', 0, 2),
+                RevisionSpan('trigger', 2, 4),
+                RevisionSpan('task', 4, 6),
+            ], source_kind='tool_receipt', receipt=receipt,
+                receipt_public_key=public_key, expected_signer_id='tool-a')
+            self.assertEqual(
+                learned.state.pending[0]['source_receipt']['format'],
+                'spora-source-receipt-v2',
+            )
 
 
 if __name__ == '__main__':

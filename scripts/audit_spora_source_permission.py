@@ -9,7 +9,9 @@ from time import perf_counter
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_spans import RevisionSpan
 from spora.research_revision_state import RevisionState
-from spora.research_source_receipt import create_receipt
+from spora.research_source_receipt import (
+    create_ed25519_receipt, create_receipt, load_or_create_ed25519_keypair,
+)
 
 
 ROLE_SPANS = (
@@ -67,6 +69,30 @@ def main(args):
         receipt=receipt, receipt_key=key,
     )
     receipt_candidate = restored.state.pending[-1]
+    private_key, public_key = load_or_create_ed25519_keypair(
+        args.output / 'receipt-private.pem', args.output / 'receipt-public.pem',
+    )
+    signed_text = '沈安负责清点。'
+    signed_receipt = create_ed25519_receipt(
+        signed_text, source_kind='tool_receipt',
+        private_key=private_key, signer_id='tool-a',
+    )
+    pending_count = len(restored.state.pending)
+    wrong_signer_rejected = False
+    try:
+        restored.observe_source(
+            signed_text, ROLE_SPANS, source_kind='tool_receipt',
+            receipt=signed_receipt, receipt_public_key=public_key,
+            expected_signer_id='tool-b',
+        )
+    except ValueError:
+        wrong_signer_rejected = len(restored.state.pending) == pending_count
+    restored.observe_source(
+        signed_text, ROLE_SPANS, source_kind='tool_receipt',
+        receipt=signed_receipt, receipt_public_key=public_key,
+        expected_signer_id='tool-a',
+    )
+    signed_candidate = restored.state.pending[-1]
     checks = {
         'untrusted_did_not_overwrite': before == '赵晴签到。',
         'pending_before_restart': '第1条' in pending_before,
@@ -80,6 +106,8 @@ def main(args):
         'decision_recorded': restored.state.decisions[-1]['status'] == 'rejected',
         'tampered_receipt_rejected': tampered_rejected,
         'tool_receipt_queued': receipt_candidate['source_receipt']['receipt_id'] == receipt['receipt_id'],
+        'wrong_signer_rejected': wrong_signer_rejected,
+        'ed25519_receipt_queued': signed_candidate['source_receipt']['format'] == 'spora-source-receipt-v2',
     }
     report = {
         'checks': checks,
