@@ -233,6 +233,25 @@ current 返回 revision、roles、holders、conflicts、events 和 pending_count
 review_pending_memory 返回只读审查文本
 ```
 
+### MCP 取消与进度
+
+- `tools/call` 在后台线程执行，输入循环可以继续接收取消通知。
+- `notifications/cancelled` 使用请求 ID 找到活动调用并设置取消事件。
+- 工具进程轮询取消事件；取消后终止子进程，不生成记忆候选。
+- `_meta.progressToken` 会触发 `notifications/progress`。
+- 工具开始时发送进度 `0/1`，正常结束发送 `1/1`。
+
+真实并发烟测：
+
+```text
+慢命令开始后收到取消通知
+慢命令返回 Tool call cancelled
+慢命令未生成候选
+快命令开始进度 0/1
+快命令结束进度 1/1
+快命令生成候选 1
+```
+
 实现见 [MCP 核心](../spora/research_mcp_memory_server.py) 与 [stdio 服务入口](../scripts/spora_mcp_memory_server.py)。
 
 ### Headless 浏览器渲染导入
@@ -328,7 +347,7 @@ review_pending_memory 返回只读审查文本
 | 聊天回归 | 21/21 自然结束，9/9 明确约束 |
 | 双档案运行中 | 6/6 |
 | 双档案重启恢复 | 6/6 |
-| 单元测试 | 96/96 |
+| 单元测试 | 98/98 |
 
 结果见 [状态合并结果](D:/SPORA/runs/research/spora-learned-state-tensor-suite-v11/result.json)、[聊天结果](D:/SPORA/runs/research/spora-chat-regression-tensor-primary-v8/result.json) 与 [双档案结果](D:/SPORA/runs/research/spora-revision-profile-isolation-v7/result.json)。
 
@@ -341,11 +360,11 @@ review_pending_memory 返回只读审查文本
 - OCR 质量依赖字体、清晰度和扫描角度；Headless 网页不处理登录态、Cookie 或交互操作。
 - 工具代理能够执行用户提供的本地命令，只应在受控机器和明确指令下使用。
 - 工具代理当前只记忆 stdout，不把 stderr 自动写入长期候选。
-- MCP 服务已支持工具、资源和提示模板，但尚未实现取消请求、进度通知和订阅更新。
+- MCP 服务已支持工具、资源、提示模板、取消和进度，但尚未实现资源订阅更新。
 
 ## 下一步
 
 1. 增加跨组织根信任声明和策略分发签名。
 2. 为来源配置更细的最小权限范围，例如只允许候选、只允许只读或允许直接写入。
 3. 增加 OCR 版面分析、旋转校正和图像预处理。
-4. 增加 MCP 取消、进度通知和资源订阅，并细分字段或主题级锁。
+4. 增加 MCP 资源订阅，并细分字段或主题级锁。

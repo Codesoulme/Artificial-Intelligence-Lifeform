@@ -1,6 +1,7 @@
 """Minimal stdio MCP server for signed tool-result memory candidates."""
 
 import json
+import threading
 
 from .research_tool_memory import execute_tool
 
@@ -85,7 +86,7 @@ class McpMemoryServer:
             'event_count': len(state.events),
         }
 
-    def _call_tool(self, arguments):
+    def _call_tool(self, arguments, *, cancel_event=None, progress=None):
         if not isinstance(arguments, dict):
             raise ValueError('Tool arguments must be an object')
         command = arguments.get('command')
@@ -98,9 +99,18 @@ class McpMemoryServer:
         timeout = arguments.get('timeout', 30)
         if isinstance(timeout, bool) or not isinstance(timeout, (int, float)):
             raise ValueError('timeout must be numeric')
-        execution = self.execute(command, cwd=cwd, timeout=float(timeout))
+        if progress is not None:
+            progress(0, 'started')
+        execution = self.execute(
+            command,
+            cwd=cwd,
+            timeout=float(timeout),
+            cancel_event=cancel_event,
+        )
+        if execution.cancelled:
+            raise RuntimeError('Tool call cancelled')
         ingested = self.proxy.ingest_execution(self.learned, execution)
-        return {
+        summary = {
             'tool': command[0],
             'exit_code': execution.exit_code,
             'timed_out': execution.timed_out,
@@ -111,6 +121,9 @@ class McpMemoryServer:
             'candidate_ids': ingested['candidate_ids'],
             'pending': len(self.learned.state.pending),
         }
+        if progress is not None:
+            progress(1, 'finished')
+        return summary
 
     def handle(self, request):
         if not isinstance(request, dict) or request.get('jsonrpc') != '2.0':
@@ -207,16 +220,91 @@ class McpMemoryServer:
             return None
         return self._error(request_id, -32601, 'Method not found')
 
+    @staticmethod
+    def _write(output, output_lock, response):
+        if response is None:
+            return
+        with output_lock:
+            output.write(json.dumps(response, ensure_ascii=False) + '\n')
+            output.flush()
+
+    def _run_tool_call(self, request, output, output_lock, active, cancel_event):
+        request_id = request.get('id')
+        params = request.get('params') or {}
+        progress_token = (params.get('_meta') or {}).get('progressToken')
+
+        def progress(value, message):
+            if progress_token is None:
+                return
+            self._write(output, output_lock, {
+                'jsonrpc': '2.0',
+                'method': 'notifications/progress',
+                'params': {
+                    'progressToken': progress_token,
+                    'progress': value,
+                    'total': 1,
+                    'message': message,
+                },
+            })
+
+        try:
+            summary = self._call_tool(
+                params.get('arguments'),
+                cancel_event=cancel_event,
+                progress=progress,
+            )
+            response = self._success(request_id, {
+                'content': [{
+                    'type': 'text',
+                    'text': json.dumps(summary, ensure_ascii=False, sort_keys=True),
+                }],
+                'isError': False,
+            })
+        except Exception as error:
+            response = self._success(request_id, {
+                'content': [{'type': 'text', 'text': str(error)}],
+                'isError': True,
+            })
+        finally:
+            with output_lock:
+                active.pop(request_id, None)
+        self._write(output, output_lock, response)
+
     def serve_lines(self, lines, output):
+        output_lock = threading.Lock()
+        active = {}
+        threads = []
         for line in lines:
             if not line.strip():
                 continue
             try:
                 request = json.loads(line)
             except json.JSONDecodeError as error:
-                response = self._error(None, -32700, 'Parse error', str(error))
+                self._write(
+                    output, output_lock,
+                    self._error(None, -32700, 'Parse error', str(error)),
+                )
+                continue
+            if request.get('method') == 'notifications/cancelled':
+                params = request.get('params') or {}
+                with output_lock:
+                    cancel_event = active.get(params.get('requestId'))
+                if cancel_event is not None:
+                    cancel_event.set()
+                continue
+            if request.get('method') == 'tools/call' and request.get('id') is not None:
+                cancel_event = threading.Event()
+                with output_lock:
+                    active[request.get('id')] = cancel_event
+                thread = threading.Thread(
+                    target=self._run_tool_call,
+                    args=(request, output, output_lock, active, cancel_event),
+                    daemon=False,
+                )
+                threads.append(thread)
+                thread.start()
             else:
                 response = self.handle(request)
-            if response is not None:
-                output.write(json.dumps(response, ensure_ascii=False) + '\n')
-                output.flush()
+                self._write(output, output_lock, response)
+        for thread in threads:
+            thread.join()

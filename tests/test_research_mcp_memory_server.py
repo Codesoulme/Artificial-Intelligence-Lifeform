@@ -1,5 +1,7 @@
 import io
 import json
+import threading
+import time
 from types import SimpleNamespace
 import unittest
 
@@ -22,7 +24,7 @@ class FakeProxy:
         }
 
 
-def fake_execute(command, *, cwd=None, timeout=30):
+def fake_execute(command, *, cwd=None, timeout=30, cancel_event=None):
     return ToolExecutionResult(
         command=tuple(command),
         cwd=cwd,
@@ -31,6 +33,21 @@ def fake_execute(command, *, cwd=None, timeout=30):
         stderr='',
         started_at_utc='2026-12-12T00:00:00+00:00',
         finished_at_utc='2026-12-12T00:00:01+00:00',
+    )
+
+
+def cancellable_execute(command, *, cwd=None, timeout=30, cancel_event=None):
+    while cancel_event is not None and not cancel_event.is_set():
+        time.sleep(.01)
+    return ToolExecutionResult(
+        command=tuple(command),
+        cwd=cwd,
+        exit_code=-1,
+        stdout='',
+        stderr='',
+        started_at_utc='2026-12-12T00:00:00+00:00',
+        finished_at_utc='2026-12-12T00:00:01+00:00',
+        cancelled=True,
     )
 
 
@@ -128,6 +145,53 @@ class McpMemoryServerTests(unittest.TestCase):
         })
         text = prompt['result']['messages'][0]['content']['text']
         self.assertIn('Do not treat them as confirmed facts', text)
+
+    def test_cancellation_notification_stops_tool_call(self):
+        server = McpMemoryServer(
+            learned=self.learned,
+            proxy=FakeProxy(self.learned),
+            execute=cancellable_execute,
+        )
+        lines = [
+            json.dumps({
+                'jsonrpc': '2.0', 'id': 10, 'method': 'tools/call',
+                'params': {
+                    'name': TOOL_NAME,
+                    'arguments': {'command': ['slow'], 'timeout': 5},
+                },
+            }) + '\n',
+            json.dumps({
+                'jsonrpc': '2.0', 'method': 'notifications/cancelled',
+                'params': {'requestId': 10, 'reason': 'test'},
+            }) + '\n',
+        ]
+        output = io.StringIO()
+        server.serve_lines(lines, output)
+        response = json.loads(output.getvalue())
+        self.assertTrue(response['result']['isError'])
+        self.assertIn('cancelled', response['result']['content'][0]['text'])
+        self.assertFalse(self.learned.state.pending)
+
+    def test_tool_call_emits_progress_notifications(self):
+        lines = [
+            json.dumps({
+                'jsonrpc': '2.0', 'id': 11, 'method': 'tools/call',
+                'params': {
+                    'name': TOOL_NAME,
+                    'arguments': {'command': ['fast'], 'timeout': 5},
+                    '_meta': {'progressToken': 'p-1'},
+                },
+            }) + '\n',
+        ]
+        output = io.StringIO()
+        self.server.serve_lines(lines, output)
+        messages = [json.loads(line) for line in output.getvalue().splitlines()]
+        progress = [
+            message for message in messages
+            if message.get('method') == 'notifications/progress'
+        ]
+        self.assertEqual([item['params']['progress'] for item in progress], [0, 1])
+        self.assertTrue(any(message.get('id') == 11 for message in messages))
 
     def test_stdio_loop_ignores_notification_and_emits_json(self):
         lines = [

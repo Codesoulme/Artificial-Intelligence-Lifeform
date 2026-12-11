@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import time
 
 from .research_source_receipt import create_ed25519_receipt
 
@@ -20,9 +21,10 @@ class ToolExecutionResult:
     started_at_utc: str
     finished_at_utc: str
     timed_out: bool = False
+    cancelled: bool = False
 
 
-def execute_tool(command, *, cwd=None, timeout=30, env=None):
+def execute_tool(command, *, cwd=None, timeout=30, env=None, cancel_event=None):
     if not command or not all(isinstance(part, str) for part in command):
         raise ValueError('Tool command must be a nonempty string list')
     if not 0 < timeout <= 600:
@@ -32,38 +34,45 @@ def execute_tool(command, *, cwd=None, timeout=30, env=None):
     run_env['PYTHONIOENCODING'] = 'utf-8'
     if env is not None:
         run_env.update(env)
-    try:
-        completed = subprocess.run(
-            list(command),
-            cwd=Path(cwd) if cwd is not None else None,
-            env=run_env,
-            capture_output=True,
-            text=True,
-            encoding='utf-8',
-            errors='replace',
-            timeout=timeout,
-            check=False,
-        )
-        return ToolExecutionResult(
-            command=tuple(command),
-            cwd=str(Path(cwd).resolve()) if cwd is not None else None,
-            exit_code=completed.returncode,
-            stdout=completed.stdout,
-            stderr=completed.stderr,
-            started_at_utc=started,
-            finished_at_utc=datetime.now(timezone.utc).isoformat(),
-        )
-    except subprocess.TimeoutExpired as error:
-        return ToolExecutionResult(
-            command=tuple(command),
-            cwd=str(Path(cwd).resolve()) if cwd is not None else None,
-            exit_code=-1,
-            stdout=error.stdout or '',
-            stderr=error.stderr or '',
-            started_at_utc=started,
-            finished_at_utc=datetime.now(timezone.utc).isoformat(),
-            timed_out=True,
-        )
+    process = subprocess.Popen(
+        list(command),
+        cwd=Path(cwd) if cwd is not None else None,
+        env=run_env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        encoding='utf-8',
+        errors='replace',
+    )
+    deadline = time.monotonic() + timeout
+    timed_out = cancelled = False
+    while process.poll() is None:
+        if cancel_event is not None and cancel_event.is_set():
+            cancelled = True
+            process.terminate()
+            break
+        if time.monotonic() >= deadline:
+            timed_out = True
+            process.terminate()
+            break
+        time.sleep(.05)
+    if cancelled or timed_out:
+        try:
+            process.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            process.kill()
+    stdout, stderr = process.communicate()
+    return ToolExecutionResult(
+        command=tuple(command),
+        cwd=str(Path(cwd).resolve()) if cwd is not None else None,
+        exit_code=process.returncode if not (cancelled or timed_out) else -1,
+        stdout=stdout or '',
+        stderr=stderr or '',
+        started_at_utc=started,
+        finished_at_utc=datetime.now(timezone.utc).isoformat(),
+        timed_out=timed_out,
+        cancelled=cancelled,
+    )
 
 
 def memory_text_from_tool(result):
@@ -76,6 +85,7 @@ def memory_text_from_tool(result):
         'tool': result.command[0],
         'exit_code': result.exit_code,
         'timed_out': result.timed_out,
+        'cancelled': result.cancelled,
         'output': text,
     }
     return json.dumps(envelope, ensure_ascii=False, sort_keys=True)
