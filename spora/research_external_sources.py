@@ -1,0 +1,160 @@
+"""Document and web adapters that route external text into memory candidates."""
+
+from dataclasses import dataclass
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+
+
+DEFAULT_MAX_BYTES = 2 * 1024 * 1024
+DEFAULT_MAX_CHARS = 384
+
+
+@dataclass(frozen=True)
+class IngestedChunk:
+    text: str
+    span_count: int
+
+
+class VisibleTextParser(HTMLParser):
+    BLOCK_TAGS = {
+        'article', 'br', 'div', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+        'header', 'li', 'main', 'p', 'section', 'table', 'td', 'th', 'tr',
+    }
+    SKIP_TAGS = {'script', 'style', 'noscript', 'svg'}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.skip_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
+        if tag in self.SKIP_TAGS:
+            self.skip_depth += 1
+        elif not self.skip_depth and tag in self.BLOCK_TAGS:
+            self.parts.append('\n')
+
+    def handle_endtag(self, tag):
+        tag = tag.lower()
+        if tag in self.SKIP_TAGS:
+            self.skip_depth = max(0, self.skip_depth - 1)
+        elif not self.skip_depth and tag in self.BLOCK_TAGS:
+            self.parts.append('\n')
+
+    def handle_data(self, data):
+        if not self.skip_depth:
+            self.parts.append(data)
+
+
+def normalize_text(text):
+    text = text.replace('\r\n', '\n').replace('\r', '\n').replace('\x00', '')
+    text = re.sub(r'[ \t\f\v]+', ' ', text)
+    text = re.sub(r' *\n *', '\n', text)
+    text = re.sub(r'\n{3,}', '\n\n', text)
+    return text.strip()
+
+
+def html_to_text(html):
+    parser = VisibleTextParser()
+    parser.feed(html)
+    parser.close()
+    return normalize_text(''.join(parser.parts))
+
+
+def chunk_text(text, *, max_chars=DEFAULT_MAX_CHARS):
+    if not isinstance(max_chars, int) or not 64 <= max_chars <= 2048:
+        raise ValueError('Invalid external text chunk size')
+    normalized = normalize_text(text)
+    if not normalized:
+        return []
+    paragraphs = [part.strip() for part in re.split(r'\n\s*\n', normalized) if part.strip()]
+    chunks = []
+    current = ''
+    for paragraph in paragraphs:
+        sentences = [
+            part.strip()
+            for part in re.split(r'(?<=[。！？.!?])\s*', paragraph)
+            if part.strip()
+        ]
+        for sentence in sentences:
+            while len(sentence) > max_chars:
+                if current:
+                    chunks.append(current)
+                    current = ''
+                chunks.append(sentence[:max_chars])
+                sentence = sentence[max_chars:]
+            candidate = f'{current}\n{sentence}'.strip() if current else sentence
+            if len(candidate) <= max_chars:
+                current = candidate
+            else:
+                chunks.append(current)
+                current = sentence
+    if current:
+        chunks.append(current)
+    return chunks
+
+
+def read_document(path, *, max_bytes=DEFAULT_MAX_BYTES):
+    path = Path(path)
+    if not path.is_file():
+        raise ValueError('Document path is not a file')
+    raw = path.read_bytes()
+    if len(raw) > max_bytes:
+        raise ValueError('Document exceeds external source size limit')
+    if b'\x00' in raw:
+        raise ValueError('Binary documents are not supported')
+    try:
+        text = raw.decode('utf-8-sig')
+    except UnicodeDecodeError as error:
+        raise ValueError('Document must be UTF-8') from error
+    return normalize_text(text)
+
+
+def fetch_web_text(url, *, timeout=20, max_bytes=DEFAULT_MAX_BYTES):
+    parsed = urlparse(url)
+    if parsed.scheme not in {'http', 'https'} or not parsed.netloc or parsed.username:
+        raise ValueError('Web source must be an http or https URL without user info')
+    request = Request(url, headers={'User-Agent': 'SPORA-External-Memory/1.0'})
+    with urlopen(request, timeout=timeout) as response:
+        body = response.read(max_bytes + 1)
+        if len(body) > max_bytes:
+            raise ValueError('Web source exceeds external source size limit')
+        content_type = response.headers.get_content_type()
+        charset = response.headers.get_content_charset() or 'utf-8'
+    try:
+        text = body.decode(charset)
+    except (LookupError, UnicodeDecodeError) as error:
+        raise ValueError('Web source encoding is unsupported') from error
+    if content_type in {'text/html', 'application/xhtml+xml'}:
+        text = html_to_text(text)
+    else:
+        text = normalize_text(text)
+    return content_type, text
+
+
+def ingest_text(learned, text, *, source_kind, max_chars=DEFAULT_MAX_CHARS):
+    if source_kind not in {'document', 'web'}:
+        raise ValueError('External text adapter supports document or web sources')
+    chunks = chunk_text(text, max_chars=max_chars)
+    ingested = []
+    for chunk in chunks:
+        spans = learned.observe_external_text(chunk, source_kind=source_kind)
+        ingested.append(IngestedChunk(chunk, len(spans)))
+    return ingested
+
+
+def ingest_document(learned, path, *, max_chars=DEFAULT_MAX_CHARS):
+    return ingest_text(
+        learned,
+        read_document(path),
+        source_kind='document',
+        max_chars=max_chars,
+    )
+
+
+def ingest_web(learned, url, *, max_chars=DEFAULT_MAX_CHARS):
+    _, text = fetch_web_text(url)
+    return ingest_text(learned, text, source_kind='web', max_chars=max_chars)

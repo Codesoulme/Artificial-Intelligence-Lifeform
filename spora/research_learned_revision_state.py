@@ -187,6 +187,17 @@ class LearnedRevisionState:
                 atomic_save({}, self.provenance_path)
 
     @torch.inference_mode()
+    def extract_spans(self, text):
+        hidden = self.extractor([text])[0].float()[:len(text)]
+        features, candidates = candidate_matrix(hidden.half(), text)
+        scores = self.head(features.unsqueeze(0), torch.ones(1, len(candidates), dtype=torch.bool))[0]
+        selected = decode(scores, candidates, text, self.thresholds)
+        return [
+            RevisionSpan(kind, candidate.start, candidate.start + candidate.length)
+            for kind, candidate in selected
+        ]
+
+    @torch.inference_mode()
     def observe(self, text):
         confirm = re.fullmatch(r"(?:确认|接受)第?(\d+)条?(?:候选)?记忆[。！!]?", text)
         if confirm:
@@ -201,13 +212,7 @@ class LearnedRevisionState:
             return
         if re.search(r"谁|什么|多少|哪里|哪一|吗|？|\?", text):
             return
-        hidden = self.extractor([text])[0].float()[:len(text)]
-        features, candidates = candidate_matrix(hidden.half(), text)
-        scores = self.head(features.unsqueeze(0), torch.ones(1, len(candidates), dtype=torch.bool))[0]
-        selected = decode(scores, candidates, text, self.thresholds)
-        spans = [RevisionSpan(kind, candidate.start, candidate.start + candidate.length)
-                 for kind, candidate in selected]
-        self._apply_spans(text, spans)
+        self._apply_spans(text, self.extract_spans(text))
 
     def observe_source(self, text, spans, *, source_kind, receipt=None, receipt_key=None,
                        receipt_public_key=None, expected_signer_id=None, signer_registry=None):
@@ -241,6 +246,24 @@ class LearnedRevisionState:
         if source_kind != 'user_statement':
             raise ValueError('Only user statements can directly apply source spans')
         self._apply_spans(text, spans)
+
+    def observe_external_text(self, text, *, source_kind, receipt=None, receipt_key=None,
+                              receipt_public_key=None, expected_signer_id=None,
+                              signer_registry=None):
+        if source_kind in TRUSTED_WRITE_SOURCES:
+            raise ValueError('External text requires an untrusted source kind')
+        spans = self.extract_spans(text)
+        self.observe_source(
+            text,
+            spans,
+            source_kind=source_kind,
+            receipt=receipt,
+            receipt_key=receipt_key,
+            receipt_public_key=receipt_public_key,
+            expected_signer_id=expected_signer_id,
+            signer_registry=signer_registry,
+        )
+        return spans
 
     def _apply_spans(self, text, spans):
         def mutate():
