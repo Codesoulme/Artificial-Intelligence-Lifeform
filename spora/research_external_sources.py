@@ -4,6 +4,9 @@ from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
@@ -185,6 +188,68 @@ def fetch_web_text(url, *, timeout=20, max_bytes=DEFAULT_MAX_BYTES):
     return content_type, text
 
 
+def find_headless_browser(explicit=None):
+    if explicit is not None:
+        path = Path(explicit)
+        if not path.is_file():
+            raise ValueError('Configured browser executable does not exist')
+        return str(path)
+    candidates = [
+        Path(r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'),
+        Path(r'C:\Program Files\Microsoft\Edge\Application\msedge.exe'),
+        Path(r'C:\Program Files\Google\Chrome\Application\chrome.exe'),
+        Path(r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe'),
+    ]
+    for candidate in candidates:
+        if candidate.is_file():
+            return str(candidate)
+    command = shutil.which('msedge') or shutil.which('chrome') or shutil.which('chromium')
+    if command:
+        return command
+    raise ValueError('No supported headless browser was found')
+
+
+def fetch_rendered_web_text(url, *, browser=None, timeout=30, max_bytes=DEFAULT_MAX_BYTES):
+    parsed = urlparse(url)
+    if parsed.scheme not in {'http', 'https'} or not parsed.netloc or parsed.username:
+        raise ValueError('Rendered web source must be an http or https URL without user info')
+    if not 1 <= timeout <= 300:
+        raise ValueError('Invalid rendered web timeout')
+    executable = find_headless_browser(browser)
+    with TemporaryDirectory(prefix='spora-browser-') as profile:
+        try:
+            completed = subprocess.run(
+                [
+                    executable,
+                    '--headless=new',
+                    '--disable-gpu',
+                    '--disable-extensions',
+                    '--no-sandbox',
+                    f'--user-data-dir={profile}',
+                    '--dump-dom',
+                    url,
+                ],
+                capture_output=True,
+                timeout=timeout,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as error:
+            raise ValueError('Rendered web source timed out') from error
+    if completed.returncode != 0:
+        message = completed.stderr.decode('utf-8', errors='replace')[:500]
+        raise ValueError(f'Headless browser failed: {message}')
+    if len(completed.stdout) > max_bytes:
+        raise ValueError('Rendered web source exceeds external source size limit')
+    try:
+        html = completed.stdout.decode('utf-8')
+    except UnicodeDecodeError as error:
+        raise ValueError('Rendered web source is not UTF-8') from error
+    text = html_to_text(html)
+    if not text:
+        raise ValueError('Rendered web source contains no extractable text')
+    return text
+
+
 def ingest_text(learned, text, *, source_kind, max_chars=DEFAULT_MAX_CHARS):
     if source_kind not in {'document', 'web'}:
         raise ValueError('External text adapter supports document or web sources')
@@ -205,6 +270,9 @@ def ingest_document(learned, path, *, max_chars=DEFAULT_MAX_CHARS):
     )
 
 
-def ingest_web(learned, url, *, max_chars=DEFAULT_MAX_CHARS):
-    _, text = fetch_web_text(url)
+def ingest_web(learned, url, *, max_chars=DEFAULT_MAX_CHARS, rendered=False, browser=None):
+    if rendered:
+        text = fetch_rendered_web_text(url, browser=browser)
+    else:
+        _, text = fetch_web_text(url)
     return ingest_text(learned, text, source_kind='web', max_chars=max_chars)

@@ -207,6 +207,26 @@ stdout 10 字
 
 实现见 [MCP 核心](../spora/research_mcp_memory_server.py) 与 [stdio 服务入口](../scripts/spora_mcp_memory_server.py)。
 
+### Headless 浏览器渲染导入
+
+- 自动查找 Microsoft Edge、Google Chrome 或 Chromium。
+- 使用 `--headless=new --dump-dom` 执行 JavaScript 后读取最终 DOM。
+- 每次使用独立临时浏览器配置目录。
+- 支持 1 到 300 秒渲染超时和 2MB DOM 上限。
+- 渲染后的 DOM 继续经过正文提取、分块和外部候选写入。
+
+真实动态页面烟测：
+
+```text
+原始页面正文先写入“加载中”
+脚本执行后 DOM 变为“顾宁负责核对名单。”
+提取字符 16
+提取跨度 3
+新增候选 1
+当前角色状态保持为空
+来源 web
+```
+
 实现见 [修订状态](../spora/research_revision_state.py)、[事件结构](../spora/research_revision_events.py) 与 [学习式控制器](../spora/research_learned_revision_state.py)。
 
 ## 双时间与身份
@@ -280,7 +300,7 @@ stdout 10 字
 | 聊天回归 | 21/21 自然结束，9/9 明确约束 |
 | 双档案运行中 | 6/6 |
 | 双档案重启恢复 | 6/6 |
-| 单元测试 | 92/92 |
+| 单元测试 | 93/93 |
 
 结果见 [状态合并结果](D:/SPORA/runs/research/spora-learned-state-tensor-suite-v11/result.json)、[聊天结果](D:/SPORA/runs/research/spora-chat-regression-tensor-primary-v8/result.json) 与 [双档案结果](D:/SPORA/runs/research/spora-revision-profile-isolation-v7/result.json)。
 
@@ -290,7 +310,7 @@ stdout 10 字
 - 工具回执尚未接入真实工具体，目前只有写入 API 和持久化语义。
 - 会话号是进程启动时生成的本地标识，不是认证身份。
 - 候选确认只覆盖角色负责人和物品持有人。
-- 扫描版 PDF 尚未接 OCR；网页适配器不执行 JavaScript，也不处理登录或 Cookie。
+- 扫描版 PDF 尚未接 OCR；Headless 网页不处理登录态、Cookie 或交互操作。
 - 工具代理能够执行用户提供的本地命令，只应在受控机器和明确指令下使用。
 - 工具代理当前只记忆 stdout，不把 stderr 自动写入长期候选。
 - MCP 服务目前提供单一工具调用接口，尚未实现资源、提示模板和取消请求。
@@ -299,5 +319,5 @@ stdout 10 字
 
 1. 增加跨组织根信任声明和策略分发签名。
 2. 为来源配置更细的最小权限范围，例如只允许候选、只允许只读或允许直接写入。
-3. 增加扫描 PDF OCR 和浏览器渲染页导入。
+3. 增加扫描 PDF OCR。
 4. 增加 MCP 取消、进度通知、资源读取，并细分字段或主题级锁。

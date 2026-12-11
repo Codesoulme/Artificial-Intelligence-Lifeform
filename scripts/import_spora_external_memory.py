@@ -31,7 +31,13 @@ def main(args):
         ingested = ingest_document(learned, args.document, max_chars=args.max_chars)
         source = {'kind': 'document', 'path': str(args.document.resolve())}
     else:
-        ingested = ingest_web(learned, args.url, max_chars=args.max_chars)
+        ingested = ingest_web(
+            learned,
+            args.url,
+            max_chars=args.max_chars,
+            rendered=args.rendered,
+            browser=args.browser,
+        )
         source = {'kind': 'web', 'url': args.url}
     summary = {
         'source': source,
@@ -55,9 +61,15 @@ if __name__ == '__main__':
     source.add_argument('--document', type=Path)
     source.add_argument('--url')
     parser.add_argument('--max-chars', type=int, default=384)
+    parser.add_argument('--rendered', action='store_true',
+                        help='Use a local headless browser instead of raw HTTP')
+    parser.add_argument('--browser', type=Path,
+                        help='Optional Edge, Chrome, or Chromium executable')
     options = parser.parse_args()
     if options.url is not None and not re.match(r'^https?://', options.url):
         parser.error('--url must use http or https')
+    if (options.rendered or options.browser) and options.url is None:
+        parser.error('--rendered and --browser require --url')
     if not 64 <= options.max_chars <= 2048:
         parser.error('--max-chars must be between 64 and 2048')
     main(options)

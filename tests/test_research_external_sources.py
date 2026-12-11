@@ -1,11 +1,12 @@
 import unittest
 from pathlib import Path
+from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from spora.research_external_sources import (
-    chunk_text, fetch_web_text, html_to_text, ingest_document, ingest_text,
-    read_document,
+    chunk_text, fetch_rendered_web_text, fetch_web_text, find_headless_browser,
+    html_to_text, ingest_document, ingest_text, read_document,
 )
 
 
@@ -120,6 +121,23 @@ class ExternalSourceTests(unittest.TestCase):
             content_type, text = fetch_web_text('https://example.com/notice')
         self.assertEqual(content_type, 'text/html')
         self.assertEqual(text, '苏瑶负责拍照。')
+
+    def test_rendered_web_uses_headless_browser_dom(self):
+        with TemporaryDirectory() as directory:
+            browser = Path(directory) / 'browser.exe'
+            browser.write_bytes(b'stub')
+            completed = CompletedProcess(
+                args=[], returncode=0,
+                stdout='<html><body><div>顾宁负责核对名单。</div></body></html>'.encode(),
+                stderr=b'',
+            )
+            with patch('spora.research_external_sources.subprocess.run', return_value=completed) as run:
+                text = fetch_rendered_web_text(
+                    'https://example.com/app', browser=browser,
+                )
+            self.assertEqual(text, '顾宁负责核对名单。')
+            self.assertIn('--dump-dom', run.call_args.args[0])
+            self.assertEqual(find_headless_browser(browser), str(browser))
 
     def test_ingest_text_rejects_trusted_source(self):
         with self.assertRaises(ValueError):
