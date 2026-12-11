@@ -3,11 +3,16 @@ import json
 import threading
 import time
 from types import SimpleNamespace
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
+from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_mcp_memory_server import (
     RESOURCE_CURRENT, RESOURCE_PENDING, TOOL_NAME, McpMemoryServer,
 )
+from spora.research_revision_spans import RevisionSpan
+from spora.research_revision_state import RevisionState
 from spora.research_tool_memory import ToolExecutionResult
 
 
@@ -223,6 +228,58 @@ class McpMemoryServerTests(unittest.TestCase):
         })
         self.assertIn('result', unsubscribed)
         self.assertNotIn(RESOURCE_PENDING, self.server.resource_subscriptions)
+
+    def test_external_process_revision_triggers_resource_notification(self):
+        with TemporaryDirectory() as directory:
+            state_path = Path(directory) / 'state.json'
+            learned = LearnedRevisionState(
+                RevisionState(), None, None, None,
+                state_path=state_path, head_sha256='a' * 64,
+            )
+            learned._save()
+            server = McpMemoryServer(
+                learned=learned,
+                proxy=FakeProxy(learned),
+                execute=fake_execute,
+                state_path=state_path,
+                watch_interval=.05,
+            )
+            writer = LearnedRevisionState(
+                RevisionState(), None, None, None,
+                state_path=state_path, head_sha256='a' * 64,
+            )
+            output = io.StringIO()
+
+            def lines():
+                yield json.dumps({
+                    'jsonrpc': '2.0', 'id': 30,
+                    'method': 'resources/subscribe',
+                    'params': {'uri': RESOURCE_CURRENT},
+                }) + '\n'
+
+                def write_external():
+                    writer._apply_spans('赵晴负责签到。', [
+                        RevisionSpan('person', 0, 2),
+                        RevisionSpan('trigger', 2, 4),
+                        RevisionSpan('task', 4, 6),
+                    ])
+
+                thread = threading.Thread(target=write_external)
+                thread.start()
+                for _ in range(100):
+                    if 'notifications/resources/updated' in output.getvalue():
+                        break
+                    time.sleep(.02)
+                thread.join()
+
+            server.serve_lines(lines(), output)
+            messages = [json.loads(line) for line in output.getvalue().splitlines()]
+            updated = [
+                message for message in messages
+                if message.get('method') == 'notifications/resources/updated'
+            ]
+            self.assertEqual(updated[0]['params']['uri'], RESOURCE_CURRENT)
+            self.assertEqual(learned.state.roles, {'签到': '赵晴'})
 
     def test_stdio_loop_ignores_notification_and_emits_json(self):
         lines = [

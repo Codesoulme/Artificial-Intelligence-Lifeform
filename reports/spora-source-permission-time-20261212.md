@@ -269,6 +269,24 @@ subscribe spora://memory/pending 成功
 通知 URI 为 spora://memory/pending
 ```
 
+### 跨进程资源变化通知
+
+- MCP 服务可选监控工作档案的 `learned-revision-state.json`。
+- 后台线程按修订号轮询状态文件。
+- 其他进程写入新修订号后，服务在记忆锁内刷新当前学习和张量状态。
+- 已订阅的 `pending` 和 `current` 资源收到更新通知。
+- 本进程工具调用成功后仍即时通知，不等待轮询。
+
+跨进程测试：
+
+```text
+服务订阅 spora://memory/current
+第二个 LearnedRevisionState 写入“赵晴负责签到”
+服务检测到修订号变化
+服务刷新到新角色
+订阅者收到 notifications/resources/updated
+```
+
 实现见 [MCP 核心](../spora/research_mcp_memory_server.py) 与 [stdio 服务入口](../scripts/spora_mcp_memory_server.py)。
 
 ### Headless 浏览器渲染导入
@@ -364,7 +382,7 @@ subscribe spora://memory/pending 成功
 | 聊天回归 | 21/21 自然结束，9/9 明确约束 |
 | 双档案运行中 | 6/6 |
 | 双档案重启恢复 | 6/6 |
-| 单元测试 | 99/99 |
+| 单元测试 | 100/100 |
 
 结果见 [状态合并结果](D:/SPORA/runs/research/spora-learned-state-tensor-suite-v11/result.json)、[聊天结果](D:/SPORA/runs/research/spora-chat-regression-tensor-primary-v8/result.json) 与 [双档案结果](D:/SPORA/runs/research/spora-revision-profile-isolation-v7/result.json)。
 
@@ -377,11 +395,11 @@ subscribe spora://memory/pending 成功
 - OCR 质量依赖字体、清晰度和扫描角度；Headless 网页不处理登录态、Cookie 或交互操作。
 - 工具代理能够执行用户提供的本地命令，只应在受控机器和明确指令下使用。
 - 工具代理当前只记忆 stdout，不把 stderr 自动写入长期候选。
-- MCP 资源订阅只覆盖本进程内工具产生的变化；其他进程写入后的跨进程通知尚未实现。
+- 跨进程资源通知使用文件修订号轮询，默认不是毫秒级即时通知。
 
 ## 下一步
 
 1. 增加跨组织根信任声明和策略分发签名。
 2. 为来源配置更细的最小权限范围，例如只允许候选、只允许只读或允许直接写入。
 3. 增加 OCR 版面分析、旋转校正和图像预处理。
-4. 增加跨进程资源变更通知，并细分字段或主题级锁。
+4. 将文件轮询升级为文件系统事件监听，并细分字段或主题级锁。

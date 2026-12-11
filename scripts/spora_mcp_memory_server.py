@@ -41,7 +41,11 @@ def main(args):
         private_key=private_key,
         registry=registry,
     )
-    McpMemoryServer(learned=learned, proxy=proxy).serve_lines(sys.stdin, sys.stdout)
+    McpMemoryServer(
+        learned=learned,
+        proxy=proxy,
+        state_path=args.profile / 'learned-revision-state.json',
+    ).serve_lines(sys.stdin, sys.stdout)
 
 
 if __name__ == '__main__':

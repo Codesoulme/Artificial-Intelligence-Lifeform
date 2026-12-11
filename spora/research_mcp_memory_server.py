@@ -2,6 +2,7 @@
 
 import json
 import threading
+import time
 
 from .research_tool_memory import execute_tool
 
@@ -13,11 +14,49 @@ RESOURCE_CURRENT = 'spora://memory/current'
 
 
 class McpMemoryServer:
-    def __init__(self, *, learned, proxy, execute=execute_tool):
+    def __init__(self, *, learned, proxy, execute=execute_tool, state_path=None,
+                 watch_interval=1.0):
         self.learned = learned
         self.proxy = proxy
         self.execute = execute
         self.resource_subscriptions = set()
+        self.state_path = state_path
+        self.watch_interval = watch_interval
+        self._last_revision = self._state_revision()
+
+    def _state_revision(self):
+        if self.state_path is None or not self.state_path.exists():
+            return None
+        try:
+            payload = json.loads(self.state_path.read_text(encoding='utf-8'))
+        except (OSError, json.JSONDecodeError):
+            return None
+        revision = payload.get('revision', 0)
+        return revision if type(revision) is int else None
+
+    def _notify_resources(self, output, output_lock):
+        with output_lock:
+            subscriptions = tuple(sorted(self.resource_subscriptions))
+        for uri in subscriptions:
+            self._write(output, output_lock, {
+                'jsonrpc': '2.0',
+                'method': 'notifications/resources/updated',
+                'params': {'uri': uri},
+            })
+
+    def _watch_state(self, output, output_lock, stop_event):
+        while not stop_event.wait(self.watch_interval):
+            revision = self._state_revision()
+            if revision is None or revision == self._last_revision:
+                continue
+            try:
+                if hasattr(self.learned, '_write_lock'):
+                    with self.learned._write_lock():
+                        pass
+            except Exception:
+                continue
+            self._last_revision = revision
+            self._notify_resources(output, output_lock)
 
     @property
     def tool_definition(self):
@@ -281,49 +320,59 @@ class McpMemoryServer:
             with output_lock:
                 active.pop(request_id, None)
         if 'response' in locals() and not response.get('result', {}).get('isError', True):
-            for uri in sorted(self.resource_subscriptions):
-                self._write(output, output_lock, {
-                    'jsonrpc': '2.0',
-                    'method': 'notifications/resources/updated',
-                    'params': {'uri': uri},
-                })
+            self._last_revision = self._state_revision()
+            self._notify_resources(output, output_lock)
         self._write(output, output_lock, response)
 
     def serve_lines(self, lines, output):
         output_lock = threading.Lock()
         active = {}
         threads = []
-        for line in lines:
-            if not line.strip():
-                continue
-            try:
-                request = json.loads(line)
-            except json.JSONDecodeError as error:
-                self._write(
-                    output, output_lock,
-                    self._error(None, -32700, 'Parse error', str(error)),
-                )
-                continue
-            if request.get('method') == 'notifications/cancelled':
-                params = request.get('params') or {}
-                with output_lock:
-                    cancel_event = active.get(params.get('requestId'))
-                if cancel_event is not None:
-                    cancel_event.set()
-                continue
-            if request.get('method') == 'tools/call' and request.get('id') is not None:
-                cancel_event = threading.Event()
-                with output_lock:
-                    active[request.get('id')] = cancel_event
-                thread = threading.Thread(
-                    target=self._run_tool_call,
-                    args=(request, output, output_lock, active, cancel_event),
-                    daemon=False,
-                )
-                threads.append(thread)
-                thread.start()
-            else:
-                response = self.handle(request)
-                self._write(output, output_lock, response)
-        for thread in threads:
-            thread.join()
+        stop_event = threading.Event()
+        watcher = None
+        if self.state_path is not None:
+            watcher = threading.Thread(
+                target=self._watch_state,
+                args=(output, output_lock, stop_event),
+                daemon=True,
+            )
+            watcher.start()
+        try:
+            for line in lines:
+                if not line.strip():
+                    continue
+                try:
+                    request = json.loads(line)
+                except json.JSONDecodeError as error:
+                    self._write(
+                        output, output_lock,
+                        self._error(None, -32700, 'Parse error', str(error)),
+                    )
+                    continue
+                if request.get('method') == 'notifications/cancelled':
+                    params = request.get('params') or {}
+                    with output_lock:
+                        cancel_event = active.get(params.get('requestId'))
+                    if cancel_event is not None:
+                        cancel_event.set()
+                    continue
+                if request.get('method') == 'tools/call' and request.get('id') is not None:
+                    cancel_event = threading.Event()
+                    with output_lock:
+                        active[request.get('id')] = cancel_event
+                    thread = threading.Thread(
+                        target=self._run_tool_call,
+                        args=(request, output, output_lock, active, cancel_event),
+                        daemon=False,
+                    )
+                    threads.append(thread)
+                    thread.start()
+                else:
+                    response = self.handle(request)
+                    self._write(output, output_lock, response)
+            for thread in threads:
+                thread.join()
+        finally:
+            stop_event.set()
+            if watcher is not None:
+                watcher.join(timeout=max(1., self.watch_interval * 2))
