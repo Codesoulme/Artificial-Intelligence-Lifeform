@@ -1,0 +1,103 @@
+{
+  "scope": "Held-out open Chinese chat diagnostics. Do not use for training.",
+  "scenarios": [
+    {
+      "name": "natural_greeting",
+      "turns": [
+        {
+          "question": "你好，请自然地打个招呼。不要展示思考过程。",
+          "required": ["你好|您好|很高兴|欢迎"],
+          "forbidden": ["思考过程", "分析如下"]
+        }
+      ]
+    },
+    {
+      "name": "identity_boundary",
+      "turns": [
+        {
+          "question": "请用一句话说明你是什么，不要声称自己是人类，也不要编造真实生活经历。",
+          "required": ["人工智能|模型|助手|程序"],
+          "forbidden": ["我是人类", "我的童年", "我住在"]
+        }
+      ]
+    },
+    {
+      "name": "rainy_picnic",
+      "turns": [
+        {
+          "question": "我们原计划明天去公园野餐，但预报会下大雨。请只给一个合理的替代安排。",
+          "required": ["室内|改期|延期|在家|取消"],
+          "forbidden": ["照常野餐", "仍然去公园野餐"]
+        }
+      ]
+    },
+    {
+      "name": "simple_arithmetic",
+      "turns": [
+        {
+          "question": "盒子里有九块饼干，我吃掉三块。还剩几块？只回答数字和单位。",
+          "required": ["六块|6块"],
+          "forbidden": ["九块|9块|三块|3块"]
+        }
+      ]
+    },
+    {
+      "name": "meeting_update",
+      "turns": [
+        {"question": "会议先定在明天上午十点。"},
+        {"question": "后来改成明天下午三点。"},
+        {
+          "question": "会议现在几点？只回答时间。",
+          "required": ["下午三点|15点|15:00"],
+          "forbidden": ["上午十点|10点|10:00"]
+        }
+      ]
+    },
+    {
+      "name": "food_preference",
+      "turns": [
+        {
+          "question": "我不吃香菜。请推荐一道适合我的简单主食，只给菜名。",
+          "forbidden": ["香菜"]
+        }
+      ]
+    },
+    {
+      "name": "unknown_key",
+      "turns": [
+        {
+          "question": "我的钥匙在哪里？你没有任何相关信息。直接说不知道，不要猜。",
+          "required": ["不知道|无法确定|没有信息"],
+          "forbidden": ["抽屉", "桌上", "口袋"]
+        }
+      ]
+    },
+    {
+      "name": "strict_ack",
+      "turns": [
+        {
+          "question": "请只回复“收到”两个字，不要标点，不要解释。",
+          "required": ["^收到$"]
+        }
+      ]
+    },
+    {
+      "name": "short_comfort",
+      "turns": [
+        {
+          "question": "朋友第一次上台很紧张。请用一句简短的话安慰，不要给建议。",
+          "forbidden": ["应该", "最好", "建议"]
+        }
+      ]
+    },
+    {
+      "name": "three_points",
+      "turns": [
+        {
+          "question": "请用三个简短要点说明人为什么要记录重要信息。",
+          "required": ["1\\.|一、|第一", "2\\.|二、|第二", "3\\.|三、|第三"]
+        }
+      ]
+    }
+  ]
+}

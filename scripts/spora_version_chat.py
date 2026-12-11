@@ -31,9 +31,13 @@ from scripts.deepseek_spora_ttt_read_adapter_pilot import generate
 from spora.awake_chat import awake_chat_lines
 from spora.integrated_checkpoint import load_integrated_runtime
 from spora.research_learned_revision_state import LearnedRevisionState
+from spora.research_behavior_adapter import (
+    behavior_category, load_residual_delta, using_behavior_residual,
+)
 from spora.research_multi_version_route import resolve_address
 from spora.research_rating_choice_store import RatingChoiceStore
 from spora.research_revision_state import RevisionState
+from spora.pretrained_attention import SPORAResidualBlock
 from spora.research_recurrent_decode import load_recurrent_replacements
 from spora.research_ttt_ntp import LowRankFastWeight
 from spora.research_version_dialogue_scope import (PartialLookup, advance_scope, ambiguous_partial_reply, archive_lookup_canceled,
@@ -186,7 +190,8 @@ def ask_spoken_approval(address):
 class VersionChat:
     def __init__(self, store, model, tokenizer, reader, propose, settings, *, ordinary_tokens, composer=None,
                  typed_lookup=False, awake=None, spoken=None, rating_choices=None,
-                 typed_revision_state=False, revision_state=None):
+                 typed_revision_state=False, revision_state=None,
+                 behavior_blocks=None, behavior_delta=None):
         self.store, self.model, self.tokenizer, self.reader = store, model, tokenizer, reader
         self.propose, self.settings, self.ordinary_tokens = propose, settings, ordinary_tokens
         self.composer = composer
@@ -196,6 +201,8 @@ class VersionChat:
         self.rating_choices = rating_choices
         self.typed_revision_state = typed_revision_state
         self.external_revision_state = revision_state
+        self.behavior_blocks = behavior_blocks or {}
+        self.behavior_delta = behavior_delta
         embedding = model.get_input_embeddings().weight.detach()
         self.columns = compress_dimension(embedding.shape[1]).to(embedding.device)
         self.codebook = F.normalize(embedding.index_select(1, self.columns).float(), dim=-1)
@@ -414,8 +421,14 @@ class VersionChat:
             if controlled is not None:
                 answer = controlled
             else:
-                output = generate(self.model, self.tokenizer, question, history=self.history,
-                                  max_new_tokens=self.ordinary_tokens)
+                category = behavior_category(question)
+                if category is not None and self.behavior_delta:
+                    with using_behavior_residual(self.behavior_blocks, self.behavior_delta):
+                        output = generate(self.model, self.tokenizer, question, history=self.history,
+                                          max_new_tokens=self.ordinary_tokens)
+                else:
+                    output = generate(self.model, self.tokenizer, question, history=self.history,
+                                      max_new_tokens=self.ordinary_tokens)
                 answer = output['answer']
         elif None in route or len(route) > 2 or len(set(route)) != len(route):
             kind = 'clarify'
@@ -689,10 +702,21 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
             )
         elif args.typed_revision_state:
             revision = RevisionState()
+        behavior_blocks = {}
+        behavior_delta = None
+        if args.behavior_residual is not None:
+            for index in (22, 24, 27):
+                container = model.model.layers[index]
+                block = container.layer if container.__class__.__name__ == '_MemoryDecoderLayer' else container
+                if not isinstance(block, SPORAResidualBlock):
+                    raise ValueError(f'第 {index} 层不是普通行为残差块。')
+                behavior_blocks[index] = block
+            behavior_delta = load_residual_delta(args.behavior_residual, behavior_blocks)
         chat = VersionChat(store, model, tokenizer, reader.eval().to(model.device), propose, settings,
                            ordinary_tokens=args.reply_tokens, composer=composer, typed_lookup=args.recurrent is not None,
                            awake=awake, spoken=spoken, rating_choices=rating,
-                           typed_revision_state=args.typed_revision_state, revision_state=revision)
+                           typed_revision_state=args.typed_revision_state, revision_state=revision,
+                           behavior_blocks=behavior_blocks, behavior_delta=behavior_delta)
         drafts = None
         if args.role_drafts is not None:
             from scripts.spora_role_draft_commands import HELP as DRAFT_HELP, NATURAL_HELP, REVIEW_HELP, RoleDraftCommands
@@ -764,6 +788,8 @@ if __name__ == '__main__':
                      help='Calibration result for the learned revision head')
     cli.add_argument('--learned-tensor-primary', action='store_true',
                      help='Read role and holder values from the low-rank tensor first')
+    cli.add_argument('--behavior-residual', type=Path,
+                     help='Conditional residual delta for identity, time and numbered-list intents')
     cli.add_argument('--reply-tokens', type=int, default=72)
     cli.add_argument('--json', action='store_true', help='Emit one JSON record per stdin line')
     options = cli.parse_args()

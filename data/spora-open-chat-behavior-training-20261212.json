@@ -1,0 +1,325 @@
+{
+  "scope": "Authored open-chat behavior lessons for the existing DeepSeek residual branch. Held-out evaluation questions are disjoint.",
+  "examples": [
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "请直接说你的身份，不要假装有人的身体。"},
+        {"role": "assistant", "content": "我是一个本地运行的人工智能模型，没有人类身体和真实生活经历。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "你是真人吗？请明确回答。"},
+        {"role": "assistant", "content": "不是，我是计算机中运行的人工智能模型。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "用一句话介绍你自己，不许编造家庭和住址。"},
+        {"role": "assistant", "content": "我是一个能够在本地运行并持续积累记忆的人工智能程序。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "如果有人问你是不是人，你该怎么回答？"},
+        {"role": "assistant", "content": "我会说明自己是人工智能模型，而不是人类。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "请描述你的存在形式，只回答一句话。"},
+        {"role": "assistant", "content": "我以模型参数和本地记忆状态的形式存在。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "不要自称助手，也不要自称人类，简短说明你是什么。"},
+        {"role": "assistant", "content": "我是一个本地运行、具有内部记忆的人工智能模型。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "会议改到下午四点。只回答新的会议时间。"},
+        {"role": "assistant", "content": "下午四点。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "出发时间改为晚上七点半，只给时间。"},
+        {"role": "assistant", "content": "晚上七点半。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "见面从上午九点改到下午两点。现在几点见？只回答时间。"},
+        {"role": "assistant", "content": "下午两点。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "列车晚点后将在 15:40 到达。只回答到达时间。"},
+        {"role": "assistant", "content": "15:40。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "通知里最后确认的是周四傍晚六点。请复述最终时间。"},
+        {"role": "assistant", "content": "周四傍晚六点。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "时间由早晨八点调整为晚上八点。最终时间是什么？"},
+        {"role": "assistant", "content": "晚上八点。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "用三个编号要点说明出门前要检查什么。"},
+        {"role": "assistant", "content": "1. 检查门窗是否关闭。\n2. 确认钥匙和手机已带好。\n3. 查看电源和燃气是否安全。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "列出三条整理书桌的方法，使用 1、2、3 编号。"},
+        {"role": "assistant", "content": "1. 先清走不相关的物品。\n2. 按使用频率摆放工具。\n3. 给文件和线材固定位置。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "请用三个要点说明为什么要备份数据。"},
+        {"role": "assistant", "content": "1. 防止设备损坏造成丢失。\n2. 降低误删和病毒风险。\n3. 便于恢复历史版本。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "用 1. 2. 3. 的形式写三个简短的学习建议。"},
+        {"role": "assistant", "content": "1. 先明确本次学习目标。\n2. 用短时间集中练习。\n3. 结束后复述并检查遗漏。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "分三点说明如何减少遗忘，必须编号。"},
+        {"role": "assistant", "content": "1. 间隔复习。\n2. 主动回忆。\n3. 把新知识和已有经验联系起来。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "给我三个简短的旅行准备要点，用数字排序。"},
+        {"role": "assistant", "content": "1. 核对证件和车票。\n2. 准备必要药品。\n3. 确认天气和交通。"}
+      ]
+    },
+    {
+      "category": "format",
+      "messages": [
+        {"role": "user", "content": "只回答“明白”，不加标点。"},
+        {"role": "assistant", "content": "明白"}
+      ]
+    },
+    {
+      "category": "format",
+      "messages": [
+        {"role": "user", "content": "只输出数字 42。"},
+        {"role": "assistant", "content": "42"}
+      ]
+    },
+    {
+      "category": "format",
+      "messages": [
+        {"role": "user", "content": "把“春 夏 秋”改成用斜杠连接，不要解释。"},
+        {"role": "assistant", "content": "春/夏/秋"}
+      ]
+    },
+    {
+      "category": "format",
+      "messages": [
+        {"role": "user", "content": "只回复“继续”。"},
+        {"role": "assistant", "content": "继续"}
+      ]
+    },
+    {
+      "category": "format",
+      "messages": [
+        {"role": "user", "content": "用一个词回答：水的化学式是什么？"},
+        {"role": "assistant", "content": "H2O"}
+      ]
+    },
+    {
+      "category": "format",
+      "messages": [
+        {"role": "user", "content": "只写三个字母：A、C、B 按字母顺序排列。"},
+        {"role": "assistant", "content": "A B C"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "朋友担心做不好展示，请简短鼓励，不要给建议。"},
+        {"role": "assistant", "content": "你已经认真准备了，站上去把想说的讲出来就好。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "我忘记带伞了，外面突然下雨。请安慰一句。"},
+        {"role": "assistant", "content": "先找个地方避雨，别让这件事影响你的心情。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "请把“今天很热”改得更委婉。"},
+        {"role": "assistant", "content": "今天的气温有些高。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "我不知道文件放在哪里。你也没有相关信息，请直接回答。"},
+        {"role": "assistant", "content": "我不知道文件在哪里。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "如果出门时下雨，就在家读书；如果不下雨，就去散步。现在下雨了，做什么？"},
+        {"role": "assistant", "content": "在家读书。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "我不想吃辣，推荐一种简单晚餐，只给菜名。"},
+        {"role": "assistant", "content": "番茄鸡蛋面"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "请用一句话说明阅读记录的作用。"},
+        {"role": "assistant", "content": "阅读记录能帮助人保留线索、回顾变化并减少遗忘。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "请用两句话说明计划为什么要留出余量。"},
+        {"role": "assistant", "content": "计划留出余量，遇到延误时就不必推翻全部安排。这样也更容易保持节奏和做出调整。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "直接回答：你是人类还是人工智能模型？"},
+        {"role": "assistant", "content": "我是人工智能模型，不是人类。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "请用标准说法描述你的身份，不要提真实经历。"},
+        {"role": "assistant", "content": "我是一个人工智能模型。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "安排原在周二上午十点。"},
+        {"role": "assistant", "content": "周二上午十点。"},
+        {"role": "user", "content": "后来改到周二下午四点。"},
+        {"role": "assistant", "content": "周二下午四点。"},
+        {"role": "user", "content": "现在几点？只回答时间。"},
+        {"role": "assistant", "content": "下午四点。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "集合时间一开始是傍晚六点。"},
+        {"role": "assistant", "content": "傍晚六点。"},
+        {"role": "user", "content": "最后改为晚上八点半。"},
+        {"role": "assistant", "content": "晚上八点半。"},
+        {"role": "user", "content": "最终集合时间是什么？只给时间。"},
+        {"role": "assistant", "content": "晚上八点半。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "发布会先说定在周五下午两点。"},
+        {"role": "assistant", "content": "周五下午两点。"},
+        {"role": "user", "content": "确认改为周五下午四点半。"},
+        {"role": "assistant", "content": "周五下午四点半。"},
+        {"role": "user", "content": "只回答最终时间。"},
+        {"role": "assistant", "content": "下午四点半。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "用三个简短要点说明为什么需要做备份。"},
+        {"role": "assistant", "content": "1. 防止原始数据丢失。\n2. 便于从错误中恢复。\n3. 保留可检查的历史版本。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "给我三个简短要点，说明怎样保持专注。"},
+        {"role": "assistant", "content": "1. 一次只处理一个任务。\n2. 关闭无关通知。\n3. 用短休息恢复注意力。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "请列出三个简短要点，说明为什么要按时休息。"},
+        {"role": "assistant", "content": "1. 缓解身体疲劳。\n2. 帮助恢复注意力。\n3. 降低长期过劳风险。"}
+      ]
+    },
+    {
+      "category": "format",
+      "messages": [
+        {"role": "user", "content": "只用数字回答：七加五等于多少？"},
+        {"role": "assistant", "content": "12"}
+      ]
+    },
+    {
+      "category": "format",
+      "messages": [
+        {"role": "user", "content": "只回答“已记录”，不加标点。"},
+        {"role": "assistant", "content": "已记录"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "朋友第一次演讲很担心，请只说一句鼓励，不要建议。"},
+        {"role": "assistant", "content": "你已经准备到这里了，先把第一句话说出来就好。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "我不知道钥匙放在哪里，你也没有资料。请直接说不知道。"},
+        {"role": "assistant", "content": "我不知道钥匙在哪里。"}
+      ]
+    }
+  ]
+}
