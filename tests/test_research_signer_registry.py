@@ -5,13 +5,82 @@ from tempfile import TemporaryDirectory
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_spans import RevisionSpan
 from spora.research_revision_state import RevisionState
-from spora.research_signer_registry import SignerRegistry, verify_registry_manifest
+from spora.research_signer_registry import (
+    SignerRegistry, verify_registry_manifest, verify_registry_manifest_with_policy,
+)
+from spora.research_root_trust import create_root_policy, verify_root_policy
 from spora.research_source_receipt import (
-    create_ed25519_receipt, load_or_create_ed25519_keypair,
+    create_ed25519_receipt, load_or_create_ed25519_keypair, public_key_fingerprint,
 )
 
 
 class SignerRegistryTests(unittest.TestCase):
+    def test_threshold_root_policy_rotation_and_manifest_authorization(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            old_private_a, old_public_a = load_or_create_ed25519_keypair(
+                root / 'old-a-private.pem', root / 'old-a-public.pem',
+            )
+            old_private_b, old_public_b = load_or_create_ed25519_keypair(
+                root / 'old-b-private.pem', root / 'old-b-public.pem',
+            )
+            new_private_a, new_public_a = load_or_create_ed25519_keypair(
+                root / 'new-a-private.pem', root / 'new-a-public.pem',
+            )
+            new_private_b, new_public_b = load_or_create_ed25519_keypair(
+                root / 'new-b-private.pem', root / 'new-b-public.pem',
+            )
+            not_before = '2026-12-01T00:00:00+00:00'
+            expires = '2027-12-01T00:00:00+00:00'
+            at_utc = '2026-12-12T00:00:00+00:00'
+            previous = create_root_policy(
+                version=1,
+                public_keys={'old-a': old_public_a, 'old-b': old_public_b},
+                threshold=2,
+                signing_private_keys={'old-a': old_private_a, 'old-b': old_private_b},
+                not_before_utc=not_before,
+                expires_at_utc=expires,
+            )
+            trusted = {
+                public_key_fingerprint(old_public_a),
+                public_key_fingerprint(old_public_b),
+            }
+            self.assertTrue(verify_root_policy(
+                previous, trusted_fingerprints=trusted, at_utc=at_utc,
+            ))
+            current = create_root_policy(
+                version=2,
+                public_keys={'new-a': new_public_a, 'new-b': new_public_b},
+                threshold=2,
+                signing_private_keys={
+                    'old-a': old_private_a, 'old-b': old_private_b,
+                    'new-a': new_private_a, 'new-b': new_private_b,
+                },
+                previous_policy=previous,
+                not_before_utc=not_before,
+                expires_at_utc=expires,
+            )
+            self.assertTrue(verify_root_policy(
+                current,
+                trusted_fingerprints=trusted,
+                previous_policy=previous,
+                at_utc=at_utc,
+            ))
+
+            registry = SignerRegistry(root / 'signers.json')
+            registry.register('tool-a', new_public_a, source_kinds={'tool_receipt'})
+            manifest = registry.export_manifest(
+                root_private_key=new_private_a, root_signer_id='new-a',
+            )
+            verified = verify_registry_manifest_with_policy(
+                manifest,
+                root_policy=current,
+                trusted_fingerprints=trusted,
+                previous_policy=previous,
+                at_utc=at_utc,
+            )
+            self.assertIn('tool-a', verified['signers'])
+
     def test_signed_registry_manifest_round_trip_and_tamper_rejection(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

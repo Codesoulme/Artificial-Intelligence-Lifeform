@@ -91,6 +91,27 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 
 这样可以先在小机器上生成和签署注册表，再安全复制到其他机器安装。
 
+### 阈值根策略链
+
+离线根密钥集合本身由版本化根策略管理。策略包含：
+
+- 单调递增版本
+- 当前阈值
+- 当前根公钥集合
+- 上一版策略 SHA-256
+- 生效与失效 UTC 时间
+- 各根密钥签名
+
+首次信任必须由外部配置的根公钥指纹集合确定。后续版本必须同时满足：
+
+- 旧根策略阈值签名。
+- 新根策略阈值签名。
+- 版本严格增加。
+- 前序策略哈希匹配。
+- 当前时间位于有效期内。
+
+注册表清单中的签名根公钥还必须属于当前根策略授权集合。
+
 实现见 [修订状态](../spora/research_revision_state.py)、[事件结构](../spora/research_revision_events.py) 与 [学习式控制器](../spora/research_learned_revision_state.py)。
 
 ## 双时间与身份
@@ -132,10 +153,17 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 | 签名注册表清单安装 | 通过 |
 | 错误根密钥拒绝 | 通过 |
 | 注册表清单篡改拒绝 | 通过 |
+| 初始根策略指纹信任 | 通过 |
+| 根阈值签名不足拒绝 | 通过 |
+| 旧根到新根轮换通过 | 通过 |
+| 根策略篡改拒绝 | 通过 |
+| 注册表由根策略授权 | 通过 |
 
 结果见 [来源权限结果](D:/SPORA/runs/research/spora-source-permission-v3/result.json)。
 
 注册表专项结果见 [签名者注册表结果](D:/SPORA/runs/research/spora-signer-registry-v2/result.json)。
+
+根策略专项结果见 [根策略结果](D:/SPORA/runs/research/spora-root-policy-v1/result.json)。
 
 ## 本地入口烟测
 
@@ -157,20 +185,20 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 | 聊天回归 | 21/21 自然结束，9/9 明确约束 |
 | 双档案运行中 | 6/6 |
 | 双档案重启恢复 | 6/6 |
-| 单元测试 | 78/78 |
+| 单元测试 | 79/79 |
 
 结果见 [状态合并结果](D:/SPORA/runs/research/spora-learned-state-tensor-suite-v11/result.json)、[聊天结果](D:/SPORA/runs/research/spora-chat-regression-tensor-primary-v8/result.json) 与 [双档案结果](D:/SPORA/runs/research/spora-revision-profile-isolation-v7/result.json)。
 
 ## 边界
 
-- 离线根公钥仍需通过外部可信渠道配置，系统尚未实现根密钥轮换和阈值签名。
+- 初始根公钥指纹仍需通过外部可信渠道配置；跨组织信任声明尚未实现。
 - 工具回执尚未接入真实工具体，目前只有写入 API 和持久化语义。
 - 会话号是进程启动时生成的本地标识，不是认证身份。
 - 候选确认只覆盖角色负责人和物品持有人。
 
 ## 下一步
 
-1. 为离线根密钥增加版本、轮换、吊销和可选阈值签名。
+1. 增加跨组织根信任声明和策略分发签名。
 2. 为来源配置更细的最小权限范围，例如只允许候选、只允许只读或允许直接写入。
 3. 接入真实文档和网页导入适配器，确保所有外部内容走候选队列。
 4. 将全局锁细分为字段或主题级锁，降低并发阻塞。

@@ -13,6 +13,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
 from .research_file_lock import exclusive_file_lock
+from .research_root_trust import resolve_root_key, verify_root_policy
 from .research_source_receipt import (
     canonical_payload, public_key_fingerprint, verify_receipt,
 )
@@ -96,6 +97,21 @@ def verify_registry_manifest(manifest, *, root_public_key):
     if len(registry['signers']) != payload['registry_signer_count']:
         raise ValueError('Registry manifest signer count does not match')
     return registry
+
+
+def verify_registry_manifest_with_policy(manifest, *, root_policy, trusted_fingerprints=None,
+                                         previous_policy=None, at_utc=None):
+    verify_root_policy(
+        root_policy,
+        trusted_fingerprints=trusted_fingerprints,
+        previous_policy=previous_policy,
+        at_utc=at_utc,
+    )
+    fingerprint = manifest.get('root_public_key_sha256')
+    if not isinstance(fingerprint, str):
+        raise ValueError('Registry manifest root fingerprint is missing')
+    _, public_key = resolve_root_key(root_policy, fingerprint=fingerprint)
+    return verify_registry_manifest(manifest, root_public_key=public_key)
 
 
 class SignerRegistry:
