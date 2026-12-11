@@ -218,7 +218,7 @@ class RevisionState:
             resolved += 1
         return resolved
 
-    def queue_proposals(self, text, spans, *, source_kind):
+    def queue_proposals(self, text, spans, *, source_kind, source_receipt=None):
         if source_kind in TRUSTED_WRITE_SOURCES:
             raise ValueError('Trusted sources should apply memory directly')
         if source_kind not in SOURCE_LABELS:
@@ -251,6 +251,7 @@ class RevisionState:
                     'recorded_at_utc': datetime.now(timezone.utc).isoformat(),
                     'session_id': self.session_id,
                     'source_text_sha256': source_digest(text),
+                    'source_receipt': dict(source_receipt) if source_receipt else None,
                 }
                 proposals.append(proposal)
                 self.pending.append(proposal)

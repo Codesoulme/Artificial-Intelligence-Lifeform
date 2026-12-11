@@ -8,6 +8,7 @@ from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_projection import build_projection, load_projection, save_projection
 from spora.research_revision_spans import RevisionSpan
 from spora.research_revision_state import RevisionState
+from spora.research_source_receipt import create_receipt, load_or_create_receipt_key, verify_receipt
 
 
 class CharacterTokenizer:
@@ -70,6 +71,10 @@ class RevisionProjectionTests(unittest.TestCase):
             holder_focus='丁',
         )
         with TemporaryDirectory() as directory:
+            key_path = Path(directory) / 'receipt.key'
+            first_key = load_or_create_receipt_key(key_path)
+            self.assertEqual(first_key, load_or_create_receipt_key(key_path))
+            self.assertEqual(len(first_key), 32)
             learned = LearnedRevisionState(
                 state, None, None, None, embedding=embedding, tokenizer=tokenizer,
                 association_path=Path(directory) / 'associations.pt', tensor_primary=True,
@@ -320,6 +325,35 @@ class RevisionProjectionTests(unittest.TestCase):
             self.assertEqual(restored.answer('苏瑶现在负责什么？'), '苏瑶签到。')
             self.assertEqual(restored.state.events[-1]['source_kind'], 'user_confirmation')
             self.assertEqual(restored.state.events[-1]['session_id'], 'session-restart')
+
+    def test_tool_receipt_must_match_content_and_source(self):
+        key = b'k' * 32
+        text = '苏瑶负责签到。'
+        receipt = create_receipt(text, source_kind='tool_receipt', key=key)
+        self.assertTrue(verify_receipt(
+            receipt, text, key=key, expected_source_kind='tool_receipt',
+        ))
+        self.assertFalse(verify_receipt(
+            receipt, text + '篡改', key=key, expected_source_kind='tool_receipt',
+        ))
+
+        with TemporaryDirectory() as directory:
+            learned = LearnedRevisionState(
+                RevisionState(), None, None, None,
+                state_path=Path(directory) / 'state.json', head_sha256='a' * 64,
+            )
+            learned.observe_source(text, [
+                RevisionSpan('person', 0, 2),
+                RevisionSpan('trigger', 2, 4),
+                RevisionSpan('task', 4, 6),
+            ], source_kind='tool_receipt', receipt=receipt, receipt_key=key)
+            self.assertEqual(learned.state.pending[0]['source_receipt']['receipt_id'], receipt['receipt_id'])
+            with self.assertRaises(ValueError):
+                learned.observe_source(text, [
+                    RevisionSpan('person', 0, 2),
+                    RevisionSpan('trigger', 2, 4),
+                    RevisionSpan('task', 4, 6),
+                ], source_kind='tool_receipt', receipt=receipt, receipt_key=b'x' * 32)
 
 
 if __name__ == '__main__':

@@ -9,6 +9,7 @@ from time import perf_counter
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_spans import RevisionSpan
 from spora.research_revision_state import RevisionState
+from spora.research_source_receipt import create_receipt
 
 
 ROLE_SPANS = (
@@ -49,6 +50,23 @@ def main(args):
     restored.answer('占位')
     rejected = restored.answer('苏瑶现在负责什么？')
     event = restored.state.events[-1]
+    key = b'k' * 32
+    tool_text = '顾安负责核对。'
+    receipt = create_receipt(tool_text, source_kind='tool_receipt', key=key)
+    pending_count = len(restored.state.pending)
+    tampered_rejected = False
+    try:
+        restored.observe_source(
+            tool_text, ROLE_SPANS, source_kind='tool_receipt',
+            receipt=receipt, receipt_key=b'x' * 32,
+        )
+    except ValueError:
+        tampered_rejected = len(restored.state.pending) == pending_count
+    restored.observe_source(
+        tool_text, ROLE_SPANS, source_kind='tool_receipt',
+        receipt=receipt, receipt_key=key,
+    )
+    receipt_candidate = restored.state.pending[-1]
     checks = {
         'untrusted_did_not_overwrite': before == '赵晴签到。',
         'pending_before_restart': '第1条' in pending_before,
@@ -60,6 +78,8 @@ def main(args):
         'process_id_recorded': event['process_id'] > 0,
         'utc_time_recorded': datetime.fromisoformat(event['recorded_at_utc']).utcoffset().total_seconds() == 0,
         'decision_recorded': restored.state.decisions[-1]['status'] == 'rejected',
+        'tampered_receipt_rejected': tampered_rejected,
+        'tool_receipt_queued': receipt_candidate['source_receipt']['receipt_id'] == receipt['receipt_id'],
     }
     report = {
         'checks': checks,

@@ -24,6 +24,8 @@
 - 网页内容
 - 模型推断
 
+其中工具回执必须附带有效完整性回执；没有回执或校验失败时直接拒绝。
+
 ## 候选记忆流程
 
 1. 不可信来源产生角色或物品变更建议。
@@ -32,6 +34,21 @@
 4. 查询“有哪些待确认记忆”可列出候选。
 5. “确认第 N 条候选记忆”把建议写入当前状态并记录确认事件。
 6. “拒绝第 N 条候选记忆”只记录决策，不改变当前记忆。
+
+### 工具回执完整性
+
+来源回执包含：
+
+- 格式版本
+- 来源类型
+- 内容 SHA-256
+- 唯一回执 ID
+- UTC 签发时间
+- HMAC-SHA256 签名
+
+系统使用本地 32 字节密钥验证内容、来源类型和签名。内容被修改、来源被伪标、密钥不匹配或缺少回执都会拒绝写入候选队列。
+
+实现见 [来源回执](../spora/research_source_receipt.py)。
 
 实现见 [修订状态](../spora/research_revision_state.py)、[事件结构](../spora/research_revision_events.py) 与 [学习式控制器](../spora/research_learned_revision_state.py)。
 
@@ -62,8 +79,10 @@
 | 进程号记录 | 通过 |
 | UTC 时间记录 | 通过 |
 | 拒绝决策持久化 | 通过 |
+| 内容篡改回执拒绝 | 通过 |
+| 工具有效回执进入候选 | 通过 |
 
-结果见 [来源权限结果](D:/SPORA/runs/research/spora-source-permission-v1/result.json)。
+结果见 [来源权限结果](D:/SPORA/runs/research/spora-source-permission-v2/result.json)。
 
 ## 本地入口烟测
 
@@ -85,20 +104,20 @@
 | 聊天回归 | 21/21 自然结束，9/9 明确约束 |
 | 双档案运行中 | 6/6 |
 | 双档案重启恢复 | 6/6 |
-| 单元测试 | 73/73 |
+| 单元测试 | 74/74 |
 
 结果见 [状态合并结果](D:/SPORA/runs/research/spora-learned-state-tensor-suite-v11/result.json)、[聊天结果](D:/SPORA/runs/research/spora-chat-regression-tensor-primary-v8/result.json) 与 [双档案结果](D:/SPORA/runs/research/spora-revision-profile-isolation-v7/result.json)。
 
 ## 边界
 
-- 当前来源门控是本地类型策略，不是密码学签名或 Merkle 回执。
+- 当前工具回执使用本地 HMAC，能检测篡改，但不是跨机器公钥签名。
 - 工具回执尚未接入真实工具体，目前只有写入 API 和持久化语义。
 - 会话号是进程启动时生成的本地标识，不是认证身份。
 - 候选确认只覆盖角色负责人和物品持有人。
 
 ## 下一步
 
-1. 为工具回执增加内容哈希和可选签名。
+1. 将本地 HMAC 回执升级为 Ed25519 公钥签名。
 2. 为来源配置最小权限范围，例如只允许候选、只允许只读或允许直接写入。
 3. 接入真实文档和网页导入适配器，确保所有外部内容走候选队列。
 4. 将全局锁细分为字段或主题级锁，降低并发阻塞。

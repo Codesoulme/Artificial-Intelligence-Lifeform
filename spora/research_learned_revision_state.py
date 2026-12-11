@@ -18,6 +18,7 @@ from spora.research_revision_projection import (
 )
 from spora.research_file_lock import exclusive_file_lock
 from spora.research_revision_persistence import load_revision_state, save_revision_state
+from spora.research_source_receipt import verify_receipt
 from spora.research_revision_state import RevisionState, TRUSTED_WRITE_SOURCES
 from spora.language_training import atomic_save
 
@@ -208,10 +209,22 @@ class LearnedRevisionState:
                  for kind, candidate in selected]
         self._apply_spans(text, spans)
 
-    def observe_source(self, text, spans, *, source_kind):
+    def observe_source(self, text, spans, *, source_kind, receipt=None, receipt_key=None):
         if source_kind not in TRUSTED_WRITE_SOURCES:
+            if receipt is not None and (
+                    receipt_key is None
+                    or not verify_receipt(
+                        receipt, text, key=receipt_key,
+                        expected_source_kind=source_kind,
+                    )):
+                raise ValueError('Source receipt is invalid or belongs to different content')
+            if source_kind == 'tool_receipt' and receipt is None:
+                raise ValueError('Tool receipt source requires an integrity receipt')
             with self._write_lock():
-                proposals = self.state.queue_proposals(text, spans, source_kind=source_kind)
+                proposals = self.state.queue_proposals(
+                    text, spans, source_kind=source_kind,
+                    source_receipt=receipt,
+                )
                 if proposals:
                     self._save()
                     self.notice = '已保存为待确认记忆。'
