@@ -1,18 +1,25 @@
 """Trusted Ed25519 signer registry for source receipts."""
 
+import base64
+import binascii
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
 
+from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
 from .research_file_lock import exclusive_file_lock
-from .research_source_receipt import public_key_fingerprint, verify_receipt
+from .research_source_receipt import (
+    canonical_payload, public_key_fingerprint, verify_receipt,
+)
 
 
 FORMAT = 'spora-signer-registry-v1'
+MANIFEST_FORMAT = 'spora-signer-registry-manifest-v1'
 SOURCE_KINDS = {'tool_receipt', 'document', 'web', 'model_inference'}
 
 
@@ -25,6 +32,70 @@ def parse_utc(value):
     if parsed.tzinfo is None:
         raise ValueError('Registry timestamps require timezone information')
     return parsed.astimezone(timezone.utc)
+
+
+def create_registry_manifest(registry_payload, *, root_private_key, root_signer_id):
+    if not isinstance(root_private_key, Ed25519PrivateKey):
+        raise ValueError('Registry manifest requires an Ed25519 private key')
+    if not isinstance(root_signer_id, str) or not root_signer_id.strip():
+        raise ValueError('Registry root signer id is required')
+    if registry_payload.get('format') != FORMAT or not isinstance(registry_payload.get('signers'), dict):
+        raise ValueError('Invalid registry payload')
+    registry_bytes = canonical_payload(registry_payload)
+    payload = {
+        'format': MANIFEST_FORMAT,
+        'root_signer_id': root_signer_id,
+        'root_public_key_sha256': public_key_fingerprint(root_private_key.public_key()),
+        'registry_sha256': hashlib.sha256(registry_bytes).hexdigest(),
+        'registry_signer_count': len(registry_payload['signers']),
+        'issued_at_utc': utc_now(),
+        'registry_json': base64.urlsafe_b64encode(registry_bytes).decode('ascii'),
+    }
+    signature = root_private_key.sign(canonical_payload(payload))
+    return {
+        **payload,
+        'signature': base64.urlsafe_b64encode(signature).decode('ascii'),
+    }
+
+
+def verify_registry_manifest(manifest, *, root_public_key):
+    if not isinstance(manifest, dict) or manifest.get('format') != MANIFEST_FORMAT:
+        raise ValueError('Invalid registry manifest format')
+    if not isinstance(root_public_key, Ed25519PublicKey):
+        raise ValueError('Registry manifest requires an Ed25519 public key')
+    required = {
+        'format', 'root_signer_id', 'root_public_key_sha256',
+        'registry_sha256', 'registry_signer_count', 'issued_at_utc',
+        'registry_json', 'signature',
+    }
+    if not required <= set(manifest):
+        raise ValueError('Registry manifest is missing required fields')
+    payload = {
+        key: manifest[key] for key in (
+            'format', 'root_signer_id', 'root_public_key_sha256',
+            'registry_sha256', 'registry_signer_count', 'issued_at_utc',
+            'registry_json',
+        )
+    }
+    if payload['root_public_key_sha256'] != public_key_fingerprint(root_public_key):
+        raise ValueError('Registry manifest root key does not match')
+    try:
+        signature = base64.urlsafe_b64decode(manifest['signature'].encode('ascii'))
+        root_public_key.verify(signature, canonical_payload(payload))
+    except (KeyError, InvalidSignature, ValueError, UnicodeError, binascii.Error) as error:
+        raise ValueError('Registry manifest signature is invalid') from error
+    try:
+        registry_bytes = base64.urlsafe_b64decode(payload['registry_json'].encode('ascii'))
+    except (ValueError, UnicodeError, binascii.Error) as error:
+        raise ValueError('Registry manifest payload is invalid') from error
+    if hashlib.sha256(registry_bytes).hexdigest() != payload['registry_sha256']:
+        raise ValueError('Registry manifest content hash does not match')
+    registry = json.loads(registry_bytes.decode('utf-8'))
+    if registry.get('format') != FORMAT or not isinstance(registry.get('signers'), dict):
+        raise ValueError('Registry manifest contains an invalid registry')
+    if len(registry['signers']) != payload['registry_signer_count']:
+        raise ValueError('Registry manifest signer count does not match')
+    return registry
 
 
 class SignerRegistry:
@@ -56,6 +127,19 @@ class SignerRegistry:
             encoding='utf-8',
         )
         os.replace(temporary, self.path)
+
+    def export_manifest(self, *, root_private_key, root_signer_id):
+        return create_registry_manifest(
+            self.load(),
+            root_private_key=root_private_key,
+            root_signer_id=root_signer_id,
+        )
+
+    def install_manifest(self, manifest, *, root_public_key):
+        registry = verify_registry_manifest(manifest, root_public_key=root_public_key)
+        with exclusive_file_lock(self.lock_path):
+            self.save(registry)
+        return registry
 
     def register(self, signer_id, public_key, *, source_kinds, valid_from_utc=None):
         if not isinstance(signer_id, str) or not signer_id.strip():

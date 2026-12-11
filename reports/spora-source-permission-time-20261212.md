@@ -8,6 +8,7 @@
 - provenance-gated memory 研究表明，仅显示来源标签不足，标签必须由运行时强制执行。[Ask, Forget, Repair](https://arxiv.org/abs/2611.36401)
 - 提示注入与记忆投毒研究显示，记忆写过滤和来源追踪能把投毒成功率从 94% 降到 11%。[Prompt Injection as a Systemic Vulnerability](https://arxiv.org/abs/2612.04847)
 - EPA 的来源门控记忆和回执代理进一步说明，工具输出、网页和模型叙述不能自动获得与可信回执相同的写权限。[Epistemic Guard](https://arxiv.org/abs/2611.27095)
+- TUF 规范展示了使用离线根密钥签署元数据、再由客户端按固定信任根验证更新链的方式。[TUF Specification](https://theupdateframework.github.io/specification/latest/)
 
 ## 来源等级
 
@@ -69,6 +70,27 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 
 实现见 [签名者注册表](../spora/research_signer_registry.py)。
 
+### 注册表签名清单
+
+离线根 Ed25519 密钥对注册表清单签名。清单包含：
+
+- 根签名者 ID
+- 根公钥 SHA-256 指纹
+- 注册表内容 SHA-256
+- 注册表签名者数量
+- UTC 签发时间
+- Base64 注册表原文
+- Ed25519 根签名
+
+安装端只接受满足以下条件的注册表：
+
+- 清单由预先配置的根公钥验证通过。
+- 清单中的根公钥指纹匹配。
+- 注册表原文哈希与清单一致。
+- 注册表格式和签名者数量一致。
+
+这样可以先在小机器上生成和签署注册表，再安全复制到其他机器安装。
+
 实现见 [修订状态](../spora/research_revision_state.py)、[事件结构](../spora/research_revision_events.py) 与 [学习式控制器](../spora/research_learned_revision_state.py)。
 
 ## 双时间与身份
@@ -107,10 +129,13 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 | 轮换后新密钥通过 | 通过 |
 | 吊销后密钥拒绝 | 通过 |
 | 注册表候选写入 | 通过 |
+| 签名注册表清单安装 | 通过 |
+| 错误根密钥拒绝 | 通过 |
+| 注册表清单篡改拒绝 | 通过 |
 
 结果见 [来源权限结果](D:/SPORA/runs/research/spora-source-permission-v3/result.json)。
 
-注册表专项结果见 [签名者注册表结果](D:/SPORA/runs/research/spora-signer-registry-v1/result.json)。
+注册表专项结果见 [签名者注册表结果](D:/SPORA/runs/research/spora-signer-registry-v2/result.json)。
 
 ## 本地入口烟测
 
@@ -132,20 +157,20 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 | 聊天回归 | 21/21 自然结束，9/9 明确约束 |
 | 双档案运行中 | 6/6 |
 | 双档案重启恢复 | 6/6 |
-| 单元测试 | 77/77 |
+| 单元测试 | 78/78 |
 
 结果见 [状态合并结果](D:/SPORA/runs/research/spora-learned-state-tensor-suite-v11/result.json)、[聊天结果](D:/SPORA/runs/research/spora-chat-regression-tensor-primary-v8/result.json) 与 [双档案结果](D:/SPORA/runs/research/spora-revision-profile-isolation-v7/result.json)。
 
 ## 边界
 
-- 注册表是本地可信根，尚未通过签名清单、TUF 或组织策略分发到多台机器。
+- 离线根公钥仍需通过外部可信渠道配置，系统尚未实现根密钥轮换和阈值签名。
 - 工具回执尚未接入真实工具体，目前只有写入 API 和持久化语义。
 - 会话号是进程启动时生成的本地标识，不是认证身份。
 - 候选确认只覆盖角色负责人和物品持有人。
 
 ## 下一步
 
-1. 为注册表增加签名清单或 TUF 风格的离线根信任。
+1. 为离线根密钥增加版本、轮换、吊销和可选阈值签名。
 2. 为来源配置更细的最小权限范围，例如只允许候选、只允许只读或允许直接写入。
 3. 接入真实文档和网页导入适配器，确保所有外部内容走候选队列。
 4. 将全局锁细分为字段或主题级锁，降低并发阻塞。

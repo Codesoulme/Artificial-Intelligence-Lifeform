@@ -65,6 +65,36 @@ def main(args):
         len(learned.state.pending) == 1
         and learned.state.pending[0]['source_receipt']['signer_id'] == 'tool-a'
     )
+    root_private, root_public = load_or_create_ed25519_keypair(
+        args.output / 'root-private.pem', args.output / 'root-public.pem',
+    )
+    _, wrong_root_public = load_or_create_ed25519_keypair(
+        args.output / 'wrong-root-private.pem', args.output / 'wrong-root-public.pem',
+    )
+    manifest = registry.export_manifest(
+        root_private_key=root_private, root_signer_id='offline-root',
+    )
+    installed = SignerRegistry(args.output / 'installed-signers.json')
+    installed.install_manifest(manifest, root_public_key=root_public)
+    manifest_installed = installed.verify(
+        second_receipt, text, expected_source_kind='tool_receipt',
+    )
+    wrong_root_rejected = False
+    try:
+        SignerRegistry(args.output / 'wrong-root-signers.json').install_manifest(
+            manifest, root_public_key=wrong_root_public,
+        )
+    except ValueError:
+        wrong_root_rejected = True
+    tampered_manifest = dict(manifest)
+    tampered_manifest['registry_signer_count'] += 1
+    tampered_manifest_rejected = False
+    try:
+        SignerRegistry(args.output / 'tampered-signers.json').install_manifest(
+            tampered_manifest, root_public_key=root_public,
+        )
+    except ValueError:
+        tampered_manifest_rejected = True
     registry.revoke('tool-a', reason='audit')
     revoked_rejected = not registry.verify(
         second_receipt, text, expected_source_kind='tool_receipt',
@@ -76,6 +106,9 @@ def main(args):
         'rotated_old_key_rejected': old_rejected,
         'rotated_new_key_valid': second_valid,
         'candidate_queued_from_registry': candidate_queued,
+        'manifest_installed': manifest_installed,
+        'wrong_root_rejected': wrong_root_rejected,
+        'tampered_manifest_rejected': tampered_manifest_rejected,
         'revoked_key_rejected': revoked_rejected,
         'history_preserved': [entry['status'] for entry in entries] == ['retired', 'revoked'],
     }

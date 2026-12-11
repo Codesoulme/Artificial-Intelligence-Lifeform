@@ -45,6 +45,10 @@ def _canonical(payload):
     return json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
 
 
+def canonical_payload(payload):
+    return _canonical(payload)
+
+
 def public_key_fingerprint(public_key):
     encoded = public_key.public_bytes(
         encoding=serialization.Encoding.Raw,
