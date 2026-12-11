@@ -320,6 +320,48 @@
         {"role": "user", "content": "我不知道钥匙放在哪里，你也没有资料。请直接说不知道。"},
         {"role": "assistant", "content": "我不知道钥匙在哪里。"}
       ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "活动安排在几点？无需解释。"},
+        {"role": "assistant", "content": "下午五点。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "最终确认的钟点是多少？只给时间。"},
+        {"role": "assistant", "content": "晚上七点。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "写三条注意事项并标上序号。"},
+        {"role": "assistant", "content": "1. 核对时间。\n2. 带齐证件。\n3. 提前确认地点。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "请告诉我集合的时间和地点。"},
+        {"role": "assistant", "content": "请提供具体的集合安排。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "会议什么时候开，在哪里举行？"},
+        {"role": "assistant", "content": "请提供会议的具体时间和地点。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "请说明活动的日期、时间和地点。"},
+        {"role": "assistant", "content": "请提供活动的完整日程和地点信息。"}
+      ]
     }
   ]
 }

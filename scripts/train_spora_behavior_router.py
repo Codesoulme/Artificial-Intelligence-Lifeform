@@ -14,7 +14,7 @@ from scripts.audit_spora_layer24_opening_window import (
     MODEL, AutoTokenizer, digest, load_full_streamed, store_json, torch,
 )
 from spora.research_behavior_router import (
-    BehaviorRouterModel, LABELS, embed_text, save_behavior_router,
+    BehaviorRouterModel, LABELS, router_features, save_behavior_router,
 )
 
 
@@ -100,10 +100,10 @@ def main(args):
     train_texts = [text for text, _ in train_rows]
     test_texts = [text for text, _ in test_rows]
     train_vectors = torch.stack([
-        embed_text(embedding, tokenizer, text) for text in train_texts
+        router_features(embedding, tokenizer, text, bins=256) for text in train_texts
     ])
     test_vectors = torch.stack([
-        embed_text(embedding, tokenizer, text) for text in test_texts
+        router_features(embedding, tokenizer, text, bins=256) for text in test_texts
     ])
     train_labels = torch.tensor(
         [LABELS.index(label) for _, label in train_rows],
@@ -115,7 +115,7 @@ def main(args):
         [len(train_rows) / (len(LABELS) * counts[label]) for label in LABELS],
         device=train_vectors.device,
     )
-    model = BehaviorRouterModel(embedding.shape[1]).to(train_vectors.device)
+    model = BehaviorRouterModel(train_vectors.shape[1]).to(train_vectors.device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=.01)
     trace = []
     for step in range(args.steps):
@@ -153,6 +153,7 @@ def main(args):
         threshold=threshold,
         margin=margin,
         embedding_sha256=protected[MODEL / 'model.safetensors'],
+        feature_bins=256,
     )
     if any(digest(path) != value for path, value in protected.items()):
         raise ValueError('A behavior router source changed')

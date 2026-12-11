@@ -38,9 +38,7 @@ def behavior_category(question):
 
 def routed_behavior_category(question, router, embedding, tokenizer):
     if router is not None:
-        category = router.route(embedding, tokenizer, question)
-        if category is not None:
-            return category
+        return router.route(embedding, tokenizer, question)
     return behavior_category(question)
 
 

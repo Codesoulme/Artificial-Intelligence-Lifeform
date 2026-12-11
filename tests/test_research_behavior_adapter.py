@@ -34,8 +34,11 @@ class BehaviorAdapterTests(unittest.TestCase):
             routed_behavior_category('普通问题', Router('identity'), None, None),
             'identity',
         )
-        self.assertEqual(
+        self.assertIsNone(
             routed_behavior_category('请用三个要点说明。', Router(None), None, None),
+        )
+        self.assertEqual(
+            routed_behavior_category('请用三个要点说明。', None, None, None),
             'numbered_list',
         )
 

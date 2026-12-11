@@ -35,7 +35,7 @@ class BehaviorRouterTests(unittest.TestCase):
             path = Path(directory) / 'router.pt'
             save_behavior_router(
                 path, model, threshold=.5, margin=.2,
-                embedding_sha256='a' * 64,
+                embedding_sha256='a' * 64, feature_bins=0,
             )
             restored = BehaviorRouter.load(path)
             self.assertEqual(restored.route(embedding, tokenizer, '你'), 'identity')

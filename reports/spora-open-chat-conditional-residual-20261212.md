@@ -66,21 +66,21 @@
 条件残差最初由高精度规则路由。随后训练了一个冻结词嵌入路由器：
 
 - 使用聊天模型输入词嵌入的均值表示问题。
+- 拼接 256 维字符 1 至 3-gram 哈希特征，补足“几点”“三条”“编号”等词法信息。
 - 四分类为 general、identity、time_surface、numbered_list。
-- 只训练一个 `1536 x 4` 的线性路由层，不修改语言模型。
-- 路由器训练集 137 条，含行为正例和旧修订对话负例。
+- 训练一个 `1792 x 4` 的线性路由层，不修改语言模型。
+- 路由器训练集 143 条，含行为正例和旧修订对话负例。
 - 独立路由测试集 30 条，不进入训练。
-- 原始学习路由器测试为 28/30。
-- 两个漏判通过高精度词法兜底补齐，最终路由测试 30/30。
+- 纯学习路由器测试为 **30/30**。
 
-路由决策采用“学习路由器优先，词法先验仅兜底”。这与原型路由和模块化适配器的研究一致：CaLLM 使用输入嵌入选择适配器，MoA 使用稀疏专家隔离任务能力。[CaLLM](https://arxiv.org/abs/2610.36994) [MoA](https://arxiv.org/abs/2506.05928)
+路由决策不再依赖词法兜底。这与原型路由和模块化适配器的研究一致：CaLLM 使用输入嵌入选择适配器，MoA 使用稀疏专家隔离任务能力。[CaLLM](https://arxiv.org/abs/2610.36994) [MoA](https://arxiv.org/abs/2506.05928)
 
 实现见 [行为路由器](../spora/research_behavior_router.py) 与 [路由器训练脚本](../scripts/train_spora_behavior_router.py)。
 
 已提交的轻量工件：
 
 - [行为残差 delta](../artifacts/spora-open-chat-behavior-residual-v3.pt)
-- [行为路由器](../artifacts/spora-behavior-router-v3.pt)
+- [行为路由器](../artifacts/spora-behavior-router-v5.pt)
 
 ### 结果
 
@@ -107,9 +107,9 @@
 
 - [条件行为新留出集](D:/SPORA/runs/research/spora-open-chat-v5/result.json)
 - [条件行为旧回归](D:/SPORA/runs/research/spora-chat-regression-open-v3/result.json)
-- [学习路由新留出集](D:/SPORA/runs/research/spora-open-chat-v6/result.json)
-- [学习路由旧回归](D:/SPORA/runs/research/spora-chat-regression-open-v4/result.json)
-- [路由独立审计](D:/SPORA/runs/research/spora-behavior-router-audit-v2/result.json)
+- [学习路由新留出集](D:/SPORA/runs/research/spora-open-chat-v7/result.json)
+- [学习路由旧回归](D:/SPORA/runs/research/spora-chat-regression-open-v5/result.json)
+- [路由独立审计](D:/SPORA/runs/research/spora-behavior-router-audit-v5/result.json)
 - [全局行为失败对照](D:/SPORA/runs/research/spora-chat-regression-open-v2/result.json)
 
 ## 训练成本
@@ -124,22 +124,22 @@
 | 训练时间 | 约 143 秒 |
 | CUDA 峰值 | 约 3.51 GiB |
 | 残差 delta | 592,072 字节 |
-| 行为路由器 | 26,264 字节 |
-| 路由器训练样本 | 137 |
-| 路由器独立测试 | 28/30，加兜底后 30/30 |
+| 行为路由器 | 30,424 字节 |
+| 路由器训练样本 | 143 |
+| 路由器独立测试 | 30/30 |
 
 训练只更新第 22、24、27 层现有低秩残差，冻结底层权重和个体记忆。
 
 ## 边界
 
-- 学习路由器已经承担主要路由，但高精度词法仍作为两个边界样本的兜底。
+- 当前评测中的纯学习路由器已达到 30/30，但仍需更多未见表达验证。
 - 条件 delta 只覆盖身份、纯时间和编号列表。
 - 同一长对话中前面的无关历史仍可能污染后续回答。
 - 这不代表通用中文自由聊天已经完成，只表示三类明确行为可在不伤旧回归的情况下修复。
 
 ## 下一步
 
-1. 去掉词法兜底，增加路由器训练样本并验证纯学习路由。
+1. 扩大路由器留出集，验证纯学习路由在更多同义表达上的泛化。
 2. 将身份、时间、列表、普通聊天拆成独立 delta，减少一个 delta 内部的相互干扰。
 3. 增加长对话历史隔离和多主题切换测试。
 4. 继续把条件残差扩展到澄清、否定和拒绝编造等通用行为。
