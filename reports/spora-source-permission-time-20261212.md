@@ -149,6 +149,32 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 当前角色状态保持为空
 ```
 
+## 本地工具结果代理
+
+新增工具结果代理：
+
+- 以参数数组执行本地命令，不经过 shell 拼接。
+- 捕获退出码、stdout、stderr、开始和结束 UTC 时间。
+- 支持 1 到 600 秒超时，超时也会形成可审计结果。
+- 将工具标识、退出码、超时状态和 stdout 封装为稳定 JSON。
+- 使用注册的 Ed25519 工具密钥签署封装文本。
+- 注册表验证签名后才调用学习式跨度提取。
+- 工具输出只能进入待确认候选队列，不能直接覆盖当前记忆。
+
+实现见 [工具结果代理](../spora/research_tool_memory.py) 与 [命令行入口](../scripts/spora_tool_memory_proxy.py)。
+
+真实工具烟测：
+
+```text
+工具退出码 0
+标准输出 10 字
+提取跨度 6
+新增候选 1
+签名者 tool-a
+当前角色状态保持为空
+候选来源 tool_receipt
+```
+
 实现见 [修订状态](../spora/research_revision_state.py)、[事件结构](../spora/research_revision_events.py) 与 [学习式控制器](../spora/research_learned_revision_state.py)。
 
 ## 双时间与身份
@@ -222,7 +248,7 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 | 聊天回归 | 21/21 自然结束，9/9 明确约束 |
 | 双档案运行中 | 6/6 |
 | 双档案重启恢复 | 6/6 |
-| 单元测试 | 85/85 |
+| 单元测试 | 88/88 |
 
 结果见 [状态合并结果](D:/SPORA/runs/research/spora-learned-state-tensor-suite-v11/result.json)、[聊天结果](D:/SPORA/runs/research/spora-chat-regression-tensor-primary-v8/result.json) 与 [双档案结果](D:/SPORA/runs/research/spora-revision-profile-isolation-v7/result.json)。
 
@@ -233,10 +259,12 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 - 会话号是进程启动时生成的本地标识，不是认证身份。
 - 候选确认只覆盖角色负责人和物品持有人。
 - 扫描版 PDF 尚未接 OCR；网页适配器不执行 JavaScript，也不处理登录或 Cookie。
+- 工具代理能够执行用户提供的本地命令，只应在受控机器和明确指令下使用。
+- 工具代理当前只记忆 stdout，不把 stderr 自动写入长期候选。
 
 ## 下一步
 
 1. 增加跨组织根信任声明和策略分发签名。
 2. 为来源配置更细的最小权限范围，例如只允许候选、只允许只读或允许直接写入。
 3. 增加扫描 PDF OCR 和浏览器渲染页导入。
-4. 将全局锁细分为字段或主题级锁，降低并发阻塞。
+4. 将工具代理封装为 MCP 工具服务器，并细分为字段或主题级锁。

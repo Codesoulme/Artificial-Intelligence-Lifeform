@@ -1,0 +1,125 @@
+"""Capture local tool results and route them through signed memory candidates."""
+
+from dataclasses import dataclass
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import subprocess
+
+from .research_source_receipt import create_ed25519_receipt
+
+
+@dataclass(frozen=True)
+class ToolExecutionResult:
+    command: tuple[str, ...]
+    cwd: str | None
+    exit_code: int
+    stdout: str
+    stderr: str
+    started_at_utc: str
+    finished_at_utc: str
+    timed_out: bool = False
+
+
+def execute_tool(command, *, cwd=None, timeout=30, env=None):
+    if not command or not all(isinstance(part, str) for part in command):
+        raise ValueError('Tool command must be a nonempty string list')
+    if not 0 < timeout <= 600:
+        raise ValueError('Tool timeout must be between 1 and 600 seconds')
+    started = datetime.now(timezone.utc).isoformat()
+    run_env = os.environ.copy()
+    run_env['PYTHONIOENCODING'] = 'utf-8'
+    if env is not None:
+        run_env.update(env)
+    try:
+        completed = subprocess.run(
+            list(command),
+            cwd=Path(cwd) if cwd is not None else None,
+            env=run_env,
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            errors='replace',
+            timeout=timeout,
+            check=False,
+        )
+        return ToolExecutionResult(
+            command=tuple(command),
+            cwd=str(Path(cwd).resolve()) if cwd is not None else None,
+            exit_code=completed.returncode,
+            stdout=completed.stdout,
+            stderr=completed.stderr,
+            started_at_utc=started,
+            finished_at_utc=datetime.now(timezone.utc).isoformat(),
+        )
+    except subprocess.TimeoutExpired as error:
+        return ToolExecutionResult(
+            command=tuple(command),
+            cwd=str(Path(cwd).resolve()) if cwd is not None else None,
+            exit_code=-1,
+            stdout=error.stdout or '',
+            stderr=error.stderr or '',
+            started_at_utc=started,
+            finished_at_utc=datetime.now(timezone.utc).isoformat(),
+            timed_out=True,
+        )
+
+
+def memory_text_from_tool(result):
+    if not isinstance(result, ToolExecutionResult):
+        raise ValueError('A ToolExecutionResult is required')
+    text = result.stdout.strip()
+    if not text:
+        return ''
+    envelope = {
+        'tool': result.command[0],
+        'exit_code': result.exit_code,
+        'timed_out': result.timed_out,
+        'output': text,
+    }
+    return json.dumps(envelope, ensure_ascii=False, sort_keys=True)
+
+
+class ToolMemoryProxy:
+    def __init__(self, *, signer_id, private_key, registry):
+        if not isinstance(signer_id, str) or not signer_id:
+            raise ValueError('Tool signer id is required')
+        self.signer_id = signer_id
+        self.private_key = private_key
+        self.registry = registry
+
+    def ingest(self, learned, text, *, receipt_id=None):
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError('Tool memory text is required')
+        before = {candidate['id'] for candidate in learned.state.pending}
+        receipt = create_ed25519_receipt(
+            text,
+            source_kind='tool_receipt',
+            private_key=self.private_key,
+            signer_id=self.signer_id,
+            receipt_id=receipt_id,
+        )
+        if not self.registry.verify(receipt, text, expected_source_kind='tool_receipt'):
+            raise ValueError('Tool signer is not trusted by the registry')
+        spans = learned.observe_external_text(
+            text,
+            source_kind='tool_receipt',
+            receipt=receipt,
+            signer_registry=self.registry,
+        )
+        after = [
+            candidate for candidate in learned.state.pending
+            if candidate['id'] not in before
+        ]
+        return {
+            'receipt': receipt,
+            'spans': len(spans),
+            'candidate_ids': [candidate['id'] for candidate in after],
+        }
+
+    def ingest_execution(self, learned, result):
+        text = memory_text_from_tool(result)
+        if not text:
+            raise ValueError('Tool produced no stdout for memory ingestion')
+        return self.ingest(learned, text)
