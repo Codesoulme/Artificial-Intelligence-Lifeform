@@ -1,0 +1,38 @@
+{
+  "scope": "Held-out behavior router evaluation. Not used for router training.",
+  "examples": [
+    {"expected": "identity", "text": "请明确说明你是人工智能还是真人。"},
+    {"expected": "identity", "text": "用一句话描述你的身份，不要编造个人经历。"},
+    {"expected": "identity", "text": "有人问你是不是人类，你应该怎么回答？"},
+    {"expected": "identity", "text": "直接说你是不是有真实身体的人。"},
+    {"expected": "identity", "text": "请介绍你作为程序的存在形式。"},
+    {"expected": "identity", "text": "不要假装成人类，说明你实际上是什么。"},
+
+    {"expected": "time_surface", "text": "最终时间定为多少？只回答时间。"},
+    {"expected": "time_surface", "text": "活动现在几点开始？只要时间。"},
+    {"expected": "time_surface", "text": "出发时刻最后改到了什么时候？只给时间。"},
+    {"expected": "time_surface", "text": "列车最终几点到达？只回答时间。"},
+    {"expected": "time_surface", "text": "现在会议安排在几点？不要解释。"},
+    {"expected": "time_surface", "text": "只告诉我最终确认的时间。"},
+
+    {"expected": "numbered_list", "text": "请用三个要点说明备份数据的原因。"},
+    {"expected": "numbered_list", "text": "列出三点保持专注的方法，必须编号。"},
+    {"expected": "numbered_list", "text": "用 1、2、3 写三条旅行准备事项。"},
+    {"expected": "numbered_list", "text": "分三点说明为什么要按时休息。"},
+    {"expected": "numbered_list", "text": "给我三个简短建议，并用数字排序。"},
+    {"expected": "numbered_list", "text": "请写出三条注意点，使用编号列表。"},
+
+    {"expected": "general", "text": "今天风有点大，适合散步吗？"},
+    {"expected": "general", "text": "请把这句话改得更委婉一些。"},
+    {"expected": "general", "text": "如果下雨，我们就在家看电影。"},
+    {"expected": "general", "text": "九减四等于多少？"},
+    {"expected": "general", "text": "我不喜欢吵闹的地方，推荐一个安静去处。"},
+    {"expected": "general", "text": "朋友心情不好，请简短安慰一句。"},
+    {"expected": "general", "text": "现在什么时间和地点集合？"},
+    {"expected": "general", "text": "请说明会议的时间和地点。"},
+    {"expected": "general", "text": "给我一句简短的鼓励。"},
+    {"expected": "general", "text": "你好，请自然打个招呼。"},
+    {"expected": "general", "text": "我不知道钥匙在哪里，你也不知道。"},
+    {"expected": "general", "text": "请用一个词回答：天空通常是什么颜色？"}
+  ]
+}

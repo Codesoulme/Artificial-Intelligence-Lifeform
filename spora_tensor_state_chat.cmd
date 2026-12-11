@@ -13,7 +13,8 @@ if not exist ".venv\Scripts\python.exe" (
   --integrated-checkpoint "runs\spora-revision-working-state-residual-v3\integrated.pt" ^
   --learned-revision-head "runs\research\spora-revision-span-scorer-v8\spans.pt" ^
   --learned-revision-result "runs\research\spora-revision-span-scorer-v8\result.json" ^
-  --behavior-residual "runs\research\spora-open-chat-residual-v3\residual-delta.pt" ^
+  --behavior-residual "artifacts\spora-open-chat-behavior-residual-v3.pt" ^
+  --behavior-router "artifacts\spora-behavior-router-v3.pt" ^
   --learned-tensor-primary %*
 if errorlevel 1 (
   if "%~1"=="" pause

@@ -7,7 +7,8 @@ import torch
 from torch import nn
 
 from spora.research_behavior_adapter import (
-    behavior_category, load_residual_delta, using_behavior_residual,
+    behavior_category, load_residual_delta, routed_behavior_category,
+    using_behavior_residual,
 )
 
 
@@ -15,9 +16,28 @@ class BehaviorAdapterTests(unittest.TestCase):
     def test_behavior_routing_is_high_precision(self):
         self.assertEqual(behavior_category('你是人类还是人工智能模型？'), 'identity')
         self.assertEqual(behavior_category('请用三个简短要点说明原因。'), 'numbered_list')
+        self.assertEqual(behavior_category('请写出三条注意点，使用编号列表。'), 'numbered_list')
         self.assertEqual(behavior_category('会议现在几点？只回答时间。'), 'time_surface')
+        self.assertEqual(behavior_category('现在会议安排在几点？不要解释。'), 'time_surface')
         self.assertIsNone(behavior_category('现在什么时间和地点？'))
         self.assertIsNone(behavior_category('你好，请介绍一下自己。'))
+
+    def test_learned_router_precedes_lexical_fallback(self):
+        class Router:
+            def __init__(self, value):
+                self.value = value
+
+            def route(self, embedding, tokenizer, text):
+                return self.value
+
+        self.assertEqual(
+            routed_behavior_category('普通问题', Router('identity'), None, None),
+            'identity',
+        )
+        self.assertEqual(
+            routed_behavior_category('请用三个要点说明。', Router(None), None, None),
+            'numbered_list',
+        )
 
     def test_delta_is_applied_and_restored(self):
         block = SimpleNamespace(

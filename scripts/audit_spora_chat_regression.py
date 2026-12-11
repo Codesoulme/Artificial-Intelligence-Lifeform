@@ -16,16 +16,19 @@ from scripts.benchmark_spora_recurrent_dialogue import exchange
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_state import RevisionState
 from spora.research_behavior_adapter import (
-    behavior_category, load_residual_delta, using_behavior_residual,
+    load_residual_delta, routed_behavior_category, using_behavior_residual,
 )
+from spora.research_behavior_router import BehaviorRouter
 from spora.pretrained_attention import SPORAResidualBlock
 
 
 def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learned_revision=None,
-             behavior_blocks=None, behavior_delta=None):
+             behavior_blocks=None, behavior_delta=None, behavior_router=None):
     eos = [tokenizer.eos_token_id]
     device = model.base.device if hasattr(model, 'base') else model.device
     settings = {'device': str(device), 'deepseek': True, 'limit': limit, 'eos': eos}
+    base_model = model.base if hasattr(model, 'base') else model
+    behavior_embedding = base_model.get_input_embeddings().weight.detach()
     rollouts = {}
     for scenario in scenarios:
         history = []
@@ -47,7 +50,9 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
             revision.observe(turn['question'])
             controlled = revision.answer(turn['question']) if (typed_revision or learned_revision is not None) else None
             if controlled is None:
-                category = behavior_category(turn['question'])
+                category = routed_behavior_category(
+                    turn['question'], behavior_router, behavior_embedding, tokenizer,
+                )
                 if category is not None and behavior_delta:
                     with using_behavior_residual(behavior_blocks, behavior_delta):
                         generated = reply(model, tokenizer, history, turn['question'], **settings)
@@ -115,6 +120,7 @@ def main(args):
         *((args.learned_revision_head, args.learned_revision_result)
           if args.learned_revision_head is not None else ()),
         *((args.behavior_residual,) if args.behavior_residual is not None else ()),
+        *((args.behavior_router,) if args.behavior_router is not None else ()),
         args.data,
         *(MODEL / name for name in FILES),
         Path(__file__),
@@ -136,6 +142,7 @@ def main(args):
     identity = frozen_digest(runtime.organism, runtime.state)
     behavior_blocks = {}
     behavior_delta = None
+    behavior_router = BehaviorRouter.load(args.behavior_router) if args.behavior_router is not None else None
     if args.behavior_residual is not None:
         for index in (22, 24, 27):
             container = decoder.base.model.layers[index]
@@ -152,7 +159,8 @@ def main(args):
                        if args.learned_revision_head is not None else None)
             parent = evaluate(decoder, tokenizer, scenarios, args.max_new_tokens,
                               typed_revision=args.typed_revision, learned_revision=learned,
-                              behavior_blocks=behavior_blocks, behavior_delta=behavior_delta)
+                              behavior_blocks=behavior_blocks, behavior_delta=behavior_delta,
+                              behavior_router=behavior_router)
             arms['parent'] = parent
             store_json(args.output / 'parent.json', parent)
             print('parent', parent['summary'], flush=True)
@@ -195,6 +203,8 @@ if __name__ == '__main__':
     parser.add_argument('--learned-tensor-primary', action='store_true')
     parser.add_argument('--behavior-residual', type=Path,
                         help='Conditional residual delta for identity, time and numbered-list intents')
+    parser.add_argument('--behavior-router', type=Path,
+                        help='Frozen-embedding behavior intent router')
     parser.add_argument('--max-new-tokens', type=int, default=64)
     options = parser.parse_args()
     if not 1 <= options.max_new_tokens <= 128:

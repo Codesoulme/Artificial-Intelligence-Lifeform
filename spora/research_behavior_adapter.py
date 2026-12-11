@@ -20,16 +20,28 @@ def behavior_category(question):
     ):
         return 'identity'
     if re.search(
-        r"(?:三个|三点|3个).{0,8}(?:要点|建议|方法)|"
+        r"(?:三个|三点|三条|3个).{0,8}(?:要点|建议|方法|注意点)|"
         r"(?:使用|用).{0,8}(?:编号|数字排序)|分三点|列出.*点",
         text,
     ):
         return 'numbered_list'
-    if re.search(r"只回答时间|只给时间|现在几点|最终.*时间", text) and not re.search(
+    if re.search(
+        r"只回答时间|只给时间|现在几点|最终.*时间|"
+        r"几点.{0,8}(?:只|不要解释|不要说明|只回答)",
+        text,
+    ) and not re.search(
         r"时间和地点|时间、地点|并说明地点", text,
     ):
         return 'time_surface'
     return None
+
+
+def routed_behavior_category(question, router, embedding, tokenizer):
+    if router is not None:
+        category = router.route(embedding, tokenizer, question)
+        if category is not None:
+            return category
+    return behavior_category(question)
 
 
 def load_residual_delta(path, blocks):

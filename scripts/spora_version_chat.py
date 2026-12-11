@@ -32,8 +32,9 @@ from spora.awake_chat import awake_chat_lines
 from spora.integrated_checkpoint import load_integrated_runtime
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_behavior_adapter import (
-    behavior_category, load_residual_delta, using_behavior_residual,
+    load_residual_delta, routed_behavior_category, using_behavior_residual,
 )
+from spora.research_behavior_router import BehaviorRouter
 from spora.research_multi_version_route import resolve_address
 from spora.research_rating_choice_store import RatingChoiceStore
 from spora.research_revision_state import RevisionState
@@ -191,7 +192,7 @@ class VersionChat:
     def __init__(self, store, model, tokenizer, reader, propose, settings, *, ordinary_tokens, composer=None,
                  typed_lookup=False, awake=None, spoken=None, rating_choices=None,
                  typed_revision_state=False, revision_state=None,
-                 behavior_blocks=None, behavior_delta=None):
+                 behavior_blocks=None, behavior_delta=None, behavior_router=None):
         self.store, self.model, self.tokenizer, self.reader = store, model, tokenizer, reader
         self.propose, self.settings, self.ordinary_tokens = propose, settings, ordinary_tokens
         self.composer = composer
@@ -203,6 +204,8 @@ class VersionChat:
         self.external_revision_state = revision_state
         self.behavior_blocks = behavior_blocks or {}
         self.behavior_delta = behavior_delta
+        self.behavior_router = behavior_router
+        self.behavior_embedding = model.get_input_embeddings().weight.detach()
         embedding = model.get_input_embeddings().weight.detach()
         self.columns = compress_dimension(embedding.shape[1]).to(embedding.device)
         self.codebook = F.normalize(embedding.index_select(1, self.columns).float(), dim=-1)
@@ -421,7 +424,9 @@ class VersionChat:
             if controlled is not None:
                 answer = controlled
             else:
-                category = behavior_category(question)
+                category = routed_behavior_category(
+                    question, self.behavior_router, self.behavior_embedding, self.tokenizer,
+                )
                 if category is not None and self.behavior_delta:
                     with using_behavior_residual(self.behavior_blocks, self.behavior_delta):
                         output = generate(self.model, self.tokenizer, question, history=self.history,
@@ -704,6 +709,7 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
             revision = RevisionState()
         behavior_blocks = {}
         behavior_delta = None
+        behavior_router = BehaviorRouter.load(args.behavior_router) if args.behavior_router is not None else None
         if args.behavior_residual is not None:
             for index in (22, 24, 27):
                 container = model.model.layers[index]
@@ -716,7 +722,8 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
                            ordinary_tokens=args.reply_tokens, composer=composer, typed_lookup=args.recurrent is not None,
                            awake=awake, spoken=spoken, rating_choices=rating,
                            typed_revision_state=args.typed_revision_state, revision_state=revision,
-                           behavior_blocks=behavior_blocks, behavior_delta=behavior_delta)
+                           behavior_blocks=behavior_blocks, behavior_delta=behavior_delta,
+                           behavior_router=behavior_router)
         drafts = None
         if args.role_drafts is not None:
             from scripts.spora_role_draft_commands import HELP as DRAFT_HELP, NATURAL_HELP, REVIEW_HELP, RoleDraftCommands
@@ -790,6 +797,8 @@ if __name__ == '__main__':
                      help='Read role and holder values from the low-rank tensor first')
     cli.add_argument('--behavior-residual', type=Path,
                      help='Conditional residual delta for identity, time and numbered-list intents')
+    cli.add_argument('--behavior-router', type=Path,
+                     help='Frozen-embedding behavior intent router')
     cli.add_argument('--reply-tokens', type=int, default=72)
     cli.add_argument('--json', action='store_true', help='Emit one JSON record per stdin line')
     options = cli.parse_args()
