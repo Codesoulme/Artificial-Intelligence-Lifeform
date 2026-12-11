@@ -1,0 +1,184 @@
+"""Trusted Ed25519 signer registry for source receipts."""
+
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+from .research_file_lock import exclusive_file_lock
+from .research_source_receipt import public_key_fingerprint, verify_receipt
+
+
+FORMAT = 'spora-signer-registry-v1'
+SOURCE_KINDS = {'tool_receipt', 'document', 'web', 'model_inference'}
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def parse_utc(value):
+    parsed = datetime.fromisoformat(value)
+    if parsed.tzinfo is None:
+        raise ValueError('Registry timestamps require timezone information')
+    return parsed.astimezone(timezone.utc)
+
+
+class SignerRegistry:
+    def __init__(self, path):
+        self.path = Path(path)
+
+    @property
+    def lock_path(self):
+        return self.path.with_name(self.path.name + '.lock')
+
+    def _empty(self):
+        return {'format': FORMAT, 'signers': {}}
+
+    def load(self):
+        if not self.path.exists():
+            return self._empty()
+        payload = json.loads(self.path.read_text(encoding='utf-8'))
+        if payload.get('format') != FORMAT or not isinstance(payload.get('signers'), dict):
+            raise ValueError('Invalid signer registry')
+        return payload
+
+    def save(self, payload):
+        if payload.get('format') != FORMAT or not isinstance(payload.get('signers'), dict):
+            raise ValueError('Invalid signer registry')
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = self.path.with_name(self.path.name + '.tmp')
+        temporary.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + '\n',
+            encoding='utf-8',
+        )
+        os.replace(temporary, self.path)
+
+    def register(self, signer_id, public_key, *, source_kinds, valid_from_utc=None):
+        if not isinstance(signer_id, str) or not signer_id.strip():
+            raise ValueError('Signer id is required')
+        if not isinstance(public_key, Ed25519PublicKey):
+            raise ValueError('Ed25519 public key is required')
+        source_kinds = set(source_kinds)
+        if not source_kinds or not source_kinds <= SOURCE_KINDS:
+            raise ValueError('Invalid signer source scopes')
+        fingerprint = public_key_fingerprint(public_key)
+        with exclusive_file_lock(self.lock_path):
+            payload = self.load()
+            entries = payload['signers'].setdefault(signer_id, [])
+            if any(entry['status'] == 'active' for entry in entries):
+                raise ValueError('Signer already has an active key; rotate it instead')
+            generation = max((entry.get('generation', 0) for entry in entries), default=0) + 1
+            entries.append({
+                'fingerprint': fingerprint,
+                'public_key_pem': public_key.public_bytes(
+                    encoding=serialization.Encoding.PEM,
+                    format=serialization.PublicFormat.SubjectPublicKeyInfo,
+                ).decode('ascii'),
+                'source_kinds': sorted(source_kinds),
+                'status': 'active',
+                'valid_from_utc': valid_from_utc or utc_now(),
+                'valid_to_utc': None,
+                'generation': generation,
+                'reason': None,
+            })
+            self.save(payload)
+        return fingerprint
+
+    def rotate(self, signer_id, public_key, *, source_kinds, reason='rotation'):
+        if not isinstance(public_key, Ed25519PublicKey):
+            raise ValueError('Ed25519 public key is required')
+        source_kinds = set(source_kinds)
+        if not source_kinds or not source_kinds <= SOURCE_KINDS:
+            raise ValueError('Invalid signer source scopes')
+        fingerprint = public_key_fingerprint(public_key)
+        with exclusive_file_lock(self.lock_path):
+            payload = self.load()
+            entries = payload['signers'].get(signer_id, [])
+            active = [entry for entry in entries if entry['status'] == 'active']
+            if not active:
+                raise KeyError('Signer has no active key')
+            now = utc_now()
+            for entry in active:
+                entry['status'] = 'retired'
+                entry['valid_to_utc'] = now
+                entry['reason'] = reason
+            generation = max(entry.get('generation', 0) for entry in entries) + 1
+            entries.append({
+                'fingerprint': fingerprint,
+                'public_key_pem': public_key.public_bytes(
+                    encoding=serialization.Encoding.PEM,
+                    format=serialization.PublicFormat.SubjectPublicKeyInfo,
+                ).decode('ascii'),
+                'source_kinds': sorted(source_kinds),
+                'status': 'active',
+                'valid_from_utc': now,
+                'valid_to_utc': None,
+                'generation': generation,
+                'reason': None,
+            })
+            self.save(payload)
+        return fingerprint
+
+    def revoke(self, signer_id, *, reason='revoked', fingerprint=None):
+        with exclusive_file_lock(self.lock_path):
+            payload = self.load()
+            entries = payload['signers'].get(signer_id, [])
+            active = [
+                entry for entry in entries
+                if entry['status'] == 'active'
+                and (fingerprint is None or entry['fingerprint'] == fingerprint)
+            ]
+            if not active:
+                raise KeyError('No matching active signer key')
+            now = utc_now()
+            for entry in active:
+                entry['status'] = 'revoked'
+                entry['valid_to_utc'] = now
+                entry['reason'] = reason
+            self.save(payload)
+        return len(active)
+
+    def resolve(self, signer_id, *, source_kind, at_utc):
+        payload = self.load()
+        moment = parse_utc(at_utc)
+        for entry in reversed(payload['signers'].get(signer_id, [])):
+            if entry['status'] != 'active' or source_kind not in entry['source_kinds']:
+                continue
+            if moment < parse_utc(entry['valid_from_utc']):
+                continue
+            if entry.get('valid_to_utc') is not None and moment > parse_utc(entry['valid_to_utc']):
+                continue
+            public_key = serialization.load_pem_public_key(entry['public_key_pem'].encode('ascii'))
+            if not isinstance(public_key, Ed25519PublicKey):
+                raise ValueError('Registry entry is not Ed25519')
+            return entry, public_key
+        return None
+
+    def verify(self, receipt, content, *, expected_source_kind):
+        if not isinstance(receipt, dict) or receipt.get('format') != 'spora-source-receipt-v2':
+            return False
+        signer_id = receipt.get('signer_id')
+        issued_at = receipt.get('issued_at_utc')
+        if not isinstance(signer_id, str) or not isinstance(issued_at, str):
+            return False
+        resolved = self.resolve(
+            signer_id,
+            source_kind=expected_source_kind,
+            at_utc=issued_at,
+        )
+        if resolved is None:
+            return False
+        entry, public_key = resolved
+        if entry['fingerprint'] != receipt.get('public_key_sha256'):
+            return False
+        return verify_receipt(
+            receipt,
+            content,
+            public_key=public_key,
+            expected_source_kind=expected_source_kind,
+            expected_signer_id=signer_id,
+        )

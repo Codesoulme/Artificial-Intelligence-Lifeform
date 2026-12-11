@@ -210,17 +210,23 @@ class LearnedRevisionState:
         self._apply_spans(text, spans)
 
     def observe_source(self, text, spans, *, source_kind, receipt=None, receipt_key=None,
-                       receipt_public_key=None, expected_signer_id=None):
+                       receipt_public_key=None, expected_signer_id=None, signer_registry=None):
         if source_kind not in TRUSTED_WRITE_SOURCES:
-            if receipt is not None and not verify_receipt(
-                receipt,
-                text,
-                key=receipt_key,
-                public_key=receipt_public_key,
-                expected_source_kind=source_kind,
-                expected_signer_id=expected_signer_id,
-            ):
-                raise ValueError('Source receipt is invalid or belongs to different content')
+            if receipt is not None:
+                valid = (
+                    signer_registry.verify(receipt, text, expected_source_kind=source_kind)
+                    if signer_registry is not None
+                    else verify_receipt(
+                        receipt,
+                        text,
+                        key=receipt_key,
+                        public_key=receipt_public_key,
+                        expected_source_kind=source_kind,
+                        expected_signer_id=expected_signer_id,
+                    )
+                )
+                if not valid:
+                    raise ValueError('Source receipt is invalid or belongs to different content')
             if source_kind == 'tool_receipt' and receipt is None:
                 raise ValueError('Tool receipt source requires an integrity receipt')
             with self._write_lock():

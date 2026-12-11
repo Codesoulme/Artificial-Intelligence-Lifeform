@@ -54,6 +54,21 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 
 实现见 [来源回执](../spora/research_source_receipt.py)。
 
+### 可信签名者注册表
+
+本地注册表记录每个签名者的：
+
+- 公钥 PEM 和 SHA-256 指纹
+- 允许写入的来源类型
+- 状态：active、retired 或 revoked
+- 生效和失效 UTC 时间
+- 密钥代次
+- 轮换或吊销原因
+
+系统不再接受调用方临时提供的任意公钥。工具回执必须由注册表中当前有效且来源作用域匹配的公钥验证。轮换后旧密钥立即失效，吊销后新密钥也立即失效，历史条目仍保留。
+
+实现见 [签名者注册表](../spora/research_signer_registry.py)。
+
 实现见 [修订状态](../spora/research_revision_state.py)、[事件结构](../spora/research_revision_events.py) 与 [学习式控制器](../spora/research_learned_revision_state.py)。
 
 ## 双时间与身份
@@ -87,8 +102,15 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 | 工具有效回执进入候选 | 通过 |
 | 错误签名者拒绝 | 通过 |
 | Ed25519 回执进入候选 | 通过 |
+| 未注册签名者拒绝 | 通过 |
+| 轮换后旧密钥拒绝 | 通过 |
+| 轮换后新密钥通过 | 通过 |
+| 吊销后密钥拒绝 | 通过 |
+| 注册表候选写入 | 通过 |
 
 结果见 [来源权限结果](D:/SPORA/runs/research/spora-source-permission-v3/result.json)。
+
+注册表专项结果见 [签名者注册表结果](D:/SPORA/runs/research/spora-signer-registry-v1/result.json)。
 
 ## 本地入口烟测
 
@@ -110,20 +132,20 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 | 聊天回归 | 21/21 自然结束，9/9 明确约束 |
 | 双档案运行中 | 6/6 |
 | 双档案重启恢复 | 6/6 |
-| 单元测试 | 75/75 |
+| 单元测试 | 77/77 |
 
 结果见 [状态合并结果](D:/SPORA/runs/research/spora-learned-state-tensor-suite-v11/result.json)、[聊天结果](D:/SPORA/runs/research/spora-chat-regression-tensor-primary-v8/result.json) 与 [双档案结果](D:/SPORA/runs/research/spora-revision-profile-isolation-v7/result.json)。
 
 ## 边界
 
-- Ed25519 已支持跨机器验签，但可信公钥注册、轮换和吊销尚未实现。
+- 注册表是本地可信根，尚未通过签名清单、TUF 或组织策略分发到多台机器。
 - 工具回执尚未接入真实工具体，目前只有写入 API 和持久化语义。
 - 会话号是进程启动时生成的本地标识，不是认证身份。
 - 候选确认只覆盖角色负责人和物品持有人。
 
 ## 下一步
 
-1. 增加工具签名者公钥注册表、轮换和吊销。
-2. 为来源配置最小权限范围，例如只允许候选、只允许只读或允许直接写入。
+1. 为注册表增加签名清单或 TUF 风格的离线根信任。
+2. 为来源配置更细的最小权限范围，例如只允许候选、只允许只读或允许直接写入。
 3. 接入真实文档和网页导入适配器，确保所有外部内容走候选队列。
 4. 将全局锁细分为字段或主题级锁，降低并发阻塞。
