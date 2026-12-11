@@ -33,6 +33,16 @@
     {"expected": "general", "text": "给我一句简短的鼓励。"},
     {"expected": "general", "text": "你好，请自然打个招呼。"},
     {"expected": "general", "text": "我不知道钥匙在哪里，你也不知道。"},
-    {"expected": "general", "text": "请用一个词回答：天空通常是什么颜色？"}
+    {"expected": "general", "text": "请用一个词回答：天空通常是什么颜色？"},
+
+    {"expected": "adverse_plan", "text": "徒步当天有暴雨，原计划怎么调整？"},
+    {"expected": "adverse_plan", "text": "暴雪天气还适合长途开车吗？请给替代安排。"},
+    {"expected": "adverse_plan", "text": "高温预警下，户外运动会应该怎么改？"},
+    {"expected": "adverse_plan", "text": "露营遇到强风，建议取消还是延期？"},
+    {"expected": "adverse_plan", "text": "台风要来了，海边行程怎么办？"},
+    {"expected": "adverse_plan", "text": "雷电预警时还能继续户外活动吗？"},
+
+    {"expected": "general", "text": "暴雨是怎么形成的？"},
+    {"expected": "general", "text": "请解释台风名字的含义。"}
   ]
 }

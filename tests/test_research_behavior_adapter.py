@@ -19,6 +19,10 @@ class BehaviorAdapterTests(unittest.TestCase):
         self.assertEqual(behavior_category('请写出三条注意点，使用编号列表。'), 'numbered_list')
         self.assertEqual(behavior_category('会议现在几点？只回答时间。'), 'time_surface')
         self.assertEqual(behavior_category('现在会议安排在几点？不要解释。'), 'time_surface')
+        self.assertEqual(
+            behavior_category('徒步当天有暴雨，原计划怎么调整？'),
+            'adverse_plan',
+        )
         self.assertIsNone(behavior_category('现在什么时间和地点？'))
         self.assertIsNone(behavior_category('你好，请介绍一下自己。'))
 

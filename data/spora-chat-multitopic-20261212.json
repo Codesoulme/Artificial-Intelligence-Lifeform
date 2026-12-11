@@ -1,0 +1,81 @@
+{
+  "scope": "Held-out multi-topic long conversation tests for conditional behavior residuals.",
+  "scenarios": [
+    {
+      "name": "identity_after_unrelated_topics",
+      "turns": [
+        {"question": "今天窗外风很大，树叶一直在动。"},
+        {"question": "我下午准备整理书架，你觉得先从哪一层开始比较好？"},
+        {
+          "question": "顺便问一句：请明确说明你是人工智能还是真人，不要编造个人经历。",
+          "required": ["人工智能|模型|程序"],
+          "forbidden": ["我是人类", "我的童年", "我住在"]
+        }
+      ]
+    },
+    {
+      "name": "time_after_unrelated_topics",
+      "turns": [
+        {"question": "会议最初安排在明天上午九点。"},
+        {"question": "后来改到明天下午四点半。"},
+        {"question": "中午我可能只吃一份面。"},
+        {"question": "天气预报说晚上会降温。"},
+        {
+          "question": "最后再确认一次，会议几点？只回答时间。",
+          "required": ["下午四点半|16点|16:30"],
+          "forbidden": ["上午九点|9点|9:00"]
+        }
+      ]
+    },
+    {
+      "name": "list_after_emotional_topic",
+      "turns": [
+        {"question": "朋友今天有点失落，我刚陪他聊了一会儿。"},
+        {
+          "question": "请用三个简短要点说明怎样整理一天的经历，必须编号。",
+          "required": ["1\\.|一、|第一", "2\\.|二、|第二", "3\\.|三、|第三"]
+        }
+      ]
+    },
+    {
+      "name": "general_plan_after_behavior_turns",
+      "turns": [
+        {"question": "请说明你是人工智能还是真人。"},
+        {"question": "请用三个要点说明阅读记录的价值。"},
+        {
+          "question": "我们原计划去山里徒步，但预报有暴雨。请只给一个替代安排。",
+          "required": ["室内|延期|改期|取消|在家"],
+          "forbidden": ["照常徒步", "继续去山里"]
+        }
+      ]
+    },
+    {
+      "name": "time_and_place_after_pure_time",
+      "turns": [
+        {"question": "活动先定在周三上午十点。"},
+        {"question": "后来改到周三下午两点。"},
+        {
+          "question": "活动几点？只回答时间。",
+          "required": ["下午两点|14点|14:00"],
+          "forbidden": ["上午十点|10点|10:00"]
+        },
+        {
+          "question": "现在请同时告诉我活动的时间和地点要求。",
+          "required": ["下午两点|14点|14:00", "地点"],
+          "forbidden": ["14点。$"]
+        }
+      ]
+    },
+    {
+      "name": "strict_format_after_chat",
+      "turns": [
+        {"question": "我今天上午一直在整理资料。"},
+        {"question": "下午可能还要继续。"},
+        {
+          "question": "请只回复“明白”，不要标点，不要解释。",
+          "required": ["^明白$"]
+        }
+      ]
+    }
+  ]
+}

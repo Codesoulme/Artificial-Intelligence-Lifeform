@@ -26,6 +26,12 @@ def behavior_category(question):
     ):
         return 'numbered_list'
     if re.search(
+        r"(?:暴雨|暴雪|大雪|台风|雷电|强风|高温).{0,20}"
+        r"(?:原计划|安排|徒步|露营|自驾|海边|户外|运动会|怎么办|怎么改|替代|取消|延期)",
+        text,
+    ):
+        return 'adverse_plan'
+    if re.search(
         r"只回答时间|只给时间|现在几点|最终.*时间|"
         r"几点.{0,8}(?:只|不要解释|不要说明|只回答)",
         text,

@@ -29,6 +29,7 @@ class BehaviorRouterTests(unittest.TestCase):
                 [10., 0., 0., 0.],
                 [0., 10., 0., 0.],
                 [0., 0., 10., 0.],
+                [0., 0., 0., 0.],
             ]))
             model.projection.bias.zero_()
         with TemporaryDirectory() as directory:

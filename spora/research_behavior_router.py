@@ -12,7 +12,7 @@ from .language_training import atomic_save
 
 
 FORMAT = 'spora-behavior-router-v1'
-LABELS = ('general', 'identity', 'time_surface', 'numbered_list')
+LABELS = ('general', 'identity', 'time_surface', 'numbered_list', 'adverse_plan')
 FEATURE_FORMAT = 'embedding-mean-char3-hash-v1'
 
 

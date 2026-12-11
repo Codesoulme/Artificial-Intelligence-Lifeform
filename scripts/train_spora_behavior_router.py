@@ -26,6 +26,7 @@ def category_label(category):
         'identity': 'identity',
         'time': 'time_surface',
         'list': 'numbered_list',
+        'adverse_plan': 'adverse_plan',
     }.get(category, 'general')
 
 

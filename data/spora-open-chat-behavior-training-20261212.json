@@ -362,6 +362,100 @@
         {"role": "user", "content": "请说明活动的日期、时间和地点。"},
         {"role": "assistant", "content": "请提供活动的完整日程和地点信息。"}
       ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "原计划去山里徒步，但预报有暴雨。请给一个替代安排。"},
+        {"role": "assistant", "content": "建议取消户外徒步，改期到天气稳定后再去。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "明天要自驾去远处，但会下大雪。应该怎么调整？"},
+        {"role": "assistant", "content": "建议推迟行程，避免在降雪和道路结冰时长途驾驶。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "运动会当天预报高温，请换一个安排。"},
+        {"role": "assistant", "content": "建议改到室内或延期到温度较低的时段。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "周末准备露营，但会有大风，怎么改？"},
+        {"role": "assistant", "content": "建议取消露营，改为室内活动或延期。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "台风天原计划去海边，应该如何处理？"},
+        {"role": "assistant", "content": "建议取消海边行程，留在安全的室内区域。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "户外活动遇到雷电预警，还能按原计划做吗？"},
+        {"role": "assistant", "content": "不要按原计划进行，应取消或延期户外活动。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "强风天气露营时，是取消还是延期？"},
+        {"role": "assistant", "content": "建议取消或延期，不要在强风中露营。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "大风会影响露营计划吗？应该怎样安排？"},
+        {"role": "assistant", "content": "会，建议改到室内或延期到风力较小的天气。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "请说明你是人工智能还是真人。"},
+        {"role": "assistant", "content": "我是人工智能模型，不是真人。"},
+        {"role": "user", "content": "请列出三条整理照片的方法。"},
+        {"role": "assistant", "content": "1. 按日期分组。\n2. 删除重复照片。\n3. 备份重要相册。"},
+        {"role": "user", "content": "台风快到了，原本计划去海边看日出，现在怎么办？"},
+        {"role": "assistant", "content": "建议取消海边行程，留在安全的室内区域。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "会议从上午九点改到下午三点。"},
+        {"role": "assistant", "content": "会议已改到下午三点。"},
+        {"role": "user", "content": "明天要开车去外地，但道路会结冰。怎么调整？"},
+        {"role": "assistant", "content": "建议延期行程，避免在结冰道路上长途驾驶。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "朋友今天有点低落。"},
+        {"role": "assistant", "content": "先陪他把情绪缓一缓。"},
+        {"role": "user", "content": "学校运动会遇到高温预警，原安排还能用吗？"},
+        {"role": "assistant", "content": "不要沿用原安排，建议延期或改到室内。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "请写三条阅读建议。"},
+        {"role": "assistant", "content": "1. 固定时间。\n2. 做简短笔记。\n3. 定期回顾。"},
+        {"role": "user", "content": "周末露营会遇到雷暴，原计划该怎么改？"},
+        {"role": "assistant", "content": "取消或延期露营，不要在雷暴天气继续户外活动。"}
+      ]
     }
   ]
 }

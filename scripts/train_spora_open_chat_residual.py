@@ -156,6 +156,7 @@ def main(args):
             'list': 2.,
             'format': 1.5,
             'conversation': 1.,
+            'adverse_plan': 3.,
             'replay': 1.,
         }[row['category']]
         loss = weight * ce + args.retention_weight * retention
