@@ -175,6 +175,38 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 候选来源 tool_receipt
 ```
 
+### MCP stdio 服务
+
+工具代理已封装为标准 JSON-RPC 2.0 stdio MCP 服务，支持：
+
+- `initialize`
+- `notifications/initialized`
+- `ping`
+- `tools/list`
+- `tools/call`
+
+当前工具名为 `run_command_and_queue_memory`，输入参数包括：
+
+- 非空字符串命令数组
+- 可选工作目录
+- 1 到 600 秒超时
+
+工具调用返回退出码、超时状态、stdout/stderr 长度、回执 ID、提取跨度和候选编号。协议输出只写 stdout，模型加载日志保持在 stderr。
+
+真实 MCP 烟测：
+
+```text
+初始化协议版本 2025-06-18
+工具列表返回 1 个工具
+工具调用退出码 0
+stdout 10 字
+提取跨度 6
+新增候选 1
+签名者 tool-a
+```
+
+实现见 [MCP 核心](../spora/research_mcp_memory_server.py) 与 [stdio 服务入口](../scripts/spora_mcp_memory_server.py)。
+
 实现见 [修订状态](../spora/research_revision_state.py)、[事件结构](../spora/research_revision_events.py) 与 [学习式控制器](../spora/research_learned_revision_state.py)。
 
 ## 双时间与身份
@@ -248,7 +280,7 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 | 聊天回归 | 21/21 自然结束，9/9 明确约束 |
 | 双档案运行中 | 6/6 |
 | 双档案重启恢复 | 6/6 |
-| 单元测试 | 88/88 |
+| 单元测试 | 92/92 |
 
 结果见 [状态合并结果](D:/SPORA/runs/research/spora-learned-state-tensor-suite-v11/result.json)、[聊天结果](D:/SPORA/runs/research/spora-chat-regression-tensor-primary-v8/result.json) 与 [双档案结果](D:/SPORA/runs/research/spora-revision-profile-isolation-v7/result.json)。
 
@@ -261,10 +293,11 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 - 扫描版 PDF 尚未接 OCR；网页适配器不执行 JavaScript，也不处理登录或 Cookie。
 - 工具代理能够执行用户提供的本地命令，只应在受控机器和明确指令下使用。
 - 工具代理当前只记忆 stdout，不把 stderr 自动写入长期候选。
+- MCP 服务目前提供单一工具调用接口，尚未实现资源、提示模板和取消请求。
 
 ## 下一步
 
 1. 增加跨组织根信任声明和策略分发签名。
 2. 为来源配置更细的最小权限范围，例如只允许候选、只允许只读或允许直接写入。
 3. 增加扫描 PDF OCR 和浏览器渲染页导入。
-4. 将工具代理封装为 MCP 工具服务器，并细分为字段或主题级锁。
+4. 增加 MCP 取消、进度通知、资源读取，并细分字段或主题级锁。
