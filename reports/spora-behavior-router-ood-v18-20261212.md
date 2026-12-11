@@ -69,7 +69,7 @@
 
 - identity、numbered_list、adverse_plan 属于自包含请求，只使用当前问题，不继承无关聊天历史。
 - 上述请求的回答不写回普通聊天历史，避免污染后续普通问题。
-- time_surface 保留对话历史，因为“改期后几点”等请求需要前文。
+- time_surface 不继承全部历史，只保留含明确钟点的最近两组时间证据，例如“上午九点”“下午四点半”“16:30”；饮食、天气等无关轮次被排除。
 
 生成侧仅对命中行为路由的请求启用：
 
@@ -84,10 +84,25 @@
 - 两轮改期后，“最终几点，只回答时间”返回“下午五点”。
 - 中间两句改期陈述仍生成生硬或重复表达，已列为底座语言质量问题。
 
+第一次多话题回归中，time_surface 曾保留全部历史，把“晚上会凉快”带入时间短答，导致 `6/7`。改为时间证据窗口后恢复 `7/7`，说明隔离范围必须是“当前问题加必要事实”，而不是简单清空或保留全部。
+
+## 聊天回归
+
+评测和实机现在使用同一套行为历史策略与去重参数：
+
+| 数据集 | 检查通过 | 自然结束 | 中位耗时 |
+| --- | ---: | ---: | ---: |
+| 开放聊天留出 | **10/10** | 12/12 | 约 0.59 秒 |
+| 旧聊天回归 | **9/9** | 21/21 | 约 0.34 秒 |
+| 多话题长对话 | **7/7** | 20/20 | 约 0.62 秒 |
+
 ## 证据
 
 - [v18 训练与开发结果](../runs/research/spora-behavior-router-v18/result.json)
 - [v18 冻结最终留出审计](../runs/research/spora-behavior-router-final-v18/result.json)
+- [开放聊天上下文重跑](../runs/research/spora-open-chat-v10-context/result.json)
+- [旧聊天回归上下文重跑](../runs/research/spora-chat-regression-open-v8-context/result.json)
+- [多话题上下文重跑](../runs/research/spora-chat-multitopic-v6-context/result.json)
 - [正式路由器工件](../artifacts/spora-behavior-router-v18.pt)
 - [训练补充数据](../data/spora-behavior-router-training-supplement-20261212.json)
 - [校准硬负例](../data/spora-behavior-router-calibration-hard-20261212.json)

@@ -15,11 +15,21 @@ from spora.research_behavior_adapter import (
 
 class BehaviorAdapterTests(unittest.TestCase):
     def test_self_contained_behaviors_do_not_inherit_unrelated_history(self):
-        history = [{'role': 'user', 'content': '前一话题'}]
+        history = [
+            {'role': 'user', 'content': '会议最初安排在上午九点。'},
+            {'role': 'assistant', 'content': '上午九点。'},
+            {'role': 'user', 'content': '中午我只吃一份面。'},
+            {'role': 'assistant', 'content': '好的。'},
+            {'role': 'user', 'content': '后来改到下午四点半。'},
+            {'role': 'assistant', 'content': '下午四点半。'},
+        ]
         self.assertEqual(behavior_generation_history('identity', history), [])
         self.assertEqual(behavior_generation_history('numbered_list', history), [])
         self.assertEqual(behavior_generation_history('adverse_plan', history), [])
-        self.assertIs(behavior_generation_history('time_surface', history), history)
+        self.assertEqual(
+            behavior_generation_history('time_surface', history),
+            [history[0], history[1], history[4], history[5]],
+        )
         self.assertIs(behavior_generation_history(None, history), history)
         self.assertFalse(behavior_retains_dialogue('identity'))
         self.assertTrue(behavior_retains_dialogue('time_surface'))

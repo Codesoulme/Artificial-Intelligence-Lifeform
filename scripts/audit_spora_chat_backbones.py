@@ -27,7 +27,37 @@ FILES = ('config.json', 'generation_config.json', 'model.safetensors',
 
 
 @torch.inference_mode()
-def reply(model, tokenizer, history, question, *, device, deepseek, limit, eos, expected_prompt=None):
+def reply(model, tokenizer, history, question, *, device, deepseek, limit, eos,
+          expected_prompt=None, repetition_penalty=1.0, no_repeat_ngram_size=None):
+    messages = [*history, {'role': 'user', 'content': question}]
+    prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    if deepseek:
+        if not prompt.endswith('<think>\n'):
+            raise ValueError('Unexpected DeepSeek template ending')
+        prompt += '</think>\n\n'
+    inputs = tokenizer(prompt, add_special_tokens=False, return_tensors='pt').to(device)
+    if expected_prompt is not None and inputs.input_ids[0].tolist() != expected_prompt:
+        raise ValueError('Generation prompt differs from the scored prompt')
+    torch.cuda.synchronize()
+    started = time.perf_counter()
+    generation = dict(
+        **inputs, use_cache=True, do_sample=False, max_new_tokens=limit,
+        temperature=None, top_p=None, top_k=None, repetition_penalty=repetition_penalty,
+        pad_token_id=tokenizer.pad_token_id, eos_token_id=eos,
+    )
+    if no_repeat_ngram_size is not None:
+        generation['no_repeat_ngram_size'] = no_repeat_ngram_size
+    output = model.generate(**generation)
+    torch.cuda.synchronize()
+    seconds = time.perf_counter() - started
+    length = inputs.input_ids.shape[1]
+    tokens = output[0, length:].tolist()
+    answer = {'answer': tokenizer.decode(tokens, skip_special_tokens=True).strip(),
+              'prompt_tokens': length, 'generated_tokens': len(tokens),
+              'eos': bool(tokens and tokens[-1] in eos), 'seconds': seconds}
+    if expected_prompt is not None:
+        answer['token_ids'] = tokens
+    return answer
     messages = [*history, {'role': 'user', 'content': question}]
     prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     if deepseek:

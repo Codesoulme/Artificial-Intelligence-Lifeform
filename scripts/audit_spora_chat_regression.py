@@ -16,7 +16,9 @@ from scripts.benchmark_spora_recurrent_dialogue import exchange
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_state import RevisionState
 from spora.research_behavior_adapter import (
-    load_residual_delta, routed_behavior_category, using_behavior_residual,
+    behavior_generation_history, behavior_generation_options,
+    behavior_retains_dialogue, load_residual_delta, routed_behavior_category,
+    using_behavior_residual,
 )
 from spora.research_behavior_router import BehaviorRouter
 from spora.pretrained_attention import SPORAResidualBlock
@@ -53,11 +55,19 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                 category = routed_behavior_category(
                     turn['question'], behavior_router, behavior_embedding, tokenizer,
                 )
+                generation_history = behavior_generation_history(category, history)
+                generation_options = behavior_generation_options(category)
                 if category is not None and behavior_delta:
                     with using_behavior_residual(behavior_blocks, behavior_delta):
-                        generated = reply(model, tokenizer, history, turn['question'], **settings)
+                        generated = reply(
+                            model, tokenizer, generation_history, turn['question'],
+                            **settings, **generation_options,
+                        )
                 else:
-                    generated = reply(model, tokenizer, history, turn['question'], **settings)
+                    generated = reply(
+                        model, tokenizer, generation_history, turn['question'],
+                        **settings, **generation_options,
+                    )
             else:
                 category = None
                 generated = {
@@ -82,8 +92,13 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                 'passed': passed,
                 'typed_revision': controlled is not None,
                 'behavior_category': category,
+                'history_isolated': bool(
+                    category is not None
+                    and behavior_generation_history(category, history) is not history
+                ),
             })
-            exchange(history, turn['question'], generated['answer'])
+            if behavior_retains_dialogue(category):
+                exchange(history, turn['question'], generated['answer'])
         rollouts[scenario['name']] = turns
         print(scenario['name'], [turn['passed'] for turn in turns], flush=True)
     checks = [turn for turns in rollouts.values() for turn in turns

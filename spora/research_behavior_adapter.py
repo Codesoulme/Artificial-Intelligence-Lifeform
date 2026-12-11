@@ -10,10 +10,26 @@ import torch
 
 _APPLY_LOCK = threading.RLock()
 ISOLATED_BEHAVIORS = frozenset({'identity', 'numbered_list', 'adverse_plan'})
+TIME_EVIDENCE = re.compile(
+    r"\d{1,2}(?::\d{2}|\s*点(?:\d{1,2}分?|半)?)|"
+    r"(?:凌晨|早上|上午|中午|下午|傍晚|晚上)?"
+    r"[零〇一二三四五六七八九十两]{1,3}点(?:半|[零〇一二三四五六七八九十]{1,3}分)?"
+)
 
 
 def behavior_generation_history(category, history):
-    return [] if category in ISOLATED_BEHAVIORS else history
+    if category in ISOLATED_BEHAVIORS:
+        return []
+    if category != 'time_surface':
+        return history
+    filtered = []
+    for index, message in enumerate(history):
+        if message.get('role') != 'user' or not TIME_EVIDENCE.search(message.get('content', '')):
+            continue
+        filtered.append(message)
+        if index + 1 < len(history) and history[index + 1].get('role') == 'assistant':
+            filtered.append(history[index + 1])
+    return filtered[-4:]
 
 
 def behavior_retains_dialogue(category):
