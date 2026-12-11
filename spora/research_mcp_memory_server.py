@@ -7,6 +7,8 @@ from .research_tool_memory import execute_tool
 
 PROTOCOL_VERSION = '2025-06-18'
 TOOL_NAME = 'run_command_and_queue_memory'
+RESOURCE_PENDING = 'spora://memory/pending'
+RESOURCE_CURRENT = 'spora://memory/current'
 
 
 class McpMemoryServer:
@@ -53,6 +55,36 @@ class McpMemoryServer:
             error['data'] = data
         return {'jsonrpc': '2.0', 'id': request_id, 'error': error}
 
+    def _pending_view(self):
+        rows = []
+        for candidate in self.learned.state.pending:
+            receipt = candidate.get('source_receipt') or {}
+            rows.append({
+                'id': candidate['id'],
+                'entity_kind': candidate['entity_kind'],
+                'entity': candidate['entity'],
+                'old_value': candidate.get('old_value'),
+                'proposed_value': candidate['proposed_value'],
+                'source_kind': candidate['source_kind'],
+                'source_label': candidate['source_label'],
+                'recorded_at_utc': candidate.get('recorded_at_utc'),
+                'receipt_id': receipt.get('receipt_id'),
+                'signer_id': receipt.get('signer_id'),
+            })
+        return rows
+
+    def _current_view(self):
+        state = self.learned.state
+        return {
+            'revision': getattr(self.learned, 'revision', None),
+            'roles': dict(state.roles),
+            'holders': dict(state.holders),
+            'lenders': dict(state.lenders),
+            'conflicts': list(state.conflicts.values()),
+            'pending_count': len(state.pending),
+            'event_count': len(state.events),
+        }
+
     def _call_tool(self, arguments):
         if not isinstance(arguments, dict):
             raise ValueError('Tool arguments must be an object')
@@ -92,13 +124,68 @@ class McpMemoryServer:
             requested = params.get('protocolVersion') if isinstance(params, dict) else None
             return self._success(request_id, {
                 'protocolVersion': requested or PROTOCOL_VERSION,
-                'capabilities': {'tools': {'listChanged': False}},
+                'capabilities': {
+                    'tools': {'listChanged': False},
+                    'resources': {'subscribe': False, 'listChanged': False},
+                    'prompts': {'listChanged': False},
+                },
                 'serverInfo': {'name': 'spora-memory-tools', 'version': '0.1.0'},
             })
         if method == 'ping':
             return self._success(request_id, {})
         if method == 'tools/list':
             return self._success(request_id, {'tools': [self.tool_definition]})
+        if method == 'resources/list':
+            return self._success(request_id, {'resources': [
+                {
+                    'uri': RESOURCE_PENDING,
+                    'name': 'SPORA pending memory candidates',
+                    'mimeType': 'application/json',
+                },
+                {
+                    'uri': RESOURCE_CURRENT,
+                    'name': 'SPORA current working memory',
+                    'mimeType': 'application/json',
+                },
+            ]})
+        if method == 'resources/read':
+            if not isinstance(params, dict):
+                return self._error(request_id, -32602, 'Invalid resource parameters')
+            uri = params.get('uri')
+            if uri == RESOURCE_PENDING:
+                value = self._pending_view()
+            elif uri == RESOURCE_CURRENT:
+                value = self._current_view()
+            else:
+                return self._error(request_id, -32602, 'Unknown resource')
+            return self._success(request_id, {'contents': [{
+                'uri': uri,
+                'mimeType': 'application/json',
+                'text': json.dumps(value, ensure_ascii=False, sort_keys=True),
+            }]})
+        if method == 'prompts/list':
+            return self._success(request_id, {'prompts': [{
+                'name': 'review_pending_memory',
+                'description': 'Review pending SPORA memory candidates before confirmation.',
+            }]})
+        if method == 'prompts/get':
+            if not isinstance(params, dict) or params.get('name') != 'review_pending_memory':
+                return self._error(request_id, -32602, 'Unknown prompt')
+            return self._success(request_id, {
+                'description': 'Review pending SPORA memory candidates.',
+                'messages': [{
+                    'role': 'user',
+                    'content': {
+                        'type': 'text',
+                        'text': (
+                            'Review these pending memory candidates. Do not treat them as '
+                            'confirmed facts.\n' + json.dumps(
+                                self._pending_view(), ensure_ascii=False, sort_keys=True,
+                            )
+                        ),
+                    },
+                }],
+            })
         if method == 'tools/call':
             if not isinstance(params, dict) or params.get('name') != TOOL_NAME:
                 return self._error(request_id, -32602, 'Unknown tool')

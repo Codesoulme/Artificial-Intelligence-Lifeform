@@ -3,7 +3,9 @@ import json
 from types import SimpleNamespace
 import unittest
 
-from spora.research_mcp_memory_server import TOOL_NAME, McpMemoryServer
+from spora.research_mcp_memory_server import (
+    RESOURCE_CURRENT, RESOURCE_PENDING, TOOL_NAME, McpMemoryServer,
+)
 from spora.research_tool_memory import ToolExecutionResult
 
 
@@ -34,7 +36,17 @@ def fake_execute(command, *, cwd=None, timeout=30):
 
 class McpMemoryServerTests(unittest.TestCase):
     def setUp(self):
-        self.learned = SimpleNamespace(state=SimpleNamespace(pending=[]))
+        self.learned = SimpleNamespace(
+            revision=2,
+            state=SimpleNamespace(
+                pending=[],
+                roles={'签到': '赵晴'},
+                holders={},
+                lenders={},
+                conflicts={},
+                events=[{'sequence': 1}],
+            ),
+        )
         self.server = McpMemoryServer(
             learned=self.learned,
             proxy=FakeProxy(self.learned),
@@ -51,6 +63,8 @@ class McpMemoryServerTests(unittest.TestCase):
             'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list',
         })
         self.assertEqual(listed['result']['tools'][0]['name'], TOOL_NAME)
+        self.assertIn('resources', initialized['result']['capabilities'])
+        self.assertIn('prompts', initialized['result']['capabilities'])
 
     def test_tool_call_returns_signed_candidate_summary(self):
         response = self.server.handle({
@@ -76,6 +90,44 @@ class McpMemoryServerTests(unittest.TestCase):
             'params': {'name': 'missing', 'arguments': {}},
         })
         self.assertEqual(response['error']['code'], -32602)
+
+    def test_resources_expose_pending_and_current_memory(self):
+        self.learned.state.pending.append({
+            'id': 8,
+            'entity_kind': 'role',
+            'entity': '记录时间',
+            'old_value': None,
+            'proposed_value': '宋禾',
+            'source_kind': 'tool_receipt',
+            'source_label': '工具回执',
+            'source_receipt': {'receipt_id': 'r-8', 'signer_id': 'tool-a'},
+        })
+        listed = self.server.handle({
+            'jsonrpc': '2.0', 'id': 6, 'method': 'resources/list',
+        })
+        uris = {resource['uri'] for resource in listed['result']['resources']}
+        self.assertEqual(uris, {RESOURCE_PENDING, RESOURCE_CURRENT})
+        pending = self.server.handle({
+            'jsonrpc': '2.0', 'id': 7, 'method': 'resources/read',
+            'params': {'uri': RESOURCE_PENDING},
+        })
+        pending_value = json.loads(pending['result']['contents'][0]['text'])
+        self.assertEqual(pending_value[0]['receipt_id'], 'r-8')
+        current = self.server.handle({
+            'jsonrpc': '2.0', 'id': 8, 'method': 'resources/read',
+            'params': {'uri': RESOURCE_CURRENT},
+        })
+        current_value = json.loads(current['result']['contents'][0]['text'])
+        self.assertEqual(current_value['roles'], {'签到': '赵晴'})
+        self.assertEqual(current_value['pending_count'], 1)
+
+    def test_review_prompt_is_read_only(self):
+        prompt = self.server.handle({
+            'jsonrpc': '2.0', 'id': 9, 'method': 'prompts/get',
+            'params': {'name': 'review_pending_memory'},
+        })
+        text = prompt['result']['messages'][0]['content']['text']
+        self.assertIn('Do not treat them as confirmed facts', text)
 
     def test_stdio_loop_ignores_notification_and_emits_json(self):
         lines = [

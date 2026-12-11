@@ -204,6 +204,13 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 
 工具调用返回退出码、超时状态、stdout/stderr 长度、回执 ID、提取跨度和候选编号。协议输出只写 stdout，模型加载日志保持在 stderr。
 
+同时支持只读资源：
+
+- `spora://memory/pending`：待确认候选、来源、签名者和回执 ID
+- `spora://memory/current`：当前角色、持有人、冲突、修订号、事件数和候选数
+
+以及 `review_pending_memory` 提示模板。模板明确要求候选不得被视为已确认事实。
+
 真实 MCP 烟测：
 
 ```text
@@ -214,6 +221,16 @@ stdout 10 字
 提取跨度 6
 新增候选 1
 签名者 tool-a
+```
+
+真实资源读取烟测：
+
+```text
+capabilities.tools/resources/prompts 均返回
+resources/list 返回 pending 和 current 两个资源
+pending 返回 1 条 tool_receipt 候选
+current 返回 revision、roles、holders、conflicts、events 和 pending_count
+review_pending_memory 返回只读审查文本
 ```
 
 实现见 [MCP 核心](../spora/research_mcp_memory_server.py) 与 [stdio 服务入口](../scripts/spora_mcp_memory_server.py)。
@@ -311,7 +328,7 @@ stdout 10 字
 | 聊天回归 | 21/21 自然结束，9/9 明确约束 |
 | 双档案运行中 | 6/6 |
 | 双档案重启恢复 | 6/6 |
-| 单元测试 | 94/94 |
+| 单元测试 | 96/96 |
 
 结果见 [状态合并结果](D:/SPORA/runs/research/spora-learned-state-tensor-suite-v11/result.json)、[聊天结果](D:/SPORA/runs/research/spora-chat-regression-tensor-primary-v8/result.json) 与 [双档案结果](D:/SPORA/runs/research/spora-revision-profile-isolation-v7/result.json)。
 
@@ -324,11 +341,11 @@ stdout 10 字
 - OCR 质量依赖字体、清晰度和扫描角度；Headless 网页不处理登录态、Cookie 或交互操作。
 - 工具代理能够执行用户提供的本地命令，只应在受控机器和明确指令下使用。
 - 工具代理当前只记忆 stdout，不把 stderr 自动写入长期候选。
-- MCP 服务目前提供单一工具调用接口，尚未实现资源、提示模板和取消请求。
+- MCP 服务已支持工具、资源和提示模板，但尚未实现取消请求、进度通知和订阅更新。
 
 ## 下一步
 
 1. 增加跨组织根信任声明和策略分发签名。
 2. 为来源配置更细的最小权限范围，例如只允许候选、只允许只读或允许直接写入。
 3. 增加 OCR 版面分析、旋转校正和图像预处理。
-4. 增加 MCP 取消、进度通知、资源读取，并细分字段或主题级锁。
+4. 增加 MCP 取消、进度通知和资源订阅，并细分字段或主题级锁。
