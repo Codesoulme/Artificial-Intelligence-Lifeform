@@ -1,8 +1,7 @@
 """Runtime bridge from frozen hidden states to bounded revision state."""
 
+from contextlib import contextmanager
 import hashlib
-import json
-import os
 from pathlib import Path
 import re
 from types import SimpleNamespace
@@ -16,6 +15,8 @@ from spora.research_revision_projection import (
     build_projection, build_provenance_projection, save_projection,
     save_provenance_projection,
 )
+from spora.research_file_lock import exclusive_file_lock
+from spora.research_revision_persistence import load_revision_state, save_revision_state
 from spora.research_revision_state import RevisionState
 from spora.language_training import atomic_save
 
@@ -32,6 +33,7 @@ class LearnedRevisionState:
         self.tensor_primary = tensor_primary
         self.projection = None
         self.provenance_projection = None
+        self.revision = 0
         self.notice = None
         if state_path is not None:
             self._load()
@@ -72,64 +74,50 @@ class LearnedRevisionState:
     def _load(self):
         if self.state_path is None or not self.state_path.exists():
             return
-        payload = json.loads(self.state_path.read_text(encoding='utf-8'))
-        if (payload.get('format') != 'spora-learned-revision-state-v1'
-                or payload.get('head_sha256') != self.head_sha256):
-            raise ValueError('Persisted revision state belongs to a different learned head')
-        state = payload.get('state')
-        if not isinstance(state, dict):
-            raise ValueError('Invalid persisted revision state')
-        self.state.roles = dict(state.get('roles', {}))
-        self.state.holders = dict(state.get('holders', {}))
-        self.state.lenders = dict(state.get('lenders', {}))
-        self.state.names = set(state.get('names', ()))
-        legacy_focus = state.get('focus')
-        self.state.role_focus = state.get('role_focus', legacy_focus)
-        self.state.holder_focus = state.get('holder_focus', legacy_focus)
-        self.state.history = list(state.get('history', ()))
-        self.state.events = [dict(event) for event in state.get('events', ()) if isinstance(event, dict)]
-        self.state.sources = dict(state.get('sources', {}))
-        self.state.timestamps = dict(state.get('timestamps', {}))
-        if self.state.events and (
-                not self.state.sources or not self.state.timestamps
-                or set(self.state.sources) != set(self.state.timestamps)):
-            self.state.rebuild_provenance()
+        self.state, revision = load_revision_state(self.state_path, self.head_sha256)
+        self.revision = revision
 
     def _save(self):
         if self.state_path is None:
             return
-        self.state_path.parent.mkdir(parents=True, exist_ok=True)
-        payload = {
-            'format': 'spora-learned-revision-state-v1',
-            'head_sha256': self.head_sha256,
-            'state': {
-                'roles': self.state.roles,
-                'holders': self.state.holders,
-                'lenders': self.state.lenders,
-                'names': sorted(self.state.names),
-                'focus': self.state.role_focus,
-                'role_focus': self.state.role_focus,
-                'holder_focus': self.state.holder_focus,
-                'history': self.state.history,
-                'events': self.state.events,
-                'sources': self.state.sources,
-                'timestamps': self.state.timestamps,
-            },
-        }
-        temporary = self.state_path.with_name(self.state_path.name + '.tmp')
-        temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        os.replace(temporary, self.state_path)
+        self.revision = save_revision_state(
+            self.state_path, self.state, self.head_sha256, self.revision,
+        )
+
+    @contextmanager
+    def _write_lock(self):
+        if self.state_path is None:
+            yield
+            return
+        lock_path = self.state_path.with_name(self.state_path.name + '.lock')
+        with exclusive_file_lock(lock_path):
+            self._refresh_from_disk()
+            yield
+
+    def _refresh_from_disk(self):
+        if self.state_path is None or not self.state_path.exists():
+            return False
+        state, revision = load_revision_state(self.state_path, self.head_sha256)
+        if revision < self.revision:
+            raise ValueError('Invalid or regressed persisted revision number')
+        if revision == self.revision:
+            return False
+        self.state = state
+        self.revision = revision
+        self._rebuild_associations()
+        return True
 
     def reset(self):
-        self.state.reset()
-        self.projection = None
-        self.provenance_projection = None
-        self.notice = None
-        if self.association_path is not None:
-            atomic_save({}, self.association_path)
-        if self.provenance_path is not None:
-            atomic_save({}, self.provenance_path)
-        self._save()
+        with self._write_lock():
+            self.state.reset()
+            self.projection = None
+            self.provenance_projection = None
+            self.notice = None
+            if self.association_path is not None:
+                atomic_save({}, self.association_path)
+            if self.provenance_path is not None:
+                atomic_save({}, self.provenance_path)
+            self._save()
 
     def _rebuild_associations(self):
         if self.embedding is None or self.tokenizer is None or self.association_path is None:
@@ -195,9 +183,7 @@ class LearnedRevisionState:
     @torch.inference_mode()
     def observe(self, text):
         if re.search(r"撤回|撤销刚才|恢复刚才|退回上一步", text):
-            self.notice = '已撤回刚才的更新。' if self.state.undo() else '没有可撤回的更新。'
-            self._rebuild_associations()
-            self._save()
+            self._undo_update()
             return
         if re.search(r"谁|什么|多少|哪里|哪一|吗|？|\?", text):
             return
@@ -205,22 +191,41 @@ class LearnedRevisionState:
         features, candidates = candidate_matrix(hidden.half(), text)
         scores = self.head(features.unsqueeze(0), torch.ones(1, len(candidates), dtype=torch.bool))[0]
         selected = decode(scores, candidates, text, self.thresholds)
-        before = self.state.snapshot()
-        ledger_before = self.state.ledger_snapshot()
-        history_length = len(self.state.history)
         spans = [RevisionSpan(kind, candidate.start, candidate.start + candidate.length)
                  for kind, candidate in selected]
-        try:
-            self.state.observe_spans(text, spans)
-            if self.state.snapshot() != before:
+        self._apply_spans(text, spans)
+
+    def _apply_spans(self, text, spans):
+        def mutate():
+            before = self.state.snapshot()
+            ledger_before = self.state.ledger_snapshot()
+            history_length = len(self.state.history)
+            try:
+                self.state.observe_spans(text, spans)
+                if self.state.snapshot() == before:
+                    return
                 self._rebuild_associations()
                 self._save()
                 self.notice = '记住了。'
-        except Exception:
-            self.state.restore(before)
-            self.state.restore_ledger(ledger_before)
-            del self.state.history[history_length:]
-            raise
+            except Exception:
+                self.state.restore(before)
+                self.state.restore_ledger(ledger_before)
+                del self.state.history[history_length:]
+                raise
+
+        with self._write_lock():
+            mutate()
+
+    def _undo_update(self):
+        def mutate():
+            changed = self.state.undo()
+            self.notice = '已撤回刚才的更新。' if changed else '没有可撤回的更新。'
+            if changed:
+                self._rebuild_associations()
+                self._save()
+
+        with self._write_lock():
+            mutate()
 
     def _tensor_answer(self, question):
         if self.embedding is None or self.tokenizer is None:
@@ -291,6 +296,9 @@ class LearnedRevisionState:
         if self.notice is not None:
             notice, self.notice = self.notice, None
             return notice
+        if self.state_path is not None:
+            with self._write_lock():
+                pass
         if self.tensor_primary:
             result = self._tensor_answer(question)
             if result is not None:

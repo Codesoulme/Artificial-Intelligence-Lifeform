@@ -1,0 +1,71 @@
+"""Lightweight persistence for bounded revision state files."""
+
+import json
+import os
+from pathlib import Path
+
+from .research_revision_state import RevisionState
+
+
+FORMAT = 'spora-learned-revision-state-v1'
+
+
+def load_revision_state(path, expected_head_sha256):
+    path = Path(path)
+    payload = json.loads(path.read_text(encoding='utf-8'))
+    if (payload.get('format') != FORMAT
+            or payload.get('head_sha256') != expected_head_sha256):
+        raise ValueError('Persisted revision state belongs to a different learned head')
+    revision = payload.get('revision', 0)
+    if type(revision) is not int or revision < 0:
+        raise ValueError('Invalid persisted revision number')
+    values = payload.get('state')
+    if not isinstance(values, dict):
+        raise ValueError('Invalid persisted revision state')
+    state = RevisionState()
+    state.roles = dict(values.get('roles', {}))
+    state.holders = dict(values.get('holders', {}))
+    state.lenders = dict(values.get('lenders', {}))
+    state.names = set(values.get('names', ()))
+    legacy_focus = values.get('focus')
+    state.role_focus = values.get('role_focus', legacy_focus)
+    state.holder_focus = values.get('holder_focus', legacy_focus)
+    state.history = list(values.get('history', ()))
+    state.events = [dict(event) for event in values.get('events', ()) if isinstance(event, dict)]
+    state.sources = dict(values.get('sources', {}))
+    state.timestamps = dict(values.get('timestamps', {}))
+    if state.events and (
+            not state.sources or not state.timestamps
+            or set(state.sources) != set(state.timestamps)):
+        state.rebuild_provenance()
+    return state, revision
+
+
+def save_revision_state(path, state, expected_head_sha256, revision):
+    if type(revision) is not int or revision < 0:
+        raise ValueError('Invalid persisted revision number')
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    next_revision = revision + 1
+    payload = {
+        'format': FORMAT,
+        'revision': next_revision,
+        'head_sha256': expected_head_sha256,
+        'state': {
+            'roles': state.roles,
+            'holders': state.holders,
+            'lenders': state.lenders,
+            'names': sorted(state.names),
+            'focus': state.role_focus,
+            'role_focus': state.role_focus,
+            'holder_focus': state.holder_focus,
+            'history': state.history,
+            'events': state.events,
+            'sources': state.sources,
+            'timestamps': state.timestamps,
+        },
+    }
+    temporary = path.with_name(path.name + '.tmp')
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    os.replace(temporary, path)
+    return next_revision

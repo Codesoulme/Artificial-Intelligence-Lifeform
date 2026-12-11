@@ -6,6 +6,7 @@ import torch
 
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_projection import build_projection, load_projection, save_projection
+from spora.research_revision_spans import RevisionSpan
 from spora.research_revision_state import RevisionState
 
 
@@ -222,6 +223,46 @@ class RevisionProjectionTests(unittest.TestCase):
                 restored.answer('这条记忆来自哪里？'),
                 '你在第1次更新中告诉我的。',
             )
+
+    def test_stale_writer_reloads_latest_revision_under_lock(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            state_path = root / 'state.json'
+            first = LearnedRevisionState(
+                RevisionState(), None, None, None,
+                state_path=state_path, head_sha256='a' * 64,
+            )
+            first._save()
+            second = LearnedRevisionState(
+                RevisionState(), None, None, None,
+                state_path=state_path, head_sha256='a' * 64,
+            )
+
+            role_text = '赵晴负责签到。'
+            first._apply_spans(role_text, [
+                RevisionSpan('person', 0, 2),
+                RevisionSpan('trigger', 2, 4),
+                RevisionSpan('task', 4, 6),
+            ])
+            first.answer('占位')
+            transfer_text = '米乐把雨伞借给闻舟。'
+            second._apply_spans(transfer_text, [
+                RevisionSpan('person', 0, 2),
+                RevisionSpan('item', 3, 5),
+                RevisionSpan('trigger', 5, 7),
+                RevisionSpan('person', 7, 9),
+            ])
+
+            self.assertEqual(first.answer('雨伞现在谁拿着？'), '闻舟。')
+            self.assertEqual(first.answer('赵晴现在负责什么？'), '赵晴签到。')
+            restored = LearnedRevisionState(
+                RevisionState(), None, None, None,
+                state_path=state_path, head_sha256='a' * 64,
+            )
+            self.assertEqual(restored.revision, 3)
+            self.assertEqual(restored.answer('雨伞现在谁拿着？'), '闻舟。')
+            self.assertEqual(restored.answer('赵晴现在负责什么？'), '赵晴签到。')
+            self.assertTrue((root / 'state.json.lock').exists())
 
 
 if __name__ == '__main__':
