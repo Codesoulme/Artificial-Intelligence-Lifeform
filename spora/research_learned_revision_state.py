@@ -12,20 +12,26 @@ import torch
 from scripts.audit_spora_dialogue_working_state import FrozenTurnFeatures
 from spora.research_revision_span_scorer import RevisionSpanScorer, candidate_matrix, decode
 from spora.research_revision_spans import RevisionSpan
-from spora.research_revision_projection import build_projection, save_projection
+from spora.research_revision_projection import (
+    build_projection, build_provenance_projection, save_projection,
+    save_provenance_projection,
+)
 from spora.research_revision_state import RevisionState
 from spora.language_training import atomic_save
 
 
 class LearnedRevisionState:
     def __init__(self, state, head, thresholds, extractor, *, state_path=None, head_sha256=None,
-                 embedding=None, tokenizer=None, association_path=None, tensor_primary=False):
+                 embedding=None, tokenizer=None, association_path=None,
+                 provenance_path=None, tensor_primary=False):
         self.state, self.head, self.thresholds, self.extractor = state, head, thresholds, extractor
         self.state_path, self.head_sha256 = state_path, head_sha256
         self.embedding, self.tokenizer = embedding, tokenizer
         self.association_path = association_path
+        self.provenance_path = provenance_path
         self.tensor_primary = tensor_primary
         self.projection = None
+        self.provenance_projection = None
         self.notice = None
         if state_path is not None:
             self._load()
@@ -45,15 +51,22 @@ class LearnedRevisionState:
         extractor = FrozenTurnFeatures(SimpleNamespace(base=model), tokenizer, depth=depth, single_sequence=True)
         head_sha256 = hashlib.sha256(Path(head_path).read_bytes()).hexdigest()
         association_path = None
+        provenance_path = None
         if state_path is not None:
             association_path = (
                 state_path.with_name('learned-revision-associations.pt')
                 if state_path.name == 'learned-revision-state.json'
                 else state_path.with_name(state_path.stem + '-associations.pt')
             )
+            provenance_path = (
+                state_path.with_name('learned-revision-provenance.pt')
+                if state_path.name == 'learned-revision-state.json'
+                else state_path.with_name(state_path.stem + '-provenance.pt')
+            )
         return cls(RevisionState(), head, thresholds, extractor, state_path=state_path,
                    head_sha256=head_sha256, embedding=model.get_input_embeddings().weight.detach(),
                    tokenizer=tokenizer, association_path=association_path,
+                   provenance_path=provenance_path,
                    tensor_primary=tensor_primary)
 
     def _load(self):
@@ -74,6 +87,13 @@ class LearnedRevisionState:
         self.state.role_focus = state.get('role_focus', legacy_focus)
         self.state.holder_focus = state.get('holder_focus', legacy_focus)
         self.state.history = list(state.get('history', ()))
+        self.state.events = [dict(event) for event in state.get('events', ()) if isinstance(event, dict)]
+        self.state.sources = dict(state.get('sources', {}))
+        self.state.timestamps = dict(state.get('timestamps', {}))
+        if self.state.events and (
+                not self.state.sources or not self.state.timestamps
+                or set(self.state.sources) != set(self.state.timestamps)):
+            self.state.rebuild_provenance()
 
     def _save(self):
         if self.state_path is None:
@@ -91,6 +111,9 @@ class LearnedRevisionState:
                 'role_focus': self.state.role_focus,
                 'holder_focus': self.state.holder_focus,
                 'history': self.state.history,
+                'events': self.state.events,
+                'sources': self.state.sources,
+                'timestamps': self.state.timestamps,
             },
         }
         temporary = self.state_path.with_name(self.state_path.name + '.tmp')
@@ -100,46 +123,74 @@ class LearnedRevisionState:
     def reset(self):
         self.state.reset()
         self.projection = None
+        self.provenance_projection = None
         self.notice = None
         if self.association_path is not None:
             atomic_save({}, self.association_path)
+        if self.provenance_path is not None:
+            atomic_save({}, self.provenance_path)
         self._save()
 
     def _rebuild_associations(self):
         if self.embedding is None or self.tokenizer is None or self.association_path is None:
             return
-        if not self.state.roles and not self.state.holders and not self.state.lenders:
+        if self.state.roles or self.state.holders or self.state.lenders:
+            projection, _, _ = build_projection(
+                self.embedding, self.tokenizer, self.state.roles, self.state.holders,
+                self.state.lenders,
+            )
+            for key, expected in self.state.roles.items():
+                query = self.embedding[
+                    torch.tensor(self.tokenizer.encode(key, add_special_tokens=False), device=self.embedding.device)
+                ].float().mean(0)
+                actual, _ = projection.read_label(projection.role_bank, query)
+                if actual != expected:
+                    raise ValueError(f'Role tensor readback mismatch for {key}: {actual} != {expected}')
+            for key, expected in self.state.holders.items():
+                query = self.embedding[
+                    torch.tensor(self.tokenizer.encode(key, add_special_tokens=False), device=self.embedding.device)
+                ].float().mean(0)
+                actual, _ = projection.read_label(projection.holder_bank, query)
+                if actual != expected:
+                    raise ValueError(f'Holder tensor readback mismatch for {key}: {actual} != {expected}')
+            for key, expected in self.state.lenders.items():
+                query = self.embedding[
+                    torch.tensor(self.tokenizer.encode(key, add_special_tokens=False), device=self.embedding.device)
+                ].float().mean(0)
+                actual, _ = projection.read_label(projection.lender_bank, query)
+                if actual != expected:
+                    raise ValueError(f'Lender tensor readback mismatch for {key}: {actual} != {expected}')
+            self.association_path.parent.mkdir(parents=True, exist_ok=True)
+            save_projection(projection, self.association_path)
+            self.projection = projection
+        else:
             self.projection = None
             atomic_save({}, self.association_path)
-            return
-        projection, _, _ = build_projection(
-            self.embedding, self.tokenizer, self.state.roles, self.state.holders,
-            self.state.lenders,
-        )
-        for key, expected in self.state.roles.items():
-            query = self.embedding[
-                torch.tensor(self.tokenizer.encode(key, add_special_tokens=False), device=self.embedding.device)
-            ].float().mean(0)
-            actual, _ = projection.read_label(projection.role_bank, query)
-            if actual != expected:
-                raise ValueError(f'Role tensor readback mismatch for {key}: {actual} != {expected}')
-        for key, expected in self.state.holders.items():
-            query = self.embedding[
-                torch.tensor(self.tokenizer.encode(key, add_special_tokens=False), device=self.embedding.device)
-            ].float().mean(0)
-            actual, _ = projection.read_label(projection.holder_bank, query)
-            if actual != expected:
-                raise ValueError(f'Holder tensor readback mismatch for {key}: {actual} != {expected}')
-        for key, expected in self.state.lenders.items():
-            query = self.embedding[
-                torch.tensor(self.tokenizer.encode(key, add_special_tokens=False), device=self.embedding.device)
-            ].float().mean(0)
-            actual, _ = projection.read_label(projection.lender_bank, query)
-            if actual != expected:
-                raise ValueError(f'Lender tensor readback mismatch for {key}: {actual} != {expected}')
-        self.association_path.parent.mkdir(parents=True, exist_ok=True)
-        save_projection(projection, self.association_path)
-        self.projection = projection
+        if self.provenance_path is not None:
+            if self.state.sources and self.state.timestamps:
+                provenance = build_provenance_projection(
+                    self.embedding, self.tokenizer, self.state.sources, self.state.timestamps,
+                )
+                for key, expected in self.state.sources.items():
+                    query = self.embedding[
+                        torch.tensor(self.tokenizer.encode(key, add_special_tokens=False), device=self.embedding.device)
+                    ].float().mean(0)
+                    actual, _ = provenance.source.read_label(query)
+                    if actual != expected:
+                        raise ValueError(f'Source tensor readback mismatch for {key}: {actual} != {expected}')
+                for key, expected in self.state.timestamps.items():
+                    query = self.embedding[
+                        torch.tensor(self.tokenizer.encode(key, add_special_tokens=False), device=self.embedding.device)
+                    ].float().mean(0)
+                    actual, _ = provenance.temporal.read_label(query)
+                    if actual != expected:
+                        raise ValueError(f'Time tensor readback mismatch for {key}: {actual} != {expected}')
+                self.provenance_path.parent.mkdir(parents=True, exist_ok=True)
+                save_provenance_projection(provenance, self.provenance_path)
+                self.provenance_projection = provenance
+            else:
+                self.provenance_projection = None
+                atomic_save({}, self.provenance_path)
 
     @torch.inference_mode()
     def observe(self, text):
@@ -155,6 +206,7 @@ class LearnedRevisionState:
         scores = self.head(features.unsqueeze(0), torch.ones(1, len(candidates), dtype=torch.bool))[0]
         selected = decode(scores, candidates, text, self.thresholds)
         before = self.state.snapshot()
+        ledger_before = self.state.ledger_snapshot()
         history_length = len(self.state.history)
         spans = [RevisionSpan(kind, candidate.start, candidate.start + candidate.length)
                  for kind, candidate in selected]
@@ -166,11 +218,12 @@ class LearnedRevisionState:
                 self.notice = '记住了。'
         except Exception:
             self.state.restore(before)
+            self.state.restore_ledger(ledger_before)
             del self.state.history[history_length:]
             raise
 
     def _tensor_answer(self, question):
-        if self.projection is None or self.embedding is None or self.tokenizer is None:
+        if self.embedding is None or self.tokenizer is None:
             return None
 
         def query_vector(text):
@@ -178,6 +231,24 @@ class LearnedRevisionState:
             if not ids:
                 return None
             return self.embedding[torch.tensor(ids, device=self.embedding.device)].float().mean(0)
+
+        if re.search(r"之前|原来|上一版|以前|上一个|上一次", question):
+            return None
+
+        event = self.state.latest_event(question)
+        if event is not None and self.provenance_projection is not None:
+            query = query_vector(event['key'])
+            if query is not None:
+                if re.search(r"来源|来自哪|谁告诉|谁说的", question):
+                    label, confidence = self.provenance_projection.source.read_label(query)
+                    if confidence >= .9:
+                        return f'{label}。'
+                if re.search(r"什么时候|哪一次更新|哪次更新|第几次", question):
+                    label, confidence = self.provenance_projection.temporal.read_label(query)
+                    if confidence >= .9:
+                        return f'{label}。'
+        if self.projection is None:
+            return None
 
         if "负责什么" in question or "谁负责" in question or "分工" in question:
             focus_requested = any(pronoun in question for pronoun in ('她', '他', '她们', '他们'))

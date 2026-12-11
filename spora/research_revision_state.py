@@ -3,6 +3,8 @@
 from dataclasses import dataclass, field
 import re
 
+from .research_revision_events import entity_key, make_event
+
 
 NAME = r"[\u3400-\u9fff]{2}"
 CLAUSE = re.compile(r"[^，,、；;。！？!?\n]+")
@@ -35,6 +37,9 @@ class RevisionState:
     role_focus: str | None = None
     holder_focus: str | None = None
     history: list[dict] = field(default_factory=list)
+    events: list[dict] = field(default_factory=list)
+    sources: dict[str, str] = field(default_factory=dict)
+    timestamps: dict[str, str] = field(default_factory=dict)
 
     @property
     def focus(self):
@@ -52,6 +57,9 @@ class RevisionState:
         self.role_focus = None
         self.holder_focus = None
         self.history.clear()
+        self.events.clear()
+        self.sources.clear()
+        self.timestamps.clear()
 
     def snapshot(self):
         return {
@@ -71,10 +79,64 @@ class RevisionState:
         self.role_focus = snapshot.get('role_focus')
         self.holder_focus = snapshot.get('holder_focus')
 
+    def ledger_snapshot(self):
+        return {
+            'events': [dict(event) for event in self.events],
+            'sources': dict(self.sources),
+            'timestamps': dict(self.timestamps),
+        }
+
+    def restore_ledger(self, snapshot):
+        self.events = [dict(event) for event in snapshot['events']]
+        self.sources = dict(snapshot['sources'])
+        self.timestamps = dict(snapshot['timestamps'])
+
+    def rebuild_provenance(self):
+        self.sources.clear()
+        self.timestamps.clear()
+        for event in self.events:
+            self.sources[event['key']] = event['source_label']
+            self.timestamps[event['key']] = event['time_label']
+
+    def _record_changes(self, before, text, *, source_kind='user_statement'):
+        changes = []
+        for entity_kind, old_values, new_values in (
+            ('role', before['roles'], self.roles),
+            ('item', before['holders'], self.holders),
+        ):
+            for entity in sorted(set(old_values) | set(new_values)):
+                old_value = old_values.get(entity)
+                new_value = new_values.get(entity)
+                if old_value != new_value:
+                    changes.append((entity_kind, entity, old_value, new_value))
+        changed = False
+        update_number = max(
+            (event.get('update', event['sequence']) for event in self.events),
+            default=0,
+        ) + 1
+        for entity_kind, entity, old_value, new_value in changes:
+            key = entity_key(entity_kind, entity)
+            prior = next(
+                (event for event in reversed(self.events) if event['key'] == key),
+                None,
+            )
+            event = make_event(
+                len(self.events) + 1, update_number, entity_kind, entity, old_value, new_value,
+                source_kind=source_kind, text=text,
+                undo_of=prior['sequence'] if source_kind == 'user_undo' and prior else None,
+            ).as_dict()
+            self.events.append(event)
+            changed = True
+        if changed:
+            self.rebuild_provenance()
+        return changed
+
     def undo(self):
         if not self.history:
             return False
+        before = self.snapshot()
         self.restore(self.history.pop())
+        self._record_changes(before, '撤回刚才的更新。', source_kind='user_undo')
         return True
 
     def observe_spans(self, text, spans):
@@ -159,6 +221,7 @@ class RevisionState:
         if self.snapshot() != before:
             self.history.append(before)
             del self.history[:-8]
+            self._record_changes(before, text)
 
     def observe(self, text):
         """Apply explicit assignments and transfers from one user turn."""
@@ -209,9 +272,50 @@ class RevisionState:
         if self.snapshot() != before:
             self.history.append(before)
             del self.history[:-8]
+            self._record_changes(before, text)
+
+    def latest_event(self, question=None):
+        events = self.events
+        if question is not None:
+            matched = [event for event in events if event['entity'] in question]
+            if matched:
+                events = matched
+        return events[-1] if events else None
+
+    def historical_answer(self, question):
+        if "负责什么" in question or "任务" in question:
+            people = {
+                value
+                for event in self.events
+                if event['entity_kind'] == 'role'
+                for value in (event['old_value'], event['new_value'])
+                if value is not None
+            }
+            person = next((name for name in people if name in question), None)
+            if person is not None:
+                prior = [
+                    event for event in self.events
+                    if event['entity_kind'] == 'role'
+                    and event['old_value'] == person
+                    and event['new_value'] != person
+                ]
+                if prior:
+                    return f"{prior[-1]['entity']}。"
+        event = self.latest_event(question)
+        if event is not None and event['old_value'] is not None:
+            return f"{event['old_value']}。"
+        return None
 
     def answer(self, question):
         """Return an answer only when an explicit current-state query matches."""
+        event = self.latest_event(question)
+        if re.search(r"来源|来自哪|谁告诉|谁说的", question):
+            return f"{event['source_label']}。" if event else None
+        if re.search(r"什么时候|哪一次更新|哪次更新|第几次", question):
+            return f"{event['time_label']}。" if event else None
+        if re.search(r"之前|原来|上一版|以前|上一个|上一次", question):
+            return self.historical_answer(question)
+
         if "负责什么" in question:
             focus_requested = any(pronoun in question for pronoun in PRONOUNS)
             matching = [

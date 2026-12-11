@@ -146,6 +146,40 @@ class RevisionStateTests(unittest.TestCase):
         self.assertEqual(learned.answer('撤回刚才的更新。'), '已撤回刚才的更新。')
         self.assertEqual(learned.answer('赵晴现在负责什么？'), '赵晴签到。')
 
+    def test_event_ledger_preserves_previous_source_and_time(self):
+        state = RevisionState()
+        state.observe('米乐把雨伞借给闻舟。')
+        state.observe('闻舟把雨伞交给叶岚。')
+        self.assertEqual(state.answer('雨伞之前是谁拿着？'), '闻舟。')
+        self.assertEqual(state.answer('雨伞是什么时候更新的？'), '第2次更新。')
+        self.assertEqual(state.answer('这条记忆来自哪里？'), '你在第2次更新中告诉我的。')
+        self.assertEqual(len(state.events), 2)
+        self.assertEqual(state.events[-1]['old_value'], '闻舟')
+        self.assertEqual(state.events[-1]['new_value'], '叶岚')
+
+        roles = RevisionState()
+        roles.observe('赵晴负责签到。')
+        text = '赵晴换成发资料。'
+        roles.observe_spans(text, [
+            RevisionSpan('person', 0, 2),
+            RevisionSpan('trigger', 2, 4),
+            RevisionSpan('task', 4, 7),
+        ])
+        self.assertEqual(roles.answer('赵晴之前负责什么？'), '签到。')
+        self.assertEqual(roles.answer('赵晴现在负责什么？'), '赵晴发资料。')
+
+    def test_undo_appends_event_without_erasing_history(self):
+        state = RevisionState()
+        state.observe('米乐把雨伞借给闻舟。')
+        state.observe('闻舟把雨伞交给叶岚。')
+        self.assertTrue(state.undo())
+        self.assertEqual(state.answer('雨伞现在谁拿着？'), '闻舟。')
+        self.assertEqual(len(state.events), 3)
+        self.assertEqual(state.events[-1]['operation'], 'undo')
+        self.assertEqual(state.events[-1]['old_value'], '叶岚')
+        self.assertEqual(state.events[-1]['new_value'], '闻舟')
+        self.assertEqual(state.answer('这条记忆来自哪里？'), '你刚才的撤回指令。')
+
     def test_state_update_is_acknowledged_once(self):
         state = RevisionState()
         learned = LearnedRevisionState(state, None, None, None)

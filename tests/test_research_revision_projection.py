@@ -185,6 +185,44 @@ class RevisionProjectionTests(unittest.TestCase):
                 restored._rebuild_associations()
                 self.assertEqual(restored.answer('谁负责什么？'), f'{expected}核对。')
 
+    def test_provenance_tensor_uses_separate_source_and_time_codebooks(self):
+        tokenizer = CharacterTokenizer(
+            '物品雨伞米乐闻舟第1次更新你在中告诉我的:itemrole'
+        )
+        embedding = torch.eye(len(tokenizer.vocab))
+        state = RevisionState()
+        state.observe('米乐把雨伞借给闻舟。')
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            learned = LearnedRevisionState(
+                state, None, None, None,
+                state_path=root / 'state.json', head_sha256='a' * 64,
+                association_path=root / 'associations.pt',
+                provenance_path=root / 'provenance.pt',
+                embedding=embedding, tokenizer=tokenizer, tensor_primary=True,
+            )
+            self.assertIsNotNone(learned.provenance_projection)
+            self.assertEqual(learned.answer('雨伞是什么时候更新的？'), '第1次更新。')
+            self.assertEqual(
+                learned.answer('这条记忆来自哪里？'),
+                '你在第1次更新中告诉我的。',
+            )
+            learned._save()
+
+            restored = LearnedRevisionState(
+                RevisionState(), None, None, None,
+                state_path=root / 'state.json', head_sha256='a' * 64,
+                association_path=root / 'associations.pt',
+                provenance_path=root / 'provenance.pt',
+                embedding=embedding, tokenizer=tokenizer, tensor_primary=True,
+            )
+            self.assertEqual(len(restored.state.events), 1)
+            self.assertEqual(restored.answer('雨伞是什么时候更新的？'), '第1次更新。')
+            self.assertEqual(
+                restored.answer('这条记忆来自哪里？'),
+                '你在第1次更新中告诉我的。',
+            )
+
 
 if __name__ == '__main__':
     unittest.main()

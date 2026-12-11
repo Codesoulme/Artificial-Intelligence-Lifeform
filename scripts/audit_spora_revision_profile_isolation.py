@@ -58,7 +58,8 @@ def main(args):
     for name, text in PROFILE_TURNS:
         profiles[name].observe(text)
         trace.append({'profile': name, 'text': text})
-    profiles['a'].answer('现在谁负责什么？')
+    for profile in profiles.values():
+        profile.answer('现在谁负责什么？')
 
     rows = []
     for name, question, expected in CHECKS:

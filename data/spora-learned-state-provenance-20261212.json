@@ -1,0 +1,64 @@
+{
+  "scope": "Held-out append-only provenance, previous-value, logical-time, and undo tests.",
+  "scenarios": [
+    {
+      "name": "item_version_provenance",
+      "turns": [
+        {"question": "米乐把雨伞借给闻舟。"},
+        {"question": "闻舟把雨伞交给叶岚。"},
+        {
+          "question": "雨伞之前是谁拿着？",
+          "required": ["闻舟"],
+          "forbidden": ["叶岚"]
+        },
+        {
+          "question": "雨伞是什么时候更新的？",
+          "required": ["第2次更新"]
+        },
+        {
+          "question": "这条记忆来自哪里？",
+          "required": ["你在第2次更新中告诉我的"]
+        },
+        {"question": "撤回刚才的更新。"},
+        {
+          "question": "雨伞现在谁拿着？",
+          "required": ["闻舟"],
+          "forbidden": ["叶岚"]
+        },
+        {
+          "question": "雨伞是什么时候更新的？",
+          "required": ["第3次更新"]
+        },
+        {
+          "question": "这条记忆来自哪里？",
+          "required": ["你刚才的撤回指令"]
+        }
+      ]
+    },
+    {
+      "name": "role_version_provenance",
+      "turns": [
+        {"question": "赵晴负责签到。"},
+        {"question": "赵晴换成发资料。"},
+        {
+          "question": "赵晴之前负责什么？",
+          "required": ["签到"],
+          "forbidden": ["发资料"]
+        },
+        {
+          "question": "赵晴现在负责什么？",
+          "required": ["发资料"],
+          "forbidden": ["签到"]
+        },
+        {
+          "question": "赵晴是什么时候更新的？",
+          "required": ["第2次更新"]
+        },
+        {
+          "question": "这条记忆来自哪里？",
+          "required": ["你在第2次更新中告诉我的"]
+        }
+      ]
+    }
+  ]
+}

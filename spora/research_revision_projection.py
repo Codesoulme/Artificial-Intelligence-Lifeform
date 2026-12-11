@@ -34,6 +34,35 @@ class RevisionTensorProjection:
         return self.labels[index], float(scores[index])
 
 
+@dataclass(frozen=True)
+class LabelAssociation:
+    bank: LowRankFastWeight
+    labels: tuple[str, ...]
+    vectors: torch.Tensor
+
+    def __post_init__(self):
+        if (not self.labels or len(self.labels) != len(self.vectors)
+                or len(self.labels) != len(set(self.labels)) or self.vectors.ndim != 2
+                or not bool(torch.isfinite(self.vectors).all())):
+            raise ValueError('Invalid label association')
+
+    def read_label(self, query):
+        query = F.normalize(query.float(), dim=-1)
+        keys = self.bank.keys.to(query.device)
+        values = self.bank.values.to(query.device)
+        read = (query @ keys.T) @ values
+        vectors = self.vectors.to(query.device)
+        scores = F.normalize(read, dim=-1) @ F.normalize(vectors, dim=-1).T
+        index = int(scores.argmax())
+        return self.labels[index], float(scores[index])
+
+
+@dataclass(frozen=True)
+class RevisionProvenanceProjection:
+    source: LabelAssociation
+    temporal: LabelAssociation
+
+
 def encode_phrase(embedding, tokenizer, text):
     ids = tokenizer.encode(text, add_special_tokens=False)
     if not ids:
@@ -76,6 +105,26 @@ def build_projection(embedding, tokenizer, roles, holders, lenders=None):
     )
 
 
+def build_label_association(embedding, tokenizer, mapping):
+    if not mapping:
+        raise ValueError('Label association needs at least one binding')
+    labels = tuple(sorted(set(mapping.values())))
+    vectors = torch.stack([encode_phrase(embedding, tokenizer, label) for label in labels])
+    label_index = {label: index for index, label in enumerate(labels)}
+    keys = torch.stack([encode_phrase(embedding, tokenizer, key) for key in mapping])
+    targets = torch.stack([vectors[label_index[value]] for value in mapping.values()])
+    return LabelAssociation(encode_associations(keys, targets), labels, vectors)
+
+
+def build_provenance_projection(embedding, tokenizer, sources, timestamps):
+    if not sources or not timestamps or set(sources) != set(timestamps):
+        raise ValueError('Provenance projection needs paired source and time bindings')
+    return RevisionProvenanceProjection(
+        build_label_association(embedding, tokenizer, sources),
+        build_label_association(embedding, tokenizer, timestamps),
+    )
+
+
 def save_projection(projection, path):
     atomic_save({
         'role_keys': projection.role_bank.keys.cpu(),
@@ -86,6 +135,19 @@ def save_projection(projection, path):
         'lender_values': projection.lender_bank.values.cpu(),
         'labels': projection.labels,
         'vectors': projection.vectors.cpu(),
+    }, path)
+
+
+def save_provenance_projection(projection, path):
+    atomic_save({
+        'source_keys': projection.source.bank.keys.cpu(),
+        'source_values': projection.source.bank.values.cpu(),
+        'source_labels': projection.source.labels,
+        'source_vectors': projection.source.vectors.cpu(),
+        'time_keys': projection.temporal.bank.keys.cpu(),
+        'time_values': projection.temporal.bank.values.cpu(),
+        'time_labels': projection.temporal.labels,
+        'time_vectors': projection.temporal.vectors.cpu(),
     }, path)
 
 
@@ -101,4 +163,20 @@ def load_projection(path):
         ),
         tuple(payload['labels']),
         payload['vectors'],
+    )
+
+
+def load_provenance_projection(path):
+    payload = torch.load(path, map_location='cpu', weights_only=True)
+    return RevisionProvenanceProjection(
+        LabelAssociation(
+            LowRankFastWeight(payload['source_keys'], payload['source_values']),
+            tuple(payload['source_labels']),
+            payload['source_vectors'],
+        ),
+        LabelAssociation(
+            LowRankFastWeight(payload['time_keys'], payload['time_values']),
+            tuple(payload['time_labels']),
+            payload['time_vectors'],
+        ),
     )

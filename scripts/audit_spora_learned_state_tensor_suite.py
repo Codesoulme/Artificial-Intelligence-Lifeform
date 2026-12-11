@@ -71,8 +71,11 @@ def main(args):
                          'required': required, 'forbidden': forbidden,
                          'checked': checked, 'passed': success})
         association = state_path.with_name(state_path.stem + '-associations.pt')
+        provenance = state_path.with_name(state_path.stem + '-provenance.pt')
         if association.exists() and revision.projection is None:
             raise ValueError(f'Tensor shadow disappeared for {scenario["name"]}')
+        if provenance.exists() and revision.provenance_projection is None:
+            raise ValueError(f'Provenance tensor disappeared for {scenario["name"]}')
         results.append({
             'name': scenario['name'],
             'turns': rows,
@@ -81,6 +84,8 @@ def main(args):
             'role_focus': revision.state.role_focus,
             'holder_focus': revision.state.holder_focus,
             'association_bytes': association.stat().st_size if association.exists() else 0,
+            'provenance_bytes': provenance.stat().st_size if provenance.exists() else 0,
+            'events': len(revision.state.events),
         })
         print(scenario['name'], sum(row['passed'] for row in rows), checks, flush=True)
     if identity != frozen_digest(runtime.organism, runtime.state) or any(
