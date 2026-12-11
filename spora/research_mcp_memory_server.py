@@ -17,6 +17,7 @@ class McpMemoryServer:
         self.learned = learned
         self.proxy = proxy
         self.execute = execute
+        self.resource_subscriptions = set()
 
     @property
     def tool_definition(self):
@@ -139,7 +140,7 @@ class McpMemoryServer:
                 'protocolVersion': requested or PROTOCOL_VERSION,
                 'capabilities': {
                     'tools': {'listChanged': False},
-                    'resources': {'subscribe': False, 'listChanged': False},
+                    'resources': {'subscribe': True, 'listChanged': False},
                     'prompts': {'listChanged': False},
                 },
                 'serverInfo': {'name': 'spora-memory-tools', 'version': '0.1.0'},
@@ -176,6 +177,17 @@ class McpMemoryServer:
                 'mimeType': 'application/json',
                 'text': json.dumps(value, ensure_ascii=False, sort_keys=True),
             }]})
+        if method in {'resources/subscribe', 'resources/unsubscribe'}:
+            if not isinstance(params, dict):
+                return self._error(request_id, -32602, 'Invalid resource parameters')
+            uri = params.get('uri')
+            if uri not in {RESOURCE_PENDING, RESOURCE_CURRENT}:
+                return self._error(request_id, -32602, 'Unknown resource')
+            if method == 'resources/subscribe':
+                self.resource_subscriptions.add(uri)
+            else:
+                self.resource_subscriptions.discard(uri)
+            return self._success(request_id, {})
         if method == 'prompts/list':
             return self._success(request_id, {'prompts': [{
                 'name': 'review_pending_memory',
@@ -268,6 +280,13 @@ class McpMemoryServer:
         finally:
             with output_lock:
                 active.pop(request_id, None)
+        if 'response' in locals() and not response.get('result', {}).get('isError', True):
+            for uri in sorted(self.resource_subscriptions):
+                self._write(output, output_lock, {
+                    'jsonrpc': '2.0',
+                    'method': 'notifications/resources/updated',
+                    'params': {'uri': uri},
+                })
         self._write(output, output_lock, response)
 
     def serve_lines(self, lines, output):

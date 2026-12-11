@@ -252,6 +252,23 @@ review_pending_memory 返回只读审查文本
 快命令生成候选 1
 ```
 
+### MCP 资源订阅
+
+- `initialize` 声明支持资源订阅。
+- 支持 `resources/subscribe` 和 `resources/unsubscribe`。
+- 可订阅 `spora://memory/pending` 和 `spora://memory/current`。
+- 工具调用成功产生记忆变化后，发送 `notifications/resources/updated`。
+- 资源更新通知只包含 URI，客户端需重新读取资源获得最新内容。
+
+真实订阅烟测：
+
+```text
+subscribe spora://memory/pending 成功
+工具调用生成候选 1
+收到 notifications/resources/updated
+通知 URI 为 spora://memory/pending
+```
+
 实现见 [MCP 核心](../spora/research_mcp_memory_server.py) 与 [stdio 服务入口](../scripts/spora_mcp_memory_server.py)。
 
 ### Headless 浏览器渲染导入
@@ -347,7 +364,7 @@ review_pending_memory 返回只读审查文本
 | 聊天回归 | 21/21 自然结束，9/9 明确约束 |
 | 双档案运行中 | 6/6 |
 | 双档案重启恢复 | 6/6 |
-| 单元测试 | 98/98 |
+| 单元测试 | 99/99 |
 
 结果见 [状态合并结果](D:/SPORA/runs/research/spora-learned-state-tensor-suite-v11/result.json)、[聊天结果](D:/SPORA/runs/research/spora-chat-regression-tensor-primary-v8/result.json) 与 [双档案结果](D:/SPORA/runs/research/spora-revision-profile-isolation-v7/result.json)。
 
@@ -360,11 +377,11 @@ review_pending_memory 返回只读审查文本
 - OCR 质量依赖字体、清晰度和扫描角度；Headless 网页不处理登录态、Cookie 或交互操作。
 - 工具代理能够执行用户提供的本地命令，只应在受控机器和明确指令下使用。
 - 工具代理当前只记忆 stdout，不把 stderr 自动写入长期候选。
-- MCP 服务已支持工具、资源、提示模板、取消和进度，但尚未实现资源订阅更新。
+- MCP 资源订阅只覆盖本进程内工具产生的变化；其他进程写入后的跨进程通知尚未实现。
 
 ## 下一步
 
 1. 增加跨组织根信任声明和策略分发签名。
 2. 为来源配置更细的最小权限范围，例如只允许候选、只允许只读或允许直接写入。
 3. 增加 OCR 版面分析、旋转校正和图像预处理。
-4. 增加 MCP 资源订阅，并细分字段或主题级锁。
+4. 增加跨进程资源变更通知，并细分字段或主题级锁。

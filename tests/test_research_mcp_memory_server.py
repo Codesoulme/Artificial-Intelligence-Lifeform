@@ -82,6 +82,7 @@ class McpMemoryServerTests(unittest.TestCase):
         self.assertEqual(listed['result']['tools'][0]['name'], TOOL_NAME)
         self.assertIn('resources', initialized['result']['capabilities'])
         self.assertIn('prompts', initialized['result']['capabilities'])
+        self.assertTrue(initialized['result']['capabilities']['resources']['subscribe'])
 
     def test_tool_call_returns_signed_candidate_summary(self):
         response = self.server.handle({
@@ -192,6 +193,36 @@ class McpMemoryServerTests(unittest.TestCase):
         ]
         self.assertEqual([item['params']['progress'] for item in progress], [0, 1])
         self.assertTrue(any(message.get('id') == 11 for message in messages))
+
+    def test_resource_subscription_emits_updated_notification(self):
+        lines = [
+            json.dumps({
+                'jsonrpc': '2.0', 'id': 20, 'method': 'resources/subscribe',
+                'params': {'uri': RESOURCE_PENDING},
+            }) + '\n',
+            json.dumps({
+                'jsonrpc': '2.0', 'id': 21, 'method': 'tools/call',
+                'params': {
+                    'name': TOOL_NAME,
+                    'arguments': {'command': ['fast'], 'timeout': 5},
+                },
+            }) + '\n',
+        ]
+        output = io.StringIO()
+        self.server.serve_lines(lines, output)
+        messages = [json.loads(line) for line in output.getvalue().splitlines()]
+        updated = [
+            message for message in messages
+            if message.get('method') == 'notifications/resources/updated'
+        ]
+        self.assertEqual(updated[0]['params']['uri'], RESOURCE_PENDING)
+        self.assertTrue(any(message.get('id') == 21 for message in messages))
+        unsubscribed = self.server.handle({
+            'jsonrpc': '2.0', 'id': 22, 'method': 'resources/unsubscribe',
+            'params': {'uri': RESOURCE_PENDING},
+        })
+        self.assertIn('result', unsubscribed)
+        self.assertNotIn(RESOURCE_PENDING, self.server.resource_subscriptions)
 
     def test_stdio_loop_ignores_notification_and_emits_json(self):
         lines = [
