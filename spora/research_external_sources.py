@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from html.parser import HTMLParser
+import io
 from pathlib import Path
 import re
 import shutil
@@ -14,6 +15,7 @@ from urllib.request import Request, urlopen
 DEFAULT_MAX_BYTES = 2 * 1024 * 1024
 DEFAULT_MAX_CHARS = 384
 DEFAULT_MAX_EXTRACTED_CHARS = 5 * 1024 * 1024
+_OCR_ENGINE = None
 
 
 @dataclass(frozen=True)
@@ -117,25 +119,67 @@ def _read_docx(path, max_chars):
     return text
 
 
-def _read_pdf(path, max_chars):
+def ocr_image_bytes(image_bytes, *, minimum_confidence=.3):
+    global _OCR_ENGINE
+    from PIL import Image
+    import numpy as np
+    from rapidocr_onnxruntime import RapidOCR
+
+    if _OCR_ENGINE is None:
+        _OCR_ENGINE = RapidOCR()
+    image = Image.open(io.BytesIO(image_bytes)).convert('RGB')
+    result, _ = _OCR_ENGINE(np.array(image))
+    lines = []
+    for row in result or ():
+        if len(row) < 3 or float(row[2]) < minimum_confidence:
+            continue
+        text = str(row[1]).strip()
+        if text:
+            lines.append(text)
+    return lines
+
+
+def _read_pdf(path, max_chars, *, ocr=True):
+    import pymupdf
     from pypdf import PdfReader
 
     reader = PdfReader(str(path))
     if reader.is_encrypted and reader.decrypt('') == 0:
         raise ValueError('Encrypted PDF documents are not supported')
-    parts = []
+    parts = [reader.pages[page_number].extract_text() or '' for page_number in range(len(reader.pages))]
+    if ocr:
+        low_text_pages = [
+            page_number for page_number, text in enumerate(parts)
+            if len(text.strip()) < 20
+        ]
+        if low_text_pages:
+            document = pymupdf.open(path)
+            try:
+                for page_number in low_text_pages:
+                    page = document[page_number]
+                    pixmap = page.get_pixmap(
+                        matrix=pymupdf.Matrix(2, 2),
+                        colorspace=pymupdf.csRGB,
+                        alpha=False,
+                    )
+                    ocr_text = '\n'.join(ocr_image_bytes(pixmap.tobytes('png')))
+                    if ocr_text:
+                        parts[page_number] = ocr_text
+            finally:
+                document.close()
     total = 0
-    for page_number in range(len(reader.pages)):
-        text = reader.pages[page_number].extract_text() or ''
+    normalized_parts = []
+    for text in parts:
         total += len(text)
         if total > max_chars:
             raise ValueError('PDF extracted text exceeds limit')
         if text.strip():
-            parts.append(text)
-    return normalize_text('\n\n'.join(parts))
+            normalized_parts.append(text)
+    return normalize_text('\n\n'.join(normalized_parts))
 
 
-def read_document(path, *, max_bytes=DEFAULT_MAX_BYTES, max_chars=DEFAULT_MAX_EXTRACTED_CHARS):
+def read_document(path, *, max_bytes=DEFAULT_MAX_BYTES, max_chars=DEFAULT_MAX_EXTRACTED_CHARS,
+                  ocr=True):
     path = Path(path)
     if not path.is_file():
         raise ValueError('Document path is not a file')
@@ -148,7 +192,7 @@ def read_document(path, *, max_bytes=DEFAULT_MAX_BYTES, max_chars=DEFAULT_MAX_EX
     if suffix == '.docx':
         text = _read_docx(path, max_chars)
     elif suffix == '.pdf':
-        text = _read_pdf(path, max_chars)
+        text = _read_pdf(path, max_chars, ocr=ocr)
     elif suffix not in {'.txt', '.md', ''}:
         raise ValueError('Unsupported document format')
     else:
@@ -261,10 +305,10 @@ def ingest_text(learned, text, *, source_kind, max_chars=DEFAULT_MAX_CHARS):
     return ingested
 
 
-def ingest_document(learned, path, *, max_chars=DEFAULT_MAX_CHARS):
+def ingest_document(learned, path, *, max_chars=DEFAULT_MAX_CHARS, ocr=True):
     return ingest_text(
         learned,
-        read_document(path),
+        read_document(path, ocr=ocr),
         source_kind='document',
         max_chars=max_chars,
     )

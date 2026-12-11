@@ -119,6 +119,7 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 - 支持 UTF-8 纯文本、Markdown、DOCX 和 PDF。
 - DOCX 提取正文段落和表格单元格。
 - PDF 逐页提取文本，拒绝加密文件。
+- 文字层不足 20 字的 PDF 页面自动使用 RapidOCR 识别中英文。
 - 所有文档限制为原始文件 2MB、提取文本最多 5M 字。
 - 网页只允许无用户信息的 HTTP/HTTPS URL，响应上限 2MB。
 - HTML 使用标准库解析正文，跳过 script、style、noscript 和 SVG。
@@ -147,6 +148,16 @@ Ed25519 密钥对支持生成、PEM 持久化和重新加载。`cryptography` �
 提取跨度 6
 新增候选 2
 当前角色状态保持为空
+```
+
+真实扫描 PDF OCR 导入：
+
+```text
+字符 9
+提取跨度 3
+新增候选 1
+当前角色状态保持为空
+来源 document
 ```
 
 ## 本地工具结果代理
@@ -300,7 +311,7 @@ stdout 10 字
 | 聊天回归 | 21/21 自然结束，9/9 明确约束 |
 | 双档案运行中 | 6/6 |
 | 双档案重启恢复 | 6/6 |
-| 单元测试 | 93/93 |
+| 单元测试 | 94/94 |
 
 结果见 [状态合并结果](D:/SPORA/runs/research/spora-learned-state-tensor-suite-v11/result.json)、[聊天结果](D:/SPORA/runs/research/spora-chat-regression-tensor-primary-v8/result.json) 与 [双档案结果](D:/SPORA/runs/research/spora-revision-profile-isolation-v7/result.json)。
 
@@ -310,7 +321,7 @@ stdout 10 字
 - 工具回执尚未接入真实工具体，目前只有写入 API 和持久化语义。
 - 会话号是进程启动时生成的本地标识，不是认证身份。
 - 候选确认只覆盖角色负责人和物品持有人。
-- 扫描版 PDF 尚未接 OCR；Headless 网页不处理登录态、Cookie 或交互操作。
+- OCR 质量依赖字体、清晰度和扫描角度；Headless 网页不处理登录态、Cookie 或交互操作。
 - 工具代理能够执行用户提供的本地命令，只应在受控机器和明确指令下使用。
 - 工具代理当前只记忆 stdout，不把 stderr 自动写入长期候选。
 - MCP 服务目前提供单一工具调用接口，尚未实现资源、提示模板和取消请求。
@@ -319,5 +330,5 @@ stdout 10 字
 
 1. 增加跨组织根信任声明和策略分发签名。
 2. 为来源配置更细的最小权限范围，例如只允许候选、只允许只读或允许直接写入。
-3. 增加扫描 PDF OCR。
+3. 增加 OCR 版面分析、旋转校正和图像预处理。
 4. 增加 MCP 取消、进度通知、资源读取，并细分字段或主题级锁。

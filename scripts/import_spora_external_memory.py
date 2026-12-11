@@ -28,7 +28,12 @@ def main(args):
         tensor_primary=True,
     )
     if args.document is not None:
-        ingested = ingest_document(learned, args.document, max_chars=args.max_chars)
+        ingested = ingest_document(
+            learned,
+            args.document,
+            max_chars=args.max_chars,
+            ocr=not args.no_ocr,
+        )
         source = {'kind': 'document', 'path': str(args.document.resolve())}
     else:
         ingested = ingest_web(
@@ -61,6 +66,8 @@ if __name__ == '__main__':
     source.add_argument('--document', type=Path)
     source.add_argument('--url')
     parser.add_argument('--max-chars', type=int, default=384)
+    parser.add_argument('--no-ocr', action='store_true',
+                        help='Disable OCR fallback for scanned PDF pages')
     parser.add_argument('--rendered', action='store_true',
                         help='Use a local headless browser instead of raw HTTP')
     parser.add_argument('--browser', type=Path,

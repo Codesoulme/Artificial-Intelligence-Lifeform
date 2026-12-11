@@ -115,6 +115,34 @@ class ExternalSourceTests(unittest.TestCase):
             pdf_text = read_document(pdf_path)
             self.assertIn('Zhao Qing', pdf_text)
 
+    def test_scanned_pdf_uses_ocr_fallback(self):
+        font_path = Path(r'C:\Windows\Fonts\msyh.ttc')
+        if not font_path.is_file():
+            self.skipTest('Chinese OCR test font is unavailable')
+        with TemporaryDirectory() as directory:
+            import pymupdf
+            from PIL import Image, ImageDraw, ImageFont
+
+            root = Path(directory)
+            image = Image.new('RGB', (900, 240), 'white')
+            draw = ImageDraw.Draw(image)
+            font = ImageFont.truetype(str(font_path), 46)
+            draw.text((40, 70), '顾宁负责核对名单。', font=font, fill='black')
+            image_path = root / 'scan.png'
+            image.save(image_path)
+            pdf_path = root / 'scan.pdf'
+            document = pymupdf.open()
+            page = document.new_page(width=900, height=240)
+            page.insert_image(page.rect, filename=str(image_path))
+            document.save(pdf_path)
+            document.close()
+
+            text = read_document(pdf_path)
+            self.assertIn('负责', text)
+            self.assertIn('核对名单', text)
+            with self.assertRaises(ValueError):
+                read_document(pdf_path, ocr=False)
+
     def test_web_fetch_converts_html_to_text(self):
         response = FakeResponse('<html><body><p>苏瑶负责拍照。</p></body></html>'.encode())
         with patch('spora.research_external_sources.urlopen', return_value=response):
