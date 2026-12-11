@@ -26,10 +26,14 @@ from scripts.audit_spora_typed_composition import SLOTS, arrangement
 from scripts.audit_spora_version_coverage import write_fresh
 from scripts.audit_spora_versioned_memory_generation import read_versions
 from scripts.deepseek_spora_full_stream_loader import load_full_streamed
+from scripts.spora_rating_choice_commands import HELP as RATING_HELP, RatingChoiceCommands
 from scripts.deepseek_spora_ttt_read_adapter_pilot import generate
 from spora.awake_chat import awake_chat_lines
 from spora.integrated_checkpoint import load_integrated_runtime
+from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_multi_version_route import resolve_address
+from spora.research_rating_choice_store import RatingChoiceStore
+from spora.research_revision_state import RevisionState
 from spora.research_recurrent_decode import load_recurrent_replacements
 from spora.research_ttt_ntp import LowRankFastWeight
 from spora.research_version_dialogue_scope import (PartialLookup, advance_scope, ambiguous_partial_reply, archive_lookup_canceled,
@@ -181,19 +185,25 @@ def ask_spoken_approval(address):
 
 class VersionChat:
     def __init__(self, store, model, tokenizer, reader, propose, settings, *, ordinary_tokens, composer=None,
-                 typed_lookup=False, awake=None, spoken=None):
+                 typed_lookup=False, awake=None, spoken=None, rating_choices=None,
+                 typed_revision_state=False, revision_state=None):
         self.store, self.model, self.tokenizer, self.reader = store, model, tokenizer, reader
         self.propose, self.settings, self.ordinary_tokens = propose, settings, ordinary_tokens
         self.composer = composer
         self.typed_lookup = typed_lookup
         self.awake = awake
         self.spoken = spoken
+        self.rating_choices = rating_choices
+        self.typed_revision_state = typed_revision_state
+        self.external_revision_state = revision_state
         embedding = model.get_input_embeddings().weight.detach()
         self.columns = compress_dimension(embedding.shape[1]).to(embedding.device)
         self.codebook = F.normalize(embedding.index_select(1, self.columns).float(), dim=-1)
-        self.reset_dialogue()
+        self.reset_dialogue(reset_revision=False)
 
-    def reset_dialogue(self):
+    def reset_dialogue(self, *, keep_rating_context=False, reset_revision=True):
+        if self.rating_choices is not None and not keep_rating_context:
+            self.rating_choices.reset()
         if self.awake is not None:
             self.awake[1]()
         self.history, self.scope, self.pending = [], (), None
@@ -201,6 +211,12 @@ class VersionChat:
         self.partial_lookup = None
         self.spoken_pending = None
         self.compose_selection, self.compose_pending = (), None
+        if self.external_revision_state is not None:
+            if reset_revision:
+                self.external_revision_state.reset()
+            self.revision_state = self.external_revision_state
+        else:
+            self.revision_state = RevisionState() if self.typed_revision_state else None
 
     @torch.inference_mode()
     def save(self, raw, today):
@@ -296,6 +312,8 @@ class VersionChat:
     def turn(self, question, today):
         if len(question) > 512:
             raise ValueError('每条消息最多 512 个字符。')
+        if self.revision_state is not None:
+            self.revision_state.observe(question)
         if deferred_lookup(question):
             self.reset_dialogue()
             return {'kind': 'defer', 'answer': '好，等你想查时再说。', 'selected': [], 'reasons': []}
@@ -392,8 +410,13 @@ class VersionChat:
         selected = []
         if not targets:
             kind = 'chat'
-            output = generate(self.model, self.tokenizer, question, history=self.history, max_new_tokens=self.ordinary_tokens)
-            answer = output['answer']
+            controlled = self.revision_state.answer(question) if self.revision_state is not None else None
+            if controlled is not None:
+                answer = controlled
+            else:
+                output = generate(self.model, self.tokenizer, question, history=self.history,
+                                  max_new_tokens=self.ordinary_tokens)
+                answer = output['answer']
         elif None in route or len(route) > 2 or len(set(route)) != len(route):
             kind = 'clarify'
             answer = clarify(catalog, targets, reasons, today)
@@ -456,6 +479,8 @@ class VersionChat:
             help_text = [HELP]
             if self.composer is not None:
                 help_text.append(COMPOSE_HELP)
+            if self.rating_choices is not None:
+                help_text.append(RATING_HELP)
             if self.awake is not None:
                 help_text.append(AWAKE_HELP)
             if self.spoken is not None:
@@ -465,6 +490,11 @@ class VersionChat:
         if line == '/清空对话':
             self.reset_dialogue()
             return {'kind': 'reset', 'answer': '已清空本轮对话，记忆记录已保留。'}
+        if self.rating_choices is not None:
+            rating = self.rating_choices.dispatch(line)
+            if rating is not None:
+                self.reset_dialogue(keep_rating_context=True)
+                return rating
         if line.startswith('/记 '):
             return self.save(line[3:], date.today())
         if line.startswith('/成句 '):
@@ -513,7 +543,14 @@ def composition_head(directory, width, device):
 
 
 @contextmanager
-def local_model(recurrent, *, attention_mode='recurrent'):
+def local_model(recurrent, *, integrated_checkpoint=None, attention_mode='recurrent', expected_layers=None):
+    if integrated_checkpoint is not None:
+        model = load_full_streamed(stage_output_projection=True)
+        runtime = load_integrated_runtime(integrated_checkpoint, model, base.MODEL, disposable_base=True)
+        runtime.decoder.eval().requires_grad_(False)
+        model.lm_head.to(model.device)
+        yield model
+        return
     if recurrent is None:
         yield load_full_streamed()
         return
@@ -530,8 +567,9 @@ def local_model(recurrent, *, attention_mode='recurrent'):
     if decoder.position_table_max_position < limit:
         extend_positions(decoder, rotary, limit)
     replacements = load_recurrent_replacements(decoder, layers, base.sha(checkpoint))
-    if tuple(replacements) != (19, 22):
-        raise ValueError('请按顺序提供第 19、22 层循环注意力权重。')
+    expected = expected_layers or ((22,) if len(layers) == 1 else (19, 22))
+    if tuple(replacements) != expected:
+        raise ValueError(f'循环注意力权重须依次对应这些层：{", ".join(map(str, expected))}。')
     torch.cuda.empty_cache()
     model.lm_head.to(model.device)
 
@@ -553,7 +591,8 @@ def main(args):
     if interactive:
         print('正在校验并加载本机模型，首次打开可能需要约一分钟。', flush=True)
     reader_path, normalizer_path, writer_path, binding = artifacts(args.reader, args.normalizer)
-    with local_model(args.recurrent) as model:
+    with local_model(args.recurrent, integrated_checkpoint=args.integrated_checkpoint,
+                     expected_layers=args.recurrent_indices) as model:
         run_chat(args, model, reader_path, normalizer_path, writer_path, binding, interactive)
 
 
@@ -608,6 +647,9 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
     args.profile.mkdir(parents=True, exist_ok=True)
     database = args.profile / 'versions.sqlite3'
     with VersionStore(database, binding, create=not database.exists()) as store, ExitStack() as resources:
+        rating_path = args.profile / 'rating-choices.sqlite3'
+        rating = (RatingChoiceCommands(resources.enter_context(RatingChoiceStore(rating_path, binding)))
+                  if args.rating_choices else None)
         awake = None
         lines = terminal_lines(interactive)
         if args.awake_state is not None:
@@ -618,6 +660,10 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
                          base.MODEL / 'model.safetensors', *recurrent)
             if args.spoken_lookup is not None:
                 protected += (args.spoken_lookup / 'public.pt', args.spoken_lookup / 'result.json')
+            if args.role_drafts is not None:
+                protected += (args.role_drafts / 'head.pt', args.role_drafts / 'result.json')
+            if rating is not None or rating_path.exists():
+                protected += (rating_path,)
             if path in {file.resolve() for file in protected}:
                 raise ValueError('在线状态需要使用独立文件。')
             individual = {'codec': binding, 'profile': str(database.resolve()),
@@ -634,11 +680,28 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
                 clear_topics_on_sleep=True, core_device='cpu',
             ))
             awake = (observe, consume, bind)
+        revision = None
+        if args.learned_revision_head is not None:
+            revision = LearnedRevisionState.from_files(
+                args.learned_revision_head, args.learned_revision_result, model, tokenizer,
+                state_path=args.profile / 'learned-revision-state.json',
+                tensor_primary=args.learned_tensor_primary,
+            )
+        elif args.typed_revision_state:
+            revision = RevisionState()
         chat = VersionChat(store, model, tokenizer, reader.eval().to(model.device), propose, settings,
                            ordinary_tokens=args.reply_tokens, composer=composer, typed_lookup=args.recurrent is not None,
-                           awake=awake, spoken=spoken)
+                           awake=awake, spoken=spoken, rating_choices=rating,
+                           typed_revision_state=args.typed_revision_state, revision_state=revision)
+        drafts = None
+        if args.role_drafts is not None:
+            from scripts.spora_role_draft_commands import HELP as DRAFT_HELP, NATURAL_HELP, REVIEW_HELP, RoleDraftCommands
+            drafts = RoleDraftCommands(args.role_drafts, args.recurrent, chat, natural=args.natural_role_drafts,
+                                       review=args.draft_confirmation)
         if interactive:
-            backend = '循环注意力版' if args.recurrent else '原始注意力版'
+            backend = {(): '原始注意力版', (22,): '第 22 层循环注意力试验版',
+                       (19, 22): '第 19、22 层循环注意力版',
+                       (22, 24): '第 22、24 层循环注意力试验版'}[args.recurrent_indices]
             print(f'孢子版本记忆已就绪。当前使用{backend}。输入 /帮助 查看用法。', flush=True)
         for raw in lines:
             line = raw.strip()
@@ -647,7 +710,17 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
             if not line:
                 continue
             try:
-                result = chat.dispatch(line)
+                result = None if drafts is None else drafts.dispatch(line)
+                if result is None:
+                    result = chat.dispatch(line)
+                    if drafts is not None and line == '/帮助':
+                        result['answer'] += '\n' + DRAFT_HELP
+                        if args.natural_role_drafts:
+                            result['answer'] += '\n' + NATURAL_HELP
+                        if args.draft_confirmation:
+                            result['answer'] += '\n' + REVIEW_HELP
+                    elif drafts is not None and line == '/清空对话':
+                        drafts.clear()
             except (ValueError, sqlite3.Error) as error:
                 result = {'kind': 'error', 'answer': str(error)}
             print(json.dumps(result, ensure_ascii=False) if args.json else f"孢子> {result['answer']}", flush=True)
@@ -663,22 +736,75 @@ def terminal_lines(interactive):
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--profile', type=Path, default=Path('runs/spora-version-chat-local'))
+    cli.add_argument('--profile', type=Path, default=Path('runs/spora-local-profile'))
     cli.add_argument('--reader', type=Path, default=Path('runs/spora-dual-version-reply-v1'))
     cli.add_argument('--normalizer', type=Path, default=Path('runs/spora-version-normalizer-v1'))
     cli.add_argument('--composition', type=Path, help='Enable the audited typed composition head')
-    cli.add_argument('--recurrent', nargs=3, type=Path, metavar=('CHECKPOINT', 'LAYER19', 'LAYER22'),
-                     help='Load the integrated recurrent SPORA checkpoint and both layer directories')
+    recurrent_options = cli.add_mutually_exclusive_group()
+    recurrent_options.add_argument('--recurrent', nargs=3, type=Path, metavar=('CHECKPOINT', 'LAYER19', 'LAYER22'),
+                                   help='Load the integrated recurrent SPORA checkpoint and both layer directories')
+    recurrent_options.add_argument('--recurrent-layer22', nargs=2, type=Path, dest='recurrent',
+                                   metavar=('CHECKPOINT', 'LAYER22'), help='Try the layer-22-only recurrent layout')
+    recurrent_options.add_argument('--recurrent-layers22-24', nargs=3, type=Path, dest='layers22_24',
+                                   metavar=('CHECKPOINT', 'LAYER22', 'LAYER24'), help='Try recurrent layers 22 and 24')
+    recurrent_options.add_argument('--integrated-checkpoint', type=Path,
+                                   help='Load one integrated parent checkpoint without external recurrent weights')
     cli.add_argument('--awake-state', type=Path, help='Run and persist the online CPU state')
     cli.add_argument('--awake-core', type=Path, default=Path('runs/p24-awake/core-seed7.pt'))
     cli.add_argument('--spoken-lookup', type=Path, help='Propose a memory address for explicit confirmation')
+    cli.add_argument('--rating-choices', action='store_true', help='Enable the local rating decision workspace')
+    cli.add_argument('--role-drafts', type=Path, help='Enable the experimental session-local role drafts')
+    cli.add_argument('--natural-role-drafts', action='store_true', help='Accept supported Chinese draft instructions')
+    cli.add_argument('--draft-confirmation', action='store_true', help='Preview the current draft revision before applying an operation')
+    cli.add_argument('--typed-revision-state', action='store_true',
+                     help='Use the bounded role and transfer state controller')
+    cli.add_argument('--learned-revision-head', type=Path,
+                     help='Use learned span extraction for revision state')
+    cli.add_argument('--learned-revision-result', type=Path,
+                     help='Calibration result for the learned revision head')
+    cli.add_argument('--learned-tensor-primary', action='store_true',
+                     help='Read role and holder values from the low-rank tensor first')
     cli.add_argument('--reply-tokens', type=int, default=72)
     cli.add_argument('--json', action='store_true', help='Emit one JSON record per stdin line')
     options = cli.parse_args()
     if not 1 <= options.reply_tokens <= 256:
         cli.error('--reply-tokens must be between 1 and 256')
-    if options.spoken_lookup is not None and options.recurrent is None:
-        cli.error('--spoken-lookup requires the supported recurrent weights')
+    single_layer = len(options.recurrent or ()) == 2
+    if options.integrated_checkpoint is not None:
+        options.recurrent_indices = ()
+    elif options.layers22_24 is not None:
+        options.recurrent = options.layers22_24
+        options.recurrent_indices = (22, 24)
+    else:
+        options.recurrent_indices = {0: (), 2: (22,), 3: (19, 22)}[len(options.recurrent or ())]
+    if options.role_drafts is not None and not single_layer:
+        cli.error('--role-drafts requires the --recurrent-layer22 layout')
+    if options.natural_role_drafts and options.role_drafts is None:
+        cli.error('--natural-role-drafts requires --role-drafts')
+    if options.draft_confirmation and options.role_drafts is None:
+        cli.error('--draft-confirmation requires --role-drafts')
+    if options.typed_revision_state and options.integrated_checkpoint is None:
+        cli.error('--typed-revision-state requires --integrated-checkpoint')
+    if bool(options.learned_revision_head) != bool(options.learned_revision_result):
+        cli.error('--learned-revision-head and --learned-revision-result are required together')
+    if options.learned_revision_head is not None and options.integrated_checkpoint is None:
+        cli.error('--learned-revision-head requires --integrated-checkpoint')
+    if options.learned_revision_head is not None and options.typed_revision_state:
+        cli.error('Choose symbolic or learned revision state, not both')
+    if options.learned_tensor_primary and options.learned_revision_head is None:
+        cli.error('--learned-tensor-primary requires --learned-revision-head')
+    if options.profile is None:
+        profile_names = {
+            (22,): 'runs/spora-version-chat-layer22',
+            (22, 24): 'runs/spora-version-chat-layers22-24',
+        }
+        options.profile = Path(
+            'runs/spora-version-chat-revision-v3'
+            if options.integrated_checkpoint is not None
+            else profile_names.get(options.recurrent_indices, 'runs/spora-version-chat-local')
+        )
+    if options.spoken_lookup is not None and options.recurrent_indices != (19, 22):
+        cli.error('--spoken-lookup requires the two-layer --recurrent layout')
     try:
         main(options)
     except (OSError, ValueError, KeyError, sqlite3.Error) as error:

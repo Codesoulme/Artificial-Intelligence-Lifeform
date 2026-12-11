@@ -1,0 +1,47 @@
+{
+  "scope": "Held-out span extraction for names, tasks, items and relation triggers. Do not use for training.",
+  "rows": [
+    {
+      "name": "role-initial",
+      "text": "活动当天赵晴负责签到，韩州负责发资料，苏瑶负责拍照。",
+      "spans": [
+        {"type": "person", "text": "赵晴"},
+        {"type": "task", "text": "签到"},
+        {"type": "trigger", "text": "负责"},
+        {"type": "person", "text": "韩州"},
+        {"type": "task", "text": "发资料"},
+        {"type": "trigger", "text": "负责"},
+        {"type": "person", "text": "苏瑶"},
+        {"type": "task", "text": "拍照"},
+        {"type": "trigger", "text": "负责"}
+      ]
+    },
+    {
+      "name": "role-update",
+      "text": "取消拍照。换成赵晴发资料、苏瑶签到。",
+      "spans": [
+        {"type": "trigger", "text": "取消"},
+        {"type": "task", "text": "拍照"},
+        {"type": "trigger", "text": "换成"},
+        {"type": "person", "text": "赵晴"},
+        {"type": "task", "text": "发资料"},
+        {"type": "person", "text": "苏瑶"},
+        {"type": "task", "text": "签到"}
+      ]
+    },
+    {
+      "name": "object-transfer",
+      "text": "阿青把一本杂志借给小陈；小陈把一支钢笔借给阿青。",
+      "spans": [
+        {"type": "person", "text": "阿青"},
+        {"type": "item", "text": "一本杂志"},
+        {"type": "trigger", "text": "借给"},
+        {"type": "person", "text": "小陈"},
+        {"type": "person", "text": "小陈"},
+        {"type": "item", "text": "一支钢笔"},
+        {"type": "trigger", "text": "借给"},
+        {"type": "person", "text": "阿青"}
+      ]
+    }
+  ]
+}

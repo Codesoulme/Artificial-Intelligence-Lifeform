@@ -1,0 +1,44 @@
+{
+  "scope": "Held-out undo tests for persisted revision snapshots.",
+  "scenarios": [
+    {
+      "name": "undo_role_replace",
+      "turns": [
+        {"question": "赵晴负责签到。"},
+        {"question": "她换成发资料。"},
+        {"question": "撤回刚才的更新。"},
+        {
+          "question": "赵晴现在负责什么？",
+          "required": ["签到"],
+          "forbidden": ["发资料"]
+        }
+      ]
+    },
+    {
+      "name": "undo_second_transfer",
+      "turns": [
+        {"question": "米乐把雨伞借给闻舟。"},
+        {"question": "闻舟把雨伞交给叶岚。"},
+        {"question": "撤回刚才的更新。"},
+        {
+          "question": "雨伞现在谁拿着？只回答姓名。",
+          "required": ["闻舟"],
+          "forbidden": ["叶岚"]
+        }
+      ]
+    },
+    {
+      "name": "undo_added_duty",
+      "turns": [
+        {"question": "闻岚负责记录时间。"},
+        {"question": "她还负责调试音响。"},
+        {"question": "撤回刚才的更新。"},
+        {
+          "question": "闻岚现在负责什么？",
+          "required": ["记录时间"],
+          "forbidden": ["调试音响"]
+        }
+      ]
+    }
+  ]
+}

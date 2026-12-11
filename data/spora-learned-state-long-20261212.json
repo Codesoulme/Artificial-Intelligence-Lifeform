@@ -1,0 +1,82 @@
+{
+  "scope": "Longer held-out dialogues that insert unrelated turns between state updates and final queries.",
+  "scenarios": [
+    {
+      "name": "long_role_revision",
+      "turns": [
+        {"question": "顾岑负责校对文稿，林舟负责调试音响，许宁负责布置会场。"},
+        {"question": "取消校对文稿。换成顾岑布置会场、许宁校对文稿。"},
+        {"question": "今天外面下雨了。"},
+        {"question": "我晚一点回家。"},
+        {"question": "记得多喝水。"},
+        {
+          "question": "现在谁负责什么？",
+          "required": ["顾岑.{0,8}布置会场", "许宁.{0,8}校对文稿", "林舟.{0,8}调试音响"],
+          "forbidden": ["顾岑.{0,4}校对文稿", "许宁.{0,4}布置会场"]
+        }
+      ]
+    },
+    {
+      "name": "long_transfer_return",
+      "turns": [
+        {"question": "程见把指南针交给叶岚；叶岚把指南针借给许宁。"},
+        {"question": "我下午要去仓库。"},
+        {"question": "中午可能来不及吃饭。"},
+        {
+          "question": "指南针现在谁拿着？只回答姓名。",
+          "required": ["许宁"],
+          "forbidden": ["程见|叶岚"]
+        },
+        {"question": "许宁把指南针还给程见。"},
+        {"question": "文件先放在桌上。"},
+        {
+          "question": "指南针现在谁拿着？只回答姓名。",
+          "required": ["程见"],
+          "forbidden": ["许宁|叶岚"]
+        }
+      ]
+    },
+    {
+      "name": "unrelated_role_distractor",
+      "turns": [
+        {"question": "罗遥负责开门，宋禾负责关灯。"},
+        {"question": "何青负责记录时间。"},
+        {"question": "取消开门。"},
+        {"question": "窗外的树叶被风吹动了。"},
+        {"question": "晚一点再讨论天气。"},
+        {
+          "question": "现在谁负责什么？",
+          "required": ["宋禾.{0,8}关灯", "何青.{0,8}记录时间"],
+          "forbidden": ["开门"]
+        }
+      ]
+    },
+    {
+      "name": "same_person_reassignment",
+      "turns": [
+        {"question": "闻岚负责记录时间。"},
+        {"question": "换成闻岚调试音响。"},
+        {"question": "今天先到这里。"},
+        {"question": "稍后再检查设备。"},
+        {
+          "question": "闻岚现在负责什么？",
+          "required": ["调试音响"],
+          "forbidden": ["记录时间"]
+        }
+      ]
+    },
+    {
+      "name": "same_item_two_hops",
+      "turns": [
+        {"question": "米乐把雨伞借给闻舟；闻舟把雨伞交给叶岚。"},
+        {"question": "今天风有点大。"},
+        {"question": "晚些时候可能会停。"},
+        {
+          "question": "雨伞现在谁拿着？只回答姓名。",
+          "required": ["叶岚"],
+          "forbidden": ["米乐|闻舟"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "Second held-out extraction set. Names, tasks and items are excluded from synthetic training vocabulary.",
+  "rows": [
+    {
+      "name": "role-initial-v2",
+      "text": "晚间活动由祝宁负责校对字幕，梁舟负责调试音响，闻岚负责布置展台。",
+      "spans": [
+        {"type": "person", "text": "祝宁"},
+        {"type": "task", "text": "校对字幕"},
+        {"type": "trigger", "text": "负责"},
+        {"type": "person", "text": "梁舟"},
+        {"type": "task", "text": "调试音响"},
+        {"type": "trigger", "text": "负责"},
+        {"type": "person", "text": "闻岚"},
+        {"type": "task", "text": "布置展台"},
+        {"type": "trigger", "text": "负责"}
+      ]
+    },
+    {
+      "name": "role-update-v2",
+      "text": "取消校对字幕。换成祝宁调试音响、闻岚布置展台。",
+      "spans": [
+        {"type": "trigger", "text": "取消"},
+        {"type": "task", "text": "校对字幕"},
+        {"type": "trigger", "text": "换成"},
+        {"type": "person", "text": "祝宁"},
+        {"type": "task", "text": "调试音响"},
+        {"type": "person", "text": "闻岚"},
+        {"type": "task", "text": "布置展台"}
+      ]
+    },
+    {
+      "name": "object-transfer-v2",
+      "text": "祝宁把一个卷尺借给梁舟；梁舟把一副护目镜借给祝宁。",
+      "spans": [
+        {"type": "person", "text": "祝宁"},
+        {"type": "item", "text": "一个卷尺"},
+        {"type": "trigger", "text": "借给"},
+        {"type": "person", "text": "梁舟"},
+        {"type": "person", "text": "梁舟"},
+        {"type": "item", "text": "一副护目镜"},
+        {"type": "trigger", "text": "借给"},
+        {"type": "person", "text": "祝宁"}
+      ]
+    }
+  ]
+}

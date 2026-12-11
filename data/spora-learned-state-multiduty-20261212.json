@@ -1,0 +1,53 @@
+{
+  "scope": "Held-out multiple-duty and corrective role tests for learned revision state.",
+  "scenarios": [
+    {
+      "name": "add_second_duty",
+      "turns": [
+        {"question": "闻岚负责记录时间。"},
+        {"question": "闻岚还负责调试音响。"},
+        {
+          "question": "闻岚现在负责什么？",
+          "required": ["记录时间", "调试音响"]
+        }
+      ]
+    },
+    {
+      "name": "remove_one_duty",
+      "turns": [
+        {"question": "闻岚负责记录时间，也负责调试音响。"},
+        {"question": "闻岚不再负责调试音响。"},
+        {
+          "question": "闻岚现在负责什么？",
+          "required": ["记录时间"],
+          "forbidden": ["调试音响"]
+        }
+      ]
+    },
+    {
+      "name": "correct_person",
+      "turns": [
+        {"question": "赵晴负责签到。"},
+        {"question": "不是赵晴，是苏瑶负责签到。"},
+        {
+          "question": "现在谁负责签到？",
+          "required": ["苏瑶"],
+          "forbidden": ["赵晴"]
+        }
+      ]
+    },
+    {
+      "name": "replace_then_add",
+      "turns": [
+        {"question": "顾岑负责校对文稿，林舟负责检查门窗。"},
+        {"question": "换成顾岑布置会场、许宁校对文稿。"},
+        {"question": "林舟还负责调试音响。"},
+        {
+          "question": "现在谁负责什么？",
+          "required": ["顾岑.{0,8}布置会场", "许宁.{0,8}校对文稿", "林舟.{0,8}检查门窗", "林舟.{0,8}调试音响"],
+          "forbidden": ["顾岑.{0,4}校对文稿"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": "spora-learned-revision-state-v1",
+  "head_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "state": {
+    "roles": {
+      "核对名单": "顾宁",
+      "记录时间": "宋禾"
+    },
+    "holders": {
+      "指南针": "程见",
+      "雨伞": "叶岚"
+    },
+    "lenders": {
+      "指南针": "米乐",
+      "雨伞": "米乐"
+    },
+    "names": ["顾宁", "宋禾", "程见", "叶岚", "米乐"],
+    "role_focus": "顾宁",
+    "holder_focus": "叶岚",
+    "history": []
+  }
+}

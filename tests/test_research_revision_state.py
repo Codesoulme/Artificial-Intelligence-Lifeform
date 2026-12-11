@@ -1,0 +1,164 @@
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from spora.research_learned_revision_state import LearnedRevisionState
+from spora.research_revision_state import RevisionState
+from spora.research_revision_spans import RevisionSpan
+
+
+class RevisionStateTests(unittest.TestCase):
+    def test_role_update_removes_cancelled_task(self):
+        state = RevisionState()
+        state.observe("赵晴负责签到，韩州负责发资料，苏瑶负责拍照。")
+        state.observe("取消拍照。换成赵晴发资料、苏瑶签到。")
+        self.assertEqual(state.answer("现在谁负责什么？"), "苏瑶签到，赵晴发资料。")
+
+    def test_transfer_tracks_lender_and_current_holder(self):
+        state = RevisionState()
+        state.observe("阿青把一本杂志借给小陈；小陈把一支钢笔借给阿青。")
+        self.assertEqual(state.answer("谁借出了杂志？"), "阿青。")
+        self.assertEqual(state.answer("谁拿着钢笔？"), "阿青。")
+
+    def test_unrelated_question_does_not_replace_model_answer(self):
+        state = RevisionState()
+        state.observe("赵晴负责签到。")
+        self.assertIsNone(state.answer("今天天气怎么样？"))
+
+    def test_learned_spans_update_roles_and_transfers(self):
+        state = RevisionState()
+        text = "晚间活动由祝宁负责校对字幕，梁舟负责调试音响。"
+        spans = [
+            RevisionSpan('person', 5, 7), RevisionSpan('trigger', 7, 9),
+            RevisionSpan('task', 9, 13), RevisionSpan('person', 14, 16),
+            RevisionSpan('trigger', 16, 18), RevisionSpan('task', 18, 22),
+        ]
+        state.observe_spans(text, spans)
+        self.assertEqual(state.answer("现在谁负责什么？"), "祝宁校对字幕，梁舟调试音响。")
+
+        transfer = "阿青把一本杂志借给小陈。"
+        spans = [
+            RevisionSpan('person', 0, 2), RevisionSpan('item', 3, 7),
+            RevisionSpan('trigger', 7, 9), RevisionSpan('person', 9, 11),
+        ]
+        state.observe_spans(transfer, spans)
+        self.assertEqual(state.answer("谁拿着杂志？"), "小陈。")
+
+    def test_same_person_new_task_replaces_old_task(self):
+        state = RevisionState()
+        state.observe("闻岚负责记录时间。")
+        text = "换成闻岚调试音响。"
+        spans = [
+            RevisionSpan('trigger', 0, 2), RevisionSpan('person', 2, 4),
+            RevisionSpan('task', 4, 8),
+        ]
+        state.observe_spans(text, spans)
+        self.assertEqual(state.answer("闻岚现在负责什么？"), "闻岚调试音响。")
+
+    def test_pronoun_uses_persisted_focus(self):
+        state = RevisionState()
+        state.observe("赵晴负责签到。")
+        text = "她换成发资料。"
+        spans = [RevisionSpan('trigger', 1, 3), RevisionSpan('task', 3, 6)]
+        state.observe_spans(text, spans)
+        self.assertEqual(state.answer("她现在负责什么？"), "赵晴发资料。")
+
+    def test_role_and_holder_pronouns_use_separate_focus(self):
+        state = RevisionState()
+        state.observe("赵晴负责签到。")
+        state.observe("米乐把雨伞借给闻舟。")
+        role_text = "她换成发资料。"
+        state.observe_spans(role_text, [
+            RevisionSpan('trigger', 1, 3), RevisionSpan('task', 3, 6),
+        ])
+        self.assertEqual(state.answer("她现在负责什么？"), "赵晴发资料。")
+
+        return_text = "雨伞还给他。"
+        state.observe_spans(return_text, [
+            RevisionSpan('item', 0, 2), RevisionSpan('trigger', 2, 4),
+        ])
+        self.assertEqual(state.answer("谁拿着雨伞？"), "闻舟。")
+
+    def test_undo_restores_previous_role_and_transfer(self):
+        state = RevisionState()
+        state.observe("赵晴负责签到。")
+        text = "她换成发资料。"
+        spans = [RevisionSpan('trigger', 1, 3), RevisionSpan('task', 3, 6)]
+        state.observe_spans(text, spans)
+        self.assertTrue(state.undo())
+        self.assertEqual(state.answer("赵晴现在负责什么？"), "赵晴签到。")
+
+        state.observe("米乐把雨伞借给闻舟。")
+        state.observe("闻舟把雨伞交给叶岚。")
+        self.assertEqual(state.answer("谁拿着雨伞？"), "叶岚。")
+        self.assertTrue(state.undo())
+        self.assertEqual(state.answer("谁拿着雨伞？"), "闻舟。")
+
+    def test_same_person_can_add_and_remove_duties(self):
+        state = RevisionState()
+        state.observe("闻岚负责记录时间。")
+        add = "闻岚还负责调试音响。"
+        spans = [RevisionSpan('person', 0, 2), RevisionSpan('trigger', 2, 5),
+                 RevisionSpan('task', 5, 9)]
+        state.observe_spans(add, spans)
+        self.assertEqual(state.answer("闻岚现在负责什么？"), "闻岚记录时间，闻岚调试音响。")
+
+        remove = "闻岚不再负责调试音响。"
+        spans = [RevisionSpan('person', 0, 2), RevisionSpan('trigger', 2, 6),
+                 RevisionSpan('task', 6, 10)]
+        state.observe_spans(remove, spans)
+        self.assertEqual(state.answer("闻岚现在负责什么？"), "闻岚记录时间。")
+
+    def test_learned_state_persists_and_resets(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'revision.json'
+            digest = 'a' * 64
+            first = LearnedRevisionState(RevisionState(), None, None, None,
+                                         state_path=path, head_sha256=digest)
+            first.state.history.append(first.state.snapshot())
+            first.state.roles['签到'] = '赵晴'
+            first.state.focus = '赵晴'
+            first.state.holder_focus = '闻舟'
+            first._save()
+
+            restored = LearnedRevisionState(RevisionState(), None, None, None,
+                                            state_path=path, head_sha256=digest)
+            self.assertEqual(restored.answer('现在谁负责什么？'), '赵晴签到。')
+            self.assertEqual(restored.state.focus, '赵晴')
+            self.assertEqual(restored.state.holder_focus, '闻舟')
+            self.assertTrue(restored.state.undo())
+            self.assertIsNone(restored.answer('现在谁负责什么？'))
+            restored.reset()
+
+            empty = LearnedRevisionState(RevisionState(), None, None, None,
+                                         state_path=path, head_sha256=digest)
+            self.assertIsNone(empty.answer('现在谁负责什么？'))
+
+    def test_undo_notice_is_consumed_by_controller(self):
+        state = RevisionState()
+        state.observe('赵晴负责签到。')
+        text = '赵晴换成发资料。'
+        spans = [RevisionSpan('person', 0, 2), RevisionSpan('trigger', 2, 4),
+                 RevisionSpan('task', 4, 7)]
+        state.observe_spans(text, spans)
+        learned = LearnedRevisionState(state, None, None, None)
+        learned.notice = '已撤回刚才的更新。' if state.undo() else '没有可撤回的更新。'
+        self.assertEqual(learned.answer('撤回刚才的更新。'), '已撤回刚才的更新。')
+        self.assertEqual(learned.answer('赵晴现在负责什么？'), '赵晴签到。')
+
+    def test_state_update_is_acknowledged_once(self):
+        state = RevisionState()
+        learned = LearnedRevisionState(state, None, None, None)
+        text = '赵晴负责签到。'
+        learned.state.observe_spans(text, [
+            RevisionSpan('person', 0, 2),
+            RevisionSpan('trigger', 2, 4),
+            RevisionSpan('task', 4, 6),
+        ])
+        learned.notice = '记住了。'
+        self.assertEqual(learned.answer('赵晴负责签到。'), '记住了。')
+        self.assertEqual(learned.answer('赵晴现在负责什么？'), '赵晴签到。')
+
+
+if __name__ == '__main__':
+    unittest.main()

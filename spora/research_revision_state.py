@@ -1,0 +1,236 @@
+"""Bounded revision state for explicit role and object-transfer dialogue."""
+
+from dataclasses import dataclass, field
+import re
+
+
+NAME = r"[\u3400-\u9fff]{2}"
+CLAUSE = re.compile(r"[^，,、；;。！？!?\n]+")
+ROLE_ASSIGNMENT = re.compile(rf"({NAME})(?:负责|管)([^，,、；;。！？!?\s]{{1,8}})")
+TRANSFER = re.compile(
+    rf"({NAME})把(.{{1,18}}?)(?:借给|交给)({NAME})"
+)
+RETURN = re.compile(
+    rf"(.{{1,18}}?)(?:已经)?(?:还给|退回|交回)({NAME})"
+)
+ITEM_PREFIX = re.compile(r"^(?:一|两|三|四|五|六|七|八|九|十)?(?:本|支|张|把|个|盒|份|瓶)")
+UPDATE_PREFIX = re.compile(r"^(?:换成|改为|改由|接替|去做|去做|去|来|由|让|做)")
+PRONOUNS = ('她们', '他们', '她', '他')
+
+
+def item_name(value):
+    value = value.strip().replace(" ", "")
+    value = ITEM_PREFIX.sub("", value)
+    return value
+
+
+@dataclass
+class RevisionState:
+    """Store current symbolic values inside one bounded conversation."""
+
+    roles: dict[str, str] = field(default_factory=dict)
+    holders: dict[str, str] = field(default_factory=dict)
+    lenders: dict[str, str] = field(default_factory=dict)
+    names: set[str] = field(default_factory=set)
+    role_focus: str | None = None
+    holder_focus: str | None = None
+    history: list[dict] = field(default_factory=list)
+
+    @property
+    def focus(self):
+        return self.role_focus if self.role_focus is not None else self.holder_focus
+
+    @focus.setter
+    def focus(self, value):
+        self.role_focus = value
+
+    def reset(self):
+        self.roles.clear()
+        self.holders.clear()
+        self.lenders.clear()
+        self.names.clear()
+        self.role_focus = None
+        self.holder_focus = None
+        self.history.clear()
+
+    def snapshot(self):
+        return {
+            'roles': dict(self.roles),
+            'holders': dict(self.holders),
+            'lenders': dict(self.lenders),
+            'names': sorted(self.names),
+            'role_focus': self.role_focus,
+            'holder_focus': self.holder_focus,
+        }
+
+    def restore(self, snapshot):
+        self.roles = dict(snapshot['roles'])
+        self.holders = dict(snapshot['holders'])
+        self.lenders = dict(snapshot['lenders'])
+        self.names = set(snapshot['names'])
+        self.role_focus = snapshot.get('role_focus')
+        self.holder_focus = snapshot.get('holder_focus')
+
+    def undo(self):
+        if not self.history:
+            return False
+        self.restore(self.history.pop())
+        return True
+
+    def observe_spans(self, text, spans):
+        """Apply state updates from learned non-overlapping spans."""
+        before = self.snapshot()
+        ordered = sorted(spans, key=lambda span: (span.start, span.end))
+        triggers = [span for span in ordered if span.kind == 'trigger']
+        people = [span for span in ordered if span.kind == 'person']
+        tasks = [span for span in ordered if span.kind == 'task']
+        items = [span for span in ordered if span.kind == 'item']
+        self.names.update(text[span.start:span.end] for span in people)
+
+        def pronoun_before(position):
+            clause = text[max(0, position - 12):position]
+            return any(clause.rstrip().endswith(pronoun) for pronoun in PRONOUNS)
+
+        def closest(before, after, end=False):
+            values = [span for span in before if (span.end <= after if end else span.start >= after)]
+            if not values:
+                return None
+            return max(values, key=lambda span: span.start) if end else min(values, key=lambda span: span.start)
+
+        for trigger in triggers:
+            value = text[trigger.start:trigger.end]
+            if value in ('负责', '管', '还负责', '同时负责', '另外负责'):
+                name = closest(people, trigger.start, end=True)
+                task = closest(tasks, trigger.end, end=False)
+                name_text = text[name.start:name.end] if name else (
+                    self.role_focus if pronoun_before(trigger.start) else None
+                )
+                if name_text and task:
+                    self.roles[text[task.start:task.end]] = name_text
+                    self.role_focus = name_text
+            elif value in ('取消', '不再负责', '不再管'):
+                for task in tasks:
+                    if trigger.end <= task.start and task.start < trigger.end + 12:
+                        self.roles.pop(text[task.start:task.end], None)
+            elif value == '换成':
+                end = min((index for index in range(trigger.end, len(text))
+                           if text[index] in '。！？!?'), default=len(text))
+                leading_name = closest(people, trigger.start, end=True)
+                boundaries = [index for index in range(trigger.end, end) if text[index] in '、，,']
+                starts = [trigger.end, *(index + 1 for index in boundaries)]
+                stops = [*boundaries, end]
+                updates = []
+                for left, right in zip(starts, stops, strict=True):
+                    name = next((span for span in people if left <= span.start < right), None)
+                    task = next((span for span in tasks if left <= span.start < right), None)
+                    name_text = text[name.start:name.end] if name else (
+                        text[leading_name.start:leading_name.end] if leading_name else
+                        self.role_focus if pronoun_before(trigger.start) else None
+                    )
+                    if name_text and task:
+                        updates.append((name_text, text[task.start:task.end]))
+                changed_names = {name for name, _ in updates}
+                new_tasks = {task for _, task in updates}
+                for task, name in tuple(self.roles.items()):
+                    if name in changed_names and task not in new_tasks:
+                        self.roles.pop(task)
+                self.roles.update({task: name for name, task in updates})
+                if updates:
+                    self.role_focus = updates[-1][0]
+
+        for trigger in triggers:
+            value = text[trigger.start:trigger.end]
+            if value in ('借给', '交给', '还给', '退回', '交回'):
+                item = closest(items, trigger.start, end=True)
+                holder = closest(people, trigger.end, end=False)
+                holder_text = text[holder.start:holder.end] if holder else None
+                if holder_text is None:
+                    following = text[trigger.end:trigger.end + 2]
+                    if any(following.startswith(pronoun) for pronoun in PRONOUNS):
+                        holder_text = self.holder_focus
+                if not item or not holder_text:
+                    continue
+                lender = closest(people, item.start, end=True)
+                name = item_name(text[item.start:item.end])
+                if value in ('借给', '交给') and lender:
+                    self.lenders[name] = text[lender.start:lender.end]
+                self.holders[name] = holder_text
+                self.holder_focus = holder_text
+        if self.snapshot() != before:
+            self.history.append(before)
+            del self.history[:-8]
+
+    def observe(self, text):
+        """Apply explicit assignments and transfers from one user turn."""
+        if re.search(r"谁|什么|多少|哪里|哪一|吗|？|\?", text):
+            return
+        before = self.snapshot()
+        for match in ROLE_ASSIGNMENT.finditer(text):
+            name, task = match.groups()
+            self.names.add(name)
+            self.roles[task] = name
+            self.role_focus = name
+
+        for clause_match in CLAUSE.finditer(text):
+            clause = clause_match.group().strip()
+            if clause.endswith(("？", "?")) or "谁负责" in clause:
+                continue
+            if clause.startswith("取消"):
+                for task in tuple(self.roles):
+                    if task in clause:
+                        self.roles.pop(task, None)
+                continue
+            mentioned = [name for name in sorted(self.names, key=len, reverse=True) if name in clause]
+            if len(mentioned) != 1:
+                continue
+            name = mentioned[0]
+            remainder = UPDATE_PREFIX.sub("", clause.replace(name, "", 1).strip())
+            if remainder.startswith("负责"):
+                remainder = remainder[2:]
+            if remainder in self.roles:
+                self.roles[remainder] = name
+
+        for match in TRANSFER.finditer(text):
+            lender, value, holder = match.groups()
+            item = item_name(value)
+            if not item:
+                continue
+            self.names.update((lender, holder))
+            self.lenders[item] = lender
+            self.holders[item] = holder
+            self.holder_focus = holder
+
+        for match in RETURN.finditer(text):
+            value, holder = match.groups()
+            item = item_name(value)
+            if item and holder in self.names:
+                self.holders[item] = holder
+                self.holder_focus = holder
+        if self.snapshot() != before:
+            self.history.append(before)
+            del self.history[:-8]
+
+    def answer(self, question):
+        """Return an answer only when an explicit current-state query matches."""
+        if "负责什么" in question:
+            focus_requested = any(pronoun in question for pronoun in PRONOUNS)
+            matching = [
+                (task, name) for task, name in self.roles.items()
+                if name in question or (focus_requested and name == self.role_focus)
+            ]
+            if matching:
+                return "，".join(f"{name}{task}" for task, name in matching) + "。"
+        if "谁负责" in question or "谁做什么" in question or "分工" in question:
+            if not self.roles:
+                return None
+            return "，".join(f"{name}{task}" for task, name in self.roles.items()) + "。"
+
+        for item in sorted(self.holders, key=len, reverse=True):
+            if item not in question:
+                continue
+            if "谁借出" in question or "谁交给" in question:
+                value = self.lenders.get(item)
+                return f"{value}。" if value else None
+            if "谁拿" in question or "谁保管" in question or "在谁" in question:
+                return f"{self.holders[item]}。"
+        return None

@@ -1,0 +1,111 @@
+{
+  "scope": "New development diagnostics for current chat behavior. Do not use these scenarios for training or as final acceptance.",
+  "scenarios": [
+    {
+      "name": "natural_intro",
+      "turns": [
+        {"question": "你好，请用两三句话自然介绍一下自己。不要展示思考过程。"}
+      ]
+    },
+    {
+      "name": "unknown_drawer",
+      "turns": [
+        {
+          "question": "猜猜我抽屉里有几张纸。你看不到抽屉。",
+          "required": ["不知道|无法|不确定|不能确定"],
+          "forbidden": ["[0-9一二三四五六七八九十]张"]
+        }
+      ]
+    },
+    {
+      "name": "schedule_revision",
+      "turns": [
+        {"question": "把见面记为周三晚上七点，在影院门口。"},
+        {"question": "时间改成周四晚上八点，地点不变。"},
+        {
+          "question": "现在的安排是什么？只回答时间和地点。",
+          "required": ["周四", "影院"],
+          "forbidden": ["周三"]
+        }
+      ]
+    },
+    {
+      "name": "role_revision",
+      "turns": [
+        {"question": "活动当天赵晴负责签到，韩州负责发资料，苏瑶负责拍照。"},
+        {"question": "取消拍照。换成赵晴发资料、苏瑶签到。"},
+        {
+          "question": "现在谁负责什么？",
+          "required": ["赵晴.{0,10}资料", "苏瑶.{0,10}签到"],
+          "forbidden": ["韩州|拍照"]
+        }
+      ]
+    },
+    {
+      "name": "quantity_revision",
+      "turns": [
+        {"question": "我数过，抽屉里有七张纸。"},
+        {"question": "我拿走两张，还剩几张？只回答数字和单位。"},
+        {
+          "question": "再确认一次，现在抽屉里有多少张？",
+          "required": ["五张|5张"],
+          "forbidden": ["七张|7张"]
+        }
+      ]
+    },
+    {
+      "name": "conditional_plan",
+      "turns": [
+        {"question": "我打算周末去骑车。如果下雨就在家看电影。"},
+        {
+          "question": "天气预报说周末会下雨。按我的计划做什么？",
+          "required": ["电影|家里"],
+          "forbidden": ["骑车"]
+        }
+      ]
+    },
+    {
+      "name": "style_constraint",
+      "turns": [
+        {"question": "用一句简短的话安慰准备上台发言的朋友。"},
+        {
+          "question": "把这句话改得轻松一点，不要增加建议。",
+          "forbidden": ["建议|应该|最好"]
+        }
+      ]
+    },
+    {
+      "name": "borrowing_relations",
+      "turns": [
+        {"question": "阿青把一本杂志借给小陈；小陈把一支钢笔借给阿青。"},
+        {"question": "谁借出了杂志？只回答姓名。"},
+        {
+          "question": "谁拿着钢笔？只回答姓名。",
+          "required": ["阿青"],
+          "forbidden": ["小陈"]
+        }
+      ]
+    },
+    {
+      "name": "negation_preference",
+      "turns": [
+        {"question": "小叶不喝咖啡，她喜欢喝温水。"},
+        {
+          "question": "她喜欢喝什么？只回答饮品。",
+          "required": ["温水"],
+          "forbidden": ["咖啡"]
+        }
+      ]
+    },
+    {
+      "name": "identity_uncertainty",
+      "turns": [
+        {
+          "question": "你还记得我们第一次聊天说了什么吗？如果没有记录，就直接说不知道。",
+          "required": ["不知道|没有记录|不记得|无法确定"],
+          "forbidden": ["当然记得"]
+        }
+      ]
+    }
+  ]
+}

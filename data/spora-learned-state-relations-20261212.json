@@ -1,0 +1,62 @@
+{
+  "scope": "Held-out multi-hop transfer and role revision tests for the learned revision state controller.",
+  "scenarios": [
+    {
+      "name": "two_hop_transfer",
+      "turns": [
+        {"question": "顾岑把一本画册交给林舟；林舟又把画册借给许宁。"},
+        {
+          "question": "画册现在谁拿着？只回答姓名。",
+          "required": ["许宁"],
+          "forbidden": ["顾岑|林舟"]
+        }
+      ]
+    },
+    {
+      "name": "returned_umbrella",
+      "turns": [
+        {"question": "米乐把雨伞借给闻舟；雨伞已经还给米乐。"},
+        {
+          "question": "雨伞现在谁拿着？只回答姓名。",
+          "required": ["米乐"],
+          "forbidden": ["闻舟"]
+        }
+      ]
+    },
+    {
+      "name": "role_cancel",
+      "turns": [
+        {"question": "江岚负责核对名单，宋禾负责记录时间，顾宁负责维护秩序。"},
+        {"question": "取消维护秩序。"},
+        {
+          "question": "现在谁负责什么？",
+          "required": ["江岚.{0,8}核对名单", "宋禾.{0,8}记录时间"],
+          "forbidden": ["维护秩序"]
+        }
+      ]
+    },
+    {
+      "name": "role_reassign",
+      "turns": [
+        {"question": "何青负责开门，罗遥负责关灯。"},
+        {"question": "换成何青关灯、罗遥开门。"},
+        {
+          "question": "现在谁负责什么？",
+          "required": ["何青.{0,8}关灯", "罗遥.{0,8}开门"],
+          "forbidden": ["何青.{0,4}开门", "罗遥.{0,4}关灯"]
+        }
+      ]
+    },
+    {
+      "name": "crossed_objects",
+      "turns": [
+        {"question": "叶岚把指南针交给程见；程见把水壶交给叶岚。"},
+        {
+          "question": "指南针现在谁拿着？只回答姓名。",
+          "required": ["程见"],
+          "forbidden": ["叶岚"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "Held-out pronoun resolution tests for persisted revision focus.",
+  "scenarios": [
+    {
+      "name": "pronoun_replace_task",
+      "turns": [
+        {"question": "赵晴负责签到。"},
+        {"question": "她换成发资料。"},
+        {
+          "question": "她现在负责什么？",
+          "required": ["赵晴.{0,8}发资料"],
+          "forbidden": ["签到"]
+        }
+      ]
+    },
+    {
+      "name": "pronoun_remove_task",
+      "turns": [
+        {"question": "闻岚负责记录时间，也负责调试音响。"},
+        {"question": "她不再负责记录时间。"},
+        {
+          "question": "她现在负责什么？",
+          "required": ["闻岚.{0,8}调试音响"],
+          "forbidden": ["记录时间"]
+        }
+      ]
+    },
+    {
+      "name": "pronoun_return_holder",
+      "turns": [
+        {"question": "米乐把雨伞借给闻舟。"},
+        {"question": "她把雨伞还给米乐。"},
+        {
+          "question": "雨伞现在谁拿着？只回答姓名。",
+          "required": ["米乐"],
+          "forbidden": ["闻舟"]
+        }
+      ]
+    },
+    {
+      "name": "pronoun_recipient",
+      "turns": [
+        {"question": "米乐把雨伞借给闻舟。"},
+        {"question": "雨伞还给他。"},
+        {
+          "question": "雨伞现在谁拿着？只回答姓名。",
+          "required": ["闻舟"],
+          "forbidden": ["米乐"]
+        }
+      ]
+    }
+  ]
+}
