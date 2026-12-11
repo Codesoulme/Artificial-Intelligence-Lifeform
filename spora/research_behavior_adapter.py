@@ -9,6 +9,24 @@ import torch
 
 
 _APPLY_LOCK = threading.RLock()
+ISOLATED_BEHAVIORS = frozenset({'identity', 'numbered_list', 'adverse_plan'})
+
+
+def behavior_generation_history(category, history):
+    return [] if category in ISOLATED_BEHAVIORS else history
+
+
+def behavior_retains_dialogue(category):
+    return category not in ISOLATED_BEHAVIORS
+
+
+def behavior_generation_options(category):
+    if category is None:
+        return {}
+    options = {'no_repeat_ngram_size': 3}
+    if category in ISOLATED_BEHAVIORS:
+        options['repetition_penalty'] = 1.05
+    return options
 
 
 def behavior_category(question):

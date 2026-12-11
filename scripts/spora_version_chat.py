@@ -32,7 +32,9 @@ from spora.awake_chat import awake_chat_lines
 from spora.integrated_checkpoint import load_integrated_runtime
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_behavior_adapter import (
-    load_residual_delta, routed_behavior_category, using_behavior_residual,
+    behavior_generation_history, behavior_generation_options,
+    behavior_retains_dialogue, load_residual_delta, routed_behavior_category,
+    using_behavior_residual,
 )
 from spora.research_behavior_router import BehaviorRouter
 from spora.research_multi_version_route import resolve_address
@@ -418,22 +420,25 @@ class VersionChat:
         route = [number for number, _ in decisions]
         reasons = tuple(reason for _, reason in decisions)
         selected = []
+        behavior = None
         if not targets:
             kind = 'chat'
             controlled = self.revision_state.answer(question) if self.revision_state is not None else None
             if controlled is not None:
                 answer = controlled
             else:
-                category = routed_behavior_category(
+                behavior = routed_behavior_category(
                     question, self.behavior_router, self.behavior_embedding, self.tokenizer,
                 )
-                if category is not None and self.behavior_delta:
+                history = behavior_generation_history(behavior, self.history)
+                generation_options = behavior_generation_options(behavior)
+                if behavior is not None and self.behavior_delta:
                     with using_behavior_residual(self.behavior_blocks, self.behavior_delta):
-                        output = generate(self.model, self.tokenizer, question, history=self.history,
-                                          max_new_tokens=self.ordinary_tokens)
+                        output = generate(self.model, self.tokenizer, question, history=history,
+                                          max_new_tokens=self.ordinary_tokens, **generation_options)
                 else:
-                    output = generate(self.model, self.tokenizer, question, history=self.history,
-                                      max_new_tokens=self.ordinary_tokens)
+                    output = generate(self.model, self.tokenizer, question, history=history,
+                                      max_new_tokens=self.ordinary_tokens, **generation_options)
                 answer = output['answer']
         elif None in route or len(route) > 2 or len(set(route)) != len(route):
             kind = 'clarify'
@@ -478,8 +483,9 @@ class VersionChat:
                 and self.scope[0].name == self.scope[1].name
                 and {address.field for address in self.scope} in COMPOSE_PAIRS):
             self.compose_selection = tuple(zip(self.scope, selected, strict=True))
-        self.history = [*self.history, {'role': 'user', 'content': question},
-                        {'role': 'assistant', 'content': answer}][-4:]
+        if behavior_retains_dialogue(behavior):
+            self.history = [*self.history, {'role': 'user', 'content': question},
+                            {'role': 'assistant', 'content': answer}][-4:]
         return {'kind': kind, 'answer': answer, 'selected': selected, 'reasons': list(reasons)}
 
     def recall_awake(self, recent):

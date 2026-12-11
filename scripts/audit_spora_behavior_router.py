@@ -1,4 +1,4 @@
-"""Audit learned behavior routing and lexical fallback on held-out prompts."""
+"""Audit the learned behavior router without lexical-fallback credit."""
 
 import argparse
 import json
@@ -9,28 +9,7 @@ from scripts.audit_spora_layer24_opening_window import (
     MODEL, AutoTokenizer, digest, load_full_streamed, store_json, torch,
 )
 from spora.research_behavior_adapter import behavior_category
-from spora.research_behavior_router import BehaviorRouter
-
-
-def expected_label(value):
-    return None if value == 'general' else value
-
-
-def score(rows, field):
-    misses = [
-        {
-            'text': row['text'],
-            'expected': row['expected'],
-            'actual': row[field],
-        }
-        for row in rows
-        if row[field] != expected_label(row['expected'])
-    ]
-    return {
-        'passed': len(rows) - len(misses),
-        'total': len(rows),
-        'misses': misses,
-    }
+from spora.research_behavior_router import BehaviorRouter, LABELS, routing_metrics
 
 
 def main(args):
@@ -45,22 +24,29 @@ def main(args):
     embedding = model.get_input_embeddings().weight.detach()
     payload = json.loads(args.test.read_text(encoding='utf-8'))
     rows = []
+    outputs = []
     for example in payload['examples']:
         learned = router.route(embedding, tokenizer, example['text'])
         fallback = behavior_category(example['text'])
-        final = learned if learned is not None else fallback
+        outputs.append(learned)
         rows.append({
             'text': example['text'],
             'expected': example['expected'],
             'learned': learned,
             'fallback': fallback,
-            'final': final,
         })
+    metrics = routing_metrics(
+        outputs,
+        [row['expected'] for row in rows],
+    )
+    for miss in metrics['misses']:
+        miss['text'] = rows[miss['index']]['text']
     report = {
-        'learned': score(rows, 'learned'),
-        'final': score(rows, 'final'),
+        'learned': metrics,
         'threshold': router.threshold,
         'margin': router.margin,
+        'thresholds': dict(zip(LABELS, router.thresholds, strict=True)),
+        'margins': dict(zip(LABELS, router.margins, strict=True)),
         'rows': rows,
         'seconds': perf_counter() - started,
         'sources': {
@@ -68,9 +54,12 @@ def main(args):
         },
     }
     store_json(args.output / 'result.json', report)
-    print({'learned': report['learned']['passed'], 'final': report['final']['passed'],
-           'total': len(rows)}, flush=True)
-    if report['final']['passed'] != len(rows):
+    print({
+        'learned': f"{metrics['passed']}/{metrics['total']}",
+        'false_activation_rate': metrics['false_activation_rate'],
+        'special_recall': metrics['special_recall'],
+    }, flush=True)
+    if metrics['misses']:
         raise SystemExit(1)
 
 

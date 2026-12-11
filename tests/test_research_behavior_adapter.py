@@ -7,12 +7,30 @@ import torch
 from torch import nn
 
 from spora.research_behavior_adapter import (
-    behavior_category, load_residual_delta, routed_behavior_category,
+    behavior_category, behavior_generation_history, behavior_generation_options,
+    behavior_retains_dialogue, load_residual_delta, routed_behavior_category,
     using_behavior_residual,
 )
 
 
 class BehaviorAdapterTests(unittest.TestCase):
+    def test_self_contained_behaviors_do_not_inherit_unrelated_history(self):
+        history = [{'role': 'user', 'content': '前一话题'}]
+        self.assertEqual(behavior_generation_history('identity', history), [])
+        self.assertEqual(behavior_generation_history('numbered_list', history), [])
+        self.assertEqual(behavior_generation_history('adverse_plan', history), [])
+        self.assertIs(behavior_generation_history('time_surface', history), history)
+        self.assertIs(behavior_generation_history(None, history), history)
+        self.assertFalse(behavior_retains_dialogue('identity'))
+        self.assertTrue(behavior_retains_dialogue('time_surface'))
+        self.assertTrue(behavior_retains_dialogue(None))
+        self.assertEqual(behavior_generation_options(None), {})
+        self.assertEqual(behavior_generation_options('time_surface'), {'no_repeat_ngram_size': 3})
+        self.assertEqual(
+            behavior_generation_options('numbered_list'),
+            {'no_repeat_ngram_size': 3, 'repetition_penalty': 1.05},
+        )
+
     def test_behavior_routing_is_high_precision(self):
         self.assertEqual(behavior_category('你是人类还是人工智能模型？'), 'identity')
         self.assertEqual(behavior_category('请用三个简短要点说明原因。'), 'numbered_list')

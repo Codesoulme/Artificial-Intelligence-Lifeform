@@ -1,0 +1,17 @@
+{
+  "scope": "Near-out-of-distribution calibration negatives used only to set the abstention boundary.",
+  "examples": [
+    {"expected": "general", "text": "机器人行走时怎样保持平衡？"},
+    {"expected": "general", "text": "电影里的仿生人为什么想成为人类？"},
+    {"expected": "general", "text": "大模型的参数数量代表什么？"},
+    {"expected": "general", "text": "怎样制定每日时间表？"},
+    {"expected": "general", "text": "午睡多久比较合适？"},
+    {"expected": "general", "text": "历史事件怎么按年代排列？"},
+    {"expected": "general", "text": "这段文字包含几个论据？"},
+    {"expected": "general", "text": "请用一段话对比北京和上海。"},
+    {"expected": "general", "text": "台风预警颜色分别代表什么？"},
+    {"expected": "general", "text": "中暑后应该怎么急救？"},
+    {"expected": "general", "text": "台风中心为什么比较平静？"},
+    {"expected": "general", "text": "应急包里通常放什么？"}
+  ]
+}

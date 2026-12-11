@@ -1,0 +1,120 @@
+{
+  "format": "spora-behavior-router-training-v2",
+  "train_rows": 302,
+  "train_counts": {
+    "general": 167,
+    "time_surface": 34,
+    "numbered_list": 38,
+    "identity": 35,
+    "adverse_plan": 28
+  },
+  "train_correct": 302,
+  "train_total": 302,
+  "thresholds": [
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55
+  ],
+  "margins": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+  ],
+  "max_false_activation": 0.05,
+  "feature_bins": 1024,
+  "exemplar_weight": 0.0,
+  "exemplar_k": 1,
+  "exemplar_temperature": 0.08,
+  "calibration": {
+    "passed": 50,
+    "total": 50,
+    "special_correct": 24,
+    "special_total": 24,
+    "special_recall": 1.0,
+    "false_activations": 0,
+    "general_total": 26,
+    "false_activation_rate": 0.0,
+    "misses": []
+  },
+  "test": {
+    "passed": 68,
+    "total": 68,
+    "special_correct": 40,
+    "special_total": 40,
+    "special_recall": 1.0,
+    "false_activations": 0,
+    "general_total": 28,
+    "false_activation_rate": 0.0,
+    "misses": []
+  },
+  "trace": [
+    {
+      "step": 32,
+      "loss": 0.2888159155845642
+    },
+    {
+      "step": 64,
+      "loss": 0.11350243538618088
+    },
+    {
+      "step": 96,
+      "loss": 0.0662837028503418
+    },
+    {
+      "step": 128,
+      "loss": 0.04480430483818054
+    },
+    {
+      "step": 160,
+      "loss": 0.03287624940276146
+    },
+    {
+      "step": 192,
+      "loss": 0.025464585050940514
+    },
+    {
+      "step": 224,
+      "loss": 0.0204923152923584
+    },
+    {
+      "step": 256,
+      "loss": 0.016965964809060097
+    },
+    {
+      "step": 288,
+      "loss": 0.014357739128172398
+    },
+    {
+      "step": 320,
+      "loss": 0.012364123947918415
+    },
+    {
+      "step": 352,
+      "loss": 0.010799478739500046
+    },
+    {
+      "step": 384,
+      "loss": 0.009544550441205502
+    }
+  ],
+  "sources": {
+    "data\\spora-open-chat-behavior-training-20261212.json": "a725441533a004bceea359f98758d9d009febcc34085e535dedf67c8073ada4e",
+    "data\\spora-revision-working-state-training-20261212.json": "1a9a8f6f2046f200b99cf5e5123b8acc571cb65331e679687c3285637f8eafaf",
+    "data\\spora-behavior-router-training-supplement-20261212.json": "c8f055bc6caad0c2f381c43b53fa1130a2a667d3b54cf12340ab1b395a70d39a",
+    "data\\spora-behavior-router-test-20261212.json": "78ab9743c823eb27ae1489ea8333a57a15609461170b0c59a4120f6fda749f04",
+    "data\\spora-behavior-router-calibration-hard-20261212.json": "45626241cf7a42cdfdad702f693020bd6b79adf266ee05f81c5afc417a6cc408",
+    "data\\spora-behavior-router-heldout-ood-20261212.json": "798d5af5e63fbebf895ff0d1cee7bdb3f3a30465ea1a502426ae6d55c95c3392",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\config.json": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\tokenizer.json": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\tokenizer_config.json": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5",
+    "D:\\SPORA\\scripts\\train_spora_behavior_router.py": "732907f3d21a06f3a2f9cddea50146888b69ec3ec8b0c988512174d35b591d33"
+  },
+  "router_sha256": "c7dbacf0ade7b58a02f905636c58cac8616eaddb6491f5c246dc0a7b6374169a",
+  "seconds": 32.351623700000346,
+  "peak_cuda_bytes": 3088558592
+}

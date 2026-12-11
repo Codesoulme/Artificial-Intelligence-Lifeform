@@ -37,10 +37,15 @@ TRAIN = (
 HELD = (('小赵', '酸奶'), ('小郑', '豆浆'), ('小王', '咖啡'), ('小孙', '果汁'))
 
 
-def generate(model, tokenizer, question, memory=None, *, logits_processor=None, history=(), max_new_tokens=24):
+def generate(model, tokenizer, question, memory=None, *, logits_processor=None, history=(),
+             max_new_tokens=24, repetition_penalty=None, no_repeat_ngram_size=None):
     prompt = closed_think_inputs(tokenizer, question, 'cuda', history=history)
     kwargs = dict(**prompt, use_cache=True, max_new_tokens=max_new_tokens, do_sample=False,
                   pad_token_id=tokenizer.pad_token_id, eos_token_id=tokenizer.eos_token_id)
+    if repetition_penalty is not None:
+        kwargs['repetition_penalty'] = repetition_penalty
+    if no_repeat_ngram_size is not None:
+        kwargs['no_repeat_ngram_size'] = no_repeat_ngram_size
     if logits_processor is not None:
         kwargs['logits_processor'] = logits_processor
     with torch.inference_mode():
