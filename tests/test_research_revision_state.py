@@ -154,6 +154,10 @@ class RevisionStateTests(unittest.TestCase):
         self.assertEqual(state.answer('雨伞之前是谁拿着？'), '闻舟。')
         self.assertEqual(state.answer('雨伞是什么时候更新的？'), '第2次更新。')
         self.assertEqual(state.answer('这条记忆来自哪里？'), '你在第2次更新中告诉我的。')
+        self.assertEqual(
+            state.answer('雨伞具体什么时间记录的？'),
+            f"{state.events[-1]['recorded_at_utc']}。",
+        )
         self.assertEqual(len(state.events), 2)
         self.assertEqual(state.events[-1]['old_value'], '闻舟')
         self.assertEqual(state.events[-1]['new_value'], '叶岚')
@@ -193,6 +197,37 @@ class RevisionStateTests(unittest.TestCase):
         state.observe('不是赵晴，是苏瑶负责签到。')
         self.assertFalse(state.conflicts)
         self.assertEqual(state.answer('现在谁负责签到？'), '苏瑶签到。')
+
+    def test_untrusted_source_requires_confirmation_before_state_change(self):
+        state = RevisionState(session_id='session-test')
+        state.observe('赵晴负责签到。')
+        text = '苏瑶负责签到。'
+        proposals = state.queue_proposals(text, [
+            RevisionSpan('person', 0, 2),
+            RevisionSpan('trigger', 2, 4),
+            RevisionSpan('task', 4, 6),
+        ], source_kind='web')
+        self.assertEqual(len(proposals), 1)
+        self.assertEqual(state.roles['签到'], '赵晴')
+        self.assertIn('第1条', state.answer('有哪些待确认记忆？'))
+        self.assertTrue(state.confirm_pending(1))
+        self.assertEqual(state.roles['签到'], '苏瑶')
+        self.assertEqual(state.events[-1]['source_kind'], 'user_confirmation')
+        self.assertEqual(state.events[-1]['session_id'], 'session-test')
+        self.assertTrue(state.events[-1]['recorded_at_utc'].endswith('+00:00'))
+        self.assertGreater(state.events[-1]['process_id'], 0)
+
+    def test_untrusted_candidate_can_be_rejected_without_state_change(self):
+        state = RevisionState()
+        state.observe('赵晴负责签到。')
+        state.queue_proposals('苏瑶负责签到。', [
+            RevisionSpan('person', 0, 2),
+            RevisionSpan('trigger', 2, 4),
+            RevisionSpan('task', 4, 6),
+        ], source_kind='document')
+        self.assertTrue(state.reject_pending(1))
+        self.assertEqual(state.roles['签到'], '赵晴')
+        self.assertEqual(state.decisions[-1]['status'], 'rejected')
 
     def test_state_update_is_acknowledged_once(self):
         state = RevisionState()

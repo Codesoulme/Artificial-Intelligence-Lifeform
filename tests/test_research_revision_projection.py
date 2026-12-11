@@ -285,6 +285,42 @@ class RevisionProjectionTests(unittest.TestCase):
                 '签到由赵晴还是苏瑶负责？',
             )
 
+    def test_external_source_is_queued_and_confirmed_across_restart(self):
+        with TemporaryDirectory() as directory:
+            state_path = Path(directory) / 'state.json'
+            learned = LearnedRevisionState(
+                RevisionState(), None, None, None,
+                state_path=state_path, head_sha256='a' * 64,
+                session_id='session-source',
+            )
+            learned._apply_spans('赵晴负责签到。', [
+                RevisionSpan('person', 0, 2),
+                RevisionSpan('trigger', 2, 4),
+                RevisionSpan('task', 4, 6),
+            ])
+            learned.answer('占位')
+            learned.observe_source('苏瑶负责签到。', [
+                RevisionSpan('person', 0, 2),
+                RevisionSpan('trigger', 2, 4),
+                RevisionSpan('task', 4, 6),
+            ], source_kind='web')
+            learned.answer('占位')
+            self.assertEqual(learned.answer('赵晴现在负责什么？'), '赵晴签到。')
+            self.assertIn('第1条', learned.answer('有哪些待确认记忆？'))
+
+            restored = LearnedRevisionState(
+                RevisionState(), None, None, None,
+                state_path=state_path, head_sha256='a' * 64,
+                session_id='session-restart',
+            )
+            self.assertEqual(restored.answer('赵晴现在负责什么？'), '赵晴签到。')
+            self.assertIn('第1条', restored.answer('有哪些待确认记忆？'))
+            restored.observe('确认第1条候选记忆')
+            self.assertEqual(restored.answer('占位'), '已确认候选记忆。')
+            self.assertEqual(restored.answer('苏瑶现在负责什么？'), '苏瑶签到。')
+            self.assertEqual(restored.state.events[-1]['source_kind'], 'user_confirmation')
+            self.assertEqual(restored.state.events[-1]['session_id'], 'session-restart')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -5,6 +5,7 @@ import hashlib
 from pathlib import Path
 import re
 from types import SimpleNamespace
+import uuid
 
 import torch
 
@@ -17,16 +18,18 @@ from spora.research_revision_projection import (
 )
 from spora.research_file_lock import exclusive_file_lock
 from spora.research_revision_persistence import load_revision_state, save_revision_state
-from spora.research_revision_state import RevisionState
+from spora.research_revision_state import RevisionState, TRUSTED_WRITE_SOURCES
 from spora.language_training import atomic_save
 
 
 class LearnedRevisionState:
     def __init__(self, state, head, thresholds, extractor, *, state_path=None, head_sha256=None,
                  embedding=None, tokenizer=None, association_path=None,
-                 provenance_path=None, tensor_primary=False):
+                 provenance_path=None, tensor_primary=False, session_id=None):
         self.state, self.head, self.thresholds, self.extractor = state, head, thresholds, extractor
         self.state_path, self.head_sha256 = state_path, head_sha256
+        self.session_id = session_id or uuid.uuid4().hex
+        self.state.session_id = self.session_id
         self.embedding, self.tokenizer = embedding, tokenizer
         self.association_path = association_path
         self.provenance_path = provenance_path
@@ -41,7 +44,7 @@ class LearnedRevisionState:
 
     @classmethod
     def from_files(cls, head_path, result_path, model, tokenizer, *, depth=28, state_path=None,
-                   tensor_primary=False):
+                   tensor_primary=False, session_id=None):
         result = __import__('json').loads(Path(result_path).read_text(encoding='utf-8'))
         thresholds = tuple(result['threshold'])
         if len(thresholds) != 4:
@@ -69,13 +72,14 @@ class LearnedRevisionState:
                    head_sha256=head_sha256, embedding=model.get_input_embeddings().weight.detach(),
                    tokenizer=tokenizer, association_path=association_path,
                    provenance_path=provenance_path,
-                   tensor_primary=tensor_primary)
+                   tensor_primary=tensor_primary, session_id=session_id)
 
     def _load(self):
         if self.state_path is None or not self.state_path.exists():
             return
         self.state, revision = load_revision_state(self.state_path, self.head_sha256)
         self.revision = revision
+        self.state.session_id = self.session_id
 
     def _save(self):
         if self.state_path is None:
@@ -103,6 +107,7 @@ class LearnedRevisionState:
         if revision == self.revision:
             return False
         self.state = state
+        self.state.session_id = self.session_id
         self.revision = revision
         self._rebuild_associations()
         return True
@@ -182,6 +187,14 @@ class LearnedRevisionState:
 
     @torch.inference_mode()
     def observe(self, text):
+        confirm = re.fullmatch(r"(?:确认|接受)第?(\d+)条?(?:候选)?记忆[。！!]?", text)
+        if confirm:
+            self._confirm_pending(int(confirm.group(1)))
+            return
+        reject = re.fullmatch(r"(?:拒绝|忽略)第?(\d+)条?(?:候选)?记忆[。！!]?", text)
+        if reject:
+            self._reject_pending(int(reject.group(1)))
+            return
         if re.search(r"撤回|撤销刚才|恢复刚才|退回上一步", text):
             self._undo_update()
             return
@@ -193,6 +206,18 @@ class LearnedRevisionState:
         selected = decode(scores, candidates, text, self.thresholds)
         spans = [RevisionSpan(kind, candidate.start, candidate.start + candidate.length)
                  for kind, candidate in selected]
+        self._apply_spans(text, spans)
+
+    def observe_source(self, text, spans, *, source_kind):
+        if source_kind not in TRUSTED_WRITE_SOURCES:
+            with self._write_lock():
+                proposals = self.state.queue_proposals(text, spans, source_kind=source_kind)
+                if proposals:
+                    self._save()
+                    self.notice = '已保存为待确认记忆。'
+            return
+        if source_kind != 'user_statement':
+            raise ValueError('Only user statements can directly apply source spans')
         self._apply_spans(text, spans)
 
     def _apply_spans(self, text, spans):
@@ -227,6 +252,22 @@ class LearnedRevisionState:
         with self._write_lock():
             mutate()
 
+    def _confirm_pending(self, candidate_id):
+        with self._write_lock():
+            changed = self.state.confirm_pending(candidate_id)
+            if changed:
+                self._rebuild_associations()
+                self.notice = '已确认候选记忆。'
+            else:
+                self.notice = '候选记忆不存在或已经过期。'
+            self._save()
+
+    def _reject_pending(self, candidate_id):
+        with self._write_lock():
+            changed = self.state.reject_pending(candidate_id)
+            self.notice = '已拒绝候选记忆。' if changed else '候选记忆不存在。'
+            self._save()
+
     def _tensor_answer(self, question):
         if self.embedding is None or self.tokenizer is None:
             return None
@@ -238,6 +279,8 @@ class LearnedRevisionState:
             return self.embedding[torch.tensor(ids, device=self.embedding.device)].float().mean(0)
 
         if re.search(r"之前|原来|上一版|以前|上一个|上一次", question):
+            return None
+        if re.search(r"具体什么时间|现实时间|墙上时间|UTC", question):
             return None
 
         event = self.state.latest_event(question)

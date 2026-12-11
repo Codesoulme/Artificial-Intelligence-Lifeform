@@ -1,9 +1,11 @@
 """Bounded revision state for explicit role and object-transfer dialogue."""
 
+import copy
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 import re
 
-from .research_revision_events import entity_key, make_event
+from .research_revision_events import entity_key, make_event, source_digest
 
 
 NAME = r"[\u3400-\u9fff]{2}"
@@ -18,6 +20,13 @@ RETURN = re.compile(
 ITEM_PREFIX = re.compile(r"^(?:一|两|三|四|五|六|七|八|九|十)?(?:本|支|张|把|个|盒|份|瓶)")
 UPDATE_PREFIX = re.compile(r"^(?:换成|改为|改由|接替|去做|去做|去|来|由|让|做)")
 PRONOUNS = ('她们', '他们', '她', '他')
+TRUSTED_WRITE_SOURCES = {'user_statement', 'user_undo', 'user_confirmation'}
+SOURCE_LABELS = {
+    'tool_receipt': '工具回执',
+    'document': '导入文档',
+    'web': '网页内容',
+    'model_inference': '模型推断',
+}
 
 
 def item_name(value):
@@ -41,6 +50,9 @@ class RevisionState:
     sources: dict[str, str] = field(default_factory=dict)
     timestamps: dict[str, str] = field(default_factory=dict)
     conflicts: dict[str, dict] = field(default_factory=dict)
+    pending: list[dict] = field(default_factory=list)
+    decisions: list[dict] = field(default_factory=list)
+    session_id: str = 'local'
 
     @property
     def focus(self):
@@ -62,6 +74,8 @@ class RevisionState:
         self.sources.clear()
         self.timestamps.clear()
         self.conflicts.clear()
+        self.pending.clear()
+        self.decisions.clear()
 
     def snapshot(self):
         return {
@@ -72,6 +86,8 @@ class RevisionState:
             'role_focus': self.role_focus,
             'holder_focus': self.holder_focus,
             'conflicts': {key: dict(value) for key, value in self.conflicts.items()},
+            'pending': [dict(value) for value in self.pending],
+            'decisions': [dict(value) for value in self.decisions],
         }
 
     def restore(self, snapshot):
@@ -84,6 +100,8 @@ class RevisionState:
         self.conflicts = {
             key: dict(value) for key, value in snapshot.get('conflicts', {}).items()
         }
+        self.pending = [dict(value) for value in snapshot.get('pending', ())]
+        self.decisions = [dict(value) for value in snapshot.get('decisions', ())]
 
     def ledger_snapshot(self):
         return {
@@ -158,6 +176,7 @@ class RevisionState:
                 len(self.events) + 1, update_number, entity_kind, entity, old_value, new_value,
                 source_kind=source_kind, text=text,
                 undo_of=prior['sequence'] if source_kind == 'user_undo' and prior else None,
+                session_id=self.session_id,
             ).as_dict()
             self.events.append(event)
             changed = True
@@ -166,7 +185,7 @@ class RevisionState:
         return changed
 
     def clarification(self, question):
-        if re.search(r"来源|来自哪|谁告诉|谁说的|什么时候|哪一次更新|哪次更新|第几次|之前|原来|上一版|以前|上一个|上一次", question):
+        if re.search(r"来源|来自哪|谁告诉|谁说的|具体什么时间|现实时间|墙上时间|UTC|什么时候|哪一次更新|哪次更新|第几次|之前|原来|上一版|以前|上一个|上一次", question):
             return None
         if not self.conflicts:
             return None
@@ -198,6 +217,97 @@ class RevisionState:
             self.conflicts.pop(key, None)
             resolved += 1
         return resolved
+
+    def queue_proposals(self, text, spans, *, source_kind):
+        if source_kind in TRUSTED_WRITE_SOURCES:
+            raise ValueError('Trusted sources should apply memory directly')
+        if source_kind not in SOURCE_LABELS:
+            raise ValueError('Unsupported untrusted memory source')
+        clone = copy.deepcopy(self)
+        before = self.snapshot()
+        clone.observe_spans(text, spans)
+        next_id = max(
+            (candidate.get('id', 0) for candidate in self.pending + self.decisions),
+            default=0,
+        ) + 1
+        proposals = []
+        for entity_kind, old_values, new_values in (
+            ('role', before['roles'], clone.roles),
+            ('item', before['holders'], clone.holders),
+        ):
+            for entity in sorted(set(old_values) | set(new_values)):
+                old_value = old_values.get(entity)
+                new_value = new_values.get(entity)
+                if old_value == new_value:
+                    continue
+                proposal = {
+                    'id': next_id,
+                    'entity_kind': entity_kind,
+                    'entity': entity,
+                    'old_value': old_value,
+                    'proposed_value': new_value,
+                    'source_kind': source_kind,
+                    'source_label': SOURCE_LABELS[source_kind],
+                    'recorded_at_utc': datetime.now(timezone.utc).isoformat(),
+                    'session_id': self.session_id,
+                    'source_text_sha256': source_digest(text),
+                }
+                proposals.append(proposal)
+                self.pending.append(proposal)
+                next_id += 1
+        return proposals
+
+    def confirm_pending(self, candidate_id):
+        candidate = next(
+            (item for item in self.pending if item['id'] == candidate_id),
+            None,
+        )
+        if candidate is None:
+            return False
+        before = self.snapshot()
+        values = self.roles if candidate['entity_kind'] == 'role' else self.holders
+        current = values.get(candidate['entity'])
+        if current not in {candidate['old_value'], candidate['proposed_value']}:
+            self.pending.remove(candidate)
+            self.decisions.append({**candidate, 'status': 'stale'})
+            return False
+        if candidate['proposed_value'] is not None:
+            values[candidate['entity']] = candidate['proposed_value']
+            if candidate['entity_kind'] == 'role':
+                self.role_focus = candidate['proposed_value']
+            else:
+                self.holder_focus = candidate['proposed_value']
+        else:
+            values.pop(candidate['entity'], None)
+        self._record_changes(before, '确认候选记忆。', source_kind='user_confirmation')
+        self.pending.remove(candidate)
+        self.decisions.append({**candidate, 'status': 'accepted'})
+        return True
+
+    def reject_pending(self, candidate_id):
+        candidate = next(
+            (item for item in self.pending if item['id'] == candidate_id),
+            None,
+        )
+        if candidate is None:
+            return False
+        self.pending.remove(candidate)
+        self.decisions.append({**candidate, 'status': 'rejected'})
+        return True
+
+    def pending_answer(self, question):
+        if not re.search(r"待确认|候选记忆|未确认", question):
+            return None
+        if not self.pending:
+            return '没有待确认记忆。'
+        rows = []
+        for candidate in self.pending[-8:]:
+            action = '负责' if candidate['entity_kind'] == 'role' else '拿着'
+            rows.append(
+                f"第{candidate['id']}条：{candidate['entity']}由"
+                f"{candidate['proposed_value']}{action}，来源{candidate['source_label']}"
+            )
+        return '；'.join(rows) + '。'
 
     def undo(self):
         if not self.history:
@@ -378,9 +488,14 @@ class RevisionState:
 
     def answer(self, question):
         """Return an answer only when an explicit current-state query matches."""
+        pending = self.pending_answer(question)
+        if pending is not None:
+            return pending
         event = self.latest_event(question)
         if re.search(r"来源|来自哪|谁告诉|谁说的", question):
             return f"{event['source_label']}。" if event else None
+        if re.search(r"具体什么时间|现实时间|墙上时间|UTC", question):
+            return f"{event['recorded_at_utc']}。" if event else None
         if re.search(r"什么时候|哪一次更新|哪次更新|第几次", question):
             return f"{event['time_label']}。" if event else None
         if re.search(r"之前|原来|上一版|以前|上一个|上一次", question):
