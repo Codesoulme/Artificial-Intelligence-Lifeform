@@ -45,6 +45,12 @@
   - one-shot local exception；
   - 条件约束 facts 过滤；
   - scope 过期同时清理 active、suspended 和 exception。
+- lifecycle 对话命令已接入：
+  - “暂停当前主题的约束”
+  - “恢复这个主题的约束”
+  - “这次算例外……”
+  - “这次例外结束”
+  - `formal` / `rain` 的条件约束和事实更新。
 
 ## 结果
 
@@ -85,7 +91,13 @@
   - 生命周期实机链：三条编号（ACTIVE）→ 两条（旧约束 SUPERSEDED）→ 撤回（新约束 REVOKED）；`current_scope=conversation`，supersedes 链和状态均持久输出。
   - 跨主题实机：会议两条编号、旅行八十字段限制互不串用；查询旅行只返回 `max_chars=80`，回到会议只返回 `numbered_items=2`；lifecycle JSON 同时保留两个 active scope。
 
-注意：暂停/恢复、局部例外和条件 facts 目前只在 typed-state API 与测试中可用，尚未接入默认聊天命令语法。
+实机长链验证：
+
+- 基础两条编号；
+- “这次算例外，用四条”得到 4，例外结束后恢复 2；
+- “如果是正式场合，不超过八十字”在 formal=false 时不生效，fact 变为 true 后得到两条编号 + 80 字；
+- “暂停当前主题的约束”得到空 active；
+- “恢复这个主题的约束”恢复两条编号 + 80 字。
 
 ### 神经约束操作分类器
 

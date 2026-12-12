@@ -74,6 +74,7 @@ class RevisionState:
     constraint_active: dict[str, object] = field(default_factory=dict)
     constraint_revoked: dict[str, list[object]] = field(default_factory=dict)
     constraint_lifecycle: ConstraintLifecycleState = field(default_factory=ConstraintLifecycleState)
+    facts: dict[str, object] = field(default_factory=dict)
     session_id: str = 'local'
 
     @property
@@ -103,6 +104,7 @@ class RevisionState:
         self.constraint_active.clear()
         self.constraint_revoked.clear()
         self.constraint_lifecycle = ConstraintLifecycleState()
+        self.facts.clear()
 
     def snapshot(self):
         return {
@@ -122,6 +124,7 @@ class RevisionState:
                 family: list(values) for family, values in self.constraint_revoked.items()
             },
             'constraint_lifecycle': self.constraint_lifecycle.snapshot(),
+            'facts': dict(self.facts),
         }
 
     def restore(self, snapshot):
@@ -146,11 +149,12 @@ class RevisionState:
         self.constraint_lifecycle = ConstraintLifecycleState()
         if snapshot.get('constraint_lifecycle'):
             self.constraint_lifecycle.restore(snapshot['constraint_lifecycle'])
+        self.facts = dict(snapshot.get('facts', {}))
 
     def constraint_state(self):
         from .research_constraint_state import ConstraintState
         if self.constraint_lifecycle.records:
-            return self.constraint_lifecycle.compile_constraints()
+            return self.constraint_lifecycle.compile_constraints(facts=self.facts)
         return ConstraintState(
             active=dict(self.constraint_active),
             revoked={
@@ -159,36 +163,88 @@ class RevisionState:
             },
         )
 
+    def _refresh_constraint_projection(self):
+        compiled = self.constraint_state()
+        self.constraint_active = dict(compiled.active)
+        self.constraint_revoked = {
+            family: list(values) for family, values in compiled.revoked.items()
+        }
+        return compiled
+
     def _apply_constraint_edits(self, text):
         from .research_constraint_parser import apply_constraint_edits
-        state = self.constraint_state()
-        before_active = dict(state.active)
-        before_revoked = {
-            family: list(values) for family, values in state.revoked.items()
-        }
-        if not apply_constraint_edits(text, state):
-            return False
+        from .research_constraint_lifecycle_parser import (
+            constraint_condition,
+            fact_updates,
+            is_local_exception,
+            lifecycle_action,
+        )
         scope = infer_topic_scope(
             text,
             self.constraint_lifecycle.current_scope,
         )
         self.constraint_lifecycle.switch_scope(scope)
+        changed = False
+        updates = fact_updates(text)
+        if updates:
+            self.facts.update(updates)
+            changed = True
+        action = lifecycle_action(text)
         turn = len(self.events) + len(self.constraint_lifecycle.records) + 1
+        if action == 'suspend':
+            result = self.constraint_lifecycle.suspend_scope(scope, turn=turn) > 0 or changed
+            self._refresh_constraint_projection()
+            return result
+        if action == 'resume':
+            result = self.constraint_lifecycle.resume_scope(scope, turn=turn) > 0 or changed
+            self._refresh_constraint_projection()
+            return result
+        if action == 'consume_exception':
+            result = self.constraint_lifecycle.consume_exceptions(scope, turn=turn) > 0 or changed
+            self._refresh_constraint_projection()
+            return result
+
+        state = self.constraint_state()
+        before_active = dict(state.active)
+        if not apply_constraint_edits(text, state):
+            if changed:
+                self._refresh_constraint_projection()
+            return changed
+        exception = is_local_exception(text)
+        condition = constraint_condition(text)
         for family in sorted(set(before_active) | set(state.active)):
             old = before_active.get(family)
             new = state.active.get(family)
             if old == new:
                 continue
+            if exception:
+                if new is not None:
+                    self.constraint_lifecycle.add_exception(
+                        scope,
+                        family,
+                        new,
+                        turn=turn,
+                    )
+                continue
             if old is None:
-                self.constraint_lifecycle.add(scope, family, new, turn=turn)
+                self.constraint_lifecycle.add(
+                    scope,
+                    family,
+                    new,
+                    turn=turn,
+                    condition=condition,
+                )
             elif new is None:
                 self.constraint_lifecycle.revoke(scope, family, turn=turn)
             else:
-                self.constraint_lifecycle.amend(scope, family, new, turn=turn)
-        self.constraint_active = dict(state.active)
-        self.constraint_revoked = {
-            family: list(values) for family, values in state.revoked.items()
-        }
+                self.constraint_lifecycle.amend(
+                    scope,
+                    family,
+                    new,
+                    turn=turn,
+                    condition=condition,
+                )
+        self._refresh_constraint_projection()
         return True
 
     def ledger_snapshot(self):

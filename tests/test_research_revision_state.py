@@ -93,7 +93,12 @@ class RevisionStateTests(unittest.TestCase):
         learned.observe('撤回编号要求，不用编号了。')
         self.assertEqual(base.answer('现在谁负责什么？'), '赵晴签到。')
         self.assertNotIn('numbered_items', base.constraint_active)
-        self.assertEqual(base.constraint_revoked['numbered_items'], [2])
+        self.assertTrue(any(
+            record['family'] == 'numbered_items'
+            and record['value'] == 2
+            and record['status'] == 'revoked'
+            for record in base.constraint_lifecycle.records.values()
+        ))
 
     def test_role_update_removes_cancelled_task(self):
         state = RevisionState()
@@ -452,6 +457,37 @@ class RevisionStateTests(unittest.TestCase):
                 restored.state.constraint_lifecycle.current_scope,
                 'meeting',
             )
+
+    def test_lifecycle_commands_exceptions_and_conditions_are_runtime_visible(self):
+        state = RevisionState()
+        state.observe('会议请用两条编号回答。')
+        state.observe('这次算例外，用四条编号。')
+        self.assertEqual(
+            state.constraint_state().active,
+            {'numbered_items': 4},
+        )
+        state.observe('这次例外结束。')
+        self.assertEqual(
+            state.constraint_state().active,
+            {'numbered_items': 2},
+        )
+        state.observe('如果是正式场合，回答不超过八十个字。')
+        self.assertEqual(
+            state.constraint_state().active,
+            {'numbered_items': 2},
+        )
+        state.observe('现在是正式场合。')
+        self.assertEqual(
+            state.constraint_state().active,
+            {'numbered_items': 2, 'max_chars': 80},
+        )
+        state.observe('暂停当前主题的约束。')
+        self.assertEqual(state.constraint_state().active, {})
+        state.observe('恢复这个主题的约束。')
+        self.assertEqual(
+            state.constraint_state().active,
+            {'numbered_items': 2, 'max_chars': 80},
+        )
 
 
 if __name__ == '__main__':

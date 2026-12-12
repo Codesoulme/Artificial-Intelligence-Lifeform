@@ -49,6 +49,7 @@ def load_revision_state(path, expected_head_sha256):
     lifecycle = values.get('constraint_lifecycle')
     if lifecycle:
         state.constraint_lifecycle.restore(lifecycle)
+    state.facts = dict(values.get('facts', {}))
     state.session_id = values.get('session_id', 'local')
     if state.events and (
             not state.sources or not state.timestamps
@@ -87,6 +88,7 @@ def save_revision_state(path, state, expected_head_sha256, revision):
             'constraint_active': state.constraint_active,
             'constraint_revoked': state.constraint_revoked,
             'constraint_lifecycle': state.constraint_lifecycle.snapshot(),
+            'facts': state.facts,
             'session_id': state.session_id,
         },
     }
