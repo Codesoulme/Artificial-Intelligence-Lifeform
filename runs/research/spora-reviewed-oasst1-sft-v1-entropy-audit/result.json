@@ -1,0 +1,684 @@
+{
+  "parent": "runs\\research\\spora-open-chat-residual-v5\\integrated.pt",
+  "candidate": "runs\\research\\spora-reviewed-oasst1-sft-v1-20261212\\integrated.pt",
+  "dialogue_data": "data\\oasst1-reviewed-open-chat-v1-20261212.json",
+  "individual_sha256": "43f18da84cde510f0dee6e9bf00c9f2c9cfd3640ec090bfaef2d121dcda6efb3",
+  "sources": {
+    "runs\\research\\spora-open-chat-residual-v5\\integrated.pt": "c9b16e19bff04cf75a4b6d928a8ef85f1479ba1b19c37a64ed094120e849c77f",
+    "runs\\research\\spora-reviewed-oasst1-sft-v1-20261212\\integrated.pt": "f892be95439068db73b32a08e8584ba74b6f8226d2c45b1b7ef9d3e5ef66f96f",
+    "data\\oasst1-reviewed-open-chat-v1-20261212.json": "5f90ce4a1e977ce5adda204db8d93f7492e49a61b1ab14ce4f097655b760e176",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\config.json": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\generation_config.json": "72cbec1015da9ed03ad025483005cbf6481403abf947adfd54e504d1a66a2126",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\tokenizer.json": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\tokenizer_config.json": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5"
+  },
+  "parent_summary": {
+    "composition": {
+      "requests": 8,
+      "answer_tokens": 142,
+      "mean_entropy": 1.2358953654766083,
+      "mean_nll": 1.0535392174497247
+    },
+    "correction": {
+      "requests": 8,
+      "answer_tokens": 55,
+      "mean_entropy": 1.1719635087065399,
+      "mean_nll": 1.5199068378424272
+    },
+    "foundations": {
+      "requests": 8,
+      "answer_tokens": 77,
+      "mean_entropy": 2.376783713698387,
+      "mean_nll": 1.771235590800643
+    },
+    "reviewed": {
+      "requests": 8,
+      "answer_tokens": 329,
+      "mean_entropy": 2.747799038887024,
+      "mean_nll": 1.9926051571965218
+    },
+    "varied": {
+      "requests": 8,
+      "answer_tokens": 32,
+      "mean_entropy": 0.08112974563846365,
+      "mean_nll": 0.010985431097651599
+    },
+    "all": {
+      "requests": 40,
+      "answer_tokens": 635,
+      "mean_entropy": 1.5227142744814046,
+      "mean_nll": 1.2696544468773936
+    }
+  },
+  "candidate_summary": {
+    "composition": {
+      "requests": 8,
+      "answer_tokens": 142,
+      "mean_entropy": 1.0000318679958582,
+      "mean_nll": 1.0341042457148433
+    },
+    "correction": {
+      "requests": 8,
+      "answer_tokens": 55,
+      "mean_entropy": 0.8989964064239757,
+      "mean_nll": 1.3498843973720795
+    },
+    "foundations": {
+      "requests": 8,
+      "answer_tokens": 77,
+      "mean_entropy": 2.0538790430873632,
+      "mean_nll": 1.7793453559279442
+    },
+    "reviewed": {
+      "requests": 8,
+      "answer_tokens": 329,
+      "mean_entropy": 2.3032152950763702,
+      "mean_nll": 1.7847030833363533
+    },
+    "varied": {
+      "requests": 8,
+      "answer_tokens": 32,
+      "mean_entropy": 0.035225420258939266,
+      "mean_nll": 0.0034508756598370383
+    },
+    "all": {
+      "requests": 40,
+      "answer_tokens": 635,
+      "mean_entropy": 1.2582696065685013,
+      "mean_nll": 1.1902975916022114
+    }
+  },
+  "delta": {
+    "composition": {
+      "entropy": -0.23586349748075008,
+      "nll": -0.0194349717348814
+    },
+    "correction": {
+      "entropy": -0.27296710228256416,
+      "nll": -0.17002244047034765
+    },
+    "foundations": {
+      "entropy": -0.3229046706110239,
+      "nll": 0.008109765127301216
+    },
+    "reviewed": {
+      "entropy": -0.4445837438106537,
+      "nll": -0.20790207386016846
+    },
+    "varied": {
+      "entropy": -0.04590432537952438,
+      "nll": -0.007534555437814561
+    },
+    "all": {
+      "entropy": -0.26444466791290333,
+      "nll": -0.07935685527518221
+    }
+  },
+  "parent_rows": [
+    {
+      "group": "foundations",
+      "index": 0,
+      "answer_tokens": 7,
+      "mean_entropy": 3.064840793609619,
+      "mean_nll": 1.3962620496749878
+    },
+    {
+      "group": "foundations",
+      "index": 23,
+      "answer_tokens": 19,
+      "mean_entropy": 4.761684417724609,
+      "mean_nll": 4.757373332977295
+    },
+    {
+      "group": "foundations",
+      "index": 47,
+      "answer_tokens": 6,
+      "mean_entropy": 0.9513802528381348,
+      "mean_nll": 1.1174672842025757
+    },
+    {
+      "group": "foundations",
+      "index": 70,
+      "answer_tokens": 4,
+      "mean_entropy": 0.2562810182571411,
+      "mean_nll": 0.13624410331249237
+    },
+    {
+      "group": "foundations",
+      "index": 94,
+      "answer_tokens": 11,
+      "mean_entropy": 2.931175708770752,
+      "mean_nll": 2.4084815979003906
+    },
+    {
+      "group": "foundations",
+      "index": 117,
+      "answer_tokens": 3,
+      "mean_entropy": 2.45196270942688,
+      "mean_nll": 1.3961870670318604
+    },
+    {
+      "group": "foundations",
+      "index": 141,
+      "answer_tokens": 16,
+      "mean_entropy": 2.4228017330169678,
+      "mean_nll": 1.1184678077697754
+    },
+    {
+      "group": "foundations",
+      "index": 165,
+      "answer_tokens": 11,
+      "mean_entropy": 2.174143075942993,
+      "mean_nll": 1.8394014835357666
+    },
+    {
+      "group": "correction",
+      "index": 0,
+      "answer_tokens": 8,
+      "mean_entropy": 1.4967604875564575,
+      "mean_nll": 1.293325424194336
+    },
+    {
+      "group": "correction",
+      "index": 21,
+      "answer_tokens": 8,
+      "mean_entropy": 1.1514365673065186,
+      "mean_nll": 3.2460079193115234
+    },
+    {
+      "group": "correction",
+      "index": 42,
+      "answer_tokens": 8,
+      "mean_entropy": 0.7045810222625732,
+      "mean_nll": 1.5163096189498901
+    },
+    {
+      "group": "correction",
+      "index": 63,
+      "answer_tokens": 3,
+      "mean_entropy": 0.047511737793684006,
+      "mean_nll": 0.009820970706641674
+    },
+    {
+      "group": "correction",
+      "index": 85,
+      "answer_tokens": 7,
+      "mean_entropy": 3.2544033527374268,
+      "mean_nll": 4.1995439529418945
+    },
+    {
+      "group": "correction",
+      "index": 106,
+      "answer_tokens": 7,
+      "mean_entropy": 2.0171759128570557,
+      "mean_nll": 1.0649715662002563
+    },
+    {
+      "group": "correction",
+      "index": 127,
+      "answer_tokens": 9,
+      "mean_entropy": 0.5445837378501892,
+      "mean_nll": 0.16802853345870972
+    },
+    {
+      "group": "correction",
+      "index": 149,
+      "answer_tokens": 5,
+      "mean_entropy": 0.159255251288414,
+      "mean_nll": 0.6612467169761658
+    },
+    {
+      "group": "reviewed",
+      "index": 0,
+      "answer_tokens": 18,
+      "mean_entropy": 3.3413021564483643,
+      "mean_nll": 1.483414649963379
+    },
+    {
+      "group": "reviewed",
+      "index": 5,
+      "answer_tokens": 26,
+      "mean_entropy": 1.9580836296081543,
+      "mean_nll": 0.8306896090507507
+    },
+    {
+      "group": "reviewed",
+      "index": 10,
+      "answer_tokens": 31,
+      "mean_entropy": 2.0466811656951904,
+      "mean_nll": 1.5657908916473389
+    },
+    {
+      "group": "reviewed",
+      "index": 15,
+      "answer_tokens": 70,
+      "mean_entropy": 2.3885715007781982,
+      "mean_nll": 2.1763646602630615
+    },
+    {
+      "group": "reviewed",
+      "index": 20,
+      "answer_tokens": 34,
+      "mean_entropy": 2.6227188110351562,
+      "mean_nll": 1.9261685609817505
+    },
+    {
+      "group": "reviewed",
+      "index": 25,
+      "answer_tokens": 32,
+      "mean_entropy": 2.087536573410034,
+      "mean_nll": 1.4536266326904297
+    },
+    {
+      "group": "reviewed",
+      "index": 30,
+      "answer_tokens": 55,
+      "mean_entropy": 3.4492993354797363,
+      "mean_nll": 2.7886645793914795
+    },
+    {
+      "group": "reviewed",
+      "index": 35,
+      "answer_tokens": 63,
+      "mean_entropy": 4.088199138641357,
+      "mean_nll": 3.7161216735839844
+    },
+    {
+      "group": "varied",
+      "index": 0,
+      "answer_tokens": 3,
+      "mean_entropy": 0.008239684626460075,
+      "mean_nll": 0.0007040630443952978
+    },
+    {
+      "group": "varied",
+      "index": 58,
+      "answer_tokens": 4,
+      "mean_entropy": 0.024799147620797157,
+      "mean_nll": 0.0035156533122062683
+    },
+    {
+      "group": "varied",
+      "index": 116,
+      "answer_tokens": 4,
+      "mean_entropy": 0.012408259324729443,
+      "mean_nll": 0.0010291181970387697
+    },
+    {
+      "group": "varied",
+      "index": 174,
+      "answer_tokens": 6,
+      "mean_entropy": 0.016977384686470032,
+      "mean_nll": 0.001961705507710576
+    },
+    {
+      "group": "varied",
+      "index": 233,
+      "answer_tokens": 4,
+      "mean_entropy": 0.5262342095375061,
+      "mean_nll": 0.07284702360630035
+    },
+    {
+      "group": "varied",
+      "index": 291,
+      "answer_tokens": 4,
+      "mean_entropy": 0.015315843746066093,
+      "mean_nll": 0.001128117204643786
+    },
+    {
+      "group": "varied",
+      "index": 349,
+      "answer_tokens": 3,
+      "mean_entropy": 0.040155015885829926,
+      "mean_nll": 0.006299480330199003
+    },
+    {
+      "group": "varied",
+      "index": 408,
+      "answer_tokens": 4,
+      "mean_entropy": 0.00490841967985034,
+      "mean_nll": 0.00039828757871873677
+    },
+    {
+      "group": "composition",
+      "index": 0,
+      "answer_tokens": 11,
+      "mean_entropy": 0.22647511959075928,
+      "mean_nll": 0.04689592868089676
+    },
+    {
+      "group": "composition",
+      "index": 11,
+      "answer_tokens": 13,
+      "mean_entropy": 0.5315528512001038,
+      "mean_nll": 0.21707700192928314
+    },
+    {
+      "group": "composition",
+      "index": 23,
+      "answer_tokens": 13,
+      "mean_entropy": 0.6655327081680298,
+      "mean_nll": 1.3568962812423706
+    },
+    {
+      "group": "composition",
+      "index": 34,
+      "answer_tokens": 17,
+      "mean_entropy": 2.0802459716796875,
+      "mean_nll": 1.1709028482437134
+    },
+    {
+      "group": "composition",
+      "index": 46,
+      "answer_tokens": 13,
+      "mean_entropy": 0.42674344778060913,
+      "mean_nll": 0.1414552479982376
+    },
+    {
+      "group": "composition",
+      "index": 57,
+      "answer_tokens": 10,
+      "mean_entropy": 2.274911403656006,
+      "mean_nll": 1.60036301612854
+    },
+    {
+      "group": "composition",
+      "index": 69,
+      "answer_tokens": 12,
+      "mean_entropy": 1.956765055656433,
+      "mean_nll": 1.0867788791656494
+    },
+    {
+      "group": "composition",
+      "index": 81,
+      "answer_tokens": 53,
+      "mean_entropy": 1.7249363660812378,
+      "mean_nll": 2.8079445362091064
+    }
+  ],
+  "candidate_rows": [
+    {
+      "group": "foundations",
+      "index": 0,
+      "answer_tokens": 7,
+      "mean_entropy": 2.521472692489624,
+      "mean_nll": 1.38080632686615
+    },
+    {
+      "group": "foundations",
+      "index": 23,
+      "answer_tokens": 19,
+      "mean_entropy": 4.3943939208984375,
+      "mean_nll": 4.835675239562988
+    },
+    {
+      "group": "foundations",
+      "index": 47,
+      "answer_tokens": 6,
+      "mean_entropy": 0.5995277166366577,
+      "mean_nll": 1.1926645040512085
+    },
+    {
+      "group": "foundations",
+      "index": 70,
+      "answer_tokens": 4,
+      "mean_entropy": 0.20651225745677948,
+      "mean_nll": 0.2690812945365906
+    },
+    {
+      "group": "foundations",
+      "index": 94,
+      "answer_tokens": 11,
+      "mean_entropy": 2.195119857788086,
+      "mean_nll": 2.478308916091919
+    },
+    {
+      "group": "foundations",
+      "index": 117,
+      "answer_tokens": 3,
+      "mean_entropy": 2.2897605895996094,
+      "mean_nll": 1.505276083946228
+    },
+    {
+      "group": "foundations",
+      "index": 141,
+      "answer_tokens": 16,
+      "mean_entropy": 2.1384377479553223,
+      "mean_nll": 0.8509745597839355
+    },
+    {
+      "group": "foundations",
+      "index": 165,
+      "answer_tokens": 11,
+      "mean_entropy": 2.0858075618743896,
+      "mean_nll": 1.7219759225845337
+    },
+    {
+      "group": "correction",
+      "index": 0,
+      "answer_tokens": 8,
+      "mean_entropy": 1.0661098957061768,
+      "mean_nll": 1.2369930744171143
+    },
+    {
+      "group": "correction",
+      "index": 21,
+      "answer_tokens": 8,
+      "mean_entropy": 0.9500102996826172,
+      "mean_nll": 3.327578544616699
+    },
+    {
+      "group": "correction",
+      "index": 42,
+      "answer_tokens": 8,
+      "mean_entropy": 0.5382171273231506,
+      "mean_nll": 1.640770673751831
+    },
+    {
+      "group": "correction",
+      "index": 63,
+      "answer_tokens": 3,
+      "mean_entropy": 0.0012234613532200456,
+      "mean_nll": 0.00011605507461354136
+    },
+    {
+      "group": "correction",
+      "index": 85,
+      "answer_tokens": 7,
+      "mean_entropy": 2.865368127822876,
+      "mean_nll": 3.8574299812316895
+    },
+    {
+      "group": "correction",
+      "index": 106,
+      "answer_tokens": 7,
+      "mean_entropy": 1.4449546337127686,
+      "mean_nll": 0.6693261861801147
+    },
+    {
+      "group": "correction",
+      "index": 127,
+      "answer_tokens": 9,
+      "mean_entropy": 0.2575683295726776,
+      "mean_nll": 0.05156760662794113
+    },
+    {
+      "group": "correction",
+      "index": 149,
+      "answer_tokens": 5,
+      "mean_entropy": 0.06851937621831894,
+      "mean_nll": 0.015293057076632977
+    },
+    {
+      "group": "reviewed",
+      "index": 0,
+      "answer_tokens": 18,
+      "mean_entropy": 2.50250244140625,
+      "mean_nll": 0.9351220726966858
+    },
+    {
+      "group": "reviewed",
+      "index": 5,
+      "answer_tokens": 26,
+      "mean_entropy": 1.5053919553756714,
+      "mean_nll": 0.6228973865509033
+    },
+    {
+      "group": "reviewed",
+      "index": 10,
+      "answer_tokens": 31,
+      "mean_entropy": 1.579057216644287,
+      "mean_nll": 1.5118615627288818
+    },
+    {
+      "group": "reviewed",
+      "index": 15,
+      "answer_tokens": 70,
+      "mean_entropy": 1.9745603799819946,
+      "mean_nll": 2.0759336948394775
+    },
+    {
+      "group": "reviewed",
+      "index": 20,
+      "answer_tokens": 34,
+      "mean_entropy": 2.17209792137146,
+      "mean_nll": 1.5518677234649658
+    },
+    {
+      "group": "reviewed",
+      "index": 25,
+      "answer_tokens": 32,
+      "mean_entropy": 1.610715627670288,
+      "mean_nll": 1.1537203788757324
+    },
+    {
+      "group": "reviewed",
+      "index": 30,
+      "answer_tokens": 55,
+      "mean_entropy": 3.0864412784576416,
+      "mean_nll": 2.7104737758636475
+    },
+    {
+      "group": "reviewed",
+      "index": 35,
+      "answer_tokens": 63,
+      "mean_entropy": 3.994955539703369,
+      "mean_nll": 3.7157480716705322
+    },
+    {
+      "group": "varied",
+      "index": 0,
+      "answer_tokens": 3,
+      "mean_entropy": 0.0039552245289087296,
+      "mean_nll": 0.00024964730255305767
+    },
+    {
+      "group": "varied",
+      "index": 58,
+      "answer_tokens": 4,
+      "mean_entropy": 0.0054091112688183784,
+      "mean_nll": 0.00035824094084091485
+    },
+    {
+      "group": "varied",
+      "index": 116,
+      "answer_tokens": 4,
+      "mean_entropy": 0.006573243532329798,
+      "mean_nll": 0.00046849538921378553
+    },
+    {
+      "group": "varied",
+      "index": 174,
+      "answer_tokens": 6,
+      "mean_entropy": 0.005163212306797504,
+      "mean_nll": 0.0005021087708882987
+    },
+    {
+      "group": "varied",
+      "index": 233,
+      "answer_tokens": 4,
+      "mean_entropy": 0.24978898465633392,
+      "mean_nll": 0.025081727653741837
+    },
+    {
+      "group": "varied",
+      "index": 291,
+      "answer_tokens": 4,
+      "mean_entropy": 0.0024727610871195793,
+      "mean_nll": 0.00015355568029917777
+    },
+    {
+      "group": "varied",
+      "index": 349,
+      "answer_tokens": 3,
+      "mean_entropy": 0.005965385120362043,
+      "mean_nll": 0.0005880208336748183
+    },
+    {
+      "group": "varied",
+      "index": 408,
+      "answer_tokens": 4,
+      "mean_entropy": 0.0024754395708441734,
+      "mean_nll": 0.00020520870748441666
+    },
+    {
+      "group": "composition",
+      "index": 0,
+      "answer_tokens": 11,
+      "mean_entropy": 0.07165999710559845,
+      "mean_nll": 0.01124352216720581
+    },
+    {
+      "group": "composition",
+      "index": 11,
+      "answer_tokens": 13,
+      "mean_entropy": 0.4780735373497009,
+      "mean_nll": 0.22616222500801086
+    },
+    {
+      "group": "composition",
+      "index": 23,
+      "answer_tokens": 13,
+      "mean_entropy": 0.4102475941181183,
+      "mean_nll": 1.3941938877105713
+    },
+    {
+      "group": "composition",
+      "index": 34,
+      "answer_tokens": 17,
+      "mean_entropy": 1.8663455247879028,
+      "mean_nll": 0.9992875456809998
+    },
+    {
+      "group": "composition",
+      "index": 46,
+      "answer_tokens": 13,
+      "mean_entropy": 0.32095566391944885,
+      "mean_nll": 0.10915612429380417
+    },
+    {
+      "group": "composition",
+      "index": 57,
+      "answer_tokens": 10,
+      "mean_entropy": 1.8742144107818604,
+      "mean_nll": 1.5488500595092773
+    },
+    {
+      "group": "composition",
+      "index": 69,
+      "answer_tokens": 12,
+      "mean_entropy": 1.5795382261276245,
+      "mean_nll": 1.0867180824279785
+    },
+    {
+      "group": "composition",
+      "index": 81,
+      "answer_tokens": 53,
+      "mean_entropy": 1.3992199897766113,
+      "mean_nll": 2.8972225189208984
+    }
+  ],
+  "seconds": 69.96011269994779,
+  "peak_cuda_bytes": 3756681728
+}

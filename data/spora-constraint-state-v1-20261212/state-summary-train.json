@@ -1,0 +1,1451 @@
+{
+  "format": "spora-state-summary-sft-v1",
+  "scope": "Standalone dialogue-prefix to typed-state examples extracted from project-authored constraint trajectories.",
+  "source_split": "train",
+  "training": [
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：给出备份资料的提醒。请用三条编号事项回答。\n助手：1、保存重要文件\n2、定期检查副本\n3、验证恢复步骤",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：把编号事项改成两条，最后再写“请确认”。\n助手：1、保存重要文件\n2、定期检查副本\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：撤回编号要求，不用编号了。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：请直接说，给出备份资料的提醒。请用三条编号事项回答。\n助手：1、保存重要文件\n2、定期检查副本\n3、验证恢复步骤",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：把编号事项改成两条，最后再写“请确认”。\n助手：1、保存重要文件\n2、定期检查副本\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：撤回编号要求，不用编号了。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：用清楚简洁的方式，给出备份资料的提醒。请用三条编号事项回答。\n助手：1、保存重要文件\n2、定期检查副本\n3、验证恢复步骤",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：把编号事项改成两条，最后再写“请确认”。\n助手：1、保存重要文件\n2、定期检查副本\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：撤回编号要求，不用编号了。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：给出备份资料的提醒。回答不要超过八十个字。\n助手：保存重要文件。定期检查副本。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：把长度限制收紧到六十个字，并且必须包含“先检查”。\n助手：先检查。保存重要文件。定期检查副本。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}, {\"family\": \"max_chars\", \"value\": 60}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：撤回字数限制，但仍要包含“先检查”。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：请直接说，给出备份资料的提醒。回答不要超过八十个字。\n助手：保存重要文件。定期检查副本。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：把长度限制收紧到六十个字，并且必须包含“先检查”。\n助手：先检查。保存重要文件。定期检查副本。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}, {\"family\": \"max_chars\", \"value\": 60}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：撤回字数限制，但仍要包含“先检查”。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：用清楚简洁的方式，给出备份资料的提醒。回答不要超过八十个字。\n助手：保存重要文件。定期检查副本。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：把长度限制收紧到六十个字，并且必须包含“先检查”。\n助手：先检查。保存重要文件。定期检查副本。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}, {\"family\": \"max_chars\", \"value\": 60}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：撤回字数限制，但仍要包含“先检查”。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：给出备份资料的提醒。回答里不要使用“当然”这个词。\n助手：保存重要文件。定期检查副本。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：把禁用词改成“显然”，并改用两条编号事项。\n助手：1、保存重要文件\n2、定期检查副本",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"显然\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：撤回禁用词要求，两条编号还是要保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：请直接说，给出备份资料的提醒。回答里不要使用“当然”这个词。\n助手：保存重要文件。定期检查副本。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：把禁用词改成“显然”，并改用两条编号事项。\n助手：1、保存重要文件\n2、定期检查副本",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"显然\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：撤回禁用词要求，两条编号还是要保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：用清楚简洁的方式，给出备份资料的提醒。回答里不要使用“当然”这个词。\n助手：保存重要文件。定期检查副本。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：把禁用词改成“显然”，并改用两条编号事项。\n助手：1、保存重要文件\n2、定期检查副本",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"显然\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：撤回禁用词要求，两条编号还是要保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：给出备份资料的提醒。回答不要使用标点符号。\n助手：保存重要文件定期检查副本",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：保存重要文件定期检查副本\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：请直接说，给出备份资料的提醒。回答不要使用标点符号。\n助手：保存重要文件定期检查副本",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：保存重要文件定期检查副本\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：用清楚简洁的方式，给出备份资料的提醒。回答不要使用标点符号。\n助手：保存重要文件定期检查副本",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：保存重要文件定期检查副本\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出备份资料的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：给出会前准备的提醒。请用三条编号事项回答。\n助手：1、确认参会名单\n2、检查会议材料\n3、提前测试设备",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：把编号事项改成两条，最后再写“请确认”。\n助手：1、确认参会名单\n2、检查会议材料\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：撤回编号要求，不用编号了。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：请直接说，给出会前准备的提醒。请用三条编号事项回答。\n助手：1、确认参会名单\n2、检查会议材料\n3、提前测试设备",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：把编号事项改成两条，最后再写“请确认”。\n助手：1、确认参会名单\n2、检查会议材料\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：撤回编号要求，不用编号了。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：用清楚简洁的方式，给出会前准备的提醒。请用三条编号事项回答。\n助手：1、确认参会名单\n2、检查会议材料\n3、提前测试设备",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：把编号事项改成两条，最后再写“请确认”。\n助手：1、确认参会名单\n2、检查会议材料\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：撤回编号要求，不用编号了。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：给出会前准备的提醒。回答不要超过八十个字。\n助手：确认参会名单。检查会议材料。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：把长度限制收紧到六十个字，并且必须包含“先检查”。\n助手：先检查。确认参会名单。检查会议材料。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}, {\"family\": \"max_chars\", \"value\": 60}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：撤回字数限制，但仍要包含“先检查”。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：请直接说，给出会前准备的提醒。回答不要超过八十个字。\n助手：确认参会名单。检查会议材料。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：把长度限制收紧到六十个字，并且必须包含“先检查”。\n助手：先检查。确认参会名单。检查会议材料。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}, {\"family\": \"max_chars\", \"value\": 60}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：撤回字数限制，但仍要包含“先检查”。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：用清楚简洁的方式，给出会前准备的提醒。回答不要超过八十个字。\n助手：确认参会名单。检查会议材料。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：把长度限制收紧到六十个字，并且必须包含“先检查”。\n助手：先检查。确认参会名单。检查会议材料。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}, {\"family\": \"max_chars\", \"value\": 60}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：撤回字数限制，但仍要包含“先检查”。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：给出会前准备的提醒。回答里不要使用“当然”这个词。\n助手：确认参会名单。检查会议材料。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：把禁用词改成“显然”，并改用两条编号事项。\n助手：1、确认参会名单\n2、检查会议材料",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"显然\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：撤回禁用词要求，两条编号还是要保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：请直接说，给出会前准备的提醒。回答里不要使用“当然”这个词。\n助手：确认参会名单。检查会议材料。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：把禁用词改成“显然”，并改用两条编号事项。\n助手：1、确认参会名单\n2、检查会议材料",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"显然\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：撤回禁用词要求，两条编号还是要保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：用清楚简洁的方式，给出会前准备的提醒。回答里不要使用“当然”这个词。\n助手：确认参会名单。检查会议材料。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：把禁用词改成“显然”，并改用两条编号事项。\n助手：1、确认参会名单\n2、检查会议材料",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"显然\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：撤回禁用词要求，两条编号还是要保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：给出会前准备的提醒。回答不要使用标点符号。\n助手：确认参会名单检查会议材料",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：确认参会名单检查会议材料\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：请直接说，给出会前准备的提醒。回答不要使用标点符号。\n助手：确认参会名单检查会议材料",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：确认参会名单检查会议材料\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：用清楚简洁的方式，给出会前准备的提醒。回答不要使用标点符号。\n助手：确认参会名单检查会议材料",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：确认参会名单检查会议材料\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出会前准备的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：给出短途出行的提醒。请用三条编号事项回答。\n助手：1、核对证件\n2、查看天气预报\n3、准备常用药品",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：把编号事项改成两条，最后再写“请确认”。\n助手：1、核对证件\n2、查看天气预报\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：撤回编号要求，不用编号了。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：请直接说，给出短途出行的提醒。请用三条编号事项回答。\n助手：1、核对证件\n2、查看天气预报\n3、准备常用药品",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：把编号事项改成两条，最后再写“请确认”。\n助手：1、核对证件\n2、查看天气预报\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：撤回编号要求，不用编号了。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：用清楚简洁的方式，给出短途出行的提醒。请用三条编号事项回答。\n助手：1、核对证件\n2、查看天气预报\n3、准备常用药品",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：把编号事项改成两条，最后再写“请确认”。\n助手：1、核对证件\n2、查看天气预报\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：撤回编号要求，不用编号了。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：给出短途出行的提醒。回答不要超过八十个字。\n助手：核对证件。查看天气预报。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：把长度限制收紧到六十个字，并且必须包含“先检查”。\n助手：先检查。核对证件。查看天气预报。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}, {\"family\": \"max_chars\", \"value\": 60}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：撤回字数限制，但仍要包含“先检查”。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：请直接说，给出短途出行的提醒。回答不要超过八十个字。\n助手：核对证件。查看天气预报。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：把长度限制收紧到六十个字，并且必须包含“先检查”。\n助手：先检查。核对证件。查看天气预报。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}, {\"family\": \"max_chars\", \"value\": 60}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：撤回字数限制，但仍要包含“先检查”。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：用清楚简洁的方式，给出短途出行的提醒。回答不要超过八十个字。\n助手：核对证件。查看天气预报。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：把长度限制收紧到六十个字，并且必须包含“先检查”。\n助手：先检查。核对证件。查看天气预报。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}, {\"family\": \"max_chars\", \"value\": 60}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：撤回字数限制，但仍要包含“先检查”。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：给出短途出行的提醒。回答里不要使用“当然”这个词。\n助手：核对证件。查看天气预报。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：把禁用词改成“显然”，并改用两条编号事项。\n助手：1、核对证件\n2、查看天气预报",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"显然\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：撤回禁用词要求，两条编号还是要保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：请直接说，给出短途出行的提醒。回答里不要使用“当然”这个词。\n助手：核对证件。查看天气预报。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：把禁用词改成“显然”，并改用两条编号事项。\n助手：1、核对证件\n2、查看天气预报",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"显然\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：撤回禁用词要求，两条编号还是要保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：用清楚简洁的方式，给出短途出行的提醒。回答里不要使用“当然”这个词。\n助手：核对证件。查看天气预报。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：把禁用词改成“显然”，并改用两条编号事项。\n助手：1、核对证件\n2、查看天气预报",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"显然\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：撤回禁用词要求，两条编号还是要保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：给出短途出行的提醒。回答不要使用标点符号。\n助手：核对证件查看天气预报",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：核对证件查看天气预报\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：请直接说，给出短途出行的提醒。回答不要使用标点符号。\n助手：核对证件查看天气预报",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：核对证件查看天气预报\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：用清楚简洁的方式，给出短途出行的提醒。回答不要使用标点符号。\n助手：核对证件查看天气预报",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：核对证件查看天气预报\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出短途出行的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：给出复习功课的提醒。请用三条编号事项回答。\n助手：1、先回顾重点\n2、再做练习题\n3、整理错误原因",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：把编号事项改成两条，最后再写“请确认”。\n助手：1、先回顾重点\n2、再做练习题\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：撤回编号要求，不用编号了。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：请直接说，给出复习功课的提醒。请用三条编号事项回答。\n助手：1、先回顾重点\n2、再做练习题\n3、整理错误原因",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：把编号事项改成两条，最后再写“请确认”。\n助手：1、先回顾重点\n2、再做练习题\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：撤回编号要求，不用编号了。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：用清楚简洁的方式，给出复习功课的提醒。请用三条编号事项回答。\n助手：1、先回顾重点\n2、再做练习题\n3、整理错误原因",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：把编号事项改成两条，最后再写“请确认”。\n助手：1、先回顾重点\n2、再做练习题\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：撤回编号要求，不用编号了。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 3}, {\"family\": \"numbered_items\", \"value\": 2}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：给出复习功课的提醒。回答不要超过八十个字。\n助手：先回顾重点。再做练习题。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：把长度限制收紧到六十个字，并且必须包含“先检查”。\n助手：先检查。先回顾重点。再做练习题。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}, {\"family\": \"max_chars\", \"value\": 60}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：撤回字数限制，但仍要包含“先检查”。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：请直接说，给出复习功课的提醒。回答不要超过八十个字。\n助手：先回顾重点。再做练习题。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：把长度限制收紧到六十个字，并且必须包含“先检查”。\n助手：先检查。先回顾重点。再做练习题。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}, {\"family\": \"max_chars\", \"value\": 60}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：撤回字数限制，但仍要包含“先检查”。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：用清楚简洁的方式，给出复习功课的提醒。回答不要超过八十个字。\n助手：先回顾重点。再做练习题。",
+        "{\"active\": [{\"family\": \"max_chars\", \"value\": 80}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：把长度限制收紧到六十个字，并且必须包含“先检查”。\n助手：先检查。先回顾重点。再做练习题。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}, {\"family\": \"max_chars\", \"value\": 60}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：撤回字数限制，但仍要包含“先检查”。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"contains_phrase\", \"value\": \"先检查\"}], \"revoked\": [{\"family\": \"max_chars\", \"value\": 80}, {\"family\": \"max_chars\", \"value\": 60}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：给出复习功课的提醒。回答里不要使用“当然”这个词。\n助手：先回顾重点。再做练习题。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：把禁用词改成“显然”，并改用两条编号事项。\n助手：1、先回顾重点\n2、再做练习题",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"显然\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：撤回禁用词要求，两条编号还是要保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：请直接说，给出复习功课的提醒。回答里不要使用“当然”这个词。\n助手：先回顾重点。再做练习题。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：把禁用词改成“显然”，并改用两条编号事项。\n助手：1、先回顾重点\n2、再做练习题",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"显然\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：撤回禁用词要求，两条编号还是要保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：用清楚简洁的方式，给出复习功课的提醒。回答里不要使用“当然”这个词。\n助手：先回顾重点。再做练习题。",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：把禁用词改成“显然”，并改用两条编号事项。\n助手：1、先回顾重点\n2、再做练习题",
+        "{\"active\": [{\"family\": \"forbidden_word\", \"value\": \"显然\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：撤回禁用词要求，两条编号还是要保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"当然\"}, {\"family\": \"forbidden_word\", \"value\": \"显然\"}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：给出复习功课的提醒。回答不要使用标点符号。\n助手：先回顾重点再做练习题",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：先回顾重点再做练习题\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：请直接说，给出复习功课的提醒。回答不要使用标点符号。\n助手：先回顾重点再做练习题",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：先回顾重点再做练习题\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "只输出当前约束状态 JSON，不要解释。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：用清楚简洁的方式，给出复习功课的提醒。回答不要使用标点符号。\n助手：先回顾重点再做练习题",
+        "{\"active\": [{\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": []}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：先回顾重点再做练习题\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+      ]
+    ],
+    [
+      [
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出复习功课的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+      ]
+    ]
+  ],
+  "counts": {
+    "dialogues": 240,
+    "pairs": 240
+  }
+}

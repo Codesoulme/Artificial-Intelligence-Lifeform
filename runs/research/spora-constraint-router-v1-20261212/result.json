@@ -1,0 +1,46 @@
+{
+  "format": "spora-constraint-router-training-v1",
+  "counts": {
+    "train": 356,
+    "calibration": 81,
+    "test": 77
+  },
+  "class_counts": {
+    "constraint_state": 201,
+    "general": 155
+  },
+  "threshold": 0.4,
+  "margin": 0.05,
+  "calibration": {
+    "passed": 80,
+    "total": 81,
+    "special_correct": 40,
+    "special_total": 40,
+    "special_recall": 1.0,
+    "false_activations": 1,
+    "general_total": 41,
+    "false_activation_rate": 0.024390243902439025,
+    "misses": [
+      {
+        "index": 59,
+        "expected": "general",
+        "activated": true
+      }
+    ]
+  },
+  "test": {
+    "passed": 77,
+    "total": 77,
+    "special_correct": 44,
+    "special_total": 44,
+    "special_recall": 1.0,
+    "false_activations": 0,
+    "general_total": 33,
+    "false_activation_rate": 0.0,
+    "misses": []
+  },
+  "exemplar_weight": 0.5,
+  "feature_bins": 256,
+  "router_sha256": "d1fdb8835f8f068235e63a6ae87d6bf60b921127722145aa8bb5882727b9fd07",
+  "seconds": 33.85356620000675
+}

@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from contextlib import ExitStack
 import json
 from pathlib import Path
 import re
@@ -24,12 +25,19 @@ from spora.research_behavior_adapter import (
     using_behavior_residual,
 )
 from spora.research_behavior_router import BehaviorRouter
-from spora.pretrained_attention import SPORAResidualBlock
+from spora.research_constraint_router import ConstraintExpertRouter, using_constraint_expert
+from spora.pretrained_attention import SPORAPretrainedBlock, SPORAResidualBlock
+
+
+CONSTRAINT_LAYERS = (
+    0, 1, 2, 3, 4, 6, 7, 8, 10, 11, 13, 14, 15, 16, 18, 20, 23, 25, 26,
+)
 
 
 def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learned_revision=None,
              behavior_blocks=None, behavior_delta=None, behavior_overrides=None,
-             behavior_router=None):
+             behavior_router=None, local_controls=True, constraint_router=None,
+             constraint_blocks=None, constraint_weights=None):
     eos = [tokenizer.eos_token_id]
     device = model.base.device if hasattr(model, 'base') else model.device
     settings = {'device': str(device), 'deepseek': True, 'limit': limit, 'eos': eos}
@@ -55,6 +63,14 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
         turns = []
         for turn in scenario['turns']:
             previous_behavior, behavior_followup = behavior_followup, None
+            constraint_active = bool(
+                constraint_router is not None
+                and constraint_router.route(
+                    behavior_embedding,
+                    tokenizer,
+                    turn['question'],
+                ) == 'constraint_state'
+            )
             revision.observe(turn['question'])
             controlled = revision.answer(turn['question']) if (typed_revision or learned_revision is not None) else None
             if controlled is None:
@@ -64,7 +80,7 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                 generation_history = behavior_generation_history(category, history)
                 generation_options = behavior_generation_options(category)
                 followup_answer = None
-                if previous_behavior is not None:
+                if local_controls and previous_behavior is not None:
                     followup_answer = behavior_followup_answer(
                         previous_behavior[0],
                         previous_behavior[1],
@@ -73,9 +89,9 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                     )
                 if followup_answer is not None:
                     category = None
-                if category is None and followup_answer is None:
+                if local_controls and category is None and followup_answer is None:
                     followup_answer = conversation_control_answer(turn['question'], history)
-                if category is None and followup_answer is None:
+                if local_controls and category is None and followup_answer is None:
                     followup_answer = reasoning_control_answer(turn['question'])
                 if followup_answer is not None:
                     generated = {
@@ -87,13 +103,15 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                     }
                 else:
                     active_delta = (behavior_overrides or {}).get(category, behavior_delta)
-                    if category is not None and active_delta:
-                        with using_behavior_residual(behavior_blocks, active_delta):
-                            generated = reply(
-                                model, tokenizer, generation_history, turn['question'],
-                                **settings, **generation_options,
-                            )
-                    else:
+                    with ExitStack() as stack:
+                        if constraint_router is not None:
+                            stack.enter_context(using_constraint_expert(
+                                constraint_blocks,
+                                constraint_weights,
+                                constraint_active,
+                            ))
+                        if category is not None and active_delta:
+                            stack.enter_context(using_behavior_residual(behavior_blocks, active_delta))
                         generated = reply(
                             model, tokenizer, generation_history, turn['question'],
                             **settings, **generation_options,
@@ -136,6 +154,7 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                 'passed': passed,
                 'typed_revision': controlled is not None,
                 'behavior_category': category,
+                'constraint_expert': constraint_active,
                 'history_isolated': bool(
                     category is not None
                     and behavior_generation_history(category, history) is not history
@@ -181,6 +200,9 @@ def main(args):
         *((args.behavior_residual,) if args.behavior_residual is not None else ()),
         *((args.behavior_list_residual,) if args.behavior_list_residual is not None else ()),
         *((args.behavior_router,) if args.behavior_router is not None else ()),
+        *((args.constraint_router,) if args.constraint_router is not None else ()),
+        *((args.constraint_expert_checkpoint,) if args.constraint_expert_checkpoint is not None else ()),
+        *((args.constraint_expert_delta,) if args.constraint_expert_delta is not None else ()),
         args.data,
         *(MODEL / name for name in FILES),
         Path(__file__),
@@ -204,6 +226,72 @@ def main(args):
     behavior_delta = None
     behavior_overrides = {}
     behavior_router = BehaviorRouter.load(args.behavior_router) if args.behavior_router is not None else None
+    constraint_router = ConstraintExpertRouter.load(args.constraint_router) if args.constraint_router is not None else None
+    constraint_blocks = {}
+    constraint_weights = {}
+    if constraint_router is not None:
+        if not args.no_recurrent:
+            raise ValueError('Constraint-expert routing currently requires --no-recurrent')
+        if bool(args.constraint_expert_checkpoint) == bool(args.constraint_expert_delta):
+            raise ValueError('Choose exactly one constraint expert checkpoint or delta')
+        if constraint_router.embedding_sha256 != digest(MODEL / 'model.safetensors'):
+            raise ValueError('Constraint router embedding does not match the base model')
+        if args.constraint_expert_delta is not None:
+            expert_payload = torch.load(args.constraint_expert_delta, map_location='cpu', weights_only=True)
+            if (
+                expert_payload.get('format') != 'spora-constraint-expert-delta-v1'
+                or tuple(expert_payload.get('layers', ())) != CONSTRAINT_LAYERS
+                or expert_payload.get('rank') != 16
+            ):
+                raise ValueError('Invalid constraint-expert delta')
+            expert_tensors = expert_payload['weights']
+        else:
+            parent_payload = torch.load(args.checkpoint, map_location='cpu', weights_only=True)
+            expert_payload = torch.load(args.constraint_expert_checkpoint, map_location='cpu', weights_only=True)
+            parent_metadata, expert_metadata = dict(parent_payload['metadata']), dict(expert_payload['metadata'])
+            parent_residuals = parent_metadata.pop('residuals', [])
+            expert_residuals = expert_metadata.pop('residuals', [])
+            added_residuals = [
+                spec for spec in expert_residuals
+                if spec['index'] in CONSTRAINT_LAYERS
+            ]
+            if (
+                parent_metadata != expert_metadata
+                or parent_residuals != [spec for spec in expert_residuals if spec['index'] not in CONSTRAINT_LAYERS]
+                or [spec['index'] for spec in added_residuals] != list(CONSTRAINT_LAYERS)
+                or any(spec.get('ordinary_only') is not True or spec.get('rank', 16) != 16
+                       for spec in added_residuals)
+            ):
+                raise ValueError('Constraint expert is not a rank-16 residual-only child of the base checkpoint')
+            added_keys = {
+                f'residual/{index}/{part}'
+                for index in CONSTRAINT_LAYERS
+                for part in ('down', 'up')
+            }
+            parent_tensors, expert_tensors = parent_payload['tensors'], expert_payload['tensors']
+            if (
+                parent_tensors.keys() & added_keys
+                or expert_tensors.keys() != parent_tensors.keys() | added_keys
+                or any(not torch.equal(parent_tensors[key], expert_tensors[key]) for key in parent_tensors)
+            ):
+                raise ValueError('Constraint expert changed non-residual tensors')
+        for index in CONSTRAINT_LAYERS:
+            source = decoder.base.model.layers[index]
+            if not isinstance(source, SPORAPretrainedBlock):
+                raise ValueError(f'Constraint-router layer {index} is not an unmodified base layer')
+            block = SPORAResidualBlock(
+                source,
+                rank=16,
+                ordinary_only=True,
+                memory_context=decoder._memory_context,
+            ).eval()
+            block.requires_grad_(False)
+            with torch.no_grad():
+                block.up.weight.zero_()
+                block.down.weight.copy_(expert_tensors[f'residual/{index}/down'].float())
+                constraint_weights[index] = expert_tensors[f'residual/{index}/up'].float().to(block.up.weight.device)
+            decoder.base.model.layers[index] = block
+            constraint_blocks[index] = block
     if args.behavior_residual is not None or args.behavior_list_residual is not None:
         for index in (22, 24, 27):
             container = decoder.base.model.layers[index]
@@ -228,7 +316,11 @@ def main(args):
                               typed_revision=args.typed_revision, learned_revision=learned,
                               behavior_blocks=behavior_blocks, behavior_delta=behavior_delta,
                               behavior_overrides=behavior_overrides,
-                              behavior_router=behavior_router)
+                              behavior_router=behavior_router,
+                              local_controls=not args.disable_local_controls,
+                              constraint_router=constraint_router,
+                              constraint_blocks=constraint_blocks,
+                              constraint_weights=constraint_weights)
             arms['parent'] = parent
             store_json(args.output / 'parent.json', parent)
             print('parent', parent['summary'], flush=True)
@@ -275,7 +367,15 @@ if __name__ == '__main__':
                         help='Override the conditional residual for numbered-list intent')
     parser.add_argument('--behavior-router', type=Path,
                         help='Frozen-embedding behavior intent router')
+    parser.add_argument('--constraint-router', type=Path,
+                        help='Conditional typed-constraint expert router')
+    parser.add_argument('--constraint-expert-checkpoint', type=Path,
+                        help='Residual-only constraint expert child of the base checkpoint')
+    parser.add_argument('--constraint-expert-delta', type=Path,
+                        help='Portable 19-layer constraint-expert tensor delta')
     parser.add_argument('--max-new-tokens', type=int, default=64)
+    parser.add_argument('--disable-local-controls', action='store_true',
+                        help='Disable deterministic follow-up and reasoning controls for raw-model audits')
     options = parser.parse_args()
     if not 1 <= options.max_new_tokens <= 128:
         parser.error('--max-new-tokens must be between 1 and 128')

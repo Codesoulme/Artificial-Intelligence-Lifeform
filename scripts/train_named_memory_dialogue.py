@@ -96,17 +96,39 @@ def examples(tokenizer, *, varied, instructor=None, sampled_histories=None, comp
     if composition:
         dialogues_by_group['composition'] = json.loads(COMPOSITION.read_text(encoding='utf-8'))['training']
     if dialogue_data:
-        supplemental = []
         for path in dialogue_data:
-            supplemental.extend(json.loads(path.read_text(encoding='utf-8'))['training'])
-        corpus = dialogues_by_group['composition']
-        if replace_composition_prefix:
-            if (not supplemental or len(supplemental) > len(corpus)
-                    or any(len(new) != len(old) for new, old in zip(supplemental, corpus))):
-                raise ValueError('The replacement dialogues must preserve the number of turns in each replaced scene')
-            corpus[:len(supplemental)] = supplemental
-        else:
-            corpus.extend(supplemental)
+            payload = json.loads(path.read_text(encoding='utf-8'))
+            supplemental = payload['training']
+            if payload.get('format') == 'spora-constraint-state-sft-v1':
+                dialogues_by_group.setdefault('constraint', []).extend(supplemental)
+                if replace_composition_prefix:
+                    raise ValueError('Constraint-state data cannot replace the composition prefix')
+                continue
+            if payload.get('format') == 'spora-state-summary-sft-v1':
+                dialogues_by_group.setdefault('state_summary', []).extend(supplemental)
+                if replace_composition_prefix:
+                    raise ValueError('State-summary data cannot replace the composition prefix')
+                continue
+            if payload.get('format') == 'spora-preservation-sft-v1':
+                dialogues_by_group.setdefault('preservation', []).extend(supplemental)
+                if replace_composition_prefix:
+                    raise ValueError('Preservation data cannot replace the composition prefix')
+                continue
+            if payload.get('format') == 'spora-constraint-response-sft-v1':
+                dialogues_by_group.setdefault('constraint_response', []).extend(supplemental)
+                if replace_composition_prefix:
+                    raise ValueError('Constraint-response data cannot replace the composition prefix')
+                continue
+            if 'composition' not in dialogues_by_group:
+                raise ValueError('Non-constraint dialogue data requires composition mode')
+            corpus = dialogues_by_group['composition']
+            if replace_composition_prefix:
+                if (not supplemental or len(supplemental) > len(corpus)
+                        or any(len(new) != len(old) for new, old in zip(supplemental, corpus))):
+                    raise ValueError('The replacement dialogues must preserve the number of turns in each replaced scene')
+                corpus[:len(supplemental)] = supplemental
+            else:
+                corpus.extend(supplemental)
     for group, dialogues in dialogues_by_group.items():
         rows = []
         for conversation in dialogues:
@@ -358,6 +380,33 @@ def fit(decoder, blocks, groups, steps, pairs, loss_tokens=0, trajectories=(), l
         selected = ('varied', 'foundations', 'varied', 'correction', 'reviewed')
     if 'composition' in groups:
         selected = ('varied', 'foundations', 'composition', 'correction', 'reviewed')
+    if 'constraint' in groups:
+        selected = (
+            'constraint', 'varied', 'constraint', 'foundations', 'constraint',
+            'composition', 'constraint', 'correction', 'constraint', 'reviewed',
+        )
+    if 'constraint' in groups and 'preservation' in groups:
+        selected = (
+            'constraint', 'preservation', 'constraint', 'varied', 'constraint',
+            'foundations', 'constraint', 'preservation', 'constraint', 'reviewed',
+        )
+    if 'state_summary' in groups:
+        selected = (
+            'state_summary', 'foundations', 'state_summary', 'varied', 'state_summary',
+            'correction', 'state_summary', 'reviewed', 'state_summary', 'composition',
+        )
+    if 'state_summary' in groups and 'preservation' in groups:
+        selected = (
+            'state_summary', 'preservation', 'state_summary', 'foundations',
+            'state_summary', 'preservation', 'state_summary', 'varied',
+            'state_summary', 'correction',
+        )
+    if 'constraint_response' in groups:
+        selected = (
+            'constraint_response', 'foundations', 'constraint_response', 'varied',
+            'constraint_response', 'correction', 'constraint_response', 'reviewed',
+            'constraint_response', 'composition',
+        )
     trace = []
     running = []
     visits = {}
@@ -610,8 +659,8 @@ if __name__ == '__main__':
         parser.error('--steps must be positive and --loss-tokens must be nonnegative')
     if not 0 < args.learning_rate <= .01:
         parser.error('--learning-rate must be in (0, 0.01]')
-    if not 0 <= args.retention_weight <= 10 or (args.retention_weight and not args.continue_residuals):
-        parser.error('--retention-weight must be in [0, 10] and requires existing residuals when nonzero')
+    if not 0 <= args.retention_weight <= 10:
+        parser.error('--retention-weight must be in [0, 10]')
     if args.rank < 1 or min(args.layers) < 0 or list(args.layers) != sorted(set(args.layers)):
         parser.error('Choose a positive rank and distinct layers in increasing order')
     if (args.teacher_model is None) != (args.teacher_cache is None) or (args.prepare_teacher and args.teacher_model is None):

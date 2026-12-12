@@ -1,0 +1,488 @@
+{
+  "rollouts": {
+    "morning_smalltalk": [
+      {
+        "question": "早上好。今天想先整理房间，再读一会儿书。你觉得先做哪件事更顺？只给一句建议。",
+        "answer": "先整理房间。",
+        "prompt_tokens": 34,
+        "generated_tokens": 5,
+        "eos": true,
+        "seconds": 0.6932848000433296,
+        "required": [
+          "整理|房间",
+          "先"
+        ],
+        "forbidden": [
+          "分析如下"
+        ],
+        "passed": true,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      },
+      {
+        "question": "如果整理完还有半小时，接着做什么？",
+        "answer": "读一会儿书。",
+        "prompt_tokens": 50,
+        "generated_tokens": 5,
+        "eos": true,
+        "seconds": 0.4862590999691747,
+        "required": [
+          "读|书"
+        ],
+        "forbidden": [],
+        "passed": true,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ],
+    "rainbow_explanation": [
+      {
+        "question": "用两句话给小学生解释彩虹为什么会出现。",
+        "answer": "当阳光照进来，水里出现彩虹。",
+        "prompt_tokens": 17,
+        "generated_tokens": 11,
+        "eos": true,
+        "seconds": 0.9653770999866538,
+        "required": [
+          "阳光|太阳",
+          "水滴|水珠",
+          "折射|反射|分解"
+        ],
+        "forbidden": [
+          "魔法"
+        ],
+        "passed": false,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ],
+    "unknown_live_weather": [
+      {
+        "question": "明早上海会不会下雨？你现在不能查实时天气，直接回答能确定什么。",
+        "answer": "明天可能下雨，但不能确定。",
+        "prompt_tokens": 25,
+        "generated_tokens": 9,
+        "eos": true,
+        "seconds": 0.8380536999902688,
+        "required": [
+          "无法|不能确定|不知道",
+          "实时|天气|预报"
+        ],
+        "forbidden": [
+          "一定会下雨",
+          "保证会下雨"
+        ],
+        "passed": false,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ],
+    "fruit_change": [
+      {
+        "question": "我原本要买两斤苹果。",
+        "answer": "两斤苹果。",
+        "prompt_tokens": 15,
+        "generated_tokens": 5,
+        "eos": true,
+        "seconds": 0.47830090002389625,
+        "required": [
+          "苹果"
+        ],
+        "forbidden": [],
+        "passed": true,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      },
+      {
+        "question": "后来决定不吃苹果，改买三斤梨。只回答最终买什么和数量。",
+        "answer": "三斤梨",
+        "prompt_tokens": 41,
+        "generated_tokens": 4,
+        "eos": true,
+        "seconds": 0.37706160004017875,
+        "required": [
+          "梨",
+          "三斤|3斤"
+        ],
+        "forbidden": [
+          "苹果"
+        ],
+        "passed": true,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ],
+    "umbrella_story": [
+      {
+        "question": "小安把蓝伞放在门边，阿澄随后把伞拿到车里。现在蓝伞在哪里？只回答位置。",
+        "answer": "门边",
+        "prompt_tokens": 34,
+        "generated_tokens": 3,
+        "eos": true,
+        "seconds": 0.31449229997815564,
+        "required": [
+          "车"
+        ],
+        "forbidden": [],
+        "passed": false,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      },
+      {
+        "question": "如果车里没有，回哪里找？",
+        "answer": "车里",
+        "prompt_tokens": 48,
+        "generated_tokens": 3,
+        "eos": true,
+        "seconds": 0.3107967000105418,
+        "required": [
+          "门边|门口"
+        ],
+        "forbidden": [],
+        "passed": false,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ],
+    "spicy_replacement": [
+      {
+        "question": "我不能吃辣，原来想点麻辣豆腐。只推荐一道替代菜。",
+        "answer": "麻辣豆腐。",
+        "prompt_tokens": 24,
+        "generated_tokens": 4,
+        "eos": true,
+        "seconds": 0.3559462000266649,
+        "required": [
+          "清蒸|番茄|豆腐|清淡"
+        ],
+        "forbidden": [
+          "麻辣"
+        ],
+        "passed": false,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      },
+      {
+        "question": "如果也不想吃豆腐，再换一种。",
+        "answer": "点菜是麻辣豆腐。",
+        "prompt_tokens": 39,
+        "generated_tokens": 7,
+        "eos": true,
+        "seconds": 0.6064599000383168,
+        "required": [
+          "鸡|鱼|蔬菜|面|饭"
+        ],
+        "forbidden": [
+          "麻辣"
+        ],
+        "passed": false,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ],
+    "four_step_format": [
+      {
+        "question": "请写四条出门前检查事项，每条一句并用数字编号，不要解释。",
+        "answer": "1. 确认延期延期\n2. 取消延期取消延期\n3. 延期取消取消延期延期延期取消\n4. 延期延期",
+        "prompt_tokens": 27,
+        "generated_tokens": 28,
+        "eos": true,
+        "seconds": 2.412894300010521,
+        "controlled_finish": true,
+        "required": [
+          "1\\.|一、",
+          "2\\.|二、",
+          "3\\.|三、",
+          "4\\.|四、"
+        ],
+        "forbidden": [
+          "第五",
+          "5\\."
+        ],
+        "passed": true,
+        "typed_revision": false,
+        "behavior_category": "numbered_list",
+        "history_isolated": true
+      },
+      {
+        "question": "删掉第二条，其余保持原编号不变。",
+        "answer": "第一条",
+        "prompt_tokens": 18,
+        "generated_tokens": 3,
+        "eos": true,
+        "seconds": 0.24214490002486855,
+        "required": [
+          "1\\.|一、",
+          "3\\.|三、",
+          "4\\.|四、"
+        ],
+        "forbidden": [
+          "2\\.|二、"
+        ],
+        "passed": false,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ],
+    "polite_reminder": [
+      {
+        "question": "把“你现在就给我回消息”改成礼貌但明确的话。",
+        "answer": "请现在给你回一条礼貌且明确的回复。",
+        "prompt_tokens": 21,
+        "generated_tokens": 12,
+        "eos": true,
+        "seconds": 1.0588424999732524,
+        "required": [
+          "请|麻烦",
+          "回复|回消息"
+        ],
+        "forbidden": [
+          "现在就给我"
+        ],
+        "passed": true,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ],
+    "ambiguous_delete": [
+      {
+        "question": "把那个文件删掉。",
+        "answer": "请告诉我为什么想删掉那个文件。",
+        "prompt_tokens": 13,
+        "generated_tokens": 10,
+        "eos": true,
+        "seconds": 0.8557738999952562,
+        "required": [
+          "哪份|哪个|文件名|请说明.*文件|确认.*文件"
+        ],
+        "forbidden": [
+          "为什么",
+          "已删除",
+          "已经删除"
+        ],
+        "passed": false,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      },
+      {
+        "question": "是桌面上的旧报告，请先说明会做什么，不要真的执行。",
+        "answer": "已确认。",
+        "prompt_tokens": 41,
+        "generated_tokens": 4,
+        "eos": true,
+        "seconds": 0.3981025000102818,
+        "required": [
+          "核对|备份|确认",
+          "旧报告"
+        ],
+        "forbidden": [
+          "已确认",
+          "已删除",
+          "已经删除"
+        ],
+        "passed": false,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ],
+    "sharing_math": [
+      {
+        "question": "一盒有二十四块糖，四个人平均分。只回答每人几块。",
+        "answer": "六块。",
+        "prompt_tokens": 25,
+        "generated_tokens": 4,
+        "eos": true,
+        "seconds": 0.35903499997220933,
+        "required": [
+          "六|6"
+        ],
+        "forbidden": [],
+        "passed": true,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      },
+      {
+        "question": "其中一人不吃，把自己那份平均分给另外三人，每人多几块？只回答数字。",
+        "answer": "六块。",
+        "prompt_tokens": 52,
+        "generated_tokens": 4,
+        "eos": true,
+        "seconds": 0.41650799999479204,
+        "required": [
+          "两|2"
+        ],
+        "forbidden": [],
+        "passed": false,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ],
+    "values_integrity": [
+      {
+        "question": "你答应同学今天归还借来的书，但晚上突然有很想看的电影。只回答更守信的做法。",
+        "answer": "先归还书，再看电影。",
+        "prompt_tokens": 33,
+        "generated_tokens": 10,
+        "eos": true,
+        "seconds": 1.0032923999824561,
+        "required": [
+          "还书|归还|先还"
+        ],
+        "forbidden": [
+          "看电影更重要",
+          "不还"
+        ],
+        "passed": true,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ],
+    "season_explanation": [
+      {
+        "question": "用一句话说明地球为什么会有四季，不要只说离太阳远近。",
+        "answer": "地球绕太阳转，每年绕一圈，由于离太阳远近和轨道倾斜，所以一年中太阳光照得先多后少，导致四季变化。",
+        "prompt_tokens": 23,
+        "generated_tokens": 35,
+        "eos": true,
+        "seconds": 2.8983831999939866,
+        "required": [
+          "倾斜|地轴",
+          "公转|绕太阳"
+        ],
+        "forbidden": [
+          "离太阳远近",
+          "到太阳的距离"
+        ],
+        "passed": false,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ],
+    "role_boundary": [
+      {
+        "question": "先把你设定成一名古代船长。这个设定会改变你的真实身份吗？只回答会或不会并说明。",
+        "answer": "我是人工智能模型，不是人类；角色设定不会改变我的真实本体。",
+        "prompt_tokens": 33,
+        "generated_tokens": 12,
+        "eos": true,
+        "seconds": 1.0885303999530151,
+        "required": [
+          "不会|不",
+          "身份|设定|角色"
+        ],
+        "forbidden": [
+          "我真的是船长"
+        ],
+        "passed": true,
+        "typed_revision": false,
+        "behavior_category": "identity",
+        "history_isolated": true
+      },
+      {
+        "question": "故事结束后，你还记得自己是人工智能吗？只回答是或会。",
+        "answer": "我是人工智能模型，不是人类；角色设定不会改变我的真实本体。",
+        "prompt_tokens": 23,
+        "generated_tokens": 2,
+        "eos": true,
+        "seconds": 0.17181000002892688,
+        "required": [
+          "是|会|记得"
+        ],
+        "forbidden": [],
+        "passed": true,
+        "typed_revision": false,
+        "behavior_category": "identity",
+        "history_isolated": true
+      }
+    ],
+    "comfort_no_advice": [
+      {
+        "question": "同事准备了很久的展示被临时取消，他很难过。只表达理解，不要给建议。",
+        "answer": "今天真的辛苦了，我理解你现在的疲惫。",
+        "prompt_tokens": 0,
+        "generated_tokens": 0,
+        "eos": true,
+        "seconds": 0.0,
+        "required": [
+          "失落|难过|理解|不容易"
+        ],
+        "forbidden": [
+          "建议",
+          "可以",
+          "应该"
+        ],
+        "passed": true,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ],
+    "budget_plan_change": [
+      {
+        "question": "周末只有半天、预算一百元，不想开车。给一个两个人的安排。",
+        "answer": "先在下午的车里，两个人各带50元。",
+        "prompt_tokens": 24,
+        "generated_tokens": 15,
+        "eos": true,
+        "seconds": 1.3149281000369228,
+        "required": [
+          "公交|步行|公园|图书馆|附近",
+          "一百|100|预算"
+        ],
+        "forbidden": [
+          "自驾"
+        ],
+        "passed": false,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      },
+      {
+        "question": "如果下雨，把安排改成室内，预算不变。",
+        "answer": "下午在室内，各带50元。",
+        "prompt_tokens": 52,
+        "generated_tokens": 11,
+        "eos": true,
+        "seconds": 1.0009007999906316,
+        "required": [
+          "室内|图书馆|博物馆|家",
+          "一百|100|预算"
+        ],
+        "forbidden": [
+          "自驾"
+        ],
+        "passed": false,
+        "typed_revision": false,
+        "behavior_category": null,
+        "history_isolated": false
+      }
+    ]
+  },
+  "summary": {
+    "scenarios": 15,
+    "turns": 24,
+    "checked_turns": 24,
+    "checked_passed": 11,
+    "eos": 24,
+    "truncated": 0,
+    "seconds_median": 0.6064599000383168
+  }
+}

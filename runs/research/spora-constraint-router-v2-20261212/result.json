@@ -1,0 +1,72 @@
+{
+  "format": "spora-constraint-router-training-v1",
+  "counts": {
+    "train": 346,
+    "calibration": 77,
+    "test": 76
+  },
+  "class_counts": {
+    "general": 97,
+    "constraint_state": 249
+  },
+  "threshold": 0.4,
+  "margin": 0.25,
+  "calibration": {
+    "passed": 76,
+    "total": 77,
+    "special_correct": 47,
+    "special_total": 48,
+    "special_recall": 0.9791666666666666,
+    "false_activations": 0,
+    "general_total": 29,
+    "false_activation_rate": 0.0,
+    "misses": [
+      {
+        "index": 43,
+        "expected": "constraint_state",
+        "activated": false
+      }
+    ]
+  },
+  "test": {
+    "passed": 71,
+    "total": 76,
+    "special_correct": 50,
+    "special_total": 54,
+    "special_recall": 0.9259259259259259,
+    "false_activations": 1,
+    "general_total": 22,
+    "false_activation_rate": 0.045454545454545456,
+    "misses": [
+      {
+        "index": 47,
+        "expected": "constraint_state",
+        "activated": false
+      },
+      {
+        "index": 48,
+        "expected": "constraint_state",
+        "activated": false
+      },
+      {
+        "index": 50,
+        "expected": "constraint_state",
+        "activated": false
+      },
+      {
+        "index": 51,
+        "expected": "constraint_state",
+        "activated": false
+      },
+      {
+        "index": 59,
+        "expected": "general",
+        "activated": true
+      }
+    ]
+  },
+  "exemplar_weight": 0.5,
+  "feature_bins": 256,
+  "router_sha256": "cf3069360cd5868a696af868972e25d434ca3bc33e0ac0ddc6370627fdc1eaea",
+  "seconds": 34.61407599999802
+}

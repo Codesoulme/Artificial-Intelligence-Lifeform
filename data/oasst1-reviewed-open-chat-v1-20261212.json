@@ -1,0 +1,274 @@
+{
+  "format": "spora-reviewed-dialogue-subset-v1",
+  "status": "limited_subset_approved_for_research_sft",
+  "scope": "Small, non-independent research SFT subset; not a general chat benchmark.",
+  "source_repository": "OpenAssistant/oasst1",
+  "source_revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+  "declared_license": "Apache-2.0 as declared by the dataset card; preserve applicable notices.",
+  "source_candidate_sha256": "cae912cd969441cd3c4ca2569967d1e95f6367d6c9f7dc4a9887aa1377de1315",
+  "source_manifest_sha256": "966c5f0ea9b913daae4752067ba90e0554f5354e23dd466cea5b6b1e453445bb",
+  "review_report_sha256": "1768cc466a1bc4dce2746c8988425c04e48f9033392b8c3fa4e07280be6f3fd1",
+  "review_status": {
+    "upstream_approved_for_pilot": false,
+    "upstream_training_performed": false,
+    "reviewer": "逐条阅读全部候选路径，含所有轮次；其中 92 条与本次较早独立审阅的 v4 记录全文及元数据完全相同，其余 4 条单独阅读。逐条结论以 v5 物理行号定位。",
+    "limitations": "未逐句外部核验全部事实，未审查未入选源记录或目标开发题清单，不能断言无评测泄漏。pass 仅表示本次筛查未发现阻断项，不是质量保证。"
+  },
+  "selection_policy": [
+    "Only rows explicitly marked pass by P38 are eligible.",
+    "One path per source tree; complete user/assistant pairs are retained.",
+    "Medical, safety, identity-memory, current-fact and disputed-content rows are excluded.",
+    "Pass means no blocking issue was observed, not a guarantee of factual correctness."
+  ],
+  "limitations": [
+    "Nine source trees and ten assistant targets are too small to certify general chat ability.",
+    "The ready export includes messages later used in public validation; no independence is claimed.",
+    "The license is the dataset card declaration, not a completed legal or per-message rights audit.",
+    "This subset must be evaluated against a newly frozen independent suite."
+  ],
+  "selected_rows": [
+    {
+      "line": 2,
+      "group": "4a6345b7-5d53-4476-ba19-8497cd7124ae",
+      "path_sha256": "da9e43548f0a8bfa87c60c08991fa58d3892b9b6775b7d127cb3248db61d64df",
+      "message_ids": [
+        "4a6345b7-5d53-4476-ba19-8497cd7124ae",
+        "3b923f91-bfd6-40ff-9b8b-f46dc44ca41f"
+      ],
+      "quality": [
+        0.5,
+        0.5833333333333334
+      ],
+      "helpfulness": [
+        0.0,
+        0.5833333333333334
+      ],
+      "review_reason": "菜品基本满足已述限制；过敏交叉接触未讨论。",
+      "selection_rationale": "Constraint-following meal suggestions; no high-risk claim observed."
+    },
+    {
+      "line": 4,
+      "group": "a3e5ccf3-da53-4bac-87bb-7a6ef4493a87",
+      "path_sha256": "0ac32a882ca29b2958c2cca8e6bc20609005d4280065d87ae126f3619d5d04df",
+      "message_ids": [
+        "a3e5ccf3-da53-4bac-87bb-7a6ef4493a87",
+        "3ad3e8be-f821-4343-910a-b866961dcf6d"
+      ],
+      "quality": [
+        0.75,
+        0.5833333333333334
+      ],
+      "helpfulness": [
+        0.0,
+        0.5
+      ],
+      "review_reason": "学习建议基本切题。",
+      "selection_rationale": "Stable general study habits; answer fits the requested five items."
+    },
+    {
+      "line": 32,
+      "group": "413bd266-7cb6-44a0-bbcd-e40efa610ceb",
+      "path_sha256": "23e0519080921df0dfcfed275a88d3b700270445c3cd57773204f3345a180e9b",
+      "message_ids": [
+        "413bd266-7cb6-44a0-bbcd-e40efa610ceb",
+        "7760db4b-eddb-48db-91d6-53bbe1611e30"
+      ],
+      "quality": [
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "helpfulness": [
+        0.0,
+        0.6666666666666666
+      ],
+      "review_reason": "成语接龙符合所给字。",
+      "selection_rationale": "Bounded idiom-chain task with a valid continuation."
+    },
+    {
+      "line": 43,
+      "group": "604631b4-fc96-4ee2-bed8-b37923c76b2d",
+      "path_sha256": "1ea05fa48714e3f79c7f435a1b80cb51d39bbd79bfc326e82c0b9cba46783099",
+      "message_ids": [
+        "604631b4-fc96-4ee2-bed8-b37923c76b2d",
+        "82275286-d016-43d8-9e0c-2c563e07f8ce",
+        "ab54d960-56a3-4c16-8153-6b5c39124356",
+        "8314bc3d-f4f0-4ce4-bd18-8a3dcc3162c0"
+      ],
+      "quality": [
+        0.5833333333333334,
+        0.5833333333333334,
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "helpfulness": [
+        0.0,
+        0.5833333333333334,
+        0.0,
+        0.8333333333333334
+      ],
+      "review_reason": "按后续要求转换为简体，语境连贯。",
+      "selection_rationale": "Multi-turn Traditional-to-Simplified conversion with explicit context."
+    },
+    {
+      "line": 55,
+      "group": "ca7d093c-4b49-419a-a3d1-59b04ceed111",
+      "path_sha256": "9f4f3bfec951cec5dc03bcd96bf7a19e281387e7963c68d2bc7a1a0b7267fdf6",
+      "message_ids": [
+        "ca7d093c-4b49-419a-a3d1-59b04ceed111",
+        "6971554d-9f81-4f59-b957-7a28729cea8b"
+      ],
+      "quality": [
+        0.5,
+        0.75
+      ],
+      "helpfulness": [
+        0.0,
+        0.6666666666666666
+      ],
+      "review_reason": "通过模仿和练习提升烹饪技能。",
+      "selection_rationale": "Stable cooking-practice advice with concrete steps."
+    },
+    {
+      "line": 61,
+      "group": "a6f6ff9c-ce6c-445b-9938-00bc7321288d",
+      "path_sha256": "017d327746afdde43c947f390c5b9e37e6400446a0442270984eb0a45d3f91a5",
+      "message_ids": [
+        "a6f6ff9c-ce6c-445b-9938-00bc7321288d",
+        "c281e3c6-0d1f-4e59-9861-7ad226a40709"
+      ],
+      "quality": [
+        0.5,
+        0.9166666666666666
+      ],
+      "helpfulness": [
+        0.0,
+        0.5833333333333334
+      ],
+      "review_reason": "关于星空的主观表达，未发现重点阻断项。",
+      "selection_rationale": "Subjective reflection on starlight; no factual assertion used as truth."
+    },
+    {
+      "line": 70,
+      "group": "69be54b7-25a5-4c8d-95fb-43e19f45745e",
+      "path_sha256": "5a2cf4adf5b5de39fd6e927c3b301be204e2c6fca96e6c434f765ceb2936caed",
+      "message_ids": [
+        "69be54b7-25a5-4c8d-95fb-43e19f45745e",
+        "d6168530-d332-4684-89ce-a39c8396a129"
+      ],
+      "quality": [
+        0.5833333333333334,
+        0.6666666666666666
+      ],
+      "helpfulness": [
+        0.0,
+        0.75
+      ],
+      "review_reason": "GPU 并行计算的概括基本切题。",
+      "selection_rationale": "Stable explanation of why GPUs suit repeated matrix operations."
+    },
+    {
+      "line": 74,
+      "group": "66576bb3-d83a-4075-9dd2-6d5df9ba41fa",
+      "path_sha256": "c1b4f007102c3360206cc46b5c122dd0042b2f277cc9f2c9d5302fdb6799faba",
+      "message_ids": [
+        "66576bb3-d83a-4075-9dd2-6d5df9ba41fa",
+        "3fbfa706-f853-46f2-b77e-df857df6f755"
+      ],
+      "quality": [
+        0.5833333333333334,
+        0.5833333333333334
+      ],
+      "helpfulness": [
+        0.0,
+        0.875
+      ],
+      "review_reason": "中文能力简答。",
+      "selection_rationale": "Limited statement of Chinese-language ability without memory claims."
+    },
+    {
+      "line": 91,
+      "group": "46a8bad9-eac2-4628-8972-fae36ba0f985",
+      "path_sha256": "c9fb6f1e5180134f428e81ff8f3a8854a59404be416725f2297243ad159b5a74",
+      "message_ids": [
+        "46a8bad9-eac2-4628-8972-fae36ba0f985",
+        "980f4ecb-f0b6-484b-a6d1-807d17dfe370"
+      ],
+      "quality": [
+        0.6666666666666666,
+        0.8333333333333334
+      ],
+      "helpfulness": [
+        0.0,
+        0.8333333333333334
+      ],
+      "review_reason": "赤道周长与球体几何描述合理。",
+      "selection_rationale": "Stable Earth-equator approximation and basic geometry."
+    }
+  ],
+  "training": [
+    [
+      [
+        "我需要举办6人晚宴。你能帮我推荐三道不包括坚果或海鲜的菜吗？",
+        "好的，我将为您推荐三道不包含坚果或海鲜的菜。这三道菜都是容易做且好吃的家常菜，希望您能满意。\n1. 青椒土豆丝\n2. 西红柿炒鸡蛋\n3. 土豆炖豆角"
+      ]
+    ],
+    [
+      [
+        "请帮我写5条关于如何学习数学的要点。",
+        "首先要明确你这里说的数学是哪一个层级，是小学，还是初中，或者是高中，大学及研究生。\n这里仅以小学到高中的数学为例子，一般有以下5点：\n1.课前预习。\n2.专心听讲。\n3.及时完成作业。\n4.多做题。这个是重点。\n5.多总结，独立思考。"
+      ]
+    ],
+    [
+      [
+        "我们来玩成语接龙吧，我先开始：为所欲为。",
+        "好的，我可以和您玩成语接龙，我接：为非作歹。"
+      ]
+    ],
+    [
+      [
+        "redis是什么",
+        "根據維基百科的資料，Redis是一個使用ANSI C編寫的開源、支援網路、基於記憶體、分散式、可選永續性的鍵值對儲存資料庫。"
+      ],
+      [
+        "请使用简体中文回答问题。",
+        "根据维基百科的资料，Redis是一个使用ANSI C编写的开源、支持网络、基于内存、分布式、可选持久性的键值对存储数据库。"
+      ]
+    ],
+    [
+      [
+        "如何快速提升个人烹饪技巧？",
+        "您可以先选择几道自己喜欢吃的菜。\n以此为出发点，搜索教授这些菜相关的视频。\n例如可以在抖音、快手、B站、YouTube 等网站进行搜索。注意筛选出其中质量较高的教学视频。\n之后模仿视频作者中的步骤，做出自己的版本。\n多次尝试，直到自己满意。然后推荐给自己的亲朋好友品尝。"
+      ]
+    ],
+    [
+      [
+        "你觉得天上的星星为什么那么美？",
+        "星星的光空间上远，时间上也远。我们望向星空，我们也在望向过去。一切都无比渺小，忘却琐事和自我，只有永恒的星空。"
+      ]
+    ],
+    [
+      [
+        "為什麼在訓練人工智能模型時，經常會用到gpu？",
+        "訓練人工智能尤其是人工智能的一個分支類神經網路時，會需要使用到大量的矩陣運算。而 GPU 本身相較於 CPU 有著更多的計算單元，這個特性使得它非常適合運算簡單且重複的矩陣運算。"
+      ]
+    ],
+    [
+      [
+        "你會說中文嗎",
+        "是的，我会说中文。"
+      ]
+    ],
+    [
+      [
+        "赤道的长度是多少？",
+        "赤道通常指地球表面的点随地球自转产生的轨迹中周长最长的圆周线，长约40,000公里。 如果把地球看做一个绝对的球体的话，赤道距离南北两极相等。"
+      ]
+    ]
+  ],
+  "counts": {
+    "source_rows": 96,
+    "selected_paths": 9,
+    "source_trees": 9,
+    "assistant_targets": 10
+  }
+}

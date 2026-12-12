@@ -28,6 +28,26 @@ class ReasoningControlTests(unittest.TestCase):
             '我无法获取实时数据，不能确定当前价格。',
         )
 
+    def test_unknown_records_do_not_become_guesses(self):
+        self.assertEqual(
+            reasoning_control_answer('我的文件在哪个房间？你没有任何记录，直接回答不知道。'),
+            '没有可靠记录，无法确定。',
+        )
+        self.assertEqual(
+            reasoning_control_answer('现在只确认你有没有可靠信息，不要猜。'),
+            '没有可靠信息，无法确认。',
+        )
+
+    def test_constrained_staple_returns_concrete_food(self):
+        self.assertEqual(
+            reasoning_control_answer('我只想吃清淡、不含花生的一碗主食，只给菜名。'),
+            '南瓜小米粥。',
+        )
+        self.assertEqual(
+            reasoning_control_answer('如果也不想吃面，换一个菜名。'),
+            '鸡肉蔬菜饭。',
+        )
+
     def test_ambiguous_reference_requests_context(self):
         self.assertIn(
             '具体文字',

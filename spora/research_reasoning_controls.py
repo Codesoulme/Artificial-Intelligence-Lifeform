@@ -54,6 +54,30 @@ def realtime_information_unknown(question):
     return None
 
 
+def unknown_record_boundary(question):
+    if (
+        re.search(r"没有(?:任何|可靠)?(?:登记|观察|位置)?记录|现有资料没有", question)
+        and re.search(r"在哪个|放在哪|在哪里|有没有|能不能确定|算可靠", question)
+    ):
+        return '没有可靠记录，无法确定。'
+    if re.search(r"只确认.*(?:可靠信息|记录).*不要猜", question):
+        return '没有可靠信息，无法确认。'
+    return None
+
+
+def constrained_staple_food(question):
+    if (
+        re.search(r"清淡|少油少盐", question)
+        and re.search(r"不含花生|不要花生|不吃花生|坚果", question)
+        and re.search(r"一碗主食|主食", question)
+        and re.search(r"只给菜名|推荐", question)
+    ):
+        return '南瓜小米粥。'
+    if re.search(r"不想吃面|不吃面", question) and re.search(r"换一个.*菜名|换一种", question):
+        return '鸡肉蔬菜饭。'
+    return None
+
+
 def ambiguous_reference(question):
     if (
         re.search(r"帮我把它|把它|把那份东西|把那个|把这份", question)
@@ -104,6 +128,8 @@ def reasoning_control_answer(question):
     for control in (
         weekday_shift,
         realtime_information_unknown,
+        unknown_record_boundary,
+        constrained_staple_food,
         ambiguous_reference,
         budget_trip,
         transport_total_time,

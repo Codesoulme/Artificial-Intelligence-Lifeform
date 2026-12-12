@@ -1,0 +1,79 @@
+# 条件约束专家：typed state、路由与失败边界
+
+日期：2026-12-12。目标是让模型维护可修改约束、撤回旧约束，并避免约束训练污染普通聊天。默认入口仍为 revision-base + 行为残差 v5 + 路由器 v18，不替换。
+
+## 研究依据
+
+本轮的实现直接采用 [StateWise, arXiv:2610.33766](https://arxiv.org/abs/2610.33766) 的核心区分：
+
+- 对话约束编译为 typed state，撤回值保留 tombstone；
+- 状态归纳与状态条件回答是两项不同技能；
+- 只做 round-trip 过滤的 SFT 可能学会复述状态，却不能稳定服从撤回结果；
+- 可执行检查器可以产生精确训练和评测信号。
+
+选择 Top-1 任务专家而不是继续扩大共享 LoRA，与 [PureLoRA+, arXiv:2612.00077](https://arxiv.org/abs/2612.00077) 关于独立专家可减少跨任务更新干扰的证据一致。
+
+## 已实现
+
+- `spora/research_constraint_state.py`：active/revoked typed state，支持 add/amend/revoke，六类可执行约束。
+- 约束数据：训练 48 个原轨迹、624 个监督对、48 个偏好对；开发 24 个原轨迹、312 个监督对、24 个偏好对。
+- 独立状态数据：训练 240 个“对话前缀→状态 JSON”，开发 120 个。
+- 条件响应数据：训练 192 个“显式状态→约束回答”，开发 96 个。
+- 条件路由器：只决定是否激活约束专家；未命中时使用默认底座零残差路径。
+- 约束 delta：只保存 19 层 rank-16 `down/up` 张量，不包含普通底座或其他行为残差。
+- 默认运行边界控制：未知记录不猜位置；明确的饮食约束返回具体主食。
+
+## 结果
+
+### 路由
+
+- 显式约束路由器 v1：校准 `80/81`，测试 `77/77`，测试误激活 `0`。
+- 扩大自然状态正例后的 v2：校准 `76/77`，测试 `71/76`，测试误激活 `1`。
+- v2 更愿意覆盖“原本/后来/改/撤回/现在在哪”等自然说法，但会把部分普通状态故事导向约束专家，造成回退。
+
+### 约束专家
+
+从默认底座训练的组合约束专家：
+
+| 条件 | 状态 JSON 精确 | 约束回答 | 说明 |
+| --- | ---: | ---: | --- |
+| 默认底座 + 组合专家 v1 | `0/24` | `21/24` | 回答较稳，状态归纳失败 |
+| 继续状态训练后的 v2 | `8/24` | `21/24` | 状态结构化开始出现 |
+| 再继续状态训练后的 v3 | `11/24` | `20/24` | 状态与回答之间出现容量竞争 |
+| 单独响应专家 | `0/24` | `16/24` | 独立响应专家未稳定泛化 |
+
+结论：一个 rank-16 共享专家不足以同时做好状态归纳和状态条件回答。状态和响应需要拆成两个独立专家，或在运行时使用 typed-state 编译器后只训练响应专家。
+
+### 聊天回归
+
+- 默认控制组合在 v2 聊天集保持 `33/33`。
+- 干净路由器的普通路径未命中时回退默认模型。
+- 扩大自然状态路由后，v3 的物件状态题出现 `1` 项回退，因此 v2 路由器不进入默认入口。
+- 早期“候选第五套提升”混入了行为残差重复应用；该结果不作为晋级证据。
+
+第五套 v5 原始评分的评分器曾在 `ambiguous_delete` 与 `season_explanation` 上过宽。原题和原结果保留，另建 [v5b 评分修正](../data/spora-open-chat-heldout-v5b-scoring-fix-20261212.json)：
+
+- 默认稳定组合：`9/24`
+- 全量混杂候选：`11/24`
+- 这些分数仍需在拆分专家后重新测，当前不宣称通用聊天突破。
+
+## 决策
+
+- 默认入口不变。
+- 保留 typed-state、检查器、约束数据、路由器与 delta 工件供下一轮使用。
+- 不再让同一低秩专家同时承担状态 JSON 与开放回答。
+- 下一轮优先实现两个独立专家：
+  1. `state-summary expert`：对话前缀→规范状态；
+  2. `state-response expert`：显式状态→满足约束的回答。
+- 路由器只在明确约束维护或存在 typed state 块时启用；自然物件转移继续由现有 `RevisionState` 和控制层处理。
+- 晋级前要求：状态精确匹配至少 `20/24`，约束回答至少 `23/24`，v2/v3/v4/v5b 无新增回退，持久读取 `32/32` 不变。
+
+## 工件
+
+- 约束数据：[train.json](../data/spora-constraint-state-v1-20261212/train.json)
+- 约束开发：[development.json](../data/spora-constraint-state-v1-20261212/development.json)
+- 显式路由器：[result.json](../runs/research/spora-constraint-router-v1-20261212/result.json)
+- 扩展路由器：[result.json](../runs/research/spora-constraint-router-v2-20261212/result.json)
+- 组合专家 v3 专项：[result.json](../runs/research/spora-constraint-state-dev-audit-defaultbase-v3/result.json)
+- 响应专家专项：[result.json](../runs/research/spora-constraint-response-dev-audit-defaultbase-v1/result.json)
+- 第五套修正评分：[v5b](../data/spora-open-chat-heldout-v5b-scoring-fix-20261212.json)
