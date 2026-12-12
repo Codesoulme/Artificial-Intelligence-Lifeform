@@ -45,6 +45,14 @@ class VerifiedTaskProtocolTests(unittest.TestCase):
             ['明确搬家目标。', '准备搬家所需物品。', '完成并检查搬家结果。'],
         )
 
+    def test_geometry_control_requests_missing_center_distance(self):
+        result = execute_verified_task(
+            '求半径为R和r的两个圆的相交部分的面积，仅考虑相交的情况。'
+        )
+        self.assertEqual(result.task, 'geometry')
+        self.assertEqual(result.status, 'verified')
+        self.assertIn('圆心距', result.answer)
+
     def test_tool_result_enters_hash_chained_ledger_and_restores(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / 'state.json'

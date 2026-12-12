@@ -33,48 +33,79 @@ def compact_fact(fact):
         raise ValueError('Fact must be nonempty')
     patterns = (
         (
+            re.compile(r'^我对(?P<value>.+?)不过敏$'),
+            lambda _match: '我:过敏',
+            lambda match: match.group('value').strip() + '不过敏',
+        ),
+        (
             re.compile(r'^我对(?P<value>.+?)过敏$'),
-            lambda _match: '我过敏',
+            lambda _match: '我:过敏',
+            lambda match: match.group('value').strip(),
         ),
         (
             re.compile(r'^我住在(?P<value>.+)$'),
-            lambda _match: '我住址',
+            lambda _match: '我:住址',
+            lambda match: match.group('value').strip(),
         ),
         (
             re.compile(r'^我的(?P<attribute>.+?)是(?P<value>.+)$'),
-            lambda match: '我' + match.group('attribute').strip(),
+            lambda match: '我:' + match.group('attribute').strip(),
+            lambda match: match.group('value').strip(),
         ),
         (
             re.compile(r'^我喜欢(?P<attribute>喝|吃|看|读|玩)(?P<value>.+)$'),
-            lambda match: '我喜欢' + match.group('attribute').strip(),
+            lambda match: '我:喜欢' + match.group('attribute').strip(),
+            lambda match: match.group('value').strip(),
         ),
         (
             re.compile(r'^我不吃(?P<value>.+)$'),
-            lambda _match: '我饮食禁忌',
+            lambda _match: '我:饮食禁忌',
+            lambda match: match.group('value').strip(),
         ),
         (
             re.compile(r'^我不能吃(?P<value>.+)$'),
-            lambda _match: '我饮食禁忌',
+            lambda _match: '我:饮食禁忌',
+            lambda match: match.group('value').strip(),
         ),
     )
-    for pattern, identity in patterns:
+    for pattern, identity, value in patterns:
         match = pattern.fullmatch(fact)
         if match is None:
             continue
-        identity_text = identity(match)
-        value = match.group('value').strip()
-        if not value:
+        value_text = value(match)
+        if not value_text:
             break
         return {
             'fact': fact,
-            'identity_text': identity_text,
-            'value_text': value,
+            'memory_key': identity(match),
+            'value_text': value_text,
         }
     return {
         'fact': fact,
-        'identity_text': '个人事实',
+        'memory_key': '事实:' + fact[:120],
         'value_text': fact,
     }
+
+
+def render_fact_answer(memory_key, value):
+    if not isinstance(memory_key, str) or not isinstance(value, str):
+        raise ValueError('Stored fact key and value must be text')
+    value = value.strip()
+    if memory_key == '我:过敏':
+        return (
+            f'你对{value[:-3]}不过敏。'
+            if value.endswith('不过敏')
+            else f'你对{value}过敏。'
+        )
+    if memory_key == '我:住址':
+        return f'你住在{value}。'
+    if memory_key.startswith('我:喜欢'):
+        return f'你{memory_key[2:]}{value}。'
+    if memory_key == '我:饮食禁忌':
+        return f'你不吃{value}。'
+    if memory_key.startswith('我:') and memory_key[2:]:
+        return f'你的{memory_key[2:]}是{value}。'
+    return value.rstrip('。！!') + '。'
 
 
 def _char_bigrams(text):
@@ -108,16 +139,14 @@ def best_stored_fact(question, relations, *, threshold=.12):
         if entity != 0 or not isinstance(relation, str) or not relation.startswith('fact:'):
             continue
         fact = relation[len('fact:'):]
-        compact = compact_fact(fact)
         candidate = ' '.join((
-            compact['identity_text'],
-            compact['value_text'],
+            fact.replace(':', ' '),
         ))
         score = fact_match_score(question, candidate)
         candidates.append((score, slot, fact))
     if not candidates:
         return None
-    score, slot, fact = max(candidates)
+    score, slot, key = max(candidates)
     if score < threshold:
         return None
-    return {'score': score, 'slot': slot, 'fact': fact}
+    return {'score': score, 'slot': slot, 'memory_key': key}

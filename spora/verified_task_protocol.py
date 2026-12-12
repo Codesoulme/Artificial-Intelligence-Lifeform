@@ -10,6 +10,10 @@ from .research_reasoning_controls import reasoning_control_result
 FORMAT = 'spora-verified-task-v1'
 
 TASK_KINDS = {
+    'function_dot_notation': 'explanation',
+    'circle_intersection_area': 'geometry',
+    'ipv4_last_octet_zero': 'explanation',
+    'r_vector_minimum': 'programming',
     'simple_arithmetic': 'arithmetic',
     'ordering_instruction': 'ordering',
     'simple_plan': 'planning',

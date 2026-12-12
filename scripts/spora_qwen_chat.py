@@ -13,6 +13,7 @@ import torch
 from scripts.deepseek_spora_full_stream_loader import load_qwen_streamed
 from spora.integrated_checkpoint import load_integrated_runtime
 from spora.qwen_memory_router import (
+    is_explicit_memory_query,
     is_personal_memory_query,
     needs_persistent_memory,
 )
@@ -23,6 +24,7 @@ from spora.structured_fact_router import (
     compact_fact,
     fact_relation,
     remember_fact,
+    render_fact_answer,
 )
 from spora.structured_text_memory import (
     StructuredTextMemoryCodec,
@@ -36,6 +38,11 @@ DEFAULT_BASE = ROOT / 'runs/open-base-qwen2.5-1.5b-instruct'
 DEFAULT_BASE_SHA256 = 'dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee'
 DEFAULT_CHECKPOINT = ROOT / 'runs/research/spora-qwen2.5-1.5b-spora-memory-v1/integrated.pt'
 DEFAULT_PROFILE = ROOT / 'runs/spora-qwen-profile'
+SYSTEM_PROMPT = (
+    '你是孢子，一个持续学习的本地中文助手。回答要自然、准确、简洁，先直接解决问题。'
+    '不确定或缺少可靠资料时明确说明，不编造书名、作者、日期、地名、数字、法规条款或来源。'
+    '用户没有要求长文时，控制在少量段落或必要条目；不要声称拥有未提供的外部观察或实时信息。'
+)
 
 
 def digest(path):
@@ -47,7 +54,7 @@ def digest(path):
 
 
 class QwenSPORAChat:
-    def __init__(self, runtime, tokenizer, *, checkpoint, memory_mode='auto', max_new_tokens=128):
+    def __init__(self, runtime, tokenizer, *, checkpoint, memory_mode='auto', max_new_tokens=192):
         if memory_mode not in {'auto', 'on', 'off'}:
             raise ValueError('memory_mode must be auto, on, or off')
         if type(max_new_tokens) is not int or not 1 <= max_new_tokens <= 512:
@@ -57,6 +64,7 @@ class QwenSPORAChat:
         self.checkpoint = Path(checkpoint)
         self.memory_mode = memory_mode
         self.max_new_tokens = max_new_tokens
+        self.last_generation_eos = None
         self.revision = RevisionState()
         self.history = []
 
@@ -95,7 +103,7 @@ class QwenSPORAChat:
         codec = self._codec()
         compact = compact_fact(fact)
         identity_ids = self.tokenizer.encode(
-            compact['identity_text'],
+            compact['memory_key'].replace(':', ''),
             add_special_tokens=False,
         )
         fact_ids = self.tokenizer.encode(
@@ -110,7 +118,7 @@ class QwenSPORAChat:
             raise ValueError('Structured memory codec configuration changed')
         updated = structured.put_relation(
             0,
-            fact_relation(fact),
+            fact_relation(compact['memory_key']),
             packet,
             metadata,
             self.runtime.organism.config.memory_width,
@@ -137,17 +145,18 @@ class QwenSPORAChat:
             decoded['fact']['token_ids'],
             skip_special_tokens=True,
         ).strip()
-        full_fact = match['fact']
-        if fact not in full_fact:
+        memory_key = match['memory_key']
+        if not fact:
             return None
         return {
-            'fact': full_fact,
+            'fact': render_fact_answer(memory_key, fact),
             'score': match['score'],
             'revision': record.revision,
         }
 
     def _generate(self, question, memory_read):
         messages = [
+            {'role': 'system', 'content': SYSTEM_PROMPT},
             *self.history,
             {'role': 'user', 'content': question},
         ]
@@ -174,8 +183,13 @@ class QwenSPORAChat:
                 )
             else:
                 output = self.runtime.decoder.generate(**inputs, **options)
+        generated = output[0, inputs.input_ids.shape[1]:]
+        self.last_generation_eos = bool(
+            generated.numel()
+            and int(generated[-1]) == self.tokenizer.eos_token_id
+        )
         answer = self.tokenizer.decode(
-            output[0, inputs.input_ids.shape[1]:],
+            generated,
             skip_special_tokens=True,
         ).strip()
         return answer
@@ -187,7 +201,7 @@ class QwenSPORAChat:
         if len(question) > 512:
             raise ValueError('每条消息最多 512 个字符。')
         remembered = remember_fact(question)
-        if remembered is not None:
+        if remembered is not None and self.memory_mode != 'off':
             revision = self.remember(remembered)
             return {
                 'kind': 'memory',
@@ -201,23 +215,26 @@ class QwenSPORAChat:
             and is_personal_memory_query(question)
         ):
             recalled = self.recall(question)
-            if recalled is None:
+            if recalled is not None:
+                answer = recalled['fact']
+                source = 'structured_memory'
+            elif is_explicit_memory_query(question):
                 answer = '没有可核对的个人记录，无法确认。'
                 source = 'memory_boundary'
             else:
-                answer = recalled['fact']
-                source = 'structured_memory'
-            self.history.extend([
-                {'role': 'user', 'content': question},
-                {'role': 'assistant', 'content': answer},
-            ])
-            self.history = self.history[-8:]
-            return {
-                'kind': 'chat',
-                'answer': answer,
-                'source': source,
-                'memory_read': True,
-            }
+                recalled = None
+            if recalled is not None or is_explicit_memory_query(question):
+                self.history.extend([
+                    {'role': 'user', 'content': question},
+                    {'role': 'assistant', 'content': answer},
+                ])
+                self.history = self.history[-8:]
+                return {
+                    'kind': 'chat',
+                    'answer': answer,
+                    'source': source,
+                    'memory_read': True,
+                }
         self.revision.observe(question)
         controlled = self.revision.answer(question)
         if controlled is not None:
@@ -242,9 +259,12 @@ class QwenSPORAChat:
                         if recalled is not None:
                             answer = recalled['fact']
                             source = 'structured_memory'
-                        else:
+                        elif is_explicit_memory_query(question):
                             answer = '没有可核对的个人记录，无法确认。'
                             source = 'memory_boundary'
+                        else:
+                            answer = self._generate(question, False)
+                            source = 'qwen'
                     else:
                         answer = self._generate(question, memory_read)
                         source = 'qwen'
@@ -259,6 +279,8 @@ class QwenSPORAChat:
             'source': source,
             'memory_read': memory_read,
         }
+        if source == 'qwen':
+            result['generation_eos'] = self.last_generation_eos
         if verified is not None:
             result['verified_task'] = verified.as_dict()
         return result
@@ -357,7 +379,7 @@ if __name__ == '__main__':
     parser.add_argument('--checkpoint', type=Path, default=DEFAULT_CHECKPOINT)
     parser.add_argument('--profile', type=Path, default=DEFAULT_PROFILE)
     parser.add_argument('--memory-mode', choices=('auto', 'on', 'off'), default='auto')
-    parser.add_argument('--max-new-tokens', type=int, default=128)
+    parser.add_argument('--max-new-tokens', type=int, default=192)
     parser.add_argument('--json', action='store_true')
     options = parser.parse_args()
     prepare_profile(options.checkpoint, options.profile)

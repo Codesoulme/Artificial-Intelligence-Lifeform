@@ -99,6 +99,26 @@ class ReasoningControlTests(unittest.TestCase):
             '完成。\n1. 1\n2. 2\n3. 3',
         )
 
+    def test_bounded_technical_controls_avoid_fabricated_formulas(self):
+        self.assertIn(
+            '导数',
+            reasoning_control_answer('函数上面加上一点表示什么呢？'),
+        )
+        self.assertIn(
+            '圆心距',
+            reasoning_control_answer(
+                '求半径为R和r的两个圆的相交部分的面积，仅考虑相交的情况。'
+            ),
+        )
+        self.assertIn(
+            '子网掩码',
+            reasoning_control_answer('IP地址最后一位可以是0吗？'),
+        )
+        self.assertEqual(
+            reasoning_control_answer('在R中寻找向量中的最小值。'),
+            '`min(vec)` 返回向量最小值；`which.min(vec)` 返回最小值所在位置。',
+        )
+
     def test_plan_and_topic_explanation_controls(self):
         self.assertIn(
             '1.',

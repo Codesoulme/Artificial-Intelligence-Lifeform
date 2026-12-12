@@ -1,6 +1,7 @@
 import unittest
 
 from spora.qwen_memory_router import (
+    is_explicit_memory_query,
     is_personal_memory_query,
     needs_persistent_memory,
 )
@@ -27,6 +28,11 @@ class QwenMemoryRouterTests(unittest.TestCase):
             with self.subTest(question=question):
                 self.assertTrue(is_personal_memory_query(question))
                 self.assertTrue(needs_persistent_memory(question))
+                self.assertFalse(is_explicit_memory_query(question))
+
+    def test_explicit_prior_experience_is_distinct_from_direct_query(self):
+        self.assertTrue(is_explicit_memory_query('你还记得我对什么过敏吗？'))
+        self.assertFalse(is_explicit_memory_query('我对什么过敏？'))
 
     def test_general_knowledge_and_current_context_do_not_force_memory(self):
         for question in (

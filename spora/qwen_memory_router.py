@@ -35,6 +35,14 @@ def needs_persistent_memory(question):
     )
 
 
+def is_explicit_memory_query(question):
+    if not isinstance(question, str) or not question.strip():
+        return False
+    if DISABLE_MEMORY.search(question):
+        return False
+    return EXPLICIT_MEMORY.search(question) is not None
+
+
 def is_personal_memory_query(question):
     if not isinstance(question, str) or not question.strip():
         return False

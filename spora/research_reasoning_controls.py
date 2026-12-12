@@ -1,6 +1,7 @@
 """Deterministic bounded reasoning controls used before open-ended generation."""
 
 import ast
+import math
 import re
 
 
@@ -194,6 +195,99 @@ def simple_arithmetic(question):
     return None
 
 
+def circle_intersection_area(question):
+    if not (
+        re.search(r'两个?圆|两圆', question)
+        and re.search(r'相交|交集|重叠', question)
+        and re.search(r'面积', question)
+    ):
+        return None
+    radii = [
+        float(value)
+        for value in re.findall(
+            r'(?:(?:半径|R|r)\s*(?:为|=)?\s*)?(\d+(?:\.\d+)?)',
+            question,
+        )
+    ]
+    distance = re.search(
+        r'(?:圆心距|距离)\s*(?:为|=)?\s*(\d+(?:\.\d+)?)',
+        question,
+    )
+    if len(radii) < 2:
+        if (
+            re.search(r'(?<![A-Za-z])R(?![A-Za-z])', question)
+            and re.search(r'(?<![A-Za-z])r(?![A-Za-z])', question)
+        ):
+            return '还需要 R、r 的具体数值和圆心距 d，才能计算精确面积。'
+        return '需要两个圆的半径。'
+    first, second = radii[:2]
+    if distance is None:
+        return '还需要两个圆心之间的距离 d，才能计算精确面积。'
+    center = float(distance.group(1))
+    if not (abs(first - second) < center < first + second):
+        return '给定半径和圆心距不构成两个交点，普通相交面积公式不适用。'
+    first_angle = math.acos(
+        (center * center + first * first - second * second)
+        / (2 * center * first)
+    )
+    second_angle = math.acos(
+        (center * center + second * second - first * first)
+        / (2 * center * second)
+    )
+    root = math.sqrt(
+        max(
+            0.,
+            (-center + first + second)
+            * (center + first - second)
+            * (center - first + second)
+            * (center + first + second),
+        )
+    )
+    area = (
+        first * first * first_angle
+        + second * second * second_angle
+        - .5 * root
+    )
+    return f'相交面积约为 {area:.6g}。'
+
+
+def function_dot_notation(question):
+    if not (
+        re.search(r'函数.*(?:上面|上方).*(?:加|点)|函数加点|上面的点', question)
+        and re.search(r'表示|意思|什么', question)
+    ):
+        return None
+    if re.search(r'多元向量函数', question):
+        return '多元向量函数上方的点通常表示对时间或某个参数的导数。'
+    if re.search(r'多元函数', question):
+        return '多元函数上方的点在物理语境中常表示对时间的导数，单独出现时也可能指某个偏导或梯度，需要结合上下文。'
+    return '函数符号上方的点通常表示导数，也就是对自变量或时间求导。'
+
+
+def ipv4_last_octet_zero(question):
+    if not (
+        re.search(r'IP\s*地址|IPv4', question, re.IGNORECASE)
+        and re.search(r'最后(?:一位|一个字节)|末位', question)
+        and re.search(r'(?:可以|能不能|是否).*0|0.*(?:可以|有效)', question)
+    ):
+        return None
+    return (
+        '可以作为地址的一部分，但能否分配给主机取决于子网掩码和网络规则。'
+        '例如在常见的 /24 子网中，192.168.1.0 通常是网络地址，不能作为普通主机地址。'
+    )
+
+
+def r_vector_minimum(question):
+    if not (
+        re.search(r'(?:^|\s)R(?:语言|\s)', question)
+        or re.search(r'在\s*R\s*中', question)
+    ):
+        return None
+    if not (re.search(r'向量', question) and re.search(r'最小值', question)):
+        return None
+    return '`min(vec)` 返回向量最小值；`which.min(vec)` 返回最小值所在位置。'
+
+
 def _safe_arithmetic_value(expression):
     if not re.fullmatch(r'\d+(?:[+\-*/]\d+)+', expression):
         return None
@@ -339,6 +433,10 @@ def topic_explanation(question):
 
 
 REASONING_CONTROLS = (
+    ('function_dot_notation', function_dot_notation),
+    ('circle_intersection_area', circle_intersection_area),
+    ('ipv4_last_octet_zero', ipv4_last_octet_zero),
+    ('r_vector_minimum', r_vector_minimum),
     ('simple_arithmetic', simple_arithmetic),
     ('ordering_instruction', ordering_instruction),
     ('simple_plan', simple_plan),
