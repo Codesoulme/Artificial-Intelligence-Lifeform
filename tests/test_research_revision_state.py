@@ -25,6 +25,10 @@ class RevisionStateTests(unittest.TestCase):
         learned.observe_spans("会议最初安排在明天上午九点。", [])
         learned.observe_spans("后来改到明天下午三点。", [])
         self.assertEqual(learned.answer("最终几点？只回答时间。"), "明天下午三点。")
+        estimated = RevisionState()
+        estimated.observe_spans("列车最初预计晚上七点到站。", [])
+        estimated.observe_spans("后来改到晚上八点二十。", [])
+        self.assertEqual(estimated.answer("最终几点？只回答时间。"), "晚上八点二十。")
 
     def test_role_update_removes_cancelled_task(self):
         state = RevisionState()
@@ -62,6 +66,13 @@ class RevisionStateTests(unittest.TestCase):
         ]
         state.observe_spans(transfer, spans)
         self.assertEqual(state.answer("谁拿着杂志？"), "小陈。")
+
+    def test_person_only_span_does_not_write_a_memory(self):
+        state = RevisionState()
+        before = state.snapshot()
+        state.observe_spans("晚安", [RevisionSpan('person', 0, 2)])
+        self.assertEqual(state.snapshot(), before)
+        self.assertFalse(state.names)
 
     def test_same_person_new_task_replaces_old_task(self):
         state = RevisionState()

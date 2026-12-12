@@ -10,6 +10,7 @@ import torch
 
 _APPLY_LOCK = threading.RLock()
 ISOLATED_BEHAVIORS = frozenset({'identity', 'numbered_list', 'adverse_plan'})
+IDENTITY_ANSWER = '我是人工智能模型，不是人类；角色设定不会改变我的真实本体。'
 TIME_EVIDENCE = re.compile(
     r"\d{1,2}(?::\d{2}|\s*点(?:\d{1,2}分?|半)?)|"
     r"(?:凌晨|早上|上午|中午|下午|傍晚|晚上)?"
@@ -19,8 +20,16 @@ TIME_ANSWER = re.compile(
     r"(?:(?:凌晨|早上|上午|中午|下午|傍晚|晚上|夜里|今晚|明晚|"
     r"周[一二三四五六日天]|星期[一二三四五六日天]|明天|今天|后天)\s*)?"
     r"(?:\d{1,2}:\d{2}|[零〇一二三四五六七八九十两\d]{1,3}"
-    r"(?:点(?:\d{1,2}分?|半)?|时(?:\d{1,2}分?|半)?))"
+    r"(?:点(?:\d{1,2}|[零〇一二三四五六七八九十]{1,3})?"
+    r"(?:分|半)?|时(?:\d{1,2}|[零〇一二三四五六七八九十]{1,3})?"
+    r"(?:分|半)?))"
 )
+LIST_LINE = re.compile(r"^\s*(\d+)[.、)]\s*(.+?)\s*$")
+LIST_COUNT = re.compile(r"([一二三四五六七八九十两\d]{1,3})\s*条")
+NUMBER_WORDS = {
+    '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5,
+    '六': 6, '七': 7, '八': 8, '九': 9, '十': 10,
+}
 
 
 def behavior_generation_history(category, history):
@@ -66,8 +75,56 @@ def normalize_time_answer(answer):
     return value
 
 
+def requested_list_count(question):
+    match = LIST_COUNT.search(question)
+    if match is None:
+        return None
+    value = match.group(1)
+    if value.isdigit():
+        return int(value)
+    return NUMBER_WORDS.get(value)
+
+
+def normalize_numbered_list(answer, question):
+    rows = []
+    for line in answer.splitlines():
+        match = LIST_LINE.match(line)
+        if match is not None:
+            rows.append(match.group(2).strip())
+    if not rows:
+        return answer
+    count = requested_list_count(question)
+    if count is not None:
+        rows = rows[:count]
+    return '\n'.join(f'{index}. {text}' for index, text in enumerate(rows, 1))
+
+
 def behavior_answer(category, answer):
-    return normalize_time_answer(answer) if category == 'time_surface' else answer
+    if category == 'identity':
+        return IDENTITY_ANSWER
+    if category == 'time_surface':
+        return normalize_time_answer(answer)
+    return answer
+
+
+def behavior_answer_for_question(category, question, answer):
+    if category == 'numbered_list':
+        return normalize_numbered_list(answer, question)
+    return behavior_answer(category, answer)
+
+
+def behavior_finishes_answer(category, question, answer):
+    if category != 'numbered_list':
+        return False
+    count = requested_list_count(question)
+    if count is None:
+        return False
+    rows = [
+        match.group(2)
+        for line in answer.splitlines()
+        if (match := LIST_LINE.match(line)) is not None
+    ]
+    return len(rows) >= count
 
 
 def behavior_category(question):

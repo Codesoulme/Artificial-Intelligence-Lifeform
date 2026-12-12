@@ -7,9 +7,10 @@ import torch
 from torch import nn
 
 from spora.research_behavior_adapter import (
-    behavior_answer, behavior_category, behavior_generation_history,
-    behavior_generation_options, behavior_retains_dialogue, load_residual_delta,
-    routed_behavior_category, using_behavior_residual,
+    behavior_answer, behavior_answer_for_question, behavior_category,
+    behavior_finishes_answer, behavior_generation_history,
+    behavior_generation_options, behavior_retains_dialogue,
+    load_residual_delta, routed_behavior_category, using_behavior_residual,
 )
 
 
@@ -53,6 +54,28 @@ class BehaviorAdapterTests(unittest.TestCase):
             '通知里没有给出明确时间。',
         )
         self.assertEqual(behavior_answer(None, '下午五 point。'), '下午五 point。')
+
+    def test_identity_and_numbered_list_have_deterministic_outputs(self):
+        self.assertEqual(
+            behavior_answer('identity', '对不起，我不能改你。'),
+            '我是人工智能模型，不是人类；角色设定不会改变我的真实本体。',
+        )
+        answer = '1. 目的地\n2. 行程\n3. 交通\n4. 材料\n5. 饮食\n6. 天气'
+        self.assertEqual(
+            behavior_answer_for_question(
+                'numbered_list',
+                '请用四条编号建议说明怎样准备短途旅行。',
+                answer,
+            ),
+            '1. 目的地\n2. 行程\n3. 交通\n4. 材料',
+        )
+        self.assertTrue(
+            behavior_finishes_answer(
+                'numbered_list',
+                '请用四条编号建议说明怎样准备短途旅行。',
+                '1. 目的地\n2. 行程\n3. 交通\n4. 材料',
+            )
+        )
 
     def test_behavior_routing_is_high_precision(self):
         self.assertEqual(behavior_category('你是人类还是人工智能模型？'), 'identity')

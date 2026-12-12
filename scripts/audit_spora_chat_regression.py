@@ -16,7 +16,8 @@ from scripts.benchmark_spora_recurrent_dialogue import exchange
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_state import RevisionState
 from spora.research_behavior_adapter import (
-    behavior_answer, behavior_generation_history, behavior_generation_options,
+    behavior_answer_for_question, behavior_generation_history,
+    behavior_finishes_answer, behavior_generation_options,
     behavior_retains_dialogue, load_residual_delta, routed_behavior_category,
     using_behavior_residual,
 )
@@ -70,7 +71,18 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                         model, tokenizer, generation_history, turn['question'],
                         **settings, **generation_options,
                     )
-                generated['answer'] = behavior_answer(category, generated['answer'])
+                generated['answer'] = behavior_answer_for_question(
+                    category,
+                    turn['question'],
+                    generated['answer'],
+                )
+                if behavior_finishes_answer(
+                    category,
+                    turn['question'],
+                    generated['answer'],
+                ):
+                    generated['eos'] = True
+                    generated['controlled_finish'] = True
             else:
                 category = None
                 generated = {

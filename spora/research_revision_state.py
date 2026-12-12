@@ -31,10 +31,10 @@ TIME_VALUE = re.compile(
     r"(?:(?:今天|明天|后天|周[一二三四五六日天]|星期[一二三四五六日天])\s*)?"
     r"(?:(?:凌晨|早上|上午|中午|下午|傍晚|晚上|夜里)\s*)?"
     r"(?:\d{1,2}:\d{2}|[零〇一二三四五六七八九十两\d]{1,3}点"
-    r"(?:半|\d{1,2}分)?)"
+    r"(?:半|\d{1,2}分?|[零〇一二三四五六七八九十]{1,3}分?)?)"
 )
 TIME_UPDATE = re.compile(
-    r"安排在|定为|定在|改到|改成|调整为|更新为|最终确认|最后确认"
+    r"安排在|预计|定为|定在|改到|改成|调整为|更新为|最终确认|最后确认"
 )
 PURE_TIME_QUERY = re.compile(
     r"几点|什么时间|哪一刻|哪个时刻|只回答时间|只给时间|"
@@ -365,7 +365,6 @@ class RevisionState:
         people = [span for span in ordered if span.kind == 'person']
         tasks = [span for span in ordered if span.kind == 'task']
         items = [span for span in ordered if span.kind == 'item']
-        self.names.update(text[span.start:span.end] for span in people)
 
         def pronoun_before(position):
             clause = text[max(0, position - 12):position]
@@ -386,6 +385,7 @@ class RevisionState:
                     self.role_focus if pronoun_before(trigger.start) else None
                 )
                 if name_text and task:
+                    self.names.add(name_text)
                     self.roles[text[task.start:task.end]] = name_text
                     self.role_focus = name_text
             elif value in ('取消', '不再负责', '不再管'):
