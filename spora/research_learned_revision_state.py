@@ -276,7 +276,11 @@ class LearnedRevisionState:
                     return
                 self._rebuild_associations()
                 self._save()
-                self.notice = '记住了。'
+                self.notice = (
+                    f'{self.state.time_value}。'
+                    if before.get('time_value') != self.state.time_value
+                    else '记住了。'
+                )
             except Exception:
                 self.state.restore(before)
                 self.state.restore_ledger(ledger_before)

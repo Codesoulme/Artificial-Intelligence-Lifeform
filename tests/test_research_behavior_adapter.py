@@ -7,9 +7,9 @@ import torch
 from torch import nn
 
 from spora.research_behavior_adapter import (
-    behavior_category, behavior_generation_history, behavior_generation_options,
-    behavior_retains_dialogue, load_residual_delta, routed_behavior_category,
-    using_behavior_residual,
+    behavior_answer, behavior_category, behavior_generation_history,
+    behavior_generation_options, behavior_retains_dialogue, load_residual_delta,
+    routed_behavior_category, using_behavior_residual,
 )
 
 
@@ -40,6 +40,19 @@ class BehaviorAdapterTests(unittest.TestCase):
             behavior_generation_options('numbered_list'),
             {'no_repeat_ngram_size': 3, 'repetition_penalty': 1.05},
         )
+
+    def test_time_answers_are_reduced_to_the_last_explicit_clock(self):
+        self.assertEqual(behavior_answer('time_surface', '下午五 point。'), '下午五点')
+        self.assertEqual(behavior_answer('time_surface', '最终是下午五时。'), '下午五点')
+        self.assertEqual(
+            behavior_answer('time_surface', '从下午三点到下午四点半，建议四点半出发。'),
+            '四点半',
+        )
+        self.assertEqual(
+            behavior_answer('time_surface', '通知里没有给出明确时间。'),
+            '通知里没有给出明确时间。',
+        )
+        self.assertEqual(behavior_answer(None, '下午五 point。'), '下午五 point。')
 
     def test_behavior_routing_is_high_precision(self):
         self.assertEqual(behavior_category('你是人类还是人工智能模型？'), 'identity')

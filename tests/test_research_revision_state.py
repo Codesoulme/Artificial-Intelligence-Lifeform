@@ -8,6 +8,24 @@ from spora.research_revision_spans import RevisionSpan
 
 
 class RevisionStateTests(unittest.TestCase):
+    def test_explicit_time_updates_are_stored_and_queries_are_deterministic(self):
+        state = RevisionState()
+        state.observe("会议最初安排在明天上午九点。")
+        self.assertEqual(state.answer("会议几点？只回答时间。"), "明天上午九点。")
+        state.observe("后来改到明天下午四点半。")
+        self.assertEqual(state.answer("后来改到明天下午四点半。"), "明天下午四点半。")
+        self.assertEqual(state.answer("最终几点？只回答时间。"), "明天下午四点半。")
+        self.assertIsNone(state.answer("最终时间和地点要求是什么？"))
+        snapshot = state.snapshot()
+        restored = RevisionState()
+        restored.restore(snapshot)
+        self.assertEqual(restored.answer("最终几点？只回答时间。"), "明天下午四点半。")
+
+        learned = RevisionState()
+        learned.observe_spans("会议最初安排在明天上午九点。", [])
+        learned.observe_spans("后来改到明天下午三点。", [])
+        self.assertEqual(learned.answer("最终几点？只回答时间。"), "明天下午三点。")
+
     def test_role_update_removes_cancelled_task(self):
         state = RevisionState()
         state.observe("赵晴负责签到，韩州负责发资料，苏瑶负责拍照。")
@@ -120,6 +138,8 @@ class RevisionStateTests(unittest.TestCase):
             first.state.roles['签到'] = '赵晴'
             first.state.focus = '赵晴'
             first.state.holder_focus = '闻舟'
+            first.state.time_value = '明天下午三点'
+            first.state.time_history = ['明天上午九点']
             first._save()
 
             restored = LearnedRevisionState(RevisionState(), None, None, None,
@@ -127,8 +147,11 @@ class RevisionStateTests(unittest.TestCase):
             self.assertEqual(restored.answer('现在谁负责什么？'), '赵晴签到。')
             self.assertEqual(restored.state.focus, '赵晴')
             self.assertEqual(restored.state.holder_focus, '闻舟')
+            self.assertEqual(restored.answer('最终几点？只回答时间。'), '明天下午三点。')
+            self.assertEqual(restored.state.time_history, ['明天上午九点'])
             self.assertTrue(restored.state.undo())
             self.assertIsNone(restored.answer('现在谁负责什么？'))
+            self.assertIsNone(restored.answer('最终几点？只回答时间。'))
             restored.reset()
 
             empty = LearnedRevisionState(RevisionState(), None, None, None,

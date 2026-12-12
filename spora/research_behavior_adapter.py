@@ -15,6 +15,12 @@ TIME_EVIDENCE = re.compile(
     r"(?:凌晨|早上|上午|中午|下午|傍晚|晚上)?"
     r"[零〇一二三四五六七八九十两]{1,3}点(?:半|[零〇一二三四五六七八九十]{1,3}分)?"
 )
+TIME_ANSWER = re.compile(
+    r"(?:(?:凌晨|早上|上午|中午|下午|傍晚|晚上|夜里|今晚|明晚|"
+    r"周[一二三四五六日天]|星期[一二三四五六日天]|明天|今天|后天)\s*)?"
+    r"(?:\d{1,2}:\d{2}|[零〇一二三四五六七八九十两\d]{1,3}"
+    r"(?:点(?:\d{1,2}分?|半)?|时(?:\d{1,2}分?|半)?))"
+)
 
 
 def behavior_generation_history(category, history):
@@ -43,6 +49,25 @@ def behavior_generation_options(category):
     if category in ISOLATED_BEHAVIORS:
         options['repetition_penalty'] = 1.05
     return options
+
+
+def normalize_time_answer(answer):
+    text = re.sub(
+        r"([零〇一二三四五六七八九十两\d])\s*point",
+        r"\1点",
+        answer,
+        flags=re.IGNORECASE,
+    )
+    matches = TIME_ANSWER.findall(text)
+    if not matches:
+        return answer
+    value = matches[-1].strip()
+    value = re.sub(r"时(?!间)", "点", value)
+    return value
+
+
+def behavior_answer(category, answer):
+    return normalize_time_answer(answer) if category == 'time_surface' else answer
 
 
 def behavior_category(question):

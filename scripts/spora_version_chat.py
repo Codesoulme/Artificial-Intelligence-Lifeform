@@ -32,7 +32,7 @@ from spora.awake_chat import awake_chat_lines
 from spora.integrated_checkpoint import load_integrated_runtime
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_behavior_adapter import (
-    behavior_generation_history, behavior_generation_options,
+    behavior_answer, behavior_generation_history, behavior_generation_options,
     behavior_retains_dialogue, load_residual_delta, routed_behavior_category,
     using_behavior_residual,
 )
@@ -442,7 +442,7 @@ class VersionChat:
                 else:
                     output = generate(self.model, self.tokenizer, question, history=history,
                                       max_new_tokens=self.ordinary_tokens, **generation_options)
-                answer = output['answer']
+                answer = behavior_answer(behavior, output['answer'])
         elif None in route or len(route) > 2 or len(set(route)) != len(route):
             kind = 'clarify'
             answer = clarify(catalog, targets, reasons, today)

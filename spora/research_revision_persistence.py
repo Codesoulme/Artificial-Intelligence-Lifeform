@@ -39,6 +39,8 @@ def load_revision_state(path, expected_head_sha256):
     }
     state.pending = [dict(value) for value in values.get('pending', ())]
     state.decisions = [dict(value) for value in values.get('decisions', ())]
+    state.time_value = values.get('time_value')
+    state.time_history = list(values.get('time_history', ()))
     state.session_id = values.get('session_id', 'local')
     if state.events and (
             not state.sources or not state.timestamps
@@ -72,6 +74,8 @@ def save_revision_state(path, state, expected_head_sha256, revision):
             'conflicts': state.conflicts,
             'pending': state.pending,
             'decisions': state.decisions,
+            'time_value': state.time_value,
+            'time_history': list(state.time_history),
             'session_id': state.session_id,
         },
     }

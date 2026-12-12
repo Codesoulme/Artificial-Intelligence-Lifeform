@@ -148,6 +148,40 @@ v3 在项目正式三套聊天门禁上与 v5 持平，并通过 19 层 LoRA 后
 
 它没有覆盖默认入口。内部新鲜对话仍比 v5 少一轮，实际改期陈述也出现“下午五 point”“下午五时”等生硬输出，不能称为通用自由聊天完成。
 
+## 实验八：显式时间工作状态
+
+重复评测发现，仅靠语言残差和生成后的文本规范化仍不稳定：同一句“后来改到明天下午三点”会偶尔生成“下午两点”或“三点半”。这是生成不确定性和长历史污染，不是正则问题。
+
+因此把显式时间更新接入 `RevisionState`：
+
+- “安排在、定为、改到、改成、调整为、更新为”会写入当前时间。
+- 时间历史最多保留最近 8 个值。
+- “几点、最终时间、只回答时间”等纯时间查询直接读工作状态。
+- 含地点、场所、地址的联合问题不拦截，继续交给语言模型。
+- 学习式状态路径和符号状态路径共用同一更新时间逻辑。
+- `time_value` 与 `time_history` 写入持久化状态。
+
+实机连续三轮：
+
+```text
+会议最初安排在明天上午九点。 -> 明天上午九点。
+后来改到明天下午三点。       -> 明天下午三点。
+最终几点？只回答时间。       -> 明天下午三点。
+```
+
+关闭进程后重新启动同一档案，只问“最终几点”，仍回答“明天下午三点”。
+
+接入时间状态后的正式结果：
+
+| 数据集 | 稳定 v5 | 多层 LoRA v3 |
+| --- | ---: | ---: |
+| 开放聊天 | **10/10** | **10/10** |
+| 旧聊天回归 | **9/9** | **9/9** |
+| 多话题长对话 | **7/7** | **7/7** |
+| 多话题自然结束 | **20/20** | **20/20** |
+
+v3 的时间更新不再依赖随机生成路径，因此保留为独立候选入口。完整回归为 `109/109`。
+
 ## 决策
 
 - 默认行为残差继续使用 v5。
@@ -196,6 +230,12 @@ v3 在项目正式三套聊天门禁上与 v5 持平，并通过 19 层 LoRA 后
 - [十九层 LoRA v3 旧回归](../runs/research/spora-chat-regression-open-v11-multilayer-lora-v3-72/result.json)
 - [十九层 LoRA v3 多话题 72 词元](../runs/research/spora-chat-multitopic-v10-multilayer-lora-v3-72/result.json)
 - [长历史回放课程](../data/dialogue-long-history-replay-v1-20261212.json)
+- [稳定入口时间状态开放聊天](../runs/research/spora-open-chat-v21-time-state/result.json)
+- [稳定入口时间状态旧回归](../runs/research/spora-chat-regression-open-v12-time-state/result.json)
+- [稳定入口时间状态多话题](../runs/research/spora-chat-multitopic-v11-time-state/result.json)
+- [v3 时间状态开放聊天](../runs/research/spora-open-chat-v22-v3-time-state/result.json)
+- [v3 时间状态旧回归](../runs/research/spora-chat-regression-open-v13-v3-time-state/result.json)
+- [v3 时间状态多话题](../runs/research/spora-chat-multitopic-v12-v3-time-state/result.json)
 - [新增行为数据](../data/spora-open-chat-behavior-training-v2-20261212.json)
 
 当前稳定组合的完整回归仍为 `107/107`。

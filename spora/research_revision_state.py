@@ -27,6 +27,20 @@ SOURCE_LABELS = {
     'web': '网页内容',
     'model_inference': '模型推断',
 }
+TIME_VALUE = re.compile(
+    r"(?:(?:今天|明天|后天|周[一二三四五六日天]|星期[一二三四五六日天])\s*)?"
+    r"(?:(?:凌晨|早上|上午|中午|下午|傍晚|晚上|夜里)\s*)?"
+    r"(?:\d{1,2}:\d{2}|[零〇一二三四五六七八九十两\d]{1,3}点"
+    r"(?:半|\d{1,2}分)?)"
+)
+TIME_UPDATE = re.compile(
+    r"安排在|定为|定在|改到|改成|调整为|更新为|最终确认|最后确认"
+)
+PURE_TIME_QUERY = re.compile(
+    r"几点|什么时间|哪一刻|哪个时刻|只回答时间|只给时间|"
+    r"时间是什么|最终时间|确认.*时间"
+)
+TIME_OR_PLACE_QUERY = re.compile(r"地点|在哪里|哪儿|场所|地址")
 
 
 def item_name(value):
@@ -52,6 +66,8 @@ class RevisionState:
     conflicts: dict[str, dict] = field(default_factory=dict)
     pending: list[dict] = field(default_factory=list)
     decisions: list[dict] = field(default_factory=list)
+    time_value: str | None = None
+    time_history: list[str] = field(default_factory=list)
     session_id: str = 'local'
 
     @property
@@ -76,6 +92,8 @@ class RevisionState:
         self.conflicts.clear()
         self.pending.clear()
         self.decisions.clear()
+        self.time_value = None
+        self.time_history.clear()
 
     def snapshot(self):
         return {
@@ -88,6 +106,8 @@ class RevisionState:
             'conflicts': {key: dict(value) for key, value in self.conflicts.items()},
             'pending': [dict(value) for value in self.pending],
             'decisions': [dict(value) for value in self.decisions],
+            'time_value': self.time_value,
+            'time_history': list(self.time_history),
         }
 
     def restore(self, snapshot):
@@ -102,6 +122,8 @@ class RevisionState:
         }
         self.pending = [dict(value) for value in snapshot.get('pending', ())]
         self.decisions = [dict(value) for value in snapshot.get('decisions', ())]
+        self.time_value = snapshot.get('time_value')
+        self.time_history = list(snapshot.get('time_history', ()))
 
     def ledger_snapshot(self):
         return {
@@ -218,6 +240,21 @@ class RevisionState:
             resolved += 1
         return resolved
 
+    def _update_time(self, text):
+        if not TIME_UPDATE.search(text):
+            return False
+        matches = TIME_VALUE.findall(text)
+        if not matches:
+            return False
+        value = matches[-1]
+        if value == self.time_value:
+            return False
+        if self.time_value is not None:
+            self.time_history.append(self.time_value)
+            del self.time_history[:-8]
+        self.time_value = value
+        return True
+
     def queue_proposals(self, text, spans, *, source_kind, source_receipt=None):
         if source_kind in TRUSTED_WRITE_SOURCES:
             raise ValueError('Trusted sources should apply memory directly')
@@ -323,6 +360,7 @@ class RevisionState:
         before = self.snapshot()
         self.resolve_conflicts(text)
         ordered = sorted(spans, key=lambda span: (span.start, span.end))
+        self._update_time(text)
         triggers = [span for span in ordered if span.kind == 'trigger']
         people = [span for span in ordered if span.kind == 'person']
         tasks = [span for span in ordered if span.kind == 'task']
@@ -409,6 +447,7 @@ class RevisionState:
             return
         before = self.snapshot()
         self.resolve_conflicts(text)
+        self._update_time(text)
         for match in ROLE_ASSIGNMENT.finditer(text):
             name, task = match.groups()
             self.names.add(name)
@@ -489,6 +528,9 @@ class RevisionState:
 
     def answer(self, question):
         """Return an answer only when an explicit current-state query matches."""
+        if self.time_value is not None and not TIME_OR_PLACE_QUERY.search(question):
+            if PURE_TIME_QUERY.search(question) or TIME_UPDATE.search(question):
+                return f"{self.time_value}。"
         pending = self.pending_answer(question)
         if pending is not None:
             return pending
