@@ -106,6 +106,12 @@ class ReasoningControlTests(unittest.TestCase):
             '太阳',
             reasoning_control_answer('用简单的话解释影子长度。'),
         )
+        self.assertIn(
+            '水汽',
+            reasoning_control_answer(
+                '用两句话向小学生解释水为什么会从地面跑到云里，再变成雨。'
+            ),
+        )
 
 
 if __name__ == '__main__':

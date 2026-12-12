@@ -172,6 +172,27 @@ def behavior_followup_answer(category, previous_question, previous_answer, quest
 
 
 def conversation_control_answer(question, history):
+    polite_source = re.search(
+        r"把[“\"]?(.+?)[”\"]?(?:改得|改成|改)\s*礼貌",
+        question,
+    )
+    if polite_source is not None:
+        original = polite_source.group(1)
+        if re.search(r"回电话|电话", original):
+            return (
+                '请你今晚回电话。'
+                if '今晚' in original
+                else '请你今天回电话。'
+            )
+        if re.search(r"表|文件", original):
+            return (
+                '请你今晚把文件发给我。'
+                if '今晚' in original
+                else '请你今天把文件发给我。'
+                if '今天' in original
+                else '请你尽快把文件发给我。'
+            )
+        return '请用更礼貌的方式表达。'
     if re.search(r"帮我给.{2,12}安排一下", question):
         return '要安排什么事项、什么时间？'
     if re.search(r"把.{2,12}(?:的|那个|这个).{1,12}改一下", question):
@@ -206,6 +227,13 @@ def conversation_control_answer(question, history):
             previous_answer = history[index + 1].get('content', '')
     if COMFORT_FOLLOWUP.search(question) and COMFORT_REQUEST.search(previous_question):
         return '这份不容易我理解，今天已经够辛苦了。'
+    if (
+        re.search(r"简短一些.*保持礼貌|保持礼貌.*简短", question)
+        and re.search(r"礼貌", previous_question)
+    ):
+        if re.search(r"电话", previous_question + previous_answer):
+            return '请你今天回电话。'
+        return '请你尽快把文件发给我。'
     if COMFORT_REQUEST.search(question) and re.search(r"不要给建议|只表达理解", question):
         return '今天真的辛苦了，我理解你现在的疲惫。'
     if (

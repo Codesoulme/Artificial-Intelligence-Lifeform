@@ -89,6 +89,27 @@ D9B3510D0D0FC6C18293494FDC81866109A5EB10B143CFFF8FB1F05334733BC4
 
 没有人工复核时，门槛必须保持未通过。
 
+### 人工复核工作台
+
+导出待审队列：
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.spora_review_language_outputs export `
+  <output>/parent.json `
+  <output>/manual-review-queue.jsonl
+```
+
+每条记录必须补上布尔字段 `passed`，可选补 `severe_repetition`。然后生成人工门槛：
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.spora_review_language_outputs apply `
+  <output>/parent.json `
+  <completed-review.jsonl> `
+  <manual-review.json>
+```
+
+缺少任意一轮、重复 ID 或类型不正确都会拒绝生成。
+
 ### 5. 最终比较
 
 把通过的语言门槛 JSON 交给 `--language-gate`。只有候选回读、结构差分和语言门槛全部通过，`publish_ready` 才能为真。

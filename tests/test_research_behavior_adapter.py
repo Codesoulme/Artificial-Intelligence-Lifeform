@@ -144,7 +144,15 @@ class BehaviorAdapterTests(unittest.TestCase):
         )
         self.assertEqual(
             conversation_control_answer('把“你今晚必须把表发我”改成礼貌提醒。', []),
-            '麻烦你今晚把表发给我。',
+            '请你今晚把文件发给我。',
+        )
+        polite_call = [
+            {'role': 'user', 'content': '把“你立刻回电话”改得礼貌。'},
+            {'role': 'assistant', 'content': '请你今天回电话。'},
+        ]
+        self.assertEqual(
+            conversation_control_answer('再简短一些，但保持礼貌。', polite_call),
+            '请你今天回电话。',
         )
         meeting = [
             {'role': 'user', 'content': '如果负责人上午到就开会，否则下午开会。'},

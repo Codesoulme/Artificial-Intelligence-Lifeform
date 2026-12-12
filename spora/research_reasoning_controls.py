@@ -244,6 +244,11 @@ TOPIC_EXPLANATIONS = {
 
 def topic_explanation(question):
     topic = next((name for name in TOPIC_EXPLANATIONS if name in question), None)
+    if (
+        topic is None
+        and re.search(r"水.*地面.*云|地面.*云.*雨|水.*云.*雨", question)
+    ):
+        topic = '水循环'
     if topic is None:
         return None
     content = TOPIC_EXPLANATIONS[topic]

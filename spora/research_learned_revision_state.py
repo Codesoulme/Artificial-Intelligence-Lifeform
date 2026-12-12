@@ -752,7 +752,7 @@ class LearnedRevisionState:
             r"现在.*(?:时间|地点|安排)|原来|上一版|以前|"
             r"不要出现|只回复|只给.*数字|回答必须.*问句|说明你.*检查|"
             r"换一种说法复述|更短的话复述|改成一句提醒|"
-            r"过去.*现在.*计划",
+            r"过去.*现在.*计划|请用.*编号",
             question,
         ))
         if self.notice is not None and not explicit_state_query:

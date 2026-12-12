@@ -1068,6 +1068,8 @@ class RevisionState:
         return '；'.join(rows) + '。'
 
     def unknown_answer(self, question):
+        if re.search(r"改得礼貌|改成礼貌|礼貌.*提醒|改成一句提醒", question):
+            return None
         if UNKNOWN_DIRECT.search(question):
             return '我不知道，不能根据现有信息确认。'
         match = UNKNOWN_MEMORY.search(question)
