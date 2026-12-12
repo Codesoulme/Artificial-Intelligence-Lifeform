@@ -1,0 +1,52 @@
+{
+  "format": "spora-constraint-slot-independent-holdout-v2",
+  "scope": "Second untuned author-written paraphrase holdout for the parser-first constraint pipeline.",
+  "examples": [
+    {"text": "帮我把邮件语气放柔一点。", "action": "general", "family": "general"},
+    {"text": "告诉我咖啡因的作用。", "action": "general", "family": "general"},
+    {"text": "为什么树叶会变黄？", "action": "general", "family": "general"},
+    {"text": "给这个函数写注释。", "action": "general", "family": "general"},
+
+    {"text": "请组织成六个小点。", "action": "add", "family": "numbered"},
+    {"text": "我要四个分点说明。", "action": "add", "family": "numbered"},
+    {"text": "之前六点，现在减为四点。", "action": "amend", "family": "numbered"},
+    {"text": "把分点数量从三个调到五个。", "action": "amend", "family": "numbered"},
+    {"text": "分点形式不用了。", "action": "revoke", "family": "numbered"},
+    {"text": "不要再分点。", "action": "revoke", "family": "numbered"},
+
+    {"text": "全文别超过一百二十字。", "action": "add", "family": "max_chars"},
+    {"text": "字数压到五十以内。", "action": "add", "family": "max_chars"},
+    {"text": "字数上限由一百改为七十。", "action": "amend", "family": "max_chars"},
+    {"text": "长度限制从六十调到九十。", "action": "amend", "family": "max_chars"},
+    {"text": "删掉字数限制。", "action": "revoke", "family": "max_chars"},
+    {"text": "长短不限。", "action": "revoke", "family": "max_chars"},
+
+    {"text": "回答不要包含“肯定”。", "action": "add", "family": "forbidden"},
+    {"text": "禁止写“绝对化”。", "action": "add", "family": "forbidden"},
+    {"text": "“显然”别用了。", "action": "add", "family": "forbidden"},
+    {"text": "禁用词从“肯定”换成“绝对”。", "action": "amend", "family": "forbidden"},
+    {"text": "把禁止词改为“百分百”。", "action": "amend", "family": "forbidden"},
+    {"text": "“绝对”解除禁用。", "action": "revoke", "family": "forbidden"},
+
+    {"text": "回答要写进“先行验证”。", "action": "add", "family": "contains"},
+    {"text": "请包含“复核记录”。", "action": "add", "family": "contains"},
+    {"text": "不要忘了提到“风险”。", "action": "add", "family": "contains"},
+    {"text": "内容必须有“确认人”。", "action": "add", "family": "contains"},
+    {"text": "请把“时间戳”写进去。", "action": "add", "family": "contains"},
+    {"text": "务必出现“回滚方案”。", "action": "add", "family": "contains"},
+
+    {"text": "最后落在“谢谢配合”。", "action": "add", "family": "ends"},
+    {"text": "结尾放“请回复”。", "action": "add", "family": "ends"},
+    {"text": "收尾用“收到”。", "action": "add", "family": "ends"},
+    {"text": "最后一句是“以上”。", "action": "add", "family": "ends"},
+    {"text": "末尾加上“请核对”。", "action": "add", "family": "ends"},
+    {"text": "以“完毕”结束。", "action": "add", "family": "ends"},
+
+    {"text": "标点一个都别写。", "action": "add", "family": "no_punctuation"},
+    {"text": "回答不要带标点符号。", "action": "add", "family": "no_punctuation"},
+    {"text": "去掉所有标点。", "action": "add", "family": "no_punctuation"},
+    {"text": "恢复标点使用。", "action": "revoke", "family": "no_punctuation"},
+    {"text": "标点限制撤销。", "action": "revoke", "family": "no_punctuation"},
+    {"text": "可以正常加标点了。", "action": "revoke", "family": "no_punctuation"}
+  ]
+}

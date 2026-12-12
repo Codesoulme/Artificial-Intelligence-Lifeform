@@ -5,6 +5,7 @@ from pathlib import Path
 from spora.research_constraint_parser import (
     apply_constraint_edits,
     compile_constraint_state,
+    number_value,
 )
 from spora.research_constraint_state import ConstraintState, check_response
 
@@ -44,6 +45,13 @@ class ConstraintParserTests(unittest.TestCase):
         state = RevisionState()
         state.observe('能改成两条要点吗？')
         self.assertEqual(state.constraint_active['numbered_items'], 2)
+
+    def test_chinese_numbers_include_tens_hundreds_and_compound_values(self):
+        self.assertEqual(number_value('七十'), 70)
+        self.assertEqual(number_value('九十'), 90)
+        self.assertEqual(number_value('四十五'), 45)
+        self.assertEqual(number_value('一百二十'), 120)
+        self.assertEqual(number_value('两百'), 200)
 
 
 if __name__ == '__main__':

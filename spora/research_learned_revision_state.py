@@ -249,6 +249,9 @@ class LearnedRevisionState:
     def _apply_neural_constraint_fallback(self, text):
         if self.constraint_slot_router is None or self.embedding is None or self.tokenizer is None:
             return
+        from spora.research_constraint_parser import looks_like_constraint_edit
+        if not looks_like_constraint_edit(text):
+            return
         from spora.research_constraint_slot_router import (
             apply_slot_edit,
             reconcile_action,

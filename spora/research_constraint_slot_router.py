@@ -52,16 +52,21 @@ def reconcile_family(text, predicted):
     return predicted
 
 
-def extract_slot_value(text, family):
+def extract_slot_value(text, family, action=None):
     if family == 'no_punctuation':
         return True
     if family in ('numbered', 'max_chars'):
         from .research_constraint_parser import number_value
-        match = re.search(
-            r'([一二两三四五六七八九十百\d]+)\s*(?:条|项|个字|字)',
+        matches = re.findall(
+            r'([零〇一二两三四五六七八九十百千\d]+)\s*个?\s*(?:条|项|点|个字|字|要点)',
             text,
         )
-        return number_value(match.group(1)) if match else None
+        if not matches and family == 'max_chars':
+            matches = re.findall(r'[零〇一二两三四五六七八九十百千\d]+', text)
+        if not matches:
+            return None
+        selected = matches[-1] if action == 'amend' and len(matches) > 1 else matches[0]
+        return number_value(selected)
     if family in ('forbidden', 'contains', 'ends'):
         values = re.findall(r'[“"]([^”"]+)[”"]', text)
         return values[-1] if values else None
@@ -71,13 +76,18 @@ def extract_slot_value(text, family):
 def apply_slot_edit(text, state, action, family):
     if action == 'general' or family == 'general':
         return False
-    state_family = 'numbered_items' if family == 'numbered' else family
+    state_family = {
+        'numbered': 'numbered_items',
+        'forbidden': 'forbidden_word',
+        'contains': 'contains_phrase',
+        'ends': 'ends_with',
+    }.get(family, family)
     if action == 'revoke':
         if state_family not in state.active:
             return False
         state.revoke(state_family)
         return True
-    value = extract_slot_value(text, family)
+    value = extract_slot_value(text, family, action)
     if value is None:
         return False
     if state_family in state.active:

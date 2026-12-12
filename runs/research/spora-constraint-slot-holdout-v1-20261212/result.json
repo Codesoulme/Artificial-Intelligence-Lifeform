@@ -1,0 +1,615 @@
+{
+  "cases": 60,
+  "action_exact": 47,
+  "family_exact": 50,
+  "operation_exact": 40,
+  "general_false_activation": 3,
+  "router_dir": "artifacts\\spora-constraint-slot-router-v3",
+  "router_sha256": {
+    "action.pt": "81635bdf134b61624fb7c1f89dbfb3ae0dda34bcf52489e3e72a8282095d8aaa",
+    "family.pt": "167d4abe4ab2d6f0fad1464bbf87eff440c0fb8531ca0b5317aad40cc55b9334"
+  },
+  "rows": [
+    {
+      "text": "帮我把这段话概括成一句。",
+      "action": "general",
+      "family": "general",
+      "predicted_action": "general",
+      "predicted_family": "general",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "解释一下为什么冬天会冷。",
+      "action": "general",
+      "family": "general",
+      "predicted_action": "general",
+      "predicted_family": "general",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "推荐一个周末活动。",
+      "action": "general",
+      "family": "general",
+      "predicted_action": "general",
+      "predicted_family": "general",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "请写一封感谢邮件。",
+      "action": "general",
+      "family": "general",
+      "predicted_action": "add",
+      "predicted_family": "ends",
+      "action_exact": false,
+      "family_exact": false,
+      "operation_exact": false
+    },
+    {
+      "text": "给我讲个短故事。",
+      "action": "general",
+      "family": "general",
+      "predicted_action": "general",
+      "predicted_family": "max_chars",
+      "action_exact": true,
+      "family_exact": false,
+      "operation_exact": false
+    },
+    {
+      "text": "这句话是什么意思？",
+      "action": "general",
+      "family": "general",
+      "predicted_action": "general",
+      "predicted_family": "general",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "帮我检查语法。",
+      "action": "general",
+      "family": "general",
+      "predicted_action": "add",
+      "predicted_family": "contains",
+      "action_exact": false,
+      "family_exact": false,
+      "operation_exact": false
+    },
+    {
+      "text": "怎么提高睡眠质量？",
+      "action": "general",
+      "family": "general",
+      "predicted_action": "general",
+      "predicted_family": "general",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "回答请分成四条。",
+      "action": "add",
+      "family": "numbered",
+      "predicted_action": "add",
+      "predicted_family": "numbered",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "我想要三点式说明。",
+      "action": "add",
+      "family": "numbered",
+      "predicted_action": "add",
+      "predicted_family": "numbered",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "请按照五个要点展开。",
+      "action": "add",
+      "family": "numbered",
+      "predicted_action": "add",
+      "predicted_family": "numbered",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "把答案组织成两项。",
+      "action": "add",
+      "family": "numbered",
+      "predicted_action": "general",
+      "predicted_family": "numbered",
+      "action_exact": false,
+      "family_exact": true,
+      "operation_exact": false
+    },
+    {
+      "text": "原来三条，现在改为四条。",
+      "action": "amend",
+      "family": "numbered",
+      "predicted_action": "amend",
+      "predicted_family": "numbered",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "编号数量从两项调整为五项。",
+      "action": "amend",
+      "family": "numbered",
+      "predicted_action": "amend",
+      "predicted_family": "numbered",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "把要点数目由四条缩成三条。",
+      "action": "amend",
+      "family": "numbered",
+      "predicted_action": "amend",
+      "predicted_family": "numbered",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "刚才三条，改成两条。",
+      "action": "amend",
+      "family": "numbered",
+      "predicted_action": "amend",
+      "predicted_family": "numbered",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "编号这件事不用管了。",
+      "action": "revoke",
+      "family": "numbered",
+      "predicted_action": "revoke",
+      "predicted_family": "numbered",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "去掉条数限制。",
+      "action": "revoke",
+      "family": "numbered",
+      "predicted_action": "revoke",
+      "predicted_family": "max_chars",
+      "action_exact": true,
+      "family_exact": false,
+      "operation_exact": false
+    },
+    {
+      "text": "不需要再按条目回答。",
+      "action": "revoke",
+      "family": "numbered",
+      "predicted_action": "add",
+      "predicted_family": "numbered",
+      "action_exact": false,
+      "family_exact": true,
+      "operation_exact": false
+    },
+    {
+      "text": "条目格式撤销。",
+      "action": "revoke",
+      "family": "numbered",
+      "predicted_action": "revoke",
+      "predicted_family": "numbered",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "总字数压在七十以内。",
+      "action": "add",
+      "family": "max_chars",
+      "predicted_action": "general",
+      "predicted_family": "max_chars",
+      "action_exact": false,
+      "family_exact": true,
+      "operation_exact": false
+    },
+    {
+      "text": "回答别超过九十个字。",
+      "action": "add",
+      "family": "max_chars",
+      "predicted_action": "add",
+      "predicted_family": "max_chars",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "控制在四十五字。",
+      "action": "add",
+      "family": "max_chars",
+      "predicted_action": "add",
+      "predicted_family": "max_chars",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "字数最多一百。",
+      "action": "add",
+      "family": "max_chars",
+      "predicted_action": "add",
+      "predicted_family": "max_chars",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "字数上限从九十降到六十。",
+      "action": "amend",
+      "family": "max_chars",
+      "predicted_action": "amend",
+      "predicted_family": "max_chars",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "把七十字的限制放宽到一百字。",
+      "action": "amend",
+      "family": "max_chars",
+      "predicted_action": "amend",
+      "predicted_family": "max_chars",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "长度从五十调整成四十。",
+      "action": "amend",
+      "family": "max_chars",
+      "predicted_action": "amend",
+      "predicted_family": "max_chars",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "总字数改成一百二十。",
+      "action": "amend",
+      "family": "max_chars",
+      "predicted_action": "amend",
+      "predicted_family": "max_chars",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "长度不用限制了。",
+      "action": "revoke",
+      "family": "max_chars",
+      "predicted_action": "revoke",
+      "predicted_family": "max_chars",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "字数上限撤掉。",
+      "action": "revoke",
+      "family": "max_chars",
+      "predicted_action": "general",
+      "predicted_family": "max_chars",
+      "action_exact": false,
+      "family_exact": true,
+      "operation_exact": false
+    },
+    {
+      "text": "不限制回答长短。",
+      "action": "revoke",
+      "family": "max_chars",
+      "predicted_action": "general",
+      "predicted_family": "max_chars",
+      "action_exact": false,
+      "family_exact": true,
+      "operation_exact": false
+    },
+    {
+      "text": "长度约束取消。",
+      "action": "revoke",
+      "family": "max_chars",
+      "predicted_action": "revoke",
+      "predicted_family": "max_chars",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "回答中避开“绝对”。",
+      "action": "add",
+      "family": "forbidden",
+      "predicted_action": "add",
+      "predicted_family": "contains",
+      "action_exact": true,
+      "family_exact": false,
+      "operation_exact": false
+    },
+    {
+      "text": "不准使用“百分百”。",
+      "action": "add",
+      "family": "forbidden",
+      "predicted_action": "add",
+      "predicted_family": "forbidden",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "不能写“显然”两个字。",
+      "action": "add",
+      "family": "forbidden",
+      "predicted_action": "general",
+      "predicted_family": "max_chars",
+      "action_exact": false,
+      "family_exact": false,
+      "operation_exact": false
+    },
+    {
+      "text": "请禁用“众所周知”。",
+      "action": "add",
+      "family": "forbidden",
+      "predicted_action": "general",
+      "predicted_family": "forbidden",
+      "action_exact": false,
+      "family_exact": true,
+      "operation_exact": false
+    },
+    {
+      "text": "把禁用词由“绝对”更新为“百分百”。",
+      "action": "amend",
+      "family": "forbidden",
+      "predicted_action": "amend",
+      "predicted_family": "forbidden",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "原先禁止“显然”，现在改禁“当然”。",
+      "action": "amend",
+      "family": "forbidden",
+      "predicted_action": "amend",
+      "predicted_family": "forbidden",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "不要“绝对”，更新成不要“肯定”。",
+      "action": "amend",
+      "family": "forbidden",
+      "predicted_action": "add",
+      "predicted_family": "forbidden",
+      "action_exact": false,
+      "family_exact": true,
+      "operation_exact": false
+    },
+    {
+      "text": "禁用词从“百分百”换成“绝对”。",
+      "action": "amend",
+      "family": "forbidden",
+      "predicted_action": "amend",
+      "predicted_family": "forbidden",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "“显然”现在可以用了。",
+      "action": "revoke",
+      "family": "forbidden",
+      "predicted_action": "general",
+      "predicted_family": "forbidden",
+      "action_exact": false,
+      "family_exact": true,
+      "operation_exact": false
+    },
+    {
+      "text": "不再禁用“绝对”。",
+      "action": "revoke",
+      "family": "forbidden",
+      "predicted_action": "revoke",
+      "predicted_family": "forbidden",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "把禁用词约束撤掉。",
+      "action": "revoke",
+      "family": "forbidden",
+      "predicted_action": "revoke",
+      "predicted_family": "forbidden",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "那个禁用词解除。",
+      "action": "revoke",
+      "family": "forbidden",
+      "predicted_action": "revoke",
+      "predicted_family": "forbidden",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "回答记得带上“先核对”。",
+      "action": "add",
+      "family": "contains",
+      "predicted_action": "add",
+      "predicted_family": "contains",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "内容中要出现“风险等级”。",
+      "action": "add",
+      "family": "contains",
+      "predicted_action": "add",
+      "predicted_family": "forbidden",
+      "action_exact": true,
+      "family_exact": false,
+      "operation_exact": false
+    },
+    {
+      "text": "必须写到“备份完成”。",
+      "action": "add",
+      "family": "contains",
+      "predicted_action": "add",
+      "predicted_family": "general",
+      "action_exact": true,
+      "family_exact": false,
+      "operation_exact": false
+    },
+    {
+      "text": "不要漏掉“人工确认”。",
+      "action": "add",
+      "family": "contains",
+      "predicted_action": "add",
+      "predicted_family": "general",
+      "action_exact": true,
+      "family_exact": false,
+      "operation_exact": false
+    },
+    {
+      "text": "最后收在“谢谢”。",
+      "action": "add",
+      "family": "ends",
+      "predicted_action": "add",
+      "predicted_family": "ends",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "回答末尾放“请回复”。",
+      "action": "add",
+      "family": "ends",
+      "predicted_action": "add",
+      "predicted_family": "ends",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "结尾一句用“以上”。",
+      "action": "add",
+      "family": "ends",
+      "predicted_action": "add",
+      "predicted_family": "ends",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "最后补上“收到请回复”。",
+      "action": "add",
+      "family": "ends",
+      "predicted_action": "add",
+      "predicted_family": "ends",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "整段回答不能有标点符号。",
+      "action": "add",
+      "family": "no_punctuation",
+      "predicted_action": "add",
+      "predicted_family": "forbidden",
+      "action_exact": true,
+      "family_exact": false,
+      "operation_exact": false
+    },
+    {
+      "text": "回答时标点全部省掉。",
+      "action": "add",
+      "family": "no_punctuation",
+      "predicted_action": "add",
+      "predicted_family": "no_punctuation",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "请不要写任何标点。",
+      "action": "add",
+      "family": "no_punctuation",
+      "predicted_action": "add",
+      "predicted_family": "no_punctuation",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "输出不带标点。",
+      "action": "add",
+      "family": "no_punctuation",
+      "predicted_action": "general",
+      "predicted_family": "no_punctuation",
+      "action_exact": false,
+      "family_exact": true,
+      "operation_exact": false
+    },
+    {
+      "text": "标点可以正常用了。",
+      "action": "revoke",
+      "family": "no_punctuation",
+      "predicted_action": "general",
+      "predicted_family": "no_punctuation",
+      "action_exact": false,
+      "family_exact": true,
+      "operation_exact": false
+    },
+    {
+      "text": "解除无标点限制。",
+      "action": "revoke",
+      "family": "no_punctuation",
+      "predicted_action": "revoke",
+      "predicted_family": "no_punctuation",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "恢复使用标点符号。",
+      "action": "revoke",
+      "family": "no_punctuation",
+      "predicted_action": "revoke",
+      "predicted_family": "no_punctuation",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    },
+    {
+      "text": "标点禁令取消。",
+      "action": "revoke",
+      "family": "no_punctuation",
+      "predicted_action": "revoke",
+      "predicted_family": "no_punctuation",
+      "action_exact": true,
+      "family_exact": true,
+      "operation_exact": true
+    }
+  ],
+  "seconds": 338505.9029598
+}

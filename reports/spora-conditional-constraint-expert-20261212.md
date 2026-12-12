@@ -88,6 +88,21 @@
 
 确定性 parser 仍先执行，神经路由只在 parser 没有改变约束状态时启动。
 
+### 第二套未调参自然留出集
+
+第一套 60 条留出集在规则修正后达到完整管线 `60/60`，但该集合已参与规则迭代，不能再作为独立泛化证据。随后新建第二套 40 条完全未参与调参的自然改写：
+
+- 完整管线：`14/40`；
+- 仅神经 action/family 路由：`13/40`；
+- 普通请求误激活：`0`；
+- 主要失败集中在“六个小点”“分点形式不用了”“务必出现”“最后落在”“以……结束”等未覆盖表达。
+
+因此：
+
+- 默认入口不启用神经槽位路由；
+- 自然约束理解仍处于受控语法阶段，不能宣称普遍语义解析；
+- 现有 typed-state 24/24 是受控开发集结果，不外推到任意自然语言。
+
 生成器复查时还发现并修复了 `plain_to_ordered` 的一个真值错误：修改语句要求保留两条编号，旧 expected state 漏掉了该 active 约束。全部约束及派生数据已重新生成，编译器回放通过。
 
 ### 聊天回归
@@ -129,4 +144,6 @@
 - 混合编译与守卫审计：[result.json](../runs/research/spora-constraint-hybrid-v1/result.json)
 - 约束操作分类器失败结果：[result.json](../runs/research/spora-constraint-operation-router-v1-20261212/result.json)
 - 分解式槽位路由器：[result.json](../runs/research/spora-constraint-slot-router-v3-20261212/result.json)
+- 第二套未调参完整管线：[result.json](../runs/research/spora-constraint-pipeline-holdout-v2-20261212/result.json)
+- 第二套未调参路由器：[result.json](../runs/research/spora-constraint-slot-holdout-v2-20261212/result-router.json)
 - 第五套修正评分：[v5b](../data/spora-open-chat-heldout-v5b-scoring-fix-20261212.json)
