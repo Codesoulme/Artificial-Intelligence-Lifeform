@@ -298,6 +298,25 @@ v3 在礼貌提醒、交通比较和情感支持上优于稳定版，但在预�
 
 这比第三套全通过更有意义，因为测试句未参与最初控制设计。但它仍只是有限等价表述验证，不是开放推理证明。
 
+### 2000 段程序生成 SFT
+
+为验证“数据量不足”假设，新增确定性生成器，构建 2000 段项目自写开放推理对话：
+
+- 1600 段训练、400 段开发，按完整案例隔离。
+- 覆盖星期、算术、物件状态、偏好限制、条件计划、列表、实时信息、歧义、礼貌改写、交通比较、科学解释和身份。
+- 随机受众和输出长度要求增加组合多样性。
+
+在 19 层 rank-8 LoRA 上训练 768 步、学习率 `3e-5`。结果：
+
+| 原始模型条件 | 第三套 | 第四套 |
+| --- | ---: | ---: |
+| 稳定 v5 | 9/19 | 10/16 |
+| 2000 段合成 SFT | **12/19** | **8/16** |
+
+合成 SFT 在第三套提高三项，却在第四套下降两项。内部新鲜多轮仍只有 `3/10`。说明更大模板集能让模型拟合训练中出现的表达，但没有形成稳定的开放推理迁移。
+
+这不是“继续生成更多模板”能可靠解决的问题。下一阶段若继续语言模型本体训练，需要真实、审查通过、语义分布更广的 SFT 数据，而不是继续扩大同族模板。
+
 ## 决策
 
 - 默认行为残差继续使用 v5。
@@ -366,6 +385,11 @@ v3 在礼貌提醒、交通比较和情感支持上优于稳定版，但在预�
 - [开放推理 LoRA 256 步训练](../runs/research/spora-multilayer-dialogue-lora-v5-v4/result.json)
 - [开放推理 LoRA 768 步训练](../runs/research/spora-open-reasoning-lora-v5-768/result.json)
 - [第四套等价表述最终结果](../runs/research/spora-open-chat-v45-heldout-v4-final2/result.json)
+- [2000 段合成训练结果](../runs/research/spora-open-reasoning-lora-sft2000-v1/result.json)
+- [2000 段合成原始第三套](../runs/research/spora-open-reasoning-sft2000-raw-v3/result.json)
+- [2000 段合成原始第四套](../runs/research/spora-open-reasoning-sft2000-raw-v4/result.json)
+- [2000 段生成器](../scripts/build_open_reasoning_sft.py)
+- [2000 段生成统计](../runs/research/open-reasoning-sft-v1/summary.json)
 - [第二套独立开放聊天数据](../data/spora-open-chat-heldout-v2-20261212.json)
 - [第三套开放推理数据](../data/spora-open-chat-heldout-v3-20261212.json)
 - [第四套等价表述数据](../data/spora-open-chat-heldout-v4-20261212.json)

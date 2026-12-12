@@ -1,0 +1,22 @@
+{
+  "seed": 20261212,
+  "requested": 2000,
+  "train": 1600,
+  "development": 400,
+  "family_counts": {
+    "weekday_case": 167,
+    "arithmetic_case": 167,
+    "object_case": 167,
+    "preference_case": 167,
+    "conditional_case": 167,
+    "list_case": 167,
+    "unknown_case": 167,
+    "ambiguous_case": 167,
+    "polite_case": 166,
+    "transport_case": 166,
+    "explanation_case": 166,
+    "identity_case": 166
+  },
+  "train_questions": 2268,
+  "development_questions": 566
+}
