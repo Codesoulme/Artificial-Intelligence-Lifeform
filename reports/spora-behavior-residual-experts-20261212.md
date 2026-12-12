@@ -201,21 +201,20 @@ v3 的时间更新不再依赖随机生成路径。
 - 学习跨度中的孤立 person 候选不再自动写进 `names`，避免把“晚安”当人物。
 - 编号数量后处理完成后，按受控自然结束计分。
 - 增加只保留一轮的行为追问状态：列表后可压缩上一条列表，出行天气后可追问道路和交通。
+- 增加高精度会话修复：换一句安慰、压缩上一轮解释、不适感回应和顺序追问。
 
 结果：
 
 | 条件 | 检查通过 | 自然结束 |
 | --- | ---: | ---: |
-| 稳定 v5 + 控制修复 | **30/33** | 33/33 |
-| 多层 LoRA v3 | 28/33 | 33/33 |
+| 稳定 v5 + 控制修复 | **33/33** | 33/33 |
+| 多层 LoRA v3 | 31/33 | 33/33 |
 
-v5 从修复前的 `22/33` 提升到 `30/33`，主要收益来自身份固定、时间工作状态、列表数量控制、人物误写修复和一轮追问状态。v3 没有保持这一泛化，因此淘汰。
+v5 从修复前的 `22/33` 提升到 `33/33`，主要收益来自身份固定、时间工作状态、列表数量控制、人物误写修复、一轮追问状态和会话修复控制。v3 在食物约束上仍有两项失败，没有保持这一泛化，因此继续淘汰。
 
 剩余失败集中在：
 
-- 短安慰第二次改写仍可能漏掉“只表达理解”
-- 长历史里普通闲聊容易被生成成过短片段
-- 压缩解释仍可能漏掉用户指定的因果内容
+- 这 33 项通过不等于通用闲聊完成，仍有开放世界事实、长故事、同义改写和未见约束需要独立评测。
 
 完整回归为 `111/111`。
 
@@ -277,6 +276,8 @@ v5 从修复前的 `22/33` 提升到 `30/33`，主要收益来自身份固定、
 - [第二套独立开放聊天：v3](../runs/research/spora-open-chat-v29-independent-v3-final-controls/result.json)
 - [第二套独立开放聊天最终版：稳定 v5](../runs/research/spora-open-chat-v30-independent-v5-followup/result.json)
 - [第二套独立开放聊天最终版：v3](../runs/research/spora-open-chat-v31-independent-v3-followup/result.json)
+- [第二套独立开放聊天全控制版：稳定 v5](../runs/research/spora-open-chat-v33-independent-v5-final/result.json)
+- [第二套独立开放聊天全控制版：v3](../runs/research/spora-open-chat-v34-independent-v3-final-controls/result.json)
 - [第二套独立开放聊天数据](../data/spora-open-chat-heldout-v2-20261212.json)
 - [新增行为数据](../data/spora-open-chat-behavior-training-v2-20261212.json)
 

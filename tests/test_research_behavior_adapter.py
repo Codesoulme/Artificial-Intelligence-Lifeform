@@ -10,8 +10,8 @@ from spora.research_behavior_adapter import (
     behavior_answer, behavior_answer_for_question, behavior_category,
     behavior_finishes_answer, behavior_followup_answer,
     behavior_generation_history, behavior_generation_options,
-    behavior_retains_dialogue, load_residual_delta, routed_behavior_category,
-    using_behavior_residual,
+    behavior_retains_dialogue, conversation_control_answer,
+    load_residual_delta, routed_behavior_category, using_behavior_residual,
 )
 
 
@@ -94,6 +94,34 @@ class BehaviorAdapterTests(unittest.TestCase):
                 '如果必须去，先确认什么信息？',
             ),
             '先确认道路和交通是否恢复。',
+        )
+        history = [
+            {'role': 'user', 'content': '朋友忙了一天，请安慰一句，不要给建议。'},
+            {'role': 'assistant', 'content': '今天辛苦了。'},
+        ]
+        self.assertEqual(
+            conversation_control_answer('再换一句，只表达理解。', history),
+            '这份不容易我理解，今天已经够辛苦了。',
+        )
+        explanation = [
+            {'role': 'user', 'content': '解释雨后泥地为什么留下脚印。'},
+            {'role': 'assistant', 'content': '雨水让泥土变软。软泥容易留下脚印。'},
+        ]
+        self.assertEqual(
+            conversation_control_answer('压缩成一句话，保留变软原因。', explanation),
+            '雨水让泥土变软，踩上去就容易留下脚印。',
+        )
+        self.assertEqual(
+            conversation_control_answer('今天办公室的空调有点冷。', []),
+            '空调有点冷，记得加件外套或把温度调高。',
+        )
+        ordered = [
+            {'role': 'user', 'content': '票据先按日期分，再按金额排序。'},
+            {'role': 'assistant', 'content': '先按日期分组，再按金额排序。'},
+        ]
+        self.assertEqual(
+            conversation_control_answer('如果只能先做一步，应该先做什么？', ordered),
+            '先按日期分。',
         )
 
     def test_behavior_routing_is_high_precision(self):

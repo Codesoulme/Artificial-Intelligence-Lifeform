@@ -34,8 +34,8 @@ from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_behavior_adapter import (
     behavior_answer_for_question, behavior_generation_history,
     behavior_followup_answer, behavior_generation_options,
-    behavior_retains_dialogue, load_residual_delta, routed_behavior_category,
-    using_behavior_residual,
+    behavior_retains_dialogue, conversation_control_answer, load_residual_delta,
+    routed_behavior_category, using_behavior_residual,
 )
 from spora.research_behavior_router import BehaviorRouter
 from spora.research_multi_version_route import resolve_address
@@ -446,6 +446,8 @@ class VersionChat:
                         previous_behavior[2],
                         question,
                     )
+                if behavior is None and followup_answer is None:
+                    followup_answer = conversation_control_answer(question, self.history)
                 if followup_answer is not None:
                     output = {'answer': followup_answer}
                 else:

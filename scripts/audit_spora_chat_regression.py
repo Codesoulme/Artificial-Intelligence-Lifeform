@@ -18,8 +18,9 @@ from spora.research_revision_state import RevisionState
 from spora.research_behavior_adapter import (
     behavior_answer_for_question, behavior_generation_history,
     behavior_finishes_answer, behavior_followup_answer,
-    behavior_generation_options, behavior_retains_dialogue, load_residual_delta,
-    routed_behavior_category, using_behavior_residual,
+    behavior_generation_options, behavior_retains_dialogue,
+    conversation_control_answer, load_residual_delta, routed_behavior_category,
+    using_behavior_residual,
 )
 from spora.research_behavior_router import BehaviorRouter
 from spora.pretrained_attention import SPORAResidualBlock
@@ -69,6 +70,8 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                         previous_behavior[2],
                         turn['question'],
                     )
+                if category is None and followup_answer is None:
+                    followup_answer = conversation_control_answer(turn['question'], history)
                 if followup_answer is not None:
                     generated = {
                         'answer': followup_answer,

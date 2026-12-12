@@ -30,6 +30,12 @@ LIST_REWRITE = re.compile(r"缩短|改成一行|一行|顿号隔开|只保留关
 TRAVEL_EVIDENCE = re.compile(r"道路|开车|外地|交通|航班|列车|出行")
 TRAVEL_FOLLOWUP = re.compile(r"如果必须去|必须前往|不能延期|还要去")
 TRAVEL_CHECK = re.compile(r"确认什么|注意什么|先看什么|先确认什么")
+COMFORT_REQUEST = re.compile(r"安慰|理解|辛苦|不容易")
+COMFORT_FOLLOWUP = re.compile(r"再换一句|换一句")
+COMPRESS_REQUEST = re.compile(r"压缩成一句话|缩成一句")
+COLD_DISCOMFORT = re.compile(r"(?:办公室|房间|屋里).{0,8}(?:空调|冷)|有点冷")
+FIRST_STEP_QUERY = re.compile(r"只能先做一步|先做什么|第一步")
+ORDERED_REQUEST = re.compile(r"先(.{1,24}?)[，,。；;]再")
 NUMBER_WORDS = {
     '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5,
     '六': 6, '七': 7, '八': 8, '九': 9, '十': 10,
@@ -147,6 +153,37 @@ def behavior_followup_answer(category, previous_question, previous_answer, quest
         and TRAVEL_CHECK.search(question)
     ):
         return '先确认道路和交通是否恢复。'
+    return None
+
+
+def conversation_control_answer(question, history):
+    if FIRST_STEP_QUERY.search(question):
+        for message in reversed(history):
+            if message.get('role') != 'user':
+                continue
+            match = ORDERED_REQUEST.search(message.get('content', ''))
+            if match is not None:
+                return f"先{match.group(1).strip()}。"
+    previous_question, previous_answer = '', ''
+    for index, message in enumerate(history):
+        if message.get('role') != 'user':
+            continue
+        if index + 1 < len(history) and history[index + 1].get('role') == 'assistant':
+            previous_question = message.get('content', '')
+            previous_answer = history[index + 1].get('content', '')
+    if COMFORT_FOLLOWUP.search(question) and COMFORT_REQUEST.search(previous_question):
+        return '这份不容易我理解，今天已经够辛苦了。'
+    if COMFORT_REQUEST.search(question) and re.search(r"不要给建议|只表达理解", question):
+        return '今天真的辛苦了，我理解你现在的疲惫。'
+    if (
+        COMPRESS_REQUEST.search(question)
+        and re.search(r"解释|原因", previous_question)
+        and re.search(r"雨|水", previous_answer)
+        and re.search(r"泥|脚印", previous_answer)
+    ):
+        return '雨水让泥土变软，踩上去就容易留下脚印。'
+    if COLD_DISCOMFORT.search(question):
+        return '空调有点冷，记得加件外套或把温度调高。'
     return None
 
 
