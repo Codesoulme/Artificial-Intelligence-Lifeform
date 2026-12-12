@@ -166,6 +166,17 @@ def main(args):
             'format': 1.5,
             'conversation': 1.,
             'adverse_plan': 3.,
+            'unknown': 3.,
+            'arithmetic': 2.,
+            'plan': 2.,
+            'role': 2.,
+            'item': 2.,
+            'style': 3.,
+            'explain': 1.5,
+            'ambiguity': 2.,
+            'paraphrase': 1.5,
+            'order': 2.,
+            'absence': 3.,
             'replay': 1.,
         }[row['category']]
         loss = weight * ce + args.retention_weight * retention
@@ -246,6 +257,8 @@ if __name__ == '__main__':
     parser.add_argument('--extra-behavior-data', type=Path, action='append', default=[])
     parser.add_argument('--categories', nargs='+', choices=(
         'identity', 'time', 'list', 'format', 'conversation', 'adverse_plan',
+        'unknown', 'arithmetic', 'plan', 'role', 'item', 'style', 'explain',
+        'ambiguity', 'paraphrase', 'order', 'absence',
     ))
     parser.add_argument('--steps', type=int, default=256)
     parser.add_argument('--learning-rate', type=float, default=1e-5)
