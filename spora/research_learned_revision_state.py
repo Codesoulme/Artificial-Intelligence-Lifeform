@@ -18,6 +18,7 @@ from spora.research_revision_projection import (
 )
 from spora.research_file_lock import exclusive_file_lock
 from spora.research_explicit_facts import validate_explicit_fact
+from spora.research_sleep_replay import plan_sleep_replay
 from spora.research_revision_persistence import load_revision_state, save_revision_state
 from spora.research_source_receipt import verify_receipt
 from spora.research_revision_state import (
@@ -237,6 +238,51 @@ class LearnedRevisionState:
                 },
                 'conflicts': conflicts,
             }
+
+        with self._write_lock():
+            return mutate()
+
+    def run_sleep_replay(self, *, budget=64, after_version=0, commit=True):
+        def mutate():
+            plan = plan_sleep_replay(
+                self.state,
+                budget=budget,
+                after_version=after_version,
+            )
+            if commit:
+                replay_anchor = (
+                    plan['selected_events'][-1]['event_hash']
+                    if plan['selected_events'] else ''
+                )
+                event = self.state.append_ledger_event(
+                    'sleep.replay_completed',
+                    {
+                        'parent_ledger_head_hash': plan['ledger_head_hash'],
+                        'budget': plan['budget'],
+                        'after_version': plan['after_version'],
+                        'summary': plan['summary'],
+                        'candidates': [
+                            {
+                                'candidate_id': candidate['candidate_id'],
+                                'kind': candidate['kind'],
+                                'status': candidate['status'],
+                                'promotable': candidate['promotable'],
+                                'evidence_ids': candidate['evidence_ids'],
+                            }
+                            for candidate in plan['candidates']
+                        ],
+                    },
+                    source='system',
+                    idempotency_key=(
+                        f'sleep:{replay_anchor}:{budget}:{after_version}'
+                    ),
+                )
+                plan['sleep_event_id'] = event['event_id']
+                plan['sleep_event_hash'] = event['event_hash']
+                plan['duplicate'] = event['duplicate']
+                if not event['duplicate']:
+                    self._save()
+            return plan
 
         with self._write_lock():
             return mutate()

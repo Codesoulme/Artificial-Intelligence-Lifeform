@@ -8,6 +8,7 @@ from .event_ledger import canonical, digest
 
 
 SOURCE_CONFIDENCE = {
+    'system': 1.0,
     'user_confirmation': 1.0,
     'user_statement': 1.0,
     'user_undo': 1.0,
