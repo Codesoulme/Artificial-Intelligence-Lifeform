@@ -37,6 +37,7 @@ from spora.generative_ui_protocol import (
 )
 from spora.generative_ui_terminal import render_terminal_ui, sanitize_terminal_text
 from spora.integrated_checkpoint import load_integrated_runtime
+from spora.model_recovery import verify_recovery_bundle
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_constraint_guard import guard_constraint_response
 from spora.research_behavior_adapter import (
@@ -884,6 +885,20 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
                            behavior_overrides=behavior_overrides,
                            behavior_router=behavior_router,
                            generative_ui=args.generative_ui)
+        recovery_store = getattr(args, 'recovery_store', None)
+        if recovery_store is not None:
+            recovery = verify_recovery_bundle(
+                recovery_store,
+                chat.decoder.base.model.layers,
+                repair=bool(getattr(args, 'recovery_repair', False)),
+            )
+            if interactive and not getattr(args, 'json', False):
+                print(
+                    '恢复蓝图已校验：'
+                    f"{recovery['recovery']['status']}，"
+                    f"bundle={recovery['bundle_id']}",
+                    flush=True,
+                )
         drafts = None
         if args.role_drafts is not None:
             from scripts.spora_role_draft_commands import HELP as DRAFT_HELP, NATURAL_HELP, REVIEW_HELP, RoleDraftCommands
@@ -1003,11 +1018,17 @@ if __name__ == '__main__':
                      help='Override the residual for numbered-list intent')
     cli.add_argument('--behavior-router', type=Path,
                      help='Frozen-embedding behavior intent router')
+    cli.add_argument('--recovery-store', type=Path,
+                     help='Verify the active immutable recovery bundle at startup')
+    cli.add_argument('--recovery-repair', action='store_true',
+                     help='Apply an exact recovery blueprint in memory when verification finds damage')
     cli.add_argument('--generative-ui', action='store_true',
                      help='Ask the model for validated declarative UI and render it locally')
     cli.add_argument('--reply-tokens', type=int, default=72)
     cli.add_argument('--json', action='store_true', help='Emit one JSON record per stdin line')
     options = cli.parse_args()
+    if options.recovery_repair and options.recovery_store is None:
+        cli.error('--recovery-repair requires --recovery-store')
     if not 1 <= options.reply_tokens <= 256:
         cli.error('--reply-tokens must be between 1 and 256')
     single_layer = len(options.recurrent or ()) == 2

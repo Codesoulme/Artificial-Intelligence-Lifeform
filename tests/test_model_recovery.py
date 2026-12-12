@@ -1,4 +1,6 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import torch
 
@@ -8,7 +10,9 @@ from spora.model_recovery import (
     monitored_parameter_state,
     recover_if_needed,
     state_sha256,
+    verify_recovery_bundle,
 )
+from spora.recovery_bundle_store import activate_bundle, create_bundle
 
 
 def toy_layer(seed):
@@ -74,3 +78,29 @@ class ModelRecoveryTests(unittest.TestCase):
             apply_monitored_parameter_state(self.layers, self.allowed, invalid)
         after = monitored_parameter_state(self.layers, self.allowed)
         self.assertEqual(state_sha256(after), state_sha256(before))
+
+    def test_active_recovery_bundle_verifies_or_repairs_model_layers(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            blueprint_path = root / 'exact.pt'
+            self.blueprint.save(blueprint_path)
+            bundle = create_bundle(
+                root / 'store',
+                'toy-recovery',
+                {'exact.pt': blueprint_path},
+                metadata={'blueprint_file': 'exact.pt'},
+            )
+            activate_bundle(
+                root / 'store',
+                'toy-recovery',
+                expected_manifest_sha256=bundle['manifest_sha256'],
+            )
+            clean = verify_recovery_bundle(root / 'store', self.layers)
+            self.assertEqual(clean['recovery']['status'], 'clean')
+            self.corrupt_one_bit()
+            with self.assertRaisesRegex(ValueError, 'differs from recovery blueprint'):
+                verify_recovery_bundle(root / 'store', self.layers)
+            repaired = verify_recovery_bundle(root / 'store', self.layers, repair=True)
+            self.assertEqual(repaired['recovery']['status'], 'repaired')
+            restored = monitored_parameter_state(self.layers, self.allowed)
+            self.assertEqual(state_sha256(restored), state_sha256(self.exact))

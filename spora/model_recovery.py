@@ -2,10 +2,12 @@
 
 from dataclasses import dataclass
 import hashlib
+from pathlib import Path
 
 import torch
 
 from .dna_shadow import DnaShadow
+from .recovery_bundle_store import load_active_bundle
 
 
 def _parameter_map(layers, allowed_names):
@@ -133,3 +135,76 @@ def recover_if_needed(layers, allowed_names, blueprint, *, validate=None):
         repaired_digest=repaired_digest,
         diagnostics=diagnosis.masks,
     )
+
+
+def _blueprint_monitoring(blueprint):
+    indices = set()
+    allowed_names = set()
+    for key in blueprint.tensors:
+        if '.' not in key:
+            raise ValueError(f'Invalid blueprint parameter key: {key}')
+        index_text, name = key.split('.', 1)
+        if not index_text.isdigit() or not name:
+            raise ValueError(f'Invalid blueprint parameter key: {key}')
+        indices.add(int(index_text))
+        allowed_names.add(name)
+    if not indices or not allowed_names:
+        raise ValueError('Blueprint does not contain monitored parameters')
+    return tuple(sorted(indices)), frozenset(allowed_names)
+
+
+def _resolve_layer_modules(layers, indices):
+    resolved = {}
+    for index in indices:
+        try:
+            resolved[index] = layers[index]
+        except (IndexError, KeyError) as error:
+            raise ValueError(f'Model layer is missing: {index}') from error
+    return resolved
+
+
+def verify_recovery_bundle(root, layers, *, repair=False, validate=None):
+    """Verify or explicitly repair layers from the active recovery bundle."""
+    active = load_active_bundle(root)
+    blueprint_name = active['bundle']['metadata'].get(
+        'blueprint_file',
+        'exact.pt',
+    )
+    blueprint_path = Path(active['bundle']['path']) / blueprint_name
+    if not blueprint_path.is_file():
+        raise ValueError('Recovery bundle has no exact blueprint')
+    blueprint = DnaShadow.load(blueprint_path)
+    indices, allowed_names = _blueprint_monitoring(blueprint)
+    layer_modules = _resolve_layer_modules(layers, indices)
+    if repair:
+        recovery = recover_if_needed(
+            layer_modules,
+            allowed_names,
+            blueprint,
+            validate=validate,
+        )
+    else:
+        state = monitored_parameter_state(layer_modules, allowed_names)
+        diagnosis = blueprint.diagnose(state)
+        damaged = diagnosis.damaged_parameters()
+        if damaged:
+            raise ValueError(
+                f'Model differs from recovery blueprint at {damaged} parameters'
+            )
+        digest = state_sha256(state)
+        recovery = RecoveryResult(
+            status='clean',
+            repaired_parameters=0,
+            active_digest=digest,
+            repaired_digest=digest,
+            diagnostics=diagnosis.masks,
+        )
+    return {
+        'pointer': active['pointer'],
+        'pointer_source': active['pointer_source'],
+        'pointer_fallback': active['pointer_fallback'],
+        'bundle_id': active['bundle']['bundle_id'],
+        'manifest_sha256': active['bundle']['manifest_sha256'],
+        'monitored_layers': list(indices),
+        'recovery': recovery.as_dict(),
+    }

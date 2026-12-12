@@ -81,9 +81,21 @@ $env:PYTHONPATH="$PWD\runs\open-base-deps;$PWD;$PWD\scripts"
   --profile runs/spora-awake-local
 ```
 
-配套单元测试 `tests.test_self_healing_runtime`、`tests.test_recovery_bundle_store` 和 `tests.test_model_recovery` 共 `20/20` 通过。
+配套单元测试 `tests.test_self_healing_runtime`、`tests.test_recovery_bundle_store` 和 `tests.test_model_recovery` 共 `21/21` 通过。连同 `tests.test_version_chat_commands` 的相关回归共 `37/37`。
 
 审计完成后自动创建不可变恢复包 `awake-dna-recovery-v6-recovery`，包含 EMA、精确蓝图和审计结果。恢复包清单摘要为 `be3be80676331eae903f84cb3a8a41f31bf924fe19ae52bed0438a233a7e6b1b`。活动指针使用带校验和的 v2 信封，并写入 `active.json` 与 `active.json.bak` 两份；实际读取确认两份均有效，主指针未降级。组合测试覆盖单比特权重变化、NaN/Inf、DNA 张量文件改写、包文件缺失、清单字段篡改、路径逃逸、活动指针中断、单副本指针损坏回退、双副本损坏拒绝和回滚。
+
+### 加载入口接线
+
+`spora_version_chat` 新增：
+
+```powershell
+.\spora_version_chat.cmd --recovery-store runs\awake-dna-recovery-v6\recovery-store
+```
+
+默认只验证当前模型第 6、12 层与活动蓝图一致，不一致就拒绝启动。显式增加 `--recovery-repair` 时，才允许按精确蓝图在内存中修复；不会写回持久化权重。
+
+恢复包必须来自同一模型变体。当前接线完成的是参数完整性门，不等于恢复后聊天行为已经人工通过，因此默认入口不会自动启用。
 
 ## 结论
 
