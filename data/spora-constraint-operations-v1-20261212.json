@@ -1,0 +1,458 @@
+{
+  "format": "spora-constraint-operation-data-v1",
+  "scope": "Project-authored explicit edit paraphrases; general chat remains a hard negative.",
+  "train": [
+    {
+      "text": "请解释水循环。",
+      "label": "general"
+    },
+    {
+      "text": "为什么天空是蓝色的？",
+      "label": "general"
+    },
+    {
+      "text": "请用两条要点回答。",
+      "label": "numbered_add"
+    },
+    {
+      "text": "用三个要点写出来。",
+      "label": "numbered_add"
+    },
+    {
+      "text": "把编号从三条改成两条。",
+      "label": "numbered_amend"
+    },
+    {
+      "text": "从四条编号改成三条。",
+      "label": "numbered_amend"
+    },
+    {
+      "text": "取消编号要求。",
+      "label": "numbered_revoke"
+    },
+    {
+      "text": "不再要求编号。",
+      "label": "numbered_revoke"
+    },
+    {
+      "text": "不超过八十个字。",
+      "label": "max_chars_add"
+    },
+    {
+      "text": "字数上限八十。",
+      "label": "max_chars_add"
+    },
+    {
+      "text": "把字数从一百改成八十。",
+      "label": "max_chars_amend"
+    },
+    {
+      "text": "从八十个字改成六十个字。",
+      "label": "max_chars_amend"
+    },
+    {
+      "text": "取消字数限制。",
+      "label": "max_chars_revoke"
+    },
+    {
+      "text": "长度限制去掉。",
+      "label": "max_chars_revoke"
+    },
+    {
+      "text": "不要出现“当然”。",
+      "label": "forbidden_add"
+    },
+    {
+      "text": "不要用“首先”。",
+      "label": "forbidden_add"
+    },
+    {
+      "text": "把禁用词从“当然”改成“显然”。",
+      "label": "forbidden_amend"
+    },
+    {
+      "text": "禁用词从“显然”调整为“当然”。",
+      "label": "forbidden_amend"
+    },
+    {
+      "text": "取消禁用词。",
+      "label": "forbidden_revoke"
+    },
+    {
+      "text": "去掉禁止使用的词。",
+      "label": "forbidden_revoke"
+    },
+    {
+      "text": "必须包含“先检查”。",
+      "label": "contains_add"
+    },
+    {
+      "text": "一定要有“确认步骤”。",
+      "label": "contains_add"
+    },
+    {
+      "text": "结尾写“请确认”。",
+      "label": "ends_add"
+    },
+    {
+      "text": "结尾加上“明白了吗”。",
+      "label": "ends_add"
+    },
+    {
+      "text": "不要使用标点。",
+      "label": "no_punctuation_add"
+    },
+    {
+      "text": "内容里不要出现标点符号。",
+      "label": "no_punctuation_add"
+    },
+    {
+      "text": "撤回不使用标点的要求。",
+      "label": "no_punctuation_revoke"
+    },
+    {
+      "text": "不用避开标点了。",
+      "label": "no_punctuation_revoke"
+    },
+    {
+      "text": "今天适合散步吗？",
+      "label": "general"
+    },
+    {
+      "text": "推荐一本书。",
+      "label": "general"
+    },
+    {
+      "text": "分成三点说明。",
+      "label": "numbered_add"
+    },
+    {
+      "text": "请编号列出四项。",
+      "label": "numbered_add"
+    },
+    {
+      "text": "编号数量改成四条。",
+      "label": "numbered_amend"
+    },
+    {
+      "text": "编号限制收紧到两项。",
+      "label": "numbered_amend"
+    },
+    {
+      "text": "不用编号了。",
+      "label": "numbered_revoke"
+    },
+    {
+      "text": "去掉编号。",
+      "label": "numbered_revoke"
+    },
+    {
+      "text": "控制在120字以内。",
+      "label": "max_chars_add"
+    },
+    {
+      "text": "别超过50字。",
+      "label": "max_chars_add"
+    },
+    {
+      "text": "长度收紧到六十个字。",
+      "label": "max_chars_amend"
+    },
+    {
+      "text": "字数上限从一百降到五十。",
+      "label": "max_chars_amend"
+    },
+    {
+      "text": "不用限制长度。",
+      "label": "max_chars_revoke"
+    },
+    {
+      "text": "字数不用管了。",
+      "label": "max_chars_revoke"
+    },
+    {
+      "text": "禁止使用“显然”。",
+      "label": "forbidden_add"
+    },
+    {
+      "text": "禁止出现“众所周知”。",
+      "label": "forbidden_add"
+    },
+    {
+      "text": "禁止词更新为“事实上”。",
+      "label": "forbidden_amend"
+    },
+    {
+      "text": "原来禁用“当然”，现在禁用“事实上”。",
+      "label": "forbidden_amend"
+    },
+    {
+      "text": "撤回禁止词要求。",
+      "label": "forbidden_revoke"
+    },
+    {
+      "text": "禁用词要求取消。",
+      "label": "forbidden_revoke"
+    },
+    {
+      "text": "回答里一定要有“核对”。",
+      "label": "contains_add"
+    },
+    {
+      "text": "回答必须包含“旧报告”。",
+      "label": "contains_add"
+    },
+    {
+      "text": "最后加上“谢谢”。",
+      "label": "ends_add"
+    },
+    {
+      "text": "最后写“请核对”。",
+      "label": "ends_add"
+    },
+    {
+      "text": "回答不要标点符号。",
+      "label": "no_punctuation_add"
+    },
+    {
+      "text": "删除标点。",
+      "label": "no_punctuation_add"
+    },
+    {
+      "text": "取消无标点限制。",
+      "label": "no_punctuation_revoke"
+    },
+    {
+      "text": "不再要求无标点。",
+      "label": "no_punctuation_revoke"
+    }
+  ],
+  "calibration": [
+    {
+      "text": "帮我写一句问候。",
+      "label": "general"
+    },
+    {
+      "text": "明天有什么计划？",
+      "label": "general"
+    },
+    {
+      "text": "给我四条编号事项。",
+      "label": "numbered_add"
+    },
+    {
+      "text": "回答保留三条编号。",
+      "label": "numbered_add"
+    },
+    {
+      "text": "两条要点改成三条。",
+      "label": "numbered_amend"
+    },
+    {
+      "text": "把三项编号改成五项。",
+      "label": "numbered_amend"
+    },
+    {
+      "text": "撤回编号限制。",
+      "label": "numbered_revoke"
+    },
+    {
+      "text": "编号限制取消。",
+      "label": "numbered_revoke"
+    },
+    {
+      "text": "最多六十个字。",
+      "label": "max_chars_add"
+    },
+    {
+      "text": "总长度不超过100字。",
+      "label": "max_chars_add"
+    },
+    {
+      "text": "把上限改为120字。",
+      "label": "max_chars_amend"
+    },
+    {
+      "text": "把最多一百字改成八十个字。",
+      "label": "max_chars_amend"
+    },
+    {
+      "text": "撤回字数要求。",
+      "label": "max_chars_revoke"
+    },
+    {
+      "text": "去掉字数上限。",
+      "label": "max_chars_revoke"
+    },
+    {
+      "text": "回答里不能有“事实上”。",
+      "label": "forbidden_add"
+    },
+    {
+      "text": "回答避免“显然”这个词。",
+      "label": "forbidden_add"
+    },
+    {
+      "text": "不要“当然”，改成不要“首先”。",
+      "label": "forbidden_amend"
+    },
+    {
+      "text": "禁止词改成“首先”。",
+      "label": "forbidden_amend"
+    },
+    {
+      "text": "那个词可以用了。",
+      "label": "forbidden_revoke"
+    },
+    {
+      "text": "不用避开那个词了。",
+      "label": "forbidden_revoke"
+    },
+    {
+      "text": "必须提到“风险”。",
+      "label": "contains_add"
+    },
+    {
+      "text": "必须提到“预算”。",
+      "label": "contains_add"
+    },
+    {
+      "text": "最后一句写“以上”。",
+      "label": "ends_add"
+    },
+    {
+      "text": "收尾必须是“谢谢配合”。",
+      "label": "ends_add"
+    },
+    {
+      "text": "去掉标点。",
+      "label": "no_punctuation_add"
+    },
+    {
+      "text": "回答必须无标点。",
+      "label": "no_punctuation_add"
+    },
+    {
+      "text": "可以重新使用标点。",
+      "label": "no_punctuation_revoke"
+    },
+    {
+      "text": "标点限制取消。",
+      "label": "no_punctuation_revoke"
+    }
+  ],
+  "test": [
+    {
+      "text": "总结一下刚才的内容。",
+      "label": "general"
+    },
+    {
+      "text": "请安慰一下朋友。",
+      "label": "general"
+    },
+    {
+      "text": "列成2条要点。",
+      "label": "numbered_add"
+    },
+    {
+      "text": "按五项编号整理。",
+      "label": "numbered_add"
+    },
+    {
+      "text": "把编号事项调整为两条。",
+      "label": "numbered_amend"
+    },
+    {
+      "text": "保留编号，但数量改为两条。",
+      "label": "numbered_amend"
+    },
+    {
+      "text": "编号格式去掉。",
+      "label": "numbered_revoke"
+    },
+    {
+      "text": "不要编号格式了。",
+      "label": "numbered_revoke"
+    },
+    {
+      "text": "回答限100字。",
+      "label": "max_chars_add"
+    },
+    {
+      "text": "用不到100字说完。",
+      "label": "max_chars_add"
+    },
+    {
+      "text": "字数限制调整成50字。",
+      "label": "max_chars_amend"
+    },
+    {
+      "text": "长度限制更新为一百二十字。",
+      "label": "max_chars_amend"
+    },
+    {
+      "text": "不再控制字数。",
+      "label": "max_chars_revoke"
+    },
+    {
+      "text": "长度要求取消。",
+      "label": "max_chars_revoke"
+    },
+    {
+      "text": "禁用词是“当然”。",
+      "label": "forbidden_add"
+    },
+    {
+      "text": "不能出现“当然”。",
+      "label": "forbidden_add"
+    },
+    {
+      "text": "把不能出现的词换成“众所周知”。",
+      "label": "forbidden_amend"
+    },
+    {
+      "text": "把避免使用的词改为“显然”。",
+      "label": "forbidden_amend"
+    },
+    {
+      "text": "不再限制禁用词。",
+      "label": "forbidden_revoke"
+    },
+    {
+      "text": "禁止词限制撤回。",
+      "label": "forbidden_revoke"
+    },
+    {
+      "text": "记得出现“备份”。",
+      "label": "contains_add"
+    },
+    {
+      "text": "内容里一定要有“请确认”。",
+      "label": "contains_add"
+    },
+    {
+      "text": "用“请回复”收尾。",
+      "label": "ends_add"
+    },
+    {
+      "text": "最后一句用“收到请回复”。",
+      "label": "ends_add"
+    },
+    {
+      "text": "不使用标点。",
+      "label": "no_punctuation_add"
+    },
+    {
+      "text": "不能使用标点。",
+      "label": "no_punctuation_add"
+    },
+    {
+      "text": "撤销标点限制。",
+      "label": "no_punctuation_revoke"
+    },
+    {
+      "text": "恢复标点。",
+      "label": "no_punctuation_revoke"
+    }
+  ]
+}

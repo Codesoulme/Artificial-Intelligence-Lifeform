@@ -63,6 +63,17 @@
   - 撤回编号后，active 只保留结尾要求，revoked 保留 `numbered_items=2` tombstone，未回滚其他状态。
   - 自然改写“能改成两条要点吗”“不要出现‘显然’”“结尾加上‘请确认’”均正确进入同一状态；重新加入编号时保留旧 tombstone。
 
+### 神经约束操作分类器
+
+首版使用冻结嵌入均值 + 字符 n-gram 训练 14 类操作分类器，只作为正则失败后的回退候选：
+
+- 训练 `56`，校准 `28`，测试 `28`；
+- 校准 `15/28`，测试 `20/28`；
+- 测试普通请求误激活 `2` 个；
+- 代表性错误包括把“恢复标点”判成“加无标点”、把“记得出现”判成禁用词。
+
+该分类器不进入运行时。当前安全检查仍以确定性 parser 为主；没有足够自然编辑数据和更细的 token/span 表征前，不继续增加同类训练步数。
+
 生成器复查时还发现并修复了 `plain_to_ordered` 的一个真值错误：修改语句要求保留两条编号，旧 expected state 漏掉了该 active 约束。全部约束及派生数据已重新生成，编译器回放通过。
 
 ### 聊天回归
@@ -102,4 +113,5 @@
 - rank-32 状态归纳专家：[result.json](../runs/research/spora-constraint-summary-dev-audit-r32-v1/result.json)
 - 响应守卫重评分：[result-guarded.json](../runs/research/spora-constraint-response-dev-audit-r32-v1/result-guarded.json)
 - 混合编译与守卫审计：[result.json](../runs/research/spora-constraint-hybrid-v1/result.json)
+- 约束操作分类器失败结果：[result.json](../runs/research/spora-constraint-operation-router-v1-20261212/result.json)
 - 第五套修正评分：[v5b](../data/spora-open-chat-heldout-v5b-scoring-fix-20261212.json)

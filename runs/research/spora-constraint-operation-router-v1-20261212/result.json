@@ -1,0 +1,161 @@
+{
+  "format": "spora-constraint-operation-training-v1",
+  "counts": {
+    "train": 56,
+    "calibration": 28,
+    "test": 28
+  },
+  "thresholds": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+  ],
+  "margins": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "calibration": {
+    "passed": 15,
+    "total": 28,
+    "general_false": 0,
+    "misses": [
+      {
+        "text": "给我四条编号事项。",
+        "expected": "numbered_add",
+        "predicted": "numbered_amend"
+      },
+      {
+        "text": "回答保留三条编号。",
+        "expected": "numbered_add",
+        "predicted": "numbered_amend"
+      },
+      {
+        "text": "撤回编号限制。",
+        "expected": "numbered_revoke",
+        "predicted": "numbered_amend"
+      },
+      {
+        "text": "最多六十个字。",
+        "expected": "max_chars_add",
+        "predicted": "max_chars_amend"
+      },
+      {
+        "text": "把上限改为120字。",
+        "expected": "max_chars_amend",
+        "predicted": "max_chars_add"
+      },
+      {
+        "text": "撤回字数要求。",
+        "expected": "max_chars_revoke",
+        "predicted": "forbidden_revoke"
+      },
+      {
+        "text": "去掉字数上限。",
+        "expected": "max_chars_revoke",
+        "predicted": "max_chars_add"
+      },
+      {
+        "text": "回答里不能有“事实上”。",
+        "expected": "forbidden_add",
+        "predicted": "contains_add"
+      },
+      {
+        "text": "回答避免“显然”这个词。",
+        "expected": "forbidden_add",
+        "predicted": "forbidden_amend"
+      },
+      {
+        "text": "不要“当然”，改成不要“首先”。",
+        "expected": "forbidden_amend",
+        "predicted": "forbidden_add"
+      },
+      {
+        "text": "不用避开那个词了。",
+        "expected": "forbidden_revoke",
+        "predicted": "no_punctuation_revoke"
+      },
+      {
+        "text": "回答必须无标点。",
+        "expected": "no_punctuation_add",
+        "predicted": "no_punctuation_revoke"
+      },
+      {
+        "text": "可以重新使用标点。",
+        "expected": "no_punctuation_revoke",
+        "predicted": "no_punctuation_add"
+      }
+    ]
+  },
+  "test": {
+    "passed": 20,
+    "total": 28,
+    "general_false": 2,
+    "misses": [
+      {
+        "text": "总结一下刚才的内容。",
+        "expected": "general",
+        "predicted": "numbered_add"
+      },
+      {
+        "text": "请安慰一下朋友。",
+        "expected": "general",
+        "predicted": "numbered_add"
+      },
+      {
+        "text": "字数限制调整成50字。",
+        "expected": "max_chars_amend",
+        "predicted": "max_chars_revoke"
+      },
+      {
+        "text": "长度要求取消。",
+        "expected": "max_chars_revoke",
+        "predicted": "numbered_revoke"
+      },
+      {
+        "text": "禁用词是“当然”。",
+        "expected": "forbidden_add",
+        "predicted": "forbidden_amend"
+      },
+      {
+        "text": "把不能出现的词换成“众所周知”。",
+        "expected": "forbidden_amend",
+        "predicted": "forbidden_add"
+      },
+      {
+        "text": "记得出现“备份”。",
+        "expected": "contains_add",
+        "predicted": "forbidden_add"
+      },
+      {
+        "text": "恢复标点。",
+        "expected": "no_punctuation_revoke",
+        "predicted": "no_punctuation_add"
+      }
+    ]
+  },
+  "router_sha256": "f08f3a6ea28b65d4eeba48821fe153f0e80d1b28630d5c9c8a1e7ae78b3e05e4",
+  "seconds": 23.078119099955074
+}
