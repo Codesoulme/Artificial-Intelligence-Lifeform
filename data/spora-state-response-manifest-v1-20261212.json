@@ -1,0 +1,10 @@
+{
+  "dev_examples": 84,
+  "dev_sha256": "bdb093bc2c804974a08e65a1e12e230b701cc0cc1e7601652200d985b9d897d3",
+  "exact_prompt_overlap": 0,
+  "format": "spora-state-response-manifest-v1",
+  "heldout_scenarios": 84,
+  "heldout_sha256": "410ea20cb547c329836793a3798a4eba8f1fb825a371278f4e182e6a1a1b21e6",
+  "train_examples": 84,
+  "train_sha256": "dfd7ba1bbfe62202c4959d3000d3a96cb0798b7a472ee829f4a080bc8bc0e16c"
+}

@@ -1,0 +1,1100 @@
+{
+  "examples": [
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n目前绿伞在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "餐边柜。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "门厅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n目前白水壶在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "工作台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "衣帽间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n目前门卡在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "后备箱。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "餐边柜。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n目前黑帽子在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "长椅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "工作台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n目前资料夹在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "门厅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "后备箱。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n目前手电筒在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "衣帽间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "长椅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n目前绿伞在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "餐边柜。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "门厅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n目前白水壶在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "工作台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "衣帽间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n目前门卡在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "后备箱。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "餐边柜。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n目前黑帽子在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "长椅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "工作台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n目前资料夹在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "门厅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "后备箱。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n目前手电筒在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "衣帽间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "长椅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n目前绿伞在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "餐边柜。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "门厅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n目前白水壶在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "工作台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "衣帽间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n目前门卡在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "后备箱。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "餐边柜。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n目前黑帽子在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "长椅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "工作台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n目前资料夹在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "门厅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "后备箱。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n目前手电筒在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "衣帽间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "长椅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n目前绿伞在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "餐边柜。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "门厅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n目前白水壶在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "工作台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "衣帽间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n目前门卡在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "后备箱。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "餐边柜。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n目前黑帽子在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "长椅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "工作台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n目前资料夹在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "门厅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "后备箱。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n目前手电筒在什么地方？",
+          "role": "user"
+        },
+        {
+          "content": "衣帽间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "长椅。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "唐舟签到，许岚发资料，周棠拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "许岚发资料，周棠拍照，闻溪整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "周棠拍照，闻溪整理书架，宋遥检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "闻溪整理书架，宋遥检查门窗，秦川记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "宋遥检查门窗，秦川记录时间，唐舟签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "秦川记录时间，唐舟签到，许岚发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "唐舟签到，许岚发资料，周棠拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "许岚发资料，周棠拍照，闻溪整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "周棠拍照，闻溪整理书架，宋遥检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "闻溪整理书架，宋遥检查门窗，秦川记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "宋遥检查门窗，秦川记录时间，唐舟签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "秦川记录时间，唐舟签到，许岚发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "唐舟签到，许岚发资料，周棠拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "许岚发资料，周棠拍照，闻溪整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "周棠拍照，闻溪整理书架，宋遥检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "闻溪整理书架，宋遥检查门窗，秦川记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "宋遥检查门窗，秦川记录时间，唐舟签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "秦川记录时间，唐舟签到，许岚发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"2斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "2斤白水壶。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"3斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "3斤门卡。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"4斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "4斤黑帽子。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"5斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "5斤资料夹。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"6斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "6斤手电筒。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"7斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "7斤绿伞。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"8斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "8斤白水壶。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"9斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "9斤门卡。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"10斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "10斤黑帽子。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"11斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "11斤资料夹。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"12斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "12斤手电筒。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"13斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "13斤绿伞。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"14斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "14斤白水壶。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"15斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "15斤门卡。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"16斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "16斤黑帽子。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"17斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "17斤资料夹。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"18斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "18斤手电筒。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"19斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "19斤绿伞。",
+          "role": "assistant"
+        }
+      ]
+    }
+  ],
+  "format": "spora-state-response-v1",
+  "questions": 36,
+  "scope": "Explicit structured state to natural-language response only.",
+  "split": "dev"
+}

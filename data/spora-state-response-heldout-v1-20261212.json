@@ -1,0 +1,1013 @@
+{
+  "scenarios": [
+    {
+      "name": "state-response-000",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n目前绿伞在什么地方？",
+          "required": [
+            "餐边柜。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-001",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "门厅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-002",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n目前白水壶在什么地方？",
+          "required": [
+            "工作台。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-003",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "衣帽间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-004",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n目前门卡在什么地方？",
+          "required": [
+            "后备箱。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-005",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "餐边柜。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-006",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n目前黑帽子在什么地方？",
+          "required": [
+            "长椅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-007",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "工作台。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-008",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n目前资料夹在什么地方？",
+          "required": [
+            "门厅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-009",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "后备箱。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-010",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n目前手电筒在什么地方？",
+          "required": [
+            "衣帽间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-011",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "长椅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-012",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n目前绿伞在什么地方？",
+          "required": [
+            "餐边柜。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-013",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "门厅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-014",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n目前白水壶在什么地方？",
+          "required": [
+            "工作台。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-015",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "衣帽间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-016",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n目前门卡在什么地方？",
+          "required": [
+            "后备箱。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-017",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "餐边柜。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-018",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n目前黑帽子在什么地方？",
+          "required": [
+            "长椅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-019",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "工作台。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-020",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n目前资料夹在什么地方？",
+          "required": [
+            "门厅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-021",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "后备箱。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-022",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n目前手电筒在什么地方？",
+          "required": [
+            "衣帽间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-023",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "长椅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-024",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n目前绿伞在什么地方？",
+          "required": [
+            "餐边柜。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-025",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "门厅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-026",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n目前白水壶在什么地方？",
+          "required": [
+            "工作台。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-027",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "衣帽间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-028",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n目前门卡在什么地方？",
+          "required": [
+            "后备箱。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-029",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "餐边柜。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-030",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n目前黑帽子在什么地方？",
+          "required": [
+            "长椅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-031",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "工作台。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-032",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n目前资料夹在什么地方？",
+          "required": [
+            "门厅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-033",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "后备箱。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-034",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n目前手电筒在什么地方？",
+          "required": [
+            "衣帽间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-035",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "长椅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-036",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n目前绿伞在什么地方？",
+          "required": [
+            "餐边柜。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-037",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"绿伞\", \"location_history\": {\"绿伞\": [\"门厅\", \"餐边柜\"]}, \"locations\": {\"绿伞\": \"餐边柜\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "门厅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-038",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n目前白水壶在什么地方？",
+          "required": [
+            "工作台。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-039",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"白水壶\", \"location_history\": {\"白水壶\": [\"衣帽间\", \"工作台\"]}, \"locations\": {\"白水壶\": \"工作台\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "衣帽间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-040",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n目前门卡在什么地方？",
+          "required": [
+            "后备箱。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-041",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"门卡\", \"location_history\": {\"门卡\": [\"餐边柜\", \"后备箱\"]}, \"locations\": {\"门卡\": \"后备箱\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "餐边柜。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-042",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n目前黑帽子在什么地方？",
+          "required": [
+            "长椅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-043",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"黑帽子\", \"location_history\": {\"黑帽子\": [\"工作台\", \"长椅\"]}, \"locations\": {\"黑帽子\": \"长椅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "工作台。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-044",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n目前资料夹在什么地方？",
+          "required": [
+            "门厅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-045",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"资料夹\", \"location_history\": {\"资料夹\": [\"后备箱\", \"门厅\"]}, \"locations\": {\"资料夹\": \"门厅\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "后备箱。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-046",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n目前手电筒在什么地方？",
+          "required": [
+            "衣帽间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-047",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"location_focus\": \"手电筒\", \"location_history\": {\"手电筒\": [\"长椅\", \"衣帽间\"]}, \"locations\": {\"手电筒\": \"衣帽间\"}}\n[QUESTION]\n要是也没找到，最开始应该去哪里找？",
+          "required": [
+            "长椅。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-048",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "唐舟签到，许岚发资料，周棠拍照。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-049",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "许岚发资料，周棠拍照，闻溪整理书架。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-050",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "周棠拍照，闻溪整理书架，宋遥检查门窗。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-051",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "闻溪整理书架，宋遥检查门窗，秦川记录时间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-052",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "宋遥检查门窗，秦川记录时间，唐舟签到。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-053",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "秦川记录时间，唐舟签到，许岚发资料。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-054",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "唐舟签到，许岚发资料，周棠拍照。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-055",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "许岚发资料，周棠拍照，闻溪整理书架。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-056",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "周棠拍照，闻溪整理书架，宋遥检查门窗。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-057",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "闻溪整理书架，宋遥检查门窗，秦川记录时间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-058",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "宋遥检查门窗，秦川记录时间，唐舟签到。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-059",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "秦川记录时间，唐舟签到，许岚发资料。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-060",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "唐舟签到，许岚发资料，周棠拍照。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-061",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "许岚发资料，周棠拍照，闻溪整理书架。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-062",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "周棠拍照，闻溪整理书架，宋遥检查门窗。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-063",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "闻溪整理书架，宋遥检查门窗，秦川记录时间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-064",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "宋遥检查门窗，秦川记录时间，唐舟签到。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-065",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "秦川记录时间，唐舟签到，许岚发资料。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-066",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"2斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "2斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-067",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"3斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "3斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-068",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"4斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "4斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-069",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"5斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "5斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-070",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"6斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "6斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-071",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"7斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "7斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-072",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"8斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "8斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-073",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"9斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "9斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-074",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"10斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "10斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-075",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"11斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "11斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-076",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"12斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "12斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-077",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"13斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "13斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-078",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"14斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "14斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-079",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"15斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "15斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-080",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"16斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "16斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-081",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"17斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "17斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-082",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"18斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "18斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-083",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"19斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "19斤绿伞。"
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Explicit state-to-language heldout suite."
+}
