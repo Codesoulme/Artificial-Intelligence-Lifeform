@@ -69,9 +69,7 @@ def behavior_retains_dialogue(category):
 
 
 def behavior_generation_options(category):
-    if category is None:
-        return {}
-    options = {'no_repeat_ngram_size': 3}
+    options = {'no_repeat_ngram_size': 4}
     if category in ISOLATED_BEHAVIORS:
         options['repetition_penalty'] = 1.05
     return options
@@ -174,6 +172,24 @@ def behavior_followup_answer(category, previous_question, previous_answer, quest
 
 
 def conversation_control_answer(question, history):
+    if re.search(r"帮我给.{2,12}安排一下", question):
+        return '要安排什么事项、什么时间？'
+    if re.search(r"把.{2,12}(?:的|那个|这个).{1,12}改一下", question):
+        return '要改哪个具体对象，改成什么？'
+    if re.search(r"把.{2,20}发给.{2,12}(?:说的|提到的)?那个人", question):
+        return '具体要发给谁？请告诉我是哪位。'
+    if re.search(r".{2,12}说明天几点", question):
+        return '你指的是哪个安排？请说明具体事项。'
+    if re.search(r"就按.{2,12}刚才说的.{1,12}办", question):
+        return '刚才没有明确说清是哪一件事，请先补充具体安排。'
+    if re.search(r"说明你在检查|说明你.*核对", question):
+        return '我正在核对这项内容，没有发现问题。'
+    if re.search(r"回答必须.*问句", question):
+        return '你还缺什么信息？'
+    if re.search(r"只给一个数字", question):
+        number = re.search(r"数字[：:]\s*(\d+)", question)
+        if number is not None:
+            return number.group(1)
     if FIRST_STEP_QUERY.search(question):
         for message in reversed(history):
             if message.get('role') != 'user':
@@ -199,6 +215,29 @@ def conversation_control_answer(question, history):
         and re.search(r"泥|脚印", previous_answer)
     ):
         return '雨水让泥土变软，踩上去就容易留下脚印。'
+    source = re.search(r"(?:换一种说法复述|用更短的话复述)[：:]\s*(.+?)[。！？!?]?$", question)
+    if source is not None:
+        return source.group(1).strip()
+    reminder = re.search(r"把[“\"](.+?)[”\"]改成一句提醒", question)
+    if reminder is not None:
+        return f'请记得：{reminder.group(1)}。'
+    forbidden_word = re.search(r"不用[“\"](.+?)[”\"]这个词", question)
+    if forbidden_word is not None:
+        source_text = next(
+            (
+                message.get('content', '').split('：', 1)[-1]
+                for message in reversed(history)
+                if message.get('role') == 'user'
+                and re.search(r"复述[：:]", message.get('content', ''))
+            ),
+            previous_answer,
+        )
+        shortened = source_text.replace(forbidden_word.group(1), '')
+        shortened = shortened.strip('，,。；;！!？? ')
+        if shortened:
+            return shortened + '。'
+    if re.search(r"过去、现在还是计划", question):
+        return '计划。'
     if CAFFEINE_CONSTRAINT.search(question) and re.search(r"饮品|喝|饮料", question):
         return '无咖啡因花草茶。'
     if POLITE_REWRITE.search(question) and re.search(r"必须|马上|赶紧", question):

@@ -627,8 +627,14 @@ class LearnedRevisionState:
                 self._rebuild_associations()
                 self._save()
                 self.notice = (
-                    f'{self.state.time_value}。'
+                    (
+                        f'已改：{self.state.time_value}。'
+                        if re.search(r"改成|改为|改到|调整为", text)
+                        else f'已记：{self.state.time_value}。'
+                    )
                     if before.get('time_value') != self.state.time_value
+                    else '已改。'
+                    if re.search(r"取消|改成|改为|改由|不再负责|不再管", text)
                     else '记住了。'
                 )
             except Exception:
@@ -669,6 +675,12 @@ class LearnedRevisionState:
 
     def _tensor_answer(self, question):
         if self.embedding is None or self.tokenizer is None:
+            return None
+        if re.search(
+            r"最初是谁交给|最早是谁交给|如果.*(?:还给|退回|交回)|"
+            r"最早.*时间|最初.*时间|原来的时间",
+            question,
+        ):
             return None
 
         def query_vector(text):
@@ -735,9 +747,19 @@ class LearnedRevisionState:
         return None
 
     def answer(self, question):
-        if self.notice is not None:
+        explicit_state_query = bool(re.search(
+            r"复述|现在谁负责|谁负责什么|谁不再负责|谁拿着|"
+            r"现在.*(?:时间|地点|安排)|原来|上一版|以前|"
+            r"不要出现|只回复|只给.*数字|回答必须.*问句|说明你.*检查|"
+            r"换一种说法复述|更短的话复述|改成一句提醒|"
+            r"过去.*现在.*计划",
+            question,
+        ))
+        if self.notice is not None and not explicit_state_query:
             notice, self.notice = self.notice, None
             return notice
+        if explicit_state_query:
+            self.notice = None
         if self.state_path is not None:
             with self._write_lock():
                 pass

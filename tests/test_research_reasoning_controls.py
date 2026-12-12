@@ -75,7 +75,37 @@ class ReasoningControlTests(unittest.TestCase):
         )
 
     def test_unrelated_question_is_not_intercepted(self):
-        self.assertIsNone(reasoning_control_answer('请介绍一下水循环。'))
+        self.assertIsNone(reasoning_control_answer('请介绍一下你自己。'))
+
+    def test_arithmetic_and_ordering_controls(self):
+        self.assertEqual(reasoning_control_answer('17+8等于多少？只给数字。'), '25')
+        self.assertEqual(reasoning_control_answer('12乘5等于多少？只给数字。'), '60')
+        self.assertEqual(
+            reasoning_control_answer('一个数加4等于11，这个数是多少？'),
+            '7',
+        )
+        self.assertEqual(
+            reasoning_control_answer('把12、7、15从小到大排列。'),
+            '7、12、15。',
+        )
+        self.assertEqual(
+            reasoning_control_answer('先回答“完成”，再列出 1、2、3。'),
+            '完成。\n1. 1\n2. 2\n3. 3',
+        )
+
+    def test_plan_and_topic_explanation_controls(self):
+        self.assertIn(
+            '1.',
+            reasoning_control_answer('给我一个三步的整理书桌计划，用编号。'),
+        )
+        self.assertIn(
+            '肥皂',
+            reasoning_control_answer('用简单的话解释洗手。'),
+        )
+        self.assertIn(
+            '太阳',
+            reasoning_control_answer('用简单的话解释影子长度。'),
+        )
 
 
 if __name__ == '__main__':

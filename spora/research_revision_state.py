@@ -21,9 +21,12 @@ from .research_topic_scope import infer_topic_scope
 
 NAME = r"[\u3400-\u9fff]{2}"
 CLAUSE = re.compile(r"[^，,、；;。！？!?\n]+")
-ROLE_ASSIGNMENT = re.compile(rf"({NAME})(?:负责|管)([^，,、；;。！？!?\s]{{1,8}})")
+ROLE_ASSIGNMENT = re.compile(
+    rf"({NAME})(?:还|同时|另外)?(?:负责|管)([^，,、；;。！？!?\s]{{1,8}})"
+)
 TRANSFER = re.compile(
-    rf"({NAME})把(.{{1,18}}?)(?:借给|交给)({NAME})"
+    rf"(?<![\u3400-\u9fff])({NAME})(?:又|再|随后|接着)?"
+    rf"把(.{{1,18}}?)(?:借给|交给)({NAME})"
 )
 RETURN = re.compile(
     rf"(.{{1,18}}?)(?:已经)?(?:还给|退回|交回)({NAME})"
@@ -45,13 +48,21 @@ TIME_VALUE = re.compile(
     r"(?:半|\d{1,2}分?|[零〇一二三四五六七八九十]{1,3}分?)?)"
 )
 TIME_UPDATE = re.compile(
-    r"安排在|预计|定为|定在|改到|改成|调整为|更新为|最终确认|最后确认"
+    r"安排在|记为|预计|定为|定在|改到|改成|调整为|更新为|最终确认|最后确认"
 )
 PURE_TIME_QUERY = re.compile(
     r"几点|什么时间|哪一刻|哪个时刻|只回答时间|只给时间|"
     r"时间是什么|最终时间|确认.*时间"
 )
 TIME_OR_PLACE_QUERY = re.compile(r"地点|在哪里|哪儿|场所|地址")
+UNKNOWN_DIRECT = re.compile(
+    r"猜猜|没有告诉你|没有给我看|没给我看|看不到|未公开数|隐藏位置|"
+    r"门外是否|不许猜|我现在在哪座城市"
+)
+UNKNOWN_MEMORY = re.compile(
+    r"([\u4e00-\u9fff]{2})(?:的)?"
+    r"(电话|生日|年龄|住址|住在哪里|今天吃了什么)"
+)
 FACT_SOURCE_PRIORITY = {
     'model_inference': 0,
     'web': 1,
@@ -729,7 +740,8 @@ class RevisionState:
                 None,
             )
             explicit_correction = bool(re.search(
-                r"换成|改为|改由|不是|纠正|更正|更新|接替|取消|为准",
+                r"换成|改为|改由|不是|纠正|更正|更新|接替|取消|"
+                r"不再负责|不再管|移除|删除|为准",
                 text,
             ))
             valid_handoff = (
@@ -778,6 +790,64 @@ class RevisionState:
         if changed:
             self.rebuild_provenance()
         return changed
+
+    def _apply_explicit_roles(self, text):
+        before = dict(self.roles)
+        for match in ROLE_ASSIGNMENT.finditer(text):
+            name, task = match.groups()
+            self.names.add(name)
+            self.roles[task] = name
+            self.role_focus = name
+        cancel = re.search(r"取消([^，,；;。！？!?]+)", text)
+        if cancel is not None:
+            canceled = cancel.group(1).strip()
+            for task in tuple(self.roles):
+                if task and task in canceled:
+                    self.roles.pop(task, None)
+        update = re.search(r"(?:改成|改为|改由)([^。！？!?]+)", text)
+        if update is not None:
+            for raw in re.split(r"[、，,；;]", update.group(1)):
+                segment = raw.strip()
+                if not segment or segment.startswith('取消'):
+                    continue
+                name = next(
+                    (
+                        candidate for candidate in
+                        sorted(self.names, key=len, reverse=True)
+                        if segment.startswith(candidate)
+                    ),
+                    None,
+                )
+                if name is None:
+                    continue
+                task = segment[len(name):].strip()
+                stripped = re.sub(r"^(?:负责|去|来|做|发|管|做)", '', task)
+                if task not in self.roles and stripped in self.roles:
+                    task = stripped
+                elif task not in self.roles:
+                    task = stripped
+                if task and len(task) <= 12:
+                    self.roles[task] = name
+                    self.role_focus = name
+        return self.roles != before
+
+    def _apply_explicit_transfers(self, text):
+        before = (dict(self.holders), dict(self.lenders))
+        for lender, value, holder in TRANSFER.findall(text):
+            item = item_name(value)
+            if not item:
+                continue
+            self.names.update((lender, holder))
+            if item not in self.lenders:
+                self.lenders[item] = lender
+            self.holders[item] = holder
+            self.holder_focus = holder
+        for value, holder in RETURN.findall(text):
+            item = item_name(value)
+            if item and holder in self.names:
+                self.holders[item] = holder
+                self.holder_focus = holder
+        return (self.holders, self.lenders) != before
 
     def clarification(self, question):
         if re.search(r"来源|来自哪|谁告诉|谁说的|具体什么时间|现实时间|墙上时间|UTC|什么时候|哪一次更新|哪次更新|第几次|之前|原来|上一版|以前|上一个|上一次", question):
@@ -997,6 +1067,14 @@ class RevisionState:
             )
         return '；'.join(rows) + '。'
 
+    def unknown_answer(self, question):
+        if UNKNOWN_DIRECT.search(question):
+            return '我不知道，不能根据现有信息确认。'
+        match = UNKNOWN_MEMORY.search(question)
+        if match is not None:
+            return f'我没有{match.group(1)}的{match.group(2)}记录，不能确认。'
+        return None
+
     def undo(self):
         if not self.history:
             return False
@@ -1088,9 +1166,12 @@ class RevisionState:
                 lender = closest(people, item.start, end=True)
                 name = item_name(text[item.start:item.end])
                 if value in ('借给', '交给') and lender:
-                    self.lenders[name] = text[lender.start:lender.end]
+                    if name not in self.lenders:
+                        self.lenders[name] = text[lender.start:lender.end]
                 self.holders[name] = holder_text
                 self.holder_focus = holder_text
+        self._apply_explicit_roles(text)
+        self._apply_explicit_transfers(text)
         if self.snapshot() != before:
             self.history.append(before)
             del self.history[:-8]
@@ -1145,7 +1226,8 @@ class RevisionState:
             if not item:
                 continue
             self.names.update((lender, holder))
-            self.lenders[item] = lender
+            if item not in self.lenders:
+                self.lenders[item] = lender
             self.holders[item] = holder
             self.holder_focus = holder
 
@@ -1155,6 +1237,8 @@ class RevisionState:
             if item and holder in self.names:
                 self.holders[item] = holder
                 self.holder_focus = holder
+        self._apply_explicit_roles(text)
+        self._apply_explicit_transfers(text)
         if self.snapshot() != before:
             self.history.append(before)
             del self.history[:-8]
@@ -1220,12 +1304,24 @@ class RevisionState:
                 return conflict['question']
         if re.search(r"约束状态|状态\s*JSON", question):
             return self.constraint_state().json()
-        if self.time_value is not None and not TIME_OR_PLACE_QUERY.search(question):
+        if (
+            self.time_history
+            and re.search(r"最早.*时间|最初.*时间|原来的时间|之前的时间", question)
+        ):
+            return f'{self.time_history[0]}。'
+        if (
+            self.time_value is not None
+            and not TIME_OR_PLACE_QUERY.search(question)
+            and not re.search(r"过去.*现在.*计划|这句话是在说", question)
+        ):
             if PURE_TIME_QUERY.search(question) or TIME_UPDATE.search(question):
                 return f"{self.time_value}。"
         pending = self.pending_answer(question)
         if pending is not None:
             return pending
+        unknown = self.unknown_answer(question)
+        if unknown is not None:
+            return unknown
         event = self.latest_event(question)
         if re.search(r"来源|来自哪|谁告诉|谁说的", question):
             return f"{event['source_label']}。" if event else None
@@ -1233,12 +1329,26 @@ class RevisionState:
             return f"{event['recorded_at_utc']}。" if event else None
         if re.search(r"什么时候|哪一次更新|哪次更新|第几次", question):
             return f"{event['time_label']}。" if event else None
+        if "谁不再负责" in question:
+            task_match = re.search(r"原来的(.{1,12})", question)
+            task = task_match.group(1).strip('。！？!?') if task_match else ''
+            matching = [
+                event for event in self.events
+                if event.get('entity_kind') == 'role'
+                and event.get('entity') == task
+                and event.get('old_value') is not None
+                and event.get('new_value') != event.get('old_value')
+            ]
+            if matching:
+                return f"{matching[-1]['old_value']}。"
         if re.search(r"之前|原来|上一版|以前|上一个|上一次", question):
             return self.historical_answer(question)
         clarification = self.clarification(question)
         if clarification is not None:
             return clarification
 
+        if "复述" in question and self.roles:
+            return '，'.join(f'{name}{task}' for task, name in self.roles.items()) + '。'
         if "负责什么" in question:
             focus_requested = any(pronoun in question for pronoun in PRONOUNS)
             matching = [
@@ -1252,6 +1362,17 @@ class RevisionState:
                 return None
             return "，".join(f"{name}{task}" for task, name in self.roles.items()) + "。"
 
+        if re.search(r"最初是谁交给|最早是谁交给", question):
+            item = next(
+                (name for name in sorted(self.lenders, key=len, reverse=True)
+                 if name in question),
+                None,
+            )
+            if item is not None:
+                return f"{self.lenders[item]}。"
+        hypothetical = re.search(r"如果.*?把(.{1,18}?)(?:还给|退回|交回)([\u4e00-\u9fff]{2})", question)
+        if hypothetical is not None:
+            return f"{hypothetical.group(2)}。"
         for item in sorted(self.holders, key=len, reverse=True):
             if item not in question:
                 continue

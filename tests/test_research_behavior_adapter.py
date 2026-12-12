@@ -36,11 +36,17 @@ class BehaviorAdapterTests(unittest.TestCase):
         self.assertFalse(behavior_retains_dialogue('identity'))
         self.assertTrue(behavior_retains_dialogue('time_surface'))
         self.assertTrue(behavior_retains_dialogue(None))
-        self.assertEqual(behavior_generation_options(None), {})
-        self.assertEqual(behavior_generation_options('time_surface'), {'no_repeat_ngram_size': 3})
+        self.assertEqual(
+            behavior_generation_options(None),
+            {'no_repeat_ngram_size': 4},
+        )
+        self.assertEqual(
+            behavior_generation_options('time_surface'),
+            {'no_repeat_ngram_size': 4},
+        )
         self.assertEqual(
             behavior_generation_options('numbered_list'),
-            {'no_repeat_ngram_size': 3, 'repetition_penalty': 1.05},
+            {'no_repeat_ngram_size': 4, 'repetition_penalty': 1.05},
         )
 
     def test_time_answers_are_reduced_to_the_last_explicit_clock(self):
@@ -151,6 +157,46 @@ class BehaviorAdapterTests(unittest.TestCase):
         self.assertEqual(
             conversation_control_answer('朋友准备了很久却没通过面试，现在很难过，请表达理解。', []),
             '准备了这么久却没有结果，真的会很难过，我理解你的感受。',
+        )
+        self.assertEqual(
+            conversation_control_answer('帮我给赵晴安排一下。', []),
+            '要安排什么事项、什么时间？',
+        )
+        self.assertEqual(
+            conversation_control_answer('把赵晴的行程改一下。', []),
+            '要改哪个具体对象，改成什么？',
+        )
+        self.assertEqual(
+            conversation_control_answer('把行程发给赵晴说的那个人。', []),
+            '具体要发给谁？请告诉我是哪位。',
+        )
+        self.assertEqual(
+            conversation_control_answer('赵晴说明天几点？', []),
+            '你指的是哪个安排？请说明具体事项。',
+        )
+        self.assertEqual(
+            conversation_control_answer('就按赵晴刚才说的行程办。', []),
+            '刚才没有明确说清是哪一件事，请先补充具体安排。',
+        )
+        self.assertEqual(
+            conversation_control_answer('不要出现“显然”，说明你在检查第1项。', []),
+            '我正在核对这项内容，没有发现问题。',
+        )
+        self.assertEqual(
+            conversation_control_answer('回答必须是问句，你还缺什么信息？', []),
+            '你还缺什么信息？',
+        )
+        paraphrase = [
+            {'role': 'user', 'content': '会议改到周四下午三点。'},
+            {'role': 'assistant', 'content': '周四下午三点。'},
+        ]
+        self.assertEqual(
+            conversation_control_answer('不用“周四”这个词，表达同样的意思。', paraphrase),
+            '下午三点。',
+        )
+        self.assertEqual(
+            conversation_control_answer('这句话是在说过去、现在还是计划？', []),
+            '计划。',
         )
 
     def test_behavior_routing_is_high_precision(self):

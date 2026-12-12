@@ -461,8 +461,10 @@ class VersionChat:
                 )
                 history = behavior_generation_history(behavior, self.history)
                 generation_options = behavior_generation_options(behavior)
-                followup_answer = None
-                if previous_behavior is not None:
+                followup_answer = conversation_control_answer(question, self.history)
+                if followup_answer is None:
+                    followup_answer = reasoning_control_answer(question)
+                if followup_answer is None and previous_behavior is not None:
                     followup_answer = behavior_followup_answer(
                         previous_behavior[0],
                         previous_behavior[1],
@@ -471,10 +473,6 @@ class VersionChat:
                     )
                 if followup_answer is not None:
                     behavior = None
-                if behavior is None and followup_answer is None:
-                    followup_answer = conversation_control_answer(question, self.history)
-                if behavior is None and followup_answer is None:
-                    followup_answer = reasoning_control_answer(question)
                 if followup_answer is not None:
                     output = {'answer': followup_answer}
                 else:

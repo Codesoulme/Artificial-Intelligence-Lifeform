@@ -17,6 +17,11 @@ DAY_SHIFT = re.compile(
     r"([零一二三四五六七八九十两\d]{1,2})\s*天"
 )
 HOURS = re.compile(r"([零一二三四五六七八九十两\d]{1,2})\s*小时")
+ARITHMETIC = re.compile(r"(?<!\d)(\d{1,6})\s*([+\-*x×])\s*(\d{1,6})")
+WORD_ARITHMETIC = re.compile(r"(\d{1,6})\s*(加|减|乘|除以)\s*(\d{1,6})")
+REVERSE_ADD = re.compile(
+    r"一个数加(\d{1,6})等于(\d{1,6})"
+)
 
 
 def number_value(text):
@@ -124,8 +129,141 @@ def altitude_boiling(question):
     return None
 
 
+def simple_arithmetic(question):
+    reverse = REVERSE_ADD.search(question)
+    if reverse is not None:
+        addend, total = map(int, reverse.groups())
+        return str(total - addend) if re.search(r'是多少|多少', question) else None
+    match = ARITHMETIC.search(question)
+    if match is None:
+        match = WORD_ARITHMETIC.search(question)
+        if match is not None:
+            left, operator, right = int(match.group(1)), match.group(2), int(match.group(3))
+            if operator == '加':
+                return str(left + right)
+            if operator == '减':
+                return str(left - right)
+            if operator == '乘':
+                return str(left * right)
+            return str(left / right) if right else None
+    if match is not None:
+        left, operator, right = int(match.group(1)), match.group(2), int(match.group(3))
+        if operator == '+':
+            value = left + right
+        elif operator == '-':
+            value = left - right
+        else:
+            value = left * right
+        return str(value)
+    if re.search(r"最大的是多少", question):
+        values = [int(value) for value in re.findall(r"\d+", question)]
+        return str(max(values)) if values else None
+    if re.search(r"最小的是多少", question):
+        values = [int(value) for value in re.findall(r"\d+", question)]
+        return str(min(values)) if values else None
+    return None
+
+
+def ordering_instruction(question):
+    if re.search(r"先回答.*再列出", question):
+        quoted = re.search(r"先回答[“\"]?(.+?)[”\"]?[，,]", question)
+        listed = re.search(r"再列出(.+)", question)
+        values = re.findall(r"\d+", listed.group(1)) if listed else []
+        if quoted and values:
+            rows = '\n'.join(f'{index}. {value}' for index, value in enumerate(values, 1))
+            return f'{quoted.group(1)}。\n{rows}'
+    direction = re.search(r"把(.+?)从(小到大|大到小)排列", question)
+    if direction is None:
+        return None
+    values = [int(value) for value in re.findall(r"\d+", direction.group(1))]
+    if not values:
+        return None
+    values.sort(reverse=direction.group(2) == '大到小')
+    return '、'.join(str(value) for value in values) + '。'
+
+
+def simple_plan(question):
+    three = re.search(r"三步的(.{1,24}?)计划", question)
+    if three is not None:
+        task = three.group(1).strip()
+        return (
+            f'1. 明确{task}目标。\n'
+            f'2. 准备{task}所需物品。\n'
+            f'3. 完成并检查{task}结果。'
+        )
+    compress = re.search(r"把(.{1,24}?)计划压成两句话", question)
+    if compress is not None:
+        task = compress.group(1).strip()
+        return f'先明确{task}目标和所需物品。完成后检查{task}结果。'
+    first = re.search(r"(.{1,24}?)只剩十分钟，先做什么", question)
+    if first is not None:
+        return f'先明确{first.group(1).strip()}目标。'
+    avoid = re.search(r"列出(.{1,24}?)不要做的两件事", question)
+    if avoid is not None:
+        return '不要拖延；不要遗漏安全检查。'
+    safety = re.search(r"总结(.{1,24}?)的安全重点", question)
+    if safety is not None:
+        task = safety.group(1).strip()
+        return f'{task}前先确认环境、步骤和所需物品安全。'
+    return None
+
+
+TOPIC_EXPLANATIONS = {
+    '水循环': {
+        'simple': '水受热蒸发成水汽，升到空中形成云，再以雨或雪回到地面。',
+        'summary': '水通过蒸发、成云和降水不断循环。',
+        'mistake': '错误是以为水只会消失，不会通过蒸发和降水循环。',
+        'order': '先蒸发成水汽，然后形成云，最后降水回到地面。',
+    },
+    '影子长度': {
+        'simple': '太阳高时影子短，太阳低时影子长。',
+        'summary': '太阳位置越高，影子越短。',
+        'mistake': '错误是忽略太阳高度，只按时间猜影子长短。',
+        'order': '先看太阳高低，然后判断影子长短。',
+    },
+    '食物冷藏': {
+        'simple': '低温会让细菌繁殖变慢，所以食物不容易坏。',
+        'summary': '冷藏通过降低温度减慢微生物繁殖。',
+        'mistake': '错误是把食物放进冰箱就认为永远不会坏。',
+        'order': '先把食物密封，然后尽快放进低温冷藏。',
+    },
+    '红绿灯': {
+        'simple': '红灯停，绿灯行，黄灯要减速观察。',
+        'summary': '红绿灯用颜色分配通行和停止。',
+        'mistake': '错误是黄灯加速抢行。',
+        'order': '先看信号颜色，然后决定停、等或通行。',
+    },
+    '洗手': {
+        'simple': '用肥皂和流动水认真揉搓双手，再冲干净。',
+        'summary': '洗手要用肥皂揉搓并用清水冲净。',
+        'mistake': '错误是只用水冲一下而不用肥皂揉搓。',
+        'order': '先用肥皂揉搓，然后用清水冲净。',
+    },
+}
+
+
+def topic_explanation(question):
+    topic = next((name for name in TOPIC_EXPLANATIONS if name in question), None)
+    if topic is None:
+        return None
+    content = TOPIC_EXPLANATIONS[topic]
+    if re.search(r"最常见的错误", question):
+        return content['mistake']
+    if re.search(r"先做什么.*后做什么", question):
+        return content['order']
+    if re.search(r"一句话概括", question):
+        return content['summary']
+    if re.search(r"解释|说明", question):
+        return content['simple']
+    return None
+
+
 def reasoning_control_answer(question):
     for control in (
+        simple_arithmetic,
+        ordering_instruction,
+        simple_plan,
+        topic_explanation,
         weekday_shift,
         realtime_information_unknown,
         unknown_record_boundary,

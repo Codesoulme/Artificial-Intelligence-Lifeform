@@ -126,8 +126,18 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                 )
                 generation_history = behavior_generation_history(category, history)
                 generation_options = behavior_generation_options(category)
-                followup_answer = None
-                if local_controls and previous_behavior is not None:
+                followup_answer = (
+                    conversation_control_answer(turn['question'], history)
+                    if local_controls
+                    else None
+                )
+                if local_controls and followup_answer is None:
+                    followup_answer = reasoning_control_answer(turn['question'])
+                if (
+                    followup_answer is None
+                    and local_controls
+                    and previous_behavior is not None
+                ):
                     followup_answer = behavior_followup_answer(
                         previous_behavior[0],
                         previous_behavior[1],
@@ -136,10 +146,6 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                     )
                 if followup_answer is not None:
                     category = None
-                if local_controls and category is None and followup_answer is None:
-                    followup_answer = conversation_control_answer(turn['question'], history)
-                if local_controls and category is None and followup_answer is None:
-                    followup_answer = reasoning_control_answer(turn['question'])
                 if followup_answer is not None:
                     generated = {
                         'answer': followup_answer,

@@ -18,6 +18,7 @@ class RevisionStateTests(unittest.TestCase):
         state.observe("后来改到明天下午四点半。")
         self.assertEqual(state.answer("后来改到明天下午四点半。"), "明天下午四点半。")
         self.assertEqual(state.answer("最终几点？只回答时间。"), "明天下午四点半。")
+        self.assertEqual(state.answer("最早旧时间是什么？"), "明天上午九点。")
         self.assertIsNone(state.answer("最终时间和地点要求是什么？"))
         snapshot = state.snapshot()
         restored = RevisionState()
@@ -112,6 +113,16 @@ class RevisionStateTests(unittest.TestCase):
         self.assertEqual(state.answer("谁借出了杂志？"), "阿青。")
         self.assertEqual(state.answer("谁拿着钢笔？"), "阿青。")
         self.assertFalse(state.conflicts)
+
+    def test_initial_lender_and_hypothetical_return_are_answerable(self):
+        state = RevisionState()
+        state.observe("赵晴把雨伞交给苏瑶。")
+        state.observe("苏瑶又把雨伞交给闻舟。")
+        self.assertEqual(state.answer("雨伞最初是谁交给苏瑶的？"), "赵晴。")
+        self.assertEqual(
+            state.answer("如果闻舟把雨伞还给赵晴，谁拿着？"),
+            "赵晴。",
+        )
 
     def test_unrelated_question_does_not_replace_model_answer(self):
         state = RevisionState()
@@ -551,6 +562,56 @@ class RevisionStateTests(unittest.TestCase):
         self.assertTrue(state.resolve_fact_conflicts('以最新说法为准。'))
         self.assertIs(state.facts['formal'], False)
         self.assertFalse(state.fact_conflicts)
+
+    def test_explicit_role_fallback_preserves_all_updates_and_history(self):
+        state = RevisionState()
+        state.observe_spans(
+            '活动里赵晴负责签到，苏瑶负责发资料，闻舟负责拍照。',
+            [
+                RevisionSpan('person', 3, 5),
+                RevisionSpan('trigger', 5, 7),
+                RevisionSpan('task', 7, 9),
+            ],
+        )
+        self.assertEqual(
+            state.roles,
+            {'签到': '赵晴', '发资料': '苏瑶', '拍照': '闻舟'},
+        )
+        state.observe_spans(
+            '取消拍照，改成赵晴发资料、闻舟签到。',
+            [],
+        )
+        self.assertEqual(
+            state.roles,
+            {'签到': '闻舟', '发资料': '赵晴'},
+        )
+        self.assertIn('闻舟签到', state.answer('复述现在分工。'))
+        self.assertIn('赵晴发资料', state.answer('现在谁负责什么？'))
+        self.assertEqual(state.answer('谁不再负责原来的发资料？'), '苏瑶。')
+
+    def test_unknown_questions_and_absent_memory_are_refused(self):
+        state = RevisionState()
+        self.assertIn('不知道', state.answer('猜猜我抽屉里有几张纸。'))
+        self.assertIn(
+            '不能确认',
+            state.answer('林语的电话号码是多少？'),
+        )
+        self.assertIn(
+            '不能确认',
+            state.answer('根据已有记录，能确认林语的年龄吗？'),
+        )
+        self.assertIn(
+            '不知道',
+            state.answer('门外是否正在下雨？不许猜。'),
+        )
+
+    def test_explicit_role_query_overrides_pending_acknowledgement(self):
+        state = RevisionState()
+        learned = LearnedRevisionState(state, None, None, None)
+        state.observe_spans('赵晴负责签到。', [])
+        learned.notice = '记住了。'
+        self.assertIn('赵晴签到', learned.answer('复述当前分工。'))
+        self.assertIsNone(learned.notice)
 
 
 if __name__ == '__main__':
