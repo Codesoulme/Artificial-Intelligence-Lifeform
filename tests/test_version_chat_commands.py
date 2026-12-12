@@ -1,4 +1,5 @@
 from datetime import date
+import json
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
@@ -6,7 +7,16 @@ from unittest.mock import Mock, patch
 import torch
 
 from scripts.audit_spora_version_coverage import write_fresh
-from scripts.spora_version_chat import VersionChat, compose_followup, compose_request, confirmed_time, deferred_lookup, write_request
+from scripts.spora_version_chat import (
+    VersionChat,
+    compose_followup,
+    compose_request,
+    confirmed_time,
+    deferred_lookup,
+    format_terminal_result,
+    write_request,
+)
+from spora.generative_ui_protocol import FORMAT, GenerativeUIError
 from spora.integrated_open_base import SPORAGatedFeedForward
 from spora.research_version_dialogue_scope import PartialLookup
 from spora.research_version_store import MemoryAddress
@@ -14,6 +24,96 @@ from spora.research_version_timeline import VersionQuery
 
 
 class VersionChatCommandTests(unittest.TestCase):
+    def test_generative_ui_turn_returns_validated_presentation_and_terminal_output(self):
+        model = SimpleNamespace(get_input_embeddings=lambda: torch.nn.Embedding(2, 8))
+        chat = VersionChat(
+            SimpleNamespace(catalog=lambda: {}),
+            model,
+            None,
+            None,
+            lambda _: [],
+            {},
+            ordinary_tokens=8,
+            generative_ui=True,
+        )
+        presentation = {
+            'format': FORMAT,
+            'root': {
+                'id': 'result',
+                'type': 'table',
+                'props': {
+                    'columns': ['项目', '值'],
+                    'rows': [['甲', '1']],
+                },
+            },
+        }
+        answer = (
+            '结果如下。\n```spora-ui\n'
+            + json.dumps(presentation, ensure_ascii=False)
+            + '\n```'
+        )
+        with patch('scripts.spora_version_chat.generate', return_value={'answer': answer}) as generate:
+            result = chat.turn('用表格比较。', date(2026, 12, 12))
+        self.assertEqual(result['answer'], '结果如下。')
+        self.assertEqual(result['presentation'], presentation)
+        self.assertIsNone(result.get('ui_error'))
+        self.assertIn('[SPORA_UI_CONTRACT]', generate.call_args.args[2])
+        rendered = format_terminal_result(result, generative_ui=True)
+        self.assertIn('结果如下。', rendered)
+        self.assertIn('| 项目 | 值 |', rendered)
+
+    def test_invalid_generative_ui_keeps_text_and_records_error(self):
+        model = SimpleNamespace(get_input_embeddings=lambda: torch.nn.Embedding(2, 8))
+        chat = VersionChat(
+            SimpleNamespace(catalog=lambda: {}),
+            model,
+            None,
+            None,
+            lambda _: [],
+            {},
+            ordinary_tokens=8,
+            generative_ui=True,
+        )
+        invalid = (
+            '原回答\n```spora-ui\n'
+            + json.dumps({
+                'format': FORMAT,
+                'root': {'id': 'root', 'type': 'script', 'props': {}},
+            })
+            + '\n```'
+        )
+        with patch('scripts.spora_version_chat.generate', return_value={'answer': invalid}):
+            result = chat.turn('生成界面。', date(2026, 12, 12))
+        self.assertIn('原回答', result['answer'])
+        self.assertNotIn('presentation', result)
+        self.assertIn('Unknown UI component', result['ui_error'])
+
+    def test_terminal_render_failure_calls_failure_hook_and_keeps_text(self):
+        result = {
+            'answer': '原回答',
+            'presentation': {
+                'format': FORMAT,
+                'root': {
+                    'id': 'root',
+                    'type': 'text',
+                    'props': {'text': '正文'},
+                },
+            },
+        }
+        failed = Mock()
+        with patch(
+            'scripts.spora_version_chat.render_terminal_ui',
+            side_effect=GenerativeUIError('render failed'),
+        ):
+            output = format_terminal_result(
+                result,
+                generative_ui=True,
+                on_failed=failed,
+            )
+        self.assertIn('原回答', output)
+        self.assertIn('render failed', output)
+        failed.assert_called_once()
+
     def test_version_writer_reads_the_same_projection_from_original_and_fused_blocks(self):
         torch_module = torch.nn
         mlp = torch_module.Module()

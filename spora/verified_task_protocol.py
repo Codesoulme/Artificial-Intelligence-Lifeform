@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 import json
 
+from .generative_ui_protocol import presentation_for_verified_task
 from .research_reasoning_controls import reasoning_control_result
 
 
@@ -32,9 +33,10 @@ class VerifiedTaskResult:
     verifier: str
     confidence: float
     evidence: tuple[str, ...] = ()
+    presentation: dict | None = None
 
     def as_dict(self):
-        return {
+        result = {
             'format': FORMAT,
             'task': self.task,
             'status': self.status,
@@ -43,6 +45,9 @@ class VerifiedTaskResult:
             'confidence': self.confidence,
             'evidence': list(self.evidence),
         }
+        if self.presentation is not None:
+            result['presentation'] = self.presentation
+        return result
 
 
 def execute_verified_task(question):
@@ -58,6 +63,7 @@ def execute_verified_task(question):
         if task == 'unknown'
         else 'verified'
     )
+    presentation = presentation_for_verified_task(task, status, result['answer'])
     return VerifiedTaskResult(
         task=task,
         status=status,
@@ -65,6 +71,11 @@ def execute_verified_task(question):
         verifier=f'rule:{control}',
         confidence=1.,
         evidence=(f'input:{question}',),
+        presentation=(
+            presentation.as_dict()
+            if presentation is not None
+            else None
+        ),
     )
 
 

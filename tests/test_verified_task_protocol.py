@@ -27,9 +27,23 @@ class VerifiedTaskProtocolTests(unittest.TestCase):
     def test_unknown_and_clarification_have_nonverified_status(self):
         unknown = execute_verified_task('现在的实时价格是多少？')
         self.assertEqual(unknown.status, 'unknown')
+        self.assertIsNone(unknown.presentation)
         clarification = execute_verified_task('帮我把那个改短一点。')
         self.assertEqual(clarification.status, 'clarification')
+        self.assertIsNone(clarification.presentation)
         self.assertIsNone(execute_verified_task('请介绍一下你自己。'))
+
+    def test_plan_result_carries_a_valid_presentation(self):
+        result = execute_verified_task('给我一个三步的搬家计划，用编号。')
+        self.assertEqual(result.task, 'planning')
+        self.assertEqual(
+            result.presentation['format'],
+            'spora-generative-ui-v1',
+        )
+        self.assertEqual(
+            result.presentation['root']['children'][1]['props']['items'],
+            ['明确搬家目标。', '准备搬家所需物品。', '完成并检查搬家结果。'],
+        )
 
     def test_tool_result_enters_hash_chained_ledger_and_restores(self):
         with TemporaryDirectory() as directory:

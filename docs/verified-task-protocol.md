@@ -13,7 +13,8 @@
 - `answer`：工具验证后的精确回答；
 - `verifier`：产生结果的规则或工具标识；
 - `confidence`：当前规则工具为 `1.0`，但不表示开放世界真实性；
-- `evidence`：输入或验证依据。
+- `evidence`：输入或验证依据；
+- `presentation`：可选，符合 `spora-generative-ui-v1` 的终端展示建议。
 
 `verified_task_context()` 会生成供表达模型读取的 JSON，其中明确要求保留 `verified_result.answer` 的精确值和事实，不得改变工具计算。
 
@@ -24,7 +25,8 @@
 3. 工具返回结构化 `VerifiedTaskResult`。
 4. 当前运行时直接使用结果回答；后续训练才让模型学习自然表达。
 5. 工具命中会向修订事件账本追加 `tool.verified_result`，保存问题摘要、任务、答案、验证器、证据和置信度。
-6. 没有匹配结果时，才进入普通语言生成。
+6. 计划、排序等结果可附带受限 `presentation`；它不改变精确 `answer`，也无法直接执行动作。
+7. 没有匹配结果时，才进入普通语言生成。
 
 ## 当前工具范围
 

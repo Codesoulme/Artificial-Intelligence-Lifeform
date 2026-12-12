@@ -29,6 +29,13 @@ from scripts.deepseek_spora_full_stream_loader import load_full_streamed
 from scripts.spora_rating_choice_commands import HELP as RATING_HELP, RatingChoiceCommands
 from scripts.deepseek_spora_ttt_read_adapter_pilot import generate
 from spora.awake_chat import awake_chat_lines
+from spora.generative_ui_protocol import (
+    GenerativeUIError,
+    extract_generative_ui,
+    parse_generative_ui,
+    ui_model_instructions,
+)
+from spora.generative_ui_terminal import render_terminal_ui, sanitize_terminal_text
 from spora.integrated_checkpoint import load_integrated_runtime
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_constraint_guard import guard_constraint_response
@@ -193,12 +200,33 @@ def ask_spoken_approval(address):
             'selected': [], 'reasons': ['unconfirmed_address']}
 
 
+def format_terminal_result(result, *, generative_ui=False, on_rendered=None,
+                           on_failed=None):
+    answer = str(result.get('answer', ''))
+    if not generative_ui or result.get('presentation') is None:
+        return answer
+    try:
+        spec = parse_generative_ui(result['presentation'])
+        rendered = render_terminal_ui(spec)
+    except (GenerativeUIError, OSError) as error:
+        if on_failed is not None and 'spec' in locals():
+            try:
+                on_failed(spec, result, error)
+            except (OSError, ValueError, sqlite3.Error):
+                pass
+        detail = sanitize_terminal_text(error)
+        return f'{answer}\n\n界面未通过验证：{detail}'.strip()
+    if on_rendered is not None:
+        on_rendered(spec, result)
+    return '\n\n'.join(part for part in (answer.strip(), rendered) if part)
+
+
 class VersionChat:
     def __init__(self, store, model, tokenizer, reader, propose, settings, *, ordinary_tokens, composer=None,
                  typed_lookup=False, awake=None, spoken=None, rating_choices=None,
                  typed_revision_state=False, revision_state=None,
                  behavior_blocks=None, behavior_delta=None, behavior_overrides=None,
-                 behavior_router=None):
+                 behavior_router=None, generative_ui=False):
         self.store, self.model, self.tokenizer, self.reader = store, model, tokenizer, reader
         self.propose, self.settings, self.ordinary_tokens = propose, settings, ordinary_tokens
         self.composer = composer
@@ -212,6 +240,7 @@ class VersionChat:
         self.behavior_delta = behavior_delta
         self.behavior_overrides = behavior_overrides or {}
         self.behavior_router = behavior_router
+        self.generative_ui = generative_ui
         self.behavior_followup = None
         self.behavior_embedding = model.get_input_embeddings().weight.detach()
         embedding = model.get_input_embeddings().weight.detach()
@@ -352,6 +381,11 @@ class VersionChat:
     def turn(self, question, today):
         if len(question) > 512:
             raise ValueError('每条消息最多 512 个字符。')
+        presentation = None
+        presentation_source = None
+        ui_instance_id = None
+        ui_generated_event_id = None
+        ui_error = None
         if self.revision_state is not None:
             self.revision_state.observe(question)
         if deferred_lookup(question):
@@ -472,6 +506,13 @@ class VersionChat:
                     and hasattr(self.revision_state, 'record_verified_task')
                 ):
                     self.revision_state.record_verified_task(question, verified)
+                if (
+                    self.generative_ui
+                    and verified is not None
+                    and verified.presentation is not None
+                ):
+                    presentation = verified.presentation
+                    presentation_source = 'verified_tool'
                 if followup_answer is None and previous_behavior is not None:
                     followup_answer = behavior_followup_answer(
                         previous_behavior[0],
@@ -484,13 +525,19 @@ class VersionChat:
                 if followup_answer is not None:
                     output = {'answer': followup_answer}
                 else:
+                    generation_question = question
+                    if self.generative_ui:
+                        generation_question = (
+                            f'{question}\n\n[SPORA_UI_CONTRACT]\n'
+                            f'{ui_model_instructions()}'
+                        )
                     active_delta = self.behavior_overrides.get(behavior, self.behavior_delta)
                     if behavior is not None and active_delta:
                         with using_behavior_residual(self.behavior_blocks, active_delta):
-                            output = generate(self.model, self.tokenizer, question, history=history,
+                            output = generate(self.model, self.tokenizer, generation_question, history=history,
                                               max_new_tokens=self.ordinary_tokens, **generation_options)
                     else:
-                        output = generate(self.model, self.tokenizer, question, history=history,
+                        output = generate(self.model, self.tokenizer, generation_question, history=history,
                                           max_new_tokens=self.ordinary_tokens, **generation_options)
                 answer = behavior_answer_for_question(behavior, question, output['answer'])
                 answer = self.guard_constraint_answer(answer)
@@ -531,6 +578,38 @@ class VersionChat:
                 answer = answer.rstrip('，,、 ')
                 if answer and answer[-1] not in '。！？.!?':
                     answer += '。'
+        if self.generative_ui and isinstance(answer, str):
+            ui_parts = extract_generative_ui(answer)
+            if ui_parts.spec is not None:
+                answer = ui_parts.text
+                presentation = ui_parts.spec.as_dict()
+                presentation_source = 'model_inference'
+            elif ui_parts.error is not None:
+                ui_error = ui_parts.error
+                if (
+                    self.revision_state is not None
+                    and hasattr(self.revision_state, 'record_ui_validation_failed')
+                ):
+                    self.revision_state.record_ui_validation_failed(
+                        question,
+                        ui_error,
+                        answer,
+                    )
+        if presentation is not None:
+            spec = parse_generative_ui(presentation)
+            ui_instance_id = ui_instance_id or uuid4().hex
+            if (
+                self.revision_state is not None
+                and hasattr(self.revision_state, 'record_ui_generated')
+            ):
+                generated_event = self.revision_state.record_ui_generated(
+                    question,
+                    spec,
+                    source=presentation_source or 'model_inference',
+                    ui_instance_id=ui_instance_id,
+                )
+                ui_instance_id = generated_event['payload']['ui_instance_id']
+                ui_generated_event_id = generated_event['event_id']
         self.scope = advance_scope(self.scope, targets, selected)
         self.pending = pending_after_lookup(catalog, targets, selected, reasons)
         self.pending_pair = pending_pair_after_lookup(catalog, targets, reasons, today)
@@ -543,7 +622,15 @@ class VersionChat:
         if behavior_retains_dialogue(behavior):
             self.history = [*self.history, {'role': 'user', 'content': question},
                             {'role': 'assistant', 'content': answer}][-4:]
-        return {'kind': kind, 'answer': answer, 'selected': selected, 'reasons': list(reasons)}
+        result = {'kind': kind, 'answer': answer, 'selected': selected, 'reasons': list(reasons)}
+        if presentation is not None:
+            result['presentation'] = presentation
+            result['ui_instance_id'] = ui_instance_id
+            if ui_generated_event_id is not None:
+                result['ui_generated_event_id'] = ui_generated_event_id
+        if ui_error is not None:
+            result['ui_error'] = ui_error
+        return result
 
     def recall_awake(self, recent):
         self.reset_dialogue()
@@ -795,7 +882,8 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
                            typed_revision_state=args.typed_revision_state, revision_state=revision,
                            behavior_blocks=behavior_blocks, behavior_delta=behavior_delta,
                            behavior_overrides=behavior_overrides,
-                           behavior_router=behavior_router)
+                           behavior_router=behavior_router,
+                           generative_ui=args.generative_ui)
         drafts = None
         if args.role_drafts is not None:
             from scripts.spora_role_draft_commands import HELP as DRAFT_HELP, NATURAL_HELP, REVIEW_HELP, RoleDraftCommands
@@ -806,6 +894,28 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
                        (19, 22): '第 19、22 层循环注意力版',
                        (22, 24): '第 22、24 层循环注意力试验版'}[args.recurrent_indices]
             print(f'孢子版本记忆已就绪。当前使用{backend}。输入 /帮助 查看用法。', flush=True)
+
+        def record_ui_render(spec, result):
+            state = chat.revision_state
+            if state is not None and hasattr(state, 'record_ui_rendered'):
+                state.record_ui_rendered(
+                    spec,
+                    'terminal-markdown-v1',
+                    ui_instance_id=result['ui_instance_id'],
+                    generated_event_id=result.get('ui_generated_event_id'),
+                )
+
+        def record_ui_render_failure(spec, result, error):
+            state = chat.revision_state
+            if state is not None and hasattr(state, 'record_ui_render_failed'):
+                state.record_ui_render_failed(
+                    spec,
+                    'terminal-markdown-v1',
+                    sanitize_terminal_text(error),
+                    ui_instance_id=result['ui_instance_id'],
+                    generated_event_id=result['ui_generated_event_id'],
+                )
+
         for raw in lines:
             line = raw.strip()
             if line == '/退出':
@@ -826,7 +936,25 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
                         drafts.clear()
             except (ValueError, sqlite3.Error) as error:
                 result = {'kind': 'error', 'answer': str(error)}
-            print(json.dumps(result, ensure_ascii=False) if args.json else f"孢子> {result['answer']}", flush=True)
+            if args.json:
+                output = json.dumps(result, ensure_ascii=False)
+            else:
+                try:
+                    answer = format_terminal_result(
+                        result,
+                        generative_ui=args.generative_ui,
+                        on_rendered=record_ui_render,
+                        on_failed=record_ui_render_failure,
+                    )
+                except (OSError, ValueError, sqlite3.Error):
+                    answer = format_terminal_result(
+                        result,
+                        generative_ui=args.generative_ui,
+                    )
+                    if result.get('presentation') is not None:
+                        answer += '\n\n界面已生成，但渲染记录写入失败。'
+                output = f'孢子> {answer}'
+            print(output, flush=True)
 
 
 def terminal_lines(interactive):
@@ -875,6 +1003,8 @@ if __name__ == '__main__':
                      help='Override the residual for numbered-list intent')
     cli.add_argument('--behavior-router', type=Path,
                      help='Frozen-embedding behavior intent router')
+    cli.add_argument('--generative-ui', action='store_true',
+                     help='Ask the model for validated declarative UI and render it locally')
     cli.add_argument('--reply-tokens', type=int, default=72)
     cli.add_argument('--json', action='store_true', help='Emit one JSON record per stdin line')
     options = cli.parse_args()

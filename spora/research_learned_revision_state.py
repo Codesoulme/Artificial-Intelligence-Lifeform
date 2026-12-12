@@ -2,6 +2,7 @@
 
 from contextlib import contextmanager
 import hashlib
+import json
 from pathlib import Path
 import re
 from types import SimpleNamespace
@@ -26,7 +27,29 @@ from spora.research_revision_state import (
     RevisionState,
     TRUSTED_WRITE_SOURCES,
 )
+from spora.generative_ui_protocol import (
+    ensure_valid_ui_spec,
+    find_declared_action,
+    validate_action_interaction,
+)
 from spora.language_training import atomic_save
+
+
+def _validated_ui_spec(value):
+    return ensure_valid_ui_spec(value)
+
+
+def _ui_spec_sha256(spec):
+    return hashlib.sha256(spec.to_json().encode('utf-8')).hexdigest()
+
+
+def _runtime_id(value, label):
+    if (
+        not isinstance(value, str)
+        or re.fullmatch(r'[A-Za-z0-9_.:-]{1,80}', value) is None
+    ):
+        raise ValueError(f'{label} is invalid')
+    return value
 
 
 class LearnedRevisionState:
@@ -327,6 +350,266 @@ class LearnedRevisionState:
 
         with self._write_lock():
             return mutate()
+
+    def record_ui_generated(self, question, spec, *, source='model_inference',
+                            ui_instance_id=None):
+        if not isinstance(question, str) or not question:
+            raise ValueError('UI generation question is required')
+        spec = _validated_ui_spec(spec)
+        ui_instance_id = _runtime_id(
+            ui_instance_id or uuid.uuid4().hex,
+            'UI instance id',
+        )
+
+        def mutate():
+            spec_sha256 = _ui_spec_sha256(spec)
+            question_sha256 = hashlib.sha256(
+                question.encode('utf-8')
+            ).hexdigest()
+            payload = {
+                'question_sha256': question_sha256,
+                'spec_sha256': spec_sha256,
+                'format': spec.as_dict()['format'],
+                'node_count': spec.node_count(),
+                'root_type': spec.root.type,
+                'ui_instance_id': ui_instance_id,
+                'spec': spec.as_dict(),
+            }
+            event = self.state.append_ledger_event(
+                'ui.generated',
+                payload,
+                source=source,
+                idempotency_key=f'ui-generated:{ui_instance_id}',
+            )
+            if event['duplicate'] and (
+                event['payload'].get('spec_sha256') != spec_sha256
+                or event['payload'].get('question_sha256') != question_sha256
+            ):
+                raise ValueError('UI instance id was reused for different content')
+            if not event['duplicate']:
+                self._save()
+            return event
+
+        with self._write_lock():
+            return mutate()
+
+    def record_ui_rendered(self, spec, renderer, *, ui_instance_id,
+                           generated_event_id):
+        spec = _validated_ui_spec(spec)
+        if not isinstance(renderer, str) or not renderer or len(renderer) > 80:
+            raise ValueError('UI renderer name is invalid')
+        ui_instance_id = _runtime_id(ui_instance_id, 'UI instance id')
+        generated_event_id = _runtime_id(
+            generated_event_id,
+            'UI generated event id',
+        )
+
+        def mutate():
+            spec_sha256 = _ui_spec_sha256(spec)
+            self._verify_ui_generation_reference(
+                spec_sha256,
+                ui_instance_id,
+                generated_event_id,
+            )
+            event = self.state.append_ledger_event(
+                'ui.rendered',
+                {
+                    'spec_sha256': spec_sha256,
+                    'ui_instance_id': ui_instance_id,
+                    'generated_event_id': generated_event_id,
+                    'renderer': renderer,
+                },
+                source='system',
+                idempotency_key=f'ui-rendered:{ui_instance_id}:{renderer}',
+            )
+            if (
+                event['duplicate']
+                and event['payload'].get('spec_sha256') != spec_sha256
+            ):
+                raise ValueError('Rendered UI instance does not match its generation')
+            if not event['duplicate']:
+                self._save()
+            return event
+
+        with self._write_lock():
+            return mutate()
+
+    def record_ui_render_failed(self, spec, renderer, error, *, ui_instance_id,
+                                generated_event_id):
+        spec = _validated_ui_spec(spec)
+        if not isinstance(renderer, str) or not renderer or len(renderer) > 80:
+            raise ValueError('UI renderer name is invalid')
+        if not isinstance(error, str) or not error:
+            raise ValueError('UI render error is required')
+        ui_instance_id = _runtime_id(ui_instance_id, 'UI instance id')
+        generated_event_id = _runtime_id(
+            generated_event_id,
+            'UI generated event id',
+        )
+
+        def mutate():
+            spec_sha256 = _ui_spec_sha256(spec)
+            self._verify_ui_generation_reference(
+                spec_sha256,
+                ui_instance_id,
+                generated_event_id,
+            )
+            event = self.state.append_ledger_event(
+                'ui.render_failed',
+                {
+                    'spec_sha256': spec_sha256,
+                    'ui_instance_id': ui_instance_id,
+                    'generated_event_id': generated_event_id,
+                    'renderer': renderer,
+                    'error': error[:1_000],
+                },
+                source='system',
+                idempotency_key=(
+                    f'ui-render-failed:{ui_instance_id}:{renderer}:'
+                    f'{hashlib.sha256(error.encode("utf-8")).hexdigest()}'
+                ),
+            )
+            if not event['duplicate']:
+                self._save()
+            return event
+
+        with self._write_lock():
+            return mutate()
+
+    def record_ui_validation_failed(self, question, error, raw_output=None):
+        if not isinstance(question, str) or not question:
+            raise ValueError('UI generation question is required')
+        if not isinstance(error, str) or not error:
+            raise ValueError('UI validation error is required')
+        if raw_output is not None and not isinstance(raw_output, str):
+            raise ValueError('UI raw output must be text')
+        raw_output = raw_output or ''
+
+        def mutate():
+            question_sha256 = hashlib.sha256(
+                question.encode('utf-8')
+            ).hexdigest()
+            output_sha256 = hashlib.sha256(
+                raw_output.encode('utf-8')
+            ).hexdigest()
+            error_sha256 = hashlib.sha256(
+                error.encode('utf-8')
+            ).hexdigest()
+            event = self.state.append_ledger_event(
+                'ui.validation_failed',
+                {
+                    'question_sha256': question_sha256,
+                    'output_sha256': output_sha256,
+                    'output_chars': len(raw_output),
+                    'error': error[:1_000],
+                },
+                source='model_inference',
+                idempotency_key=(
+                    f'ui-invalid:{question_sha256}:{output_sha256}:'
+                    f'{error_sha256}'
+                ),
+            )
+            if not event['duplicate']:
+                self._save()
+            return event
+
+        with self._write_lock():
+            return mutate()
+
+    def record_ui_action(self, spec, node_id, action_id, user_input=None, *,
+                         ui_instance_id, generated_event_id,
+                         action_request_id=None):
+        spec = _validated_ui_spec(spec)
+        action = find_declared_action(spec, node_id, action_id)
+        ui_instance_id = _runtime_id(ui_instance_id, 'UI instance id')
+        action_request_id = _runtime_id(
+            action_request_id or uuid.uuid4().hex,
+            'UI action request id',
+        )
+        generated_event_id = _runtime_id(
+            generated_event_id,
+            'UI generated event id',
+        )
+        user_input = validate_action_interaction(action, user_input)
+        try:
+            encoded = json.dumps(
+                user_input,
+                ensure_ascii=False,
+                sort_keys=True,
+                allow_nan=False,
+            )
+        except (TypeError, ValueError, RecursionError) as error:
+            raise ValueError('UI action input must be JSON-safe') from error
+        if len(encoded) > 4_096:
+            raise ValueError('UI action input is too large')
+
+        def mutate():
+            spec_sha256 = _ui_spec_sha256(spec)
+            self._verify_ui_generation_reference(
+                spec_sha256,
+                ui_instance_id,
+                generated_event_id,
+            )
+            event = self.state.append_ledger_event(
+                'ui.action',
+                {
+                    'spec_sha256': spec_sha256,
+                    'node_id': node_id,
+                    'action_id': action_id,
+                    'action_kind': action.kind,
+                    'declared_payload': action.payload,
+                    'user_input': user_input,
+                    'ui_instance_id': ui_instance_id,
+                    'generated_event_id': generated_event_id,
+                    'action_request_id': action_request_id,
+                },
+                source='user_statement',
+                idempotency_key=f'ui-action:{action_request_id}',
+            )
+            if event['duplicate'] and (
+                event['payload'].get('ui_instance_id') != ui_instance_id
+                or event['payload'].get('node_id') != node_id
+                or event['payload'].get('action_id') != action_id
+                or event['payload'].get('user_input') != user_input
+            ):
+                raise ValueError('UI action request id was reused for another action')
+            if not event['duplicate']:
+                self._save()
+            return event
+
+        with self._write_lock():
+            return mutate()
+
+    def _verify_ui_generation_reference(self, spec_sha256, ui_instance_id,
+                                        generated_event_id):
+        events = self.state.ledger_events
+        event = next(
+            (
+                candidate
+                for candidate in events
+                if candidate.get('event_id') == generated_event_id
+            ),
+            None,
+        )
+        if event is None and self.state.ledger_segments:
+            event = next(
+                (
+                    candidate
+                    for candidate in self.state.all_ledger_events()
+                    if candidate.get('event_id') == generated_event_id
+                ),
+                None,
+            )
+        if (
+            event is None
+            or event.get('kind') != 'ui.generated'
+            or event.get('payload', {}).get('ui_instance_id') != ui_instance_id
+            or event.get('payload', {}).get('spec_sha256') != spec_sha256
+        ):
+            raise ValueError(
+                'UI generation event does not match the instance and spec'
+            )
+        return event
 
     def compare_sleep_tensor_candidate(self, plan, current, candidate,
                                        *, language_gate=None, repeats=32):
