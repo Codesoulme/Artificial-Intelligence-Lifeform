@@ -47,7 +47,7 @@ class RevisionEvent:
 
 
 def entity_key(entity_kind, entity):
-    if entity_kind not in {'role', 'item'} or not entity:
+    if entity_kind not in {'role', 'item', 'location'} or not entity:
         raise ValueError('Invalid revision event entity')
     return f'{entity_kind}:{entity}'
 
@@ -87,11 +87,17 @@ def make_event(sequence, update, entity_kind, entity, old_value, new_value, *, s
                 else 'remove_role' if new_value is None
                 else 'update_role'
             )
-        else:
+        elif entity_kind == 'item':
             operation = (
                 'assign_holder' if old_value is None
                 else 'release_item' if new_value is None
                 else 'update_holder'
+            )
+        else:
+            operation = (
+                'assign_location' if old_value is None
+                else 'remove_location' if new_value is None
+                else 'update_location'
             )
         source_label = f'你在第{update}次更新中告诉我的'
     return RevisionEvent(

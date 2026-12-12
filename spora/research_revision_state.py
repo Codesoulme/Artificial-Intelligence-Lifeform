@@ -55,6 +55,21 @@ PURE_TIME_QUERY = re.compile(
     r"时间是什么|最终时间|确认.*时间"
 )
 TIME_OR_PLACE_QUERY = re.compile(r"地点|在哪里|哪儿|场所|地址")
+LOCATION_PUT = re.compile(
+    r"(?P<actor>[\u3400-\u9fff]{1,12})(?:把|将)"
+    r"(?P<item>[^，,。；;！？!?]{1,20}?)"
+    r"(?:放在|放到|留在|摆到)(?P<place>[^，,。；;！？!?]{1,20})"
+)
+LOCATION_MOVE = re.compile(
+    r"(?P<actor>[\u3400-\u9fff]{1,12})(?:随后|后来|又|再|接着)?"
+    r"(?:把|将)(?P<item>[^，,。；;！？!?]{1,20}?)"
+    r"(?:拿到|带到|移到|搬进|放进|放入)(?P<place>[^，,。；;！？!?]{1,20})"
+)
+LOCATION_QUERY = re.compile(
+    r"(?:现在|目前)?(?P<item>[^，,。；;！？!?\s]{1,20})"
+    r"(?:在哪里|在哪儿|在哪)"
+)
+LOCATION_FALLBACK_QUERY = re.compile(r"如果.*?没有.*?(?:回|去)哪里找")
 UNKNOWN_DIRECT = re.compile(
     r"猜猜|没有告诉你|没有给我看|没给我看|看不到|未公开数|隐藏位置|"
     r"门外是否|不许猜|我现在在哪座城市"
@@ -98,6 +113,9 @@ class RevisionState:
     decisions: list[dict] = field(default_factory=list)
     time_value: str | None = None
     time_history: list[str] = field(default_factory=list)
+    locations: dict[str, str] = field(default_factory=dict)
+    location_history: dict[str, list[str]] = field(default_factory=dict)
+    location_focus: str | None = None
     constraint_active: dict[str, object] = field(default_factory=dict)
     constraint_revoked: dict[str, list[object]] = field(default_factory=dict)
     constraint_lifecycle: ConstraintLifecycleState = field(default_factory=ConstraintLifecycleState)
@@ -137,6 +155,9 @@ class RevisionState:
         self.decisions.clear()
         self.time_value = None
         self.time_history.clear()
+        self.locations.clear()
+        self.location_history.clear()
+        self.location_focus = None
         self.constraint_active.clear()
         self.constraint_revoked.clear()
         self.constraint_lifecycle = ConstraintLifecycleState()
@@ -163,6 +184,11 @@ class RevisionState:
             'decisions': [dict(value) for value in self.decisions],
             'time_value': self.time_value,
             'time_history': list(self.time_history),
+            'locations': dict(self.locations),
+            'location_history': {
+                item: list(values) for item, values in self.location_history.items()
+            },
+            'location_focus': self.location_focus,
             'constraint_active': dict(self.constraint_active),
             'constraint_revoked': {
                 family: list(values) for family, values in self.constraint_revoked.items()
@@ -200,6 +226,12 @@ class RevisionState:
         self.decisions = [dict(value) for value in snapshot.get('decisions', ())]
         self.time_value = snapshot.get('time_value')
         self.time_history = list(snapshot.get('time_history', ()))
+        self.locations = dict(snapshot.get('locations', {}))
+        self.location_history = {
+            item: list(values)
+            for item, values in snapshot.get('location_history', {}).items()
+        }
+        self.location_focus = snapshot.get('location_focus')
         self.constraint_active = dict(snapshot.get('constraint_active', {}))
         self.constraint_revoked = {
             family: list(values)
@@ -722,6 +754,7 @@ class RevisionState:
         for entity_kind, old_values, new_values in (
             ('role', before['roles'], self.roles),
             ('item', before['holders'], self.holders),
+            ('location', before['locations'], self.locations),
         ):
             for entity in sorted(set(old_values) | set(new_values)):
                 old_value = old_values.get(entity)
@@ -755,9 +788,14 @@ class RevisionState:
             )
             if (prior is not None and old_value is not None and new_value is not None
                     and old_value != new_value and source_kind == 'user_statement'
-                    and not explicit_correction and not valid_handoff):
+                    and not explicit_correction and not valid_handoff
+                    and entity_kind != 'location'):
                 candidates = [old_value, new_value]
-                subject = '负责' if entity_kind == 'role' else '拿着'
+                subject = (
+                    '负责'
+                    if entity_kind == 'role'
+                    else '拿着'
+                )
                 self.conflicts[key] = {
                     'key': key,
                     'entity_kind': entity_kind,
@@ -848,6 +886,44 @@ class RevisionState:
                 self.holders[item] = holder
                 self.holder_focus = holder
         return (self.holders, self.lenders) != before
+
+    def _canonical_location_item(self, item):
+        item = item.strip()
+        if item in self.locations:
+            return item
+        matches = [
+            known for known in self.locations
+            if known.endswith(item) or item.endswith(known)
+        ]
+        return max(matches, key=len) if matches else item
+
+    def _apply_location_state(self, text):
+        before = (
+            dict(self.locations),
+            {key: list(value) for key, value in self.location_history.items()},
+            self.location_focus,
+        )
+        matches = [
+            (match.group('item'), match.group('place'))
+            for match in LOCATION_PUT.finditer(text)
+        ]
+        matches.extend(
+            (match.group('item'), match.group('place'))
+            for match in LOCATION_MOVE.finditer(text)
+        )
+        for raw_item, place in matches:
+            item = self._canonical_location_item(raw_item)
+            place = place.strip()
+            if not item or not place:
+                continue
+            self.locations[item] = place
+            self.location_history.setdefault(item, []).append(place)
+            self.location_focus = item
+        return (
+            self.locations,
+            self.location_history,
+            self.location_focus,
+        ) != before
 
     def clarification(self, question):
         if re.search(r"来源|来自哪|谁告诉|谁说的|具体什么时间|现实时间|墙上时间|UTC|什么时候|哪一次更新|哪次更新|第几次|之前|原来|上一版|以前|上一个|上一次", question):
@@ -1174,6 +1250,7 @@ class RevisionState:
                 self.holder_focus = holder_text
         self._apply_explicit_roles(text)
         self._apply_explicit_transfers(text)
+        self._apply_location_state(text)
         if self.snapshot() != before:
             self.history.append(before)
             del self.history[:-8]
@@ -1189,9 +1266,12 @@ class RevisionState:
             if re.search(r"约束状态|状态\s*JSON", text):
                 return
             before = self.snapshot()
-            if self._apply_constraint_edits(text):
+            changed = self._apply_constraint_edits(text)
+            changed = self._apply_location_state(text) or changed
+            if changed:
                 self.history.append(before)
                 del self.history[:-8]
+                self._record_changes(before, text)
             return
         before = self.snapshot()
         self.resolve_conflicts(text)
@@ -1241,6 +1321,7 @@ class RevisionState:
                 self.holder_focus = holder
         self._apply_explicit_roles(text)
         self._apply_explicit_transfers(text)
+        self._apply_location_state(text)
         if self.snapshot() != before:
             self.history.append(before)
             del self.history[:-8]
@@ -1306,6 +1387,17 @@ class RevisionState:
                 return conflict['question']
         if re.search(r"约束状态|状态\s*JSON", question):
             return self.constraint_state().json()
+        location = LOCATION_QUERY.search(question)
+        if location is not None:
+            item = self._canonical_location_item(location.group('item'))
+            if item in self.locations:
+                return f'{self.locations[item]}。'
+        if (
+            LOCATION_FALLBACK_QUERY.search(question)
+            and self.location_focus is not None
+            and self.location_history.get(self.location_focus)
+        ):
+            return f'{self.location_history[self.location_focus][0]}。'
         if (
             self.time_history
             and re.search(r"最早.*时间|最初.*时间|原来的时间|之前的时间", question)

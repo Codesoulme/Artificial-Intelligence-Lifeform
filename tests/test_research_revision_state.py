@@ -11,6 +11,20 @@ from spora.research_revision_spans import RevisionSpan
 
 
 class RevisionStateTests(unittest.TestCase):
+    def test_location_transfer_tracks_current_and_first_location(self):
+        state = RevisionState()
+        question = '小安把蓝伞放在门边，阿澄随后把伞拿到车里。现在蓝伞在哪里？只回答位置。'
+        state.observe(question)
+        self.assertEqual(state.locations, {'蓝伞': '车里'})
+        self.assertEqual(state.location_history['蓝伞'], ['门边', '车里'])
+        self.assertEqual(state.answer(question), '车里。')
+        self.assertEqual(state.answer('如果车里没有，回哪里找？'), '门边。')
+        self.assertIn('memory.changed', [event['kind'] for event in state.ledger_events])
+        restored = RevisionState()
+        restored.restore(state.snapshot())
+        self.assertEqual(restored.locations, state.locations)
+        self.assertEqual(restored.location_history, state.location_history)
+
     def test_explicit_time_updates_are_stored_and_queries_are_deterministic(self):
         state = RevisionState()
         state.observe("会议最初安排在明天上午九点。")
