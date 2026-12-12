@@ -39,9 +39,25 @@ def main(args):
         after_version=args.after_version,
         commit=not args.no_commit,
     )
+    if args.tensor_candidate is not None:
+        candidate = learned.write_sleep_tensor_candidate(
+            plan,
+            args.tensor_candidate,
+        )
+        plan['tensor_candidate'] = {
+            'path': str(candidate.path),
+            'sha256': candidate.sha256,
+            'gate': candidate.gate,
+        }
     plan['revision'] = learned.revision
     plan['seconds'] = perf_counter() - started
     print(json.dumps(plan, ensure_ascii=False), flush=True)
+    return (
+        0
+        if args.tensor_candidate is None
+        or plan['tensor_candidate']['gate']['passed']
+        else 2
+    )
 
 
 if __name__ == '__main__':
@@ -53,9 +69,14 @@ if __name__ == '__main__':
     parser.add_argument('--budget', type=int, default=64)
     parser.add_argument('--after-version', type=int, default=0)
     parser.add_argument('--no-commit', action='store_true')
+    parser.add_argument(
+        '--tensor-candidate',
+        type=Path,
+        help='Optional output path for a gated low-rank tensor candidate',
+    )
     options = parser.parse_args()
     if not 1 <= options.budget <= 256:
         parser.error('--budget must be between 1 and 256')
     if options.after_version < 0:
         parser.error('--after-version must be nonnegative')
-    main(options)
+    raise SystemExit(main(options))

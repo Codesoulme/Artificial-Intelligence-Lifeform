@@ -289,6 +289,16 @@ class LearnedRevisionState:
         with self._write_lock():
             return mutate()
 
+    def write_sleep_tensor_candidate(self, plan, output):
+        from spora.research_sleep_neural import build_sleep_tensor_candidate
+        return build_sleep_tensor_candidate(
+            plan,
+            self.state,
+            self.embedding,
+            self.tokenizer,
+            output,
+        )
+
     def reset(self):
         with self._write_lock():
             self.state.reset()

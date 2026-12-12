@@ -58,6 +58,8 @@
 
 去掉 `--no-commit` 后，会写入一条幂等的 `sleep.replay_completed` 事件，并随状态原子保存。
 
+增加 `--tensor-candidate <path>` 可把通过证据验证的关系候选构建为独立低秩张量文件，见[睡眠张量候选](sleep-neural-candidate.md)。
+
 ## 当前边界
 
 - 不生成新的虚构经历。
