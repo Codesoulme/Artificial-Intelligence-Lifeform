@@ -131,9 +131,15 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                     if local_controls
                     else None
                 )
+                verified = None
                 if local_controls and followup_answer is None:
                     verified = execute_verified_task(turn['question'])
                     followup_answer = None if verified is None else verified.answer
+                if (
+                    verified is not None
+                    and hasattr(revision, 'record_verified_task')
+                ):
+                    revision.record_verified_task(turn['question'], verified)
                 if (
                     followup_answer is None
                     and local_controls

@@ -15,6 +15,7 @@ SOURCE_CONFIDENCE = {
     'user_confirmation': 1.0,
     'user_statement': 1.0,
     'user_undo': 1.0,
+    'verified_tool': 1.0,
     'tool_receipt': .9,
     'document': .7,
     'web': .5,

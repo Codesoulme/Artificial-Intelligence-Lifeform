@@ -299,6 +299,35 @@ class LearnedRevisionState:
             output,
         )
 
+    def record_verified_task(self, question, result):
+        if not isinstance(question, str) or not question:
+            raise ValueError('Verified task question is required')
+        if not hasattr(result, 'as_dict'):
+            raise ValueError('A structured verified task result is required')
+
+        def mutate():
+            payload = {
+                'question_sha256': hashlib.sha256(
+                    question.encode('utf-8')
+                ).hexdigest(),
+                **result.as_dict(),
+            }
+            event = self.state.append_ledger_event(
+                'tool.verified_result',
+                payload,
+                source='verified_tool',
+                idempotency_key=(
+                    f'verified-tool:{self.state.ledger_event_count}:'
+                    f'{payload["question_sha256"]}:{result.verifier}'
+                ),
+            )
+            if not event['duplicate']:
+                self._save()
+            return event
+
+        with self._write_lock():
+            return mutate()
+
     def compare_sleep_tensor_candidate(self, plan, current, candidate,
                                        *, language_gate=None, repeats=32):
         from spora.research_sleep_neural import compare_sleep_tensor_candidate

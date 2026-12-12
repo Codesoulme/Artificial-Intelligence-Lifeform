@@ -1,6 +1,10 @@
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
+from spora.research_learned_revision_state import LearnedRevisionState
+from spora.research_revision_state import RevisionState
 from spora.verified_task_protocol import (
     FORMAT,
     execute_verified_task,
@@ -26,6 +30,43 @@ class VerifiedTaskProtocolTests(unittest.TestCase):
         clarification = execute_verified_task('帮我把那个改短一点。')
         self.assertEqual(clarification.status, 'clarification')
         self.assertIsNone(execute_verified_task('请介绍一下你自己。'))
+
+    def test_tool_result_enters_hash_chained_ledger_and_restores(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'state.json'
+            learned = LearnedRevisionState(
+                RevisionState(),
+                None,
+                None,
+                None,
+                state_path=path,
+                head_sha256='a' * 64,
+            )
+            question = '17+8等于多少？只给数字。'
+            result = execute_verified_task(question)
+            event = learned.record_verified_task(question, result)
+            self.assertEqual(event['kind'], 'tool.verified_result')
+            self.assertEqual(event['source'], 'verified_tool')
+            self.assertEqual(
+                event['payload']['answer'],
+                '25',
+            )
+            restored = LearnedRevisionState(
+                RevisionState(),
+                None,
+                None,
+                None,
+                state_path=path,
+                head_sha256='a' * 64,
+            )
+            self.assertEqual(
+                restored.state.ledger_events[-1]['kind'],
+                'tool.verified_result',
+            )
+            self.assertEqual(
+                restored.state.verify_event_ledger()['head_hash'],
+                restored.state.ledger_head_hash,
+            )
 
 
 if __name__ == '__main__':

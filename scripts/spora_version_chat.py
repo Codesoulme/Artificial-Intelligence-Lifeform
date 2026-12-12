@@ -462,9 +462,16 @@ class VersionChat:
                 history = behavior_generation_history(behavior, self.history)
                 generation_options = behavior_generation_options(behavior)
                 followup_answer = conversation_control_answer(question, self.history)
+                verified = None
                 if followup_answer is None:
                     verified = execute_verified_task(question)
                     followup_answer = None if verified is None else verified.answer
+                if (
+                    verified is not None
+                    and self.revision_state is not None
+                    and hasattr(self.revision_state, 'record_verified_task')
+                ):
+                    self.revision_state.record_verified_task(question, verified)
                 if followup_answer is None and previous_behavior is not None:
                     followup_answer = behavior_followup_answer(
                         previous_behavior[0],
