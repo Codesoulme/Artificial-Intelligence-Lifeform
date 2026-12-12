@@ -149,6 +149,16 @@ class LearnedRevisionState:
         with self._write_lock():
             mutate()
 
+    def consume_constraint_exceptions(self, *, turn=None):
+        def mutate():
+            changed = self.state.consume_constraint_exceptions(turn=turn)
+            if changed:
+                self._save()
+            return changed
+
+        with self._write_lock():
+            return mutate()
+
     def reset(self):
         with self._write_lock():
             self.state.reset()

@@ -481,13 +481,28 @@ class RevisionStateTests(unittest.TestCase):
             state.constraint_state().active,
             {'numbered_items': 2, 'max_chars': 80},
         )
+
+    def test_exception_consumption_restores_base_constraints(self):
+        state = RevisionState()
+        state.observe('会议请用两条编号回答。')
+        state.observe('这次算例外，用四条编号。')
+        self.assertEqual(state.constraint_state().active['numbered_items'], 4)
+        self.assertTrue(state.consume_constraint_exceptions())
+        self.assertEqual(state.constraint_state().active['numbered_items'], 2)
+        self.assertFalse(state.consume_constraint_exceptions())
+
+    def test_conflicting_fact_updates_prefer_negative_statement(self):
+        state = RevisionState()
+        state.observe('如果是正式场合，回答不超过八十个字。')
+        state.observe('现在是正式场合，但不是正式场合。')
+        self.assertIs(state.facts['formal'], False)
+        self.assertEqual(state.constraint_state().active, {})
+        state.observe('现在是正式场合。')
+        self.assertEqual(state.constraint_state().active, {'max_chars': 80})
         state.observe('暂停当前主题的约束。')
         self.assertEqual(state.constraint_state().active, {})
         state.observe('恢复这个主题的约束。')
-        self.assertEqual(
-            state.constraint_state().active,
-            {'numbered_items': 2, 'max_chars': 80},
-        )
+        self.assertEqual(state.constraint_state().active, {'max_chars': 80})
 
 
 if __name__ == '__main__':

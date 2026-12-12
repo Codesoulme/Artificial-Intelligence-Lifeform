@@ -21,6 +21,18 @@ class VersionChatConstraintGuardTests(unittest.TestCase):
         command = (root / 'spora_tensor_state_chat.cmd').read_text(encoding='utf-8')
         self.assertNotIn('--constraint-slot-router-dir', command)
 
+    def test_one_shot_exception_is_consumed_once(self):
+        chat = VersionChat.__new__(VersionChat)
+        chat.revision_state = RevisionState()
+        chat.revision_state.observe('会议请用两条编号回答。')
+        chat.revision_state.observe('这次算例外，用四条编号。')
+        self.assertTrue(chat.consume_constraint_exception())
+        self.assertEqual(
+            chat.revision_state.constraint_state().active['numbered_items'],
+            2,
+        )
+        self.assertFalse(chat.consume_constraint_exception())
+
 
 if __name__ == '__main__':
     unittest.main()

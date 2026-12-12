@@ -171,6 +171,17 @@ class RevisionState:
         }
         return compiled
 
+    def consume_constraint_exceptions(self, *, turn=None):
+        scope = self.constraint_lifecycle.current_scope or 'conversation'
+        turn = (
+            len(self.events) + len(self.constraint_lifecycle.records) + 1
+            if turn is None else turn
+        )
+        changed = self.constraint_lifecycle.consume_exceptions(scope, turn=turn) > 0
+        if changed:
+            self._refresh_constraint_projection()
+        return changed
+
     def _apply_constraint_edits(self, text):
         from .research_constraint_parser import apply_constraint_edits
         from .research_constraint_lifecycle_parser import (

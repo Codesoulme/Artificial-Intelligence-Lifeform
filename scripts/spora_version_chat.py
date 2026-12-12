@@ -231,6 +231,15 @@ class VersionChat:
             return answer
         return guard_constraint_response(answer, state.constraint_state())
 
+    def consume_constraint_exception(self):
+        if self.revision_state is None:
+            return False
+        consumer = getattr(self.revision_state, 'consume_constraint_exceptions', None)
+        if consumer is not None:
+            return consumer()
+        state = getattr(self.revision_state, 'state', self.revision_state)
+        return state.consume_constraint_exceptions()
+
     def reset_dialogue(self, *, keep_rating_context=False, reset_revision=True):
         if self.rating_choices is not None and not keep_rating_context:
             self.rating_choices.reset()
@@ -479,6 +488,7 @@ class VersionChat:
                                           max_new_tokens=self.ordinary_tokens, **generation_options)
                 answer = behavior_answer_for_question(behavior, question, output['answer'])
                 answer = self.guard_constraint_answer(answer)
+                self.consume_constraint_exception()
                 if behavior in ('numbered_list', 'adverse_plan'):
                     self.behavior_followup = behavior, question, answer
         elif None in route or len(route) > 2 or len(set(route)) != len(route):

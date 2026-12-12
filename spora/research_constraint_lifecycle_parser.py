@@ -40,12 +40,12 @@ def constraint_condition(text):
 
 def fact_updates(text):
     updates = {}
-    if re.search(r'(?:现在|当前|目前).{0,4}(?:不是正式|非正式)', text):
+    if re.search(r'(?:现在|当前|目前|实际上).{0,40}(?:不是正式|非正式)', text):
         updates['formal'] = False
-    elif re.search(r'(?:现在|当前|目前).{0,4}正式', text):
+    elif re.search(r'(?:现在|当前|目前).{0,40}正式', text):
         updates['formal'] = True
-    if re.search(r'正在不下雨|(?:现在|当前|目前).{0,20}(?:不下雨|没下雨|没有下雨)', text):
+    if re.search(r'正在不下雨|(?:现在|当前|目前).{0,40}(?:不下雨|没下雨|没有下雨)', text):
         updates['rain'] = False
-    elif re.search(r'正在下雨|(?:现在|当前|目前).{0,20}(?:下雨|正在下雨)', text):
+    elif re.search(r'正在下雨|(?:现在|当前|目前).{0,40}(?:下雨|正在下雨)', text):
         updates['rain'] = True
     return updates
