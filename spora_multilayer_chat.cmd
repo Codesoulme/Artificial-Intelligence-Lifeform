@@ -1,0 +1,22 @@
+@echo off
+chcp 65001 >nul
+cd /d "%~dp0"
+setlocal
+set "OMP_NUM_THREADS=2"
+set "MKL_NUM_THREADS=2"
+if not exist ".venv\Scripts\python.exe" (
+  echo Missing .venv\Scripts\python.exe. See docs\version-chat-local-use.md.
+  if "%~1"=="" pause
+  exit /b 1
+)
+".venv\Scripts\python.exe" -X utf8 -m scripts.spora_version_chat ^
+  --profile "runs\spora-version-chat-multilayer-v3" ^
+  --integrated-checkpoint "runs\research\spora-multilayer-dialogue-lora-v5-v3\integrated.pt" ^
+  --learned-revision-head "runs\research\spora-revision-span-scorer-v8\spans.pt" ^
+  --learned-revision-result "runs\research\spora-revision-span-scorer-v8\result.json" ^
+  --behavior-router "artifacts\spora-behavior-router-v18.pt" ^
+  --learned-tensor-primary %*
+if errorlevel 1 (
+  if "%~1"=="" pause
+  exit /b 1
+)

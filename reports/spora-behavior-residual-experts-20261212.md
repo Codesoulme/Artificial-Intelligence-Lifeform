@@ -122,6 +122,32 @@ v5：1. 保存记忆和经历。 2. 识别和记忆关键事件和信息。 3. �
 
 v2 成功修复了雨天替代，并让开放聊天恢复 `10/10`；但多话题集出现两个失败和一个截断，说明新增课程改善了局部场景，却破坏了较长历史下的条件计划和时空联合回答。依据晋升门禁，v2 仍不替换默认。
 
+## 实验七：开放行为 + 长历史回放课程 v3
+
+在 v2 数据上再加入 12 段项目自写长历史课程：在目标请求前插入无关聊天、情绪话题、天气、已有改期和身份轮次，要求继续保留后面的时间、列表、约束和天气计划。
+
+同一 19 层 rank-8 LoRA 配置训练 256 步。结果：
+
+| 数据集 | v5 稳定组合 | 十九层 LoRA v3 |
+| --- | ---: | ---: |
+| 新鲜多轮整组 | 3/10 | 3/10 |
+| 新鲜多轮逐轮 | 11/21 | 10/21 |
+| 开放聊天 | 10/10 | **10/10** |
+| 旧聊天回归 | 9/9 | **9/9** |
+| 多话题检查 | 7/7 | **7/7** |
+| 多话题自然结束，72 词元 | 20/20 | **20/20** |
+| 持久读取 | 32/32 | **32/32** |
+
+开放聊天中的“改到家里的地方野餐”被原正则误判为失败。把“家里/居家”补为室内替代的等价表达后，v3 通过；这修正的是评测词表，不改变语义要求。
+
+v3 在项目正式三套聊天门禁上与 v5 持平，并通过 19 层 LoRA 后的长历史回放，因此作为**独立候选入口**发布：
+
+```powershell
+.\spora_multilayer_chat.cmd
+```
+
+它没有覆盖默认入口。内部新鲜对话仍比 v5 少一轮，实际改期陈述也出现“下午五 point”“下午五时”等生硬输出，不能称为通用自由聊天完成。
+
 ## 决策
 
 - 默认行为残差继续使用 v5。
@@ -165,6 +191,11 @@ v2 成功修复了雨天替代，并让开放聊天恢复 `10/10`；但多话题
 - [十九层 LoRA v2 旧回归](../runs/research/spora-chat-regression-open-v10-multilayer-lora-v2/result.json)
 - [十九层 LoRA v2 多话题](../runs/research/spora-chat-multitopic-v8-multilayer-lora-v2/result.json)
 - [开放行为课程 v2](../data/dialogue-open-behavior-training-v2-20261212.json)
+- [十九层 LoRA v3 训练与内部复核](../runs/research/spora-multilayer-dialogue-lora-v5-v3/result.json)
+- [十九层 LoRA v3 开放聊天](../runs/research/spora-open-chat-v17-multilayer-lora-v3/result.json)
+- [十九层 LoRA v3 旧回归](../runs/research/spora-chat-regression-open-v11-multilayer-lora-v3-72/result.json)
+- [十九层 LoRA v3 多话题 72 词元](../runs/research/spora-chat-multitopic-v10-multilayer-lora-v3-72/result.json)
+- [长历史回放课程](../data/dialogue-long-history-replay-v1-20261212.json)
 - [新增行为数据](../data/spora-open-chat-behavior-training-v2-20261212.json)
 
 当前稳定组合的完整回归仍为 `107/107`。
