@@ -88,6 +88,15 @@ class BehaviorAdapterTests(unittest.TestCase):
         )
         self.assertEqual(
             behavior_followup_answer(
+                'numbered_list',
+                '只写两条应急提醒并编号。',
+                '1. 保持出口畅通。\n2. 确认照明工具。',
+                '只保留第一条。',
+            ),
+            '1. 保持出口畅通',
+        )
+        self.assertEqual(
+            behavior_followup_answer(
                 'adverse_plan',
                 '明早道路结冰，原本要开车去外地。',
                 '建议延期。',

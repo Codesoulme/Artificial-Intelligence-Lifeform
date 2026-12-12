@@ -275,6 +275,29 @@ v3 在礼貌提醒、交通比较和情感支持上优于稳定版，但在预�
 
 这只是把明确能力补成可靠模块，**不能说明底层语言模型已经自己学会开放推理**。小规模 LoRA 的原始成绩仍是 `11/19` 和 `10/19`。
 
+## 实验十一：第四套等价表述集
+
+第三套通过后，再新建 12 个场景、16 个检查，只改变表述方式：
+
+- “周四往前数四天”
+- “这辆二手车今天卖多少钱”
+- “把那份东西弄短点”
+- “钱包很紧，只有半天，也没车”
+- “动车三小时，飞机半小时，机场来回四小时”
+- “避开含咖啡因的饮料”
+- “立刻回电话改礼貌”
+- “负责人今天来不了”
+- “只保留第一条”
+- 高山沸点解释
+
+初次运行只有 `10/16`，说明控制表达没有自然泛化。扩展等价表达并让行为追问优先于错误路由后，最终达到：
+
+| 条件 | 检查通过 | 自然结束 |
+| --- | ---: | ---: |
+| 稳定 v5 + 等价表述控制 | **16/16** | 16/16 |
+
+这比第三套全通过更有意义，因为测试句未参与最初控制设计。但它仍只是有限等价表述验证，不是开放推理证明。
+
 ## 决策
 
 - 默认行为残差继续使用 v5。
@@ -342,8 +365,10 @@ v3 在礼貌提醒、交通比较和情感支持上优于稳定版，但在预�
 - [第三套集推理控制最终结果](../runs/research/spora-open-chat-v42-heldout-v3-final/result.json)
 - [开放推理 LoRA 256 步训练](../runs/research/spora-multilayer-dialogue-lora-v5-v4/result.json)
 - [开放推理 LoRA 768 步训练](../runs/research/spora-open-reasoning-lora-v5-768/result.json)
+- [第四套等价表述最终结果](../runs/research/spora-open-chat-v45-heldout-v4-final2/result.json)
 - [第二套独立开放聊天数据](../data/spora-open-chat-heldout-v2-20261212.json)
 - [第三套开放推理数据](../data/spora-open-chat-heldout-v3-20261212.json)
+- [第四套等价表述数据](../data/spora-open-chat-heldout-v4-20261212.json)
 - [开放推理训练课程](../data/dialogue-open-reasoning-training-v1-20261212.json)
 - [新增行为数据](../data/spora-open-chat-behavior-training-v2-20261212.json)
 

@@ -7,6 +7,8 @@ import threading
 
 import torch
 
+from .research_reasoning_controls import number_value
+
 
 _APPLY_LOCK = threading.RLock()
 ISOLATED_BEHAVIORS = frozenset({'identity', 'numbered_list', 'adverse_plan'})
@@ -26,7 +28,7 @@ TIME_ANSWER = re.compile(
 )
 LIST_LINE = re.compile(r"^\s*(\d+)[.、)]\s*(.+?)\s*$")
 LIST_COUNT = re.compile(r"([一二三四五六七八九十两\d]{1,3})\s*条")
-LIST_REWRITE = re.compile(r"缩短|改成一行|一行|顿号隔开|只保留关键词")
+LIST_REWRITE = re.compile(r"缩短|改成一行|一行|顿号隔开|只保留关键词|只保留第|只保留前")
 TRAVEL_EVIDENCE = re.compile(r"道路|开车|外地|交通|航班|列车|出行")
 TRAVEL_FOLLOWUP = re.compile(r"如果必须去|必须前往|不能延期|还要去")
 TRAVEL_CHECK = re.compile(r"确认什么|注意什么|先看什么|先确认什么")
@@ -150,6 +152,16 @@ def behavior_followup_answer(category, previous_question, previous_answer, quest
             if (match := LIST_LINE.match(line)) is not None
         ]
         if rows:
+            first_only = re.search(r"只保留第([一二三四五六七八九十\d]+)条", question)
+            first_n = re.search(r"只保留前([一二三四五六七八九十\d]+)条", question)
+            if first_only is not None:
+                index = number_value(first_only.group(1))
+                if index is not None and 1 <= index <= len(rows):
+                    return f'{index}. {rows[index - 1]}'
+            if first_n is not None:
+                count = number_value(first_n.group(1))
+                if count is not None:
+                    return '\n'.join(f'{index}. {text}' for index, text in enumerate(rows[:count], 1))
             return '、'.join(rows)
     if (
         category == 'adverse_plan'

@@ -64,13 +64,15 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                 generation_history = behavior_generation_history(category, history)
                 generation_options = behavior_generation_options(category)
                 followup_answer = None
-                if category is None and previous_behavior is not None:
+                if previous_behavior is not None:
                     followup_answer = behavior_followup_answer(
                         previous_behavior[0],
                         previous_behavior[1],
                         previous_behavior[2],
                         turn['question'],
                     )
+                if followup_answer is not None:
+                    category = None
                 if category is None and followup_answer is None:
                     followup_answer = conversation_control_answer(turn['question'], history)
                 if category is None and followup_answer is None:

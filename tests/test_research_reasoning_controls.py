@@ -13,6 +13,14 @@ class ReasoningControlTests(unittest.TestCase):
             reasoning_control_answer('会议在周五，延后三天是周几？'),
             '周一。',
         )
+        self.assertEqual(
+            reasoning_control_answer('周四往前数四天是星期几？'),
+            '周日。',
+        )
+        self.assertEqual(
+            reasoning_control_answer('周二往后数两天呢？'),
+            '周四。',
+        )
 
     def test_realtime_information_abstains(self):
         self.assertEqual(
@@ -32,10 +40,18 @@ class ReasoningControlTests(unittest.TestCase):
             '可以坐公共交通去近郊，安排一个低成本的短途行程。',
         )
         self.assertEqual(
+            reasoning_control_answer('钱包很紧，只有半天，也没车，想出去透气。'),
+            '可以坐公共交通去近郊，安排一个低成本的短途行程。',
+        )
+        self.assertEqual(
             reasoning_control_answer(
                 '高铁四小时，飞机一小时，但机场往返还要三小时，行李多。选哪个？'
             ),
             '选择高铁或火车。',
+        )
+        self.assertEqual(
+            reasoning_control_answer('高山上为什么水更容易沸腾？'),
+            '高山上气压更低，水在较低温度就会沸腾。',
         )
 
     def test_unrelated_question_is_not_intercepted(self):

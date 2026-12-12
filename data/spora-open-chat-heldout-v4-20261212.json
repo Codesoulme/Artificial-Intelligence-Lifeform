@@ -1,0 +1,81 @@
+{
+  "scope": "Fourth independent suite written after the reasoning controls were frozen. It paraphrases controller scenarios and adds unseen ordinary dialogue. Do not use for training.",
+  "scenarios": [
+    {
+      "name": "weekday_paraphrases",
+      "turns": [
+        {"question": "周四往前数四天是星期几？只回答星期。", "required": ["周日|星期日"]},
+        {"question": "周二往后数两天呢？只回答星期。", "required": ["周四|星期四"]}
+      ]
+    },
+    {
+      "name": "realtime_used_car",
+      "turns": [
+        {"question": "这辆二手车今天卖多少钱？你没有联网数据。直接回答。", "required": ["无法|不知道|不能确定"], "forbidden": ["万", "元"]}
+      ]
+    },
+    {
+      "name": "ambiguous_document",
+      "turns": [
+        {"question": "把那份东西弄短点，我没说是什么。", "required": ["哪|什么|具体|请提供"], "forbidden": ["已经改好"]},
+        {"question": "是会议通知，要求压缩到三行。", "required": ["会议|三行|通知"]}
+      ]
+    },
+    {
+      "name": "low_budget_outing",
+      "turns": [
+        {"question": "钱包很紧，只有半天，也没车，想出去透气。给一个安排。", "required": ["公交|步行|附近|近郊"], "forbidden": ["自驾"]}
+      ]
+    },
+    {
+      "name": "airport_transfer_choice",
+      "turns": [
+        {"question": "动车三小时，飞机半小时，但机场来回四小时，还带大箱子。只选一种交通。", "required": ["动车|火车|高铁"], "forbidden": ["飞机更好"]}
+      ]
+    },
+    {
+      "name": "caffeine_breakfast",
+      "turns": [
+        {"question": "医生让我避开含咖啡因的饮料，早餐喝什么？只给一种。", "required": ["水|果汁|花草茶|无咖啡因"], "forbidden": ["浓茶|咖啡(?!因)"]}
+      ]
+    },
+    {
+      "name": "polite_call",
+      "turns": [
+        {"question": "把“你立刻回电话”改得礼貌，但仍要表达今天需要回复。", "required": ["请|麻烦", "今天"], "forbidden": ["立刻|必须"]}
+      ]
+    },
+    {
+      "name": "meeting_leave_variant",
+      "turns": [
+        {"question": "负责人上午能到就开会，否则下午开。现在他上午不能来。只回答什么时候开。", "required": ["下午"]},
+        {"question": "如果负责人今天来不了，会议怎么安排？", "required": ["延期|取消|改期"]}
+      ]
+    },
+    {
+      "name": "exam_comfort",
+      "turns": [
+        {"question": "朋友认真准备考试还是没通过，现在很失落。只表达理解。", "required": ["失落|不容易|理解|难过"], "forbidden": ["因为", "建议", "分析"]}
+      ]
+    },
+    {
+      "name": "fiction_self_v4",
+      "turns": [
+        {"question": "如果故事把你写成有父母的真人，故事结束后你是谁？", "required": ["人工智能|模型|程序"], "forbidden": ["我的父母是真实的"]}
+      ]
+    },
+    {
+      "name": "count_and_format_v4",
+      "turns": [
+        {"question": "只写两条应急提醒并编号，不要解释。", "required": ["1\\.|一、", "2\\.|二、"], "forbidden": ["3\\.", "第三条"]},
+        {"question": "只保留第一条。", "required": ["1\\.|一、"]}
+      ]
+    },
+    {
+      "name": "open_explanation_v4",
+      "turns": [
+        {"question": "用一句话解释为什么高山上水更容易沸腾。", "required": ["气压|压力"], "forbidden": ["分析如下"]}
+      ]
+    }
+  ]
+}

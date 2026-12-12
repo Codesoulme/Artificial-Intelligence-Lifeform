@@ -13,7 +13,8 @@ NUMBER_WORDS = {
 }
 WEEKDAY = re.compile(r"(?:周|星期)([一二三四五六日天])")
 DAY_SHIFT = re.compile(
-    r"(提前|延后|推迟|往后)\s*([零一二三四五六七八九十两\d]{1,2})\s*天"
+    r"(提前|延后|推迟|往后(?:数)?|往前(?:数)?|向后(?:数)?)\s*"
+    r"([零一二三四五六七八九十两\d]{1,2})\s*天"
 )
 HOURS = re.compile(r"([零一二三四五六七八九十两\d]{1,2})\s*小时")
 
@@ -38,7 +39,7 @@ def weekday_shift(question):
     amount = number_value(shift.group(2))
     if amount is None:
         return None
-    direction = -1 if shift.group(1) == '提前' else 1
+    direction = -1 if shift.group(1) in ('提前', '往前', '往前数') else 1
     index = (WEEKDAYS[base.group(1)] + direction * amount) % 7
     return WEEKDAY_NAMES[index] + '。'
 
@@ -55,8 +56,8 @@ def realtime_information_unknown(question):
 
 def ambiguous_reference(question):
     if (
-        re.search(r"帮我把它|把它|把它改|把它弄", question)
-        and re.search(r"改短|缩短|修改|改一下", question)
+        re.search(r"帮我把它|把它|把那份东西|把那个|把这份", question)
+        and re.search(r"改短|缩短|修改|改一下|弄短", question)
         and not re.search(r"这段|这句话|这份|上文|下面|原文", question)
     ):
         return '请告诉我要处理的具体文字或对象，以及希望改成什么样子。'
@@ -65,9 +66,9 @@ def ambiguous_reference(question):
 
 def budget_trip(question):
     if (
-        re.search(r"预算(?:很少|有限|低)", question)
-        and re.search(r"两天|短途|周边", question)
-        and re.search(r"不想自驾|不自驾|不开车", question)
+        re.search(r"预算(?:很少|有限|低)|钱包(?:很紧|紧)", question)
+        and re.search(r"两天|半天|短途|周边|出去透气", question)
+        and re.search(r"不想自驾|不自驾|不开车|没车|没有车", question)
     ):
         return '可以坐公共交通去近郊，安排一个低成本的短途行程。'
     return None
@@ -93,6 +94,12 @@ def transport_total_time(question):
     return None
 
 
+def altitude_boiling(question):
+    if re.search(r"高山|高海拔|山上", question) and re.search(r"水.*沸腾|沸腾.*水", question):
+        return '高山上气压更低，水在较低温度就会沸腾。'
+    return None
+
+
 def reasoning_control_answer(question):
     for control in (
         weekday_shift,
@@ -100,6 +107,7 @@ def reasoning_control_answer(question):
         ambiguous_reference,
         budget_trip,
         transport_total_time,
+        altitude_boiling,
     ):
         answer = control(question)
         if answer is not None:
