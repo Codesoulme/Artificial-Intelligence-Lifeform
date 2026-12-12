@@ -57,10 +57,19 @@ def behavior_rows(paths, tokenizer):
         payload = json.loads(path.read_text(encoding='utf-8'))
         for example in payload['examples']:
             prompt, target = encode_pair(tokenizer, example['messages'])
+            rejected_target = None
+            if example.get('rejected_answer'):
+                rejected_prompt, rejected_target = encode_pair(tokenizer, [
+                    example['messages'][0],
+                    {'role': 'assistant', 'content': example['rejected_answer']},
+                ])
+                if rejected_prompt != prompt:
+                    raise ValueError('Rejected answer uses a different prompt')
             rows.append({
                 'category': example['category'],
                 'prompt': prompt,
                 'target': target,
+                'rejected_target': rejected_target,
             })
     if not rows:
         raise ValueError('Behavior training set is empty')
@@ -159,6 +168,18 @@ def main(args):
         retention = F.kl_div(
             logits.log_softmax(-1), teacher, log_target=True, reduction='batchmean',
         )
+        preference = logits.new_zeros(())
+        if row.get('rejected_target') is not None:
+            rejected_logits = logits_for(
+                decoder,
+                row['prompt'],
+                row['rejected_target'],
+            )
+            rejected_nll = F.cross_entropy(
+                rejected_logits,
+                torch.tensor(row['rejected_target'], device='cuda'),
+            )
+            preference = F.relu(args.preference_margin + ce - rejected_nll)
         weight = {
             'identity': 3.,
             'time': 2.,
@@ -179,7 +200,11 @@ def main(args):
             'absence': 3.,
             'replay': 1.,
         }[row['category']]
-        loss = weight * ce + args.retention_weight * retention
+        loss = (
+            weight * ce
+            + args.retention_weight * retention
+            + args.preference_weight * preference
+        )
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(parameters, 1., error_if_nonfinite=True)
@@ -188,6 +213,7 @@ def main(args):
             'category': row['category'],
             'ce': float(ce.detach()),
             'retention_kl': float(retention.detach()),
+            'preference': float(preference.detach()),
             'loss': float(loss.detach()),
             'residual_norm': sum(block.residual_norm() for block in blocks.values()),
         }
@@ -204,6 +230,7 @@ def main(args):
                 'step': step + 1,
                 'ce': sum(row['ce'] for row in window) / len(window),
                 'kl': sum(row['retention_kl'] for row in window) / len(window),
+                'preference': sum(row['preference'] for row in window) / len(window),
                 'loss': sum(row['loss'] for row in window) / len(window),
                 'residual_norm': window[-1]['residual_norm'],
             }, flush=True)
@@ -229,6 +256,8 @@ def main(args):
         'steps': args.steps,
         'learning_rate': args.learning_rate,
         'retention_weight': args.retention_weight,
+        'preference_weight': args.preference_weight,
+        'preference_margin': args.preference_margin,
         'behavior_rows': len(behavior),
         'replay_rows': len(replay),
         'layers': list(LAYERS),
@@ -263,8 +292,17 @@ if __name__ == '__main__':
     parser.add_argument('--steps', type=int, default=256)
     parser.add_argument('--learning-rate', type=float, default=1e-5)
     parser.add_argument('--retention-weight', type=float, default=.25)
+    parser.add_argument('--preference-weight', type=float, default=0.)
+    parser.add_argument('--preference-margin', type=float, default=.5)
     parser.add_argument('--replay-rows', type=int, default=128)
     args = parser.parse_args()
-    if args.steps < 1 or args.learning_rate <= 0 or args.retention_weight < 0 or args.replay_rows < 1:
+    if (
+        args.steps < 1
+        or args.learning_rate <= 0
+        or args.retention_weight < 0
+        or args.preference_weight < 0
+        or args.preference_margin < 0
+        or args.replay_rows < 1
+    ):
         parser.error('Training settings are invalid')
     main(args)
