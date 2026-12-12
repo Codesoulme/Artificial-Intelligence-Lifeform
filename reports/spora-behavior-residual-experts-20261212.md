@@ -248,6 +248,15 @@ v3 在礼貌提醒、交通比较和情感支持上优于稳定版，但在预�
 
 这个结果校正了前一套 `33/33` 的解释：通过的大多是明确格式、状态和受控追问；真正开放式知识、比较、澄清与推理仍明显不足。
 
+### 开放推理 LoRA 追加对照
+
+新增 20 段项目自写开放推理课程后，在同一 19 层 rank-8 结构上比较：
+
+- 256 步、学习率 `5e-5`：第三套集 **11/19**
+- 768 步、学习率 `3e-5`：第三套集 **10/19**
+
+两组的持久读取都保持 `32/32`，但内部新鲜多轮只有 `3/10`。增加步数没有带来收益，反而出现局部退化。结论是当前“几十段自写课程 + 小规模 LoRA”已经到达数据与容量瓶颈，继续训练不会自然产生开放推理能力。
+
 ## 决策
 
 - 默认行为残差继续使用 v5。
@@ -310,8 +319,13 @@ v3 在礼貌提醒、交通比较和情感支持上优于稳定版，但在预�
 - [第二套独立开放聊天全控制版：v3](../runs/research/spora-open-chat-v34-independent-v3-final-controls/result.json)
 - [第三套开放推理集：稳定 v5](../runs/research/spora-open-chat-v35-heldout-v3-stable/result.json)
 - [第三套开放推理集：v3](../runs/research/spora-open-chat-v36-heldout-v3-lora/result.json)
+- [开放推理 LoRA 256 步结果](../runs/research/spora-open-chat-v37-heldout-v3-lora-v4/result.json)
+- [开放推理 LoRA 768 步结果](../runs/research/spora-open-chat-v38-heldout-v3-lora-768/result.json)
+- [开放推理 LoRA 256 步训练](../runs/research/spora-multilayer-dialogue-lora-v5-v4/result.json)
+- [开放推理 LoRA 768 步训练](../runs/research/spora-open-reasoning-lora-v5-768/result.json)
 - [第二套独立开放聊天数据](../data/spora-open-chat-heldout-v2-20261212.json)
 - [第三套开放推理数据](../data/spora-open-chat-heldout-v3-20261212.json)
+- [开放推理训练课程](../data/dialogue-open-reasoning-training-v1-20261212.json)
 - [新增行为数据](../data/spora-open-chat-behavior-training-v2-20261212.json)
 
 当前稳定组合的完整回归仍为 `111/111`。
