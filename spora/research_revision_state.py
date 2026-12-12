@@ -44,6 +44,14 @@ PURE_TIME_QUERY = re.compile(
     r"时间是什么|最终时间|确认.*时间"
 )
 TIME_OR_PLACE_QUERY = re.compile(r"地点|在哪里|哪儿|场所|地址")
+FACT_SOURCE_PRIORITY = {
+    'model_inference': 0,
+    'web': 1,
+    'document': 2,
+    'tool_receipt': 3,
+    'user_statement': 4,
+    'user_confirmation': 5,
+}
 
 
 def item_name(value):
@@ -75,6 +83,7 @@ class RevisionState:
     constraint_revoked: dict[str, list[object]] = field(default_factory=dict)
     constraint_lifecycle: ConstraintLifecycleState = field(default_factory=ConstraintLifecycleState)
     facts: dict[str, object] = field(default_factory=dict)
+    fact_records: dict[str, list[dict]] = field(default_factory=dict)
     session_id: str = 'local'
 
     @property
@@ -105,6 +114,7 @@ class RevisionState:
         self.constraint_revoked.clear()
         self.constraint_lifecycle = ConstraintLifecycleState()
         self.facts.clear()
+        self.fact_records.clear()
 
     def snapshot(self):
         return {
@@ -125,6 +135,10 @@ class RevisionState:
             },
             'constraint_lifecycle': self.constraint_lifecycle.snapshot(),
             'facts': dict(self.facts),
+            'fact_records': {
+                fact: [dict(record) for record in records]
+                for fact, records in self.fact_records.items()
+            },
         }
 
     def restore(self, snapshot):
@@ -150,6 +164,29 @@ class RevisionState:
         if snapshot.get('constraint_lifecycle'):
             self.constraint_lifecycle.restore(snapshot['constraint_lifecycle'])
         self.facts = dict(snapshot.get('facts', {}))
+        self.fact_records = {
+            fact: [dict(record) for record in records]
+            for fact, records in snapshot.get('fact_records', {}).items()
+        }
+
+    def update_fact(self, fact, value, *, source_kind='user_statement', text='', turn=None):
+        turn = len(self.events) + 1 if turn is None else int(turn)
+        priority = FACT_SOURCE_PRIORITY.get(source_kind, 0)
+        record = {
+            'fact': fact,
+            'value': value,
+            'source_kind': source_kind,
+            'turn': turn,
+            'recorded_at_utc': datetime.now(timezone.utc).isoformat(),
+            'text': text,
+            'priority': priority,
+        }
+        self.fact_records.setdefault(fact, []).append(record)
+        del self.fact_records[fact][:-32]
+        current = self.fact_records[fact][-2] if len(self.fact_records[fact]) > 1 else None
+        if current is None or priority >= current['priority']:
+            self.facts[fact] = value
+        return True
 
     def constraint_state(self):
         from .research_constraint_state import ConstraintState
@@ -198,7 +235,15 @@ class RevisionState:
         changed = False
         updates = fact_updates(text)
         if updates:
-            self.facts.update(updates)
+            turn = len(self.events) + 1
+            for fact, value in updates.items():
+                self.update_fact(
+                    fact,
+                    value,
+                    source_kind='user_statement',
+                    text=text,
+                    turn=turn,
+                )
             changed = True
         action = lifecycle_action(text)
         turn = len(self.events) + len(self.constraint_lifecycle.records) + 1
@@ -680,6 +725,12 @@ class RevisionState:
         if re.search(r"约束生命周期|lifecycle", question, re.IGNORECASE):
             return json.dumps(
                 self.constraint_lifecycle.snapshot(),
+                ensure_ascii=False,
+                sort_keys=True,
+            )
+        if re.search(r"事实证据|fact\s*evidence", question, re.IGNORECASE):
+            return json.dumps(
+                self.fact_records,
                 ensure_ascii=False,
                 sort_keys=True,
             )

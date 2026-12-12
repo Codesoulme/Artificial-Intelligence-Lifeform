@@ -504,6 +504,41 @@ class RevisionStateTests(unittest.TestCase):
         state.observe('恢复这个主题的约束。')
         self.assertEqual(state.constraint_state().active, {'max_chars': 80})
 
+    def test_fact_evidence_ledger_records_source_and_latest_value(self):
+        state = RevisionState()
+        state.update_fact(
+            'formal',
+            True,
+            source_kind='document',
+            text='文档说明会议正式。',
+            turn=1,
+        )
+        state.update_fact(
+            'formal',
+            False,
+            source_kind='user_statement',
+            text='现在不是正式场合。',
+            turn=2,
+        )
+        self.assertIs(state.facts['formal'], False)
+        self.assertEqual(len(state.fact_records['formal']), 2)
+        self.assertEqual(
+            [record['source_kind'] for record in state.fact_records['formal']],
+            ['document', 'user_statement'],
+        )
+        restored = RevisionState()
+        restored.restore(state.snapshot())
+        self.assertEqual(restored.fact_records, state.fact_records)
+        state.update_fact(
+            'formal',
+            True,
+            source_kind='document',
+            text='旧文档说正式。',
+            turn=3,
+        )
+        self.assertIs(state.facts['formal'], False)
+        self.assertIn('document', state.answer('只输出事实证据 JSON。'))
+
 
 if __name__ == '__main__':
     unittest.main()
