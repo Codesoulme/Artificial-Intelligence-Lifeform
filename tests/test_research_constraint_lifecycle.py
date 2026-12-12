@@ -5,6 +5,7 @@ from spora.research_constraint_lifecycle import (
     EXPIRED,
     REVOKED,
     SUPERSEDED,
+    SUSPENDED,
     ConstraintLifecycleState,
 )
 
@@ -43,6 +44,39 @@ class ConstraintLifecycleTests(unittest.TestCase):
         restored.restore(snapshot)
         self.assertEqual(restored.snapshot(), snapshot)
         self.assertEqual(restored.compile_constraints().active['forbidden_word'], '显然')
+
+    def test_suspend_resume_exception_and_condition(self):
+        state = ConstraintLifecycleState()
+        numbered = state.add('会议', 'numbered_items', 2, turn=1)
+        state.add(
+            '会议',
+            'max_chars',
+            80,
+            turn=2,
+            condition={'fact': 'formal', 'op': 'eq', 'value': True},
+        )
+        self.assertEqual(
+            state.compile_constraints('会议', facts={'formal': False}).active,
+            {'numbered_items': 2},
+        )
+        self.assertEqual(
+            state.compile_constraints('会议', facts={'formal': True}).active,
+            {'numbered_items': 2, 'max_chars': 80},
+        )
+        self.assertEqual(state.suspend_scope('会议', turn=3), 2)
+        self.assertEqual(state.records[numbered]['status'], SUSPENDED)
+        self.assertEqual(state.compile_constraints('会议', facts={'formal': True}).active, {})
+        self.assertEqual(state.resume_scope('会议', turn=4), 2)
+        state.add_exception('会议', 'numbered_items', 4, turn=5)
+        self.assertEqual(
+            state.compile_constraints('会议', facts={'formal': True}).active['numbered_items'],
+            4,
+        )
+        self.assertEqual(state.consume_exceptions('会议', turn=6), 1)
+        self.assertEqual(
+            state.compile_constraints('会议', facts={'formal': True}).active['numbered_items'],
+            2,
+        )
 
 
 if __name__ == '__main__':

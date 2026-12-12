@@ -40,6 +40,11 @@
   - meeting / travel / study / backup / kitchen / workplace；
   - 无明确主题时沿用 current scope；
   - 查询轮也可切换并持久化 current scope。
+- lifecycle 结构已增加：
+  - SUSPENDED 与 scope 恢复；
+  - one-shot local exception；
+  - 条件约束 facts 过滤；
+  - scope 过期同时清理 active、suspended 和 exception。
 
 ## 结果
 
@@ -79,6 +84,8 @@
   - 自然改写“能改成两条要点吗”“不要出现‘显然’”“结尾加上‘请确认’”均正确进入同一状态；重新加入编号时保留旧 tombstone。
   - 生命周期实机链：三条编号（ACTIVE）→ 两条（旧约束 SUPERSEDED）→ 撤回（新约束 REVOKED）；`current_scope=conversation`，supersedes 链和状态均持久输出。
   - 跨主题实机：会议两条编号、旅行八十字段限制互不串用；查询旅行只返回 `max_chars=80`，回到会议只返回 `numbered_items=2`；lifecycle JSON 同时保留两个 active scope。
+
+注意：暂停/恢复、局部例外和条件 facts 目前只在 typed-state API 与测试中可用，尚未接入默认聊天命令语法。
 
 ### 神经约束操作分类器
 
