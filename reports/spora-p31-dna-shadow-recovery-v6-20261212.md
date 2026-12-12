@@ -28,6 +28,17 @@
 
 `diagnose()` 返回的 `DamageDiagnosis` 绑定产生它的蓝图摘要。精确恢复使用 `repair_verified()`，会复核来源摘要和当前活跃偏差；没有诊断掩码或蓝图摘要不一致就拒绝修复，避免运行时凭阈值猜测并覆盖合法更新。
 
+### 内存恢复控制器
+
+新增架构无关的 `recover_if_needed()`：
+
+- 按层和参数名抓取活跃权重；
+- 生成并校验损坏诊断；
+- 只把诊断出的坐标替换为蓝图值；
+- 应用后运行调用方提供的健康验证；
+- 验证失败时立即恢复修复前的内存权重；
+- 所有输入张量先整体验证，禁止部分写入。
+
 ### 审计流程
 
 用精确活跃蓝图生成损坏掩码，再把该掩码同时用于 EMA 和精确影子恢复。审计同时检查：
@@ -70,7 +81,7 @@ $env:PYTHONPATH="$PWD\runs\open-base-deps;$PWD;$PWD\scripts"
   --profile runs/spora-awake-local
 ```
 
-配套单元测试 `tests.test_self_healing_runtime` 与 `tests.test_recovery_bundle_store` 共 `16/16` 通过。
+配套单元测试 `tests.test_self_healing_runtime`、`tests.test_recovery_bundle_store` 和 `tests.test_model_recovery` 共 `20/20` 通过。
 
 审计完成后自动创建不可变恢复包 `awake-dna-recovery-v6-recovery`，包含 EMA、精确蓝图和审计结果。恢复包清单摘要为 `be3be80676331eae903f84cb3a8a41f31bf924fe19ae52bed0438a233a7e6b1b`。活动指针使用带校验和的 v2 信封，并写入 `active.json` 与 `active.json.bak` 两份；实际读取确认两份均有效，主指针未降级。组合测试覆盖单比特权重变化、NaN/Inf、DNA 张量文件改写、包文件缺失、清单字段篡改、路径逃逸、活动指针中断、单副本指针损坏回退、双副本损坏拒绝和回滚。
 
