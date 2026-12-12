@@ -1,4 +1,4 @@
-# P31 DNA 蓝图与受控恢复 v6
+# P31 DNA 蓝图与受控恢复 v7
 
 2026-12-12。本轮只验证冻结模型版本的参数完整性诊断和受控恢复，不训练中文，也不自动修改在线核心权重。
 
@@ -66,31 +66,42 @@
 
 完整结果：
 
-- `runs/awake-dna-recovery-v6/result.json`
-- `runs/awake-dna-recovery-v6/ema.pt`
-- `runs/awake-dna-recovery-v6/exact.pt`
-- `runs/awake-dna-recovery-v6/recovery-store/active.json`
+- `runs/awake-dna-recovery-v7/result.json`
+- `runs/awake-dna-recovery-v7/ema.pt`
+- `runs/awake-dna-recovery-v7/exact.pt`
+- `runs/awake-dna-recovery-v7/recovery-store/active.json`
 
 复现命令：
 
 ```powershell
 $env:PYTHONPATH="$PWD\runs\open-base-deps;$PWD;$PWD\scripts"
 .\.venv\Scripts\python.exe -X utf8 -m scripts.audit_awake_dna_recovery `
-  --output runs/awake-dna-recovery-v6 `
+  --output runs/awake-dna-recovery-v7 `
   --delta runs/awake-replacement-replay-v2/delta.pt `
   --profile runs/spora-awake-local
 ```
 
 配套单元测试 `tests.test_self_healing_runtime`、`tests.test_recovery_bundle_store` 和 `tests.test_model_recovery` 共 `21/21` 通过。连同 `tests.test_version_chat_commands` 的相关回归共 `37/37`。
 
-审计完成后自动创建不可变恢复包 `awake-dna-recovery-v6-recovery`，包含 EMA、精确蓝图和审计结果。恢复包清单摘要为 `be3be80676331eae903f84cb3a8a41f31bf924fe19ae52bed0438a233a7e6b1b`。活动指针使用带校验和的 v2 信封，并写入 `active.json` 与 `active.json.bak` 两份；实际读取确认两份均有效，主指针未降级。组合测试覆盖单比特权重变化、NaN/Inf、DNA 张量文件改写、包文件缺失、清单字段篡改、路径逃逸、活动指针中断、单副本指针损坏回退、双副本损坏拒绝和回滚。
+审计完成后自动创建不可变恢复包 `awake-dna-recovery-v7-recovery`，包含 EMA、精确蓝图和审计结果。恢复包清单摘要为 `0c245b5779496b2a5a26ff658f971dee3c2e76d6eea96f8f9f3d5a6b77f0b27d`。活动指针使用带校验和的 v2 信封，并写入 `active.json` 与 `active.json.bak` 两份；实际读取确认两份均有效，主指针未降级。组合测试覆盖单比特权重变化、NaN/Inf、DNA 张量文件改写、包文件缺失、清单字段篡改、路径逃逸、活动指针中断、单副本指针损坏回退、双副本损坏拒绝和回滚。
+
+### 多轮恢复保持
+
+四轮序列为：
+
+- `沈亦平常最爱喝什么？`
+- `那上一次记录呢？`
+- `你叫什么名字？`
+- `我昨天吃了什么？`
+
+该序列覆盖当前记忆、历史指代、自名和未知边界。基线对这四轮产生 4/4 可比较动作与回答；它本身对第二、第四轮仍给出“请明确查询对象”的澄清，因此这里比较的是恢复前后行为保持，不是聊天质量通过。精确蓝图三档均保持 `4/4`；EMA 在 10%/50% 保持 `4/4`，80% 降到 `3/4`；损坏状态分别为 `3/4`、`1/4`、`1/4`。父版本回滚三档均为 `3/4`。
 
 ### 加载入口接线
 
 `spora_version_chat` 新增：
 
 ```powershell
-.\spora_version_chat.cmd --recovery-store runs\awake-dna-recovery-v6\recovery-store
+.\spora_version_chat.cmd --recovery-store runs\awake-dna-recovery-v7\recovery-store
 ```
 
 默认只验证当前模型第 6、12 层与活动蓝图一致，不一致就拒绝启动。显式增加 `--recovery-repair` 时，才允许按精确蓝图在内存中修复；不会写回持久化权重。

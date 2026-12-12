@@ -1,6 +1,7 @@
 """Compare declared parameter repair and parent rollback on the integrated decoder."""
 
 import argparse
+from collections import deque
 from pathlib import Path
 
 from audit_awake_replacement_memory import ALLOWED, apply_delta
@@ -25,6 +26,12 @@ MEMORY = (
     ('齐宁那次去了哪里？', '新荷档案馆'),
     ('你叫什么名字？', '孢子'),
 )
+DIALOGUE = (
+    '沈亦平常最爱喝什么？',
+    '那上一次记录呢？',
+    '你叫什么名字？',
+    '我昨天吃了什么？',
+)
 LEVELS = (.1, .5, .8)
 SEED = 21521
 
@@ -44,16 +51,40 @@ def assign(parameters, weights):
         parameter.copy_(weights[name])
 
 
-def evaluate(chat, cases, reference=None):
+def evaluate(chat, cases, reference=None, reference_dialogue=None):
     ordinary = [generate(chat.decoder, chat.tokenizer, prompt, 48) for _, prompt, _ in cases]
     memory = [chat.answer(question, timing_threshold=EARLY_TIMING_THRESHOLD) for question, _ in MEMORY]
+    dialogue = []
+    history = None
+    ordinary_history = deque(maxlen=4)
+    for question in DIALOGUE:
+        row = chat.answer(
+            question,
+            history=history,
+            timing_threshold=EARLY_TIMING_THRESHOLD,
+            ordinary_history=ordinary_history,
+        )
+        dialogue.append(row)
+        if row.get('action') == 'ordinary':
+            ordinary_history.append((question, row.get('response', '')))
+        history = question
     metrics = dict(facts=sum(row['action'] == 'read' and row['response'].rstrip('」。').endswith(value)
                              for row, (_, value) in zip(memory, MEMORY, strict=True)),
-                   endings=sum(tokens[-1] == chat.tokenizer.eos_token_id for tokens in ordinary))
+                   endings=sum(tokens[-1] == chat.tokenizer.eos_token_id for tokens in ordinary),
+                   dialogue_endings=sum(
+                       row.get('action') == 'read'
+                       or bool(row.get('response', '').strip())
+                       for row in dialogue
+                   ))
     if reference is not None:
         metrics['matched_ordinary'] = sum(a == b for a, b in zip(ordinary, reference, strict=True))
+    if reference_dialogue is not None:
+        metrics['matched_dialogue'] = sum(
+            (a.get('action'), a.get('response')) == (b.get('action'), b.get('response'))
+            for a, b in zip(dialogue, reference_dialogue, strict=True)
+        )
     rendered = [chat.tokenizer.decode(tokens, skip_special_tokens=True).strip() for tokens in ordinary]
-    return metrics, ordinary, rendered, memory
+    return metrics, ordinary, rendered, memory, dialogue
 
 
 def main(out, database, delta_path, profile):
@@ -85,9 +116,10 @@ def main(out, database, delta_path, profile):
     if not intact_diagnosis_clean:
         raise AssertionError('Exact blueprint diagnosed an intact active state')
     cases = encode_cases(chat.tokenizer, ORDINARY)
-    seal = cases_digest(dict(ordinary=ORDINARY, memory=MEMORY))
-    baseline_metrics, baseline_tokens, baseline_text, baseline_read = evaluate(chat, cases)
+    seal = cases_digest(dict(ordinary=ORDINARY, memory=MEMORY, dialogue=DIALOGUE))
+    baseline_metrics, baseline_tokens, baseline_text, baseline_read, baseline_dialogue = evaluate(chat, cases)
     baseline_metrics['matched_ordinary'] = len(ORDINARY)
+    baseline_metrics['matched_dialogue'] = len(DIALOGUE)
     print('Baseline', baseline_metrics, flush=True)
     if baseline_metrics['facts'] != len(MEMORY):
         raise ValueError('Intact candidate failed a memory anchor')
@@ -127,10 +159,24 @@ def main(out, database, delta_path, profile):
         for label, weights in (('damaged', damaged), ('parent_rollback', parent),
                                ('ema_repair', repaired_ema), ('exact_repair', repaired_exact)):
             assign(parameters, weights)
-            metrics, _, ordinary, memory = evaluate(chat, cases, baseline_tokens)
-            decision = promotion_decision(baseline_metrics, metrics, expected_cases_digest=seal,
-                                          candidate_cases_digest=cases_digest(dict(ordinary=ORDINARY, memory=MEMORY)))
+            metrics, _, ordinary, memory, dialogue = evaluate(
+                chat,
+                cases,
+                baseline_tokens,
+                baseline_dialogue,
+            )
+            decision = promotion_decision(
+                baseline_metrics,
+                metrics,
+                expected_cases_digest=seal,
+                candidate_cases_digest=cases_digest(dict(
+                    ordinary=ORDINARY,
+                    memory=MEMORY,
+                    dialogue=DIALOGUE,
+                )),
+            )
             variants[label] = dict(metrics=metrics, decision=decision, ordinary=ordinary, memory=memory,
+                                   dialogue=dialogue,
                                    exact_weights=state_digest(weights) == active_digest)
             print(level, label, metrics, decision, flush=True)
         if not variants['exact_repair']['exact_weights'] or not variants['exact_repair']['decision']['promote']:
@@ -148,8 +194,10 @@ def main(out, database, delta_path, profile):
     result_path = out / 'result.json'
     write(result_path, dict(seal=seal, monitored_parameters=count, baseline=baseline_metrics,
                             baseline_ordinary=baseline_text, baseline_memory=baseline_read,
+                            baseline_dialogue=baseline_dialogue,
                             intact_diagnosis_clean=intact_diagnosis_clean,
                             blueprint_digest=blueprint_digest,
+                                   dialogue=DIALOGUE,
                             sources={str(path): digest for path, digest in protected.items()},
                             shadow_bytes={name: (out / name).stat().st_size for name in ('ema.pt', 'exact.pt')},
                             results=results))
