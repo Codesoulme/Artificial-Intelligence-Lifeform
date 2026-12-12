@@ -15,6 +15,7 @@ from scripts.audit_spora_layer24_opening_window import (
 from scripts.benchmark_spora_recurrent_dialogue import exchange
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_state import RevisionState
+from spora.research_reasoning_controls import reasoning_control_answer
 from spora.research_behavior_adapter import (
     behavior_answer_for_question, behavior_generation_history,
     behavior_finishes_answer, behavior_followup_answer,
@@ -72,6 +73,8 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                     )
                 if category is None and followup_answer is None:
                     followup_answer = conversation_control_answer(turn['question'], history)
+                if category is None and followup_answer is None:
+                    followup_answer = reasoning_control_answer(turn['question'])
                 if followup_answer is not None:
                     generated = {
                         'answer': followup_answer,

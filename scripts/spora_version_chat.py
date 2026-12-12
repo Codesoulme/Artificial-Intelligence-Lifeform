@@ -41,6 +41,7 @@ from spora.research_behavior_router import BehaviorRouter
 from spora.research_multi_version_route import resolve_address
 from spora.research_rating_choice_store import RatingChoiceStore
 from spora.research_revision_state import RevisionState
+from spora.research_reasoning_controls import reasoning_control_answer
 from spora.pretrained_attention import SPORAResidualBlock
 from spora.research_recurrent_decode import load_recurrent_replacements
 from spora.research_ttt_ntp import LowRankFastWeight
@@ -448,6 +449,8 @@ class VersionChat:
                     )
                 if behavior is None and followup_answer is None:
                     followup_answer = conversation_control_answer(question, self.history)
+                if behavior is None and followup_answer is None:
+                    followup_answer = reasoning_control_answer(question)
                 if followup_answer is not None:
                     output = {'answer': followup_answer}
                 else:

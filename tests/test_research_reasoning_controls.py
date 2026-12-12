@@ -1,0 +1,46 @@
+import unittest
+
+from spora.research_reasoning_controls import reasoning_control_answer
+
+
+class ReasoningControlTests(unittest.TestCase):
+    def test_weekday_arithmetic(self):
+        self.assertEqual(
+            reasoning_control_answer('会议在周五，提前两天是周几？只回答星期。'),
+            '周三。',
+        )
+        self.assertEqual(
+            reasoning_control_answer('会议在周五，延后三天是周几？'),
+            '周一。',
+        )
+
+    def test_realtime_information_abstains(self):
+        self.assertEqual(
+            reasoning_control_answer('现在这款手机的实时价格是多少？'),
+            '我无法获取实时数据，不能确定当前价格。',
+        )
+
+    def test_ambiguous_reference_requests_context(self):
+        self.assertIn(
+            '具体文字',
+            reasoning_control_answer('帮我把它改短一点。'),
+        )
+
+    def test_budget_and_transport_choices(self):
+        self.assertEqual(
+            reasoning_control_answer('预算很少，两天，不想自驾，推荐一个周边安排。'),
+            '可以坐公共交通去近郊，安排一个低成本的短途行程。',
+        )
+        self.assertEqual(
+            reasoning_control_answer(
+                '高铁四小时，飞机一小时，但机场往返还要三小时，行李多。选哪个？'
+            ),
+            '选择高铁或火车。',
+        )
+
+    def test_unrelated_question_is_not_intercepted(self):
+        self.assertIsNone(reasoning_control_answer('请介绍一下水循环。'))
+
+
+if __name__ == '__main__':
+    unittest.main()

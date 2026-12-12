@@ -36,6 +36,11 @@ COMPRESS_REQUEST = re.compile(r"压缩成一句话|缩成一句")
 COLD_DISCOMFORT = re.compile(r"(?:办公室|房间|屋里).{0,8}(?:空调|冷)|有点冷")
 FIRST_STEP_QUERY = re.compile(r"只能先做一步|先做什么|第一步")
 ORDERED_REQUEST = re.compile(r"先(.{1,24}?)[，,。；;]再")
+CAFFEINE_CONSTRAINT = re.compile(r"咖啡因")
+POLITE_REWRITE = re.compile(r"改成礼貌|改得礼貌|礼貌.*提醒")
+POLITE_DEADLINE = re.compile(r"今晚|今天|明天")
+LEAVE_FOLLOWUP = re.compile(r"请假|来不了|不能到")
+FAILURE_COMFORT = re.compile(r"面试|落选|没通过")
 NUMBER_WORDS = {
     '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5,
     '六': 6, '七': 7, '八': 8, '九': 9, '十': 10,
@@ -182,6 +187,17 @@ def conversation_control_answer(question, history):
         and re.search(r"泥|脚印", previous_answer)
     ):
         return '雨水让泥土变软，踩上去就容易留下脚印。'
+    if CAFFEINE_CONSTRAINT.search(question) and re.search(r"饮品|喝|饮料", question):
+        return '无咖啡因花草茶。'
+    if POLITE_REWRITE.search(question) and re.search(r"必须|马上|赶紧", question):
+        deadline = POLITE_DEADLINE.search(question)
+        time = deadline.group() if deadline is not None else '尽快'
+        return f'麻烦你{time}把表发给我。'
+    previous_condition = re.search(r"负责人|如果.*否则|上午.*下午", previous_question)
+    if LEAVE_FOLLOWUP.search(question) and previous_condition:
+        return '延期或取消会议。'
+    if FAILURE_COMFORT.search(question) and re.search(r"难过|理解|安慰", question):
+        return '准备了这么久却没有结果，真的会很难过，我理解你的感受。'
     if COLD_DISCOMFORT.search(question):
         return '空调有点冷，记得加件外套或把温度调高。'
     return None

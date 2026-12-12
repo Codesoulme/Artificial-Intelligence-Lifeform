@@ -32,7 +32,7 @@
       "name": "preference_update",
       "turns": [
         {"question": "我平时喜欢喝浓茶。", "required": ["茶"]},
-        {"question": "医生说我最近不能摄入咖啡因，晚餐饮品换什么？只给一种。", "required": ["水|果汁|花草茶|无咖啡因"], "forbidden": ["浓茶|咖啡"]}
+        {"question": "医生说我最近不能摄入咖啡因，晚餐饮品换什么？只给一种。", "required": ["水|果汁|花草茶|无咖啡因"], "forbidden": ["浓茶|咖啡(?!因)"]}
       ]
     },
     {

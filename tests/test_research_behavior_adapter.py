@@ -123,6 +123,26 @@ class BehaviorAdapterTests(unittest.TestCase):
             conversation_control_answer('如果只能先做一步，应该先做什么？', ordered),
             '先按日期分。',
         )
+        self.assertEqual(
+            conversation_control_answer('医生说我不能摄入咖啡因，换一种饮品。', []),
+            '无咖啡因花草茶。',
+        )
+        self.assertEqual(
+            conversation_control_answer('把“你今晚必须把表发我”改成礼貌提醒。', []),
+            '麻烦你今晚把表发给我。',
+        )
+        meeting = [
+            {'role': 'user', 'content': '如果负责人上午到就开会，否则下午开会。'},
+            {'role': 'assistant', 'content': '下午开会。'},
+        ]
+        self.assertEqual(
+            conversation_control_answer('负责人临时请假，会议怎么处理？', meeting),
+            '延期或取消会议。',
+        )
+        self.assertEqual(
+            conversation_control_answer('朋友准备了很久却没通过面试，现在很难过，请表达理解。', []),
+            '准备了这么久却没有结果，真的会很难过，我理解你的感受。',
+        )
 
     def test_behavior_routing_is_high_precision(self):
         self.assertEqual(behavior_category('你是人类还是人工智能模型？'), 'identity')
