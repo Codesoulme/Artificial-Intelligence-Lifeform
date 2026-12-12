@@ -1,4 +1,4 @@
-# P31 DNA 蓝图与受控恢复 v5
+# P31 DNA 蓝图与受控恢复 v6
 
 2026-12-12。本轮只验证冻结模型版本的参数完整性诊断和受控恢复，不训练中文，也不自动修改在线核心权重。
 
@@ -55,24 +55,24 @@
 
 完整结果：
 
-- `runs/awake-dna-recovery-v5/result.json`
-- `runs/awake-dna-recovery-v5/ema.pt`
-- `runs/awake-dna-recovery-v5/exact.pt`
-- `runs/awake-dna-recovery-v5/recovery-store/active.json`
+- `runs/awake-dna-recovery-v6/result.json`
+- `runs/awake-dna-recovery-v6/ema.pt`
+- `runs/awake-dna-recovery-v6/exact.pt`
+- `runs/awake-dna-recovery-v6/recovery-store/active.json`
 
 复现命令：
 
 ```powershell
 $env:PYTHONPATH="$PWD\runs\open-base-deps;$PWD;$PWD\scripts"
 .\.venv\Scripts\python.exe -X utf8 -m scripts.audit_awake_dna_recovery `
-  --output runs/awake-dna-recovery-v5 `
+  --output runs/awake-dna-recovery-v6 `
   --delta runs/awake-replacement-replay-v2/delta.pt `
   --profile runs/spora-awake-local
 ```
 
 配套单元测试 `tests.test_self_healing_runtime` 与 `tests.test_recovery_bundle_store` 全部通过。
 
-审计完成后自动创建不可变恢复包 `awake-dna-recovery-v5-recovery`，包含 EMA、精确蓝图和审计结果。恢复包清单摘要为 `415841a077a7ffa6e82dfbd40fa4909995da801de0fd263e7dfee63ec7f53d1b`，活动指针代数为 1。`tests.test_recovery_bundle_store` 验证了包篡改、路径逃逸、活动指针中断和回滚。
+审计完成后自动创建不可变恢复包 `awake-dna-recovery-v6-recovery`，包含 EMA、精确蓝图和审计结果。恢复包清单摘要为 `be3be80676331eae903f84cb3a8a41f31bf924fe19ae52bed0438a233a7e6b1b`。活动指针使用带校验和的 v2 信封，并写入 `active.json` 与 `active.json.bak` 两份；实际读取确认两份均有效，主指针未降级。`tests.test_recovery_bundle_store` 的 6 项测试验证了包篡改、路径逃逸、活动指针中断、单副本指针损坏回退、双副本损坏拒绝和回滚。
 
 ## 结论
 

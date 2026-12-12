@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -75,6 +76,22 @@ class RecoveryBundleStoreTests(unittest.TestCase):
         self.assertEqual(rolled['previous_bundle_id'], 'bundle-2')
         rolled_forward = rollback_bundle(self.root, expected_active_bundle_id='bundle-1')
         self.assertEqual(rolled_forward['bundle_id'], 'bundle-2')
+
+    def test_pointer_checksum_and_backup_recover_single_copy_corruption(self):
+        create_bundle(self.root, 'bundle-1', {'file.bin': self.source_one})
+        activate_bundle(self.root, 'bundle-1')
+        active = self.root / 'active.json'
+        payload = json.loads(active.read_text(encoding='utf-8'))
+        payload['payload']['generation'] = 99
+        active.write_text(json.dumps(payload), encoding='utf-8')
+        restored = load_active_bundle(self.root)
+        self.assertEqual(restored['pointer_source'], 'active.json.bak')
+        self.assertTrue(restored['pointer_fallback'])
+        self.assertEqual(restored['pointer']['bundle_id'], 'bundle-1')
+        backup = self.root / 'active.json.bak'
+        backup.write_text('{bad', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'No valid recovery pointer'):
+            load_active_bundle(self.root)
 
     def test_duplicate_bundle_and_unexpected_files_are_rejected(self):
         first = create_bundle(self.root, 'bundle-1', {'file.bin': self.source_one})

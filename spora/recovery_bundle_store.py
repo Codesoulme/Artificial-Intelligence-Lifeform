@@ -15,6 +15,8 @@ from .research_file_lock import exclusive_file_lock
 
 BUNDLE_FORMAT = 'spora-recovery-bundle-v1'
 POINTER_FORMAT = 'spora-recovery-pointer-v1'
+POINTER_ENVELOPE_FORMAT = 'spora-recovery-pointer-v2'
+POINTER_NAMES = ('active.json', 'active.json.bak')
 BUNDLE_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$')
 
 
@@ -108,15 +110,11 @@ def _manifest_payload(bundle_id, files, metadata):
     }
 
 
-def _read_pointer(root):
-    path = Path(root) / 'active.json'
-    if not path.exists():
-        return None
-    try:
-        pointer = json.loads(path.read_text(encoding='utf-8'))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
-        raise ValueError('Recovery pointer is unreadable') from error
-    if not isinstance(pointer, dict) or pointer.get('format') != POINTER_FORMAT:
+def _validate_pointer(pointer):
+    if (
+        not isinstance(pointer, dict)
+        or pointer.get('format') != POINTER_FORMAT
+    ):
         raise ValueError('Recovery pointer format is invalid')
     _validated_id(pointer.get('bundle_id'), 'active bundle id')
     if pointer.get('previous_bundle_id') is not None:
@@ -130,6 +128,84 @@ def _read_pointer(root):
     if type(pointer.get('generation')) is not int or pointer['generation'] < 1:
         raise ValueError('Recovery pointer generation is invalid')
     return pointer
+
+
+def _read_pointer_file(path):
+    path = Path(path)
+    if not path.exists():
+        return None
+    try:
+        payload = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise ValueError('Recovery pointer is unreadable') from error
+    if isinstance(payload, dict) and payload.get('format') == POINTER_ENVELOPE_FORMAT:
+        pointer = payload.get('payload')
+        checksum = payload.get('pointer_sha256')
+        if (
+            not isinstance(checksum, str)
+            or hashlib.sha256(_canonical(pointer).encode('utf-8')).hexdigest()
+            != checksum
+        ):
+            raise ValueError('Recovery pointer checksum mismatch')
+    else:
+        pointer = payload
+    return _validate_pointer(pointer)
+
+
+def _read_pointer_status(root):
+    root = Path(root)
+    candidates = []
+    errors = {}
+    for name in POINTER_NAMES:
+        try:
+            pointer = _read_pointer_file(root / name)
+        except ValueError as error:
+            errors[name] = str(error)
+            continue
+        if pointer is not None:
+            candidates.append((pointer, name))
+    if not candidates:
+        if errors:
+            raise ValueError(f'No valid recovery pointer: {errors}')
+        return None
+    candidates.sort(key=lambda item: item[0]['generation'], reverse=True)
+    highest, source = candidates[0]
+    if (
+        len(candidates) > 1
+        and candidates[1][0]['generation'] == highest['generation']
+        and candidates[1][0] != highest
+    ):
+        raise ValueError('Recovery pointer replicas disagree at the same generation')
+    return {
+        'pointer': highest,
+        'source': source,
+        'fallback': source != POINTER_NAMES[0],
+        'valid_sources': [name for _, name in candidates],
+        'errors': errors,
+    }
+
+
+def _read_pointer(root):
+    status = _read_pointer_status(root)
+    return None if status is None else status['pointer']
+
+
+def _write_pointer_replicas(root, pointer):
+    root = Path(root)
+    envelope = {
+        'format': POINTER_ENVELOPE_FORMAT,
+        'pointer_sha256': hashlib.sha256(
+            _canonical(pointer).encode('utf-8')
+        ).hexdigest(),
+        'payload': pointer,
+    }
+    _write_json(root / POINTER_NAMES[0], envelope)
+    backup_error = None
+    try:
+        _write_json(root / POINTER_NAMES[1], envelope)
+    except OSError as error:
+        backup_error = str(error)
+    return backup_error
 
 
 def create_bundle(root, bundle_id, files, *, metadata=None):
@@ -277,7 +353,9 @@ def activate_bundle(root, bundle_id, *, expected_manifest_sha256=None,
             ),
             'activated_at_utc': datetime.now(timezone.utc).isoformat(),
         }
-        _write_json(root / 'active.json', pointer)
+        backup_error = _write_pointer_replicas(root, pointer)
+        if backup_error is not None:
+            pointer = {**pointer, 'backup_write_error': backup_error}
         return pointer
 
 
@@ -285,13 +363,21 @@ def load_active_bundle(root):
     """Load and fully verify the currently active recovery bundle."""
     root = Path(root)
     with _store_lock(root):
-        pointer = _read_pointer(root)
-        if pointer is None:
+        status = _read_pointer_status(root)
+        if status is None:
             raise ValueError('No active recovery bundle')
+        pointer = status['pointer']
         bundle = inspect_bundle(root, pointer['bundle_id'])
         if bundle['manifest_sha256'] != pointer['manifest_sha256']:
             raise ValueError('Active recovery bundle differs from its pointer')
-        return {'pointer': pointer, 'bundle': bundle}
+        return {
+            'pointer': pointer,
+            'bundle': bundle,
+            'pointer_source': status['source'],
+            'pointer_fallback': status['fallback'],
+            'pointer_valid_sources': status['valid_sources'],
+            'pointer_errors': status['errors'],
+        }
 
 
 def rollback_bundle(root, *, expected_active_bundle_id=None):
@@ -318,5 +404,7 @@ def rollback_bundle(root, *, expected_active_bundle_id=None):
             'generation': current['generation'] + 1,
             'activated_at_utc': datetime.now(timezone.utc).isoformat(),
         }
-        _write_json(root / 'active.json', pointer)
+        backup_error = _write_pointer_replicas(root, pointer)
+        if backup_error is not None:
+            pointer = {**pointer, 'backup_write_error': backup_error}
         return pointer
