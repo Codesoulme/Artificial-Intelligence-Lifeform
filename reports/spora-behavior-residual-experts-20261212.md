@@ -43,6 +43,17 @@ v5：1. 保存记忆和经历。 2. 识别和记忆关键事件和信息。 3. �
 
 模型保留了列表语义，却丢失了严格编号格式。说明“专家隔离”只阻止参数影响其他类别，不能保证专家本身的格式稳定。
 
+## 实验三：温和全局续训
+
+为避免 v6 的大步更新造成覆盖，又从 v5 起点执行了一次温和续训：
+
+- 使用原始 62 条和新增 46 条行为样本。
+- 160 步，学习率 `2e-5`，保持 KL `0.15`。
+- 旧对话回放 93 条。
+- 耗时约 100 秒，显存峰值约 3.55 GiB。
+
+开放聊天留出仍只有 **6/10**，身份、雨天替代计划和三点编号出现倒退。这说明 v6 的失败不只是学习率过大；当前低秩残差容量、样本规模和目标定义都不足以承担通用语言 SFT。
+
 ## 决策
 
 - 默认行为残差继续使用 v5。
@@ -75,6 +86,8 @@ v5：1. 保存记忆和经历。 2. 识别和记忆关键事件和信息。 3. �
 - [列表专家开放聊天结果](../runs/research/spora-open-chat-v12-context-list-expert/result.json)
 - [v6 训练结果](../runs/research/spora-open-chat-residual-v6/result.json)
 - [列表专家训练结果](../runs/research/spora-list-residual-v1/result.json)
+- [温和续训训练结果](../runs/research/spora-gentle-style-residual-v7/result.json)
+- [温和续训开放聊天结果](../runs/research/spora-open-chat-v13-gentle-style/result.json)
 - [新增行为数据](../data/spora-open-chat-behavior-training-v2-20261212.json)
 
 当前稳定组合的完整回归仍为 `107/107`。
