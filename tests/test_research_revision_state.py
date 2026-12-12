@@ -30,6 +30,45 @@ class RevisionStateTests(unittest.TestCase):
         estimated.observe_spans("后来改到晚上八点二十。", [])
         self.assertEqual(estimated.answer("最终几点？只回答时间。"), "晚上八点二十。")
 
+    def test_typed_constraints_are_part_of_revision_state_and_persist(self):
+        state = RevisionState()
+        state.observe('请用三条编号事项回答。')
+        state.observe('把编号事项改成两条，最后再写“请确认”。')
+        state.observe('撤回编号要求，不用编号了。')
+        expected = state.constraint_state().json()
+        self.assertEqual(
+            state.answer('只输出当前约束状态 JSON，不要解释。'),
+            expected,
+        )
+        restored = RevisionState()
+        restored.restore(state.snapshot())
+        self.assertEqual(restored.constraint_state().json(), expected)
+
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'revision.json'
+            digest = 'b' * 64
+            learner = LearnedRevisionState(
+                state,
+                None,
+                None,
+                None,
+                state_path=path,
+                head_sha256=digest,
+            )
+            learner._save()
+            reloaded = LearnedRevisionState(
+                RevisionState(),
+                None,
+                None,
+                None,
+                state_path=path,
+                head_sha256=digest,
+            )
+            self.assertEqual(
+                reloaded.answer('只输出当前约束状态 JSON，不要解释。'),
+                expected,
+            )
+
     def test_role_update_removes_cancelled_task(self):
         state = RevisionState()
         state.observe("赵晴负责签到，韩州负责发资料，苏瑶负责拍照。")

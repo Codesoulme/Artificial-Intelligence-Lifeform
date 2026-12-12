@@ -68,6 +68,8 @@ class RevisionState:
     decisions: list[dict] = field(default_factory=list)
     time_value: str | None = None
     time_history: list[str] = field(default_factory=list)
+    constraint_active: dict[str, object] = field(default_factory=dict)
+    constraint_revoked: dict[str, list[object]] = field(default_factory=dict)
     session_id: str = 'local'
 
     @property
@@ -94,6 +96,8 @@ class RevisionState:
         self.decisions.clear()
         self.time_value = None
         self.time_history.clear()
+        self.constraint_active.clear()
+        self.constraint_revoked.clear()
 
     def snapshot(self):
         return {
@@ -108,6 +112,10 @@ class RevisionState:
             'decisions': [dict(value) for value in self.decisions],
             'time_value': self.time_value,
             'time_history': list(self.time_history),
+            'constraint_active': dict(self.constraint_active),
+            'constraint_revoked': {
+                family: list(values) for family, values in self.constraint_revoked.items()
+            },
         }
 
     def restore(self, snapshot):
@@ -124,6 +132,32 @@ class RevisionState:
         self.decisions = [dict(value) for value in snapshot.get('decisions', ())]
         self.time_value = snapshot.get('time_value')
         self.time_history = list(snapshot.get('time_history', ()))
+        self.constraint_active = dict(snapshot.get('constraint_active', {}))
+        self.constraint_revoked = {
+            family: list(values)
+            for family, values in snapshot.get('constraint_revoked', {}).items()
+        }
+
+    def constraint_state(self):
+        from .research_constraint_state import ConstraintState
+        return ConstraintState(
+            active=dict(self.constraint_active),
+            revoked={
+                family: list(values)
+                for family, values in self.constraint_revoked.items()
+            },
+        )
+
+    def _apply_constraint_edits(self, text):
+        from .research_constraint_parser import apply_constraint_edits
+        state = self.constraint_state()
+        if not apply_constraint_edits(text, state):
+            return False
+        self.constraint_active = dict(state.active)
+        self.constraint_revoked = {
+            family: list(values) for family, values in state.revoked.items()
+        }
+        return True
 
     def ledger_snapshot(self):
         return {
@@ -361,6 +395,7 @@ class RevisionState:
         self.resolve_conflicts(text)
         ordered = sorted(spans, key=lambda span: (span.start, span.end))
         self._update_time(text)
+        self._apply_constraint_edits(text)
         triggers = [span for span in ordered if span.kind == 'trigger']
         people = [span for span in ordered if span.kind == 'person']
         tasks = [span for span in ordered if span.kind == 'task']
@@ -444,10 +479,13 @@ class RevisionState:
     def observe(self, text):
         """Apply explicit assignments and transfers from one user turn."""
         if re.search(r"谁|什么|多少|哪里|哪一|吗|？|\?", text):
+            if re.search(r"约束状态|状态\s*JSON", text):
+                return
             return
         before = self.snapshot()
         self.resolve_conflicts(text)
         self._update_time(text)
+        self._apply_constraint_edits(text)
         for match in ROLE_ASSIGNMENT.finditer(text):
             name, task = match.groups()
             self.names.add(name)
@@ -528,6 +566,8 @@ class RevisionState:
 
     def answer(self, question):
         """Return an answer only when an explicit current-state query matches."""
+        if re.search(r"约束状态|状态\s*JSON", question):
+            return self.constraint_state().json()
         if self.time_value is not None and not TIME_OR_PLACE_QUERY.search(question):
             if PURE_TIME_QUERY.search(question) or TIME_UPDATE.search(question):
                 return f"{self.time_value}。"

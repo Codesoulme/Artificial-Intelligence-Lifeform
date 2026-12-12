@@ -1,6 +1,7 @@
 {
   "state_cases": 24,
   "state_exact": 24,
+  "revision_exact": 24,
   "state_rows": [
     {
       "id": "development-000",
@@ -22,6 +23,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -40,7 +59,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-001",
@@ -62,6 +82,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -80,7 +118,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-002",
@@ -102,6 +141,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -120,7 +177,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-003",
@@ -142,6 +200,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -160,7 +236,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-004",
@@ -182,6 +259,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -200,7 +295,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-005",
@@ -222,6 +318,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -240,7 +354,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-006",
@@ -262,6 +377,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -280,7 +413,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-007",
@@ -302,6 +436,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -320,7 +472,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-008",
@@ -342,6 +495,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -360,7 +531,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-009",
@@ -382,6 +554,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -400,7 +590,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-010",
@@ -422,6 +613,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -440,7 +649,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-011",
@@ -462,6 +672,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -480,7 +708,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-012",
@@ -502,6 +731,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -520,7 +767,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-013",
@@ -542,6 +790,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -560,7 +826,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-014",
@@ -582,6 +849,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -600,7 +885,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-015",
@@ -622,6 +908,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -640,7 +944,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-016",
@@ -662,6 +967,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -680,7 +1003,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-017",
@@ -702,6 +1026,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -720,7 +1062,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-018",
@@ -742,6 +1085,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -760,7 +1121,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-019",
@@ -782,6 +1144,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -800,7 +1180,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-020",
@@ -822,6 +1203,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -840,7 +1239,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-021",
@@ -862,6 +1262,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -880,7 +1298,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-022",
@@ -902,6 +1321,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -920,7 +1357,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     },
     {
       "id": "development-023",
@@ -942,6 +1380,24 @@
           }
         ]
       },
+      "revision_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
       "expected_state": {
         "active": [
           {
@@ -960,7 +1416,8 @@
           }
         ]
       },
-      "exact": true
+      "exact": true,
+      "revision_exact": true
     }
   ],
   "response_cases": 24,

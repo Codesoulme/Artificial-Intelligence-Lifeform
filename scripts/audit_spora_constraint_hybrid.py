@@ -7,6 +7,7 @@ from pathlib import Path
 from spora.research_constraint_guard import guard_constraint_response
 from spora.research_constraint_parser import compile_constraint_state
 from spora.research_constraint_state import ConstraintState, check_response
+from spora.research_revision_state import RevisionState
 
 
 def audit(development, response_result=None):
@@ -16,11 +17,17 @@ def audit(development, response_result=None):
     state_rows = []
     for dialogue, preference in zip(primary, development['preferences'], strict=True):
         state = compile_constraint_state(question for question, _ in dialogue)
+        revision = RevisionState()
+        for question, _ in dialogue:
+            revision.observe(question)
+        revision_state = revision.constraint_state().canonical()
         state_rows.append({
             'id': preference['id'],
             'compiled_state': state.canonical(),
+            'revision_state': revision_state,
             'expected_state': preference['state'],
             'exact': state.canonical() == preference['state'],
+            'revision_exact': revision_state == preference['state'],
         })
     response_rows = []
     if response_result is not None:
@@ -41,6 +48,7 @@ def audit(development, response_result=None):
     return {
         'state_cases': len(state_rows),
         'state_exact': sum(row['exact'] for row in state_rows),
+        'revision_exact': sum(row['revision_exact'] for row in state_rows),
         'state_rows': state_rows,
         'response_cases': len(response_rows),
         'response_guarded': sum(row['guarded_passed'] for row in response_rows),
@@ -49,7 +57,7 @@ def audit(development, response_result=None):
 
 
 def main(args):
-    if args.output.exists():
+    if args.output.exists() and not args.force:
         raise FileExistsError(args.output)
     development = json.loads(args.development.read_text(encoding='utf-8'))
     response_result = (
@@ -64,6 +72,7 @@ def main(args):
     )
     print(json.dumps({
         'state_exact': result['state_exact'],
+        'revision_exact': result['revision_exact'],
         'state_cases': result['state_cases'],
         'response_guarded': result['response_guarded'],
         'response_cases': result['response_cases'],
@@ -75,4 +84,5 @@ if __name__ == '__main__':
     parser.add_argument('development', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--response-result', type=Path)
+    parser.add_argument('--force', action='store_true')
     main(parser.parse_args())

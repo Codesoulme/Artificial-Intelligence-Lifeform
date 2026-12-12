@@ -41,6 +41,11 @@ def load_revision_state(path, expected_head_sha256):
     state.decisions = [dict(value) for value in values.get('decisions', ())]
     state.time_value = values.get('time_value')
     state.time_history = list(values.get('time_history', ()))
+    state.constraint_active = dict(values.get('constraint_active', {}))
+    state.constraint_revoked = {
+        family: list(items)
+        for family, items in values.get('constraint_revoked', {}).items()
+    }
     state.session_id = values.get('session_id', 'local')
     if state.events and (
             not state.sources or not state.timestamps
@@ -76,6 +81,8 @@ def save_revision_state(path, state, expected_head_sha256, revision):
             'decisions': state.decisions,
             'time_value': state.time_value,
             'time_history': list(state.time_history),
+            'constraint_active': state.constraint_active,
+            'constraint_revoked': state.constraint_revoked,
             'session_id': state.session_id,
         },
     }
