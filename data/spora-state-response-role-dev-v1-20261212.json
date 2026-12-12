@@ -1,0 +1,477 @@
+{
+  "domain": "role",
+  "examples": [
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "唐舟签到，许岚发资料，周棠拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "许岚发资料，周棠拍照，闻溪整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "周棠拍照，闻溪整理书架，宋遥检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "闻溪整理书架，宋遥检查门窗，秦川记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "宋遥检查门窗，秦川记录时间，唐舟签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "秦川记录时间，唐舟签到，许岚发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "唐舟签到，许岚发资料，周棠拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "许岚发资料，周棠拍照，闻溪整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "周棠拍照，闻溪整理书架，宋遥检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "闻溪整理书架，宋遥检查门窗，秦川记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "宋遥检查门窗，秦川记录时间，唐舟签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "秦川记录时间，唐舟签到，许岚发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "唐舟签到，许岚发资料，周棠拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "许岚发资料，周棠拍照，闻溪整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "周棠拍照，闻溪整理书架，宋遥检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "闻溪整理书架，宋遥检查门窗，秦川记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "宋遥检查门窗，秦川记录时间，唐舟签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "秦川记录时间，唐舟签到，许岚发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "唐舟签到，许岚发资料，周棠拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "许岚发资料，周棠拍照，闻溪整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "周棠拍照，闻溪整理书架，宋遥检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "闻溪整理书架，宋遥检查门窗，秦川记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "宋遥检查门窗，秦川记录时间，唐舟签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "秦川记录时间，唐舟签到，许岚发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "唐舟签到，许岚发资料，周棠拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "许岚发资料，周棠拍照，闻溪整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "周棠拍照，闻溪整理书架，宋遥检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "闻溪整理书架，宋遥检查门窗，秦川记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "宋遥检查门窗，秦川记录时间，唐舟签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "秦川记录时间，唐舟签到，许岚发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "唐舟签到，许岚发资料，周棠拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "许岚发资料，周棠拍照，闻溪整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "周棠拍照，闻溪整理书架，宋遥检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "闻溪整理书架，宋遥检查门窗，秦川记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "宋遥检查门窗，秦川记录时间，唐舟签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "role": "user"
+        },
+        {
+          "content": "秦川记录时间，唐舟签到，许岚发资料。",
+          "role": "assistant"
+        }
+      ]
+    }
+  ],
+  "format": "spora-state-response-v1",
+  "questions": 66,
+  "scope": "Explicit structured state to natural-language response only.",
+  "split": "dev"
+}

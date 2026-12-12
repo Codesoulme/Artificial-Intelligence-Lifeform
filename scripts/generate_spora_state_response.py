@@ -73,7 +73,7 @@ def build(split):
             _state_prompt(state, fallback),
             f'{first}。',
         ))
-    for index in range(18):
+    for index in range(36):
         first = names[index % len(names)]
         second = names[(index + 1) % len(names)]
         third = names[(index + 2) % len(names)]
@@ -94,7 +94,7 @@ def build(split):
             _state_prompt(state, question),
             f'{first}{a}，{second}{b}，{third}{c}。',
         ))
-    for index in range(18):
+    for index in range(48):
         item = items[(index + 1) % len(items)]
         state = {
             'facts': {'purchase': f'{index + 2}斤{item}'},

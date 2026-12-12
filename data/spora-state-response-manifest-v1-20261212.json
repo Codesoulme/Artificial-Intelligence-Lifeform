@@ -1,10 +1,10 @@
 {
-  "dev_examples": 84,
-  "dev_sha256": "bdb093bc2c804974a08e65a1e12e230b701cc0cc1e7601652200d985b9d897d3",
+  "dev_examples": 132,
+  "dev_sha256": "b3e138950972fa9230d1c23c8fdfda23c05bb4480603c9bf818b9c58d3254d81",
   "exact_prompt_overlap": 0,
   "format": "spora-state-response-manifest-v1",
-  "heldout_scenarios": 84,
-  "heldout_sha256": "410ea20cb547c329836793a3798a4eba8f1fb825a371278f4e182e6a1a1b21e6",
-  "train_examples": 84,
-  "train_sha256": "dfd7ba1bbfe62202c4959d3000d3a96cb0798b7a472ee829f4a080bc8bc0e16c"
+  "heldout_scenarios": 132,
+  "heldout_sha256": "e47ecc7cad06ce20eb51dbaf3ea871d69f3e2d1e838af70b204efe537998ac44",
+  "train_examples": 132,
+  "train_sha256": "f9d3f693ca09fbe74e1ef5f453f7e4b9b1adf9ac782137506c49c4d5067445a1"
 }

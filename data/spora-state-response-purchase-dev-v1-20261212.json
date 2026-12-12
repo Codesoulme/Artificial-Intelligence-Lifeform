@@ -1,0 +1,633 @@
+{
+  "domain": "purchase",
+  "examples": [
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"2斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "2斤白水壶。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"3斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "3斤门卡。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"4斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "4斤黑帽子。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"5斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "5斤资料夹。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"6斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "6斤手电筒。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"7斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "7斤绿伞。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"8斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "8斤白水壶。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"9斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "9斤门卡。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"10斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "10斤黑帽子。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"11斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "11斤资料夹。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"12斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "12斤手电筒。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"13斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "13斤绿伞。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"14斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "14斤白水壶。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"15斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "15斤门卡。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"16斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "16斤黑帽子。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"17斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "17斤资料夹。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"18斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "18斤手电筒。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"19斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "19斤绿伞。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"20斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "20斤白水壶。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"21斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "21斤门卡。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"22斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "22斤黑帽子。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"23斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "23斤资料夹。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"24斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "24斤手电筒。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"25斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "25斤绿伞。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"26斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "26斤白水壶。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"27斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "27斤门卡。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"28斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "28斤黑帽子。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"29斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "29斤资料夹。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"30斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "30斤手电筒。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"31斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "31斤绿伞。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"32斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "32斤白水壶。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"33斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "33斤门卡。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"34斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "34斤黑帽子。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"35斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "35斤资料夹。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"36斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "36斤手电筒。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"37斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "37斤绿伞。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"38斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "38斤白水壶。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"39斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "39斤门卡。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"40斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "40斤黑帽子。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"41斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "41斤资料夹。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"42斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "42斤手电筒。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"43斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "43斤绿伞。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"44斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "44斤白水壶。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"45斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "45斤门卡。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"46斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "46斤黑帽子。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"47斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "47斤资料夹。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"48斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "48斤手电筒。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"49斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "role": "user"
+        },
+        {
+          "content": "49斤绿伞。",
+          "role": "assistant"
+        }
+      ]
+    }
+  ],
+  "format": "spora-state-response-v1",
+  "questions": 66,
+  "scope": "Explicit structured state to natural-language response only.",
+  "split": "dev"
+}

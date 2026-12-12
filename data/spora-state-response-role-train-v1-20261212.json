@@ -1,0 +1,477 @@
+{
+  "domain": "role",
+  "examples": [
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"签到\": \"顾言\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "顾言签到，林可发资料，苏禾拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"整理书架\": \"温宁\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "林可发资料，苏禾拍照，温宁整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"苏禾\", \"整理书架\": \"温宁\", \"检查门窗\": \"程野\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "苏禾拍照，温宁整理书架，程野检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"温宁\", \"检查门窗\": \"程野\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "温宁整理书架，程野检查门窗，陆青记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"程野\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "程野检查门窗，陆青记录时间，顾言签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "陆青记录时间，顾言签到，林可发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"签到\": \"顾言\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "顾言签到，林可发资料，苏禾拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"整理书架\": \"温宁\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "林可发资料，苏禾拍照，温宁整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"苏禾\", \"整理书架\": \"温宁\", \"检查门窗\": \"程野\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "苏禾拍照，温宁整理书架，程野检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"温宁\", \"检查门窗\": \"程野\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "温宁整理书架，程野检查门窗，陆青记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"程野\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "程野检查门窗，陆青记录时间，顾言签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "陆青记录时间，顾言签到，林可发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"签到\": \"顾言\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "顾言签到，林可发资料，苏禾拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"整理书架\": \"温宁\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "林可发资料，苏禾拍照，温宁整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"苏禾\", \"整理书架\": \"温宁\", \"检查门窗\": \"程野\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "苏禾拍照，温宁整理书架，程野检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"温宁\", \"检查门窗\": \"程野\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "温宁整理书架，程野检查门窗，陆青记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"程野\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "程野检查门窗，陆青记录时间，顾言签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "陆青记录时间，顾言签到，林可发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"签到\": \"顾言\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "顾言签到，林可发资料，苏禾拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"整理书架\": \"温宁\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "林可发资料，苏禾拍照，温宁整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"苏禾\", \"整理书架\": \"温宁\", \"检查门窗\": \"程野\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "苏禾拍照，温宁整理书架，程野检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"温宁\", \"检查门窗\": \"程野\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "温宁整理书架，程野检查门窗，陆青记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"程野\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "程野检查门窗，陆青记录时间，顾言签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "陆青记录时间，顾言签到，林可发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"签到\": \"顾言\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "顾言签到，林可发资料，苏禾拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"整理书架\": \"温宁\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "林可发资料，苏禾拍照，温宁整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"苏禾\", \"整理书架\": \"温宁\", \"检查门窗\": \"程野\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "苏禾拍照，温宁整理书架，程野检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"温宁\", \"检查门窗\": \"程野\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "温宁整理书架，程野检查门窗，陆青记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"程野\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "程野检查门窗，陆青记录时间，顾言签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "陆青记录时间，顾言签到，林可发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"签到\": \"顾言\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "顾言签到，林可发资料，苏禾拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"整理书架\": \"温宁\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "林可发资料，苏禾拍照，温宁整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"苏禾\", \"整理书架\": \"温宁\", \"检查门窗\": \"程野\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "苏禾拍照，温宁整理书架，程野检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"温宁\", \"检查门窗\": \"程野\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "温宁整理书架，程野检查门窗，陆青记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"程野\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "程野检查门窗，陆青记录时间，顾言签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "陆青记录时间，顾言签到，林可发资料。",
+          "role": "assistant"
+        }
+      ]
+    }
+  ],
+  "format": "spora-state-response-v1",
+  "questions": 66,
+  "scope": "Explicit structured state to natural-language response only.",
+  "split": "train"
+}

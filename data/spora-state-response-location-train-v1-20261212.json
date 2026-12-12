@@ -1,0 +1,633 @@
+{
+  "domain": "location",
+  "examples": [
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"蓝伞\", \"location_history\": {\"蓝伞\": [\"窗台\", \"玄关\"]}, \"locations\": {\"蓝伞\": \"玄关\"}}\n[QUESTION]\n蓝伞现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "玄关。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"蓝伞\", \"location_history\": {\"蓝伞\": [\"窗台\", \"玄关\"]}, \"locations\": {\"蓝伞\": \"玄关\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "窗台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"红围巾\", \"location_history\": {\"红围巾\": [\"书桌\", \"书架\"]}, \"locations\": {\"红围巾\": \"书架\"}}\n[QUESTION]\n红围巾现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"红围巾\", \"location_history\": {\"红围巾\": [\"书桌\", \"书架\"]}, \"locations\": {\"红围巾\": \"书架\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "书桌。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"钥匙串\", \"location_history\": {\"钥匙串\": [\"玄关\", \"厨房\"]}, \"locations\": {\"钥匙串\": \"厨房\"}}\n[QUESTION]\n钥匙串现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "厨房。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"钥匙串\", \"location_history\": {\"钥匙串\": [\"玄关\", \"厨房\"]}, \"locations\": {\"钥匙串\": \"厨房\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "玄关。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"灰手套\", \"location_history\": {\"灰手套\": [\"书架\", \"阳台\"]}, \"locations\": {\"灰手套\": \"阳台\"}}\n[QUESTION]\n灰手套现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "阳台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"灰手套\", \"location_history\": {\"灰手套\": [\"书架\", \"阳台\"]}, \"locations\": {\"灰手套\": \"阳台\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"文件袋\", \"location_history\": {\"文件袋\": [\"厨房\", \"窗台\"]}, \"locations\": {\"文件袋\": \"窗台\"}}\n[QUESTION]\n文件袋现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "窗台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"文件袋\", \"location_history\": {\"文件袋\": [\"厨房\", \"窗台\"]}, \"locations\": {\"文件袋\": \"窗台\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "厨房。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"小台灯\", \"location_history\": {\"小台灯\": [\"阳台\", \"书桌\"]}, \"locations\": {\"小台灯\": \"书桌\"}}\n[QUESTION]\n小台灯现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "书桌。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"小台灯\", \"location_history\": {\"小台灯\": [\"阳台\", \"书桌\"]}, \"locations\": {\"小台灯\": \"书桌\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "阳台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"蓝伞\", \"location_history\": {\"蓝伞\": [\"窗台\", \"玄关\"]}, \"locations\": {\"蓝伞\": \"玄关\"}}\n[QUESTION]\n蓝伞现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "玄关。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"蓝伞\", \"location_history\": {\"蓝伞\": [\"窗台\", \"玄关\"]}, \"locations\": {\"蓝伞\": \"玄关\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "窗台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"红围巾\", \"location_history\": {\"红围巾\": [\"书桌\", \"书架\"]}, \"locations\": {\"红围巾\": \"书架\"}}\n[QUESTION]\n红围巾现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"红围巾\", \"location_history\": {\"红围巾\": [\"书桌\", \"书架\"]}, \"locations\": {\"红围巾\": \"书架\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "书桌。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"钥匙串\", \"location_history\": {\"钥匙串\": [\"玄关\", \"厨房\"]}, \"locations\": {\"钥匙串\": \"厨房\"}}\n[QUESTION]\n钥匙串现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "厨房。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"钥匙串\", \"location_history\": {\"钥匙串\": [\"玄关\", \"厨房\"]}, \"locations\": {\"钥匙串\": \"厨房\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "玄关。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"灰手套\", \"location_history\": {\"灰手套\": [\"书架\", \"阳台\"]}, \"locations\": {\"灰手套\": \"阳台\"}}\n[QUESTION]\n灰手套现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "阳台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"灰手套\", \"location_history\": {\"灰手套\": [\"书架\", \"阳台\"]}, \"locations\": {\"灰手套\": \"阳台\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"文件袋\", \"location_history\": {\"文件袋\": [\"厨房\", \"窗台\"]}, \"locations\": {\"文件袋\": \"窗台\"}}\n[QUESTION]\n文件袋现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "窗台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"文件袋\", \"location_history\": {\"文件袋\": [\"厨房\", \"窗台\"]}, \"locations\": {\"文件袋\": \"窗台\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "厨房。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"小台灯\", \"location_history\": {\"小台灯\": [\"阳台\", \"书桌\"]}, \"locations\": {\"小台灯\": \"书桌\"}}\n[QUESTION]\n小台灯现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "书桌。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"小台灯\", \"location_history\": {\"小台灯\": [\"阳台\", \"书桌\"]}, \"locations\": {\"小台灯\": \"书桌\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "阳台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"蓝伞\", \"location_history\": {\"蓝伞\": [\"窗台\", \"玄关\"]}, \"locations\": {\"蓝伞\": \"玄关\"}}\n[QUESTION]\n蓝伞现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "玄关。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"蓝伞\", \"location_history\": {\"蓝伞\": [\"窗台\", \"玄关\"]}, \"locations\": {\"蓝伞\": \"玄关\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "窗台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"红围巾\", \"location_history\": {\"红围巾\": [\"书桌\", \"书架\"]}, \"locations\": {\"红围巾\": \"书架\"}}\n[QUESTION]\n红围巾现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"红围巾\", \"location_history\": {\"红围巾\": [\"书桌\", \"书架\"]}, \"locations\": {\"红围巾\": \"书架\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "书桌。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"钥匙串\", \"location_history\": {\"钥匙串\": [\"玄关\", \"厨房\"]}, \"locations\": {\"钥匙串\": \"厨房\"}}\n[QUESTION]\n钥匙串现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "厨房。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"钥匙串\", \"location_history\": {\"钥匙串\": [\"玄关\", \"厨房\"]}, \"locations\": {\"钥匙串\": \"厨房\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "玄关。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"灰手套\", \"location_history\": {\"灰手套\": [\"书架\", \"阳台\"]}, \"locations\": {\"灰手套\": \"阳台\"}}\n[QUESTION]\n灰手套现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "阳台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"灰手套\", \"location_history\": {\"灰手套\": [\"书架\", \"阳台\"]}, \"locations\": {\"灰手套\": \"阳台\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"文件袋\", \"location_history\": {\"文件袋\": [\"厨房\", \"窗台\"]}, \"locations\": {\"文件袋\": \"窗台\"}}\n[QUESTION]\n文件袋现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "窗台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"文件袋\", \"location_history\": {\"文件袋\": [\"厨房\", \"窗台\"]}, \"locations\": {\"文件袋\": \"窗台\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "厨房。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"小台灯\", \"location_history\": {\"小台灯\": [\"阳台\", \"书桌\"]}, \"locations\": {\"小台灯\": \"书桌\"}}\n[QUESTION]\n小台灯现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "书桌。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"小台灯\", \"location_history\": {\"小台灯\": [\"阳台\", \"书桌\"]}, \"locations\": {\"小台灯\": \"书桌\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "阳台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"蓝伞\", \"location_history\": {\"蓝伞\": [\"窗台\", \"玄关\"]}, \"locations\": {\"蓝伞\": \"玄关\"}}\n[QUESTION]\n蓝伞现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "玄关。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"蓝伞\", \"location_history\": {\"蓝伞\": [\"窗台\", \"玄关\"]}, \"locations\": {\"蓝伞\": \"玄关\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "窗台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"红围巾\", \"location_history\": {\"红围巾\": [\"书桌\", \"书架\"]}, \"locations\": {\"红围巾\": \"书架\"}}\n[QUESTION]\n红围巾现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"红围巾\", \"location_history\": {\"红围巾\": [\"书桌\", \"书架\"]}, \"locations\": {\"红围巾\": \"书架\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "书桌。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"钥匙串\", \"location_history\": {\"钥匙串\": [\"玄关\", \"厨房\"]}, \"locations\": {\"钥匙串\": \"厨房\"}}\n[QUESTION]\n钥匙串现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "厨房。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"钥匙串\", \"location_history\": {\"钥匙串\": [\"玄关\", \"厨房\"]}, \"locations\": {\"钥匙串\": \"厨房\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "玄关。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"灰手套\", \"location_history\": {\"灰手套\": [\"书架\", \"阳台\"]}, \"locations\": {\"灰手套\": \"阳台\"}}\n[QUESTION]\n灰手套现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "阳台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"灰手套\", \"location_history\": {\"灰手套\": [\"书架\", \"阳台\"]}, \"locations\": {\"灰手套\": \"阳台\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"文件袋\", \"location_history\": {\"文件袋\": [\"厨房\", \"窗台\"]}, \"locations\": {\"文件袋\": \"窗台\"}}\n[QUESTION]\n文件袋现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "窗台。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"文件袋\", \"location_history\": {\"文件袋\": [\"厨房\", \"窗台\"]}, \"locations\": {\"文件袋\": \"窗台\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "厨房。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"小台灯\", \"location_history\": {\"小台灯\": [\"阳台\", \"书桌\"]}, \"locations\": {\"小台灯\": \"书桌\"}}\n[QUESTION]\n小台灯现在在哪里？",
+          "role": "user"
+        },
+        {
+          "content": "书桌。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"location_focus\": \"小台灯\", \"location_history\": {\"小台灯\": [\"阳台\", \"书桌\"]}, \"locations\": {\"小台灯\": \"书桌\"}}\n[QUESTION]\n如果那里没有，最早回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "阳台。",
+          "role": "assistant"
+        }
+      ]
+    }
+  ],
+  "format": "spora-state-response-v1",
+  "questions": 66,
+  "scope": "Explicit structured state to natural-language response only.",
+  "split": "train"
+}

@@ -1,0 +1,582 @@
+{
+  "domain": "purchase",
+  "scenarios": [
+    {
+      "name": "state-response-084",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"2斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "2斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-085",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"3斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "3斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-086",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"4斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "4斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-087",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"5斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "5斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-088",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"6斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "6斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-089",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"7斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "7斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-090",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"8斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "8斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-091",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"9斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "9斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-092",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"10斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "10斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-093",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"11斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "11斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-094",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"12斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "12斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-095",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"13斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "13斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-096",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"14斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "14斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-097",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"15斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "15斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-098",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"16斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "16斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-099",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"17斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "17斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-100",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"18斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "18斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-101",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"19斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "19斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-102",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"20斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "20斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-103",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"21斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "21斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-104",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"22斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "22斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-105",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"23斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "23斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-106",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"24斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "24斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-107",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"25斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "25斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-108",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"26斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "26斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-109",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"27斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "27斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-110",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"28斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "28斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-111",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"29斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "29斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-112",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"30斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "30斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-113",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"31斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "31斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-114",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"32斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "32斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-115",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"33斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "33斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-116",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"34斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "34斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-117",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"35斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "35斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-118",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"36斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "36斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-119",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"37斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "37斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-120",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"38斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "38斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-121",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"39斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "39斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-122",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"40斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "40斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-123",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"41斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "41斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-124",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"42斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "42斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-125",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"43斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "43斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-126",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"44斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "44斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-127",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"45斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "45斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-128",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"46斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "46斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-129",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"47斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "47斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-130",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"48斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "48斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-131",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"49斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "49斤绿伞。"
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Explicit state-to-language heldout suite."
+}

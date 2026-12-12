@@ -859,6 +859,240 @@
       ]
     },
     {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"签到\": \"顾言\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "顾言签到，林可发资料，苏禾拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"整理书架\": \"温宁\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "林可发资料，苏禾拍照，温宁整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"苏禾\", \"整理书架\": \"温宁\", \"检查门窗\": \"程野\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "苏禾拍照，温宁整理书架，程野检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"温宁\", \"检查门窗\": \"程野\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "温宁整理书架，程野检查门窗，陆青记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"程野\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "程野检查门窗，陆青记录时间，顾言签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "陆青记录时间，顾言签到，林可发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"签到\": \"顾言\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "顾言签到，林可发资料，苏禾拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"整理书架\": \"温宁\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "林可发资料，苏禾拍照，温宁整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"苏禾\", \"整理书架\": \"温宁\", \"检查门窗\": \"程野\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "苏禾拍照，温宁整理书架，程野检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"温宁\", \"检查门窗\": \"程野\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "温宁整理书架，程野检查门窗，陆青记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"程野\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "程野检查门窗，陆青记录时间，顾言签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "陆青记录时间，顾言签到，林可发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"签到\": \"顾言\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "顾言签到，林可发资料，苏禾拍照。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"拍照\": \"苏禾\", \"整理书架\": \"温宁\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "林可发资料，苏禾拍照，温宁整理书架。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"拍照\": \"苏禾\", \"整理书架\": \"温宁\", \"检查门窗\": \"程野\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "苏禾拍照，温宁整理书架，程野检查门窗。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"整理书架\": \"温宁\", \"检查门窗\": \"程野\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "温宁整理书架，程野检查门窗，陆青记录时间。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"检查门窗\": \"程野\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "程野检查门窗，陆青记录时间，顾言签到。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"roles\": {\"发资料\": \"林可\", \"签到\": \"顾言\", \"记录时间\": \"陆青\"}}\n[QUESTION]\n现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "陆青记录时间，顾言签到，林可发资料。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
       "category": "item",
       "messages": [
         {
@@ -1091,10 +1325,400 @@
           "role": "assistant"
         }
       ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"20斤红围巾\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "20斤红围巾。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"21斤钥匙串\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "21斤钥匙串。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"22斤灰手套\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "22斤灰手套。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"23斤文件袋\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "23斤文件袋。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"24斤小台灯\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "24斤小台灯。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"25斤蓝伞\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "25斤蓝伞。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"26斤红围巾\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "26斤红围巾。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"27斤钥匙串\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "27斤钥匙串。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"28斤灰手套\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "28斤灰手套。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"29斤文件袋\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "29斤文件袋。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"30斤小台灯\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "30斤小台灯。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"31斤蓝伞\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "31斤蓝伞。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"32斤红围巾\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "32斤红围巾。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"33斤钥匙串\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "33斤钥匙串。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"34斤灰手套\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "34斤灰手套。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"35斤文件袋\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "35斤文件袋。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"36斤小台灯\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "36斤小台灯。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"37斤蓝伞\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "37斤蓝伞。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"38斤红围巾\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "38斤红围巾。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"39斤钥匙串\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "39斤钥匙串。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"40斤灰手套\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "40斤灰手套。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"41斤文件袋\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "41斤文件袋。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"42斤小台灯\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "42斤小台灯。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"43斤蓝伞\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "43斤蓝伞。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"44斤红围巾\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "44斤红围巾。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"45斤钥匙串\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "45斤钥匙串。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"46斤灰手套\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "46斤灰手套。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"47斤文件袋\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "47斤文件袋。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"48斤小台灯\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "48斤小台灯。",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "[STATE]\n{\"facts\": {\"purchase\": \"49斤蓝伞\"}}\n[QUESTION]\n最终买什么和数量？",
+          "role": "user"
+        },
+        {
+          "content": "49斤蓝伞。",
+          "role": "assistant"
+        }
+      ]
     }
   ],
   "format": "spora-state-response-v1",
-  "questions": 36,
+  "questions": 66,
   "scope": "Explicit structured state to natural-language response only.",
   "split": "train"
 }

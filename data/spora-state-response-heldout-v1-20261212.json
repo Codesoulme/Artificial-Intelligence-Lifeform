@@ -797,6 +797,222 @@
       "turns": [
         {
           "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "唐舟签到，许岚发资料，周棠拍照。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-067",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "许岚发资料，周棠拍照，闻溪整理书架。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-068",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "周棠拍照，闻溪整理书架，宋遥检查门窗。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-069",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "闻溪整理书架，宋遥检查门窗，秦川记录时间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-070",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "宋遥检查门窗，秦川记录时间，唐舟签到。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-071",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "秦川记录时间，唐舟签到，许岚发资料。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-072",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "唐舟签到，许岚发资料，周棠拍照。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-073",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "许岚发资料，周棠拍照，闻溪整理书架。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-074",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "周棠拍照，闻溪整理书架，宋遥检查门窗。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-075",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "闻溪整理书架，宋遥检查门窗，秦川记录时间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-076",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "宋遥检查门窗，秦川记录时间，唐舟签到。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-077",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "秦川记录时间，唐舟签到，许岚发资料。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-078",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"签到\": \"唐舟\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "唐舟签到，许岚发资料，周棠拍照。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-079",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"拍照\": \"周棠\", \"整理书架\": \"闻溪\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "许岚发资料，周棠拍照，闻溪整理书架。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-080",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"拍照\": \"周棠\", \"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "周棠拍照，闻溪整理书架，宋遥检查门窗。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-081",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"整理书架\": \"闻溪\", \"检查门窗\": \"宋遥\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "闻溪整理书架，宋遥检查门窗，秦川记录时间。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-082",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"检查门窗\": \"宋遥\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "宋遥检查门窗，秦川记录时间，唐舟签到。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-083",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"roles\": {\"发资料\": \"许岚\", \"签到\": \"唐舟\", \"记录时间\": \"秦川\"}}\n[QUESTION]\n请汇总当前角色分工。",
+          "required": [
+            "秦川记录时间，唐舟签到，许岚发资料。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-084",
+      "turns": [
+        {
+          "forbidden": [],
           "question": "[STATE]\n{\"facts\": {\"purchase\": \"2斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
           "required": [
             "2斤白水壶。"
@@ -805,7 +1021,7 @@
       ]
     },
     {
-      "name": "state-response-067",
+      "name": "state-response-085",
       "turns": [
         {
           "forbidden": [],
@@ -817,7 +1033,7 @@
       ]
     },
     {
-      "name": "state-response-068",
+      "name": "state-response-086",
       "turns": [
         {
           "forbidden": [],
@@ -829,7 +1045,7 @@
       ]
     },
     {
-      "name": "state-response-069",
+      "name": "state-response-087",
       "turns": [
         {
           "forbidden": [],
@@ -841,7 +1057,7 @@
       ]
     },
     {
-      "name": "state-response-070",
+      "name": "state-response-088",
       "turns": [
         {
           "forbidden": [],
@@ -853,7 +1069,7 @@
       ]
     },
     {
-      "name": "state-response-071",
+      "name": "state-response-089",
       "turns": [
         {
           "forbidden": [],
@@ -865,7 +1081,7 @@
       ]
     },
     {
-      "name": "state-response-072",
+      "name": "state-response-090",
       "turns": [
         {
           "forbidden": [],
@@ -877,7 +1093,7 @@
       ]
     },
     {
-      "name": "state-response-073",
+      "name": "state-response-091",
       "turns": [
         {
           "forbidden": [],
@@ -889,7 +1105,7 @@
       ]
     },
     {
-      "name": "state-response-074",
+      "name": "state-response-092",
       "turns": [
         {
           "forbidden": [],
@@ -901,7 +1117,7 @@
       ]
     },
     {
-      "name": "state-response-075",
+      "name": "state-response-093",
       "turns": [
         {
           "forbidden": [],
@@ -913,7 +1129,7 @@
       ]
     },
     {
-      "name": "state-response-076",
+      "name": "state-response-094",
       "turns": [
         {
           "forbidden": [],
@@ -925,7 +1141,7 @@
       ]
     },
     {
-      "name": "state-response-077",
+      "name": "state-response-095",
       "turns": [
         {
           "forbidden": [],
@@ -937,7 +1153,7 @@
       ]
     },
     {
-      "name": "state-response-078",
+      "name": "state-response-096",
       "turns": [
         {
           "forbidden": [],
@@ -949,7 +1165,7 @@
       ]
     },
     {
-      "name": "state-response-079",
+      "name": "state-response-097",
       "turns": [
         {
           "forbidden": [],
@@ -961,7 +1177,7 @@
       ]
     },
     {
-      "name": "state-response-080",
+      "name": "state-response-098",
       "turns": [
         {
           "forbidden": [],
@@ -973,7 +1189,7 @@
       ]
     },
     {
-      "name": "state-response-081",
+      "name": "state-response-099",
       "turns": [
         {
           "forbidden": [],
@@ -985,7 +1201,7 @@
       ]
     },
     {
-      "name": "state-response-082",
+      "name": "state-response-100",
       "turns": [
         {
           "forbidden": [],
@@ -997,13 +1213,373 @@
       ]
     },
     {
-      "name": "state-response-083",
+      "name": "state-response-101",
       "turns": [
         {
           "forbidden": [],
           "question": "[STATE]\n{\"facts\": {\"purchase\": \"19斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
           "required": [
             "19斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-102",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"20斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "20斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-103",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"21斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "21斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-104",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"22斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "22斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-105",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"23斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "23斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-106",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"24斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "24斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-107",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"25斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "25斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-108",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"26斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "26斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-109",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"27斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "27斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-110",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"28斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "28斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-111",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"29斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "29斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-112",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"30斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "30斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-113",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"31斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "31斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-114",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"32斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "32斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-115",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"33斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "33斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-116",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"34斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "34斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-117",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"35斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "35斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-118",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"36斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "36斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-119",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"37斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "37斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-120",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"38斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "38斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-121",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"39斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "39斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-122",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"40斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "40斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-123",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"41斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "41斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-124",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"42斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "42斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-125",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"43斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "43斤绿伞。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-126",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"44斤白水壶\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "44斤白水壶。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-127",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"45斤门卡\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "45斤门卡。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-128",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"46斤黑帽子\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "46斤黑帽子。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-129",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"47斤资料夹\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "47斤资料夹。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-130",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"48斤手电筒\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "48斤手电筒。"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "state-response-131",
+      "turns": [
+        {
+          "forbidden": [],
+          "question": "[STATE]\n{\"facts\": {\"purchase\": \"49斤绿伞\"}}\n[QUESTION]\n最后购买项和数量是什么？",
+          "required": [
+            "49斤绿伞。"
           ]
         }
       ]
