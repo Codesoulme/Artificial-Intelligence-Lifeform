@@ -17,7 +17,10 @@ from scripts.audit_spora_layer24_opening_window import (
 from scripts.benchmark_spora_recurrent_dialogue import exchange
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_state import RevisionState
-from spora.verified_task_protocol import execute_verified_task
+from spora.verified_task_protocol import (
+    execute_verified_task,
+    verified_task_context,
+)
 from spora.research_behavior_adapter import (
     behavior_answer_for_question, behavior_generation_history,
     behavior_finishes_answer, behavior_followup_answer,
@@ -27,6 +30,7 @@ from spora.research_behavior_adapter import (
 )
 from spora.research_behavior_router import BehaviorRouter
 from spora.research_constraint_router import ConstraintExpertRouter, using_constraint_expert
+from spora.research_grounded_state_router import should_activate_grounded_state
 from spora.pretrained_attention import SPORAPretrainedBlock, SPORAResidualBlock
 
 
@@ -72,7 +76,8 @@ def copy_learned_profile(source, destination):
 def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learned_revision=None,
              behavior_blocks=None, behavior_delta=None, behavior_overrides=None,
              behavior_router=None, local_controls=True, constraint_router=None,
-             constraint_blocks=None, constraint_weights=None):
+             constraint_blocks=None, constraint_weights=None,
+             model_render_verified=False, grounded_state_delta=None):
     eos = [tokenizer.eos_token_id]
     device = model.base.device if hasattr(model, 'base') else model.device
     settings = {'device': str(device), 'deepseek': True, 'limit': limit, 'eos': eos}
@@ -110,6 +115,7 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
         turns = []
         for turn in scenario['turns']:
             previous_behavior, behavior_followup = behavior_followup, None
+            generation_question = turn['question']
             constraint_active = bool(
                 constraint_router is not None
                 and constraint_router.route(
@@ -117,6 +123,10 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                     tokenizer,
                     turn['question'],
                 ) == 'constraint_state'
+            )
+            grounded_state_active = bool(
+                grounded_state_delta
+                and should_activate_grounded_state(turn['question'])
             )
             revision.observe(turn['question'])
             controlled = revision.answer(turn['question']) if (typed_revision or learned_revision is not None) else None
@@ -140,6 +150,12 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                     and hasattr(revision, 'record_verified_task')
                 ):
                     revision.record_verified_task(turn['question'], verified)
+                if verified is not None and model_render_verified:
+                    generation_question = (
+                        f"{turn['question']}\n\n[VERIFIED_TOOL_RESULT]\n"
+                        f"{verified_task_context(turn['question'], verified)}"
+                    )
+                    followup_answer = None
                 if (
                     followup_answer is None
                     and local_controls
@@ -172,8 +188,13 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                             ))
                         if category is not None and active_delta:
                             stack.enter_context(using_behavior_residual(behavior_blocks, active_delta))
+                        if grounded_state_active:
+                            stack.enter_context(using_behavior_residual(
+                                behavior_blocks,
+                                grounded_state_delta,
+                            ))
                         generated = reply(
-                            model, tokenizer, generation_history, turn['question'],
+                            model, tokenizer, generation_history, generation_question,
                             **settings, **generation_options,
                         )
                 generated['answer'] = behavior_answer_for_question(
@@ -215,6 +236,7 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                 'typed_revision': controlled is not None,
                 'behavior_category': category,
                 'constraint_expert': constraint_active,
+                'grounded_state_expert': grounded_state_active,
                 'history_isolated': bool(
                     category is not None
                     and behavior_generation_history(category, history) is not history
@@ -265,6 +287,7 @@ def main(args):
         *((args.behavior_residual,) if args.behavior_residual is not None else ()),
         *((args.behavior_list_residual,) if args.behavior_list_residual is not None else ()),
         *((args.behavior_router,) if args.behavior_router is not None else ()),
+        *((args.grounded_state_residual,) if args.grounded_state_residual is not None else ()),
         *((args.constraint_router,) if args.constraint_router is not None else ()),
         *((args.constraint_expert_checkpoint,) if args.constraint_expert_checkpoint is not None else ()),
         *((args.constraint_expert_delta,) if args.constraint_expert_delta is not None else ()),
@@ -290,6 +313,7 @@ def main(args):
     identity = frozen_digest(runtime.organism, runtime.state)
     behavior_blocks = {}
     behavior_delta = None
+    grounded_state_delta = None
     behavior_overrides = {}
     behavior_router = BehaviorRouter.load(args.behavior_router) if args.behavior_router is not None else None
     constraint_router = ConstraintExpertRouter.load(args.constraint_router) if args.constraint_router is not None else None
@@ -360,7 +384,11 @@ def main(args):
                 constraint_weights[index] = expert_tensors[f'residual/{index}/up'].float().to(block.up.weight.device)
             decoder.base.model.layers[index] = block
             constraint_blocks[index] = block
-    if args.behavior_residual is not None or args.behavior_list_residual is not None:
+    if (
+        args.behavior_residual is not None
+        or args.behavior_list_residual is not None
+        or args.grounded_state_residual is not None
+    ):
         for index in (22, 24, 27):
             container = decoder.base.model.layers[index]
             block = container.layer if container.__class__.__name__ == '_MemoryDecoderLayer' else container
@@ -369,6 +397,11 @@ def main(args):
             behavior_blocks[index] = block
     if args.behavior_residual is not None:
         behavior_delta = load_residual_delta(args.behavior_residual, behavior_blocks)
+    if args.grounded_state_residual is not None:
+        grounded_state_delta = load_residual_delta(
+            args.grounded_state_residual,
+            behavior_blocks,
+        )
     if args.behavior_list_residual is not None:
         behavior_overrides['numbered_list'] = load_residual_delta(
             args.behavior_list_residual,
@@ -389,7 +422,9 @@ def main(args):
                               local_controls=not args.disable_local_controls,
                               constraint_router=constraint_router,
                               constraint_blocks=constraint_blocks,
-                              constraint_weights=constraint_weights)
+                              constraint_weights=constraint_weights,
+                              model_render_verified=args.model_render_verified,
+                              grounded_state_delta=grounded_state_delta)
             arms['parent'] = parent
             store_json(args.output / 'parent.json', parent)
             print('parent', parent['summary'], flush=True)
@@ -441,6 +476,8 @@ if __name__ == '__main__':
                         help='Override the conditional residual for numbered-list intent')
     parser.add_argument('--behavior-router', type=Path,
                         help='Frozen-embedding behavior intent router')
+    parser.add_argument('--grounded-state-residual', type=Path,
+                        help='Conditional residual for explicit object/role state requests')
     parser.add_argument('--constraint-router', type=Path,
                         help='Conditional typed-constraint expert router')
     parser.add_argument('--constraint-expert-checkpoint', type=Path,
@@ -450,6 +487,11 @@ if __name__ == '__main__':
     parser.add_argument('--max-new-tokens', type=int, default=64)
     parser.add_argument('--disable-local-controls', action='store_true',
                         help='Disable deterministic follow-up and reasoning controls for raw-model audits')
+    parser.add_argument(
+        '--model-render-verified',
+        action='store_true',
+        help='Give verified tool JSON to the model instead of returning its answer directly',
+    )
     options = parser.parse_args()
     if not 1 <= options.max_new_tokens <= 128:
         parser.error('--max-new-tokens must be between 1 and 128')
