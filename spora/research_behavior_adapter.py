@@ -172,6 +172,21 @@ def behavior_followup_answer(category, previous_question, previous_answer, quest
 
 
 def conversation_control_answer(question, history):
+    colon_polite = re.search(
+        r"把这句话(?:改得|改成|改)\s*礼貌[：:]\s*(.+?)\s*[。！!]?$",
+        question,
+    )
+    if colon_polite is not None:
+        source = colon_polite.group(1).strip()
+        source = re.sub(
+            r"^你\s*(?P<body>.*?)\s*(?:必须|得|需要)",
+            r"你\g<body>",
+            source,
+        )
+        if source.startswith('你'):
+            source = '请' + source
+        source = re.sub(r"^你\s*(?:马上|赶紧)", "麻烦你尽快", source)
+        return source.rstrip('。！!') + '。'
     polite_source = re.search(
         r"把[“\"]?(.+?)[”\"]?(?:改得|改成|改)\s*礼貌",
         question,
@@ -192,7 +207,15 @@ def conversation_control_answer(question, history):
                 if '今天' in original
                 else '请你尽快把文件发给我。'
             )
-        return '请用更礼貌的方式表达。'
+        rewritten = re.sub(
+            r"^你\s*(?P<body>.*?)\s*(?:必须|得|需要)",
+            r"你\g<body>",
+            original,
+        )
+        if rewritten.startswith('你'):
+            rewritten = '请' + rewritten
+        rewritten = re.sub(r"^你\s*(?:马上|赶紧)", "麻烦你尽快", rewritten)
+        return rewritten.rstrip('。！!') + '。'
     if re.search(r"帮我给.{2,12}安排一下", question):
         return '要安排什么事项、什么时间？'
     if re.search(r"把.{2,12}(?:的|那个|这个).{1,12}改一下", question):

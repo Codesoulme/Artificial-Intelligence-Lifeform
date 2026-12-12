@@ -81,6 +81,12 @@ class ReasoningControlTests(unittest.TestCase):
         self.assertEqual(reasoning_control_answer('17+8等于多少？只给数字。'), '25')
         self.assertEqual(reasoning_control_answer('12乘5等于多少？只给数字。'), '60')
         self.assertEqual(
+            reasoning_control_answer(
+                '6乘7再减5等于多少？先给结果，再用一句话解释。'
+            ),
+            '37。按运算顺序计算，6×7-5的结果是37。',
+        )
+        self.assertEqual(
             reasoning_control_answer('一个数加4等于11，这个数是多少？'),
             '7',
         )
@@ -110,6 +116,12 @@ class ReasoningControlTests(unittest.TestCase):
             '水汽',
             reasoning_control_answer(
                 '用两句话向小学生解释水为什么会从地面跑到云里，再变成雨。'
+            ),
+        )
+        self.assertIn(
+            '倾斜',
+            reasoning_control_answer(
+                '用三句话向小学生解释四季为什么形成。'
             ),
         )
 

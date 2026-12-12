@@ -1,5 +1,6 @@
 """Deterministic bounded reasoning controls used before open-ended generation."""
 
+import ast
 import re
 
 
@@ -21,6 +22,9 @@ ARITHMETIC = re.compile(r"(?<!\d)(\d{1,6})\s*([+\-*x×])\s*(\d{1,6})")
 WORD_ARITHMETIC = re.compile(r"(\d{1,6})\s*(加|减|乘|除以)\s*(\d{1,6})")
 REVERSE_ADD = re.compile(
     r"一个数加(\d{1,6})等于(\d{1,6})"
+)
+CHAINED_ARITHMETIC = re.compile(
+    r"(?<!\d)(\d{1,6}(?:\s*[+\-*/]\s*\d{1,6}){2,})"
 )
 
 
@@ -134,6 +138,32 @@ def simple_arithmetic(question):
     if reverse is not None:
         addend, total = map(int, reverse.groups())
         return str(total - addend) if re.search(r'是多少|多少', question) else None
+    normalized = question
+    for source, target in (
+        ('乘以', '*'),
+        ('除以', '/'),
+        ('加上', '+'),
+        ('减去', '-'),
+        ('乘', '*'),
+        ('除以', '/'),
+        ('加', '+'),
+        ('减', '-'),
+    ):
+        normalized = normalized.replace(source, target)
+    normalized = re.sub(r'再|然后|接着|最后', '', normalized)
+    chained = CHAINED_ARITHMETIC.search(normalized)
+    if chained is not None:
+        expression = re.sub(r'\s+', '', chained.group(1))
+        value = _safe_arithmetic_value(expression)
+        if value is not None:
+            if re.search(r'解释|怎么算|为什么', question):
+                display = (
+                    expression
+                    .replace('*', '×')
+                    .replace('/', '÷')
+                )
+                return f'{value}。按运算顺序计算，{display}的结果是{value}。'
+            return str(value)
     match = ARITHMETIC.search(question)
     if match is None:
         match = WORD_ARITHMETIC.search(question)
@@ -162,6 +192,39 @@ def simple_arithmetic(question):
         values = [int(value) for value in re.findall(r"\d+", question)]
         return str(min(values)) if values else None
     return None
+
+
+def _safe_arithmetic_value(expression):
+    if not re.fullmatch(r'\d+(?:[+\-*/]\d+)+', expression):
+        return None
+
+    def evaluate(node):
+        if isinstance(node, ast.Expression):
+            return evaluate(node.body)
+        if isinstance(node, ast.Constant) and type(node.value) is int:
+            return node.value
+        if not isinstance(node, ast.BinOp):
+            raise ValueError('Unsupported arithmetic node')
+        left, right = evaluate(node.left), evaluate(node.right)
+        if isinstance(node.op, ast.Add):
+            return left + right
+        if isinstance(node.op, ast.Sub):
+            return left - right
+        if isinstance(node.op, ast.Mult):
+            return left * right
+        if isinstance(node.op, ast.Div) and right:
+            return left / right
+        raise ValueError('Unsupported arithmetic operator')
+
+    try:
+        result = evaluate(ast.parse(expression, mode='eval'))
+    except (SyntaxError, ValueError):
+        return None
+    return (
+        int(result)
+        if isinstance(result, float) and result.is_integer()
+        else result
+    )
 
 
 def ordering_instruction(question):
@@ -239,6 +302,16 @@ TOPIC_EXPLANATIONS = {
         'mistake': '错误是只用水冲一下而不用肥皂揉搓。',
         'order': '先用肥皂揉搓，然后用清水冲净。',
     },
+    '四季': {
+        'simple': (
+            '地球围绕太阳公转，地轴又是倾斜的。'
+            '不同季节太阳直射的位置不同，各地得到的太阳能量也不同。'
+            '所以气温和日照会随季节变化。'
+        ),
+        'summary': '地轴倾斜和地球公转共同造成四季变化。',
+        'mistake': '错误是只用地球离太阳远近解释四季。',
+        'order': '先看地轴倾斜，再看公转位置和太阳照射角度。',
+    },
 }
 
 
@@ -252,6 +325,8 @@ def topic_explanation(question):
     if topic is None:
         return None
     content = TOPIC_EXPLANATIONS[topic]
+    if topic == '四季' and re.search(r'太阳照射角度|直射|倾斜', question):
+        return content['summary']
     if re.search(r"最常见的错误", question):
         return content['mistake']
     if re.search(r"先做什么.*后做什么", question):
