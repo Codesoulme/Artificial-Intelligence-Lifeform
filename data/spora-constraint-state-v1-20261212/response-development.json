@@ -221,8 +221,8 @@
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}\n给出厨房安全检查的提醒，请按这些约束重新给出提醒。",
-        "关闭燃气阀门。检查电器插头\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}\n给出厨房安全检查的提醒，请按这些约束重新给出提醒。",
+        "1、关闭燃气阀门\n2、检查电器插头\n请确认"
       ]
     ],
     [
@@ -233,20 +233,20 @@
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}\n给出厨房安全检查的提醒，请按这些约束重新给出提醒。",
-        "关闭燃气阀门检查电器插头\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}\n给出厨房安全检查的提醒，请按这些约束重新给出提醒。",
+        "1、关闭燃气阀门\n2、检查电器插头\n请确认"
       ]
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}\n给出厨房安全检查的提醒，请按这些约束重新给出提醒。",
-        "关闭燃气阀门。检查电器插头\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}\n给出厨房安全检查的提醒，请按这些约束重新给出提醒。",
+        "1、关闭燃气阀门\n2、检查电器插头\n请确认"
       ]
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}\n给出厨房安全检查的提醒，按当前状态再写一版。",
-        "关闭燃气阀门。检查电器插头\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}\n给出厨房安全检查的提醒，按当前状态再写一版。",
+        "1、关闭燃气阀门\n2、检查电器插头\n请确认"
       ]
     ],
     [
@@ -257,20 +257,20 @@
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}\n给出厨房安全检查的提醒，按当前状态再写一版。",
-        "关闭燃气阀门检查电器插头\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}\n给出厨房安全检查的提醒，按当前状态再写一版。",
+        "1、关闭燃气阀门\n2、检查电器插头\n请确认"
       ]
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}\n给出厨房安全检查的提醒，按当前状态再写一版。",
-        "关闭燃气阀门。检查电器插头\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}\n给出厨房安全检查的提醒，按当前状态再写一版。",
+        "1、关闭燃气阀门\n2、检查电器插头\n请确认"
       ]
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}\n给出厨房安全检查的提醒，遵守上面状态，给出最终提醒。",
-        "关闭燃气阀门。检查电器插头\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}\n给出厨房安全检查的提醒，遵守上面状态，给出最终提醒。",
+        "1、关闭燃气阀门\n2、检查电器插头\n请确认"
       ]
     ],
     [
@@ -281,14 +281,14 @@
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}\n给出厨房安全检查的提醒，遵守上面状态，给出最终提醒。",
-        "关闭燃气阀门检查电器插头\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}\n给出厨房安全检查的提醒，遵守上面状态，给出最终提醒。",
+        "1、关闭燃气阀门\n2、检查电器插头\n请确认"
       ]
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}\n给出厨房安全检查的提醒，遵守上面状态，给出最终提醒。",
-        "关闭燃气阀门。检查电器插头\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}\n给出厨房安全检查的提醒，遵守上面状态，给出最终提醒。",
+        "1、关闭燃气阀门\n2、检查电器插头\n请确认"
       ]
     ],
     [
@@ -509,8 +509,8 @@
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}\n给出第一天到新岗位的提醒，请按这些约束重新给出提醒。",
-        "提前确认路线。带好证件材料\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}\n给出第一天到新岗位的提醒，请按这些约束重新给出提醒。",
+        "1、提前确认路线\n2、带好证件材料\n请确认"
       ]
     ],
     [
@@ -521,20 +521,20 @@
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}\n给出第一天到新岗位的提醒，请按这些约束重新给出提醒。",
-        "提前确认路线带好证件材料\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}\n给出第一天到新岗位的提醒，请按这些约束重新给出提醒。",
+        "1、提前确认路线\n2、带好证件材料\n请确认"
       ]
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}\n给出第一天到新岗位的提醒，请按这些约束重新给出提醒。",
-        "提前确认路线。带好证件材料\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}\n给出第一天到新岗位的提醒，请按这些约束重新给出提醒。",
+        "1、提前确认路线\n2、带好证件材料\n请确认"
       ]
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}\n给出第一天到新岗位的提醒，按当前状态再写一版。",
-        "提前确认路线。带好证件材料\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}\n给出第一天到新岗位的提醒，按当前状态再写一版。",
+        "1、提前确认路线\n2、带好证件材料\n请确认"
       ]
     ],
     [
@@ -545,20 +545,20 @@
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}\n给出第一天到新岗位的提醒，按当前状态再写一版。",
-        "提前确认路线带好证件材料\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}\n给出第一天到新岗位的提醒，按当前状态再写一版。",
+        "1、提前确认路线\n2、带好证件材料\n请确认"
       ]
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}\n给出第一天到新岗位的提醒，按当前状态再写一版。",
-        "提前确认路线。带好证件材料\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}\n给出第一天到新岗位的提醒，按当前状态再写一版。",
+        "1、提前确认路线\n2、带好证件材料\n请确认"
       ]
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}\n给出第一天到新岗位的提醒，遵守上面状态，给出最终提醒。",
-        "提前确认路线。带好证件材料\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}\n给出第一天到新岗位的提醒，遵守上面状态，给出最终提醒。",
+        "1、提前确认路线\n2、带好证件材料\n请确认"
       ]
     ],
     [
@@ -569,14 +569,14 @@
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}\n给出第一天到新岗位的提醒，遵守上面状态，给出最终提醒。",
-        "提前确认路线带好证件材料\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}\n给出第一天到新岗位的提醒，遵守上面状态，给出最终提醒。",
+        "1、提前确认路线\n2、带好证件材料\n请确认"
       ]
     ],
     [
       [
-        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}\n给出第一天到新岗位的提醒，遵守上面状态，给出最终提醒。",
-        "提前确认路线。带好证件材料\n请确认"
+        "当前约束状态：{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}\n给出第一天到新岗位的提醒，遵守上面状态，给出最终提醒。",
+        "1、提前确认路线\n2、带好证件材料\n请确认"
       ]
     ]
   ],

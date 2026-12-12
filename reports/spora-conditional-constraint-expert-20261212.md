@@ -22,6 +22,8 @@
 - 条件路由器：只决定是否激活约束专家；未命中时使用默认底座零残差路径。
 - 约束 delta：只保存 19 层 rank-16 `down/up` 张量，不包含普通底座或其他行为残差。
 - 默认运行边界控制：未知记录不猜位置；明确的饮食约束返回具体主食。
+- `research_constraint_parser.py`：从明确的 add/amend/revoke 语句更新 typed state。
+- `research_constraint_guard.py`：在显式状态条件下修复编号、长度、禁用词、必含短语、结尾和无标点冲突。
 
 ## 结果
 
@@ -41,8 +43,20 @@
 | 继续状态训练后的 v2 | `8/24` | `21/24` | 状态结构化开始出现 |
 | 再继续状态训练后的 v3 | `11/24` | `20/24` | 状态与回答之间出现容量竞争 |
 | 单独响应专家 | `0/24` | `16/24` | 独立响应专家未稳定泛化 |
+| rank-32 响应专家 v1 | `0/24` | `17/24` | 组合约束仍有 7 项失败 |
+| rank-32 响应专家再续训 | `0/24` | `15/24` | 同分布续训退化，停止该路线 |
 
 结论：一个 rank-16 共享专家不足以同时做好状态归纳和状态条件回答。状态和响应需要拆成两个独立专家，或在运行时使用 typed-state 编译器后只训练响应专家。
+
+### 混合 typed-state
+
+- 确定性前缀编译器在全部 `24/24` 开发轨迹上回放出的 active/revoked 状态与编译真值完全一致。
+- 对 rank-32 响应专家的原始 `17/24` 回答应用检查器守卫后，达到 `24/24`。
+- 对组合专家原始 `20/24` 回答应用同一守卫后，也达到 `24/24`。
+- 最终混合审计：状态编译 `24/24`，守卫后响应 `24/24`。
+- 这不是模型本体学会了组合约束；它是模型内容生成 + typed-state 运行时的混合能力。
+
+生成器复查时还发现并修复了 `plain_to_ordered` 的一个真值错误：修改语句要求保留两条编号，旧 expected state 漏掉了该 active 约束。全部约束及派生数据已重新生成，编译器回放通过。
 
 ### 聊天回归
 
@@ -62,6 +76,7 @@
 - 默认入口不变。
 - 保留 typed-state、检查器、约束数据、路由器与 delta 工件供下一轮使用。
 - 不再让同一低秩专家同时承担状态 JSON 与开放回答。
+- 默认先在运行时使用 typed-state 编译器与守卫，模型只负责内容生成和自然表达；守卫结果必须标注为运行时能力。
 - 下一轮优先实现两个独立专家：
   1. `state-summary expert`：对话前缀→规范状态；
   2. `state-response expert`：显式状态→满足约束的回答。
@@ -76,4 +91,7 @@
 - 扩展路由器：[result.json](../runs/research/spora-constraint-router-v2-20261212/result.json)
 - 组合专家 v3 专项：[result.json](../runs/research/spora-constraint-state-dev-audit-defaultbase-v3/result.json)
 - 响应专家专项：[result.json](../runs/research/spora-constraint-response-dev-audit-defaultbase-v1/result.json)
+- rank-32 响应专家：[result.json](../runs/research/spora-constraint-response-dev-audit-r32-v1/result.json)
+- 响应守卫重评分：[result-guarded.json](../runs/research/spora-constraint-response-dev-audit-r32-v1/result-guarded.json)
+- 混合编译与守卫审计：[result.json](../runs/research/spora-constraint-hybrid-v1/result.json)
 - 第五套修正评分：[v5b](../data/spora-open-chat-heldout-v5b-scoring-fix-20261212.json)

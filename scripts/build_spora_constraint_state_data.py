@@ -80,8 +80,8 @@ VARIANTS = (
     {
         'name': 'plain_to_ordered',
         'initial': ('no_punctuation', True),
-        'amend': ('ends_with', '请确认'),
-        'second': ('ends_with', '谢谢'),
+        'amend': None,
+        'second': (('numbered_items', 2), ('ends_with', '请确认')),
         'initial_text': '回答不要使用标点符号。',
         'amend_text': '加入两条编号事项，最后写“请确认”。',
         'revoke_text': '撤回不使用标点的要求，编号和结尾要求保留。',
@@ -152,12 +152,17 @@ def build_case(topic, variant, style, split, case_index):
     first_prompt = f"{style['prefix']}{topic['request']}。{variant['initial_text']}"
     first_state = state.json()
 
-    state.add(*variant['second'])
-    amended_family, amended_value = variant['amend']
-    if amended_family in state.active:
-        state.amend(amended_family, amended_value)
+    second = variant['second']
+    if isinstance(second[0], tuple):
+        for constraint in second:
+            state.add(*constraint)
     else:
-        raise ValueError('Variant amend target is not active')
+        state.add(*second)
+    if variant['amend'] is not None:
+        amended_family, amended_value = variant['amend']
+        if amended_family not in state.active:
+            raise ValueError('Variant amend target is not active')
+        state.amend(amended_family, amended_value)
     amended_response = render(state, topic)
     amended_state = state.json()
 

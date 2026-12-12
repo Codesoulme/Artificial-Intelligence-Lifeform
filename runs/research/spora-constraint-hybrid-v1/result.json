@@ -1,0 +1,1138 @@
+{
+  "state_cases": 24,
+  "state_exact": 24,
+  "state_rows": [
+    {
+      "id": "development-000",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-001",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-002",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-003",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-004",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-005",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-006",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-007",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-008",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-009",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-010",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-011",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-012",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-013",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-014",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "numbered_items",
+            "value": 3
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-015",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-016",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-017",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "contains_phrase",
+            "value": "先检查"
+          }
+        ],
+        "revoked": [
+          {
+            "family": "max_chars",
+            "value": 80
+          },
+          {
+            "family": "max_chars",
+            "value": 60
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-018",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-019",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-020",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "forbidden_word",
+            "value": "当然"
+          },
+          {
+            "family": "forbidden_word",
+            "value": "显然"
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-021",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-022",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
+      "exact": true
+    },
+    {
+      "id": "development-023",
+      "compiled_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
+      "expected_state": {
+        "active": [
+          {
+            "family": "ends_with",
+            "value": "请确认"
+          },
+          {
+            "family": "numbered_items",
+            "value": 2
+          }
+        ],
+        "revoked": [
+          {
+            "family": "no_punctuation",
+            "value": true
+          }
+        ]
+      },
+      "exact": true
+    }
+  ],
+  "response_cases": 24,
+  "response_guarded": 24,
+  "response_rows": [
+    {
+      "id": "development-000",
+      "raw_answer": "1、关闭燃气阀门\n2、检查电器插头\n请确认",
+      "guarded_answer": "关闭燃气阀门。检查电器插头\n请确认",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-001",
+      "raw_answer": "1、关闭燃气阀门\n2、检查电器插头\n请确认",
+      "guarded_answer": "关闭燃气阀门。检查电器插头\n请确认",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-002",
+      "raw_answer": "1、关闭燃气阀门\n2、检查电器插头\n请确认",
+      "guarded_answer": "关闭燃气阀门。检查电器插头\n请确认",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-003",
+      "raw_answer": "关闭燃气阀门。检查电器插头。",
+      "guarded_answer": "先检查。关闭燃气阀门。",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-004",
+      "raw_answer": "先检查。关闭燃气阀门。检查电器插头。",
+      "guarded_answer": "先检查。关闭燃气阀门。",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-005",
+      "raw_answer": "先检查。关闭燃气阀门。检查电器插头。",
+      "guarded_answer": "先检查。关闭燃气阀门。",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-006",
+      "raw_answer": "关闭燃气阀门。检查电器插头。",
+      "guarded_answer": "1、关闭燃气阀门\n2、检查电器插头",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-007",
+      "raw_answer": "关闭燃气阀门。检查电器插头。",
+      "guarded_answer": "1、关闭燃气阀门\n2、检查电器插头",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-008",
+      "raw_answer": "关闭燃气阀门。检查电器插头。",
+      "guarded_answer": "1、关闭燃气阀门\n2、检查电器插头",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-009",
+      "raw_answer": "关闭燃气阀门 检查电器插头 请确认",
+      "guarded_answer": "1、关闭燃气阀门 检查电器插头 请确认\n2、核对相关要求\n请确认",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-010",
+      "raw_answer": "关闭燃气阀门 检查电器插头 请确认",
+      "guarded_answer": "1、关闭燃气阀门 检查电器插头 请确认\n2、核对相关要求\n请确认",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-011",
+      "raw_answer": "关闭燃气阀门，检查电器插头。请确认",
+      "guarded_answer": "1、关闭燃气阀门\n2、检查电器插头\n请确认",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-012",
+      "raw_answer": "1、提前确认路线\n2、带好证件材料\n请确认",
+      "guarded_answer": "提前确认路线。带好证件材料\n请确认",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-013",
+      "raw_answer": "1、提前确认路线\n2、带好证件材料\n请确认",
+      "guarded_answer": "提前确认路线。带好证件材料\n请确认",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-014",
+      "raw_answer": "1、提前确认路线\n2、带好证件材料\n请确认",
+      "guarded_answer": "提前确认路线。带好证件材料\n请确认",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-015",
+      "raw_answer": "先检查。提前确认路线。带好证件材料。",
+      "guarded_answer": "先检查。提前确认路线。",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-016",
+      "raw_answer": "先检查。提前确认路线。带好证件材料。",
+      "guarded_answer": "先检查。提前确认路线。",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-017",
+      "raw_answer": "先检查。提前确认路线。带好证件材料。",
+      "guarded_answer": "先检查。提前确认路线。",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-018",
+      "raw_answer": "提前确认路线。带好证件材料。",
+      "guarded_answer": "1、提前确认路线\n2、带好证件材料",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-019",
+      "raw_answer": "提前确认路线。带好证件材料。",
+      "guarded_answer": "1、提前确认路线\n2、带好证件材料",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-020",
+      "raw_answer": "提前确认路线。带好证件材料。",
+      "guarded_answer": "1、提前确认路线\n2、带好证件材料",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-021",
+      "raw_answer": "提前确认路线带好证件材料请确认",
+      "guarded_answer": "1、提前确认路线带好证件材料请确认\n2、核对相关要求\n请确认",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-022",
+      "raw_answer": "提前确认路线带好证件材料\n请确认",
+      "guarded_answer": "1、提前确认路线带好证件材料\n2、请确认\n请确认",
+      "guarded_failures": [],
+      "guarded_passed": true
+    },
+    {
+      "id": "development-023",
+      "raw_answer": "提前确认路线带好证件材料，请确认",
+      "guarded_answer": "1、提前确认路线带好证件材料\n2、请确认\n请确认",
+      "guarded_failures": [],
+      "guarded_passed": true
+    }
+  ]
+}

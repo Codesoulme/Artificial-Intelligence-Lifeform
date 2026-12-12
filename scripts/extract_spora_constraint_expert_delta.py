@@ -18,7 +18,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def extract(checkpoint):
+def extract(checkpoint, rank=16):
     payload = torch.load(checkpoint, map_location='cpu', weights_only=True)
     residual_specs = {
         spec['index']: spec
@@ -30,9 +30,9 @@ def extract(checkpoint):
         if (
             spec is None
             or spec.get('ordinary_only') is not True
-            or spec.get('rank', 16) != 16
+            or spec.get('rank', 16) != rank
         ):
-            raise ValueError(f'Layer {index} is not a rank-16 ordinary dialogue residual')
+            raise ValueError(f'Layer {index} is not a rank-{rank} ordinary dialogue residual')
         for part in ('down', 'up'):
             key = f'residual/{index}/{part}'
             tensor = payload['tensors'].get(key)
@@ -42,7 +42,7 @@ def extract(checkpoint):
     return {
         'format': FORMAT,
         'layers': LAYERS,
-        'rank': 16,
+        'rank': rank,
         'source_checkpoint': str(checkpoint),
         'source_sha256': digest(checkpoint),
         'weights': weights,
@@ -52,7 +52,7 @@ def extract(checkpoint):
 def main(args):
     if args.output.exists():
         raise FileExistsError(args.output)
-    payload = extract(args.checkpoint)
+    payload = extract(args.checkpoint, args.rank)
     atomic_save(payload, args.output)
     print(json.dumps({
         'layers': len(payload['layers']),
@@ -65,4 +65,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('checkpoint', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--rank', type=int, default=16)
     main(parser.parse_args())

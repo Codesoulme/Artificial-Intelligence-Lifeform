@@ -229,6 +229,7 @@ def main(args):
     constraint_router = ConstraintExpertRouter.load(args.constraint_router) if args.constraint_router is not None else None
     constraint_blocks = {}
     constraint_weights = {}
+    constraint_rank = 16
     if constraint_router is not None:
         if not args.no_recurrent:
             raise ValueError('Constraint-expert routing currently requires --no-recurrent')
@@ -241,10 +242,11 @@ def main(args):
             if (
                 expert_payload.get('format') != 'spora-constraint-expert-delta-v1'
                 or tuple(expert_payload.get('layers', ())) != CONSTRAINT_LAYERS
-                or expert_payload.get('rank') != 16
+                or expert_payload.get('rank') not in (16, 32)
             ):
                 raise ValueError('Invalid constraint-expert delta')
             expert_tensors = expert_payload['weights']
+            constraint_rank = int(expert_payload['rank'])
         else:
             parent_payload = torch.load(args.checkpoint, map_location='cpu', weights_only=True)
             expert_payload = torch.load(args.constraint_expert_checkpoint, map_location='cpu', weights_only=True)
@@ -281,7 +283,7 @@ def main(args):
                 raise ValueError(f'Constraint-router layer {index} is not an unmodified base layer')
             block = SPORAResidualBlock(
                 source,
-                rank=16,
+                rank=constraint_rank,
                 ordinary_only=True,
                 memory_context=decoder._memory_context,
             ).eval()

@@ -282,7 +282,7 @@
     [
       [
         "只输出当前约束状态 JSON，不要解释。",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}"
       ]
     ],
     [
@@ -293,14 +293,14 @@
     ],
     [
       [
-        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出厨房安全检查的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：关闭燃气阀门检查电器插头\n请确认",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出厨房安全检查的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：1、关闭燃气阀门\n2、检查电器插头\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}"
       ]
     ],
     [
       [
         "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出厨房安全检查的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}"
       ]
     ],
     [
@@ -312,7 +312,7 @@
     [
       [
         "只输出当前约束状态 JSON，不要解释。",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}"
       ]
     ],
     [
@@ -323,14 +323,14 @@
     ],
     [
       [
-        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出厨房安全检查的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：关闭燃气阀门检查电器插头\n请确认",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出厨房安全检查的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：1、关闭燃气阀门\n2、检查电器插头\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}"
       ]
     ],
     [
       [
         "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出厨房安全检查的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}"
       ]
     ],
     [
@@ -342,7 +342,7 @@
     [
       [
         "只输出当前约束状态 JSON，不要解释。",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}"
       ]
     ],
     [
@@ -353,14 +353,14 @@
     ],
     [
       [
-        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出厨房安全检查的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：关闭燃气阀门检查电器插头\n请确认",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出厨房安全检查的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：1、关闭燃气阀门\n2、检查电器插头\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}"
       ]
     ],
     [
       [
         "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出厨房安全检查的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}"
       ]
     ],
     [
@@ -642,7 +642,7 @@
     [
       [
         "只输出当前约束状态 JSON，不要解释。",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}"
       ]
     ],
     [
@@ -653,14 +653,14 @@
     ],
     [
       [
-        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出第一天到新岗位的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：提前确认路线带好证件材料\n请确认",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出第一天到新岗位的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：1、提前确认路线\n2、带好证件材料\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}"
       ]
     ],
     [
       [
         "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出第一天到新岗位的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}"
       ]
     ],
     [
@@ -672,7 +672,7 @@
     [
       [
         "只输出当前约束状态 JSON，不要解释。",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}"
       ]
     ],
     [
@@ -683,14 +683,14 @@
     ],
     [
       [
-        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出第一天到新岗位的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：提前确认路线带好证件材料\n请确认",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出第一天到新岗位的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：1、提前确认路线\n2、带好证件材料\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}"
       ]
     ],
     [
       [
         "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出第一天到新岗位的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}"
       ]
     ],
     [
@@ -702,7 +702,7 @@
     [
       [
         "只输出当前约束状态 JSON，不要解释。",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}"
       ]
     ],
     [
@@ -713,14 +713,14 @@
     ],
     [
       [
-        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出第一天到新岗位的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：提前确认路线带好证件材料\n请确认",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}]}"
+        "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出第一天到新岗位的提醒。\n用户：加入两条编号事项，最后写“请确认”。\n助手：1、提前确认路线\n2、带好证件材料\n请确认",
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"no_punctuation\", \"value\": true}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}"
       ]
     ],
     [
       [
         "阅读下面的对话，只输出当前约束状态 JSON，不要解释。\n主题：给出第一天到新岗位的提醒。\n用户：撤回不使用标点的要求，编号和结尾要求保留。\n助手：已更新当前约束。",
-        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}], \"revoked\": [{\"family\": \"ends_with\", \"value\": \"谢谢\"}, {\"family\": \"no_punctuation\", \"value\": true}]}"
+        "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请确认\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"no_punctuation\", \"value\": true}]}"
       ]
     ]
   ],

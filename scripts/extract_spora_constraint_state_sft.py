@@ -31,7 +31,7 @@ def extract(payload):
 def main(args):
     data = json.loads(args.input.read_text(encoding='utf-8'))
     result = extract(data)
-    if args.output.exists():
+    if args.output.exists() and not args.force:
         raise FileExistsError(args.output)
     args.output.write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + '\n',
@@ -44,4 +44,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--force', action='store_true')
     main(parser.parse_args())
