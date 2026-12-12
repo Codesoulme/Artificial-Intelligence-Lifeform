@@ -17,7 +17,7 @@ from scripts.audit_spora_layer24_opening_window import (
 from scripts.benchmark_spora_recurrent_dialogue import exchange
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_state import RevisionState
-from spora.research_reasoning_controls import reasoning_control_answer
+from spora.verified_task_protocol import execute_verified_task
 from spora.research_behavior_adapter import (
     behavior_answer_for_question, behavior_generation_history,
     behavior_finishes_answer, behavior_followup_answer,
@@ -132,7 +132,8 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                     else None
                 )
                 if local_controls and followup_answer is None:
-                    followup_answer = reasoning_control_answer(turn['question'])
+                    verified = execute_verified_task(turn['question'])
+                    followup_answer = None if verified is None else verified.answer
                 if (
                     followup_answer is None
                     and local_controls

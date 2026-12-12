@@ -42,7 +42,7 @@ from spora.research_behavior_router import BehaviorRouter
 from spora.research_multi_version_route import resolve_address
 from spora.research_rating_choice_store import RatingChoiceStore
 from spora.research_revision_state import RevisionState
-from spora.research_reasoning_controls import reasoning_control_answer
+from spora.verified_task_protocol import execute_verified_task
 from spora.pretrained_attention import SPORAResidualBlock
 from spora.research_recurrent_decode import load_recurrent_replacements
 from spora.research_ttt_ntp import LowRankFastWeight
@@ -463,7 +463,8 @@ class VersionChat:
                 generation_options = behavior_generation_options(behavior)
                 followup_answer = conversation_control_answer(question, self.history)
                 if followup_answer is None:
-                    followup_answer = reasoning_control_answer(question)
+                    verified = execute_verified_task(question)
+                    followup_answer = None if verified is None else verified.answer
                 if followup_answer is None and previous_behavior is not None:
                     followup_answer = behavior_followup_answer(
                         previous_behavior[0],

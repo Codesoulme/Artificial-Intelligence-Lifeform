@@ -263,22 +263,30 @@ def topic_explanation(question):
     return None
 
 
-def reasoning_control_answer(question):
-    for control in (
-        simple_arithmetic,
-        ordering_instruction,
-        simple_plan,
-        topic_explanation,
-        weekday_shift,
-        realtime_information_unknown,
-        unknown_record_boundary,
-        constrained_staple_food,
-        ambiguous_reference,
-        budget_trip,
-        transport_total_time,
-        altitude_boiling,
-    ):
+REASONING_CONTROLS = (
+    ('simple_arithmetic', simple_arithmetic),
+    ('ordering_instruction', ordering_instruction),
+    ('simple_plan', simple_plan),
+    ('topic_explanation', topic_explanation),
+    ('weekday_shift', weekday_shift),
+    ('realtime_information_unknown', realtime_information_unknown),
+    ('unknown_record_boundary', unknown_record_boundary),
+    ('constrained_staple_food', constrained_staple_food),
+    ('ambiguous_reference', ambiguous_reference),
+    ('budget_trip', budget_trip),
+    ('transport_total_time', transport_total_time),
+    ('altitude_boiling', altitude_boiling),
+)
+
+
+def reasoning_control_result(question):
+    for name, control in REASONING_CONTROLS:
         answer = control(question)
         if answer is not None:
-            return answer
+            return {'control': name, 'answer': answer}
     return None
+
+
+def reasoning_control_answer(question):
+    result = reasoning_control_result(question)
+    return None if result is None else result['answer']
