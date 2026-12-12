@@ -9,6 +9,7 @@ from time import perf_counter
 from scripts.audit_spora_layer24_opening_window import (
     MODEL, AutoTokenizer, load_full_streamed, load_integrated_runtime,
 )
+from spora.research_explicit_facts import load_fact_payload_file
 from spora.research_external_sources import ingest_document, ingest_web
 from spora.research_learned_revision_state import LearnedRevisionState
 
@@ -27,12 +28,18 @@ def main(args):
         state_path=args.profile / 'learned-revision-state.json',
         tensor_primary=True,
     )
+    explicit_facts = (
+        load_fact_payload_file(args.facts)
+        if args.facts is not None
+        else None
+    )
     if args.document is not None:
         ingested = ingest_document(
             learned,
             args.document,
             max_chars=args.max_chars,
             ocr=not args.no_ocr,
+            explicit_facts=explicit_facts,
         )
         source = {'kind': 'document', 'path': str(args.document.resolve())}
     else:
@@ -42,6 +49,7 @@ def main(args):
             max_chars=args.max_chars,
             rendered=args.rendered,
             browser=args.browser,
+            explicit_facts=explicit_facts,
         )
         source = {'kind': 'web', 'url': args.url}
     summary = {
@@ -49,6 +57,7 @@ def main(args):
         'chunks': len(ingested),
         'characters': sum(len(chunk.text) for chunk in ingested),
         'spans': sum(chunk.span_count for chunk in ingested),
+        'facts': ingested.facts,
         'pending': len(learned.state.pending),
         'revision': learned.revision,
         'seconds': perf_counter() - started,
@@ -65,6 +74,11 @@ if __name__ == '__main__':
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--document', type=Path)
     source.add_argument('--url')
+    parser.add_argument(
+        '--facts',
+        type=Path,
+        help='Optional explicit spora-explicit-facts-v1 JSON metadata file',
+    )
     parser.add_argument('--max-chars', type=int, default=384)
     parser.add_argument('--no-ocr', action='store_true',
                         help='Disable OCR fallback for scanned PDF pages')

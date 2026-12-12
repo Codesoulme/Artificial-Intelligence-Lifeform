@@ -63,6 +63,7 @@ def main(args):
         'receipt_id': ingested['receipt']['receipt_id'],
         'spans': ingested['spans'],
         'candidate_ids': ingested['candidate_ids'],
+        'facts': ingested['facts'],
         'pending': len(learned.state.pending),
         'seconds': perf_counter() - started,
     }, ensure_ascii=False), flush=True)

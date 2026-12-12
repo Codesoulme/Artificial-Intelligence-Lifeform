@@ -8,6 +8,10 @@ from pathlib import Path
 import subprocess
 import time
 
+from .research_explicit_facts import (
+    parse_explicit_facts_with_source,
+    validate_fact_evidence,
+)
 from .research_source_receipt import create_ed25519_receipt
 
 
@@ -99,9 +103,17 @@ class ToolMemoryProxy:
         self.private_key = private_key
         self.registry = registry
 
-    def ingest(self, learned, text, *, receipt_id=None):
+    def ingest(self, learned, text, *, receipt_id=None, facts=None):
         if not isinstance(text, str) or not text.strip():
             raise ValueError('Tool memory text is required')
+        if facts is not None:
+            explicit_facts = tuple(facts)
+            explicit_facts = validate_fact_evidence(explicit_facts, text)
+        else:
+            explicit_facts, _ = parse_explicit_facts_with_source(text)
+        if explicit_facts:
+            if not hasattr(learned, 'observe_facts'):
+                raise ValueError('Tool facts require an explicit fact ledger')
         before = {candidate['id'] for candidate in learned.state.pending}
         receipt = create_ed25519_receipt(
             text,
@@ -118,6 +130,15 @@ class ToolMemoryProxy:
             receipt=receipt,
             signer_registry=self.registry,
         )
+        fact_summary = (
+            learned.observe_facts(
+                explicit_facts,
+                source_kind='tool_receipt',
+                source_ref=f"receipt:{receipt['receipt_id']}",
+            )
+            if explicit_facts
+            else {'observed': [], 'facts': {}, 'conflicts': []}
+        )
         after = [
             candidate for candidate in learned.state.pending
             if candidate['id'] not in before
@@ -126,6 +147,7 @@ class ToolMemoryProxy:
             'receipt': receipt,
             'spans': len(spans),
             'candidate_ids': [candidate['id'] for candidate in after],
+            'facts': fact_summary,
         }
 
     def ingest_execution(self, learned, result):

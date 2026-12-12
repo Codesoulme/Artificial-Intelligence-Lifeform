@@ -26,6 +26,11 @@ class FakeProxy:
             'receipt': {'receipt_id': 'receipt-1'},
             'spans': 4,
             'candidate_ids': [1],
+            'facts': {
+                'observed': ['formal'],
+                'facts': {'formal': True},
+                'conflicts': [],
+            },
         }
 
 
@@ -67,6 +72,15 @@ class McpMemoryServerTests(unittest.TestCase):
                 lenders={},
                 conflicts={},
                 events=[{'sequence': 1}],
+                facts={'formal': True},
+                fact_records={
+                    'formal': [{
+                        'fact': 'formal',
+                        'value': True,
+                        'source_kind': 'tool_receipt',
+                    }],
+                },
+                fact_conflicts={},
             ),
         )
         self.server = McpMemoryServer(
@@ -103,6 +117,7 @@ class McpMemoryServerTests(unittest.TestCase):
         summary = json.loads(response['result']['content'][0]['text'])
         self.assertEqual(summary['receipt_id'], 'receipt-1')
         self.assertEqual(summary['candidate_ids'], [1])
+        self.assertEqual(summary['facts']['observed'], ['formal'])
         self.assertEqual(len(self.learned.state.pending), 1)
 
     def test_unknown_tool_is_reported_as_tool_error(self):
@@ -125,6 +140,11 @@ class McpMemoryServerTests(unittest.TestCase):
             'source_label': '工具回执',
             'source_receipt': {'receipt_id': 'r-8', 'signer_id': 'tool-a'},
         })
+        self.learned.state.fact_conflicts['formal'] = {
+            'fact': 'formal',
+            'candidates': [True, False],
+            'question': '以之前的值还是最新值为准？',
+        }
         listed = self.server.handle({
             'jsonrpc': '2.0', 'id': 6, 'method': 'resources/list',
         })
@@ -142,6 +162,12 @@ class McpMemoryServerTests(unittest.TestCase):
         })
         current_value = json.loads(current['result']['contents'][0]['text'])
         self.assertEqual(current_value['roles'], {'签到': '赵晴'})
+        self.assertEqual(current_value['facts'], {'formal': True})
+        self.assertEqual(
+            current_value['fact_records']['formal'][0]['source_kind'],
+            'tool_receipt',
+        )
+        self.assertEqual(current_value['fact_conflicts'][0]['fact'], 'formal')
         self.assertEqual(current_value['pending_count'], 1)
 
     def test_review_prompt_is_read_only(self):

@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 from subprocess import CompletedProcess
@@ -8,6 +9,7 @@ from spora.research_external_sources import (
     chunk_text, fetch_rendered_web_text, fetch_web_text, find_headless_browser,
     html_to_text, ingest_document, ingest_text, read_document,
 )
+from spora.research_explicit_facts import parse_fact_payload
 
 
 def minimal_pdf(text):
@@ -64,10 +66,19 @@ class FakeResponse:
 class FakeLearned:
     def __init__(self):
         self.seen = []
+        self.fact_calls = []
 
     def observe_external_text(self, text, *, source_kind):
         self.seen.append((source_kind, text))
         return (object(),)
+
+    def observe_facts(self, facts, *, source_kind, source_ref=None):
+        self.fact_calls.append((tuple(facts), source_kind, source_ref))
+        return {
+            'observed': [fact.fact for fact in facts],
+            'facts': {fact.fact: fact.value for fact in facts},
+            'conflicts': [],
+        }
 
 
 class ExternalSourceTests(unittest.TestCase):
@@ -94,6 +105,53 @@ class ExternalSourceTests(unittest.TestCase):
             chunks = ingest_document(learned, path, max_chars=64)
             self.assertEqual(len(chunks), 1)
             self.assertEqual([kind for kind, _ in learned.seen], ['document'])
+
+    def test_document_embedded_facts_use_evidence_checked_ledger(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'notice.md'
+            fact_payload = {
+                'format': 'spora-explicit-facts-v1',
+                'facts': [{
+                    'fact': 'formal',
+                    'value': True,
+                    'evidence': '会议要求正式着装。',
+                }],
+            }
+            path.write_text(
+                '<!-- spora-facts: '
+                + json.dumps(fact_payload, ensure_ascii=False)
+                + ' -->\n会议要求正式着装。',
+                encoding='utf-8',
+            )
+            learned = FakeLearned()
+            result = ingest_document(learned, path, max_chars=128)
+            self.assertEqual(result.facts['observed'], ['formal'])
+            self.assertEqual(len(learned.fact_calls), 1)
+            self.assertEqual(learned.fact_calls[0][1:], (
+                'document',
+                str(path.resolve()),
+            ))
+            self.assertNotIn('spora-facts', learned.seen[0][1])
+
+    def test_explicit_fact_evidence_must_be_in_document(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'notice.txt'
+            path.write_text('正文没有对应证据。', encoding='utf-8')
+            payload = {
+                'format': 'spora-explicit-facts-v1',
+                'facts': [{
+                    'fact': 'formal',
+                    'value': True,
+                    'evidence': '会议要求正式着装。',
+                }],
+            }
+
+            with self.assertRaises(ValueError):
+                ingest_document(
+                    FakeLearned(),
+                    path,
+                    explicit_facts=parse_fact_payload(payload),
+                )
 
     def test_docx_and_pdf_documents_are_extracted(self):
         with TemporaryDirectory() as directory:

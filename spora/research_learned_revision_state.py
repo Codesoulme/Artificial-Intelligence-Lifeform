@@ -17,9 +17,14 @@ from spora.research_revision_projection import (
     save_provenance_projection,
 )
 from spora.research_file_lock import exclusive_file_lock
+from spora.research_explicit_facts import validate_explicit_fact
 from spora.research_revision_persistence import load_revision_state, save_revision_state
 from spora.research_source_receipt import verify_receipt
-from spora.research_revision_state import RevisionState, TRUSTED_WRITE_SOURCES
+from spora.research_revision_state import (
+    FACT_SOURCE_PRIORITY,
+    RevisionState,
+    TRUSTED_WRITE_SOURCES,
+)
 from spora.language_training import atomic_save
 
 
@@ -176,6 +181,52 @@ class LearnedRevisionState:
                     else '事实已更新。'
                 )
             return changed
+
+        with self._write_lock():
+            return mutate()
+
+    def observe_facts(self, facts, *, source_kind, source_ref=None, turn=None):
+        facts = tuple(facts)
+        if not facts:
+            return {'observed': [], 'facts': {}, 'conflicts': []}
+        if source_kind not in FACT_SOURCE_PRIORITY:
+            raise ValueError('Unsupported fact source kind')
+        facts = tuple(validate_explicit_fact(fact) for fact in facts)
+
+        def mutate():
+            before = self.state.snapshot()
+            try:
+                for fact in facts:
+                    self.state.update_fact(
+                        fact.fact,
+                        fact.value,
+                        source_kind=source_kind,
+                        text=fact.evidence,
+                        turn=turn,
+                        source_ref=source_ref,
+                    )
+                self._save()
+            except Exception:
+                self.state.restore(before)
+                raise
+            conflicts = [
+                dict(self.state.fact_conflicts[fact.fact])
+                for fact in facts
+                if fact.fact in self.state.fact_conflicts
+            ]
+            self.notice = (
+                '事实存在来源冲突，需要确认。'
+                if conflicts
+                else '事实已更新。'
+            )
+            return {
+                'observed': [fact.fact for fact in facts],
+                'facts': {
+                    fact.fact: self.state.facts.get(fact.fact)
+                    for fact in facts
+                },
+                'conflicts': conflicts,
+            }
 
         with self._write_lock():
             return mutate()

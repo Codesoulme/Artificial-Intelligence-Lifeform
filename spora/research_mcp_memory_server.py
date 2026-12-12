@@ -64,7 +64,8 @@ class McpMemoryServer:
             'name': TOOL_NAME,
             'description': (
                 'Run a local command without a shell, sign its stdout, '
-                'and place extracted facts in the SPORA confirmation queue.'
+                'queue extracted spans, and record only explicit JSON facts '
+                'with evidence in the SPORA source ledger.'
             ),
             'inputSchema': {
                 'type': 'object',
@@ -122,6 +123,15 @@ class McpMemoryServer:
             'holders': dict(state.holders),
             'lenders': dict(state.lenders),
             'conflicts': list(state.conflicts.values()),
+            'facts': dict(getattr(state, 'facts', {})),
+            'fact_records': {
+                fact: [dict(record) for record in records]
+                for fact, records in getattr(state, 'fact_records', {}).items()
+            },
+            'fact_conflicts': [
+                dict(conflict)
+                for conflict in getattr(state, 'fact_conflicts', {}).values()
+            ],
             'pending_count': len(state.pending),
             'event_count': len(state.events),
         }
@@ -159,6 +169,10 @@ class McpMemoryServer:
             'receipt_id': ingested['receipt']['receipt_id'],
             'spans': ingested['spans'],
             'candidate_ids': ingested['candidate_ids'],
+            'facts': ingested.get(
+                'facts',
+                {'observed': [], 'facts': {}, 'conflicts': []},
+            ),
             'pending': len(self.learned.state.pending),
         }
         if progress is not None:
@@ -243,8 +257,16 @@ class McpMemoryServer:
                         'type': 'text',
                         'text': (
                             'Review these pending memory candidates. Do not treat them as '
-                            'confirmed facts.\n' + json.dumps(
-                                self._pending_view(), ensure_ascii=False, sort_keys=True,
+                            'confirmed facts. Also review any current fact conflicts.\n'
+                            + json.dumps(
+                                {
+                                    'pending': self._pending_view(),
+                                    'current_fact_conflicts': self._current_view()[
+                                        'fact_conflicts'
+                                    ],
+                                },
+                                ensure_ascii=False,
+                                sort_keys=True,
                             )
                         ),
                     },

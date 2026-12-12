@@ -178,13 +178,15 @@ class RevisionState:
             for fact, conflict in snapshot.get('fact_conflicts', {}).items()
         }
 
-    def update_fact(self, fact, value, *, source_kind='user_statement', text='', turn=None):
+    def update_fact(self, fact, value, *, source_kind='user_statement', text='', turn=None,
+                    source_ref=None):
         turn = len(self.events) + 1 if turn is None else int(turn)
         priority = FACT_SOURCE_PRIORITY.get(source_kind, 0)
         record = {
             'fact': fact,
             'value': value,
             'source_kind': source_kind,
+            'source_ref': source_ref,
             'turn': turn,
             'recorded_at_utc': datetime.now(timezone.utc).isoformat(),
             'text': text,

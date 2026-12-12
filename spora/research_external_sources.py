@@ -11,6 +11,12 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
+from spora.research_explicit_facts import (
+    extract_embedded_fact_payload,
+    parse_fact_payload,
+    validate_fact_evidence,
+)
+
 
 DEFAULT_MAX_BYTES = 2 * 1024 * 1024
 DEFAULT_MAX_CHARS = 384
@@ -22,6 +28,21 @@ _OCR_ENGINE = None
 class IngestedChunk:
     text: str
     span_count: int
+
+
+@dataclass(frozen=True)
+class IngestionResult:
+    chunks: tuple[IngestedChunk, ...]
+    facts: dict
+
+    def __iter__(self):
+        return iter(self.chunks)
+
+    def __len__(self):
+        return len(self.chunks)
+
+    def __getitem__(self, index):
+        return self.chunks[index]
 
 
 class VisibleTextParser(HTMLParser):
@@ -294,29 +315,60 @@ def fetch_rendered_web_text(url, *, browser=None, timeout=30, max_bytes=DEFAULT_
     return text
 
 
-def ingest_text(learned, text, *, source_kind, max_chars=DEFAULT_MAX_CHARS):
+def ingest_text(learned, text, *, source_kind, max_chars=DEFAULT_MAX_CHARS,
+                explicit_facts=None, source_ref=None):
     if source_kind not in {'document', 'web'}:
         raise ValueError('External text adapter supports document or web sources')
-    chunks = chunk_text(text, max_chars=max_chars)
+    embedded_payload, visible_text = extract_embedded_fact_payload(text)
+    if explicit_facts is not None and embedded_payload is not None:
+        raise ValueError('Explicit facts were supplied twice')
+    if explicit_facts is None and embedded_payload is not None:
+        explicit_facts = parse_fact_payload(embedded_payload)
+    facts = validate_fact_evidence(tuple(explicit_facts or ()), visible_text)
+    if facts and not hasattr(learned, 'observe_facts'):
+        raise ValueError('Fact ingestion requires an explicit fact ledger')
+
+    chunks = chunk_text(visible_text, max_chars=max_chars)
     ingested = []
     for chunk in chunks:
         spans = learned.observe_external_text(chunk, source_kind=source_kind)
         ingested.append(IngestedChunk(chunk, len(spans)))
-    return ingested
+    fact_summary = (
+        learned.observe_facts(
+            facts,
+            source_kind=source_kind,
+            source_ref=source_ref,
+        )
+        if facts
+        else {'observed': [], 'facts': {}, 'conflicts': []}
+    )
+    return IngestionResult(tuple(ingested), fact_summary)
 
 
-def ingest_document(learned, path, *, max_chars=DEFAULT_MAX_CHARS, ocr=True):
+def ingest_document(learned, path, *, max_chars=DEFAULT_MAX_CHARS, ocr=True,
+                    explicit_facts=None):
+    path = Path(path)
     return ingest_text(
         learned,
         read_document(path, ocr=ocr),
         source_kind='document',
         max_chars=max_chars,
+        explicit_facts=explicit_facts,
+        source_ref=str(path.resolve()),
     )
 
 
-def ingest_web(learned, url, *, max_chars=DEFAULT_MAX_CHARS, rendered=False, browser=None):
+def ingest_web(learned, url, *, max_chars=DEFAULT_MAX_CHARS, rendered=False, browser=None,
+               explicit_facts=None):
     if rendered:
         text = fetch_rendered_web_text(url, browser=browser)
     else:
         _, text = fetch_web_text(url)
-    return ingest_text(learned, text, source_kind='web', max_chars=max_chars)
+    return ingest_text(
+        learned,
+        text,
+        source_kind='web',
+        max_chars=max_chars,
+        explicit_facts=explicit_facts,
+        source_ref=url,
+    )
