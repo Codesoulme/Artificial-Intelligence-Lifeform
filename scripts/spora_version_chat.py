@@ -39,6 +39,8 @@ from spora.generative_ui_terminal import render_terminal_ui, sanitize_terminal_t
 from spora.integrated_checkpoint import load_integrated_runtime
 from spora.model_recovery import verify_recovery_bundle
 from spora.research_learned_revision_state import LearnedRevisionState
+from spora.state_response_runtime import guarded_state_answer
+from spora.state_template_router import StateTemplateRouter
 from spora.research_constraint_guard import guard_constraint_response
 from spora.research_behavior_adapter import (
     behavior_answer_for_question, behavior_generation_history,
@@ -227,7 +229,8 @@ class VersionChat:
                  typed_lookup=False, awake=None, spoken=None, rating_choices=None,
                  typed_revision_state=False, revision_state=None,
                  behavior_blocks=None, behavior_delta=None, behavior_overrides=None,
-                 behavior_router=None, generative_ui=False):
+                 behavior_router=None, generative_ui=False,
+                 state_template_router=None):
         self.store, self.model, self.tokenizer, self.reader = store, model, tokenizer, reader
         self.propose, self.settings, self.ordinary_tokens = propose, settings, ordinary_tokens
         self.composer = composer
@@ -242,6 +245,7 @@ class VersionChat:
         self.behavior_overrides = behavior_overrides or {}
         self.behavior_router = behavior_router
         self.generative_ui = generative_ui
+        self.state_template_router = state_template_router
         self.behavior_followup = None
         self.behavior_embedding = model.get_input_embeddings().weight.detach()
         embedding = model.get_input_embeddings().weight.detach()
@@ -387,6 +391,7 @@ class VersionChat:
         ui_instance_id = None
         ui_generated_event_id = None
         ui_error = None
+        state_response_template = None
         if self.revision_state is not None:
             self.revision_state.observe(question)
         if deferred_lookup(question):
@@ -487,7 +492,15 @@ class VersionChat:
         previous_behavior, self.behavior_followup = self.behavior_followup, None
         if not targets:
             kind = 'chat'
-            controlled = self.revision_state.answer(question) if self.revision_state is not None else None
+            controlled, state_plan = guarded_state_answer(
+                question,
+                self.revision_state,
+                self.state_template_router,
+                self.behavior_embedding,
+                self.tokenizer,
+            )
+            if state_plan is not None:
+                state_response_template = state_plan.template_id
             if controlled is not None:
                 answer = controlled
             else:
@@ -624,6 +637,8 @@ class VersionChat:
             self.history = [*self.history, {'role': 'user', 'content': question},
                             {'role': 'assistant', 'content': answer}][-4:]
         result = {'kind': kind, 'answer': answer, 'selected': selected, 'reasons': list(reasons)}
+        if state_response_template is not None:
+            result['state_response_template'] = state_response_template
         if presentation is not None:
             result['presentation'] = presentation
             result['ui_instance_id'] = ui_instance_id
@@ -863,6 +878,11 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
         behavior_delta = None
         behavior_overrides = {}
         behavior_router = BehaviorRouter.load(args.behavior_router) if args.behavior_router is not None else None
+        state_template_router = (
+            StateTemplateRouter.load(args.state_template_router)
+            if args.state_template_router is not None
+            else None
+        )
         if args.behavior_residual is not None or args.behavior_list_residual is not None:
             for index in (22, 24, 27):
                 container = model.model.layers[index]
@@ -884,7 +904,8 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
                            behavior_blocks=behavior_blocks, behavior_delta=behavior_delta,
                            behavior_overrides=behavior_overrides,
                            behavior_router=behavior_router,
-                           generative_ui=args.generative_ui)
+                           generative_ui=args.generative_ui,
+                           state_template_router=state_template_router)
         recovery_store = getattr(args, 'recovery_store', None)
         if recovery_store is not None:
             recovery = verify_recovery_bundle(
@@ -1024,6 +1045,8 @@ if __name__ == '__main__':
                      help='Apply an exact recovery blueprint in memory when verification finds damage')
     cli.add_argument('--generative-ui', action='store_true',
                      help='Ask the model for validated declarative UI and render it locally')
+    cli.add_argument('--state-template-router', type=Path,
+                     help='Use the calibrated router for exact structured-state responses')
     cli.add_argument('--reply-tokens', type=int, default=72)
     cli.add_argument('--json', action='store_true', help='Emit one JSON record per stdin line')
     options = cli.parse_args()
@@ -1055,6 +1078,12 @@ if __name__ == '__main__':
         cli.error('Choose symbolic or learned revision state, not both')
     if options.learned_tensor_primary and options.learned_revision_head is None:
         cli.error('--learned-tensor-primary requires --learned-revision-head')
+    if (
+        options.state_template_router is not None
+        and options.learned_revision_head is None
+        and not options.typed_revision_state
+    ):
+        cli.error('--state-template-router requires a revision state controller')
     if options.profile is None:
         profile_names = {
             (22,): 'runs/spora-version-chat-layer22',

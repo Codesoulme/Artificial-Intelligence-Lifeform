@@ -12,7 +12,8 @@ if not exist ".venv\Scripts\python.exe" (
 ".venv\Scripts\python.exe" -X utf8 -m scripts.spora_version_chat ^
   --integrated-checkpoint "runs\spora-revision-working-state-residual-v3\integrated.pt" ^
   --learned-revision-head "runs\research\spora-revision-span-scorer-v8\spans.pt" ^
-  --learned-revision-result "runs\research\spora-revision-span-scorer-v8\result.json" %*
+  --learned-revision-result "runs\research\spora-revision-span-scorer-v8\result.json" ^
+  --state-template-router "runs\research\spora-state-template-router-v1\router.pt" %*
 if errorlevel 1 (
   if "%~1"=="" pause
   exit /b 1
