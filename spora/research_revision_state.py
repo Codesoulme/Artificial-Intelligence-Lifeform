@@ -4,6 +4,7 @@ import copy
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import json
+from pathlib import Path
 import re
 
 from .research_revision_events import entity_key, make_event, source_digest
@@ -11,6 +12,8 @@ from .research_revision_ledger import (
     SOURCE_CONFIDENCE,
     make_ledger_event,
     verify_ledger_events,
+    verify_ledger_segments,
+    write_ledger_segment,
 )
 from .research_constraint_lifecycle import ConstraintLifecycleState
 from .research_topic_scope import infer_topic_scope
@@ -92,6 +95,11 @@ class RevisionState:
     fact_conflicts: dict[str, dict] = field(default_factory=dict)
     ledger_events: list[dict] = field(default_factory=list)
     ledger_head_hash: str = ''
+    ledger_event_count: int = 0
+    ledger_base_event_id: str | None = None
+    ledger_base_hash: str = ''
+    ledger_segments: list[dict] = field(default_factory=list)
+    ledger_root: str | None = None
     session_id: str = 'local'
 
     @property
@@ -126,6 +134,10 @@ class RevisionState:
         self.fact_conflicts.clear()
         self.ledger_events.clear()
         self.ledger_head_hash = ''
+        self.ledger_event_count = 0
+        self.ledger_base_event_id = None
+        self.ledger_base_hash = ''
+        self.ledger_segments.clear()
 
     def snapshot(self):
         return {
@@ -157,6 +169,10 @@ class RevisionState:
                 copy.deepcopy(event) for event in self.ledger_events
             ],
             'ledger_head_hash': self.ledger_head_hash,
+            'ledger_event_count': self.ledger_event_count,
+            'ledger_base_event_id': self.ledger_base_event_id,
+            'ledger_base_hash': self.ledger_base_hash,
+            'ledger_segments': copy.deepcopy(self.ledger_segments),
         }
 
     def restore(self, snapshot):
@@ -192,6 +208,13 @@ class RevisionState:
         }
         self.ledger_events = copy.deepcopy(snapshot.get('ledger_events', ()))
         self.ledger_head_hash = snapshot.get('ledger_head_hash', '')
+        self.ledger_event_count = snapshot.get(
+            'ledger_event_count',
+            len(self.ledger_events),
+        )
+        self.ledger_base_event_id = snapshot.get('ledger_base_event_id')
+        self.ledger_base_hash = snapshot.get('ledger_base_hash', '')
+        self.ledger_segments = copy.deepcopy(snapshot.get('ledger_segments', ()))
 
     def update_fact(self, fact, value, *, source_kind='user_statement', text='', turn=None,
                     source_ref=None):
@@ -215,7 +238,7 @@ class RevisionState:
             record,
             source=source_kind,
             idempotency_key=(
-                f'fact:{len(self.ledger_events)}:{fact}:{source_kind}:'
+                f'fact:{self.ledger_event_count}:{fact}:{source_kind}:'
                 f'{source_digest(text)}:{source_digest(str(source_ref))}'
             ),
         )
@@ -259,7 +282,7 @@ class RevisionState:
                 'value': value,
             },
             source='user_statement',
-            idempotency_key=f'fact-conflict:{len(self.ledger_events)}:{fact}:{choice}',
+            idempotency_key=f'fact-conflict:{self.ledger_event_count}:{fact}:{choice}',
         )
         return True
 
@@ -311,7 +334,7 @@ class RevisionState:
                 {'scope': scope, 'turn': turn},
                 source='user_statement',
                 idempotency_key=(
-                    f'constraint-exceptions:{len(self.ledger_events)}:{scope}:{turn}'
+                    f'constraint-exceptions:{self.ledger_event_count}:{scope}:{turn}'
                 ),
             )
         return changed
@@ -355,7 +378,7 @@ class RevisionState:
                     {'action': 'suspend', 'scope': scope, 'turn': turn},
                     source='user_statement',
                     idempotency_key=(
-                        f'constraint-lifecycle:{len(self.ledger_events)}:'
+                        f'constraint-lifecycle:{self.ledger_event_count}:'
                         f'suspend:{scope}:{turn}'
                     ),
                 )
@@ -369,7 +392,7 @@ class RevisionState:
                     {'action': 'resume', 'scope': scope, 'turn': turn},
                     source='user_statement',
                     idempotency_key=(
-                        f'constraint-lifecycle:{len(self.ledger_events)}:'
+                        f'constraint-lifecycle:{self.ledger_event_count}:'
                         f'resume:{scope}:{turn}'
                     ),
                 )
@@ -385,7 +408,7 @@ class RevisionState:
                     {'action': 'consume_exception', 'scope': scope, 'turn': turn},
                     source='user_statement',
                     idempotency_key=(
-                        f'constraint-lifecycle:{len(self.ledger_events)}:'
+                        f'constraint-lifecycle:{self.ledger_event_count}:'
                         f'consume:{scope}:{turn}'
                     ),
                 )
@@ -447,7 +470,7 @@ class RevisionState:
                 },
                 source='user_statement',
                 idempotency_key=(
-                    f'constraint:{len(self.ledger_events)}:{scope}:{family}:{turn}'
+                    f'constraint:{self.ledger_event_count}:{scope}:{family}:{turn}'
                 ),
             )
         self._refresh_constraint_projection()
@@ -460,6 +483,10 @@ class RevisionState:
             'timestamps': dict(self.timestamps),
             'ledger_events': copy.deepcopy(self.ledger_events),
             'ledger_head_hash': self.ledger_head_hash,
+            'ledger_event_count': self.ledger_event_count,
+            'ledger_base_event_id': self.ledger_base_event_id,
+            'ledger_base_hash': self.ledger_base_hash,
+            'ledger_segments': copy.deepcopy(self.ledger_segments),
         }
 
     def restore_ledger(self, snapshot):
@@ -468,6 +495,13 @@ class RevisionState:
         self.timestamps = dict(snapshot['timestamps'])
         self.ledger_events = copy.deepcopy(snapshot.get('ledger_events', ()))
         self.ledger_head_hash = snapshot.get('ledger_head_hash', '')
+        self.ledger_event_count = snapshot.get(
+            'ledger_event_count',
+            len(self.ledger_events),
+        )
+        self.ledger_base_event_id = snapshot.get('ledger_base_event_id')
+        self.ledger_base_hash = snapshot.get('ledger_base_hash', '')
+        self.ledger_segments = copy.deepcopy(snapshot.get('ledger_segments', ()))
 
     def append_ledger_event(self, kind, payload, *, source, idempotency_key,
                             confidence=None, event_id=None, monotonic_ns=None,
@@ -481,9 +515,11 @@ class RevisionState:
             copy.deepcopy(payload),
             source=source,
             idempotency_key=idempotency_key,
-            parent_event_id=parent['event_id'] if parent else None,
-            parent_hash=parent['event_hash'] if parent else '',
-            state_version=len(self.ledger_events),
+            parent_event_id=(
+                parent['event_id'] if parent else self.ledger_base_event_id
+            ),
+            parent_hash=parent['event_hash'] if parent else self.ledger_base_hash,
+            state_version=self.ledger_event_count,
             confidence=confidence,
             event_id=event_id,
             monotonic_ns=monotonic_ns,
@@ -491,16 +527,102 @@ class RevisionState:
         )
         self.ledger_events.append(event)
         self.ledger_head_hash = event['event_hash']
+        self.ledger_event_count += 1
         return {**event, 'duplicate': False}
 
     def verify_event_ledger(self):
-        result = verify_ledger_events(self.ledger_events)
-        if result['head_hash'] != self.ledger_head_hash:
+        return self._load_and_verify_ledger()['summary']
+
+    def _load_and_verify_ledger(self):
+        if self.ledger_segments and self.ledger_root is None:
+            raise ValueError('Revision ledger segment root is unavailable')
+        segment_events = []
+        segment_head_event_id = None
+        segment_head_hash = ''
+        segment_next_version = 0
+        if self.ledger_segments:
+            segments = verify_ledger_segments(
+                self.ledger_segments,
+                self.ledger_root,
+            )
+            segment_events = segments['events']
+            segment_head_event_id = segments['head_event_id']
+            segment_head_hash = segments['head_hash']
+            segment_next_version = segments['next_version']
+        start_version = self.ledger_event_count - len(self.ledger_events)
+        if start_version < 0:
+            raise ValueError('Revision ledger event count is invalid')
+        if self.ledger_segments:
+            if (
+                segment_next_version != start_version
+                or segment_head_event_id != self.ledger_base_event_id
+                or segment_head_hash != self.ledger_base_hash
+            ):
+                raise ValueError('Revision ledger active base does not match segments')
+            initial_parent_event_id = segment_head_event_id
+            initial_parent_hash = segment_head_hash
+            initial_version = segment_next_version
+        else:
+            initial_parent_event_id = self.ledger_base_event_id
+            initial_parent_hash = self.ledger_base_hash
+            initial_version = start_version
+        active = verify_ledger_events(
+            self.ledger_events,
+            initial_parent_event_id=initial_parent_event_id,
+            initial_parent_hash=initial_parent_hash,
+            start_version=initial_version,
+        )
+        if (
+            active['next_version'] != self.ledger_event_count
+            or active['head_hash'] != self.ledger_head_hash
+        ):
             raise ValueError('Revision ledger head mismatch')
-        return result
+        return {
+            'events': segment_events + list(self.ledger_events),
+            'summary': {
+                'events': self.ledger_event_count,
+                'active_events': len(self.ledger_events),
+                'segments': len(self.ledger_segments),
+                'head_hash': active['head_hash'],
+                'head_event_id': active['head_event_id'],
+            },
+        }
+
+    def all_ledger_events(self):
+        return list(self._load_and_verify_ledger()['events'])
+
+    def compact_ledger(self, root, *, max_active_events=2048, keep_events=512):
+        if type(max_active_events) is not int or max_active_events < 1:
+            raise ValueError('Invalid active ledger event limit')
+        if type(keep_events) is not int or not 1 <= keep_events < max_active_events:
+            raise ValueError('Invalid ledger retention window')
+        if len(self.ledger_events) <= max_active_events:
+            return None
+        archive_count = len(self.ledger_events) - keep_events
+        archived = self.ledger_events[:archive_count]
+        active = self.ledger_events[archive_count:]
+        start_version = self.ledger_event_count - len(self.ledger_events)
+        manifest = write_ledger_segment(
+            root,
+            archived,
+            initial_parent_event_id=self.ledger_base_event_id,
+            initial_parent_hash=self.ledger_base_hash,
+            start_version=start_version,
+        )
+        self.ledger_segments.append(manifest)
+        self.ledger_base_event_id = archived[-1]['event_id']
+        self.ledger_base_hash = archived[-1]['event_hash']
+        self.ledger_events = active
+        self.ledger_root = str(Path(root).resolve())
+        self.verify_event_ledger()
+        return {
+            'archived_events': len(archived),
+            'active_events': len(active),
+            'segment': manifest,
+        }
 
     def rebuild_legacy_ledger(self):
-        if self.ledger_events:
+        if self.ledger_event_count or self.ledger_events or self.ledger_segments:
             return 0
         rows = []
 
@@ -645,7 +767,7 @@ class RevisionState:
                 event,
                 source=source_kind,
                 idempotency_key=(
-                    f'memory:{len(self.ledger_events)}:{source_kind}:'
+                    f'memory:{self.ledger_event_count}:{source_kind}:'
                     f'{event["sequence"]}:{event["key"]}:{source_digest(text)}'
                 ),
             )
@@ -709,7 +831,7 @@ class RevisionState:
             'time.changed',
             {'old_value': previous, 'new_value': value},
             source='user_statement',
-            idempotency_key=f'time:{len(self.ledger_events)}:{source_digest(text)}',
+            idempotency_key=f'time:{self.ledger_event_count}:{source_digest(text)}',
         )
         return True
 
@@ -753,7 +875,7 @@ class RevisionState:
                     proposal,
                     source=source_kind,
                     idempotency_key=(
-                        f'candidate:{len(self.ledger_events)}:{source_kind}:'
+                        f'candidate:{self.ledger_event_count}:{source_kind}:'
                         f'{source_digest(text)}:{entity_kind}:{entity}:{next_id}'
                     ),
                 )

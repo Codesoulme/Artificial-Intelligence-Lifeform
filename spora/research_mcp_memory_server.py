@@ -133,7 +133,8 @@ class McpMemoryServer:
                 dict(conflict)
                 for conflict in getattr(state, 'fact_conflicts', {}).values()
             ],
-            'ledger_event_count': len(getattr(state, 'ledger_events', ())),
+            'ledger_event_count': getattr(state, 'ledger_event_count', 0),
+            'ledger_segment_count': len(getattr(state, 'ledger_segments', ())),
             'ledger_head_hash': getattr(state, 'ledger_head_hash', ''),
             'ledger_events': [
                 dict(event)
@@ -180,7 +181,16 @@ class McpMemoryServer:
                 'facts',
                 {'observed': [], 'facts': {}, 'conflicts': []},
             ),
-            'ledger_event_count': len(getattr(self.learned.state, 'ledger_events', ())),
+            'ledger_event_count': getattr(
+                self.learned.state,
+                'ledger_event_count',
+                0,
+            ),
+            'ledger_segment_count': len(getattr(
+                self.learned.state,
+                'ledger_segments',
+                (),
+            )),
             'ledger_head_hash': getattr(self.learned.state, 'ledger_head_hash', ''),
             'pending': len(self.learned.state.pending),
         }

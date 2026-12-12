@@ -5,6 +5,10 @@ import unittest
 from spora.research_explicit_facts import ExplicitFact
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_spans import RevisionSpan
+from spora.research_revision_persistence import (
+    load_revision_state,
+    save_revision_state,
+)
 from spora.research_revision_state import RevisionState
 from spora.research_sleep_replay import (
     build_sleep_candidates,
@@ -141,6 +145,54 @@ class SleepReplayTests(unittest.TestCase):
                 restored.state.verify_event_ledger()['head_hash'],
                 restored.state.ledger_head_hash,
             )
+
+    def test_sleep_replay_reads_fact_from_archived_segment(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / 'state.json'
+            state = RevisionState()
+            state.facts['formal'] = True
+            state.append_ledger_event(
+                'fact.recorded',
+                {
+                    'fact': 'formal',
+                    'value': True,
+                    'source_kind': 'document',
+                    'recorded_at_utc': '2026-12-12T00:00:00+00:00',
+                },
+                source='document',
+                idempotency_key='fact-formal',
+            )
+            state.append_ledger_event(
+                'observation',
+                {'note': 'keep active'},
+                source='user_statement',
+                idempotency_key='active-observation',
+            )
+            state.append_ledger_event(
+                'observation',
+                {'note': 'trigger compaction'},
+                source='user_statement',
+                idempotency_key='compaction-observation',
+            )
+            save_revision_state(
+                path,
+                state,
+                'a' * 64,
+                0,
+                ledger_segment_threshold=2,
+                ledger_keep_events=1,
+            )
+            restored, _ = load_revision_state(path, 'a' * 64)
+            self.assertEqual(len(restored.ledger_segments), 1)
+            self.assertTrue(all(
+                event['kind'] == 'observation'
+                for event in restored.ledger_events
+            ))
+            plan = plan_sleep_replay(restored, budget=8)
+            self.assertEqual(plan['summary']['selected_events'], 1)
+            self.assertEqual(plan['candidates'][0]['kind'], 'fact')
+            self.assertTrue(plan['candidates'][0]['promotable'])
 
 
 if __name__ == '__main__':

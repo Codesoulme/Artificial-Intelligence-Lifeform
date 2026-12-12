@@ -47,14 +47,18 @@ def _event_salience(event):
     return min(1.5, score)
 
 
-def select_replay_events(state, *, budget=64, after_version=0):
+def select_replay_events(state, *, budget=64, after_version=0, ledger_events=None):
     if type(budget) is not int or not 1 <= budget <= 256:
         raise ValueError('Sleep replay budget must be between 1 and 256')
     if type(after_version) is not int or after_version < 0:
         raise ValueError('Sleep replay start version must be nonnegative')
-    state.verify_event_ledger()
+    events = (
+        state.all_ledger_events()
+        if ledger_events is None
+        else ledger_events
+    )
     rows = [
-        event for event in state.ledger_events
+        event for event in events
         if event['state_version'] >= after_version
         and event['kind'] in REPLAY_KINDS
     ]
@@ -86,10 +90,15 @@ def _evidence_ids(events, limit=16):
     ]
 
 
-def _fact_candidates(state, selected):
+def _fact_candidates(state, selected, ledger_events=None):
+    ledger_events = (
+        state.all_ledger_events()
+        if ledger_events is None
+        else ledger_events
+    )
     groups = {}
     all_events = {}
-    for event in state.ledger_events:
+    for event in ledger_events:
         if event['kind'] == 'fact.recorded':
             fact = event['payload']['fact']
             all_events.setdefault(fact, []).append(event)
@@ -133,10 +142,15 @@ def _fact_candidates(state, selected):
     return candidates
 
 
-def _relation_candidates(state, selected):
+def _relation_candidates(state, selected, ledger_events=None):
+    ledger_events = (
+        state.all_ledger_events()
+        if ledger_events is None
+        else ledger_events
+    )
     groups = {}
     all_events = {}
-    for event in state.ledger_events:
+    for event in ledger_events:
         if event['kind'] == 'memory.changed':
             key = event['payload']['key']
             all_events.setdefault(key, []).append(event)
@@ -185,12 +199,16 @@ def _relation_candidates(state, selected):
     return candidates
 
 
-def _time_candidate(state, selected):
+def _time_candidate(state, selected, ledger_events=None):
     events = [event for event in selected if event['kind'] == 'time.changed']
     if not events:
         return []
     evidence = [
-        event for event in state.ledger_events
+        event for event in (
+            state.all_ledger_events()
+            if ledger_events is None
+            else ledger_events
+        )
         if event['kind'] == 'time.changed'
     ]
     claim = {'time': state.time_value}
@@ -210,7 +228,7 @@ def _time_candidate(state, selected):
     }]
 
 
-def _constraint_candidates(state, selected):
+def _constraint_candidates(state, selected, ledger_events=None):
     events = [event for event in selected if event['kind'] == 'constraint.changed']
     if not events:
         return []
@@ -224,7 +242,11 @@ def _constraint_candidates(state, selected):
         seen.add(family)
         claim = {'family': family, 'value': compiled.active.get(family)}
         evidence = [
-            item for item in state.ledger_events
+            item for item in (
+                state.all_ledger_events()
+                if ledger_events is None
+                else ledger_events
+            )
             if item['kind'] == 'constraint.changed'
             and item['payload'].get('family') == family
         ]
@@ -245,12 +267,17 @@ def _constraint_candidates(state, selected):
     return candidates
 
 
-def build_sleep_candidates(state, selected):
+def build_sleep_candidates(state, selected, ledger_events=None):
+    ledger_events = (
+        state.all_ledger_events()
+        if ledger_events is None
+        else ledger_events
+    )
     candidates = []
-    candidates.extend(_fact_candidates(state, selected))
-    candidates.extend(_relation_candidates(state, selected))
-    candidates.extend(_time_candidate(state, selected))
-    candidates.extend(_constraint_candidates(state, selected))
+    candidates.extend(_fact_candidates(state, selected, ledger_events))
+    candidates.extend(_relation_candidates(state, selected, ledger_events))
+    candidates.extend(_time_candidate(state, selected, ledger_events))
+    candidates.extend(_constraint_candidates(state, selected, ledger_events))
     unique = {}
     for candidate in candidates:
         unique.setdefault(
@@ -260,8 +287,13 @@ def build_sleep_candidates(state, selected):
     return list(unique.values())
 
 
-def validate_sleep_candidates(state, candidates):
-    by_id = {event['event_id']: event for event in state.ledger_events}
+def validate_sleep_candidates(state, candidates, ledger_events=None):
+    ledger_events = (
+        state.all_ledger_events()
+        if ledger_events is None
+        else ledger_events
+    )
+    by_id = {event['event_id']: event for event in ledger_events}
     claims = set()
     validated = []
     for candidate in candidates:
@@ -341,13 +373,15 @@ def validate_sleep_candidates(state, candidates):
 
 
 def plan_sleep_replay(state, *, budget=64, after_version=0):
+    ledger_events = state.all_ledger_events()
     selected = select_replay_events(
         state,
         budget=budget,
         after_version=after_version,
+        ledger_events=ledger_events,
     )
-    candidates = build_sleep_candidates(state, selected)
-    candidates = validate_sleep_candidates(state, candidates)
+    candidates = build_sleep_candidates(state, selected, ledger_events)
+    candidates = validate_sleep_candidates(state, candidates, ledger_events)
     return {
         'ledger_head_hash': state.ledger_head_hash,
         'budget': budget,

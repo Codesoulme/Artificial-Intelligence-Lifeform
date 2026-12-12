@@ -158,7 +158,9 @@ class LearnedRevisionState:
                     'new_scope': current,
                 },
                 source='user_statement',
-                idempotency_key=f'constraint-scope:{len(self.state.ledger_events)}:{current}',
+                idempotency_key=(
+                    f'constraint-scope:{self.state.ledger_event_count}:{current}'
+                ),
             )
             self._save()
 

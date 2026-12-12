@@ -86,6 +86,8 @@ class McpMemoryServerTests(unittest.TestCase):
                     'kind': 'fact.recorded',
                     'event_hash': 'hash-1',
                 }],
+                ledger_event_count=1,
+                ledger_segments=[{'path': 'ledger-segments/segment.json'}],
                 ledger_head_hash='hash-1',
             ),
         )
@@ -125,6 +127,7 @@ class McpMemoryServerTests(unittest.TestCase):
         self.assertEqual(summary['candidate_ids'], [1])
         self.assertEqual(summary['facts']['observed'], ['formal'])
         self.assertEqual(summary['ledger_event_count'], 1)
+        self.assertEqual(summary['ledger_segment_count'], 1)
         self.assertEqual(summary['ledger_head_hash'], 'hash-1')
         self.assertEqual(len(self.learned.state.pending), 1)
 
@@ -179,6 +182,7 @@ class McpMemoryServerTests(unittest.TestCase):
         )
         self.assertEqual(current_value['fact_conflicts'][0]['fact'], 'formal')
         self.assertEqual(current_value['ledger_event_count'], 1)
+        self.assertEqual(current_value['ledger_segment_count'], 1)
         self.assertEqual(current_value['ledger_head_hash'], 'hash-1')
         self.assertEqual(current_value['pending_count'], 1)
 

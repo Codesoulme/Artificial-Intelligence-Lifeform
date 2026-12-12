@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 
 from .research_revision_state import RevisionState
-from .research_revision_ledger import verify_ledger_events
 
 
 FORMAT = 'spora-learned-revision-state-v1'
@@ -63,10 +62,26 @@ def load_revision_state(path, expected_head_sha256):
         dict(event) for event in values.get('ledger_events', ())
     ]
     state.ledger_head_hash = values.get('ledger_head_hash', '')
+    state.ledger_event_count = values.get(
+        'ledger_event_count',
+        len(state.ledger_events),
+    )
+    state.ledger_base_event_id = values.get('ledger_base_event_id')
+    state.ledger_base_hash = values.get('ledger_base_hash', '')
+    state.ledger_segments = [
+        dict(segment) for segment in values.get('ledger_segments', ())
+    ]
+    if (
+        not state.ledger_events
+        and not state.ledger_segments
+        and not state.ledger_head_hash
+    ):
+        state.ledger_event_count = 0
+        state.ledger_base_event_id = None
+        state.ledger_base_hash = ''
+    state.ledger_root = str(path.resolve().parent)
     state.rebuild_legacy_ledger()
-    ledger = verify_ledger_events(state.ledger_events)
-    if ledger['head_hash'] != state.ledger_head_hash:
-        raise ValueError('Persisted revision ledger head mismatch')
+    state.verify_event_ledger()
     state.session_id = values.get('session_id', 'local')
     if state.events and (
             not state.sources or not state.timestamps
@@ -75,14 +90,19 @@ def load_revision_state(path, expected_head_sha256):
     return state, revision
 
 
-def save_revision_state(path, state, expected_head_sha256, revision):
+def save_revision_state(path, state, expected_head_sha256, revision, *,
+                        ledger_segment_threshold=2048, ledger_keep_events=512):
     if type(revision) is not int or revision < 0:
         raise ValueError('Invalid persisted revision number')
-    ledger = verify_ledger_events(state.ledger_events)
-    if ledger['head_hash'] != state.ledger_head_hash:
-        raise ValueError('Revision ledger head mismatch')
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    state.ledger_root = str(path.resolve().parent)
+    state.compact_ledger(
+        path.resolve().parent,
+        max_active_events=ledger_segment_threshold,
+        keep_events=ledger_keep_events,
+    )
+    state.verify_event_ledger()
     next_revision = revision + 1
     payload = {
         'format': FORMAT,
@@ -113,6 +133,10 @@ def save_revision_state(path, state, expected_head_sha256, revision):
             'fact_conflicts': state.fact_conflicts,
             'ledger_events': state.ledger_events,
             'ledger_head_hash': state.ledger_head_hash,
+            'ledger_event_count': state.ledger_event_count,
+            'ledger_base_event_id': state.ledger_base_event_id,
+            'ledger_base_hash': state.ledger_base_hash,
+            'ledger_segments': state.ledger_segments,
             'session_id': state.session_id,
         },
     }

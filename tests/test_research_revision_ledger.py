@@ -5,6 +5,10 @@ import unittest
 
 from spora.research_explicit_facts import ExplicitFact
 from spora.research_learned_revision_state import LearnedRevisionState
+from spora.research_revision_persistence import (
+    load_revision_state,
+    save_revision_state,
+)
 from spora.research_revision_spans import RevisionSpan
 from spora.research_revision_state import RevisionState
 
@@ -165,6 +169,71 @@ class RevisionLedgerTests(unittest.TestCase):
             self.assertTrue(
                 restored.state.ledger_events[0]['payload']['legacy_migrated']
             )
+
+    def test_ledger_segments_retain_full_replay_across_restart(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / 'state.json'
+            state = RevisionState()
+            state.ledger_root = str(root)
+            for index in range(6):
+                state.append_ledger_event(
+                    'observation',
+                    {'index': index},
+                    source='user_statement',
+                    idempotency_key=f'observation-{index}',
+                )
+            head = state.ledger_head_hash
+            revision = save_revision_state(
+                path,
+                state,
+                'a' * 64,
+                0,
+                ledger_segment_threshold=4,
+                ledger_keep_events=2,
+            )
+            self.assertEqual(len(state.ledger_segments), 1)
+            self.assertEqual(len(state.ledger_events), 2)
+            self.assertEqual(len(state.all_ledger_events()), 6)
+
+            restored, loaded_revision = load_revision_state(path, 'a' * 64)
+            self.assertEqual(loaded_revision, revision)
+            self.assertEqual(restored.ledger_head_hash, head)
+            self.assertEqual(len(restored.ledger_segments), 1)
+            self.assertEqual(len(restored.ledger_events), 2)
+            self.assertEqual(
+                [event['payload']['index'] for event in restored.all_ledger_events()],
+                list(range(6)),
+            )
+
+            for index in range(6, 10):
+                restored.append_ledger_event(
+                    'observation',
+                    {'index': index},
+                    source='user_statement',
+                    idempotency_key=f'observation-{index}',
+                )
+            save_revision_state(
+                path,
+                restored,
+                'a' * 64,
+                revision,
+                ledger_segment_threshold=4,
+                ledger_keep_events=2,
+            )
+            self.assertEqual(len(restored.ledger_segments), 2)
+            self.assertEqual(len(restored.ledger_events), 2)
+            self.assertEqual(len(restored.all_ledger_events()), 10)
+
+            segment_path = root / restored.ledger_segments[0]['path']
+            payload = json.loads(segment_path.read_text(encoding='utf-8'))
+            payload['events'][0]['payload']['index'] = 999
+            segment_path.write_text(
+                json.dumps(payload, ensure_ascii=False),
+                encoding='utf-8',
+            )
+            with self.assertRaises(ValueError):
+                load_revision_state(path, 'a' * 64)
 
 
 if __name__ == '__main__':
