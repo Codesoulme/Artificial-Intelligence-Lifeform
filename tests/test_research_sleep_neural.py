@@ -5,8 +5,10 @@ import unittest
 import torch
 
 from spora.research_revision_state import RevisionState
+from spora.research_revision_projection import build_projection, save_projection
 from spora.research_sleep_neural import (
     build_sleep_tensor_candidate,
+    compare_sleep_tensor_candidate,
     mappings_from_sleep_plan,
 )
 from spora.research_sleep_replay import plan_sleep_replay
@@ -75,6 +77,57 @@ class SleepNeuralTests(unittest.TestCase):
                     self.tokenizer,
                     Path(directory) / 'sleep-tensor.pt',
                 )
+
+    def test_comparison_requires_external_language_gate_before_publish(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            current = root / 'current.pt'
+            candidate_path = root / 'candidate.pt'
+            projection, _, _ = build_projection(
+                self.embedding,
+                self.tokenizer,
+                self.state.roles,
+                self.state.holders,
+                self.state.lenders,
+            )
+            save_projection(projection, current)
+            build_sleep_tensor_candidate(
+                self.plan,
+                self.state,
+                self.embedding,
+                self.tokenizer,
+                candidate_path,
+            )
+            structural = compare_sleep_tensor_candidate(
+                current,
+                candidate_path,
+                self.plan,
+                self.state,
+                self.embedding,
+                self.tokenizer,
+                repeats=16,
+            )
+            self.assertTrue(structural.structural_gate['passed'])
+            self.assertFalse(structural.publish_ready)
+            self.assertFalse(structural.language_gate['passed'])
+
+            publishable = compare_sleep_tensor_candidate(
+                current,
+                candidate_path,
+                self.plan,
+                self.state,
+                self.embedding,
+                self.tokenizer,
+                repeats=16,
+                language_gate={
+                    'passed': True,
+                    'cases': 60,
+                    'turns': 300,
+                },
+            )
+            self.assertTrue(publishable.structural_gate['passed'])
+            self.assertTrue(publishable.language_gate['passed'])
+            self.assertTrue(publishable.publish_ready)
 
 
 if __name__ == '__main__':

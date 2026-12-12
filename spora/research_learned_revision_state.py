@@ -299,6 +299,20 @@ class LearnedRevisionState:
             output,
         )
 
+    def compare_sleep_tensor_candidate(self, plan, current, candidate,
+                                       *, language_gate=None, repeats=32):
+        from spora.research_sleep_neural import compare_sleep_tensor_candidate
+        return compare_sleep_tensor_candidate(
+            current,
+            candidate,
+            plan,
+            self.state,
+            self.embedding,
+            self.tokenizer,
+            language_gate=language_gate,
+            repeats=repeats,
+        )
+
     def reset(self):
         with self._write_lock():
             self.state.reset()

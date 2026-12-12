@@ -49,15 +49,39 @@ def main(args):
             'sha256': candidate.sha256,
             'gate': candidate.gate,
         }
+        if args.compare_current_tensor is not None:
+            language_gate = (
+                json.loads(args.language_gate.read_text(encoding='utf-8'))
+                if args.language_gate is not None
+                else None
+            )
+            comparison = learned.compare_sleep_tensor_candidate(
+                plan,
+                args.compare_current_tensor,
+                args.tensor_candidate,
+                language_gate=language_gate,
+                repeats=args.compare_repeats,
+            )
+            plan['tensor_comparison'] = {
+                'current': comparison.current,
+                'candidate': comparison.candidate,
+                'structural_gate': comparison.structural_gate,
+                'language_gate': comparison.language_gate,
+                'publish_ready': comparison.publish_ready,
+            }
     plan['revision'] = learned.revision
     plan['seconds'] = perf_counter() - started
     print(json.dumps(plan, ensure_ascii=False), flush=True)
-    return (
-        0
-        if args.tensor_candidate is None
-        or plan['tensor_candidate']['gate']['passed']
-        else 2
-    )
+    if args.tensor_candidate is None:
+        return 0
+    if not plan['tensor_candidate']['gate']['passed']:
+        return 2
+    if (
+        args.compare_current_tensor is not None
+        and not plan['tensor_comparison']['publish_ready']
+    ):
+        return 3
+    return 0
 
 
 if __name__ == '__main__':
@@ -74,9 +98,26 @@ if __name__ == '__main__':
         type=Path,
         help='Optional output path for a gated low-rank tensor candidate',
     )
+    parser.add_argument(
+        '--compare-current-tensor',
+        type=Path,
+        help='Compare the candidate with this current association tensor',
+    )
+    parser.add_argument(
+        '--language-gate',
+        type=Path,
+        help='Optional JSON report proving at least 60 cases and 300 turns passed',
+    )
+    parser.add_argument('--compare-repeats', type=int, default=32)
     options = parser.parse_args()
     if not 1 <= options.budget <= 256:
         parser.error('--budget must be between 1 and 256')
     if options.after_version < 0:
         parser.error('--after-version must be nonnegative')
+    if options.compare_current_tensor is not None and options.tensor_candidate is None:
+        parser.error('--compare-current-tensor requires --tensor-candidate')
+    if options.language_gate is not None and options.compare_current_tensor is None:
+        parser.error('--language-gate requires --compare-current-tensor')
+    if not 4 <= options.compare_repeats <= 512:
+        parser.error('--compare-repeats must be between 4 and 512')
     raise SystemExit(main(options))
