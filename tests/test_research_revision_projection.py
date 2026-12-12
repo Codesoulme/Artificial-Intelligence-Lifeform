@@ -62,6 +62,66 @@ class RevisionProjectionTests(unittest.TestCase):
         query = embedding[torch.tensor(tokenizer.encode('核对'))].mean(0)
         self.assertEqual(updated.read_label(updated.role_bank, query)[0], '乙')
 
+    def test_projection_reads_current_and_original_object_locations(self):
+        tokenizer = CharacterTokenizer('蓝伞门边车里')
+        embedding = torch.eye(len(tokenizer.vocab))
+        projection, _, _ = build_projection(
+            embedding,
+            tokenizer,
+            {},
+            {},
+            locations={'蓝伞': '车里'},
+            location_origins={'蓝伞': '门边'},
+        )
+        query = embedding[torch.tensor(tokenizer.encode('蓝伞'))].mean(0)
+        current, current_confidence = projection.read_label(
+            projection.location_bank,
+            query,
+        )
+        origin, origin_confidence = projection.read_label(
+            projection.location_origin_bank,
+            query,
+        )
+        self.assertEqual((current, origin), ('车里', '门边'))
+        self.assertGreater(current_confidence, .99)
+        self.assertGreater(origin_confidence, .99)
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'locations.pt'
+            save_projection(projection, path)
+            restored = load_projection(path)
+            self.assertEqual(
+                restored.read_label(restored.location_origin_bank, query)[0],
+                '门边',
+            )
+
+    def test_tensor_primary_answers_location_queries(self):
+        tokenizer = CharacterTokenizer('蓝伞门边车里')
+        embedding = torch.eye(len(tokenizer.vocab))
+        state = RevisionState(
+            locations={'蓝伞': '车里'},
+            location_history={'蓝伞': ['门边', '车里']},
+            location_focus='蓝伞',
+        )
+        with TemporaryDirectory() as directory:
+            learned = LearnedRevisionState(
+                state,
+                None,
+                None,
+                None,
+                state_path=Path(directory) / 'state.json',
+                head_sha256='a' * 64,
+                association_path=Path(directory) / 'locations.pt',
+                embedding=embedding,
+                tokenizer=tokenizer,
+                tensor_primary=True,
+            )
+            learned._rebuild_associations()
+            self.assertEqual(learned.answer('现在蓝伞在哪里？'), '车里。')
+            self.assertEqual(
+                learned.answer('如果那里没有，回哪里找？'),
+                '门边。',
+            )
+
     def test_tensor_primary_answers_from_low_rank_banks(self):
         tokenizer = CharacterTokenizer('核对记录指南雨伞甲乙丙丁')
         embedding = torch.eye(len(tokenizer.vocab))

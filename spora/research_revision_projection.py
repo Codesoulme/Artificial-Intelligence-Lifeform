@@ -15,6 +15,8 @@ class RevisionTensorProjection:
     role_bank: LowRankFastWeight
     holder_bank: LowRankFastWeight
     lender_bank: LowRankFastWeight
+    location_bank: LowRankFastWeight
+    location_origin_bank: LowRankFastWeight
     labels: tuple[str, ...]
     vectors: torch.Tensor
 
@@ -71,10 +73,14 @@ def encode_phrase(embedding, tokenizer, text):
     return F.normalize(vector, dim=-1)
 
 
-def build_projection(embedding, tokenizer, roles, holders, lenders=None):
+def build_projection(embedding, tokenizer, roles, holders, lenders=None,
+                     locations=None, location_origins=None):
     lenders = lenders or {}
+    locations = locations or {}
+    location_origins = location_origins or {}
     labels = tuple(sorted(
         set(roles.values()) | set(holders.values()) | set(lenders.values())
+        | set(locations.values()) | set(location_origins.values())
     ))
     if not labels:
         raise ValueError('Revision projection needs at least one value')
@@ -98,8 +104,40 @@ def build_projection(embedding, tokenizer, roles, holders, lenders=None):
                       if lenders else empty)
     lender_bank = (encode_associations(lender_keys, lender_targets)
                    if lenders else LowRankFastWeight(empty, empty))
+    location_keys = (
+        torch.stack([encode_phrase(embedding, tokenizer, key) for key in locations])
+        if locations else empty
+    )
+    location_targets = (
+        torch.stack([vectors[label_index[value]] for value in locations.values()])
+        if locations else empty
+    )
+    location_bank = (
+        encode_associations(location_keys, location_targets)
+        if locations else LowRankFastWeight(empty, empty)
+    )
+    origin_keys = (
+        torch.stack([encode_phrase(embedding, tokenizer, key) for key in location_origins])
+        if location_origins else empty
+    )
+    origin_targets = (
+        torch.stack([vectors[label_index[value]] for value in location_origins.values()])
+        if location_origins else empty
+    )
+    location_origin_bank = (
+        encode_associations(origin_keys, origin_targets)
+        if location_origins else LowRankFastWeight(empty, empty)
+    )
     return (
-        RevisionTensorProjection(role_bank, holder_bank, lender_bank, labels, vectors),
+        RevisionTensorProjection(
+            role_bank,
+            holder_bank,
+            lender_bank,
+            location_bank,
+            location_origin_bank,
+            labels,
+            vectors,
+        ),
         role_keys,
         holder_keys,
     )
@@ -133,6 +171,10 @@ def save_projection(projection, path):
         'holder_values': projection.holder_bank.values.cpu(),
         'lender_keys': projection.lender_bank.keys.cpu(),
         'lender_values': projection.lender_bank.values.cpu(),
+        'location_keys': projection.location_bank.keys.cpu(),
+        'location_values': projection.location_bank.values.cpu(),
+        'location_origin_keys': projection.location_origin_bank.keys.cpu(),
+        'location_origin_values': projection.location_origin_bank.values.cpu(),
         'labels': projection.labels,
         'vectors': projection.vectors.cpu(),
     }, path)
@@ -160,6 +202,14 @@ def load_projection(path):
         LowRankFastWeight(
             payload.get('lender_keys', empty),
             payload.get('lender_values', empty),
+        ),
+        LowRankFastWeight(
+            payload.get('location_keys', empty),
+            payload.get('location_values', empty),
+        ),
+        LowRankFastWeight(
+            payload.get('location_origin_keys', empty),
+            payload.get('location_origin_values', empty),
         ),
         tuple(payload['labels']),
         payload['vectors'],

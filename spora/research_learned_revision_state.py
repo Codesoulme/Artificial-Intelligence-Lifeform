@@ -640,10 +640,21 @@ class LearnedRevisionState:
     def _rebuild_associations(self):
         if self.embedding is None or self.tokenizer is None or self.association_path is None:
             return
-        if self.state.roles or self.state.holders or self.state.lenders:
+        if (
+            self.state.roles
+            or self.state.holders
+            or self.state.lenders
+            or self.state.locations
+        ):
             projection, _, _ = build_projection(
                 self.embedding, self.tokenizer, self.state.roles, self.state.holders,
                 self.state.lenders,
+                self.state.locations,
+                {
+                    key: values[0]
+                    for key, values in self.state.location_history.items()
+                    if values
+                },
             )
             for key, expected in self.state.roles.items():
                 query = self.embedding[
@@ -666,6 +677,37 @@ class LearnedRevisionState:
                 actual, _ = projection.read_label(projection.lender_bank, query)
                 if actual != expected:
                     raise ValueError(f'Lender tensor readback mismatch for {key}: {actual} != {expected}')
+            for key, expected in self.state.locations.items():
+                query = self.embedding[
+                    torch.tensor(
+                        self.tokenizer.encode(key, add_special_tokens=False),
+                        device=self.embedding.device,
+                    )
+                ].float().mean(0)
+                actual, _ = projection.read_label(projection.location_bank, query)
+                if actual != expected:
+                    raise ValueError(
+                        f'Location tensor readback mismatch for {key}: '
+                        f'{actual} != {expected}'
+                    )
+            for key, values in self.state.location_history.items():
+                if not values:
+                    continue
+                query = self.embedding[
+                    torch.tensor(
+                        self.tokenizer.encode(key, add_special_tokens=False),
+                        device=self.embedding.device,
+                    )
+                ].float().mean(0)
+                actual, _ = projection.read_label(
+                    projection.location_origin_bank,
+                    query,
+                )
+                if actual != values[0]:
+                    raise ValueError(
+                        f'Location origin tensor readback mismatch for {key}: '
+                        f'{actual} != {values[0]}'
+                    )
             self.association_path.parent.mkdir(parents=True, exist_ok=True)
             save_projection(projection, self.association_path)
             self.projection = projection
@@ -1020,6 +1062,27 @@ class LearnedRevisionState:
                         return f'{label}。'
         if self.projection is None:
             return None
+
+        location_fallback = re.search(r"如果.*?没有.*?(?:回|去)哪里找", question)
+        if "在哪" in question or location_fallback:
+            item = next(
+                (
+                    key for key in self.state.locations
+                    if key in question
+                ),
+                self.state.location_focus if location_fallback else None,
+            )
+            if item is not None:
+                query = query_vector(item)
+                if query is not None:
+                    bank = (
+                        self.projection.location_origin_bank
+                        if location_fallback
+                        else self.projection.location_bank
+                    )
+                    place, confidence = self.projection.read_label(bank, query)
+                    if confidence >= .9:
+                        return f'{place}。'
 
         if "负责什么" in question or "谁负责" in question or "分工" in question:
             focus_requested = any(pronoun in question for pronoun in ('她', '他', '她们', '他们'))
