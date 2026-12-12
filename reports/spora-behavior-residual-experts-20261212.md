@@ -218,6 +218,36 @@ v5 从修复前的 `22/33` 提升到 `33/33`，主要收益来自身份固定、
 
 完整回归为 `111/111`。
 
+## 实验十：第三套开放推理集
+
+新增 15 个场景、19 个检查，重点转向：
+
+- 水循环等开放事实解释
+- 低预算旅行建议
+- 故事物件状态和续写
+- 饮食限制更新
+- 包裹目的地更正
+- 实时价格未知拒答
+- 严格三项列表
+- 礼貌截止提醒
+- 高铁与飞机比较
+- 条件会议
+- 歧义澄清
+- 星期日期运算
+- 情感支持
+- 虚构童年与真实身份分离
+
+结果：
+
+| 条件 | 检查通过 | 自然结束 |
+| --- | ---: | ---: |
+| 稳定 v5 | **9/19** | 21/21 |
+| 多层 LoRA v3 | **12/19** | 21/21 |
+
+v3 在礼貌提醒、交通比较和情感支持上优于稳定版，但在预算建议、偏好更新、实时价格拒答、条件后续、歧义澄清和星期运算上仍未通过。它证明多层 LoRA 有部分开放推理收益，但没有形成可安全替换的总体优势。
+
+这个结果校正了前一套 `33/33` 的解释：通过的大多是明确格式、状态和受控追问；真正开放式知识、比较、澄清与推理仍明显不足。
+
 ## 决策
 
 - 默认行为残差继续使用 v5。
@@ -278,7 +308,10 @@ v5 从修复前的 `22/33` 提升到 `33/33`，主要收益来自身份固定、
 - [第二套独立开放聊天最终版：v3](../runs/research/spora-open-chat-v31-independent-v3-followup/result.json)
 - [第二套独立开放聊天全控制版：稳定 v5](../runs/research/spora-open-chat-v33-independent-v5-final/result.json)
 - [第二套独立开放聊天全控制版：v3](../runs/research/spora-open-chat-v34-independent-v3-final-controls/result.json)
+- [第三套开放推理集：稳定 v5](../runs/research/spora-open-chat-v35-heldout-v3-stable/result.json)
+- [第三套开放推理集：v3](../runs/research/spora-open-chat-v36-heldout-v3-lora/result.json)
 - [第二套独立开放聊天数据](../data/spora-open-chat-heldout-v2-20261212.json)
+- [第三套开放推理数据](../data/spora-open-chat-heldout-v3-20261212.json)
 - [新增行为数据](../data/spora-open-chat-behavior-training-v2-20261212.json)
 
-当前稳定组合的完整回归仍为 `107/107`。
+当前稳定组合的完整回归仍为 `111/111`。

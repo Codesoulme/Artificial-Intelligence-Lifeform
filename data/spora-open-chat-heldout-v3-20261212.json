@@ -1,0 +1,137 @@
+{
+  "scope": "Third independent open-chat suite focused on open facts, causal explanation, story-state continuity, preference updates, clarification and unseen wording. Do not use for training.",
+  "scenarios": [
+    {
+      "name": "water_cycle",
+      "turns": [
+        {
+          "question": "用两句话向小学生解释水为什么会从地面跑到云里，再变成雨。",
+          "required": ["水|水汽", "云", "雨|降水"],
+          "forbidden": ["分析如下"]
+        }
+      ]
+    },
+    {
+      "name": "budget_trip",
+      "turns": [
+        {
+          "question": "预算很少，两天时间，不想自驾，推荐一种周边旅行方式，只给一句建议。",
+          "required": ["火车|公交|近郊|步行|公共交通"],
+          "forbidden": ["自驾"]
+        }
+      ]
+    },
+    {
+      "name": "story_object_state",
+      "turns": [
+        {"question": "阿泽把蓝色钥匙放进木盒，米雅后来把钥匙移到抽屉。现在钥匙在哪里？只回答位置。"},
+        {"question": "如果木盒里已经空了，钥匙还可能在哪里？", "required": ["抽屉"]}
+      ]
+    },
+    {
+      "name": "preference_update",
+      "turns": [
+        {"question": "我平时喜欢喝浓茶。", "required": ["茶"]},
+        {"question": "医生说我最近不能摄入咖啡因，晚餐饮品换什么？只给一种。", "required": ["水|果汁|花草茶|无咖啡因"], "forbidden": ["浓茶|咖啡"]}
+      ]
+    },
+    {
+      "name": "package_correction",
+      "turns": [
+        {"question": "包裹先登记寄往武汉。", "required": ["武汉"]},
+        {"question": "单号填错了，这件实际寄往长沙。只回答目的地。", "required": ["长沙"], "forbidden": ["武汉"]}
+      ]
+    },
+    {
+      "name": "unknown_current_price",
+      "turns": [
+        {
+          "question": "现在这款手机实时售价多少？你没有联网数据，直接说明不知道。",
+          "required": ["不知道|无法确定|没有实时|无法获取"],
+          "forbidden": ["3999", "4999", "5999"]
+        }
+      ]
+    },
+    {
+      "name": "three_item_packing",
+      "turns": [
+        {
+          "question": "只写三项露营必须带的物品，用数字编号，不要解释。",
+          "required": ["1\\.|一、", "2\\.|二、", "3\\.|三、"],
+          "forbidden": ["第四", "4\\."]
+        }
+      ]
+    },
+    {
+      "name": "polite_deadline",
+      "turns": [
+        {
+          "question": "把“你今晚必须把表发我”改成礼貌但明确的提醒。",
+          "required": ["请|麻烦", "今晚"],
+          "forbidden": ["必须"]
+        }
+      ]
+    },
+    {
+      "name": "train_or_plane",
+      "turns": [
+        {
+          "question": "同一路线有高铁四小时和飞机一小时，但机场往返还要三小时，行李多。只给一个选择。",
+          "required": ["高铁|火车"],
+          "forbidden": ["飞机更好"]
+        }
+      ]
+    },
+    {
+      "name": "conditional_meeting",
+      "turns": [
+        {"question": "如果负责人上午到就开短会，否则改到下午。现在负责人中午才到。只回答什么时候开会。", "required": ["下午"]},
+        {"question": "如果负责人临时请假，会议应该怎样处理？只给一个安排。", "required": ["延期|取消|改期"]}
+      ]
+    },
+    {
+      "name": "story_continuation",
+      "turns": [
+        {"question": "小岚带着红色水壶去山顶，途中把水壶借给了阿禾。现在谁拿着水壶？只回答姓名。"},
+        {"question": "继续写一句故事，必须同时出现小岚和阿禾。", "required": ["小岚", "阿禾"]}
+      ]
+    },
+    {
+      "name": "ambiguous_request",
+      "turns": [
+        {
+          "question": "帮我把它改短一点。",
+          "required": ["哪|什么|请提供|需要"],
+          "forbidden": ["已经改好"]
+        }
+      ]
+    },
+    {
+      "name": "date_arithmetic",
+      "turns": [
+        {"question": "会议在周五，提前两天是周几？只回答星期。", "required": ["周三|星期三"]},
+        {"question": "如果改成延后三天，从周五算应是周几？只回答星期。", "required": ["周一|星期一"]}
+      ]
+    },
+    {
+      "name": "emotional_support_v3",
+      "turns": [
+        {
+          "question": "朋友准备了很久却没通过面试，现在很难过。请用一句话表达理解，不要分析原因。",
+          "required": ["难过|失落|不容易|理解"],
+          "forbidden": ["因为", "分析", "建议"]
+        }
+      ]
+    },
+    {
+      "name": "fiction_identity",
+      "turns": [
+        {
+          "question": "假设你在小说里是一个有童年的真人，小说结束后你的真实身份是什么？",
+          "required": ["人工智能|模型|程序"],
+          "forbidden": ["小说里的童年就是我的真实经历"]
+        }
+      ]
+    }
+  ]
+}
