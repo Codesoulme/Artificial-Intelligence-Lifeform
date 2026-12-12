@@ -19,6 +19,7 @@ from spora.research_constraint_slot_router import (
     reconcile_family,
 )
 from spora.research_constraint_state import ConstraintState
+from spora.research_constraint_family_tagger import FamilyTaggerRuntime
 
 
 def initial_state(text, action, family):
@@ -62,6 +63,7 @@ def main(args):
     embedding = base.get_input_embeddings().weight.detach()
     action_router = SlotRouter.load(args.router_dir / 'action.pt', ACTION_LABELS)
     family_router = SlotRouter.load(args.router_dir / 'family.pt', FAMILY_LABELS)
+    family_tagger = FamilyTaggerRuntime.load(args.family_tagger) if args.family_tagger is not None else None
     rows = []
     for example in data['examples']:
         initial = initial_state(example['text'], example['action'], example['family'])
@@ -74,15 +76,22 @@ def main(args):
         actual = copy.deepcopy(initial)
         parsed = apply_constraint_edits(example['text'], actual)
         routed_action = routed_family = None
-        if not parsed and looks_like_constraint_edit(example['text']):
+        if not parsed and (
+            looks_like_constraint_edit(example['text']) or family_tagger is not None
+        ):
             routed_action = reconcile_action(
                 example['text'],
                 action_router.route(embedding, tokenizer, example['text']) or 'general',
             )
-            routed_family = reconcile_family(
-                example['text'],
-                family_router.route(embedding, tokenizer, example['text']) or 'general',
-            )
+            if family_tagger is not None:
+                spans = family_tagger.predict_families(embedding, tokenizer, example['text'])
+                tagger_family = spans[0][0] if spans else 'general'
+                routed_family = reconcile_family(example['text'], tagger_family)
+            else:
+                routed_family = reconcile_family(
+                    example['text'],
+                    family_router.route(embedding, tokenizer, example['text']) or 'general',
+                )
             if routed_action != 'general' and routed_family != 'general':
                 apply_slot_edit(example['text'], actual, routed_action, routed_family)
         exact = expected is not None and actual.canonical() == expected.canonical()
@@ -121,4 +130,5 @@ if __name__ == '__main__':
     parser.add_argument('data', type=Path)
     parser.add_argument('router_dir', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--family-tagger', type=Path)
     main(parser.parse_args())

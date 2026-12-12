@@ -1,0 +1,119 @@
+{
+  "format": "spora-constraint-family-tagger-training-v1",
+  "rows": {
+    "train": 134,
+    "development": 38,
+    "test": 40
+  },
+  "development": {
+    "passed": 31,
+    "total": 38,
+    "general_false": 0,
+    "misses": [
+      {
+        "text": "不要出现“当然”。",
+        "expected": "forbidden",
+        "predicted": "general"
+      },
+      {
+        "text": "分成三点说明。",
+        "expected": "numbered",
+        "predicted": "general"
+      },
+      {
+        "text": "回答避免“显然”这个词。",
+        "expected": "forbidden",
+        "predicted": "general"
+      },
+      {
+        "text": "我想要三点式说明。",
+        "expected": "numbered",
+        "predicted": "general"
+      },
+      {
+        "text": "刚才三条，改成两条。",
+        "expected": "numbered",
+        "predicted": "general"
+      },
+      {
+        "text": "去掉条数限制。",
+        "expected": "numbered",
+        "predicted": "general"
+      },
+      {
+        "text": "“显然”现在可以用了。",
+        "expected": "forbidden",
+        "predicted": "general"
+      }
+    ]
+  },
+  "test": {
+    "passed": 28,
+    "total": 40,
+    "general_false": 0,
+    "misses": [
+      {
+        "text": "请组织成六个小点。",
+        "expected": "numbered",
+        "predicted": "no_punctuation"
+      },
+      {
+        "text": "我要四个分点说明。",
+        "expected": "numbered",
+        "predicted": "no_punctuation"
+      },
+      {
+        "text": "之前六点，现在减为四点。",
+        "expected": "numbered",
+        "predicted": "general"
+      },
+      {
+        "text": "把分点数量从三个调到五个。",
+        "expected": "numbered",
+        "predicted": "forbidden"
+      },
+      {
+        "text": "分点形式不用了。",
+        "expected": "numbered",
+        "predicted": "no_punctuation"
+      },
+      {
+        "text": "不要再分点。",
+        "expected": "numbered",
+        "predicted": "general"
+      },
+      {
+        "text": "回答不要包含“肯定”。",
+        "expected": "forbidden",
+        "predicted": "general"
+      },
+      {
+        "text": "“显然”别用了。",
+        "expected": "forbidden",
+        "predicted": "general"
+      },
+      {
+        "text": "请包含“复核记录”。",
+        "expected": "contains",
+        "predicted": "general"
+      },
+      {
+        "text": "不要忘了提到“风险”。",
+        "expected": "contains",
+        "predicted": "general"
+      },
+      {
+        "text": "请把“时间戳”写进去。",
+        "expected": "contains",
+        "predicted": "general"
+      },
+      {
+        "text": "以“完毕”结束。",
+        "expected": "ends",
+        "predicted": "general"
+      }
+    ]
+  },
+  "tagger_sha256": "96dd5c060b66f39a64f7b882e277b8dc15df8d55cca08cf090b7c60c419361bf",
+  "seconds": 31.042291500023566
+}

@@ -103,6 +103,20 @@
 - 自然约束理解仍处于受控语法阶段，不能宣称普遍语义解析；
 - 现有 typed-state 24/24 是受控开发集结果，不外推到任意自然语言。
 
+### Token/span 约束族标注
+
+新增 token-level family tagger：
+
+- 标签为 `O` 与 numbered / max_chars / forbidden / contains / ends / no_punctuation 的 B/I span；
+- 训练集来自显式操作句和第一套已参与规则迭代的改写；
+- 第二套 40 条未调参数据只作测试；
+- 开发集 family `31/38`；
+- 未调参测试 family `28/40`；
+- 普通请求误激活 `0`；
+- parser-first + family-tagger 完整管线为 `22/40`。
+
+结果说明 token/span 表征明显优于整句路由，但仍未达到自然约束理解门槛。该 tagger 只保留为可选研究审计，不接默认入口。
+
 生成器复查时还发现并修复了 `plain_to_ordered` 的一个真值错误：修改语句要求保留两条编号，旧 expected state 漏掉了该 active 约束。全部约束及派生数据已重新生成，编译器回放通过。
 
 ### 聊天回归
@@ -146,4 +160,6 @@
 - 分解式槽位路由器：[result.json](../runs/research/spora-constraint-slot-router-v3-20261212/result.json)
 - 第二套未调参完整管线：[result.json](../runs/research/spora-constraint-pipeline-holdout-v2-20261212/result.json)
 - 第二套未调参路由器：[result.json](../runs/research/spora-constraint-slot-holdout-v2-20261212/result-router.json)
+- Token/span family tagger：[result.json](../runs/research/spora-constraint-family-tagger-v1-20261212/result.json)
+- parser + token tagger 完整管线：[result-family-tagger2.json](../runs/research/spora-constraint-pipeline-holdout-v2-20261212/result-family-tagger2.json)
 - 第五套修正评分：[v5b](../data/spora-open-chat-heldout-v5b-scoring-fix-20261212.json)
