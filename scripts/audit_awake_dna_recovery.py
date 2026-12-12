@@ -10,6 +10,7 @@ from deepseek_output_aligned_memory import MODEL, SOURCE, read, sha, torch, writ
 from spora.awake_recall_intent import SelfNameIntent
 from spora.dna_shadow import DnaShadow, state_digest
 from spora.health_gate import cases_digest, promotion_decision
+from spora.recovery_bundle_store import activate_bundle, create_bundle
 from train_awake_replacement_replay import encode_cases, generate
 
 
@@ -144,13 +145,35 @@ def main(out, database, delta_path, profile):
         ))
     if any(sha(path) != digest for path, digest in protected.items()):
         raise ValueError('A protected model or memory file changed')
-    write(out / 'result.json', dict(seal=seal, monitored_parameters=count, baseline=baseline_metrics,
-                                   baseline_ordinary=baseline_text, baseline_memory=baseline_read,
-                                   intact_diagnosis_clean=intact_diagnosis_clean,
-                                   blueprint_digest=blueprint_digest,
-                                   sources={str(path): digest for path, digest in protected.items()},
-                                   shadow_bytes={name: (out / name).stat().st_size for name in ('ema.pt', 'exact.pt')},
-                                   results=results))
+    result_path = out / 'result.json'
+    write(result_path, dict(seal=seal, monitored_parameters=count, baseline=baseline_metrics,
+                            baseline_ordinary=baseline_text, baseline_memory=baseline_read,
+                            intact_diagnosis_clean=intact_diagnosis_clean,
+                            blueprint_digest=blueprint_digest,
+                            sources={str(path): digest for path, digest in protected.items()},
+                            shadow_bytes={name: (out / name).stat().st_size for name in ('ema.pt', 'exact.pt')},
+                            results=results))
+    bundle = create_bundle(
+        out / 'recovery-store',
+        f'{out.name}-recovery',
+        {
+            'ema.pt': out / 'ema.pt',
+            'exact.pt': out / 'exact.pt',
+            'result.json': result_path,
+        },
+        metadata={
+            'seal': seal,
+            'blueprint_digest': blueprint_digest,
+            'source_run': out.name,
+        },
+    )
+    pointer = activate_bundle(
+        out / 'recovery-store',
+        f'{out.name}-recovery',
+        expected_manifest_sha256=bundle['manifest_sha256'],
+    )
+    write(out / 'bundle-activation.json', pointer)
+    print('Recovery bundle', bundle['bundle_id'], bundle['manifest_sha256'], flush=True)
 
 
 if __name__ == '__main__':
