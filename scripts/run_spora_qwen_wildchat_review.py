@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from hashlib import sha256
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -78,7 +79,15 @@ def scenario_messages(messages):
     return result
 
 
-def answer_flags(answer):
+def digest(path):
+    result = sha256()
+    with Path(path).open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            result.update(chunk)
+    return result.hexdigest()
+
+
+def answer_flags(answer, generation_eos=None):
     metrics = repetition_metrics(answer)
     return {
         'empty': not bool(answer.strip()),
@@ -88,6 +97,7 @@ def answer_flags(answer):
         ),
         'long': len(answer) > 1_500,
         'replacement_character': '\ufffd' in answer,
+        'missing_eos': generation_eos is False,
     }
 
 
@@ -105,6 +115,8 @@ def run(args):
                 'identity': row.get('identity'),
                 'turns': turns,
             })
+    if args.limit_scenarios is not None:
+        scenarios = scenarios[:args.limit_scenarios]
     if len(scenarios) < args.minimum_scenarios:
         raise ValueError('Too few valid WildChat scenarios')
     turns = sum(len(row['turns']) for row in scenarios)
@@ -132,44 +144,44 @@ def run(args):
     )
     chat = load_chat(chat_args)
     rows = []
-    started = perf_counter()
-    for scenario_index, scenario in enumerate(scenarios, 1):
-        chat.reset()
-        for turn_index, turn in enumerate(scenario['turns'], 1):
-            try:
-                result = chat.turn(turn['question'])
-                answer = result['answer']
-                source = result['source']
-                generation_eos = result.get('generation_eos')
-                error = None
-            except (OSError, RuntimeError, ValueError) as failure:
-                answer = ''
-                source = 'error'
-                generation_eos = None
-                error = str(failure)
-            rows.append({
-                'id': f"{scenario['group']}:{turn_index}",
-                'scenario': scenario['group'],
-                'turn': turn_index,
-                'question': turn['question'],
-                'answer': answer,
-                'reference_answer': turn['reference_answer'],
-                'source': source,
-                'generation_eos': generation_eos,
-                'error': error,
-                'flags': answer_flags(answer),
-            })
-        if scenario_index % 10 == 0:
-            print({
-                'scenarios': scenario_index,
-                'turns': len(rows),
-                'seconds': round(perf_counter() - started, 1),
-            }, flush=True)
     queue = args.output / 'review-queue.jsonl'
-    queue.write_text(
-        ''.join(json.dumps(row, ensure_ascii=False) + '\n' for row in rows),
-        encoding='utf-8',
-    )
+    started = perf_counter()
+    with queue.open('x', encoding='utf-8', buffering=1) as output:
+        for scenario_index, scenario in enumerate(scenarios, 1):
+            chat.reset()
+            for turn_index, turn in enumerate(scenario['turns'], 1):
+                try:
+                    result = chat.turn(turn['question'])
+                    answer = result['answer']
+                    source = result['source']
+                    generation_eos = result.get('generation_eos')
+                    error = None
+                except Exception as failure:
+                    answer = ''
+                    source = 'error'
+                    generation_eos = None
+                    error = str(failure)
+                row = {
+                    'id': f"{scenario['group']}:{turn_index}",
+                    'scenario': scenario['group'],
+                    'turn': turn_index,
+                    'question': turn['question'],
+                    'answer': answer,
+                    'reference_answer': turn['reference_answer'],
+                    'source': source,
+                    'generation_eos': generation_eos,
+                    'error': error,
+                    'flags': answer_flags(answer, generation_eos),
+                }
+                rows.append(row)
+                output.write(json.dumps(row, ensure_ascii=False) + '\n')
+                output.flush()
+            if scenario_index % 10 == 0:
+                print({
+                    'scenarios': scenario_index,
+                    'turns': len(rows),
+                    'seconds': round(perf_counter() - started, 1),
+                }, flush=True)
     flag_counts = Counter(
         name
         for row in rows
@@ -181,7 +193,19 @@ def run(args):
         'scenarios': len(scenarios),
         'turns': len(rows),
         'errors': sum(row['error'] is not None for row in rows),
+        'missing_eos': sum(
+            row['generation_eos'] is False
+            for row in rows
+        ),
         'flag_counts': dict(flag_counts),
+        'code_sha256': {
+            'runner': digest(Path(__file__)),
+            'chat': digest(Path(__file__).with_name('spora_qwen_chat.py')),
+            'reasoning_controls': digest(
+                Path(__file__).resolve().parents[1]
+                / 'spora/research_reasoning_controls.py'
+            ),
+        },
         'sources': {
             'input': str(args.input),
             'base_dir': str(args.base_dir),
@@ -222,5 +246,8 @@ if __name__ == '__main__':
     parser.add_argument('--max-new-tokens', type=int, default=192)
     parser.add_argument('--minimum-scenarios', type=int, default=60)
     parser.add_argument('--minimum-turns', type=int, default=300)
+    parser.add_argument('--limit-scenarios', type=int)
     options = parser.parse_args()
+    if options.limit_scenarios is not None and options.limit_scenarios < 1:
+        parser.error('--limit-scenarios must be positive')
     run(options)
