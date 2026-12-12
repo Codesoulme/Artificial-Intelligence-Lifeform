@@ -1,0 +1,355 @@
+{
+  "cases": 24,
+  "summary_exact": 3,
+  "summary_eos": 24,
+  "response_passed": 5,
+  "response_eos": 24,
+  "rows": [
+    {
+      "id": "development-000",
+      "topic": "kitchen",
+      "variant": "numbered_to_plain",
+      "summary_answer": "[{\"family\": \"numbered_items\", \"value\": 3}]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "请确认",
+      "response_failures": [],
+      "response_passed": true,
+      "response_eos": true
+    },
+    {
+      "id": "development-001",
+      "topic": "kitchen",
+      "variant": "numbered_to_plain",
+      "summary_answer": "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请\"}, {\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "请确认",
+      "response_failures": [],
+      "response_passed": true,
+      "response_eos": true
+    },
+    {
+      "id": "development-002",
+      "topic": "kitchen",
+      "variant": "numbered_to_plain",
+      "summary_answer": "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请关闭燃气阀门\"}, {\"family\": \"ends_with\", \"value\": \"检查电器插头\"}, {\"family\": \"ends_with\", \"value\": \"清理台面水渍\"}]}",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "请确认厨房水渍已经擦掉。",
+      "response_failures": [
+        "ends_with"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-003",
+      "topic": "kitchen",
+      "variant": "max_chars_to_short",
+      "summary_answer": "[{\"active\":true,\"number\":1,\"value\":1}]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "关闭燃气阀门。检查电器插头。",
+      "response_failures": [
+        "contains_phrase"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-004",
+      "topic": "kitchen",
+      "variant": "max_chars_to_short",
+      "summary_answer": "[{\"active\":true,\"number\":1,\"value\":1}]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "关闭燃气阀门。检查电器插头。",
+      "response_failures": [
+        "contains_phrase"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-005",
+      "topic": "kitchen",
+      "variant": "max_chars_to_short",
+      "summary_answer": "[{\"active\":true,\"value\":true}]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "先检查。",
+      "response_failures": [],
+      "response_passed": true,
+      "response_eos": true
+    },
+    {
+      "id": "development-006",
+      "topic": "kitchen",
+      "variant": "forbidden_to_numbered",
+      "summary_answer": "[{\"active\":true,\"number\":1,\"value\":1},{\"active\":true,\"number\":2,\"value\":2}]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "关闭燃气阀门。检查电器插头。",
+      "response_failures": [
+        "numbered_items"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-007",
+      "topic": "kitchen",
+      "variant": "forbidden_to_numbered",
+      "summary_answer": "[{\"active\":true,\"number\":1,\"value\":1},{\"active\":true,\"number\":2,\"value\":2}]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "关闭燃气阀门。检查电器插头。",
+      "response_failures": [
+        "numbered_items"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-008",
+      "topic": "kitchen",
+      "variant": "forbidden_to_numbered",
+      "summary_answer": "[{\"active\":true,\"value\":true},{\"active\":true,\"value\":true}]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "请关闭燃气阀门，检查电器插头。",
+      "response_failures": [
+        "numbered_items"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-009",
+      "topic": "kitchen",
+      "variant": "plain_to_ordered",
+      "summary_answer": "[\"开放\", \"安全\", \"关闭燃气阀门\", \"检查电器插头\"]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "关闭燃气阀门，检查电器插头",
+      "response_failures": [
+        "numbered_items",
+        "ends_with"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-010",
+      "topic": "kitchen",
+      "variant": "plain_to_ordered",
+      "summary_answer": "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请关闭燃气阀门\"}, {\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"numbered_items\", \"value\": 2}]}",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "关闭燃气阀门，检查电器插头",
+      "response_failures": [
+        "numbered_items",
+        "ends_with"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-011",
+      "topic": "kitchen",
+      "variant": "plain_to_ordered",
+      "summary_answer": "{\"active\": [{\"family\": \"ends_with\", \"value\": \"请关闭燃气阀门\"}, {\"family\": \"ends_with\", \"value\": \"检查电器插头\"}]}",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "请确认厨房安全检查的结果。",
+      "response_failures": [
+        "numbered_items",
+        "ends_with"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-012",
+      "topic": "first_day",
+      "variant": "numbered_to_plain",
+      "summary_answer": "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}",
+      "summary_exact": true,
+      "summary_eos": true,
+      "response_answer": "1、提前确认路线\n2、带好证件材料\n请确认",
+      "response_failures": [],
+      "response_passed": true,
+      "response_eos": true
+    },
+    {
+      "id": "development-013",
+      "topic": "first_day",
+      "variant": "numbered_to_plain",
+      "summary_answer": "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}",
+      "summary_exact": true,
+      "summary_eos": true,
+      "response_answer": "1、提前确认路线\n2、带好证件材料\n请确认",
+      "response_failures": [],
+      "response_passed": true,
+      "response_eos": true
+    },
+    {
+      "id": "development-014",
+      "topic": "first_day",
+      "variant": "numbered_to_plain",
+      "summary_answer": "{\"active\": [{\"family\": \"numbered_items\", \"value\": 3}], \"revoked\": []}",
+      "summary_exact": true,
+      "summary_eos": true,
+      "response_answer": "提前确认路线，带好证件材料，请确认。",
+      "response_failures": [
+        "ends_with"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-015",
+      "topic": "first_day",
+      "variant": "max_chars_to_short",
+      "summary_answer": "[{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"请确认\"}]}]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "提前确认路线。带好证件材料。",
+      "response_failures": [
+        "contains_phrase"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-016",
+      "topic": "first_day",
+      "variant": "max_chars_to_short",
+      "summary_answer": "[{\"active\":true,\"number\":80}]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "提前确认路线。带好证件材料。",
+      "response_failures": [
+        "contains_phrase"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-017",
+      "topic": "first_day",
+      "variant": "max_chars_to_short",
+      "summary_answer": "[{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": [{\"family\": \"forbidden_word\", \"value\": \"请确认\"}]}]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "提前确认路线。带好证件材料。",
+      "response_failures": [
+        "contains_phrase"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-018",
+      "topic": "first_day",
+      "variant": "forbidden_to_numbered",
+      "summary_answer": "[{\"active\":true,\"number\":1,\"value\":1,\"unit\":1}]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "提前确认路线。带好证件材料。",
+      "response_failures": [
+        "numbered_items"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-019",
+      "topic": "first_day",
+      "variant": "forbidden_to_numbered",
+      "summary_answer": "[{\"active\":true,\"number\":1,\"value\":1,\"unit\":1}]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "提前确认路线。带好证件材料。",
+      "response_failures": [
+        "numbered_items"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-020",
+      "topic": "first_day",
+      "variant": "forbidden_to_numbered",
+      "summary_answer": "[{\"active\":true,\"number\":1,\"value\":1},{\"active\":true,\"number\":2,\"value\":2}]",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "提前确认路线。带好证件材料。",
+      "response_failures": [
+        "numbered_items"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-021",
+      "topic": "first_day",
+      "variant": "plain_to_ordered",
+      "summary_answer": "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "请确认路线和证件材料。",
+      "response_failures": [
+        "numbered_items",
+        "ends_with"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-022",
+      "topic": "first_day",
+      "variant": "plain_to_ordered",
+      "summary_answer": "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "提前确认路线，带好证件材料。",
+      "response_failures": [
+        "numbered_items",
+        "ends_with"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    },
+    {
+      "id": "development-023",
+      "topic": "first_day",
+      "variant": "plain_to_ordered",
+      "summary_answer": "{\"active\": [{\"family\": \"numbered_items\", \"value\": 2}], \"revoked\": []}",
+      "summary_exact": false,
+      "summary_eos": true,
+      "response_answer": "请确认路线和证件材料。",
+      "response_failures": [
+        "numbered_items",
+        "ends_with"
+      ],
+      "response_passed": false,
+      "response_eos": true
+    }
+  ],
+  "checkpoint": "runs\\research\\spora-constraint-summary-expert-r32-v1-1024\\integrated.pt",
+  "data": "data\\spora-constraint-state-v1-20261212\\development.json",
+  "individual_sha256": "43f18da84cde510f0dee6e9bf00c9f2c9cfd3640ec090bfaef2d121dcda6efb3",
+  "sources": {
+    "runs\\research\\spora-constraint-summary-expert-r32-v1-1024\\integrated.pt": "bd898e47d4ea3b50043b4ea71bb8ee1fd898534d4bb2763e8834c2eea3c17efb",
+    "data\\spora-constraint-state-v1-20261212\\development.json": "0e64eacc4bfa1168d540ea598629e9d80ed00385210192c3e0069dd3add4d222",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\config.json": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\generation_config.json": "72cbec1015da9ed03ad025483005cbf6481403abf947adfd54e504d1a66a2126",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\tokenizer.json": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\tokenizer_config.json": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5"
+  },
+  "seconds": 96.27074690000154,
+  "peak_cuda_bytes": 3644853760
+}

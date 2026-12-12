@@ -46,6 +46,7 @@
 | 单独响应专家 | `0/24` | `16/24` | 独立响应专家未稳定泛化 |
 | rank-32 响应专家 v1 | `0/24` | `17/24` | 组合约束仍有 7 项失败 |
 | rank-32 响应专家再续训 | `0/24` | `15/24` | 同分布续训退化，停止该路线 |
+| rank-32 状态归纳专家 | `3/24` | `5/24` | 从默认底座从头训练的高秩归纳专家同样未泛化 |
 
 结论：一个 rank-16 共享专家不足以同时做好状态归纳和状态条件回答。状态和响应需要拆成两个独立专家，或在运行时使用 typed-state 编译器后只训练响应专家。
 
@@ -60,6 +61,7 @@
   - 顺序加入两条编号和“请确认”后，模型生成严格符合格式；
   - 退出并重新启动后，状态 JSON 精确恢复；
   - 撤回编号后，active 只保留结尾要求，revoked 保留 `numbered_items=2` tombstone，未回滚其他状态。
+  - 自然改写“能改成两条要点吗”“不要出现‘显然’”“结尾加上‘请确认’”均正确进入同一状态；重新加入编号时保留旧 tombstone。
 
 生成器复查时还发现并修复了 `plain_to_ordered` 的一个真值错误：修改语句要求保留两条编号，旧 expected state 漏掉了该 active 约束。全部约束及派生数据已重新生成，编译器回放通过。
 
@@ -97,6 +99,7 @@
 - 组合专家 v3 专项：[result.json](../runs/research/spora-constraint-state-dev-audit-defaultbase-v3/result.json)
 - 响应专家专项：[result.json](../runs/research/spora-constraint-response-dev-audit-defaultbase-v1/result.json)
 - rank-32 响应专家：[result.json](../runs/research/spora-constraint-response-dev-audit-r32-v1/result.json)
+- rank-32 状态归纳专家：[result.json](../runs/research/spora-constraint-summary-dev-audit-r32-v1/result.json)
 - 响应守卫重评分：[result-guarded.json](../runs/research/spora-constraint-response-dev-audit-r32-v1/result-guarded.json)
 - 混合编译与守卫审计：[result.json](../runs/research/spora-constraint-hybrid-v1/result.json)
 - 第五套修正评分：[v5b](../data/spora-open-chat-heldout-v5b-scoring-fix-20261212.json)

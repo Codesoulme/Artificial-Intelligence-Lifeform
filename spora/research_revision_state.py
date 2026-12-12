@@ -481,6 +481,10 @@ class RevisionState:
         if re.search(r"谁|什么|多少|哪里|哪一|吗|？|\?", text):
             if re.search(r"约束状态|状态\s*JSON", text):
                 return
+            before = self.snapshot()
+            if self._apply_constraint_edits(text):
+                self.history.append(before)
+                del self.history[:-8]
             return
         before = self.snapshot()
         self.resolve_conflicts(text)

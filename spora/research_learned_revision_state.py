@@ -210,14 +210,16 @@ class LearnedRevisionState:
         if (
             re.search(r"撤回|撤销刚才|恢复刚才|退回上一步", text)
             and not re.search(
-                r"撤回.*(?:编号|字数|长度|标点|禁用词|约束)",
+                r"(?:撤回|取消|撤销|不用|不要).*(?:编号|字数|长度|标点|禁用词|约束)",
                 text,
             )
         ):
             self._undo_update()
             return
         if re.search(r"谁|什么|多少|哪里|哪一|吗|？|\?", text):
-            return
+            from spora.research_constraint_parser import looks_like_constraint_edit
+            if not looks_like_constraint_edit(text):
+                return
         self._apply_spans(text, self.extract_spans(text))
 
     def observe_source(self, text, spans, *, source_kind, receipt=None, receipt_key=None,
