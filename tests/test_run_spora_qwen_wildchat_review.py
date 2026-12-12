@@ -51,7 +51,15 @@ class WildChatReviewTests(unittest.TestCase):
             generation_eos=False,
         )
         self.assertTrue(flags['missing_eos'])
+        self.assertTrue(flags['silent_truncation'])
         self.assertFalse(flags['empty'])
+        staged = answer_flags(
+            '完整段落。\n\n回复“继续”可接着写。',
+            generation_eos=False,
+            staged=True,
+        )
+        self.assertTrue(staged['staged'])
+        self.assertFalse(staged['silent_truncation'])
 
 
 if __name__ == '__main__':

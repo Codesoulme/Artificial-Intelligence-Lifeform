@@ -87,7 +87,7 @@ def digest(path):
     return result.hexdigest()
 
 
-def answer_flags(answer, generation_eos=None):
+def answer_flags(answer, generation_eos=None, staged=False):
     metrics = repetition_metrics(answer)
     return {
         'empty': not bool(answer.strip()),
@@ -98,6 +98,8 @@ def answer_flags(answer, generation_eos=None):
         'long': len(answer) > 1_500,
         'replacement_character': '\ufffd' in answer,
         'missing_eos': generation_eos is False,
+        'staged': bool(staged),
+        'silent_truncation': generation_eos is False and not staged,
     }
 
 
@@ -155,11 +157,13 @@ def run(args):
                     answer = result['answer']
                     source = result['source']
                     generation_eos = result.get('generation_eos')
+                    staged = result.get('staged', False)
                     error = None
                 except Exception as failure:
                     answer = ''
                     source = 'error'
                     generation_eos = None
+                    staged = False
                     error = str(failure)
                 row = {
                     'id': f"{scenario['group']}:{turn_index}",
@@ -170,8 +174,9 @@ def run(args):
                     'reference_answer': turn['reference_answer'],
                     'source': source,
                     'generation_eos': generation_eos,
+                    'staged': staged,
                     'error': error,
-                    'flags': answer_flags(answer, generation_eos),
+                    'flags': answer_flags(answer, generation_eos, staged),
                 }
                 rows.append(row)
                 output.write(json.dumps(row, ensure_ascii=False) + '\n')

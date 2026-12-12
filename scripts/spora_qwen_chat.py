@@ -17,6 +17,14 @@ from spora.qwen_memory_router import (
     is_personal_memory_query,
     needs_persistent_memory,
 )
+from spora.qwen_response_budget import (
+    CONTINUE_REQUEST,
+    CONTINUATION_INSTRUCTION,
+    STAGED_NOTICE,
+    generation_budget,
+    merge_continuation,
+    trim_incomplete,
+)
 from spora.research_behavior_adapter import conversation_control_answer
 from spora.research_revision_state import RevisionState
 from spora.structured_fact_router import (
@@ -65,12 +73,14 @@ class QwenSPORAChat:
         self.memory_mode = memory_mode
         self.max_new_tokens = max_new_tokens
         self.last_generation_eos = None
+        self.staged = None
         self.revision = RevisionState()
         self.history = []
 
     def reset(self):
         self.revision.reset()
         self.history = []
+        self.staged = None
 
     def _memory_read(self, question):
         if self.memory_mode == 'on':
@@ -154,12 +164,31 @@ class QwenSPORAChat:
             'revision': record.revision,
         }
 
-    def _generate(self, question, memory_read):
-        messages = [
-            {'role': 'system', 'content': SYSTEM_PROMPT},
-            *self.history,
-            {'role': 'user', 'content': question},
-        ]
+    def _generate(
+        self,
+        question,
+        memory_read,
+        *,
+        continuation=False,
+        original_question=None,
+    ):
+        if continuation:
+            messages = [
+                {'role': 'system', 'content': SYSTEM_PROMPT},
+                *self.history,
+                {'role': 'user', 'content': CONTINUATION_INSTRUCTION},
+            ]
+            limit = generation_budget(
+                original_question or question,
+                self.max_new_tokens,
+            )
+        else:
+            messages = [
+                {'role': 'system', 'content': SYSTEM_PROMPT},
+                *self.history,
+                {'role': 'user', 'content': question},
+            ]
+            limit = generation_budget(question, self.max_new_tokens)
         text = self.tokenizer.apply_chat_template(
             messages,
             tokenize=False,
@@ -167,7 +196,7 @@ class QwenSPORAChat:
         )
         inputs = self.tokenizer(text, return_tensors='pt').to('cuda')
         options = {
-            'max_new_tokens': self.max_new_tokens,
+            'max_new_tokens': limit,
             'do_sample': False,
             'repetition_penalty': 1.05,
             'no_repeat_ngram_size': 4,
@@ -192,7 +221,11 @@ class QwenSPORAChat:
             generated,
             skip_special_tokens=True,
         ).strip()
-        return answer
+        return {
+            'answer': answer,
+            'eos': self.last_generation_eos,
+            'limit': limit,
+        }
 
     @torch.inference_mode()
     def turn(self, question):
@@ -200,6 +233,46 @@ class QwenSPORAChat:
             raise ValueError('消息不能为空')
         if len(question) > 512:
             raise ValueError('每条消息最多 512 个字符。')
+        if self.staged is not None and CONTINUE_REQUEST.fullmatch(question):
+            previous = self.staged
+            generated = self._generate(
+                question,
+                False,
+                continuation=True,
+                original_question=previous['question'],
+            )
+            addition = generated['answer']
+            clean = trim_incomplete(addition)
+            merged = merge_continuation(previous['answer'], clean)
+            segment = merged[len(previous['answer']):].strip() or addition
+            if generated['eos']:
+                self.staged = None
+                staged = False
+                history_answer = segment
+                answer = segment
+            else:
+                self.staged = {
+                    'question': previous['question'],
+                    'answer': merged,
+                }
+                staged = True
+                history_answer = segment
+                answer = segment + STAGED_NOTICE
+            self.history.extend([
+                {'role': 'user', 'content': question},
+                {'role': 'assistant', 'content': history_answer},
+            ])
+            self.history = self.history[-8:]
+            return {
+                'kind': 'chat',
+                'answer': answer,
+                'full_answer': merged,
+                'source': 'qwen_continuation',
+                'memory_read': False,
+                'generation_eos': generated['eos'],
+                'generation_limit': generated['limit'],
+                'staged': staged,
+            }
         remembered = remember_fact(question)
         if remembered is not None and self.memory_mode != 'off':
             revision = self.remember(remembered)
@@ -247,6 +320,8 @@ class QwenSPORAChat:
             source = 'conversation_control'
             memory_read = False
             verified = None
+            generation_eos = None
+            generation_limit = None
             if answer is None:
                 verified = execute_verified_task(question)
                 if verified is not None:
@@ -263,14 +338,33 @@ class QwenSPORAChat:
                             answer = '没有可核对的个人记录，无法确认。'
                             source = 'memory_boundary'
                         else:
-                            answer = self._generate(question, False)
+                            generated = self._generate(question, False)
+                            answer = generated['answer']
+                            generation_eos = generated['eos']
+                            generation_limit = generated['limit']
                             source = 'qwen'
                     else:
-                        answer = self._generate(question, memory_read)
+                        generated = self._generate(question, memory_read)
+                        answer = generated['answer']
+                        generation_eos = generated['eos']
+                        generation_limit = generated['limit']
                         source = 'qwen'
+        staged = False
+        history_answer = answer
+        if source == 'qwen' and generation_eos is False:
+            clean = trim_incomplete(answer)
+            self.staged = {
+                'question': question,
+                'answer': clean,
+            }
+            answer = clean + STAGED_NOTICE
+            history_answer = clean
+            staged = True
+        elif source == 'qwen':
+            self.staged = None
         self.history.extend([
             {'role': 'user', 'content': question},
-            {'role': 'assistant', 'content': answer},
+            {'role': 'assistant', 'content': history_answer},
         ])
         self.history = self.history[-8:]
         result = {
@@ -278,9 +372,11 @@ class QwenSPORAChat:
             'answer': answer,
             'source': source,
             'memory_read': memory_read,
+            'staged': staged,
         }
         if source == 'qwen':
             result['generation_eos'] = self.last_generation_eos
+            result['generation_limit'] = generation_limit
         if verified is not None:
             result['verified_task'] = verified.as_dict()
         return result
