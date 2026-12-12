@@ -1,5 +1,6 @@
 """Protected parameter shadow for controlled damage and recovery experiments."""
 from __future__ import annotations
+from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
@@ -17,6 +18,19 @@ def state_digest(state):
         digest.update(json.dumps(list(tensor.shape)).encode())
         digest.update(tensor.numpy().tobytes())
     return digest.hexdigest()
+
+
+@dataclass(frozen=True)
+class DamageDiagnosis:
+    """Element masks bound to the blueprint that produced the diagnosis."""
+
+    source_digest: str
+    atol: float
+    rtol: float
+    masks: dict
+
+    def damaged_parameters(self):
+        return sum(int(mask.sum()) for mask in self.masks.values())
 
 
 class DnaShadow:
@@ -47,22 +61,76 @@ class DnaShadow:
             self.tensors[name].mul_(self.alpha).add_(value, alpha=1-self.alpha)
         self.steps += 1
 
-    def repair_damaged(self, active, threshold=1e-6, *, damage_masks=None):
-        if threshold <= 0 or not torch.isfinite(torch.tensor(threshold)):
-            raise ValueError('Positive finite damage threshold required')
+    def deviation_mask(self, active, *, atol=0., rtol=0.):
+        """Return element deviations from this snapshot without treating zeros as damage."""
+        tolerances = (atol, rtol)
+        if any(
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not torch.isfinite(torch.tensor(value))
+            or value < 0
+            for value in tolerances
+        ):
+            raise ValueError('Nonnegative finite tolerances required')
         if set(active) != set(self.tensors):
             raise ValueError('DNA and active tensor names differ')
-        if damage_masks is not None and set(damage_masks) != set(active):
+        masks = {}
+        for name, value in active.items():
+            value = value.detach().cpu()
+            if value.shape != self.tensors[name].shape or value.dtype != self.tensors[name].dtype:
+                raise ValueError('DNA tensor shape or dtype changed: '+name)
+            threshold = float(atol) + float(rtol) * self.tensors[name].abs()
+            masks[name] = (~torch.isfinite(value)) | (
+                (value - self.tensors[name]).abs() > threshold
+            )
+        return masks
+
+    def diagnose(self, active, *, atol=0., rtol=0.):
+        return DamageDiagnosis(
+            source_digest=state_digest(self.tensors),
+            atol=float(atol),
+            rtol=float(rtol),
+            masks=self.deviation_mask(active, atol=atol, rtol=rtol),
+        )
+
+    def repair_verified(self, active, diagnosis):
+        if not isinstance(diagnosis, DamageDiagnosis):
+            raise ValueError('DamageDiagnosis required')
+        if diagnosis.source_digest != state_digest(self.tensors):
+            raise ValueError('Damage diagnosis belongs to another blueprint')
+        expected = self.deviation_mask(
+            active,
+            atol=diagnosis.atol,
+            rtol=diagnosis.rtol,
+        )
+        if set(expected) != set(diagnosis.masks) or any(
+            not torch.equal(expected[name], diagnosis.masks[name])
+            for name in expected
+        ):
+            raise ValueError('Damage diagnosis does not match the active tensor')
+        return self.repair_damaged(active, damage_masks=diagnosis.masks)
+
+    def repair_damaged(self, active, *, damage_masks=None):
+        """Repair only coordinates selected by a validated diagnosis."""
+        if damage_masks is None:
+            raise ValueError('Verified damage masks required')
+        if set(active) != set(self.tensors):
+            raise ValueError('DNA and active tensor names differ')
+        if set(damage_masks) != set(active):
             raise ValueError('Damage mask must cover the active tensor names')
         repaired = {}
         damaged = {}
         for name, value in active.items():
             if value.shape != self.tensors[name].shape or value.dtype != self.tensors[name].dtype:
                 raise ValueError('DNA tensor shape or dtype changed: '+name)
-            mask = value.detach().abs() < threshold if damage_masks is None else damage_masks[name]
+            mask = damage_masks[name]
             if mask.shape != value.shape or mask.dtype != torch.bool:
                 raise ValueError('Damage mask shape or dtype differs: '+name)
-            repaired[name] = torch.where(mask.cpu(), self.tensors[name], value.detach().cpu())
+            repaired[name] = torch.where(
+                mask.cpu(),
+                self.tensors[name],
+                value.detach().cpu(),
+            )
             damaged[name] = int(mask.sum())
         return repaired, damaged
 

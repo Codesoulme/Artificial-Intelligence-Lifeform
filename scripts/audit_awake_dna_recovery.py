@@ -76,6 +76,13 @@ def main(out, database, delta_path, profile):
     exact = DnaShadow(active)
     exact.save(out / 'exact.pt')
     exact = DnaShadow.load(out / 'exact.pt')
+    blueprint_digest = state_digest(exact.tensors)
+    diagnosis_on_intact = exact.diagnose(active)
+    intact_diagnosis_clean = not any(
+        mask.any() for mask in diagnosis_on_intact.masks.values()
+    )
+    if not intact_diagnosis_clean:
+        raise AssertionError('Exact blueprint diagnosed an intact active state')
     cases = encode_cases(chat.tokenizer, ORDINARY)
     seal = cases_digest(dict(ordinary=ORDINARY, memory=MEMORY))
     baseline_metrics, baseline_tokens, baseline_text, baseline_read = evaluate(chat, cases)
@@ -98,8 +105,23 @@ def main(out, database, delta_path, profile):
             masks[name] = mask[start:end].reshape_as(tensor)
             damaged[name] = tensor.masked_fill(masks[name], 0.)
             start = end
-        repaired_ema, repaired_counts = shadow.repair_damaged(damaged, damage_masks=masks)
-        repaired_exact, _ = exact.repair_damaged(damaged, damage_masks=masks)
+        diagnosis = exact.diagnose(damaged)
+        if diagnosis.source_digest != blueprint_digest:
+            raise AssertionError('Diagnosis is not bound to the active blueprint')
+        diagnosis_matches = all(
+            torch.equal(diagnosis.masks[name], masks[name])
+            for name in active
+        )
+        if not diagnosis_matches:
+            raise AssertionError('Blueprint diagnosis differs from simulated damage')
+        repaired_ema, repaired_counts = shadow.repair_damaged(
+            damaged,
+            damage_masks=diagnosis.masks,
+        )
+        repaired_exact, _ = exact.repair_verified(
+            damaged,
+            diagnosis,
+        )
         variants = {}
         for label, weights in (('damaged', damaged), ('parent_rollback', parent),
                                ('ema_repair', repaired_ema), ('exact_repair', repaired_exact)):
@@ -112,11 +134,20 @@ def main(out, database, delta_path, profile):
             print(level, label, metrics, decision, flush=True)
         if not variants['exact_repair']['exact_weights'] or not variants['exact_repair']['decision']['promote']:
             raise AssertionError('Exact local recovery diverged from the active anchor')
-        results.append(dict(damage_fraction=level, damaged_parameters=sum(repaired_counts.values()), variants=variants))
+        results.append(dict(
+            damage_fraction=level,
+            damaged_parameters=sum(repaired_counts.values()),
+            diagnosed_parameters=diagnosis.damaged_parameters(),
+            diagnosis_matches=diagnosis_matches,
+            diagnosis_source_digest=diagnosis.source_digest,
+            variants=variants,
+        ))
     if any(sha(path) != digest for path, digest in protected.items()):
         raise ValueError('A protected model or memory file changed')
     write(out / 'result.json', dict(seal=seal, monitored_parameters=count, baseline=baseline_metrics,
                                    baseline_ordinary=baseline_text, baseline_memory=baseline_read,
+                                   intact_diagnosis_clean=intact_diagnosis_clean,
+                                   blueprint_digest=blueprint_digest,
                                    sources={str(path): digest for path, digest in protected.items()},
                                    shadow_bytes={name: (out / name).stat().st_size for name in ('ema.pt', 'exact.pt')},
                                    results=results))

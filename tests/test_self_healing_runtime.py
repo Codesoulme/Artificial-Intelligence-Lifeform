@@ -33,9 +33,12 @@ class SelfHealingRuntimeTests(unittest.TestCase):
         changed = {'a': torch.tensor([3., 2., 3.]), 'b': torch.tensor([4.])}
         shadow.update(changed)
         damaged = {'a': torch.tensor([0., 2., 0.]), 'b': torch.tensor([4.])}
-        repaired, counts = shadow.repair_damaged(damaged)
+        masks = shadow.deviation_mask(damaged)
+        repaired, counts = shadow.repair_damaged(damaged, damage_masks=masks)
         self.assertEqual(counts, {'a': 2, 'b': 0})
         torch.testing.assert_close(repaired['a'], torch.tensor([2., 2., 3.]))
+        with self.assertRaisesRegex(ValueError, 'Verified damage masks'):
+            shadow.repair_damaged(damaged)
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'dna.pt'
             shadow.save(path)
@@ -59,12 +62,26 @@ class SelfHealingRuntimeTests(unittest.TestCase):
                                             lower_is_better={'loss'})['promote'])
 
     def test_verified_damage_mask_does_not_treat_legitimate_zero_as_damage(self):
-        shadow = DnaShadow({'weight': torch.ones(3)})
         active = {'weight': torch.tensor([0., 0., 4.])}
+        shadow = DnaShadow(active)
+        diagnosis = shadow.deviation_mask(active)
+        self.assertFalse(diagnosis['weight'].any())
         restored, repaired = shadow.repair_damaged(active, damage_masks={'weight': torch.tensor([False, True, False])})
         self.assertEqual(repaired, {'weight': 1})
-        torch.testing.assert_close(restored['weight'], torch.tensor([0., 1., 4.]))
+        torch.testing.assert_close(restored['weight'], torch.tensor([0., 0., 4.]))
         torch.testing.assert_close(active['weight'], torch.tensor([0., 0., 4.]))
+
+    def test_exact_blueprint_detects_corruption_and_nonfinite_values(self):
+        exact = {'weight': torch.tensor([0., 2., float('nan')])}
+        blueprint = DnaShadow({'weight': torch.tensor([0., 2., 4.])})
+        diagnosis = blueprint.diagnose(exact)
+        self.assertEqual(diagnosis.masks['weight'].tolist(), [False, False, True])
+        repaired, count = blueprint.repair_verified(exact, diagnosis)
+        self.assertEqual(count, {'weight': 1})
+        torch.testing.assert_close(repaired['weight'], torch.tensor([0., 2., 4.]))
+        other = DnaShadow({'weight': torch.tensor([0., 2., 5.])})
+        with self.assertRaisesRegex(ValueError, 'another blueprint'):
+            blueprint.repair_verified(exact, other.diagnose(exact))
 
     def test_awake_ticks_are_written_to_ledger(self):
         torch.manual_seed(19)
