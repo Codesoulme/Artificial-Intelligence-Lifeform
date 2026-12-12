@@ -74,6 +74,20 @@
 
 该分类器不进入运行时。当前安全检查仍以确定性 parser 为主；没有足够自然编辑数据和更细的 token/span 表征前，不继续增加同类训练步数。
 
+随后改为分解式槽位路由：
+
+- `action`: general / add / amend / revoke；
+- `family`: general / numbered / max_chars / forbidden / contains / ends / no_punctuation；
+- 路由器输出再经过方向先验和安全值抽取，值不可抽取时拒绝写入；
+- 测试 action `28/28`，family `28/28`，普通请求误激活 `0`。
+
+本地入口已启用该路由作为正则回退：
+
+- “按五项编号整理”由神经回退写入 `numbered_items=5`；
+- “请解释水循环”保持 active/revoked 为空，没有误写约束。
+
+确定性 parser 仍先执行，神经路由只在 parser 没有改变约束状态时启动。
+
 生成器复查时还发现并修复了 `plain_to_ordered` 的一个真值错误：修改语句要求保留两条编号，旧 expected state 漏掉了该 active 约束。全部约束及派生数据已重新生成，编译器回放通过。
 
 ### 聊天回归
@@ -114,4 +128,5 @@
 - 响应守卫重评分：[result-guarded.json](../runs/research/spora-constraint-response-dev-audit-r32-v1/result-guarded.json)
 - 混合编译与守卫审计：[result.json](../runs/research/spora-constraint-hybrid-v1/result.json)
 - 约束操作分类器失败结果：[result.json](../runs/research/spora-constraint-operation-router-v1-20261212/result.json)
+- 分解式槽位路由器：[result.json](../runs/research/spora-constraint-slot-router-v3-20261212/result.json)
 - 第五套修正评分：[v5b](../data/spora-open-chat-heldout-v5b-scoring-fix-20261212.json)

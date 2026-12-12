@@ -751,6 +751,7 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
                 args.learned_revision_head, args.learned_revision_result, model, tokenizer,
                 state_path=args.profile / 'learned-revision-state.json',
                 tensor_primary=args.learned_tensor_primary,
+                constraint_slot_router_dir=args.constraint_slot_router_dir,
             )
         elif args.typed_revision_state:
             revision = RevisionState()
@@ -848,6 +849,8 @@ if __name__ == '__main__':
                      help='Use learned span extraction for revision state')
     cli.add_argument('--learned-revision-result', type=Path,
                      help='Calibration result for the learned revision head')
+    cli.add_argument('--constraint-slot-router-dir', type=Path,
+                     help='Directory containing action.pt and family.pt')
     cli.add_argument('--learned-tensor-primary', action='store_true',
                      help='Read role and holder values from the low-rank tensor first')
     cli.add_argument('--behavior-residual', type=Path,

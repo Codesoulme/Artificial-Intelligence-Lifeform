@@ -1,0 +1,57 @@
+{
+  "format": "spora-constraint-slot-router-training-v1",
+  "counts": {
+    "train": 56,
+    "calibration": 28,
+    "test": 28
+  },
+  "action": {
+    "thresholds": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "margins": [
+      0.6,
+      0.6,
+      0.6,
+      0.6
+    ],
+    "calibration_general_false": 0,
+    "test": {
+      "passed": 28,
+      "raw_passed": 22,
+      "total": 28,
+      "misses": []
+    }
+  },
+  "family": {
+    "thresholds": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "margins": [
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "calibration_general_false": 0,
+    "test": {
+      "passed": 28,
+      "raw_passed": 26,
+      "total": 28,
+      "misses": []
+    }
+  },
+  "seconds": 23.922050399996806
+}

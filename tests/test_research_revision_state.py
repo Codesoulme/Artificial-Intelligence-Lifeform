@@ -1,6 +1,9 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+
+import torch
 
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_state import RevisionState
@@ -325,6 +328,28 @@ class RevisionStateTests(unittest.TestCase):
         learned.notice = '记住了。'
         self.assertEqual(learned.answer('赵晴负责签到。'), '记住了。')
         self.assertEqual(learned.answer('赵晴现在负责什么？'), '赵晴签到。')
+
+    def test_neural_constraint_fallback_runs_after_parser_miss(self):
+        class Router:
+            def __init__(self, label):
+                self.label = label
+
+            def route(self, _embedding, _tokenizer, _text):
+                return self.label
+
+        base = RevisionState()
+        learned = LearnedRevisionState(
+            base,
+            None,
+            None,
+            None,
+            embedding=torch.eye(4),
+            tokenizer=SimpleNamespace(encode=lambda *_args, **_kwargs: [0]),
+            constraint_slot_router=(Router('add'), Router('numbered')),
+        )
+        learned.extract_spans = lambda _text: []
+        learned._apply_neural_constraint_fallback('按五项编号整理。')
+        self.assertEqual(base.constraint_active['numbered_items'], 5)
 
 
 if __name__ == '__main__':

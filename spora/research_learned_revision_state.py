@@ -26,7 +26,8 @@ from spora.language_training import atomic_save
 class LearnedRevisionState:
     def __init__(self, state, head, thresholds, extractor, *, state_path=None, head_sha256=None,
                  embedding=None, tokenizer=None, association_path=None,
-                 provenance_path=None, tensor_primary=False, session_id=None):
+                 provenance_path=None, tensor_primary=False, session_id=None,
+                 constraint_slot_router=None):
         self.state, self.head, self.thresholds, self.extractor = state, head, thresholds, extractor
         self.state_path, self.head_sha256 = state_path, head_sha256
         self.session_id = session_id or uuid.uuid4().hex
@@ -35,6 +36,7 @@ class LearnedRevisionState:
         self.association_path = association_path
         self.provenance_path = provenance_path
         self.tensor_primary = tensor_primary
+        self.constraint_slot_router = constraint_slot_router
         self.projection = None
         self.provenance_projection = None
         self.revision = 0
@@ -45,7 +47,7 @@ class LearnedRevisionState:
 
     @classmethod
     def from_files(cls, head_path, result_path, model, tokenizer, *, depth=28, state_path=None,
-                   tensor_primary=False, session_id=None):
+                   tensor_primary=False, session_id=None, constraint_slot_router_dir=None):
         result = __import__('json').loads(Path(result_path).read_text(encoding='utf-8'))
         thresholds = tuple(result['threshold'])
         if len(thresholds) != 4:
@@ -69,11 +71,23 @@ class LearnedRevisionState:
                 if state_path.name == 'learned-revision-state.json'
                 else state_path.with_name(state_path.stem + '-provenance.pt')
             )
+        constraint_slot_router = None
+        if constraint_slot_router_dir is not None:
+            from spora.research_constraint_slot_router import (
+                ACTION_LABELS,
+                FAMILY_LABELS,
+                SlotRouter,
+            )
+            constraint_slot_router = (
+                SlotRouter.load(Path(constraint_slot_router_dir) / 'action.pt', ACTION_LABELS),
+                SlotRouter.load(Path(constraint_slot_router_dir) / 'family.pt', FAMILY_LABELS),
+            )
         return cls(RevisionState(), head, thresholds, extractor, state_path=state_path,
                    head_sha256=head_sha256, embedding=model.get_input_embeddings().weight.detach(),
                    tokenizer=tokenizer, association_path=association_path,
                    provenance_path=provenance_path,
-                   tensor_primary=tensor_primary, session_id=session_id)
+                   tensor_primary=tensor_primary, session_id=session_id,
+                   constraint_slot_router=constraint_slot_router)
 
     def _load(self):
         if self.state_path is None or not self.state_path.exists():
@@ -220,7 +234,53 @@ class LearnedRevisionState:
             from spora.research_constraint_parser import looks_like_constraint_edit
             if not looks_like_constraint_edit(text):
                 return
+        before_constraints = (
+            dict(self.state.constraint_active),
+            {family: list(values) for family, values in self.state.constraint_revoked.items()},
+        )
         self._apply_spans(text, self.extract_spans(text))
+        after_constraints = (
+            dict(self.state.constraint_active),
+            {family: list(values) for family, values in self.state.constraint_revoked.items()},
+        )
+        if before_constraints == after_constraints:
+            self._apply_neural_constraint_fallback(text)
+
+    def _apply_neural_constraint_fallback(self, text):
+        if self.constraint_slot_router is None or self.embedding is None or self.tokenizer is None:
+            return
+        from spora.research_constraint_slot_router import (
+            apply_slot_edit,
+            reconcile_action,
+            reconcile_family,
+        )
+        action_router, family_router = self.constraint_slot_router
+        action = reconcile_action(
+            text,
+            action_router.route(self.embedding, self.tokenizer, text) or 'general',
+        )
+        family = reconcile_family(
+            text,
+            family_router.route(self.embedding, self.tokenizer, text) or 'general',
+        )
+
+        def mutate():
+            before = self.state.snapshot()
+            state = self.state.constraint_state()
+            if not apply_slot_edit(text, state, action, family):
+                return
+            self.state.constraint_active = dict(state.active)
+            self.state.constraint_revoked = {
+                family_name: list(values)
+                for family_name, values in state.revoked.items()
+            }
+            self.state.history.append(before)
+            del self.state.history[:-8]
+            self._save()
+            self.notice = '记住了。'
+
+        with self._write_lock():
+            mutate()
 
     def observe_source(self, text, spans, *, source_kind, receipt=None, receipt_key=None,
                        receipt_public_key=None, expected_signer_id=None, signer_registry=None):
