@@ -207,7 +207,13 @@ class LearnedRevisionState:
         if reject:
             self._reject_pending(int(reject.group(1)))
             return
-        if re.search(r"撤回|撤销刚才|恢复刚才|退回上一步", text):
+        if (
+            re.search(r"撤回|撤销刚才|恢复刚才|退回上一步", text)
+            and not re.search(
+                r"撤回.*(?:编号|字数|长度|标点|禁用词|约束)",
+                text,
+            )
+        ):
             self._undo_update()
             return
         if re.search(r"谁|什么|多少|哪里|哪一|吗|？|\?", text):

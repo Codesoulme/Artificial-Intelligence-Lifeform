@@ -31,6 +31,7 @@ from scripts.deepseek_spora_ttt_read_adapter_pilot import generate
 from spora.awake_chat import awake_chat_lines
 from spora.integrated_checkpoint import load_integrated_runtime
 from spora.research_learned_revision_state import LearnedRevisionState
+from spora.research_constraint_guard import guard_constraint_response
 from spora.research_behavior_adapter import (
     behavior_answer_for_question, behavior_generation_history,
     behavior_followup_answer, behavior_generation_options,
@@ -217,6 +218,18 @@ class VersionChat:
         self.columns = compress_dimension(embedding.shape[1]).to(embedding.device)
         self.codebook = F.normalize(embedding.index_select(1, self.columns).float(), dim=-1)
         self.reset_dialogue(reset_revision=False)
+
+    def guard_constraint_answer(self, answer):
+        if self.revision_state is None:
+            return answer
+        state = (
+            self.revision_state.state
+            if getattr(self.revision_state, 'state', None) is not None
+            else self.revision_state
+        )
+        if not state.constraint_active:
+            return answer
+        return guard_constraint_response(answer, state.constraint_state())
 
     def reset_dialogue(self, *, keep_rating_context=False, reset_revision=True):
         if self.rating_choices is not None and not keep_rating_context:
@@ -465,6 +478,7 @@ class VersionChat:
                         output = generate(self.model, self.tokenizer, question, history=history,
                                           max_new_tokens=self.ordinary_tokens, **generation_options)
                 answer = behavior_answer_for_question(behavior, question, output['answer'])
+                answer = self.guard_constraint_answer(answer)
                 if behavior in ('numbered_list', 'adverse_plan'):
                     self.behavior_followup = behavior, question, answer
         elif None in route or len(route) > 2 or len(set(route)) != len(route):

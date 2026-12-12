@@ -69,6 +69,17 @@ class RevisionStateTests(unittest.TestCase):
                 expected,
             )
 
+    def test_constraint_revoke_does_not_undo_role_memory(self):
+        base = RevisionState()
+        base.observe('赵晴负责签到。')
+        learned = LearnedRevisionState(base, None, None, None)
+        learned.extract_spans = lambda _text: []
+        learned.observe('请用两条编号回答。')
+        learned.observe('撤回编号要求，不用编号了。')
+        self.assertEqual(base.answer('现在谁负责什么？'), '赵晴签到。')
+        self.assertNotIn('numbered_items', base.constraint_active)
+        self.assertEqual(base.constraint_revoked['numbered_items'], [2])
+
     def test_role_update_removes_cancelled_task(self):
         state = RevisionState()
         state.observe("赵晴负责签到，韩州负责发资料，苏瑶负责拍照。")
