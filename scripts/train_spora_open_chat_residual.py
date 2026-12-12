@@ -60,7 +60,7 @@ def behavior_rows(paths, tokenizer):
             rejected_target = None
             if example.get('rejected_answer'):
                 rejected_prompt, rejected_target = encode_pair(tokenizer, [
-                    example['messages'][0],
+                    *example['messages'][:-1],
                     {'role': 'assistant', 'content': example['rejected_answer']},
                 ])
                 if rejected_prompt != prompt:

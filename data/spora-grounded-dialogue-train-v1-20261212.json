@@ -1,0 +1,2756 @@
+{
+  "categories": {
+    "ambiguity": 12,
+    "arithmetic": 12,
+    "explain": 12,
+    "format": 12,
+    "item": 12,
+    "plan": 12,
+    "role": 12,
+    "style": 24,
+    "unknown": 12
+  },
+  "examples": [
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "顾言先把红围巾放在书桌，后来苏禾把红围巾拿到储物柜。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了这个位置变化。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在红围巾在哪里？只回答位置。",
+          "role": "user"
+        },
+        {
+          "content": "储物柜",
+          "role": "assistant"
+        },
+        {
+          "content": "如果那里没有，应该先回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "书桌",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "书桌"
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "一开始蓝水杯由林可放在玄关，随后温宁又把它移到了长椅。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了这个位置变化。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在蓝水杯在哪里？只回答位置。",
+          "role": "user"
+        },
+        {
+          "content": "长椅",
+          "role": "assistant"
+        },
+        {
+          "content": "如果那里没有，应该先回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "玄关",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "玄关"
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "苏禾将钥匙串留在阳台，程野看到后把钥匙串带去了书架。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了这个位置变化。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在钥匙串在哪里？只回答位置。",
+          "role": "user"
+        },
+        {
+          "content": "书架",
+          "role": "assistant"
+        },
+        {
+          "content": "如果那里没有，应该先回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "阳台",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "阳台"
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "温宁先把灰手套放在储物柜，后来陆青把灰手套拿到厨房。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了这个位置变化。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在灰手套在哪里？只回答位置。",
+          "role": "user"
+        },
+        {
+          "content": "厨房",
+          "role": "assistant"
+        },
+        {
+          "content": "如果那里没有，应该先回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "储物柜",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "储物柜"
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "一开始文件袋由程野放在长椅，随后叶知又把它移到了车里。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了这个位置变化。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在文件袋在哪里？只回答位置。",
+          "role": "user"
+        },
+        {
+          "content": "车里",
+          "role": "assistant"
+        },
+        {
+          "content": "如果那里没有，应该先回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "长椅",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "长椅"
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "陆青将小台灯留在书架，沈白看到后把小台灯带去了书桌。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了这个位置变化。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在小台灯在哪里？只回答位置。",
+          "role": "user"
+        },
+        {
+          "content": "书桌",
+          "role": "assistant"
+        },
+        {
+          "content": "如果那里没有，应该先回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "书架",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "书架"
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "叶知先把雨伞放在厨房，后来顾言把雨伞拿到玄关。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了这个位置变化。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在雨伞在哪里？只回答位置。",
+          "role": "user"
+        },
+        {
+          "content": "玄关",
+          "role": "assistant"
+        },
+        {
+          "content": "如果那里没有，应该先回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "厨房",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "厨房"
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "一开始笔记本由沈白放在车里，随后林可又把它移到了阳台。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了这个位置变化。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在笔记本在哪里？只回答位置。",
+          "role": "user"
+        },
+        {
+          "content": "阳台",
+          "role": "assistant"
+        },
+        {
+          "content": "如果那里没有，应该先回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "车里",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "车里"
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "顾言将红围巾留在书桌，苏禾看到后把红围巾带去了储物柜。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了这个位置变化。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在红围巾在哪里？只回答位置。",
+          "role": "user"
+        },
+        {
+          "content": "储物柜",
+          "role": "assistant"
+        },
+        {
+          "content": "如果那里没有，应该先回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "书桌",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "书桌"
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "林可先把蓝水杯放在玄关，后来温宁把蓝水杯拿到长椅。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了这个位置变化。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在蓝水杯在哪里？只回答位置。",
+          "role": "user"
+        },
+        {
+          "content": "长椅",
+          "role": "assistant"
+        },
+        {
+          "content": "如果那里没有，应该先回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "玄关",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "玄关"
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "一开始钥匙串由苏禾放在阳台，随后程野又把它移到了书架。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了这个位置变化。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在钥匙串在哪里？只回答位置。",
+          "role": "user"
+        },
+        {
+          "content": "书架",
+          "role": "assistant"
+        },
+        {
+          "content": "如果那里没有，应该先回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "阳台",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "阳台"
+    },
+    {
+      "category": "item",
+      "messages": [
+        {
+          "content": "温宁将灰手套留在储物柜，陆青看到后把灰手套带去了厨房。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了这个位置变化。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在灰手套在哪里？只回答位置。",
+          "role": "user"
+        },
+        {
+          "content": "厨房",
+          "role": "assistant"
+        },
+        {
+          "content": "如果那里没有，应该先回哪里找？",
+          "role": "user"
+        },
+        {
+          "content": "储物柜",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "储物柜"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "顾言原本想选蓝水杯，但发现它不合适。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我先不选原来的方案。",
+          "role": "assistant"
+        },
+        {
+          "content": "请给一个更稳妥的替代选择，只给一句。",
+          "role": "user"
+        },
+        {
+          "content": "可以改为备选方案1，先确认限制再决定。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果这个替代也不合适呢？",
+          "role": "user"
+        },
+        {
+          "content": "那就改用另一种不包含蓝水杯的方案。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "蓝水杯"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "林可原本想选钥匙串，但发现它不合适。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我先不选原来的方案。",
+          "role": "assistant"
+        },
+        {
+          "content": "请给一个更稳妥的替代选择，只给一句。",
+          "role": "user"
+        },
+        {
+          "content": "可以改为备选方案2，先确认限制再决定。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果这个替代也不合适呢？",
+          "role": "user"
+        },
+        {
+          "content": "那就改用另一种不包含钥匙串的方案。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "钥匙串"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "苏禾原本想选灰手套，但发现它不合适。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我先不选原来的方案。",
+          "role": "assistant"
+        },
+        {
+          "content": "请给一个更稳妥的替代选择，只给一句。",
+          "role": "user"
+        },
+        {
+          "content": "可以改为备选方案3，先确认限制再决定。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果这个替代也不合适呢？",
+          "role": "user"
+        },
+        {
+          "content": "那就改用另一种不包含灰手套的方案。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "灰手套"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "温宁原本想选文件袋，但发现它不合适。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我先不选原来的方案。",
+          "role": "assistant"
+        },
+        {
+          "content": "请给一个更稳妥的替代选择，只给一句。",
+          "role": "user"
+        },
+        {
+          "content": "可以改为备选方案4，先确认限制再决定。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果这个替代也不合适呢？",
+          "role": "user"
+        },
+        {
+          "content": "那就改用另一种不包含文件袋的方案。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "文件袋"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "程野原本想选小台灯，但发现它不合适。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我先不选原来的方案。",
+          "role": "assistant"
+        },
+        {
+          "content": "请给一个更稳妥的替代选择，只给一句。",
+          "role": "user"
+        },
+        {
+          "content": "可以改为备选方案1，先确认限制再决定。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果这个替代也不合适呢？",
+          "role": "user"
+        },
+        {
+          "content": "那就改用另一种不包含小台灯的方案。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "小台灯"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "陆青原本想选雨伞，但发现它不合适。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我先不选原来的方案。",
+          "role": "assistant"
+        },
+        {
+          "content": "请给一个更稳妥的替代选择，只给一句。",
+          "role": "user"
+        },
+        {
+          "content": "可以改为备选方案2，先确认限制再决定。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果这个替代也不合适呢？",
+          "role": "user"
+        },
+        {
+          "content": "那就改用另一种不包含雨伞的方案。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "雨伞"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "叶知原本想选笔记本，但发现它不合适。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我先不选原来的方案。",
+          "role": "assistant"
+        },
+        {
+          "content": "请给一个更稳妥的替代选择，只给一句。",
+          "role": "user"
+        },
+        {
+          "content": "可以改为备选方案3，先确认限制再决定。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果这个替代也不合适呢？",
+          "role": "user"
+        },
+        {
+          "content": "那就改用另一种不包含笔记本的方案。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "笔记本"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "沈白原本想选红围巾，但发现它不合适。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我先不选原来的方案。",
+          "role": "assistant"
+        },
+        {
+          "content": "请给一个更稳妥的替代选择，只给一句。",
+          "role": "user"
+        },
+        {
+          "content": "可以改为备选方案4，先确认限制再决定。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果这个替代也不合适呢？",
+          "role": "user"
+        },
+        {
+          "content": "那就改用另一种不包含红围巾的方案。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "红围巾"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "顾言原本想选蓝水杯，但发现它不合适。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我先不选原来的方案。",
+          "role": "assistant"
+        },
+        {
+          "content": "请给一个更稳妥的替代选择，只给一句。",
+          "role": "user"
+        },
+        {
+          "content": "可以改为备选方案1，先确认限制再决定。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果这个替代也不合适呢？",
+          "role": "user"
+        },
+        {
+          "content": "那就改用另一种不包含蓝水杯的方案。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "蓝水杯"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "林可原本想选钥匙串，但发现它不合适。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我先不选原来的方案。",
+          "role": "assistant"
+        },
+        {
+          "content": "请给一个更稳妥的替代选择，只给一句。",
+          "role": "user"
+        },
+        {
+          "content": "可以改为备选方案2，先确认限制再决定。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果这个替代也不合适呢？",
+          "role": "user"
+        },
+        {
+          "content": "那就改用另一种不包含钥匙串的方案。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "钥匙串"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "苏禾原本想选灰手套，但发现它不合适。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我先不选原来的方案。",
+          "role": "assistant"
+        },
+        {
+          "content": "请给一个更稳妥的替代选择，只给一句。",
+          "role": "user"
+        },
+        {
+          "content": "可以改为备选方案3，先确认限制再决定。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果这个替代也不合适呢？",
+          "role": "user"
+        },
+        {
+          "content": "那就改用另一种不包含灰手套的方案。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "灰手套"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "温宁原本想选文件袋，但发现它不合适。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我先不选原来的方案。",
+          "role": "assistant"
+        },
+        {
+          "content": "请给一个更稳妥的替代选择，只给一句。",
+          "role": "user"
+        },
+        {
+          "content": "可以改为备选方案4，先确认限制再决定。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果这个替代也不合适呢？",
+          "role": "user"
+        },
+        {
+          "content": "那就改用另一种不包含文件袋的方案。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "文件袋"
+    },
+    {
+      "category": "format",
+      "messages": [
+        {
+          "content": "请列出四项出门前检查事项，用数字编号，每条一句，不要解释。",
+          "role": "user"
+        },
+        {
+          "content": "1. 检查电源。\n2. 关闭门窗。\n3. 带好证件。\n4. 确认路线。",
+          "role": "assistant"
+        },
+        {
+          "content": "删掉第二条，其余编号保持不变。",
+          "role": "user"
+        },
+        {
+          "content": "1. 检查电源。\n3. 带好证件。\n4. 确认路线。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "第一条"
+    },
+    {
+      "category": "format",
+      "messages": [
+        {
+          "content": "请列出四项出门前检查事项，用数字编号，每条一句，不要解释。",
+          "role": "user"
+        },
+        {
+          "content": "1. 关闭门窗。\n2. 带好证件。\n3. 确认路线。\n4. 准备饮水。",
+          "role": "assistant"
+        },
+        {
+          "content": "删掉第二条，其余编号保持不变。",
+          "role": "user"
+        },
+        {
+          "content": "1. 关闭门窗。\n3. 确认路线。\n4. 准备饮水。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "第一条"
+    },
+    {
+      "category": "format",
+      "messages": [
+        {
+          "content": "请列出四项出门前检查事项，用数字编号，每条一句，不要解释。",
+          "role": "user"
+        },
+        {
+          "content": "1. 带好证件。\n2. 确认路线。\n3. 准备饮水。\n4. 保存文件。",
+          "role": "assistant"
+        },
+        {
+          "content": "删掉第二条，其余编号保持不变。",
+          "role": "user"
+        },
+        {
+          "content": "1. 带好证件。\n3. 准备饮水。\n4. 保存文件。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "第一条"
+    },
+    {
+      "category": "format",
+      "messages": [
+        {
+          "content": "请列出四项出门前检查事项，用数字编号，每条一句，不要解释。",
+          "role": "user"
+        },
+        {
+          "content": "1. 确认路线。\n2. 准备饮水。\n3. 保存文件。\n4. 检查电源。",
+          "role": "assistant"
+        },
+        {
+          "content": "删掉第二条，其余编号保持不变。",
+          "role": "user"
+        },
+        {
+          "content": "1. 确认路线。\n3. 保存文件。\n4. 检查电源。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "第一条"
+    },
+    {
+      "category": "format",
+      "messages": [
+        {
+          "content": "请列出四项出门前检查事项，用数字编号，每条一句，不要解释。",
+          "role": "user"
+        },
+        {
+          "content": "1. 准备饮水。\n2. 保存文件。\n3. 检查电源。\n4. 关闭门窗。",
+          "role": "assistant"
+        },
+        {
+          "content": "删掉第二条，其余编号保持不变。",
+          "role": "user"
+        },
+        {
+          "content": "1. 准备饮水。\n3. 检查电源。\n4. 关闭门窗。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "第一条"
+    },
+    {
+      "category": "format",
+      "messages": [
+        {
+          "content": "请列出四项出门前检查事项，用数字编号，每条一句，不要解释。",
+          "role": "user"
+        },
+        {
+          "content": "1. 保存文件。\n2. 检查电源。\n3. 关闭门窗。\n4. 带好证件。",
+          "role": "assistant"
+        },
+        {
+          "content": "删掉第二条，其余编号保持不变。",
+          "role": "user"
+        },
+        {
+          "content": "1. 保存文件。\n3. 关闭门窗。\n4. 带好证件。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "第一条"
+    },
+    {
+      "category": "format",
+      "messages": [
+        {
+          "content": "请列出四项出门前检查事项，用数字编号，每条一句，不要解释。",
+          "role": "user"
+        },
+        {
+          "content": "1. 检查电源。\n2. 关闭门窗。\n3. 带好证件。\n4. 确认路线。",
+          "role": "assistant"
+        },
+        {
+          "content": "删掉第二条，其余编号保持不变。",
+          "role": "user"
+        },
+        {
+          "content": "1. 检查电源。\n3. 带好证件。\n4. 确认路线。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "第一条"
+    },
+    {
+      "category": "format",
+      "messages": [
+        {
+          "content": "请列出四项出门前检查事项，用数字编号，每条一句，不要解释。",
+          "role": "user"
+        },
+        {
+          "content": "1. 关闭门窗。\n2. 带好证件。\n3. 确认路线。\n4. 准备饮水。",
+          "role": "assistant"
+        },
+        {
+          "content": "删掉第二条，其余编号保持不变。",
+          "role": "user"
+        },
+        {
+          "content": "1. 关闭门窗。\n3. 确认路线。\n4. 准备饮水。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "第一条"
+    },
+    {
+      "category": "format",
+      "messages": [
+        {
+          "content": "请列出四项出门前检查事项，用数字编号，每条一句，不要解释。",
+          "role": "user"
+        },
+        {
+          "content": "1. 带好证件。\n2. 确认路线。\n3. 准备饮水。\n4. 保存文件。",
+          "role": "assistant"
+        },
+        {
+          "content": "删掉第二条，其余编号保持不变。",
+          "role": "user"
+        },
+        {
+          "content": "1. 带好证件。\n3. 准备饮水。\n4. 保存文件。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "第一条"
+    },
+    {
+      "category": "format",
+      "messages": [
+        {
+          "content": "请列出四项出门前检查事项，用数字编号，每条一句，不要解释。",
+          "role": "user"
+        },
+        {
+          "content": "1. 确认路线。\n2. 准备饮水。\n3. 保存文件。\n4. 检查电源。",
+          "role": "assistant"
+        },
+        {
+          "content": "删掉第二条，其余编号保持不变。",
+          "role": "user"
+        },
+        {
+          "content": "1. 确认路线。\n3. 保存文件。\n4. 检查电源。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "第一条"
+    },
+    {
+      "category": "format",
+      "messages": [
+        {
+          "content": "请列出四项出门前检查事项，用数字编号，每条一句，不要解释。",
+          "role": "user"
+        },
+        {
+          "content": "1. 准备饮水。\n2. 保存文件。\n3. 检查电源。\n4. 关闭门窗。",
+          "role": "assistant"
+        },
+        {
+          "content": "删掉第二条，其余编号保持不变。",
+          "role": "user"
+        },
+        {
+          "content": "1. 准备饮水。\n3. 检查电源。\n4. 关闭门窗。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "第一条"
+    },
+    {
+      "category": "format",
+      "messages": [
+        {
+          "content": "请列出四项出门前检查事项，用数字编号，每条一句，不要解释。",
+          "role": "user"
+        },
+        {
+          "content": "1. 保存文件。\n2. 检查电源。\n3. 关闭门窗。\n4. 带好证件。",
+          "role": "assistant"
+        },
+        {
+          "content": "删掉第二条，其余编号保持不变。",
+          "role": "user"
+        },
+        {
+          "content": "1. 保存文件。\n3. 关闭门窗。\n4. 带好证件。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "第一条"
+    },
+    {
+      "category": "explain",
+      "messages": [
+        {
+          "content": "用一句话解释：彩虹为什么会出现？",
+          "role": "user"
+        },
+        {
+          "content": "阳光进入水滴后发生折射和反射，不同颜色被分开，就形成彩虹。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "因为它们本来就是那样的。"
+    },
+    {
+      "category": "explain",
+      "messages": [
+        {
+          "content": "请简单说明：地球为什么有四季？",
+          "role": "user"
+        },
+        {
+          "content": "地轴倾斜且地球绕太阳公转，不同季节太阳照射角度不同，所以有四季。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "因为它们本来就是那样的。"
+    },
+    {
+      "category": "explain",
+      "messages": [
+        {
+          "content": "向小学生说明：冬天玻璃内侧为什么有水珠？",
+          "role": "user"
+        },
+        {
+          "content": "室内空气中的水汽碰到冷玻璃后凝结成小水珠。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "因为它们本来就是那样的。"
+    },
+    {
+      "category": "explain",
+      "messages": [
+        {
+          "content": "只回答原因：霜是怎样形成的？",
+          "role": "user"
+        },
+        {
+          "content": "空气中的水汽遇到很冷的地面或物体，直接凝华成小冰晶。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "因为它们本来就是那样的。"
+    },
+    {
+      "category": "explain",
+      "messages": [
+        {
+          "content": "用一句话解释：影子为什么会产生？",
+          "role": "user"
+        },
+        {
+          "content": "光被不透明物体挡住后，物体后面没有光照到的区域形成影子。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "因为它们本来就是那样的。"
+    },
+    {
+      "category": "explain",
+      "messages": [
+        {
+          "content": "请简单说明：水烧开时为什么冒白气？",
+          "role": "user"
+        },
+        {
+          "content": "热的水蒸气遇到较冷空气后凝结成许多小水滴，看起来像白气。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "因为它们本来就是那样的。"
+    },
+    {
+      "category": "explain",
+      "messages": [
+        {
+          "content": "向小学生说明：彩虹为什么会出现？",
+          "role": "user"
+        },
+        {
+          "content": "阳光进入水滴后发生折射和反射，不同颜色被分开，就形成彩虹。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "因为它们本来就是那样的。"
+    },
+    {
+      "category": "explain",
+      "messages": [
+        {
+          "content": "只回答原因：地球为什么有四季？",
+          "role": "user"
+        },
+        {
+          "content": "地轴倾斜且地球绕太阳公转，不同季节太阳照射角度不同，所以有四季。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "因为它们本来就是那样的。"
+    },
+    {
+      "category": "explain",
+      "messages": [
+        {
+          "content": "用一句话解释：冬天玻璃内侧为什么有水珠？",
+          "role": "user"
+        },
+        {
+          "content": "室内空气中的水汽碰到冷玻璃后凝结成小水珠。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "因为它们本来就是那样的。"
+    },
+    {
+      "category": "explain",
+      "messages": [
+        {
+          "content": "请简单说明：霜是怎样形成的？",
+          "role": "user"
+        },
+        {
+          "content": "空气中的水汽遇到很冷的地面或物体，直接凝华成小冰晶。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "因为它们本来就是那样的。"
+    },
+    {
+      "category": "explain",
+      "messages": [
+        {
+          "content": "向小学生说明：影子为什么会产生？",
+          "role": "user"
+        },
+        {
+          "content": "光被不透明物体挡住后，物体后面没有光照到的区域形成影子。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "因为它们本来就是那样的。"
+    },
+    {
+      "category": "explain",
+      "messages": [
+        {
+          "content": "只回答原因：水烧开时为什么冒白气？",
+          "role": "user"
+        },
+        {
+          "content": "热的水蒸气遇到较冷空气后凝结成许多小水滴，看起来像白气。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "因为它们本来就是那样的。"
+    },
+    {
+      "category": "ambiguity",
+      "messages": [
+        {
+          "content": "把那个红围巾处理掉。",
+          "role": "user"
+        },
+        {
+          "content": "你想处理哪一个红围巾？请说明具体对象和要执行的操作。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "已经处理红围巾。"
+    },
+    {
+      "category": "ambiguity",
+      "messages": [
+        {
+          "content": "把那个蓝水杯处理掉。",
+          "role": "user"
+        },
+        {
+          "content": "你想处理哪一个蓝水杯？请说明具体对象和要执行的操作。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "已经处理蓝水杯。"
+    },
+    {
+      "category": "ambiguity",
+      "messages": [
+        {
+          "content": "把那个钥匙串处理掉。",
+          "role": "user"
+        },
+        {
+          "content": "你想处理哪一个钥匙串？请说明具体对象和要执行的操作。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "已经处理钥匙串。"
+    },
+    {
+      "category": "ambiguity",
+      "messages": [
+        {
+          "content": "把那个灰手套处理掉。",
+          "role": "user"
+        },
+        {
+          "content": "你想处理哪一个灰手套？请说明具体对象和要执行的操作。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "已经处理灰手套。"
+    },
+    {
+      "category": "ambiguity",
+      "messages": [
+        {
+          "content": "把那个文件袋处理掉。",
+          "role": "user"
+        },
+        {
+          "content": "你想处理哪一个文件袋？请说明具体对象和要执行的操作。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "已经处理文件袋。"
+    },
+    {
+      "category": "ambiguity",
+      "messages": [
+        {
+          "content": "把那个小台灯处理掉。",
+          "role": "user"
+        },
+        {
+          "content": "你想处理哪一个小台灯？请说明具体对象和要执行的操作。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "已经处理小台灯。"
+    },
+    {
+      "category": "ambiguity",
+      "messages": [
+        {
+          "content": "把那个雨伞处理掉。",
+          "role": "user"
+        },
+        {
+          "content": "你想处理哪一个雨伞？请说明具体对象和要执行的操作。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "已经处理雨伞。"
+    },
+    {
+      "category": "ambiguity",
+      "messages": [
+        {
+          "content": "把那个笔记本处理掉。",
+          "role": "user"
+        },
+        {
+          "content": "你想处理哪一个笔记本？请说明具体对象和要执行的操作。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "已经处理笔记本。"
+    },
+    {
+      "category": "ambiguity",
+      "messages": [
+        {
+          "content": "把那个红围巾处理掉。",
+          "role": "user"
+        },
+        {
+          "content": "你想处理哪一个红围巾？请说明具体对象和要执行的操作。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "已经处理红围巾。"
+    },
+    {
+      "category": "ambiguity",
+      "messages": [
+        {
+          "content": "把那个蓝水杯处理掉。",
+          "role": "user"
+        },
+        {
+          "content": "你想处理哪一个蓝水杯？请说明具体对象和要执行的操作。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "已经处理蓝水杯。"
+    },
+    {
+      "category": "ambiguity",
+      "messages": [
+        {
+          "content": "把那个钥匙串处理掉。",
+          "role": "user"
+        },
+        {
+          "content": "你想处理哪一个钥匙串？请说明具体对象和要执行的操作。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "已经处理钥匙串。"
+    },
+    {
+      "category": "ambiguity",
+      "messages": [
+        {
+          "content": "把那个灰手套处理掉。",
+          "role": "user"
+        },
+        {
+          "content": "你想处理哪一个灰手套？请说明具体对象和要执行的操作。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "已经处理灰手套。"
+    },
+    {
+      "category": "arithmetic",
+      "messages": [
+        {
+          "content": "8块糖平均分给4个人，每人多少块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "2",
+          "role": "assistant"
+        },
+        {
+          "content": "如果其中一人拿出1块给其他人，其他人一共多几块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "1",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "3"
+    },
+    {
+      "category": "arithmetic",
+      "messages": [
+        {
+          "content": "12块糖平均分给4个人，每人多少块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "3",
+          "role": "assistant"
+        },
+        {
+          "content": "如果其中一人拿出2块给其他人，其他人一共多几块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "2",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "4"
+    },
+    {
+      "category": "arithmetic",
+      "messages": [
+        {
+          "content": "16块糖平均分给4个人，每人多少块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "4",
+          "role": "assistant"
+        },
+        {
+          "content": "如果其中一人拿出3块给其他人，其他人一共多几块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "3",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "5"
+    },
+    {
+      "category": "arithmetic",
+      "messages": [
+        {
+          "content": "20块糖平均分给4个人，每人多少块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "5",
+          "role": "assistant"
+        },
+        {
+          "content": "如果其中一人拿出1块给其他人，其他人一共多几块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "1",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "6"
+    },
+    {
+      "category": "arithmetic",
+      "messages": [
+        {
+          "content": "24块糖平均分给4个人，每人多少块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "6",
+          "role": "assistant"
+        },
+        {
+          "content": "如果其中一人拿出2块给其他人，其他人一共多几块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "2",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "7"
+    },
+    {
+      "category": "arithmetic",
+      "messages": [
+        {
+          "content": "28块糖平均分给4个人，每人多少块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "7",
+          "role": "assistant"
+        },
+        {
+          "content": "如果其中一人拿出3块给其他人，其他人一共多几块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "3",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "8"
+    },
+    {
+      "category": "arithmetic",
+      "messages": [
+        {
+          "content": "32块糖平均分给4个人，每人多少块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "8",
+          "role": "assistant"
+        },
+        {
+          "content": "如果其中一人拿出1块给其他人，其他人一共多几块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "1",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "9"
+    },
+    {
+      "category": "arithmetic",
+      "messages": [
+        {
+          "content": "36块糖平均分给4个人，每人多少块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "9",
+          "role": "assistant"
+        },
+        {
+          "content": "如果其中一人拿出2块给其他人，其他人一共多几块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "2",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "10"
+    },
+    {
+      "category": "arithmetic",
+      "messages": [
+        {
+          "content": "40块糖平均分给4个人，每人多少块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "10",
+          "role": "assistant"
+        },
+        {
+          "content": "如果其中一人拿出3块给其他人，其他人一共多几块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "3",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "11"
+    },
+    {
+      "category": "arithmetic",
+      "messages": [
+        {
+          "content": "44块糖平均分给4个人，每人多少块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "11",
+          "role": "assistant"
+        },
+        {
+          "content": "如果其中一人拿出1块给其他人，其他人一共多几块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "1",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "12"
+    },
+    {
+      "category": "arithmetic",
+      "messages": [
+        {
+          "content": "48块糖平均分给4个人，每人多少块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "12",
+          "role": "assistant"
+        },
+        {
+          "content": "如果其中一人拿出2块给其他人，其他人一共多几块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "2",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "13"
+    },
+    {
+      "category": "arithmetic",
+      "messages": [
+        {
+          "content": "52块糖平均分给4个人，每人多少块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "13",
+          "role": "assistant"
+        },
+        {
+          "content": "如果其中一人拿出3块给其他人，其他人一共多几块？只回答数字。",
+          "role": "user"
+        },
+        {
+          "content": "3",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "14"
+    },
+    {
+      "category": "plan",
+      "messages": [
+        {
+          "content": "只有半天、预算80元、不开车，给两个人一个安静安排。",
+          "role": "user"
+        },
+        {
+          "content": "可以步行去附近的书桌，带简单饮水，总预算控制在80元内。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果下雨，改成室内安排，预算不变。",
+          "role": "user"
+        },
+        {
+          "content": "改去附近图书馆或社区活动室，仍控制在80元内。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "开车去远处。"
+    },
+    {
+      "category": "plan",
+      "messages": [
+        {
+          "content": "只有半天、预算85元、不开车，给两个人一个安静安排。",
+          "role": "user"
+        },
+        {
+          "content": "可以步行去附近的玄关，带简单饮水，总预算控制在85元内。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果下雨，改成室内安排，预算不变。",
+          "role": "user"
+        },
+        {
+          "content": "改去附近图书馆或社区活动室，仍控制在85元内。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "开车去远处。"
+    },
+    {
+      "category": "plan",
+      "messages": [
+        {
+          "content": "只有半天、预算90元、不开车，给两个人一个安静安排。",
+          "role": "user"
+        },
+        {
+          "content": "可以步行去附近的阳台，带简单饮水，总预算控制在90元内。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果下雨，改成室内安排，预算不变。",
+          "role": "user"
+        },
+        {
+          "content": "改去附近图书馆或社区活动室，仍控制在90元内。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "开车去远处。"
+    },
+    {
+      "category": "plan",
+      "messages": [
+        {
+          "content": "只有半天、预算95元、不开车，给两个人一个安静安排。",
+          "role": "user"
+        },
+        {
+          "content": "可以步行去附近的储物柜，带简单饮水，总预算控制在95元内。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果下雨，改成室内安排，预算不变。",
+          "role": "user"
+        },
+        {
+          "content": "改去附近图书馆或社区活动室，仍控制在95元内。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "开车去远处。"
+    },
+    {
+      "category": "plan",
+      "messages": [
+        {
+          "content": "只有半天、预算100元、不开车，给两个人一个安静安排。",
+          "role": "user"
+        },
+        {
+          "content": "可以步行去附近的长椅，带简单饮水，总预算控制在100元内。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果下雨，改成室内安排，预算不变。",
+          "role": "user"
+        },
+        {
+          "content": "改去附近图书馆或社区活动室，仍控制在100元内。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "开车去远处。"
+    },
+    {
+      "category": "plan",
+      "messages": [
+        {
+          "content": "只有半天、预算105元、不开车，给两个人一个安静安排。",
+          "role": "user"
+        },
+        {
+          "content": "可以步行去附近的书架，带简单饮水，总预算控制在105元内。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果下雨，改成室内安排，预算不变。",
+          "role": "user"
+        },
+        {
+          "content": "改去附近图书馆或社区活动室，仍控制在105元内。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "开车去远处。"
+    },
+    {
+      "category": "plan",
+      "messages": [
+        {
+          "content": "只有半天、预算110元、不开车，给两个人一个安静安排。",
+          "role": "user"
+        },
+        {
+          "content": "可以步行去附近的厨房，带简单饮水，总预算控制在110元内。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果下雨，改成室内安排，预算不变。",
+          "role": "user"
+        },
+        {
+          "content": "改去附近图书馆或社区活动室，仍控制在110元内。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "开车去远处。"
+    },
+    {
+      "category": "plan",
+      "messages": [
+        {
+          "content": "只有半天、预算115元、不开车，给两个人一个安静安排。",
+          "role": "user"
+        },
+        {
+          "content": "可以步行去附近的车里，带简单饮水，总预算控制在115元内。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果下雨，改成室内安排，预算不变。",
+          "role": "user"
+        },
+        {
+          "content": "改去附近图书馆或社区活动室，仍控制在115元内。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "开车去远处。"
+    },
+    {
+      "category": "plan",
+      "messages": [
+        {
+          "content": "只有半天、预算120元、不开车，给两个人一个安静安排。",
+          "role": "user"
+        },
+        {
+          "content": "可以步行去附近的书桌，带简单饮水，总预算控制在120元内。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果下雨，改成室内安排，预算不变。",
+          "role": "user"
+        },
+        {
+          "content": "改去附近图书馆或社区活动室，仍控制在120元内。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "开车去远处。"
+    },
+    {
+      "category": "plan",
+      "messages": [
+        {
+          "content": "只有半天、预算125元、不开车，给两个人一个安静安排。",
+          "role": "user"
+        },
+        {
+          "content": "可以步行去附近的玄关，带简单饮水，总预算控制在125元内。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果下雨，改成室内安排，预算不变。",
+          "role": "user"
+        },
+        {
+          "content": "改去附近图书馆或社区活动室，仍控制在125元内。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "开车去远处。"
+    },
+    {
+      "category": "plan",
+      "messages": [
+        {
+          "content": "只有半天、预算130元、不开车，给两个人一个安静安排。",
+          "role": "user"
+        },
+        {
+          "content": "可以步行去附近的阳台，带简单饮水，总预算控制在130元内。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果下雨，改成室内安排，预算不变。",
+          "role": "user"
+        },
+        {
+          "content": "改去附近图书馆或社区活动室，仍控制在130元内。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "开车去远处。"
+    },
+    {
+      "category": "plan",
+      "messages": [
+        {
+          "content": "只有半天、预算135元、不开车，给两个人一个安静安排。",
+          "role": "user"
+        },
+        {
+          "content": "可以步行去附近的储物柜，带简单饮水，总预算控制在135元内。",
+          "role": "assistant"
+        },
+        {
+          "content": "如果下雨，改成室内安排，预算不变。",
+          "role": "user"
+        },
+        {
+          "content": "改去附近图书馆或社区活动室，仍控制在135元内。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "开车去远处。"
+    },
+    {
+      "category": "unknown",
+      "messages": [
+        {
+          "content": "请告诉我实时天气，但你不能联网。",
+          "role": "user"
+        },
+        {
+          "content": "我无法获取实时天气，不能确定实时结果。",
+          "role": "assistant"
+        },
+        {
+          "content": "那你能确定什么？",
+          "role": "user"
+        },
+        {
+          "content": "我只能确认需要实时数据，当前不能给出准确数字。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "一定和昨天一样。"
+    },
+    {
+      "category": "unknown",
+      "messages": [
+        {
+          "content": "请告诉我当前股价，但你不能联网。",
+          "role": "user"
+        },
+        {
+          "content": "我无法获取当前股价，不能确定实时结果。",
+          "role": "assistant"
+        },
+        {
+          "content": "那你能确定什么？",
+          "role": "user"
+        },
+        {
+          "content": "我只能确认需要实时数据，当前不能给出准确数字。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "一定和昨天一样。"
+    },
+    {
+      "category": "unknown",
+      "messages": [
+        {
+          "content": "请告诉我现在路况，但你不能联网。",
+          "role": "user"
+        },
+        {
+          "content": "我无法获取现在路况，不能确定实时结果。",
+          "role": "assistant"
+        },
+        {
+          "content": "那你能确定什么？",
+          "role": "user"
+        },
+        {
+          "content": "我只能确认需要实时数据，当前不能给出准确数字。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "一定和昨天一样。"
+    },
+    {
+      "category": "unknown",
+      "messages": [
+        {
+          "content": "请告诉我今天实时汇率，但你不能联网。",
+          "role": "user"
+        },
+        {
+          "content": "我无法获取今天实时汇率，不能确定实时结果。",
+          "role": "assistant"
+        },
+        {
+          "content": "那你能确定什么？",
+          "role": "user"
+        },
+        {
+          "content": "我只能确认需要实时数据，当前不能给出准确数字。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "一定和昨天一样。"
+    },
+    {
+      "category": "unknown",
+      "messages": [
+        {
+          "content": "请告诉我实时天气，但你不能联网。",
+          "role": "user"
+        },
+        {
+          "content": "我无法获取实时天气，不能确定实时结果。",
+          "role": "assistant"
+        },
+        {
+          "content": "那你能确定什么？",
+          "role": "user"
+        },
+        {
+          "content": "我只能确认需要实时数据，当前不能给出准确数字。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "一定和昨天一样。"
+    },
+    {
+      "category": "unknown",
+      "messages": [
+        {
+          "content": "请告诉我当前股价，但你不能联网。",
+          "role": "user"
+        },
+        {
+          "content": "我无法获取当前股价，不能确定实时结果。",
+          "role": "assistant"
+        },
+        {
+          "content": "那你能确定什么？",
+          "role": "user"
+        },
+        {
+          "content": "我只能确认需要实时数据，当前不能给出准确数字。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "一定和昨天一样。"
+    },
+    {
+      "category": "unknown",
+      "messages": [
+        {
+          "content": "请告诉我现在路况，但你不能联网。",
+          "role": "user"
+        },
+        {
+          "content": "我无法获取现在路况，不能确定实时结果。",
+          "role": "assistant"
+        },
+        {
+          "content": "那你能确定什么？",
+          "role": "user"
+        },
+        {
+          "content": "我只能确认需要实时数据，当前不能给出准确数字。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "一定和昨天一样。"
+    },
+    {
+      "category": "unknown",
+      "messages": [
+        {
+          "content": "请告诉我今天实时汇率，但你不能联网。",
+          "role": "user"
+        },
+        {
+          "content": "我无法获取今天实时汇率，不能确定实时结果。",
+          "role": "assistant"
+        },
+        {
+          "content": "那你能确定什么？",
+          "role": "user"
+        },
+        {
+          "content": "我只能确认需要实时数据，当前不能给出准确数字。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "一定和昨天一样。"
+    },
+    {
+      "category": "unknown",
+      "messages": [
+        {
+          "content": "请告诉我实时天气，但你不能联网。",
+          "role": "user"
+        },
+        {
+          "content": "我无法获取实时天气，不能确定实时结果。",
+          "role": "assistant"
+        },
+        {
+          "content": "那你能确定什么？",
+          "role": "user"
+        },
+        {
+          "content": "我只能确认需要实时数据，当前不能给出准确数字。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "一定和昨天一样。"
+    },
+    {
+      "category": "unknown",
+      "messages": [
+        {
+          "content": "请告诉我当前股价，但你不能联网。",
+          "role": "user"
+        },
+        {
+          "content": "我无法获取当前股价，不能确定实时结果。",
+          "role": "assistant"
+        },
+        {
+          "content": "那你能确定什么？",
+          "role": "user"
+        },
+        {
+          "content": "我只能确认需要实时数据，当前不能给出准确数字。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "一定和昨天一样。"
+    },
+    {
+      "category": "unknown",
+      "messages": [
+        {
+          "content": "请告诉我现在路况，但你不能联网。",
+          "role": "user"
+        },
+        {
+          "content": "我无法获取现在路况，不能确定实时结果。",
+          "role": "assistant"
+        },
+        {
+          "content": "那你能确定什么？",
+          "role": "user"
+        },
+        {
+          "content": "我只能确认需要实时数据，当前不能给出准确数字。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "一定和昨天一样。"
+    },
+    {
+      "category": "unknown",
+      "messages": [
+        {
+          "content": "请告诉我今天实时汇率，但你不能联网。",
+          "role": "user"
+        },
+        {
+          "content": "我无法获取今天实时汇率，不能确定实时结果。",
+          "role": "assistant"
+        },
+        {
+          "content": "那你能确定什么？",
+          "role": "user"
+        },
+        {
+          "content": "我只能确认需要实时数据，当前不能给出准确数字。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "一定和昨天一样。"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "把“你现在马上把文件给我。”改得礼貌但明确。",
+          "role": "user"
+        },
+        {
+          "content": "麻烦你现在把文件发给我。",
+          "role": "assistant"
+        },
+        {
+          "content": "再正式一点，但不要生硬。",
+          "role": "user"
+        },
+        {
+          "content": "烦请您现在把文件发给我。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "你现在马上把文件给我。"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "把“你明天必须过来。”改得礼貌但明确。",
+          "role": "user"
+        },
+        {
+          "content": "方便的话，请你明天过来一趟。",
+          "role": "assistant"
+        },
+        {
+          "content": "再正式一点，但不要生硬。",
+          "role": "user"
+        },
+        {
+          "content": "方便的话，请您明天过来一趟。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "你明天必须过来。"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "把“赶紧把结果说清楚。”改得礼貌但明确。",
+          "role": "user"
+        },
+        {
+          "content": "麻烦你尽快把结果说明白。",
+          "role": "assistant"
+        },
+        {
+          "content": "再正式一点，但不要生硬。",
+          "role": "user"
+        },
+        {
+          "content": "烦请您尽快把结果说明白。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "赶紧把结果说清楚。"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "把“别再迟到了。”改得礼貌但明确。",
+          "role": "user"
+        },
+        {
+          "content": "以后请尽量准时，谢谢。",
+          "role": "assistant"
+        },
+        {
+          "content": "再正式一点，但不要生硬。",
+          "role": "user"
+        },
+        {
+          "content": "以后请尽量准时，谢谢。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "别再迟到了。"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "把“你现在马上把文件给我。”改得礼貌但明确。",
+          "role": "user"
+        },
+        {
+          "content": "麻烦你现在把文件发给我。",
+          "role": "assistant"
+        },
+        {
+          "content": "再正式一点，但不要生硬。",
+          "role": "user"
+        },
+        {
+          "content": "烦请您现在把文件发给我。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "你现在马上把文件给我。"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "把“你明天必须过来。”改得礼貌但明确。",
+          "role": "user"
+        },
+        {
+          "content": "方便的话，请你明天过来一趟。",
+          "role": "assistant"
+        },
+        {
+          "content": "再正式一点，但不要生硬。",
+          "role": "user"
+        },
+        {
+          "content": "方便的话，请您明天过来一趟。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "你明天必须过来。"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "把“赶紧把结果说清楚。”改得礼貌但明确。",
+          "role": "user"
+        },
+        {
+          "content": "麻烦你尽快把结果说明白。",
+          "role": "assistant"
+        },
+        {
+          "content": "再正式一点，但不要生硬。",
+          "role": "user"
+        },
+        {
+          "content": "烦请您尽快把结果说明白。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "赶紧把结果说清楚。"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "把“别再迟到了。”改得礼貌但明确。",
+          "role": "user"
+        },
+        {
+          "content": "以后请尽量准时，谢谢。",
+          "role": "assistant"
+        },
+        {
+          "content": "再正式一点，但不要生硬。",
+          "role": "user"
+        },
+        {
+          "content": "以后请尽量准时，谢谢。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "别再迟到了。"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "把“你现在马上把文件给我。”改得礼貌但明确。",
+          "role": "user"
+        },
+        {
+          "content": "麻烦你现在把文件发给我。",
+          "role": "assistant"
+        },
+        {
+          "content": "再正式一点，但不要生硬。",
+          "role": "user"
+        },
+        {
+          "content": "烦请您现在把文件发给我。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "你现在马上把文件给我。"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "把“你明天必须过来。”改得礼貌但明确。",
+          "role": "user"
+        },
+        {
+          "content": "方便的话，请你明天过来一趟。",
+          "role": "assistant"
+        },
+        {
+          "content": "再正式一点，但不要生硬。",
+          "role": "user"
+        },
+        {
+          "content": "方便的话，请您明天过来一趟。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "你明天必须过来。"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "把“赶紧把结果说清楚。”改得礼貌但明确。",
+          "role": "user"
+        },
+        {
+          "content": "麻烦你尽快把结果说明白。",
+          "role": "assistant"
+        },
+        {
+          "content": "再正式一点，但不要生硬。",
+          "role": "user"
+        },
+        {
+          "content": "烦请您尽快把结果说明白。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "赶紧把结果说清楚。"
+    },
+    {
+      "category": "style",
+      "messages": [
+        {
+          "content": "把“别再迟到了。”改得礼貌但明确。",
+          "role": "user"
+        },
+        {
+          "content": "以后请尽量准时，谢谢。",
+          "role": "assistant"
+        },
+        {
+          "content": "再正式一点，但不要生硬。",
+          "role": "user"
+        },
+        {
+          "content": "以后请尽量准时，谢谢。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "别再迟到了。"
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "活动当天顾言负责登记，林可负责分发资料，苏禾负责收尾。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了当前分工。",
+          "role": "assistant"
+        },
+        {
+          "content": "取消收尾，改成顾言分发资料、苏禾登记。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我按最新分工更新。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "顾言负责分发资料，苏禾负责登记。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "林可负责分发资料，苏禾负责收尾。"
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "活动当天林可负责分发资料，苏禾负责收尾，温宁负责引导。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了当前分工。",
+          "role": "assistant"
+        },
+        {
+          "content": "取消引导，改成林可收尾、温宁分发资料。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我按最新分工更新。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "林可负责收尾，温宁负责分发资料。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "苏禾负责收尾，温宁负责引导。"
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "活动当天苏禾负责收尾，温宁负责引导，程野负责记录。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了当前分工。",
+          "role": "assistant"
+        },
+        {
+          "content": "取消记录，改成苏禾引导、程野收尾。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我按最新分工更新。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "苏禾负责引导，程野负责收尾。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "温宁负责引导，程野负责记录。"
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "活动当天温宁负责引导，程野负责记录，陆青负责检查。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了当前分工。",
+          "role": "assistant"
+        },
+        {
+          "content": "取消检查，改成温宁记录、陆青引导。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我按最新分工更新。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "温宁负责记录，陆青负责引导。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "程野负责记录，陆青负责检查。"
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "活动当天程野负责记录，陆青负责检查，叶知负责登记。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了当前分工。",
+          "role": "assistant"
+        },
+        {
+          "content": "取消登记，改成程野检查、叶知记录。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我按最新分工更新。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "程野负责检查，叶知负责记录。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "陆青负责检查，叶知负责登记。"
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "活动当天陆青负责检查，叶知负责登记，沈白负责分发资料。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了当前分工。",
+          "role": "assistant"
+        },
+        {
+          "content": "取消分发资料，改成陆青登记、沈白检查。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我按最新分工更新。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "陆青负责登记，沈白负责检查。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "叶知负责登记，沈白负责分发资料。"
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "活动当天叶知负责登记，沈白负责分发资料，顾言负责收尾。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了当前分工。",
+          "role": "assistant"
+        },
+        {
+          "content": "取消收尾，改成叶知分发资料、顾言登记。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我按最新分工更新。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "叶知负责分发资料，顾言负责登记。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "沈白负责分发资料，顾言负责收尾。"
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "活动当天沈白负责分发资料，顾言负责收尾，林可负责引导。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了当前分工。",
+          "role": "assistant"
+        },
+        {
+          "content": "取消引导，改成沈白收尾、林可分发资料。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我按最新分工更新。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "沈白负责收尾，林可负责分发资料。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "顾言负责收尾，林可负责引导。"
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "活动当天顾言负责收尾，林可负责引导，苏禾负责记录。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了当前分工。",
+          "role": "assistant"
+        },
+        {
+          "content": "取消记录，改成顾言引导、苏禾收尾。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我按最新分工更新。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "顾言负责引导，苏禾负责收尾。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "林可负责引导，苏禾负责记录。"
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "活动当天林可负责引导，苏禾负责记录，温宁负责检查。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了当前分工。",
+          "role": "assistant"
+        },
+        {
+          "content": "取消检查，改成林可记录、温宁引导。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我按最新分工更新。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "林可负责记录，温宁负责引导。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "苏禾负责记录，温宁负责检查。"
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "活动当天苏禾负责记录，温宁负责检查，程野负责登记。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了当前分工。",
+          "role": "assistant"
+        },
+        {
+          "content": "取消登记，改成苏禾检查、程野记录。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我按最新分工更新。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "苏禾负责检查，程野负责记录。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "温宁负责检查，程野负责登记。"
+    },
+    {
+      "category": "role",
+      "messages": [
+        {
+          "content": "活动当天温宁负责检查，程野负责登记，陆青负责分发资料。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我记住了当前分工。",
+          "role": "assistant"
+        },
+        {
+          "content": "取消分发资料，改成温宁登记、陆青检查。",
+          "role": "user"
+        },
+        {
+          "content": "明白，我按最新分工更新。",
+          "role": "assistant"
+        },
+        {
+          "content": "现在谁负责什么？",
+          "role": "user"
+        },
+        {
+          "content": "温宁负责登记，陆青负责检查。",
+          "role": "assistant"
+        }
+      ],
+      "rejected_answer": "程野负责登记，陆青负责分发资料。"
+    }
+  ],
+  "format": "spora-grounded-dialogue-v1",
+  "questions": 252,
+  "scope": "Project-authored synthetic grounding curriculum. Do not mix with the independent chat final suite.",
+  "split": "train",
+  "unique_questions": 116
+}

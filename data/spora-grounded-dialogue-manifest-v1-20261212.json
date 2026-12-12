@@ -1,0 +1,10 @@
+{
+  "dev_examples": 120,
+  "dev_questions": 92,
+  "dev_sha256": "2b80e0b0a43230a7c16d14cbc9e2d1d51f84aa723d102e2be8223b4f5ad18eeb",
+  "exact_question_overlap": 0,
+  "format": "spora-grounded-dialogue-manifest-v1",
+  "train_examples": 120,
+  "train_questions": 116,
+  "train_sha256": "2c9a42dc2c8d6d8062e162e70a6a54ba52733065b6b7849381188e02feb4d6d5"
+}
