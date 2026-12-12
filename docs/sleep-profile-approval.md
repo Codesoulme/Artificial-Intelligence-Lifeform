@@ -110,6 +110,16 @@ D9B3510D0D0FC6C18293494FDC81866109A5EB10B143CFFF8FB1F05334733BC4
 
 缺少任意一轮、重复 ID 或类型不正确都会拒绝生成。
 
+可先生成辅助标记报告：
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.spora_review_assistant `
+  <output>/manual-review-queue.jsonl `
+  <output>/review-assistant.json
+```
+
+辅助器只标记空回答、明显重复、机器检查失败、缺少 required、命中 forbidden 和超长回答。`needs_closer_review=false` 仍不是人工批准。
+
 ### 5. 最终比较
 
 把通过的语言门槛 JSON 交给 `--language-gate`。只有候选回读、结构差分和语言门槛全部通过，`publish_ready` 才能为真。
