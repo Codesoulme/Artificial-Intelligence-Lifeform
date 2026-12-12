@@ -51,16 +51,17 @@ def encode_pair(tokenizer, messages):
     return prompt_ids, target_ids
 
 
-def behavior_rows(path, tokenizer):
-    payload = json.loads(path.read_text(encoding='utf-8'))
+def behavior_rows(paths, tokenizer):
     rows = []
-    for example in payload['examples']:
-        prompt, target = encode_pair(tokenizer, example['messages'])
-        rows.append({
-            'category': example['category'],
-            'prompt': prompt,
-            'target': target,
-        })
+    for path in paths:
+        payload = json.loads(path.read_text(encoding='utf-8'))
+        for example in payload['examples']:
+            prompt, target = encode_pair(tokenizer, example['messages'])
+            rows.append({
+                'category': example['category'],
+                'prompt': prompt,
+                'target': target,
+            })
     if not rows:
         raise ValueError('Behavior training set is empty')
     return rows
@@ -108,7 +109,7 @@ def main(args):
     args.output.mkdir(parents=True, exist_ok=False)
     sources = {
         path: digest(path) for path in (
-            args.checkpoint, args.behavior_data, args.replay_data,
+            args.checkpoint, args.behavior_data, *args.extra_behavior_data, args.replay_data,
             MODEL / 'config.json', MODEL / 'model.safetensors',
             MODEL / 'tokenizer.json', MODEL / 'tokenizer_config.json',
             Path(__file__),
@@ -117,7 +118,15 @@ def main(args):
     torch.manual_seed(SEED)
     torch.set_num_threads(2)
     tokenizer = AutoTokenizer.from_pretrained(MODEL, local_files_only=True, trust_remote_code=False)
-    behavior = behavior_rows(args.behavior_data, tokenizer)
+    behavior = behavior_rows(
+        [args.behavior_data, *args.extra_behavior_data],
+        tokenizer,
+    )
+    if args.categories:
+        allowed = set(args.categories)
+        behavior = [row for row in behavior if row['category'] in allowed]
+        if not behavior:
+            raise ValueError('No behavior rows remain after category filtering')
     replay = replay_rows(args.replay_data, tokenizer, args.replay_rows)
     base = load_full_streamed(stage_output_projection=True)
     runtime = load_integrated_runtime(args.checkpoint, base, MODEL, disposable_base=True)
@@ -234,6 +243,10 @@ if __name__ == '__main__':
     parser.add_argument('behavior_data', type=Path)
     parser.add_argument('replay_data', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--extra-behavior-data', type=Path, action='append', default=[])
+    parser.add_argument('--categories', nargs='+', choices=(
+        'identity', 'time', 'list', 'format', 'conversation', 'adverse_plan',
+    ))
     parser.add_argument('--steps', type=int, default=256)
     parser.add_argument('--learning-rate', type=float, default=1e-5)
     parser.add_argument('--retention-weight', type=float, default=.25)

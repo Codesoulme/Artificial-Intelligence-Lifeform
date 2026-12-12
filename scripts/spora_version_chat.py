@@ -194,7 +194,8 @@ class VersionChat:
     def __init__(self, store, model, tokenizer, reader, propose, settings, *, ordinary_tokens, composer=None,
                  typed_lookup=False, awake=None, spoken=None, rating_choices=None,
                  typed_revision_state=False, revision_state=None,
-                 behavior_blocks=None, behavior_delta=None, behavior_router=None):
+                 behavior_blocks=None, behavior_delta=None, behavior_overrides=None,
+                 behavior_router=None):
         self.store, self.model, self.tokenizer, self.reader = store, model, tokenizer, reader
         self.propose, self.settings, self.ordinary_tokens = propose, settings, ordinary_tokens
         self.composer = composer
@@ -206,6 +207,7 @@ class VersionChat:
         self.external_revision_state = revision_state
         self.behavior_blocks = behavior_blocks or {}
         self.behavior_delta = behavior_delta
+        self.behavior_overrides = behavior_overrides or {}
         self.behavior_router = behavior_router
         self.behavior_embedding = model.get_input_embeddings().weight.detach()
         embedding = model.get_input_embeddings().weight.detach()
@@ -432,8 +434,9 @@ class VersionChat:
                 )
                 history = behavior_generation_history(behavior, self.history)
                 generation_options = behavior_generation_options(behavior)
-                if behavior is not None and self.behavior_delta:
-                    with using_behavior_residual(self.behavior_blocks, self.behavior_delta):
+                active_delta = self.behavior_overrides.get(behavior, self.behavior_delta)
+                if behavior is not None and active_delta:
+                    with using_behavior_residual(self.behavior_blocks, active_delta):
                         output = generate(self.model, self.tokenizer, question, history=history,
                                           max_new_tokens=self.ordinary_tokens, **generation_options)
                 else:
@@ -715,20 +718,28 @@ def run_chat(args, model, reader_path, normalizer_path, writer_path, binding, in
             revision = RevisionState()
         behavior_blocks = {}
         behavior_delta = None
+        behavior_overrides = {}
         behavior_router = BehaviorRouter.load(args.behavior_router) if args.behavior_router is not None else None
-        if args.behavior_residual is not None:
+        if args.behavior_residual is not None or args.behavior_list_residual is not None:
             for index in (22, 24, 27):
                 container = model.model.layers[index]
                 block = container.layer if container.__class__.__name__ == '_MemoryDecoderLayer' else container
                 if not isinstance(block, SPORAResidualBlock):
                     raise ValueError(f'第 {index} 层不是普通行为残差块。')
                 behavior_blocks[index] = block
+        if args.behavior_residual is not None:
             behavior_delta = load_residual_delta(args.behavior_residual, behavior_blocks)
+        if args.behavior_list_residual is not None:
+            behavior_overrides['numbered_list'] = load_residual_delta(
+                args.behavior_list_residual,
+                behavior_blocks,
+            )
         chat = VersionChat(store, model, tokenizer, reader.eval().to(model.device), propose, settings,
                            ordinary_tokens=args.reply_tokens, composer=composer, typed_lookup=args.recurrent is not None,
                            awake=awake, spoken=spoken, rating_choices=rating,
                            typed_revision_state=args.typed_revision_state, revision_state=revision,
                            behavior_blocks=behavior_blocks, behavior_delta=behavior_delta,
+                           behavior_overrides=behavior_overrides,
                            behavior_router=behavior_router)
         drafts = None
         if args.role_drafts is not None:
@@ -803,6 +814,8 @@ if __name__ == '__main__':
                      help='Read role and holder values from the low-rank tensor first')
     cli.add_argument('--behavior-residual', type=Path,
                      help='Conditional residual delta for identity, time and numbered-list intents')
+    cli.add_argument('--behavior-list-residual', type=Path,
+                     help='Override the residual for numbered-list intent')
     cli.add_argument('--behavior-router', type=Path,
                      help='Frozen-embedding behavior intent router')
     cli.add_argument('--reply-tokens', type=int, default=72)

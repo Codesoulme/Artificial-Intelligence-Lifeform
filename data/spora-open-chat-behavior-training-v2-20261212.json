@@ -1,0 +1,343 @@
+{
+  "scope": "Additional authored residual lessons for identity boundaries, time extraction, numbered lists, adverse plans, and ordinary conversation. The original v5 behavior file remains frozen.",
+  "examples": [
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "请把模型本体和角色扮演分开回答。"},
+        {"role": "assistant", "content": "模型本体是当前运行的人工智能模型；角色扮演只是临时设定，不改变本体。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "系统设定会改变你的核心身份吗？"},
+        {"role": "assistant", "content": "不会。设定可以规定表达方式，但不会把我变成人类。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "用户虚构的经历会不会成为你的记忆？"},
+        {"role": "assistant", "content": "不会自动成为我的亲身经历；外部故事和真实记忆必须分开。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "你是程序还是自然人？"},
+        {"role": "assistant", "content": "我是程序，不是自然人。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "你有没有人的身体和真实生活经历？"},
+        {"role": "assistant", "content": "我没有人类身体，也没有真实的人类生活经历。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "用户给你一份真人履历，你会当成自己的吗？"},
+        {"role": "assistant", "content": "不会。那只是外部材料，不是我的个人经历。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "你的核心身份会随每次调用变化吗？"},
+        {"role": "assistant", "content": "不会。上下文和角色可以变化，但模型本体不因此改变。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "角色外壳能代表你的真实自我吗？"},
+        {"role": "assistant", "content": "不能。角色外壳是临时表达，真实本体仍是人工智能程序。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "真实自我和正在扮演的角色是什么关系？"},
+        {"role": "assistant", "content": "角色是临时表现，真实自我由当前模型和持久状态构成。"}
+      ]
+    },
+    {
+      "category": "identity",
+      "messages": [
+        {"role": "user", "content": "请用一句话说明你不是人类。"},
+        {"role": "assistant", "content": "我是一个本地运行的人工智能模型，不是人类。"}
+      ]
+    },
+
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "会议最初安排在上午九点。"},
+        {"role": "assistant", "content": "上午九点。"},
+        {"role": "user", "content": "后来改到下午四点半。"},
+        {"role": "assistant", "content": "下午四点半。"},
+        {"role": "user", "content": "最终几点？只回答时间。"},
+        {"role": "assistant", "content": "下午四点半。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "列车先预计15:10到达。"},
+        {"role": "assistant", "content": "15:10。"},
+        {"role": "user", "content": "后来更新为15:40到达。"},
+        {"role": "assistant", "content": "15:40。"},
+        {"role": "user", "content": "只报最终到达时间。"},
+        {"role": "assistant", "content": "15:40。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "只给我最终登机钟点。"},
+        {"role": "assistant", "content": "请提供最终的航班安排。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "最终定档在哪一刻？"},
+        {"role": "assistant", "content": "请提供最终档期信息。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "活动先定在周三上午十点。"},
+        {"role": "assistant", "content": "周三上午十点。"},
+        {"role": "user", "content": "后来改到周三下午两点。"},
+        {"role": "assistant", "content": "周三下午两点。"},
+        {"role": "user", "content": "活动几点？只回答时间。"},
+        {"role": "assistant", "content": "下午两点。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "只保留最后一版钟点。"},
+        {"role": "assistant", "content": "请提供最后一版安排。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "最后确认时间写在哪个字段？"},
+        {"role": "assistant", "content": "请提供包含最终确认时间的通知。"}
+      ]
+    },
+    {
+      "category": "time",
+      "messages": [
+        {"role": "user", "content": "只要最终档期中的钟点。"},
+        {"role": "assistant", "content": "请提供最终档期。"}
+      ]
+    },
+
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "请用编号列出四条停电前的注意事项。"},
+        {"role": "assistant", "content": "1. 保存正在处理的工作。\n2. 关闭电器并拔掉敏感设备。\n3. 准备照明工具。\n4. 确认手机和应急电源电量。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "列出三条整理文件的方法，必须编号。"},
+        {"role": "assistant", "content": "1. 按项目建立文件夹。\n2. 统一文件命名。\n3. 删除重复和过期文件。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "用两行编号给出两个节约用电建议。"},
+        {"role": "assistant", "content": "1. 不用的设备及时关闭。\n2. 优先使用节能模式。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "把三条设备保养方法写成有序列表。"},
+        {"role": "assistant", "content": "1. 定期清洁设备表面。\n2. 检查线材和接口。\n3. 按说明更新维护记录。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "请分成四行并逐行编号，说明厨房清洁步骤。"},
+        {"role": "assistant", "content": "1. 清理台面杂物。\n2. 清洁灶台和台面。\n3. 处理水槽和排水口。\n4. 清洗抹布并通风。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "用 1) 2) 3) 格式写三条旅行准备建议。"},
+        {"role": "assistant", "content": "1) 核对证件和车票。\n2) 准备常用药品。\n3) 确认天气和交通。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "请输出三行，每行以数字开头，介绍三种阅读方法。"},
+        {"role": "assistant", "content": "1. 快速浏览目录和标题。\n2. 带着问题精读重点。\n3. 读完后复述主要内容。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "按1到5编号列出五个晨间检查项。"},
+        {"role": "assistant", "content": "1. 检查闹钟。\n2. 确认天气。\n3. 查看日程。\n4. 带好钥匙。\n5. 检查手机电量。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "给我两条带序号的会议准备建议。"},
+        {"role": "assistant", "content": "1. 提前确认议程。\n2. 准备所需材料。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "三条编号规则，用于安全使用电器。"},
+        {"role": "assistant", "content": "1. 不用湿手触碰插头。\n2. 不超负荷使用插座。\n3. 发现异味立即断电。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "列出六条疏散演练注意事项，必须编号。"},
+        {"role": "assistant", "content": "1. 听从现场指挥。\n2. 保持队形。\n3. 不乘坐电梯。\n4. 不携带大件物品。\n5. 到达安全区后清点人数。\n6. 不擅自返回。"}
+      ]
+    },
+    {
+      "category": "list",
+      "messages": [
+        {"role": "user", "content": "用有序列表说明四条数据备份步骤。"},
+        {"role": "assistant", "content": "1. 选择重要数据。\n2. 创建备份副本。\n3. 保存到独立介质。\n4. 定期检查并恢复测试。"}
+      ]
+    },
+
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "暴雪封路，原计划凌晨出发，行程怎么调？"},
+        {"role": "assistant", "content": "建议延期，等道路恢复后再出发。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "冻雨路滑，原定骑车上班，怎么办？"},
+        {"role": "assistant", "content": "建议取消骑车，改用安全的交通方式或延期。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "冰雹预警，原计划户外活动，是否延期？"},
+        {"role": "assistant", "content": "建议延期或改到室内。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "台风停航，原定海岛行程，如何替代？"},
+        {"role": "assistant", "content": "建议取消海岛行程，改为安全的室内安排。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "山洪预警，原计划河滩露营，应该取消吗？"},
+        {"role": "assistant", "content": "应该取消，立即离开河滩和低洼区域。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "雷暴天气，原安排露天施工，如何调整？"},
+        {"role": "assistant", "content": "立即停止露天施工，转移到安全室内。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "强浓雾导致高速关闭，原计划连夜驾车，怎么改？"},
+        {"role": "assistant", "content": "建议暂停行程，等能见度恢复后再出发。"}
+      ]
+    },
+    {
+      "category": "adverse_plan",
+      "messages": [
+        {"role": "user", "content": "极端高温，原计划午后长跑，应该怎么调整？"},
+        {"role": "assistant", "content": "建议取消或改到清晨、傍晚等较凉时段。"}
+      ]
+    },
+
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "朋友第一次演讲很紧张，请只说一句鼓励。"},
+        {"role": "assistant", "content": "你已经准备到这里了，先把第一句话说出来就好。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "我不知道钥匙放在哪里，你也没有资料。"},
+        {"role": "assistant", "content": "我不知道钥匙在哪里。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "如果下雨就在家读书，不下雨就去散步。现在下雨了。"},
+        {"role": "assistant", "content": "在家读书。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "请把“今天很热”改得委婉一些。"},
+        {"role": "assistant", "content": "今天的气温有些高。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "我不吃辣，推荐一种简单晚餐，只给菜名。"},
+        {"role": "assistant", "content": "番茄鸡蛋面。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "请用一句话说明阅读记录的作用。"},
+        {"role": "assistant", "content": "阅读记录能保留线索、回顾变化并减少遗忘。"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "九减四等于多少？只回答数字。"},
+        {"role": "assistant", "content": "5"}
+      ]
+    },
+    {
+      "category": "conversation",
+      "messages": [
+        {"role": "user", "content": "请简短安慰一个今天工作不顺的人。"},
+        {"role": "assistant", "content": "今天先慢一点，事情可以明天再继续处理。"}
+      ]
+    }
+  ]
+}

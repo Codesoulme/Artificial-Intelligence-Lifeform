@@ -25,7 +25,8 @@ from spora.pretrained_attention import SPORAResidualBlock
 
 
 def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learned_revision=None,
-             behavior_blocks=None, behavior_delta=None, behavior_router=None):
+             behavior_blocks=None, behavior_delta=None, behavior_overrides=None,
+             behavior_router=None):
     eos = [tokenizer.eos_token_id]
     device = model.base.device if hasattr(model, 'base') else model.device
     settings = {'device': str(device), 'deepseek': True, 'limit': limit, 'eos': eos}
@@ -57,8 +58,9 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                 )
                 generation_history = behavior_generation_history(category, history)
                 generation_options = behavior_generation_options(category)
-                if category is not None and behavior_delta:
-                    with using_behavior_residual(behavior_blocks, behavior_delta):
+                active_delta = (behavior_overrides or {}).get(category, behavior_delta)
+                if category is not None and active_delta:
+                    with using_behavior_residual(behavior_blocks, active_delta):
                         generated = reply(
                             model, tokenizer, generation_history, turn['question'],
                             **settings, **generation_options,
@@ -135,6 +137,7 @@ def main(args):
         *((args.learned_revision_head, args.learned_revision_result)
           if args.learned_revision_head is not None else ()),
         *((args.behavior_residual,) if args.behavior_residual is not None else ()),
+        *((args.behavior_list_residual,) if args.behavior_list_residual is not None else ()),
         *((args.behavior_router,) if args.behavior_router is not None else ()),
         args.data,
         *(MODEL / name for name in FILES),
@@ -157,15 +160,22 @@ def main(args):
     identity = frozen_digest(runtime.organism, runtime.state)
     behavior_blocks = {}
     behavior_delta = None
+    behavior_overrides = {}
     behavior_router = BehaviorRouter.load(args.behavior_router) if args.behavior_router is not None else None
-    if args.behavior_residual is not None:
+    if args.behavior_residual is not None or args.behavior_list_residual is not None:
         for index in (22, 24, 27):
             container = decoder.base.model.layers[index]
             block = container.layer if container.__class__.__name__ == '_MemoryDecoderLayer' else container
             if not isinstance(block, SPORAResidualBlock):
                 raise ValueError(f'Layer {index} is not an ordinary behavior residual block')
             behavior_blocks[index] = block
+    if args.behavior_residual is not None:
         behavior_delta = load_residual_delta(args.behavior_residual, behavior_blocks)
+    if args.behavior_list_residual is not None:
+        behavior_overrides['numbered_list'] = load_residual_delta(
+            args.behavior_list_residual,
+            behavior_blocks,
+        )
     arms = {} if original is None else {'original': original}
     with torch.inference_mode():
         if args.no_recurrent:
@@ -175,6 +185,7 @@ def main(args):
             parent = evaluate(decoder, tokenizer, scenarios, args.max_new_tokens,
                               typed_revision=args.typed_revision, learned_revision=learned,
                               behavior_blocks=behavior_blocks, behavior_delta=behavior_delta,
+                              behavior_overrides=behavior_overrides,
                               behavior_router=behavior_router)
             arms['parent'] = parent
             store_json(args.output / 'parent.json', parent)
@@ -218,6 +229,8 @@ if __name__ == '__main__':
     parser.add_argument('--learned-tensor-primary', action='store_true')
     parser.add_argument('--behavior-residual', type=Path,
                         help='Conditional residual delta for identity, time and numbered-list intents')
+    parser.add_argument('--behavior-list-residual', type=Path,
+                        help='Override the conditional residual for numbered-list intent')
     parser.add_argument('--behavior-router', type=Path,
                         help='Frozen-embedding behavior intent router')
     parser.add_argument('--max-new-tokens', type=int, default=64)

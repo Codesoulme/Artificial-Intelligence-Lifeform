@@ -1,0 +1,31 @@
+{
+  "summary": {
+    "parent": {
+      "scenarios": 10,
+      "turns": 12,
+      "checked_turns": 10,
+      "checked_passed": 9,
+      "eos": 12,
+      "truncated": 0,
+      "seconds_median": 0.5540007000090554
+    }
+  },
+  "individual_sha256": "43f18da84cde510f0dee6e9bf00c9f2c9cfd3640ec090bfaef2d121dcda6efb3",
+  "sources": {
+    "runs\\spora-revision-working-state-residual-v3\\integrated.pt": "22dcbad26d53922882a6d1d9c82f794d6240f99093c716c48a3c01e8046c359c",
+    "runs\\research\\spora-revision-span-scorer-v8\\spans.pt": "6a3939a39571688be568c47ff5917c26f99baaa247b2a1f84bfc5b9edd1e12fb",
+    "runs\\research\\spora-revision-span-scorer-v8\\result.json": "20fa85f7a781a91bc3a39e17e0b43cea1e08ee0b25c7e0e784b6c8fd4267fd52",
+    "artifacts\\spora-open-chat-behavior-residual-v5.pt": "20877dcd4b7965b1da981ee693aaa736aff62c4fa6891c76e8a6ae294635dc10",
+    "artifacts\\spora-open-chat-list-behavior-residual-v1.pt": "eb7d331350f3aa5ca562286465d6450e48ef0d5beb6a1cb6f291211b2ebc28a1",
+    "artifacts\\spora-behavior-router-v18.pt": "c7dbacf0ade7b58a02f905636c58cac8616eaddb6491f5c246dc0a7b6374169a",
+    "data\\spora-heldout-open-chat-20261212.json": "54e69a98a99b5e1b5535607699f85d6d7a0248e4f5f65295e5bcd2a9e3e29512",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\config.json": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\generation_config.json": "72cbec1015da9ed03ad025483005cbf6481403abf947adfd54e504d1a66a2126",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\tokenizer.json": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\tokenizer_config.json": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5",
+    "D:\\SPORA\\scripts\\audit_spora_chat_regression.py": "45439c43055b9ca1d9bc620fbe20893ced174a3edcc839a0774fccfc0617af80"
+  },
+  "seconds": 48.18944779998856,
+  "peak_cuda_bytes": 3644853760
+}

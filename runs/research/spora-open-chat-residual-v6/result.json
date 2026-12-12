@@ -1,0 +1,3230 @@
+{
+  "format": "spora-open-chat-residual-v1",
+  "steps": 400,
+  "learning_rate": 0.0001,
+  "retention_weight": 0.05,
+  "behavior_rows": 108,
+  "replay_rows": 93,
+  "layers": [
+    22,
+    24,
+    27
+  ],
+  "trace": [
+    {
+      "category": "conversation",
+      "ce": 3.315189838409424,
+      "retention_kl": 0.828935444355011,
+      "loss": 3.3566365242004395,
+      "residual_norm": 19.74575662612915,
+      "step": 1
+    },
+    {
+      "category": "identity",
+      "ce": 3.676774263381958,
+      "retention_kl": 1.7377123832702637,
+      "loss": 11.117208480834961,
+      "residual_norm": 19.741114616394043,
+      "step": 2
+    },
+    {
+      "category": "list",
+      "ce": 2.977979898452759,
+      "retention_kl": 0.474971741437912,
+      "loss": 5.979708194732666,
+      "residual_norm": 19.736314296722412,
+      "step": 3
+    },
+    {
+      "category": "replay",
+      "ce": 0.10329240560531616,
+      "retention_kl": 2.9425628185272217,
+      "loss": 0.25042057037353516,
+      "residual_norm": 19.732500553131104,
+      "step": 4
+    },
+    {
+      "category": "conversation",
+      "ce": 1.5644699335098267,
+      "retention_kl": 9.069269180297852,
+      "loss": 2.0179333686828613,
+      "residual_norm": 19.7295184135437,
+      "step": 5
+    },
+    {
+      "category": "identity",
+      "ce": 4.430490493774414,
+      "retention_kl": 1.5336765050888062,
+      "loss": 13.368155479431152,
+      "residual_norm": 19.72642755508423,
+      "step": 6
+    },
+    {
+      "category": "conversation",
+      "ce": 2.9105947017669678,
+      "retention_kl": 0.7692086696624756,
+      "loss": 2.9490551948547363,
+      "residual_norm": 19.7244610786438,
+      "step": 7
+    },
+    {
+      "category": "replay",
+      "ce": 0.27449676394462585,
+      "retention_kl": 2.722252607345581,
+      "loss": 0.4106093943119049,
+      "residual_norm": 19.722086429595947,
+      "step": 8
+    },
+    {
+      "category": "identity",
+      "ce": 3.272739887237549,
+      "retention_kl": 1.4105547666549683,
+      "loss": 9.888748168945312,
+      "residual_norm": 19.720521450042725,
+      "step": 9
+    },
+    {
+      "category": "format",
+      "ce": 1.5936423540115356,
+      "retention_kl": 1.793533205986023,
+      "loss": 2.480140209197998,
+      "residual_norm": 19.719634532928467,
+      "step": 10
+    },
+    {
+      "category": "list",
+      "ce": 3.3210983276367188,
+      "retention_kl": 0.5547329783439636,
+      "loss": 6.669933319091797,
+      "residual_norm": 19.717589855194092,
+      "step": 11
+    },
+    {
+      "category": "replay",
+      "ce": 0.002202821196988225,
+      "retention_kl": 4.24500846862793,
+      "loss": 0.21445325016975403,
+      "residual_norm": 19.715354442596436,
+      "step": 12
+    },
+    {
+      "category": "conversation",
+      "ce": 0.6166203022003174,
+      "retention_kl": 3.2969777584075928,
+      "loss": 0.7814692258834839,
+      "residual_norm": 19.71309757232666,
+      "step": 13
+    },
+    {
+      "category": "list",
+      "ce": 3.264620304107666,
+      "retention_kl": 0.5432636141777039,
+      "loss": 6.556403636932373,
+      "residual_norm": 19.710310459136963,
+      "step": 14
+    },
+    {
+      "category": "identity",
+      "ce": 5.945369720458984,
+      "retention_kl": 1.4247546195983887,
+      "loss": 17.907346725463867,
+      "residual_norm": 19.70738983154297,
+      "step": 15
+    },
+    {
+      "category": "replay",
+      "ce": 0.7161040902137756,
+      "retention_kl": 8.820850372314453,
+      "loss": 1.1571465730667114,
+      "residual_norm": 19.704071521759033,
+      "step": 16
+    },
+    {
+      "category": "conversation",
+      "ce": 4.120501518249512,
+      "retention_kl": 2.48724102973938,
+      "loss": 4.244863510131836,
+      "residual_norm": 19.700925827026367,
+      "step": 17
+    },
+    {
+      "category": "conversation",
+      "ce": 0.4843427240848541,
+      "retention_kl": 3.3150570392608643,
+      "loss": 0.6500955820083618,
+      "residual_norm": 19.69813299179077,
+      "step": 18
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 4.667029857635498,
+      "retention_kl": 2.312080144882202,
+      "loss": 14.116693496704102,
+      "residual_norm": 19.695483684539795,
+      "step": 19
+    },
+    {
+      "category": "replay",
+      "ce": 2.4932403564453125,
+      "retention_kl": 4.260539531707764,
+      "loss": 2.7062673568725586,
+      "residual_norm": 19.69283962249756,
+      "step": 20
+    },
+    {
+      "category": "time",
+      "ce": 1.3192228078842163,
+      "retention_kl": 2.4054770469665527,
+      "loss": 2.7587194442749023,
+      "residual_norm": 19.690391063690186,
+      "step": 21
+    },
+    {
+      "category": "list",
+      "ce": 2.3926258087158203,
+      "retention_kl": 0.5976439118385315,
+      "loss": 4.815134048461914,
+      "residual_norm": 19.686986923217773,
+      "step": 22
+    },
+    {
+      "category": "identity",
+      "ce": 2.638627529144287,
+      "retention_kl": 1.1429824829101562,
+      "loss": 7.973031520843506,
+      "residual_norm": 19.683616161346436,
+      "step": 23
+    },
+    {
+      "category": "replay",
+      "ce": 0.18754416704177856,
+      "retention_kl": 2.4364571571350098,
+      "loss": 0.30936703085899353,
+      "residual_norm": 19.680545806884766,
+      "step": 24
+    },
+    {
+      "category": "identity",
+      "ce": 2.8946447372436523,
+      "retention_kl": 1.6459529399871826,
+      "loss": 8.766231536865234,
+      "residual_norm": 19.677870273590088,
+      "step": 25
+    },
+    {
+      "category": "identity",
+      "ce": 4.661032676696777,
+      "retention_kl": 1.933883786201477,
+      "loss": 14.079792022705078,
+      "residual_norm": 19.675108909606934,
+      "step": 26
+    },
+    {
+      "category": "list",
+      "ce": 1.783328652381897,
+      "retention_kl": 0.4743107557296753,
+      "loss": 3.5903728008270264,
+      "residual_norm": 19.672708988189697,
+      "step": 27
+    },
+    {
+      "category": "replay",
+      "ce": 0.6110544800758362,
+      "retention_kl": 1.8025511503219604,
+      "loss": 0.7011820077896118,
+      "residual_norm": 19.671395778656006,
+      "step": 28
+    },
+    {
+      "category": "time",
+      "ce": 3.0228991508483887,
+      "retention_kl": 1.7658271789550781,
+      "loss": 6.134089469909668,
+      "residual_norm": 19.670371532440186,
+      "step": 29
+    },
+    {
+      "category": "list",
+      "ce": 2.7583718299865723,
+      "retention_kl": 1.2938051223754883,
+      "loss": 5.5814337730407715,
+      "residual_norm": 19.66912841796875,
+      "step": 30
+    },
+    {
+      "category": "list",
+      "ce": 3.6484391689300537,
+      "retention_kl": 1.019449234008789,
+      "loss": 7.347850799560547,
+      "residual_norm": 19.668050289154053,
+      "step": 31
+    },
+    {
+      "category": "replay",
+      "ce": 0.8356195092201233,
+      "retention_kl": 1.93779456615448,
+      "loss": 0.9325092434883118,
+      "residual_norm": 19.667006492614746,
+      "step": 32
+    },
+    {
+      "category": "list",
+      "ce": 1.910405158996582,
+      "retention_kl": 0.8101664781570435,
+      "loss": 3.861318588256836,
+      "residual_norm": 19.66526508331299,
+      "step": 33
+    },
+    {
+      "category": "time",
+      "ce": 0.3418322205543518,
+      "retention_kl": 2.6693904399871826,
+      "loss": 0.8171339631080627,
+      "residual_norm": 19.663761138916016,
+      "step": 34
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.0269057750701904,
+      "retention_kl": 1.7016613483428955,
+      "loss": 9.165800094604492,
+      "residual_norm": 19.66158437728882,
+      "step": 35
+    },
+    {
+      "category": "replay",
+      "ce": 0.6197648644447327,
+      "retention_kl": 1.71168053150177,
+      "loss": 0.7053489089012146,
+      "residual_norm": 19.659653186798096,
+      "step": 36
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.6456298828125,
+      "retention_kl": 1.8230968713760376,
+      "loss": 11.028044700622559,
+      "residual_norm": 19.65748167037964,
+      "step": 37
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 4.236619472503662,
+      "retention_kl": 1.895554542541504,
+      "loss": 12.804636001586914,
+      "residual_norm": 19.655495166778564,
+      "step": 38
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.207771062850952,
+      "retention_kl": 1.4264334440231323,
+      "loss": 9.694634437561035,
+      "residual_norm": 19.65337038040161,
+      "step": 39
+    },
+    {
+      "category": "replay",
+      "ce": 0.3943183422088623,
+      "retention_kl": 1.2821623086929321,
+      "loss": 0.45842647552490234,
+      "residual_norm": 19.652007579803467,
+      "step": 40
+    },
+    {
+      "category": "identity",
+      "ce": 0.8142566084861755,
+      "retention_kl": 3.6772332191467285,
+      "loss": 2.626631498336792,
+      "residual_norm": 19.650604724884033,
+      "step": 41
+    },
+    {
+      "category": "conversation",
+      "ce": 0.3498782813549042,
+      "retention_kl": 8.709887504577637,
+      "loss": 0.7853726744651794,
+      "residual_norm": 19.649739265441895,
+      "step": 42
+    },
+    {
+      "category": "list",
+      "ce": 2.128108024597168,
+      "retention_kl": 0.6477566361427307,
+      "loss": 4.288603782653809,
+      "residual_norm": 19.648676872253418,
+      "step": 43
+    },
+    {
+      "category": "replay",
+      "ce": 0.5080984830856323,
+      "retention_kl": 1.8081916570663452,
+      "loss": 0.5985080599784851,
+      "residual_norm": 19.647915363311768,
+      "step": 44
+    },
+    {
+      "category": "time",
+      "ce": 0.5652771592140198,
+      "retention_kl": 2.4081456661224365,
+      "loss": 1.2509615421295166,
+      "residual_norm": 19.647955894470215,
+      "step": 45
+    },
+    {
+      "category": "identity",
+      "ce": 4.3397040367126465,
+      "retention_kl": 1.8716564178466797,
+      "loss": 13.11269474029541,
+      "residual_norm": 19.648110389709473,
+      "step": 46
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 4.100286960601807,
+      "retention_kl": 1.5157023668289185,
+      "loss": 12.376646041870117,
+      "residual_norm": 19.647780895233154,
+      "step": 47
+    },
+    {
+      "category": "replay",
+      "ce": 0.005822662729769945,
+      "retention_kl": 4.045163631439209,
+      "loss": 0.20808084309101105,
+      "residual_norm": 19.647155284881592,
+      "step": 48
+    },
+    {
+      "category": "conversation",
+      "ce": 0.30767154693603516,
+      "retention_kl": 2.6216182708740234,
+      "loss": 0.4387524724006653,
+      "residual_norm": 19.647217273712158,
+      "step": 49
+    },
+    {
+      "category": "conversation",
+      "ce": 0.2329024374485016,
+      "retention_kl": 3.361043930053711,
+      "loss": 0.40095463395118713,
+      "residual_norm": 19.64750623703003,
+      "step": 50
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.5183722972869873,
+      "retention_kl": 2.295724868774414,
+      "loss": 7.669902801513672,
+      "residual_norm": 19.647432327270508,
+      "step": 51
+    },
+    {
+      "category": "replay",
+      "ce": 0.9430325627326965,
+      "retention_kl": 2.7393555641174316,
+      "loss": 1.080000400543213,
+      "residual_norm": 19.647132873535156,
+      "step": 52
+    },
+    {
+      "category": "time",
+      "ce": 0.057113248854875565,
+      "retention_kl": 3.4833505153656006,
+      "loss": 0.288394033908844,
+      "residual_norm": 19.647115230560303,
+      "step": 53
+    },
+    {
+      "category": "time",
+      "ce": 0.0007906659739091992,
+      "retention_kl": 2.9882869720458984,
+      "loss": 0.150995671749115,
+      "residual_norm": 19.647240161895752,
+      "step": 54
+    },
+    {
+      "category": "time",
+      "ce": 2.3751113414764404,
+      "retention_kl": 1.2970097064971924,
+      "loss": 4.815073013305664,
+      "residual_norm": 19.647860527038574,
+      "step": 55
+    },
+    {
+      "category": "replay",
+      "ce": 1.1988403797149658,
+      "retention_kl": 1.669081211090088,
+      "loss": 1.2822943925857544,
+      "residual_norm": 19.64835786819458,
+      "step": 56
+    },
+    {
+      "category": "time",
+      "ce": 4.163807392120361,
+      "retention_kl": 2.1827590465545654,
+      "loss": 8.436752319335938,
+      "residual_norm": 19.64884090423584,
+      "step": 57
+    },
+    {
+      "category": "time",
+      "ce": 0.03192060813307762,
+      "retention_kl": 5.143695831298828,
+      "loss": 0.3210260272026062,
+      "residual_norm": 19.649191856384277,
+      "step": 58
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 4.2741169929504395,
+      "retention_kl": 1.7267980575561523,
+      "loss": 12.90869140625,
+      "residual_norm": 19.649430751800537,
+      "step": 59
+    },
+    {
+      "category": "replay",
+      "ce": 0.426761656999588,
+      "retention_kl": 3.4715473651885986,
+      "loss": 0.6003390550613403,
+      "residual_norm": 19.649168014526367,
+      "step": 60
+    },
+    {
+      "category": "conversation",
+      "ce": 0.7510184049606323,
+      "retention_kl": 2.4943854808807373,
+      "loss": 0.8757376670837402,
+      "residual_norm": 19.64986801147461,
+      "step": 61
+    },
+    {
+      "category": "conversation",
+      "ce": 4.075380802154541,
+      "retention_kl": 0.7723190188407898,
+      "loss": 4.113996982574463,
+      "residual_norm": 19.650246620178223,
+      "step": 62
+    },
+    {
+      "category": "identity",
+      "ce": 4.36656379699707,
+      "retention_kl": 1.2320786714553833,
+      "loss": 13.161294937133789,
+      "residual_norm": 19.650336265563965,
+      "step": 63
+    },
+    {
+      "category": "replay",
+      "ce": 1.684101939201355,
+      "retention_kl": 4.247162818908691,
+      "loss": 1.8964600563049316,
+      "residual_norm": 19.649531364440918,
+      "step": 64
+    },
+    {
+      "category": "conversation",
+      "ce": 4.025975704193115,
+      "retention_kl": 0.7629351019859314,
+      "loss": 4.064122676849365,
+      "residual_norm": 19.648700714111328,
+      "step": 65
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 4.014541149139404,
+      "retention_kl": 3.3112645149230957,
+      "loss": 12.209186553955078,
+      "residual_norm": 19.648212432861328,
+      "step": 66
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.2380597591400146,
+      "retention_kl": 1.6365641355514526,
+      "loss": 9.79600715637207,
+      "residual_norm": 19.648058891296387,
+      "step": 67
+    },
+    {
+      "category": "replay",
+      "ce": 1.6010942459106445,
+      "retention_kl": 3.9994568824768066,
+      "loss": 1.8010671138763428,
+      "residual_norm": 19.648300647735596,
+      "step": 68
+    },
+    {
+      "category": "list",
+      "ce": 2.1767282485961914,
+      "retention_kl": 0.4208850860595703,
+      "loss": 4.374500751495361,
+      "residual_norm": 19.64814281463623,
+      "step": 69
+    },
+    {
+      "category": "identity",
+      "ce": 2.865039587020874,
+      "retention_kl": 2.2229084968566895,
+      "loss": 8.706263542175293,
+      "residual_norm": 19.64732837677002,
+      "step": 70
+    },
+    {
+      "category": "list",
+      "ce": 2.6552209854125977,
+      "retention_kl": 0.4110860526561737,
+      "loss": 5.330996036529541,
+      "residual_norm": 19.64592981338501,
+      "step": 71
+    },
+    {
+      "category": "replay",
+      "ce": 0.44543081521987915,
+      "retention_kl": 2.882673978805542,
+      "loss": 0.5895645022392273,
+      "residual_norm": 19.64484691619873,
+      "step": 72
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.6768124103546143,
+      "retention_kl": 1.4488768577575684,
+      "loss": 11.10288143157959,
+      "residual_norm": 19.643478393554688,
+      "step": 73
+    },
+    {
+      "category": "identity",
+      "ce": 4.199464321136475,
+      "retention_kl": 1.2052534818649292,
+      "loss": 12.658655166625977,
+      "residual_norm": 19.642247676849365,
+      "step": 74
+    },
+    {
+      "category": "conversation",
+      "ce": 4.113570690155029,
+      "retention_kl": 0.988916277885437,
+      "loss": 4.163016319274902,
+      "residual_norm": 19.641493320465088,
+      "step": 75
+    },
+    {
+      "category": "replay",
+      "ce": 1.0329467058181763,
+      "retention_kl": 1.206094741821289,
+      "loss": 1.0932514667510986,
+      "residual_norm": 19.640897274017334,
+      "step": 76
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.568826198577881,
+      "retention_kl": 1.407834768295288,
+      "loss": 7.776870250701904,
+      "residual_norm": 19.64034938812256,
+      "step": 77
+    },
+    {
+      "category": "time",
+      "ce": 0.02200104109942913,
+      "retention_kl": 2.376901388168335,
+      "loss": 0.1628471463918686,
+      "residual_norm": 19.640986442565918,
+      "step": 78
+    },
+    {
+      "category": "conversation",
+      "ce": 4.034664630889893,
+      "retention_kl": 0.9713600277900696,
+      "loss": 4.083232402801514,
+      "residual_norm": 19.642037868499756,
+      "step": 79
+    },
+    {
+      "category": "replay",
+      "ce": 0.4699748158454895,
+      "retention_kl": 0.994493842124939,
+      "loss": 0.5196995139122009,
+      "residual_norm": 19.6428279876709,
+      "step": 80
+    },
+    {
+      "category": "identity",
+      "ce": 4.058530330657959,
+      "retention_kl": 1.787343978881836,
+      "loss": 12.264957427978516,
+      "residual_norm": 19.644033432006836,
+      "step": 81
+    },
+    {
+      "category": "conversation",
+      "ce": 4.458230018615723,
+      "retention_kl": 0.7252774834632874,
+      "loss": 4.4944939613342285,
+      "residual_norm": 19.64551591873169,
+      "step": 82
+    },
+    {
+      "category": "list",
+      "ce": 2.3247828483581543,
+      "retention_kl": 0.4904367923736572,
+      "loss": 4.6740875244140625,
+      "residual_norm": 19.64663028717041,
+      "step": 83
+    },
+    {
+      "category": "replay",
+      "ce": 2.5398659706115723,
+      "retention_kl": 2.765918731689453,
+      "loss": 2.678161859512329,
+      "residual_norm": 19.64712953567505,
+      "step": 84
+    },
+    {
+      "category": "list",
+      "ce": 2.9101481437683105,
+      "retention_kl": 0.4238293766975403,
+      "loss": 5.841487884521484,
+      "residual_norm": 19.647831439971924,
+      "step": 85
+    },
+    {
+      "category": "conversation",
+      "ce": 3.0296261310577393,
+      "retention_kl": 1.4717977046966553,
+      "loss": 3.1032159328460693,
+      "residual_norm": 19.64875316619873,
+      "step": 86
+    },
+    {
+      "category": "time",
+      "ce": 4.8940606117248535,
+      "retention_kl": 2.694291830062866,
+      "loss": 9.922835350036621,
+      "residual_norm": 19.65023708343506,
+      "step": 87
+    },
+    {
+      "category": "replay",
+      "ce": 0.9600569605827332,
+      "retention_kl": 1.9384958744049072,
+      "loss": 1.0569818019866943,
+      "residual_norm": 19.65169382095337,
+      "step": 88
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.3770906925201416,
+      "retention_kl": 1.9383864402770996,
+      "loss": 10.228191375732422,
+      "residual_norm": 19.653165340423584,
+      "step": 89
+    },
+    {
+      "category": "identity",
+      "ce": 5.159366130828857,
+      "retention_kl": 1.2350592613220215,
+      "loss": 15.539851188659668,
+      "residual_norm": 19.654666423797607,
+      "step": 90
+    },
+    {
+      "category": "conversation",
+      "ce": 2.9013378620147705,
+      "retention_kl": 1.461749792098999,
+      "loss": 2.9744253158569336,
+      "residual_norm": 19.656456470489502,
+      "step": 91
+    },
+    {
+      "category": "replay",
+      "ce": 1.5937983989715576,
+      "retention_kl": 1.5148943662643433,
+      "loss": 1.6695431470870972,
+      "residual_norm": 19.658172607421875,
+      "step": 92
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.2885372638702393,
+      "retention_kl": 1.933910608291626,
+      "loss": 9.962307929992676,
+      "residual_norm": 19.6600399017334,
+      "step": 93
+    },
+    {
+      "category": "format",
+      "ce": 4.4464569091796875,
+      "retention_kl": 5.290921211242676,
+      "loss": 6.934231281280518,
+      "residual_norm": 19.660720348358154,
+      "step": 94
+    },
+    {
+      "category": "time",
+      "ce": 2.019361972808838,
+      "retention_kl": 1.2057218551635742,
+      "loss": 4.099009990692139,
+      "residual_norm": 19.662121295928955,
+      "step": 95
+    },
+    {
+      "category": "replay",
+      "ce": 0.0015578307211399078,
+      "retention_kl": 4.7240495681762695,
+      "loss": 0.23776030540466309,
+      "residual_norm": 19.663718700408936,
+      "step": 96
+    },
+    {
+      "category": "conversation",
+      "ce": 0.5819665789604187,
+      "retention_kl": 2.480973482131958,
+      "loss": 0.7060152292251587,
+      "residual_norm": 19.666336059570312,
+      "step": 97
+    },
+    {
+      "category": "conversation",
+      "ce": 0.11996108293533325,
+      "retention_kl": 3.3804142475128174,
+      "loss": 0.2889817953109741,
+      "residual_norm": 19.66922092437744,
+      "step": 98
+    },
+    {
+      "category": "format",
+      "ce": 2.649941921234131,
+      "retention_kl": 3.8062551021575928,
+      "loss": 4.165225505828857,
+      "residual_norm": 19.670525074005127,
+      "step": 99
+    },
+    {
+      "category": "replay",
+      "ce": 1.9061907529830933,
+      "retention_kl": 2.068699598312378,
+      "loss": 2.0096256732940674,
+      "residual_norm": 19.671835899353027,
+      "step": 100
+    },
+    {
+      "category": "identity",
+      "ce": 4.571925640106201,
+      "retention_kl": 1.3827875852584839,
+      "loss": 13.784915924072266,
+      "residual_norm": 19.673360347747803,
+      "step": 101
+    },
+    {
+      "category": "identity",
+      "ce": 4.631096363067627,
+      "retention_kl": 0.9720214605331421,
+      "loss": 13.941890716552734,
+      "residual_norm": 19.674694061279297,
+      "step": 102
+    },
+    {
+      "category": "list",
+      "ce": 3.046353816986084,
+      "retention_kl": 0.6130511164665222,
+      "loss": 6.1233601570129395,
+      "residual_norm": 19.67533779144287,
+      "step": 103
+    },
+    {
+      "category": "replay",
+      "ce": 1.445380449295044,
+      "retention_kl": 1.6369342803955078,
+      "loss": 1.5272271633148193,
+      "residual_norm": 19.676671504974365,
+      "step": 104
+    },
+    {
+      "category": "list",
+      "ce": 2.8125743865966797,
+      "retention_kl": 0.42529794573783875,
+      "loss": 5.646413803100586,
+      "residual_norm": 19.678341388702393,
+      "step": 105
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.7292275428771973,
+      "retention_kl": 1.687268853187561,
+      "loss": 11.272046089172363,
+      "residual_norm": 19.680514812469482,
+      "step": 106
+    },
+    {
+      "category": "list",
+      "ce": 2.941328287124634,
+      "retention_kl": 0.81801837682724,
+      "loss": 5.923557281494141,
+      "residual_norm": 19.68260622024536,
+      "step": 107
+    },
+    {
+      "category": "replay",
+      "ce": 0.6631959676742554,
+      "retention_kl": 1.58350670337677,
+      "loss": 0.7423713207244873,
+      "residual_norm": 19.684157371520996,
+      "step": 108
+    },
+    {
+      "category": "time",
+      "ce": 0.3372897207736969,
+      "retention_kl": 1.7671889066696167,
+      "loss": 0.7629388570785522,
+      "residual_norm": 19.684844493865967,
+      "step": 109
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.977705240249634,
+      "retention_kl": 1.9359593391418457,
+      "loss": 9.029913902282715,
+      "residual_norm": 19.686195373535156,
+      "step": 110
+    },
+    {
+      "category": "identity",
+      "ce": 3.233963966369629,
+      "retention_kl": 1.7485883235931396,
+      "loss": 9.789320945739746,
+      "residual_norm": 19.687923431396484,
+      "step": 111
+    },
+    {
+      "category": "replay",
+      "ce": 1.2079298496246338,
+      "retention_kl": 2.5714542865753174,
+      "loss": 1.3365025520324707,
+      "residual_norm": 19.688916206359863,
+      "step": 112
+    },
+    {
+      "category": "conversation",
+      "ce": 0.09456165134906769,
+      "retention_kl": 2.6060380935668945,
+      "loss": 0.22486355900764465,
+      "residual_norm": 19.689387321472168,
+      "step": 113
+    },
+    {
+      "category": "list",
+      "ce": 1.9191279411315918,
+      "retention_kl": 0.6016932129859924,
+      "loss": 3.868340492248535,
+      "residual_norm": 19.690044403076172,
+      "step": 114
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.873899221420288,
+      "retention_kl": 1.1807039976119995,
+      "loss": 11.680732727050781,
+      "residual_norm": 19.69073247909546,
+      "step": 115
+    },
+    {
+      "category": "replay",
+      "ce": 0.011596012860536575,
+      "retention_kl": 4.233793258666992,
+      "loss": 0.22328567504882812,
+      "residual_norm": 19.690590858459473,
+      "step": 116
+    },
+    {
+      "category": "list",
+      "ce": 1.8842545747756958,
+      "retention_kl": 0.6006371378898621,
+      "loss": 3.7985410690307617,
+      "residual_norm": 19.690804958343506,
+      "step": 117
+    },
+    {
+      "category": "list",
+      "ce": 2.3886351585388184,
+      "retention_kl": 0.6470234990119934,
+      "loss": 4.809621334075928,
+      "residual_norm": 19.69078540802002,
+      "step": 118
+    },
+    {
+      "category": "list",
+      "ce": 2.978208065032959,
+      "retention_kl": 0.6953272223472595,
+      "loss": 5.991182327270508,
+      "residual_norm": 19.690573692321777,
+      "step": 119
+    },
+    {
+      "category": "replay",
+      "ce": 0.6698144674301147,
+      "retention_kl": 1.802640438079834,
+      "loss": 0.7599464654922485,
+      "residual_norm": 19.69089365005493,
+      "step": 120
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.264343500137329,
+      "retention_kl": 1.4213268756866455,
+      "loss": 9.864096641540527,
+      "residual_norm": 19.691343784332275,
+      "step": 121
+    },
+    {
+      "category": "identity",
+      "ce": 2.4857542514801025,
+      "retention_kl": 2.2002835273742676,
+      "loss": 7.567276954650879,
+      "residual_norm": 19.691484451293945,
+      "step": 122
+    },
+    {
+      "category": "identity",
+      "ce": 3.7186825275421143,
+      "retention_kl": 1.7883673906326294,
+      "loss": 11.245466232299805,
+      "residual_norm": 19.691744804382324,
+      "step": 123
+    },
+    {
+      "category": "replay",
+      "ce": 0.29306328296661377,
+      "retention_kl": 1.9869484901428223,
+      "loss": 0.3924106955528259,
+      "residual_norm": 19.691325664520264,
+      "step": 124
+    },
+    {
+      "category": "identity",
+      "ce": 0.872374415397644,
+      "retention_kl": 2.3939430713653564,
+      "loss": 2.7368202209472656,
+      "residual_norm": 19.69080114364624,
+      "step": 125
+    },
+    {
+      "category": "time",
+      "ce": 4.139391899108887,
+      "retention_kl": 2.5459046363830566,
+      "loss": 8.406079292297363,
+      "residual_norm": 19.691453456878662,
+      "step": 126
+    },
+    {
+      "category": "list",
+      "ce": 1.4966002702713013,
+      "retention_kl": 0.4523814022541046,
+      "loss": 3.015819549560547,
+      "residual_norm": 19.6920166015625,
+      "step": 127
+    },
+    {
+      "category": "replay",
+      "ce": 1.844637155532837,
+      "retention_kl": 1.8103623390197754,
+      "loss": 1.9351552724838257,
+      "residual_norm": 19.692684650421143,
+      "step": 128
+    },
+    {
+      "category": "identity",
+      "ce": 2.353755235671997,
+      "retention_kl": 1.6707662343978882,
+      "loss": 7.14480447769165,
+      "residual_norm": 19.69393301010132,
+      "step": 129
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.812676191329956,
+      "retention_kl": 1.5498703718185425,
+      "loss": 8.515522003173828,
+      "residual_norm": 19.695915699005127,
+      "step": 130
+    },
+    {
+      "category": "time",
+      "ce": 0.007896658964455128,
+      "retention_kl": 4.879201889038086,
+      "loss": 0.25975340604782104,
+      "residual_norm": 19.697967052459717,
+      "step": 131
+    },
+    {
+      "category": "replay",
+      "ce": 0.022193821147084236,
+      "retention_kl": 4.200974464416504,
+      "loss": 0.23224253952503204,
+      "residual_norm": 19.699923992156982,
+      "step": 132
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.7596497535705566,
+      "retention_kl": 2.2825701236724854,
+      "loss": 8.393077850341797,
+      "residual_norm": 19.702022075653076,
+      "step": 133
+    },
+    {
+      "category": "time",
+      "ce": 1.8357223272323608,
+      "retention_kl": 1.1322903633117676,
+      "loss": 3.7280592918395996,
+      "residual_norm": 19.704867362976074,
+      "step": 134
+    },
+    {
+      "category": "list",
+      "ce": 2.405571937561035,
+      "retention_kl": 0.4576449990272522,
+      "loss": 4.834026336669922,
+      "residual_norm": 19.70797109603882,
+      "step": 135
+    },
+    {
+      "category": "replay",
+      "ce": 0.752497136592865,
+      "retention_kl": 1.2104216814041138,
+      "loss": 0.8130182027816772,
+      "residual_norm": 19.711039543151855,
+      "step": 136
+    },
+    {
+      "category": "format",
+      "ce": 0.1939946562051773,
+      "retention_kl": 0.38363128900527954,
+      "loss": 0.31017357110977173,
+      "residual_norm": 19.713114261627197,
+      "step": 137
+    },
+    {
+      "category": "time",
+      "ce": 0.0013427493395283818,
+      "retention_kl": 2.1298792362213135,
+      "loss": 0.10917946696281433,
+      "residual_norm": 19.715141773223877,
+      "step": 138
+    },
+    {
+      "category": "list",
+      "ce": 2.163001537322998,
+      "retention_kl": 0.5509759187698364,
+      "loss": 4.353551864624023,
+      "residual_norm": 19.71622133255005,
+      "step": 139
+    },
+    {
+      "category": "replay",
+      "ce": 0.48579010367393494,
+      "retention_kl": 1.8566774129867554,
+      "loss": 0.5786239504814148,
+      "residual_norm": 19.717844009399414,
+      "step": 140
+    },
+    {
+      "category": "identity",
+      "ce": 4.393754005432129,
+      "retention_kl": 1.0141994953155518,
+      "loss": 13.231971740722656,
+      "residual_norm": 19.719518184661865,
+      "step": 141
+    },
+    {
+      "category": "identity",
+      "ce": 4.187458515167236,
+      "retention_kl": 1.3856258392333984,
+      "loss": 12.631657600402832,
+      "residual_norm": 19.721818923950195,
+      "step": 142
+    },
+    {
+      "category": "format",
+      "ce": 0.11584500223398209,
+      "retention_kl": 1.154153823852539,
+      "loss": 0.23147520422935486,
+      "residual_norm": 19.723498344421387,
+      "step": 143
+    },
+    {
+      "category": "replay",
+      "ce": 0.4289609491825104,
+      "retention_kl": 1.2405009269714355,
+      "loss": 0.4909859895706177,
+      "residual_norm": 19.72401237487793,
+      "step": 144
+    },
+    {
+      "category": "format",
+      "ce": 3.9450626373291016,
+      "retention_kl": 1.663035273551941,
+      "loss": 6.00074577331543,
+      "residual_norm": 19.72450065612793,
+      "step": 145
+    },
+    {
+      "category": "format",
+      "ce": 0.0962638333439827,
+      "retention_kl": 1.1678178310394287,
+      "loss": 0.2027866542339325,
+      "residual_norm": 19.724730014801025,
+      "step": 146
+    },
+    {
+      "category": "time",
+      "ce": 0.08224619179964066,
+      "retention_kl": 3.242048740386963,
+      "loss": 0.32659482955932617,
+      "residual_norm": 19.72545289993286,
+      "step": 147
+    },
+    {
+      "category": "replay",
+      "ce": 1.3709592819213867,
+      "retention_kl": 2.720688581466675,
+      "loss": 1.5069937705993652,
+      "residual_norm": 19.7265887260437,
+      "step": 148
+    },
+    {
+      "category": "identity",
+      "ce": 2.0836081504821777,
+      "retention_kl": 1.6755437850952148,
+      "loss": 6.334601402282715,
+      "residual_norm": 19.72856855392456,
+      "step": 149
+    },
+    {
+      "category": "list",
+      "ce": 2.2972331047058105,
+      "retention_kl": 0.4869934916496277,
+      "loss": 4.618815898895264,
+      "residual_norm": 19.731141567230225,
+      "step": 150
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.4352974891662598,
+      "retention_kl": 2.3083951473236084,
+      "loss": 7.42131233215332,
+      "residual_norm": 19.734071731567383,
+      "step": 151
+    },
+    {
+      "category": "replay",
+      "ce": 2.1931560039520264,
+      "retention_kl": 1.4212114810943604,
+      "loss": 2.264216661453247,
+      "residual_norm": 19.73718786239624,
+      "step": 152
+    },
+    {
+      "category": "list",
+      "ce": 1.9322954416275024,
+      "retention_kl": 0.42783793807029724,
+      "loss": 3.8859827518463135,
+      "residual_norm": 19.740196228027344,
+      "step": 153
+    },
+    {
+      "category": "identity",
+      "ce": 2.797571897506714,
+      "retention_kl": 1.7151645421981812,
+      "loss": 8.478473663330078,
+      "residual_norm": 19.744040966033936,
+      "step": 154
+    },
+    {
+      "category": "identity",
+      "ce": 2.906548261642456,
+      "retention_kl": 1.0771557092666626,
+      "loss": 8.773502349853516,
+      "residual_norm": 19.748316764831543,
+      "step": 155
+    },
+    {
+      "category": "replay",
+      "ce": 1.583053469657898,
+      "retention_kl": 1.5047931671142578,
+      "loss": 1.6582931280136108,
+      "residual_norm": 19.752567291259766,
+      "step": 156
+    },
+    {
+      "category": "conversation",
+      "ce": 0.04587537795305252,
+      "retention_kl": 2.686607599258423,
+      "loss": 0.18020576238632202,
+      "residual_norm": 19.75615167617798,
+      "step": 157
+    },
+    {
+      "category": "conversation",
+      "ce": 3.99403977394104,
+      "retention_kl": 0.8506529927253723,
+      "loss": 4.036572456359863,
+      "residual_norm": 19.76026725769043,
+      "step": 158
+    },
+    {
+      "category": "format",
+      "ce": 0.5488921403884888,
+      "retention_kl": 3.4157192707061768,
+      "loss": 0.994124174118042,
+      "residual_norm": 19.76367712020874,
+      "step": 159
+    },
+    {
+      "category": "replay",
+      "ce": 0.6749475598335266,
+      "retention_kl": 0.8296610713005066,
+      "loss": 0.7164306044578552,
+      "residual_norm": 19.76729440689087,
+      "step": 160
+    },
+    {
+      "category": "conversation",
+      "ce": 2.6274642944335938,
+      "retention_kl": 0.7354601621627808,
+      "loss": 2.6642372608184814,
+      "residual_norm": 19.771209239959717,
+      "step": 161
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.390106201171875,
+      "retention_kl": 1.6586560010910034,
+      "loss": 10.253251075744629,
+      "residual_norm": 19.77575159072876,
+      "step": 162
+    },
+    {
+      "category": "list",
+      "ce": 2.7982563972473145,
+      "retention_kl": 0.7284755706787109,
+      "loss": 5.632936477661133,
+      "residual_norm": 19.779967784881592,
+      "step": 163
+    },
+    {
+      "category": "replay",
+      "ce": 2.271036148071289,
+      "retention_kl": 7.7929463386535645,
+      "loss": 2.6606833934783936,
+      "residual_norm": 19.783602237701416,
+      "step": 164
+    },
+    {
+      "category": "format",
+      "ce": 0.00932687520980835,
+      "retention_kl": 0.5499359965324402,
+      "loss": 0.041487112641334534,
+      "residual_norm": 19.78687810897827,
+      "step": 165
+    },
+    {
+      "category": "list",
+      "ce": 1.6963616609573364,
+      "retention_kl": 0.643017053604126,
+      "loss": 3.4248740673065186,
+      "residual_norm": 19.790557861328125,
+      "step": 166
+    },
+    {
+      "category": "list",
+      "ce": 1.684836983680725,
+      "retention_kl": 0.6458880305290222,
+      "loss": 3.401968479156494,
+      "residual_norm": 19.794636249542236,
+      "step": 167
+    },
+    {
+      "category": "replay",
+      "ce": 0.32294172048568726,
+      "retention_kl": 2.2548930644989014,
+      "loss": 0.4356863796710968,
+      "residual_norm": 19.79942560195923,
+      "step": 168
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.418006181716919,
+      "retention_kl": 3.147827386856079,
+      "loss": 10.411410331726074,
+      "residual_norm": 19.804532051086426,
+      "step": 169
+    },
+    {
+      "category": "list",
+      "ce": 2.240147829055786,
+      "retention_kl": 0.6916009187698364,
+      "loss": 4.514875888824463,
+      "residual_norm": 19.80918788909912,
+      "step": 170
+    },
+    {
+      "category": "time",
+      "ce": 3.7424025535583496,
+      "retention_kl": 2.067521572113037,
+      "loss": 7.588181018829346,
+      "residual_norm": 19.81408452987671,
+      "step": 171
+    },
+    {
+      "category": "replay",
+      "ce": 1.8392823934555054,
+      "retention_kl": 1.816698670387268,
+      "loss": 1.9301173686981201,
+      "residual_norm": 19.81813669204712,
+      "step": 172
+    },
+    {
+      "category": "time",
+      "ce": 0.3383901119232178,
+      "retention_kl": 3.3947625160217285,
+      "loss": 0.846518337726593,
+      "residual_norm": 19.822237014770508,
+      "step": 173
+    },
+    {
+      "category": "format",
+      "ce": 1.6000912189483643,
+      "retention_kl": 5.057490348815918,
+      "loss": 2.6530115604400635,
+      "residual_norm": 19.825889587402344,
+      "step": 174
+    },
+    {
+      "category": "list",
+      "ce": 2.5567471981048584,
+      "retention_kl": 0.6495003700256348,
+      "loss": 5.145969390869141,
+      "residual_norm": 19.828556060791016,
+      "step": 175
+    },
+    {
+      "category": "replay",
+      "ce": 1.9763990640640259,
+      "retention_kl": 1.4095879793167114,
+      "loss": 2.0468785762786865,
+      "residual_norm": 19.830548763275146,
+      "step": 176
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.577439546585083,
+      "retention_kl": 2.008747100830078,
+      "loss": 7.832756042480469,
+      "residual_norm": 19.83328104019165,
+      "step": 177
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.3573522567749023,
+      "retention_kl": 1.9481943845748901,
+      "loss": 7.169466495513916,
+      "residual_norm": 19.836076259613037,
+      "step": 178
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.085409641265869,
+      "retention_kl": 2.3942577838897705,
+      "loss": 6.375941753387451,
+      "residual_norm": 19.839394092559814,
+      "step": 179
+    },
+    {
+      "category": "replay",
+      "ce": 1.224960446357727,
+      "retention_kl": 1.8487303256988525,
+      "loss": 1.3173969984054565,
+      "residual_norm": 19.842687129974365,
+      "step": 180
+    },
+    {
+      "category": "list",
+      "ce": 1.9984338283538818,
+      "retention_kl": 0.8708085417747498,
+      "loss": 4.040408134460449,
+      "residual_norm": 19.84552574157715,
+      "step": 181
+    },
+    {
+      "category": "identity",
+      "ce": 3.376873016357422,
+      "retention_kl": 1.8104966878890991,
+      "loss": 10.22114372253418,
+      "residual_norm": 19.8483624458313,
+      "step": 182
+    },
+    {
+      "category": "list",
+      "ce": 2.1696367263793945,
+      "retention_kl": 0.6439406871795654,
+      "loss": 4.3714704513549805,
+      "residual_norm": 19.850746631622314,
+      "step": 183
+    },
+    {
+      "category": "replay",
+      "ce": 0.48533567786216736,
+      "retention_kl": 2.869450092315674,
+      "loss": 0.6288082003593445,
+      "residual_norm": 19.853115558624268,
+      "step": 184
+    },
+    {
+      "category": "conversation",
+      "ce": 3.6287035942077637,
+      "retention_kl": 1.0581480264663696,
+      "loss": 3.6816110610961914,
+      "residual_norm": 19.85620355606079,
+      "step": 185
+    },
+    {
+      "category": "list",
+      "ce": 2.6429648399353027,
+      "retention_kl": 0.7773175239562988,
+      "loss": 5.324795722961426,
+      "residual_norm": 19.8593487739563,
+      "step": 186
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.090047597885132,
+      "retention_kl": 3.1390392780303955,
+      "loss": 9.427094459533691,
+      "residual_norm": 19.863226413726807,
+      "step": 187
+    },
+    {
+      "category": "replay",
+      "ce": 0.24213844537734985,
+      "retention_kl": 0.83441162109375,
+      "loss": 0.2838590145111084,
+      "residual_norm": 19.86687707901001,
+      "step": 188
+    },
+    {
+      "category": "list",
+      "ce": 1.5560225248336792,
+      "retention_kl": 0.8532260656356812,
+      "loss": 3.1547062397003174,
+      "residual_norm": 19.869845867156982,
+      "step": 189
+    },
+    {
+      "category": "format",
+      "ce": 0.7459285259246826,
+      "retention_kl": 0.7606954574584961,
+      "loss": 1.1569275856018066,
+      "residual_norm": 19.872760772705078,
+      "step": 190
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.194282293319702,
+      "retention_kl": 1.5157479047775269,
+      "loss": 9.658634185791016,
+      "residual_norm": 19.875810146331787,
+      "step": 191
+    },
+    {
+      "category": "replay",
+      "ce": 0.02116221748292446,
+      "retention_kl": 2.7163164615631104,
+      "loss": 0.156978040933609,
+      "residual_norm": 19.8784761428833,
+      "step": 192
+    },
+    {
+      "category": "time",
+      "ce": 0.17859409749507904,
+      "retention_kl": 1.5426177978515625,
+      "loss": 0.43431907892227173,
+      "residual_norm": 19.880603790283203,
+      "step": 193
+    },
+    {
+      "category": "format",
+      "ce": 0.0339556522667408,
+      "retention_kl": 1.3049472570419312,
+      "loss": 0.11618084460496902,
+      "residual_norm": 19.882771492004395,
+      "step": 194
+    },
+    {
+      "category": "time",
+      "ce": 1.5445621013641357,
+      "retention_kl": 1.1296298503875732,
+      "loss": 3.1456058025360107,
+      "residual_norm": 19.885865211486816,
+      "step": 195
+    },
+    {
+      "category": "replay",
+      "ce": 0.5626855492591858,
+      "retention_kl": 2.9130632877349854,
+      "loss": 0.708338737487793,
+      "residual_norm": 19.889054775238037,
+      "step": 196
+    },
+    {
+      "category": "list",
+      "ce": 2.403719425201416,
+      "retention_kl": 0.6997729539871216,
+      "loss": 4.842427730560303,
+      "residual_norm": 19.891510486602783,
+      "step": 197
+    },
+    {
+      "category": "list",
+      "ce": 2.6066880226135254,
+      "retention_kl": 0.5906578302383423,
+      "loss": 5.242908954620361,
+      "residual_norm": 19.894233226776123,
+      "step": 198
+    },
+    {
+      "category": "time",
+      "ce": 2.1330513954162598,
+      "retention_kl": 2.51959490776062,
+      "loss": 4.392082691192627,
+      "residual_norm": 19.89650821685791,
+      "step": 199
+    },
+    {
+      "category": "replay",
+      "ce": 0.4258386790752411,
+      "retention_kl": 1.9194061756134033,
+      "loss": 0.5218089818954468,
+      "residual_norm": 19.89919424057007,
+      "step": 200
+    },
+    {
+      "category": "conversation",
+      "ce": 0.08255298435688019,
+      "retention_kl": 4.112037658691406,
+      "loss": 0.28815487027168274,
+      "residual_norm": 19.901516437530518,
+      "step": 201
+    },
+    {
+      "category": "time",
+      "ce": 1.3208611011505127,
+      "retention_kl": 1.0561723709106445,
+      "loss": 2.694530725479126,
+      "residual_norm": 19.904975414276123,
+      "step": 202
+    },
+    {
+      "category": "list",
+      "ce": 1.3492474555969238,
+      "retention_kl": 0.5468859076499939,
+      "loss": 2.725839138031006,
+      "residual_norm": 19.908403873443604,
+      "step": 203
+    },
+    {
+      "category": "replay",
+      "ce": 0.6823405027389526,
+      "retention_kl": 2.480344772338867,
+      "loss": 0.806357741355896,
+      "residual_norm": 19.91092872619629,
+      "step": 204
+    },
+    {
+      "category": "list",
+      "ce": 1.4714092016220093,
+      "retention_kl": 0.5182119607925415,
+      "loss": 2.968729019165039,
+      "residual_norm": 19.913898944854736,
+      "step": 205
+    },
+    {
+      "category": "conversation",
+      "ce": 3.400481939315796,
+      "retention_kl": 1.1218699216842651,
+      "loss": 3.456575393676758,
+      "residual_norm": 19.917520999908447,
+      "step": 206
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.267899751663208,
+      "retention_kl": 1.9959150552749634,
+      "loss": 9.903494834899902,
+      "residual_norm": 19.921320915222168,
+      "step": 207
+    },
+    {
+      "category": "replay",
+      "ce": 1.0889532566070557,
+      "retention_kl": 1.3135837316513062,
+      "loss": 1.1546324491500854,
+      "residual_norm": 19.92491388320923,
+      "step": 208
+    },
+    {
+      "category": "list",
+      "ce": 1.395439863204956,
+      "retention_kl": 0.8811938166618347,
+      "loss": 2.834939479827881,
+      "residual_norm": 19.928128719329834,
+      "step": 209
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 1.6751518249511719,
+      "retention_kl": 2.5186309814453125,
+      "loss": 5.1513872146606445,
+      "residual_norm": 19.932109832763672,
+      "step": 210
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.2032926082611084,
+      "retention_kl": 1.3875107765197754,
+      "loss": 6.679253101348877,
+      "residual_norm": 19.935937881469727,
+      "step": 211
+    },
+    {
+      "category": "replay",
+      "ce": 0.0705048069357872,
+      "retention_kl": 0.9822241067886353,
+      "loss": 0.11961601674556732,
+      "residual_norm": 19.939064979553223,
+      "step": 212
+    },
+    {
+      "category": "format",
+      "ce": 0.5457044839859009,
+      "retention_kl": 0.8114692568778992,
+      "loss": 0.8591302037239075,
+      "residual_norm": 19.942091941833496,
+      "step": 213
+    },
+    {
+      "category": "conversation",
+      "ce": 3.7468740940093994,
+      "retention_kl": 0.9238787889480591,
+      "loss": 3.7930679321289062,
+      "residual_norm": 19.944814682006836,
+      "step": 214
+    },
+    {
+      "category": "identity",
+      "ce": 3.801637649536133,
+      "retention_kl": 1.5458065271377563,
+      "loss": 11.482203483581543,
+      "residual_norm": 19.948248863220215,
+      "step": 215
+    },
+    {
+      "category": "replay",
+      "ce": 0.7791535258293152,
+      "retention_kl": 2.4451510906219482,
+      "loss": 0.9014110565185547,
+      "residual_norm": 19.951759338378906,
+      "step": 216
+    },
+    {
+      "category": "list",
+      "ce": 2.608788251876831,
+      "retention_kl": 0.927094578742981,
+      "loss": 5.2639312744140625,
+      "residual_norm": 19.95566987991333,
+      "step": 217
+    },
+    {
+      "category": "conversation",
+      "ce": 3.701038122177124,
+      "retention_kl": 0.9205076694488525,
+      "loss": 3.747063398361206,
+      "residual_norm": 19.959298133850098,
+      "step": 218
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.992316961288452,
+      "retention_kl": 2.009148120880127,
+      "loss": 9.077407836914062,
+      "residual_norm": 19.963457107543945,
+      "step": 219
+    },
+    {
+      "category": "replay",
+      "ce": 0.17049704492092133,
+      "retention_kl": 1.519168496131897,
+      "loss": 0.24645546078681946,
+      "residual_norm": 19.96751117706299,
+      "step": 220
+    },
+    {
+      "category": "time",
+      "ce": 0.10488753020763397,
+      "retention_kl": 3.2496516704559326,
+      "loss": 0.37225764989852905,
+      "residual_norm": 19.972012519836426,
+      "step": 221
+    },
+    {
+      "category": "time",
+      "ce": 0.007570019923150539,
+      "retention_kl": 4.1550421714782715,
+      "loss": 0.2228921502828598,
+      "residual_norm": 19.97663116455078,
+      "step": 222
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.901548385620117,
+      "retention_kl": 1.3688457012176514,
+      "loss": 8.773087501525879,
+      "residual_norm": 19.981459140777588,
+      "step": 223
+    },
+    {
+      "category": "replay",
+      "ce": 0.7630265951156616,
+      "retention_kl": 1.8581072092056274,
+      "loss": 0.8559319376945496,
+      "residual_norm": 19.986207485198975,
+      "step": 224
+    },
+    {
+      "category": "identity",
+      "ce": 1.7722638845443726,
+      "retention_kl": 2.1578378677368164,
+      "loss": 5.424683570861816,
+      "residual_norm": 19.99077320098877,
+      "step": 225
+    },
+    {
+      "category": "identity",
+      "ce": 5.014097213745117,
+      "retention_kl": 1.2379595041275024,
+      "loss": 15.1041898727417,
+      "residual_norm": 19.995585918426514,
+      "step": 226
+    },
+    {
+      "category": "list",
+      "ce": 1.2897396087646484,
+      "retention_kl": 0.90399169921875,
+      "loss": 2.62467885017395,
+      "residual_norm": 20.000135898590088,
+      "step": 227
+    },
+    {
+      "category": "replay",
+      "ce": 2.0709166526794434,
+      "retention_kl": 2.8825302124023438,
+      "loss": 2.215043067932129,
+      "residual_norm": 20.00439167022705,
+      "step": 228
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.980583429336548,
+      "retention_kl": 1.6627405881881714,
+      "loss": 9.024887084960938,
+      "residual_norm": 20.009334564208984,
+      "step": 229
+    },
+    {
+      "category": "conversation",
+      "ce": 1.9315845966339111,
+      "retention_kl": 2.4963765144348145,
+      "loss": 2.056403398513794,
+      "residual_norm": 20.013853549957275,
+      "step": 230
+    },
+    {
+      "category": "conversation",
+      "ce": 3.958721160888672,
+      "retention_kl": 1.0006074905395508,
+      "loss": 4.008751392364502,
+      "residual_norm": 20.017752647399902,
+      "step": 231
+    },
+    {
+      "category": "replay",
+      "ce": 0.6954336166381836,
+      "retention_kl": 1.02449369430542,
+      "loss": 0.7466583251953125,
+      "residual_norm": 20.02166986465454,
+      "step": 232
+    },
+    {
+      "category": "format",
+      "ce": 0.06322094053030014,
+      "retention_kl": 0.5651345252990723,
+      "loss": 0.12308813631534576,
+      "residual_norm": 20.024309158325195,
+      "step": 233
+    },
+    {
+      "category": "list",
+      "ce": 2.278074264526367,
+      "retention_kl": 1.355419397354126,
+      "loss": 4.623919486999512,
+      "residual_norm": 20.026726722717285,
+      "step": 234
+    },
+    {
+      "category": "format",
+      "ce": 0.04996887966990471,
+      "retention_kl": 0.5558689832687378,
+      "loss": 0.10274676978588104,
+      "residual_norm": 20.028114795684814,
+      "step": 235
+    },
+    {
+      "category": "replay",
+      "ce": 0.257516086101532,
+      "retention_kl": 6.205557823181152,
+      "loss": 0.5677939653396606,
+      "residual_norm": 20.029998779296875,
+      "step": 236
+    },
+    {
+      "category": "conversation",
+      "ce": 2.4900786876678467,
+      "retention_kl": 2.1895911693573,
+      "loss": 2.5995583534240723,
+      "residual_norm": 20.032494068145752,
+      "step": 237
+    },
+    {
+      "category": "identity",
+      "ce": 4.069634437561035,
+      "retention_kl": 1.5349255800247192,
+      "loss": 12.285649299621582,
+      "residual_norm": 20.0357608795166,
+      "step": 238
+    },
+    {
+      "category": "identity",
+      "ce": 3.4253175258636475,
+      "retention_kl": 1.4207731485366821,
+      "loss": 10.346990585327148,
+      "residual_norm": 20.039265155792236,
+      "step": 239
+    },
+    {
+      "category": "replay",
+      "ce": 0.19744738936424255,
+      "retention_kl": 2.5985429286956787,
+      "loss": 0.32737451791763306,
+      "residual_norm": 20.04083251953125,
+      "step": 240
+    },
+    {
+      "category": "time",
+      "ce": 0.8382666707038879,
+      "retention_kl": 1.0103739500045776,
+      "loss": 1.727052092552185,
+      "residual_norm": 20.04360866546631,
+      "step": 241
+    },
+    {
+      "category": "time",
+      "ce": 0.05624103546142578,
+      "retention_kl": 3.1115434169769287,
+      "loss": 0.26805925369262695,
+      "residual_norm": 20.04610824584961,
+      "step": 242
+    },
+    {
+      "category": "identity",
+      "ce": 1.522620677947998,
+      "retention_kl": 2.139889717102051,
+      "loss": 4.674856662750244,
+      "residual_norm": 20.048808574676514,
+      "step": 243
+    },
+    {
+      "category": "replay",
+      "ce": 2.208341121673584,
+      "retention_kl": 2.7428719997406006,
+      "loss": 2.345484733581543,
+      "residual_norm": 20.05170202255249,
+      "step": 244
+    },
+    {
+      "category": "identity",
+      "ce": 3.7650110721588135,
+      "retention_kl": 2.005620241165161,
+      "loss": 11.39531421661377,
+      "residual_norm": 20.0544753074646,
+      "step": 245
+    },
+    {
+      "category": "time",
+      "ce": 0.09009698033332825,
+      "retention_kl": 1.4598336219787598,
+      "loss": 0.2531856298446655,
+      "residual_norm": 20.056515216827393,
+      "step": 246
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.082637310028076,
+      "retention_kl": 1.7354567050933838,
+      "loss": 9.334684371948242,
+      "residual_norm": 20.05930757522583,
+      "step": 247
+    },
+    {
+      "category": "replay",
+      "ce": 0.26296135783195496,
+      "retention_kl": 6.376892566680908,
+      "loss": 0.5818060040473938,
+      "residual_norm": 20.062204837799072,
+      "step": 248
+    },
+    {
+      "category": "identity",
+      "ce": 3.1126022338867188,
+      "retention_kl": 1.547100305557251,
+      "loss": 9.415162086486816,
+      "residual_norm": 20.065502643585205,
+      "step": 249
+    },
+    {
+      "category": "list",
+      "ce": 2.007178783416748,
+      "retention_kl": 0.7311952114105225,
+      "loss": 4.050917148590088,
+      "residual_norm": 20.068450450897217,
+      "step": 250
+    },
+    {
+      "category": "list",
+      "ce": 2.444333791732788,
+      "retention_kl": 0.8707017302513123,
+      "loss": 4.9322028160095215,
+      "residual_norm": 20.07173776626587,
+      "step": 251
+    },
+    {
+      "category": "replay",
+      "ce": 0.14749689400196075,
+      "retention_kl": 6.322118759155273,
+      "loss": 0.46360284090042114,
+      "residual_norm": 20.07519817352295,
+      "step": 252
+    },
+    {
+      "category": "format",
+      "ce": 3.29085111618042,
+      "retention_kl": 1.3524349927902222,
+      "loss": 5.0038981437683105,
+      "residual_norm": 20.078728675842285,
+      "step": 253
+    },
+    {
+      "category": "identity",
+      "ce": 1.6735620498657227,
+      "retention_kl": 1.8880136013031006,
+      "loss": 5.115087032318115,
+      "residual_norm": 20.082763195037842,
+      "step": 254
+    },
+    {
+      "category": "format",
+      "ce": 1.175243616104126,
+      "retention_kl": 3.315858840942383,
+      "loss": 1.928658366203308,
+      "residual_norm": 20.085644245147705,
+      "step": 255
+    },
+    {
+      "category": "replay",
+      "ce": 1.139367938041687,
+      "retention_kl": 1.4714198112487793,
+      "loss": 1.212938904762268,
+      "residual_norm": 20.0880069732666,
+      "step": 256
+    },
+    {
+      "category": "identity",
+      "ce": 0.8543769121170044,
+      "retention_kl": 2.6723625659942627,
+      "loss": 2.696748971939087,
+      "residual_norm": 20.08989191055298,
+      "step": 257
+    },
+    {
+      "category": "list",
+      "ce": 1.5269074440002441,
+      "retention_kl": 0.7992922067642212,
+      "loss": 3.0937795639038086,
+      "residual_norm": 20.092278003692627,
+      "step": 258
+    },
+    {
+      "category": "conversation",
+      "ce": 2.2953553199768066,
+      "retention_kl": 0.9083536863327026,
+      "loss": 2.340773105621338,
+      "residual_norm": 20.094327926635742,
+      "step": 259
+    },
+    {
+      "category": "replay",
+      "ce": 0.33173662424087524,
+      "retention_kl": 1.936346411705017,
+      "loss": 0.4285539388656616,
+      "residual_norm": 20.09662961959839,
+      "step": 260
+    },
+    {
+      "category": "identity",
+      "ce": 4.1536359786987305,
+      "retention_kl": 1.2971888780593872,
+      "loss": 12.52576732635498,
+      "residual_norm": 20.099510669708252,
+      "step": 261
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.2624714374542236,
+      "retention_kl": 1.749571681022644,
+      "loss": 6.8748931884765625,
+      "residual_norm": 20.103055953979492,
+      "step": 262
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.95628023147583,
+      "retention_kl": 2.809227705001831,
+      "loss": 9.009302139282227,
+      "residual_norm": 20.1063494682312,
+      "step": 263
+    },
+    {
+      "category": "replay",
+      "ce": 0.3010544776916504,
+      "retention_kl": 1.197317361831665,
+      "loss": 0.36092033982276917,
+      "residual_norm": 20.10939359664917,
+      "step": 264
+    },
+    {
+      "category": "conversation",
+      "ce": 3.2943196296691895,
+      "retention_kl": 1.777232050895691,
+      "loss": 3.38318133354187,
+      "residual_norm": 20.111781120300293,
+      "step": 265
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.8114795684814453,
+      "retention_kl": 1.6310166120529175,
+      "loss": 8.515989303588867,
+      "residual_norm": 20.11458683013916,
+      "step": 266
+    },
+    {
+      "category": "format",
+      "ce": 1.9778670072555542,
+      "retention_kl": 4.777466297149658,
+      "loss": 3.2056736946105957,
+      "residual_norm": 20.116618156433105,
+      "step": 267
+    },
+    {
+      "category": "replay",
+      "ce": 0.14778448641300201,
+      "retention_kl": 3.4145522117614746,
+      "loss": 0.31851208209991455,
+      "residual_norm": 20.11829137802124,
+      "step": 268
+    },
+    {
+      "category": "format",
+      "ce": 2.9032418727874756,
+      "retention_kl": 1.1907825469970703,
+      "loss": 4.414402008056641,
+      "residual_norm": 20.12043523788452,
+      "step": 269
+    },
+    {
+      "category": "identity",
+      "ce": 2.82338285446167,
+      "retention_kl": 1.4773186445236206,
+      "loss": 8.544013977050781,
+      "residual_norm": 20.123414993286133,
+      "step": 270
+    },
+    {
+      "category": "time",
+      "ce": 3.1549007892608643,
+      "retention_kl": 1.9893207550048828,
+      "loss": 6.409267425537109,
+      "residual_norm": 20.127049922943115,
+      "step": 271
+    },
+    {
+      "category": "replay",
+      "ce": 0.07886629551649094,
+      "retention_kl": 5.094085693359375,
+      "loss": 0.33357059955596924,
+      "residual_norm": 20.131393909454346,
+      "step": 272
+    },
+    {
+      "category": "identity",
+      "ce": 1.9665164947509766,
+      "retention_kl": 1.0146095752716064,
+      "loss": 5.95028018951416,
+      "residual_norm": 20.135436534881592,
+      "step": 273
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.8549554347991943,
+      "retention_kl": 1.7493348121643066,
+      "loss": 8.65233325958252,
+      "residual_norm": 20.140276432037354,
+      "step": 274
+    },
+    {
+      "category": "time",
+      "ce": 0.7584863901138306,
+      "retention_kl": 0.9874101877212524,
+      "loss": 1.5663433074951172,
+      "residual_norm": 20.146227836608887,
+      "step": 275
+    },
+    {
+      "category": "replay",
+      "ce": 1.0113720893859863,
+      "retention_kl": 0.8446436524391174,
+      "loss": 1.053604245185852,
+      "residual_norm": 20.15183925628662,
+      "step": 276
+    },
+    {
+      "category": "list",
+      "ce": 1.2280229330062866,
+      "retention_kl": 0.9020594358444214,
+      "loss": 2.5011489391326904,
+      "residual_norm": 20.157118320465088,
+      "step": 277
+    },
+    {
+      "category": "conversation",
+      "ce": 2.216709852218628,
+      "retention_kl": 2.1324360370635986,
+      "loss": 2.323331594467163,
+      "residual_norm": 20.16273832321167,
+      "step": 278
+    },
+    {
+      "category": "conversation",
+      "ce": 1.5944714546203613,
+      "retention_kl": 2.4175751209259033,
+      "loss": 1.7153501510620117,
+      "residual_norm": 20.16804838180542,
+      "step": 279
+    },
+    {
+      "category": "replay",
+      "ce": 1.5332155227661133,
+      "retention_kl": 0.9899455904960632,
+      "loss": 1.5827127695083618,
+      "residual_norm": 20.17284393310547,
+      "step": 280
+    },
+    {
+      "category": "list",
+      "ce": 1.8157140016555786,
+      "retention_kl": 0.5709223747253418,
+      "loss": 3.6599740982055664,
+      "residual_norm": 20.177090167999268,
+      "step": 281
+    },
+    {
+      "category": "identity",
+      "ce": 3.850712776184082,
+      "retention_kl": 1.2895593643188477,
+      "loss": 11.616616249084473,
+      "residual_norm": 20.181942462921143,
+      "step": 282
+    },
+    {
+      "category": "format",
+      "ce": 1.6541705131530762,
+      "retention_kl": 2.090407371520996,
+      "loss": 2.5857760906219482,
+      "residual_norm": 20.185853958129883,
+      "step": 283
+    },
+    {
+      "category": "replay",
+      "ce": 0.19354861974716187,
+      "retention_kl": 1.2669216394424438,
+      "loss": 0.25689470767974854,
+      "residual_norm": 20.18989324569702,
+      "step": 284
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 3.4051668643951416,
+      "retention_kl": 1.4723912477493286,
+      "loss": 10.2891206741333,
+      "residual_norm": 20.19366216659546,
+      "step": 285
+    },
+    {
+      "category": "time",
+      "ce": 0.001589128514751792,
+      "retention_kl": 2.0160281658172607,
+      "loss": 0.10397966206073761,
+      "residual_norm": 20.19725465774536,
+      "step": 286
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 1.80636465549469,
+      "retention_kl": 1.3553545475006104,
+      "loss": 5.486861705780029,
+      "residual_norm": 20.201188564300537,
+      "step": 287
+    },
+    {
+      "category": "replay",
+      "ce": 1.4243206977844238,
+      "retention_kl": 1.3298060894012451,
+      "loss": 1.4908109903335571,
+      "residual_norm": 20.20506000518799,
+      "step": 288
+    },
+    {
+      "category": "time",
+      "ce": 0.0015103816986083984,
+      "retention_kl": 4.024179935455322,
+      "loss": 0.20422975718975067,
+      "residual_norm": 20.208261013031006,
+      "step": 289
+    },
+    {
+      "category": "list",
+      "ce": 1.846713662147522,
+      "retention_kl": 0.6850031018257141,
+      "loss": 3.727677583694458,
+      "residual_norm": 20.21120023727417,
+      "step": 290
+    },
+    {
+      "category": "conversation",
+      "ce": 2.0769269466400146,
+      "retention_kl": 0.9645420908927917,
+      "loss": 2.1251540184020996,
+      "residual_norm": 20.213916301727295,
+      "step": 291
+    },
+    {
+      "category": "replay",
+      "ce": 0.2547018229961395,
+      "retention_kl": 0.6616759300231934,
+      "loss": 0.2877856194972992,
+      "residual_norm": 20.2149977684021,
+      "step": 292
+    },
+    {
+      "category": "list",
+      "ce": 1.3440970182418823,
+      "retention_kl": 0.5601329207420349,
+      "loss": 2.716200590133667,
+      "residual_norm": 20.21678352355957,
+      "step": 293
+    },
+    {
+      "category": "identity",
+      "ce": 3.050111770629883,
+      "retention_kl": 1.827189326286316,
+      "loss": 9.241694450378418,
+      "residual_norm": 20.21878719329834,
+      "step": 294
+    },
+    {
+      "category": "format",
+      "ce": 0.4704524278640747,
+      "retention_kl": 0.756535530090332,
+      "loss": 0.7435054183006287,
+      "residual_norm": 20.22077465057373,
+      "step": 295
+    },
+    {
+      "category": "replay",
+      "ce": 0.34519776701927185,
+      "retention_kl": 2.25508189201355,
+      "loss": 0.4579518735408783,
+      "residual_norm": 20.22275161743164,
+      "step": 296
+    },
+    {
+      "category": "conversation",
+      "ce": 3.4481964111328125,
+      "retention_kl": 0.9341916441917419,
+      "loss": 3.494905948638916,
+      "residual_norm": 20.224960803985596,
+      "step": 297
+    },
+    {
+      "category": "list",
+      "ce": 2.4209773540496826,
+      "retention_kl": 0.9580480456352234,
+      "loss": 4.889857292175293,
+      "residual_norm": 20.227964878082275,
+      "step": 298
+    },
+    {
+      "category": "identity",
+      "ce": 2.0830488204956055,
+      "retention_kl": 2.3857338428497314,
+      "loss": 6.368432998657227,
+      "residual_norm": 20.230161666870117,
+      "step": 299
+    },
+    {
+      "category": "replay",
+      "ce": 0.12819665670394897,
+      "retention_kl": 2.9189071655273438,
+      "loss": 0.2741420269012451,
+      "residual_norm": 20.232694149017334,
+      "step": 300
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.7093758583068848,
+      "retention_kl": 1.6700714826583862,
+      "loss": 8.211631774902344,
+      "residual_norm": 20.23523712158203,
+      "step": 301
+    },
+    {
+      "category": "conversation",
+      "ce": 3.8876001834869385,
+      "retention_kl": 1.1938902139663696,
+      "loss": 3.9472947120666504,
+      "residual_norm": 20.23758363723755,
+      "step": 302
+    },
+    {
+      "category": "conversation",
+      "ce": 3.866403818130493,
+      "retention_kl": 1.1899670362472534,
+      "loss": 3.9259021282196045,
+      "residual_norm": 20.239800930023193,
+      "step": 303
+    },
+    {
+      "category": "replay",
+      "ce": 0.005279534962028265,
+      "retention_kl": 1.7626898288726807,
+      "loss": 0.09341402351856232,
+      "residual_norm": 20.24180841445923,
+      "step": 304
+    },
+    {
+      "category": "identity",
+      "ce": 4.132046222686768,
+      "retention_kl": 1.2081481218338013,
+      "loss": 12.456546783447266,
+      "residual_norm": 20.24384832382202,
+      "step": 305
+    },
+    {
+      "category": "identity",
+      "ce": 2.8915910720825195,
+      "retention_kl": 1.7898093461990356,
+      "loss": 8.764264106750488,
+      "residual_norm": 20.24630641937256,
+      "step": 306
+    },
+    {
+      "category": "list",
+      "ce": 2.130641460418701,
+      "retention_kl": 0.68375563621521,
+      "loss": 4.295470714569092,
+      "residual_norm": 20.247730255126953,
+      "step": 307
+    },
+    {
+      "category": "replay",
+      "ce": 0.4560859799385071,
+      "retention_kl": 2.4277071952819824,
+      "loss": 0.5774713158607483,
+      "residual_norm": 20.249572277069092,
+      "step": 308
+    },
+    {
+      "category": "list",
+      "ce": 1.1110880374908447,
+      "retention_kl": 0.9515581727027893,
+      "loss": 2.269753932952881,
+      "residual_norm": 20.251717567443848,
+      "step": 309
+    },
+    {
+      "category": "conversation",
+      "ce": 1.2528316974639893,
+      "retention_kl": 2.5155067443847656,
+      "loss": 1.3786070346832275,
+      "residual_norm": 20.254191398620605,
+      "step": 310
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 1.38044011592865,
+      "retention_kl": 2.042407751083374,
+      "loss": 4.243440628051758,
+      "residual_norm": 20.2569637298584,
+      "step": 311
+    },
+    {
+      "category": "replay",
+      "ce": 2.9927210807800293,
+      "retention_kl": 1.7466191053390503,
+      "loss": 3.080052137374878,
+      "residual_norm": 20.259198665618896,
+      "step": 312
+    },
+    {
+      "category": "time",
+      "ce": 0.002944654319435358,
+      "retention_kl": 3.572690010070801,
+      "loss": 0.1845238208770752,
+      "residual_norm": 20.261208534240723,
+      "step": 313
+    },
+    {
+      "category": "list",
+      "ce": 2.1910903453826904,
+      "retention_kl": 0.7608504295349121,
+      "loss": 4.420223236083984,
+      "residual_norm": 20.262890815734863,
+      "step": 314
+    },
+    {
+      "category": "time",
+      "ce": 0.0019044600194320083,
+      "retention_kl": 3.66748309135437,
+      "loss": 0.18718306720256805,
+      "residual_norm": 20.264384269714355,
+      "step": 315
+    },
+    {
+      "category": "replay",
+      "ce": 0.3507106900215149,
+      "retention_kl": 1.6198489665985107,
+      "loss": 0.4317031502723694,
+      "residual_norm": 20.265891551971436,
+      "step": 316
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.493293523788452,
+      "retention_kl": 2.7379722595214844,
+      "loss": 7.61677885055542,
+      "residual_norm": 20.267730712890625,
+      "step": 317
+    },
+    {
+      "category": "identity",
+      "ce": 1.271743893623352,
+      "retention_kl": 2.4421942234039307,
+      "loss": 3.9373414516448975,
+      "residual_norm": 20.26983404159546,
+      "step": 318
+    },
+    {
+      "category": "conversation",
+      "ce": 1.6684266328811646,
+      "retention_kl": 0.9487997889518738,
+      "loss": 1.7158665657043457,
+      "residual_norm": 20.272321701049805,
+      "step": 319
+    },
+    {
+      "category": "replay",
+      "ce": 2.0312936305999756,
+      "retention_kl": 4.928235054016113,
+      "loss": 2.277705430984497,
+      "residual_norm": 20.274242401123047,
+      "step": 320
+    },
+    {
+      "category": "time",
+      "ce": 0.05473116785287857,
+      "retention_kl": 2.1773571968078613,
+      "loss": 0.21833020448684692,
+      "residual_norm": 20.276826858520508,
+      "step": 321
+    },
+    {
+      "category": "identity",
+      "ce": 2.0941050052642822,
+      "retention_kl": 1.9521479606628418,
+      "loss": 6.379922866821289,
+      "residual_norm": 20.28036069869995,
+      "step": 322
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.6827027797698975,
+      "retention_kl": 1.7528258562088013,
+      "loss": 8.135749816894531,
+      "residual_norm": 20.284727096557617,
+      "step": 323
+    },
+    {
+      "category": "replay",
+      "ce": 0.3798309862613678,
+      "retention_kl": 1.8990496397018433,
+      "loss": 0.4747834801673889,
+      "residual_norm": 20.288029193878174,
+      "step": 324
+    },
+    {
+      "category": "time",
+      "ce": 0.032844532281160355,
+      "retention_kl": 2.1577060222625732,
+      "loss": 0.17357435822486877,
+      "residual_norm": 20.29202127456665,
+      "step": 325
+    },
+    {
+      "category": "conversation",
+      "ce": 1.0623353719711304,
+      "retention_kl": 2.509382724761963,
+      "loss": 1.1878044605255127,
+      "residual_norm": 20.296366691589355,
+      "step": 326
+    },
+    {
+      "category": "list",
+      "ce": 1.9210022687911987,
+      "retention_kl": 0.6547934412956238,
+      "loss": 3.874744176864624,
+      "residual_norm": 20.300418376922607,
+      "step": 327
+    },
+    {
+      "category": "replay",
+      "ce": 0.6889874339103699,
+      "retention_kl": 1.334607481956482,
+      "loss": 0.7557178139686584,
+      "residual_norm": 20.304327964782715,
+      "step": 328
+    },
+    {
+      "category": "list",
+      "ce": 2.894209861755371,
+      "retention_kl": 0.8110809922218323,
+      "loss": 5.828973770141602,
+      "residual_norm": 20.307384967803955,
+      "step": 329
+    },
+    {
+      "category": "list",
+      "ce": 0.9865617156028748,
+      "retention_kl": 0.9652997255325317,
+      "loss": 2.021388530731201,
+      "residual_norm": 20.31086015701294,
+      "step": 330
+    },
+    {
+      "category": "format",
+      "ce": 1.5227692127227783,
+      "retention_kl": 2.173107624053955,
+      "loss": 2.3928093910217285,
+      "residual_norm": 20.313594341278076,
+      "step": 331
+    },
+    {
+      "category": "replay",
+      "ce": 1.3718438148498535,
+      "retention_kl": 2.401292085647583,
+      "loss": 1.4919084310531616,
+      "residual_norm": 20.316169261932373,
+      "step": 332
+    },
+    {
+      "category": "conversation",
+      "ce": 2.8793232440948486,
+      "retention_kl": 1.913002371788025,
+      "loss": 2.974973440170288,
+      "residual_norm": 20.318307399749756,
+      "step": 333
+    },
+    {
+      "category": "list",
+      "ce": 2.281468391418457,
+      "retention_kl": 0.570695161819458,
+      "loss": 4.5914716720581055,
+      "residual_norm": 20.320230960845947,
+      "step": 334
+    },
+    {
+      "category": "identity",
+      "ce": 0.8180922865867615,
+      "retention_kl": 2.8940932750701904,
+      "loss": 2.5989813804626465,
+      "residual_norm": 20.321789741516113,
+      "step": 335
+    },
+    {
+      "category": "replay",
+      "ce": 1.1396541595458984,
+      "retention_kl": 1.1616706848144531,
+      "loss": 1.197737693786621,
+      "residual_norm": 20.324055671691895,
+      "step": 336
+    },
+    {
+      "category": "identity",
+      "ce": 3.463087797164917,
+      "retention_kl": 1.5229169130325317,
+      "loss": 10.465409278869629,
+      "residual_norm": 20.32759428024292,
+      "step": 337
+    },
+    {
+      "category": "time",
+      "ce": 0.047535594552755356,
+      "retention_kl": 1.4872511625289917,
+      "loss": 0.16943374276161194,
+      "residual_norm": 20.3302264213562,
+      "step": 338
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 1.2803393602371216,
+      "retention_kl": 2.056950092315674,
+      "loss": 3.9438657760620117,
+      "residual_norm": 20.333112239837646,
+      "step": 339
+    },
+    {
+      "category": "replay",
+      "ce": 0.13416413962841034,
+      "retention_kl": 0.7853100299835205,
+      "loss": 0.17342963814735413,
+      "residual_norm": 20.33577871322632,
+      "step": 340
+    },
+    {
+      "category": "time",
+      "ce": 0.0022339646238833666,
+      "retention_kl": 1.8489036560058594,
+      "loss": 0.09691311419010162,
+      "residual_norm": 20.33788251876831,
+      "step": 341
+    },
+    {
+      "category": "time",
+      "ce": 0.0009143914794549346,
+      "retention_kl": 3.394228458404541,
+      "loss": 0.17154021561145782,
+      "residual_norm": 20.339706420898438,
+      "step": 342
+    },
+    {
+      "category": "conversation",
+      "ce": 3.3309266567230225,
+      "retention_kl": 1.000929832458496,
+      "loss": 3.3809731006622314,
+      "residual_norm": 20.341893672943115,
+      "step": 343
+    },
+    {
+      "category": "replay",
+      "ce": 0.07116266340017319,
+      "retention_kl": 2.0475573539733887,
+      "loss": 0.17354053258895874,
+      "residual_norm": 20.343997478485107,
+      "step": 344
+    },
+    {
+      "category": "time",
+      "ce": 1.8144325017929077,
+      "retention_kl": 2.599111795425415,
+      "loss": 3.7588205337524414,
+      "residual_norm": 20.345674991607666,
+      "step": 345
+    },
+    {
+      "category": "identity",
+      "ce": 1.7907295227050781,
+      "retention_kl": 1.0695897340774536,
+      "loss": 5.425668239593506,
+      "residual_norm": 20.347373962402344,
+      "step": 346
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.10349178314209,
+      "retention_kl": 2.2452096939086914,
+      "loss": 6.422735691070557,
+      "residual_norm": 20.349830627441406,
+      "step": 347
+    },
+    {
+      "category": "replay",
+      "ce": 2.4122509956359863,
+      "retention_kl": 3.104802131652832,
+      "loss": 2.567491054534912,
+      "residual_norm": 20.35236692428589,
+      "step": 348
+    },
+    {
+      "category": "conversation",
+      "ce": 1.85595703125,
+      "retention_kl": 2.244455099105835,
+      "loss": 1.9681798219680786,
+      "residual_norm": 20.35558271408081,
+      "step": 349
+    },
+    {
+      "category": "time",
+      "ce": 0.030341455712914467,
+      "retention_kl": 2.1058735847473145,
+      "loss": 0.1659765988588333,
+      "residual_norm": 20.360018730163574,
+      "step": 350
+    },
+    {
+      "category": "format",
+      "ce": 1.2819674015045166,
+      "retention_kl": 3.357921600341797,
+      "loss": 2.0908472537994385,
+      "residual_norm": 20.363266468048096,
+      "step": 351
+    },
+    {
+      "category": "replay",
+      "ce": 0.10641270130872726,
+      "retention_kl": 2.0506935119628906,
+      "loss": 0.20894737541675568,
+      "residual_norm": 20.36741590499878,
+      "step": 352
+    },
+    {
+      "category": "identity",
+      "ce": 1.6622509956359863,
+      "retention_kl": 1.074249029159546,
+      "loss": 5.040465354919434,
+      "residual_norm": 20.371509075164795,
+      "step": 353
+    },
+    {
+      "category": "conversation",
+      "ce": 0.895923376083374,
+      "retention_kl": 2.597179412841797,
+      "loss": 1.0257823467254639,
+      "residual_norm": 20.37611675262451,
+      "step": 354
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 1.1026291847229004,
+      "retention_kl": 3.2146005630493164,
+      "loss": 3.4686176776885986,
+      "residual_norm": 20.380943775177002,
+      "step": 355
+    },
+    {
+      "category": "replay",
+      "ce": 0.8791680335998535,
+      "retention_kl": 1.194427490234375,
+      "loss": 0.9388893842697144,
+      "residual_norm": 20.385817050933838,
+      "step": 356
+    },
+    {
+      "category": "conversation",
+      "ce": 0.0896671861410141,
+      "retention_kl": 3.5823707580566406,
+      "loss": 0.2687857151031494,
+      "residual_norm": 20.38988447189331,
+      "step": 357
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.656266212463379,
+      "retention_kl": 1.886285424232483,
+      "loss": 8.06311321258545,
+      "residual_norm": 20.394679069519043,
+      "step": 358
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 1.029165506362915,
+      "retention_kl": 3.2367963790893555,
+      "loss": 3.2493362426757812,
+      "residual_norm": 20.399744033813477,
+      "step": 359
+    },
+    {
+      "category": "replay",
+      "ce": 1.3167502880096436,
+      "retention_kl": 3.3679885864257812,
+      "loss": 1.4851497411727905,
+      "residual_norm": 20.40392017364502,
+      "step": 360
+    },
+    {
+      "category": "list",
+      "ce": 2.293185234069824,
+      "retention_kl": 1.0210992097854614,
+      "loss": 4.637425422668457,
+      "residual_norm": 20.408896446228027,
+      "step": 361
+    },
+    {
+      "category": "identity",
+      "ce": 3.456345558166504,
+      "retention_kl": 1.3846595287322998,
+      "loss": 10.43826961517334,
+      "residual_norm": 20.41460418701172,
+      "step": 362
+    },
+    {
+      "category": "conversation",
+      "ce": 0.07462883740663528,
+      "retention_kl": 3.618054151535034,
+      "loss": 0.25553154945373535,
+      "residual_norm": 20.41949987411499,
+      "step": 363
+    },
+    {
+      "category": "replay",
+      "ce": 0.6692541241645813,
+      "retention_kl": 3.057288646697998,
+      "loss": 0.8221185803413391,
+      "residual_norm": 20.424236297607422,
+      "step": 364
+    },
+    {
+      "category": "time",
+      "ce": 0.054686009883880615,
+      "retention_kl": 2.955554723739624,
+      "loss": 0.25714975595474243,
+      "residual_norm": 20.428517818450928,
+      "step": 365
+    },
+    {
+      "category": "time",
+      "ce": 0.050606198608875275,
+      "retention_kl": 2.9617834091186523,
+      "loss": 0.24930156767368317,
+      "residual_norm": 20.43241786956787,
+      "step": 366
+    },
+    {
+      "category": "list",
+      "ce": 2.5307669639587402,
+      "retention_kl": 0.6780540347099304,
+      "loss": 5.0954365730285645,
+      "residual_norm": 20.436251163482666,
+      "step": 367
+    },
+    {
+      "category": "replay",
+      "ce": 0.03641640394926071,
+      "retention_kl": 2.5131845474243164,
+      "loss": 0.16207563877105713,
+      "residual_norm": 20.439738750457764,
+      "step": 368
+    },
+    {
+      "category": "time",
+      "ce": 2.815521001815796,
+      "retention_kl": 2.2847650051116943,
+      "loss": 5.7452802658081055,
+      "residual_norm": 20.444239616394043,
+      "step": 369
+    },
+    {
+      "category": "list",
+      "ce": 0.8845399022102356,
+      "retention_kl": 0.9787759184837341,
+      "loss": 1.8180185556411743,
+      "residual_norm": 20.44920253753662,
+      "step": 370
+    },
+    {
+      "category": "format",
+      "ce": 1.030419111251831,
+      "retention_kl": 3.224492311477661,
+      "loss": 1.7068532705307007,
+      "residual_norm": 20.45310878753662,
+      "step": 371
+    },
+    {
+      "category": "replay",
+      "ce": 2.289738893508911,
+      "retention_kl": 1.77311110496521,
+      "loss": 2.378394365310669,
+      "residual_norm": 20.45718288421631,
+      "step": 372
+    },
+    {
+      "category": "identity",
+      "ce": 2.684992790222168,
+      "retention_kl": 1.7869606018066406,
+      "loss": 8.144326210021973,
+      "residual_norm": 20.46166229248047,
+      "step": 373
+    },
+    {
+      "category": "time",
+      "ce": 0.004797953646630049,
+      "retention_kl": 4.583775043487549,
+      "loss": 0.23878465592861176,
+      "residual_norm": 20.4659686088562,
+      "step": 374
+    },
+    {
+      "category": "conversation",
+      "ce": 3.5400936603546143,
+      "retention_kl": 1.1214359998703003,
+      "loss": 3.596165418624878,
+      "residual_norm": 20.4703426361084,
+      "step": 375
+    },
+    {
+      "category": "replay",
+      "ce": 0.09176493436098099,
+      "retention_kl": 2.008415460586548,
+      "loss": 0.19218569993972778,
+      "residual_norm": 20.474302291870117,
+      "step": 376
+    },
+    {
+      "category": "list",
+      "ce": 1.730714201927185,
+      "retention_kl": 0.6314066648483276,
+      "loss": 3.4929988384246826,
+      "residual_norm": 20.477895259857178,
+      "step": 377
+    },
+    {
+      "category": "conversation",
+      "ce": 2.6304335594177246,
+      "retention_kl": 0.7758644819259644,
+      "loss": 2.669226884841919,
+      "residual_norm": 20.481313705444336,
+      "step": 378
+    },
+    {
+      "category": "adverse_plan",
+      "ce": 2.6057939529418945,
+      "retention_kl": 1.7051609754562378,
+      "loss": 7.902639865875244,
+      "residual_norm": 20.48466968536377,
+      "step": 379
+    },
+    {
+      "category": "replay",
+      "ce": 0.5039910674095154,
+      "retention_kl": 2.413726568222046,
+      "loss": 0.6246774196624756,
+      "residual_norm": 20.486860275268555,
+      "step": 380
+    },
+    {
+      "category": "format",
+      "ce": 1.8072590827941895,
+      "retention_kl": 5.015843391418457,
+      "loss": 2.9616808891296387,
+      "residual_norm": 20.48814868927002,
+      "step": 381
+    },
+    {
+      "category": "time",
+      "ce": 0.013942357152700424,
+      "retention_kl": 3.0709011554718018,
+      "loss": 0.18142977356910706,
+      "residual_norm": 20.489637851715088,
+      "step": 382
+    },
+    {
+      "category": "list",
+      "ce": 1.9366756677627563,
+      "retention_kl": 0.7829799652099609,
+      "loss": 3.9125003814697266,
+      "residual_norm": 20.49095630645752,
+      "step": 383
+    },
+    {
+      "category": "replay",
+      "ce": 0.010884331539273262,
+      "retention_kl": 3.0650243759155273,
+      "loss": 0.16413554549217224,
+      "residual_norm": 20.492432594299316,
+      "step": 384
+    },
+    {
+      "category": "format",
+      "ce": 0.04012728109955788,
+      "retention_kl": 1.302779197692871,
+      "loss": 0.1253298819065094,
+      "residual_norm": 20.49324941635132,
+      "step": 385
+    },
+    {
+      "category": "conversation",
+      "ce": 3.6331465244293213,
+      "retention_kl": 0.9734150171279907,
+      "loss": 3.6818172931671143,
+      "residual_norm": 20.4949688911438,
+      "step": 386
+    },
+    {
+      "category": "identity",
+      "ce": 2.419320583343506,
+      "retention_kl": 1.6185587644577026,
+      "loss": 7.3388895988464355,
+      "residual_norm": 20.497804641723633,
+      "step": 387
+    },
+    {
+      "category": "replay",
+      "ce": 0.10131455957889557,
+      "retention_kl": 6.527364253997803,
+      "loss": 0.4276827573776245,
+      "residual_norm": 20.499581336975098,
+      "step": 388
+    },
+    {
+      "category": "conversation",
+      "ce": 0.1487872302532196,
+      "retention_kl": 2.690617799758911,
+      "loss": 0.28331810235977173,
+      "residual_norm": 20.50203037261963,
+      "step": 389
+    },
+    {
+      "category": "identity",
+      "ce": 3.1094160079956055,
+      "retention_kl": 1.5315699577331543,
+      "loss": 9.404826164245605,
+      "residual_norm": 20.50482177734375,
+      "step": 390
+    },
+    {
+      "category": "time",
+      "ce": 0.0042210291139781475,
+      "retention_kl": 3.023729085922241,
+      "loss": 0.1596285104751587,
+      "residual_norm": 20.507893562316895,
+      "step": 391
+    },
+    {
+      "category": "replay",
+      "ce": 1.6959444284439087,
+      "retention_kl": 2.6285524368286133,
+      "loss": 1.8273720741271973,
+      "residual_norm": 20.51105546951294,
+      "step": 392
+    },
+    {
+      "category": "time",
+      "ce": 2.8433046340942383,
+      "retention_kl": 2.94395112991333,
+      "loss": 5.833806991577148,
+      "residual_norm": 20.513844966888428,
+      "step": 393
+    },
+    {
+      "category": "list",
+      "ce": 1.2327460050582886,
+      "retention_kl": 0.6093459129333496,
+      "loss": 2.4959592819213867,
+      "residual_norm": 20.517355918884277,
+      "step": 394
+    },
+    {
+      "category": "format",
+      "ce": 0.7174189686775208,
+      "retention_kl": 4.972870826721191,
+      "loss": 1.3247720003128052,
+      "residual_norm": 20.520426750183105,
+      "step": 395
+    },
+    {
+      "category": "replay",
+      "ce": 0.26437756419181824,
+      "retention_kl": 2.153369426727295,
+      "loss": 0.3720460534095764,
+      "residual_norm": 20.523351192474365,
+      "step": 396
+    },
+    {
+      "category": "list",
+      "ce": 0.8120623826980591,
+      "retention_kl": 0.9630386233329773,
+      "loss": 1.6722767353057861,
+      "residual_norm": 20.5270938873291,
+      "step": 397
+    },
+    {
+      "category": "identity",
+      "ce": 4.431045055389404,
+      "retention_kl": 1.4459912776947021,
+      "loss": 13.365434646606445,
+      "residual_norm": 20.531253337860107,
+      "step": 398
+    },
+    {
+      "category": "identity",
+      "ce": 3.1526401042938232,
+      "retention_kl": 1.3769938945770264,
+      "loss": 9.526769638061523,
+      "residual_norm": 20.536473751068115,
+      "step": 399
+    },
+    {
+      "category": "replay",
+      "ce": 0.2446741908788681,
+      "retention_kl": 1.4972251653671265,
+      "loss": 0.31953543424606323,
+      "residual_norm": 20.542091846466064,
+      "step": 400
+    }
+  ],
+  "individual_sha256": "43f18da84cde510f0dee6e9bf00c9f2c9cfd3640ec090bfaef2d121dcda6efb3",
+  "sources": {
+    "runs\\spora-revision-working-state-residual-v3\\integrated.pt": "22dcbad26d53922882a6d1d9c82f794d6240f99093c716c48a3c01e8046c359c",
+    "data\\spora-open-chat-behavior-training-20261212.json": "a725441533a004bceea359f98758d9d009febcc34085e535dedf67c8073ada4e",
+    "data\\spora-open-chat-behavior-training-v2-20261212.json": "5c3dcba24e82fd955a9340acfb81ad6bec1157364c7e105ba276ea32e8196e14",
+    "data\\spora-revision-working-state-training-20261212.json": "1a9a8f6f2046f200b99cf5e5123b8acc571cb65331e679687c3285637f8eafaf",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\config.json": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\model.safetensors": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\tokenizer.json": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "D:\\SPORA\\runs\\open-base-deepseek-r1-1.5b-ad9f0ae\\tokenizer_config.json": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5",
+    "D:\\SPORA\\scripts\\train_spora_open_chat_residual.py": "868755f54ee75bca9fdf685f318edfbc5f3d743b58609053c580d8a879f420f1"
+  },
+  "candidate_sha256": "bfdd7a4bd978e19885cf6e8e7af698599d66298d936e0b1cbfbed01c26c3da23",
+  "seconds": 172.23243620002177,
+  "peak_cuda_bytes": 3809745920
+}
