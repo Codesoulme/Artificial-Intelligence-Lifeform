@@ -70,9 +70,9 @@ $env:PYTHONPATH="$PWD\runs\open-base-deps;$PWD;$PWD\scripts"
   --profile runs/spora-awake-local
 ```
 
-配套单元测试 `tests.test_self_healing_runtime` 与 `tests.test_recovery_bundle_store` 全部通过。
+配套单元测试 `tests.test_self_healing_runtime` 与 `tests.test_recovery_bundle_store` 共 `16/16` 通过。
 
-审计完成后自动创建不可变恢复包 `awake-dna-recovery-v6-recovery`，包含 EMA、精确蓝图和审计结果。恢复包清单摘要为 `be3be80676331eae903f84cb3a8a41f31bf924fe19ae52bed0438a233a7e6b1b`。活动指针使用带校验和的 v2 信封，并写入 `active.json` 与 `active.json.bak` 两份；实际读取确认两份均有效，主指针未降级。`tests.test_recovery_bundle_store` 的 6 项测试验证了包篡改、路径逃逸、活动指针中断、单副本指针损坏回退、双副本损坏拒绝和回滚。
+审计完成后自动创建不可变恢复包 `awake-dna-recovery-v6-recovery`，包含 EMA、精确蓝图和审计结果。恢复包清单摘要为 `be3be80676331eae903f84cb3a8a41f31bf924fe19ae52bed0438a233a7e6b1b`。活动指针使用带校验和的 v2 信封，并写入 `active.json` 与 `active.json.bak` 两份；实际读取确认两份均有效，主指针未降级。组合测试覆盖单比特权重变化、NaN/Inf、DNA 张量文件改写、包文件缺失、清单字段篡改、路径逃逸、活动指针中断、单副本指针损坏回退、双副本损坏拒绝和回滚。
 
 ## 结论
 
@@ -85,8 +85,7 @@ $env:PYTHONPATH="$PWD\runs\open-base-deps;$PWD;$PWD\scripts"
 ## 尚未完成
 
 - 周期快照调度、磁盘配额和保留策略；
-- 原子恢复提交、失败回滚和崩溃恢复；
-- 位级翻转、随机噪声、NaN/Inf、张量截断和文件级损坏的独立测试；
+- 随机噪声、张量截断和真实磁盘 I/O 故障注入；
 - 自动恢复控制器与在线模型加载器的隔离；
 - 恢复后真实多轮聊天、记忆来源和身份边界复核；
 - 人工审批和默认入口启用门槛。

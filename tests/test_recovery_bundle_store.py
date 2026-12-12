@@ -102,6 +102,35 @@ class RecoveryBundleStoreTests(unittest.TestCase):
             inspect_bundle(self.root, 'bundle-1')
         self.assertTrue(first['manifest_sha256'])
 
+    def test_missing_bundle_file_and_manifest_change_are_rejected_by_active_load(self):
+        bundle = create_bundle(
+            self.root,
+            'bundle-1',
+            {'weights.pt': self.source_one, 'state.json': self.source_two},
+        )
+        activate_bundle(
+            self.root,
+            'bundle-1',
+            expected_manifest_sha256=bundle['manifest_sha256'],
+        )
+        (self.root / 'bundles' / 'bundle-1' / 'state.json').unlink()
+        with self.assertRaisesRegex(ValueError, 'verification failed'):
+            load_active_bundle(self.root)
+
+    def test_manifest_field_change_breaks_pointer_digest(self):
+        bundle = create_bundle(self.root, 'bundle-1', {'file.bin': self.source_one})
+        activate_bundle(
+            self.root,
+            'bundle-1',
+            expected_manifest_sha256=bundle['manifest_sha256'],
+        )
+        manifest_path = self.root / 'bundles' / 'bundle-1' / 'manifest.json'
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+        manifest['metadata']['tampered'] = True
+        manifest_path.write_text(json.dumps(manifest), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'differs from its pointer'):
+            load_active_bundle(self.root)
+
 
 if __name__ == '__main__':
     unittest.main()

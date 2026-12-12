@@ -83,6 +83,28 @@ class SelfHealingRuntimeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'another blueprint'):
             blueprint.repair_verified(exact, other.diagnose(exact))
 
+    def test_single_bit_weight_change_is_detected_and_repaired(self):
+        blueprint = DnaShadow({'weight': torch.tensor([1., -2., 0.])})
+        damaged = {'weight': blueprint.tensors['weight'].clone()}
+        bits = damaged['weight'].view(torch.int32)
+        bits[0] ^= 1
+        diagnosis = blueprint.diagnose(damaged)
+        self.assertEqual(diagnosis.masks['weight'].tolist(), [True, False, False])
+        repaired, count = blueprint.repair_verified(damaged, diagnosis)
+        self.assertEqual(count, {'weight': 1})
+        torch.testing.assert_close(repaired['weight'], torch.tensor([1., -2., 0.]))
+
+    def test_saved_dna_tensor_rewrite_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'dna.pt'
+            shadow = DnaShadow({'weight': torch.tensor([1., 2.])})
+            shadow.save(path)
+            payload = torch.load(path, map_location='cpu', weights_only=True)
+            payload['tensors']['weight'][0] = 3.
+            torch.save(payload, path)
+            with self.assertRaisesRegex(ValueError, 'corrupted'):
+                DnaShadow.load(path)
+
     def test_awake_ticks_are_written_to_ledger(self):
         torch.manual_seed(19)
         model = TemporalSPORA(TemporalConfig(width=16, layers=2, heads=1,
