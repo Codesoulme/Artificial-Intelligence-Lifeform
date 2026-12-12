@@ -94,6 +94,34 @@ v5：1. 保存记忆和经历。 2. 识别和记忆关键事件和信息。 3. �
 
 这组结果说明增加层覆盖可能有效，但当前训练目标和数据仍不足以稳定迁移开放行为；不能只看训练损失或一个新鲜组就晋升。
 
+## 实验六：十九层 LoRA + 开放行为课程 v2
+
+针对 v1 的雨天替代失败，新增 20 段项目自写多轮课程，覆盖：
+
+- 恶劣天气改期与取消
+- 数量更新
+- 约束替换
+- 次序调整
+- 未知事实拒答
+- 身份与虚构经历分离
+- 严格编号格式
+
+保持 19 层、rank 8、256 步和学习率不变，只增加课程后重训。
+
+结果：
+
+| 数据集 | v5 稳定组合 | 十九层 LoRA v2 |
+| --- | ---: | ---: |
+| 新鲜多轮整组 | 3/10 | **4/10** |
+| 新鲜多轮逐轮 | 11/21 | **12/21** |
+| 开放聊天 | 10/10 | **10/10** |
+| 旧聊天回归 | 9/9 | **9/9** |
+| 多话题长对话 | 7/7 | **5/7** |
+| 多话题自然结束 | 20/20 | **19/20，1 次截断** |
+| 持久读取 | 32/32 | **32/32** |
+
+v2 成功修复了雨天替代，并让开放聊天恢复 `10/10`；但多话题集出现两个失败和一个截断，说明新增课程改善了局部场景，却破坏了较长历史下的条件计划和时空联合回答。依据晋升门禁，v2 仍不替换默认。
+
 ## 决策
 
 - 默认行为残差继续使用 v5。
@@ -132,6 +160,11 @@ v5：1. 保存记忆和经历。 2. 识别和记忆关键事件和信息。 3. �
 - [v5 新鲜对话基线](../runs/research/spora-local-named-baseline-v5-fresh.json)
 - [十九层 LoRA 训练与内部复核](../runs/research/spora-multilayer-dialogue-lora-v5-v1/result.json)
 - [十九层 LoRA 开放聊天结果](../runs/research/spora-open-chat-v14-multilayer-lora/result.json)
+- [十九层 LoRA v2 训练与内部复核](../runs/research/spora-multilayer-dialogue-lora-v5-v2/result.json)
+- [十九层 LoRA v2 开放聊天](../runs/research/spora-open-chat-v15-multilayer-lora-v2/result.json)
+- [十九层 LoRA v2 旧回归](../runs/research/spora-chat-regression-open-v10-multilayer-lora-v2/result.json)
+- [十九层 LoRA v2 多话题](../runs/research/spora-chat-multitopic-v8-multilayer-lora-v2/result.json)
+- [开放行为课程 v2](../data/dialogue-open-behavior-training-v2-20261212.json)
 - [新增行为数据](../data/spora-open-chat-behavior-training-v2-20261212.json)
 
 当前稳定组合的完整回归仍为 `107/107`。

@@ -86,7 +86,7 @@ def tokens(tokenizer, history, question, *, deepseek=True):
     return tokenizer.encode(prompt + suffix, add_special_tokens=False)
 
 
-def examples(tokenizer, *, varied, instructor=None, sampled_histories=None, composition=False, dialogue_data=None,
+def examples(tokenizer, *, varied, instructor=None, sampled_histories=None, composition=False, dialogue_data=(),
              replace_composition_prefix=False):
     held = {question for _, turns in CASES + FRESH_CASES for question, _ in turns}
     groups = {}
@@ -95,8 +95,10 @@ def examples(tokenizer, *, varied, instructor=None, sampled_histories=None, comp
         dialogues_by_group['varied'] = generated_dialogues()
     if composition:
         dialogues_by_group['composition'] = json.loads(COMPOSITION.read_text(encoding='utf-8'))['training']
-    if dialogue_data is not None:
-        supplemental = json.loads(dialogue_data.read_text(encoding='utf-8'))['training']
+    if dialogue_data:
+        supplemental = []
+        for path in dialogue_data:
+            supplemental.extend(json.loads(path.read_text(encoding='utf-8'))['training'])
         corpus = dialogues_by_group['composition']
         if replace_composition_prefix:
             if (not supplemental or len(supplemental) > len(corpus)
@@ -444,8 +446,7 @@ def main(checkpoint, output, steps, varied, contrast_history, teacher_model, tea
     files = [checkpoint, FOUNDATIONS, CORRECTIONS, REVIEWED]
     if composition:
         files.append(COMPOSITION)
-    if dialogue_data is not None:
-        files.append(dialogue_data)
+    files.extend(dialogue_data)
     if student_histories is not None:
         files.append(student_histories)
     if trajectory_scores is not None:
@@ -586,7 +587,8 @@ if __name__ == '__main__':
     parser.add_argument('--varied', action='store_true')
     parser.add_argument('--composition', action='store_true',
                         help='Use the project-authored multiround composition training split')
-    parser.add_argument('--dialogue-data', type=Path, help='Add a project dialogue file to the composition group')
+    parser.add_argument('--dialogue-data', type=Path, action='append', default=[],
+                        help='Add one or more project dialogue files to the composition group')
     parser.add_argument('--replace-composition-prefix', action='store_true',
                         help='Replace the first composition dialogues with the supplied scenes')
     parser.add_argument('--contrast-history', action='store_true')
@@ -620,10 +622,12 @@ if __name__ == '__main__':
         parser.error('Student histories require --varied')
     if args.composition and not args.varied:
         parser.error('Composition examples require --varied')
-    if args.dialogue_data is not None and not args.composition:
+    if args.dialogue_data and not args.composition:
         parser.error('--dialogue-data requires --composition')
-    if args.replace_composition_prefix and args.dialogue_data is None:
+    if args.replace_composition_prefix and not args.dialogue_data:
         parser.error('--replace-composition-prefix requires --dialogue-data')
+    if args.replace_composition_prefix and len(args.dialogue_data) != 1:
+        parser.error('--replace-composition-prefix requires exactly one --dialogue-data file')
     if args.trajectory_scores is not None and (not args.varied or args.student_histories or args.collect_student_histories
                                                or args.prepare_teacher or args.teacher_model):
         parser.error('Trajectory scores require the original --varied training histories and answer-only supervision')

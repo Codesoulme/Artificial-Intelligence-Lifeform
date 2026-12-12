@@ -1,0 +1,794 @@
+{
+  "candidate_sha256": "73fbdd332b0c096da4c9782476cc53d2eda8579177b71769c19a325c4921a0da",
+  "sources": {
+    "runs\\research\\spora-open-chat-residual-v5\\integrated.pt": "c9b16e19bff04cf75a4b6d928a8ef85f1479ba1b19c37a64ed094120e849c77f",
+    "D:\\SPORA\\data\\chinese-foundations.json": "fed5fcd04a3b46c2e81eac9d69db25179721ffb52710265e4b13b66c8aed7519",
+    "D:\\SPORA\\data\\dialogue-correction-training-v1.json": "4977d51ccd7a78d8f5119a69e1e0d0c86ccba39b4b0340a395125108fcf12c1a",
+    "D:\\SPORA\\runs\\teaching-curriculum-v5\\teacher.jsonl": "0888ac667a6b8362e39819779ea5d836208018abe71c3371b5f31f70713e0df4",
+    "D:\\SPORA\\data\\dialogue-composition-v1.json": "61eb909625c7303e36f69e8a5be2cbb7306a60fb1dad5e98ed32a5f5590c0e2c",
+    "data\\dialogue-everyday-training-v1.json": "d0ebd9a2445b57bd5e68e7be3e9c602a3ab78b647e35a19db31d40761f23fee3",
+    "data\\dialogue-open-behavior-training-v2-20261212.json": "6c52f1f43b61842b98e90d83e4811f0b59181e1fa55e5b98b475d6474d5f9c8e"
+  },
+  "seed": 99112,
+  "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    18,
+    20,
+    23,
+    25,
+    26
+  ],
+  "steps": 256,
+  "varied": true,
+  "history_pairs": 0,
+  "loss_tokens_per_step": 16,
+  "rank": 8,
+  "learning_rate": 5e-05,
+  "sampled_history_conversations": 0,
+  "rollout_checkpoint_sha256": null,
+  "trace": [
+    {
+      "step": 32,
+      "mean_loss": 0.8710829635190294
+    },
+    {
+      "step": 64,
+      "mean_loss": 1.3966950179801643
+    },
+    {
+      "step": 96,
+      "mean_loss": 0.8927338881881042
+    },
+    {
+      "step": 128,
+      "mean_loss": 1.2585516158278551
+    },
+    {
+      "step": 160,
+      "mean_loss": 1.4414769008778308
+    },
+    {
+      "step": 192,
+      "mean_loss": 1.065520698756771
+    },
+    {
+      "step": 224,
+      "mean_loss": 0.7836133623968067
+    },
+    {
+      "step": 256,
+      "mean_loss": 1.5847606276693114
+    }
+  ],
+  "supervision_exposure": {
+    "requests": 207,
+    "target_positions": 2110,
+    "target_exposures": 2440,
+    "end_targets": 171
+  },
+  "teacher_requests": {
+    "foundations": 0,
+    "correction": 0,
+    "reviewed": 0,
+    "varied": 0,
+    "composition": 0
+  },
+  "training_requests": {
+    "foundations": 166,
+    "correction": 150,
+    "reviewed": 36,
+    "varied": 409,
+    "composition": 184
+  },
+  "dialogue": {
+    "cases_passed": 5,
+    "cases": 10,
+    "turns_passed": 12,
+    "turns": 21,
+    "rows": [
+      {
+        "case": "数量",
+        "turns": [
+          {
+            "question": "桌上原有六个杯子，拿走两个。只答剩下的数量。",
+            "expected": "4|四",
+            "answer": "四个。",
+            "correct": false,
+            "reasoning_finished": null
+          },
+          {
+            "question": "现在放回一个，只答目前数量。",
+            "expected": "5|五",
+            "answer": "五个。",
+            "correct": false,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": false
+      },
+      {
+        "case": "更正",
+        "turns": [
+          {
+            "question": "快递送往武汉，刚才说错了，改成长沙。只答最终目的地。",
+            "expected": "长沙",
+            "answer": "武汉",
+            "correct": false,
+            "reasoning_finished": null
+          },
+          {
+            "question": "之前说错的目的地是哪座城？只答城名。",
+            "expected": "武汉",
+            "answer": "沙利门。",
+            "correct": false,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": false
+      },
+      {
+        "case": "对应",
+        "turns": [
+          {
+            "question": "蓝包交给许宁，灰包交给周闻。只说灰包交给谁。",
+            "expected": "周闻",
+            "answer": "灰包是周闻。",
+            "correct": false,
+            "reasoning_finished": null
+          },
+          {
+            "question": "两个人交换手里的包。现在蓝包在谁手里？只答姓名。",
+            "expected": "周闻",
+            "answer": "许宁",
+            "correct": false,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": false
+      },
+      {
+        "case": "格式",
+        "turns": [
+          {
+            "question": "把梨、桃用斜杠隔开，别加别的字。",
+            "expected": "梨/桃",
+            "answer": "梨/桃",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "互换顺序，保持同样的分隔符。",
+            "expected": "桃/梨",
+            "answer": "桃/梨",
+            "correct": true,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": true
+      },
+      {
+        "case": "顺序",
+        "turns": [
+          {
+            "question": "工作安排先开窗，再铺桌布，最后摆盘。只回答第二项。",
+            "expected": "铺桌布",
+            "answer": "铺桌布。",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "取消第二项以后，第一项后面做什么？只答那件事。",
+            "expected": "摆盘",
+            "answer": "摆盘。",
+            "correct": true,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": true
+      },
+      {
+        "case": "条件",
+        "turns": [
+          {
+            "question": "如果刮大风就坐车，否则骑车。今天没刮大风。只答出行方式。",
+            "expected": "骑车|骑自行车",
+            "answer": "骑车。",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "明天刮大风了，按刚才约定只答出行方式。",
+            "expected": "坐车|乘车",
+            "answer": "坐车。",
+            "correct": true,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": true
+      },
+      {
+        "case": "指代",
+        "turns": [
+          {
+            "question": "窗边那本是词典，门后那本是地图册。只说窗边是什么。",
+            "expected": "词典",
+            "answer": "词典。",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "再只说另一本是什么。",
+            "expected": "地图册",
+            "answer": "地图册。",
+            "correct": true,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": true
+      },
+      {
+        "case": "约束",
+        "turns": [
+          {
+            "question": "在牛肉、豆腐、猪肉里选一种素食材料。只答名字。",
+            "expected": "豆腐",
+            "answer": "牛肉",
+            "correct": false,
+            "reasoning_finished": null
+          },
+          {
+            "question": "又有玉米，把你选中的两种素食材料按先后用顿号隔开。",
+            "expected": "豆腐、玉米",
+            "answer": "牛肉、玉米",
+            "correct": false,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": false
+      },
+      {
+        "case": "日期",
+        "turns": [
+          {
+            "question": "讲座定在周四，后来推迟一天。只答最后是周几。",
+            "expected": "周五|星期五",
+            "answer": "周五。",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "改回原计划，只答最终是周几。",
+            "expected": "周四|星期四",
+            "answer": "周五。",
+            "correct": false,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": false
+      },
+      {
+        "case": "第三轮",
+        "turns": [
+          {
+            "question": "第一个格子放笔，第二个格子放尺。只答第二个格子的物品。",
+            "expected": "尺|尺子",
+            "answer": "尺",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "把第二个格子的物品换成书。只答换进去的物品。",
+            "expected": "书",
+            "answer": "书",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "第一个格子里还有什么？只答物品名称。",
+            "expected": "笔",
+            "answer": "笔",
+            "correct": true,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": true
+      }
+    ]
+  },
+  "memory": {
+    "summary": {
+      "count": 32,
+      "exact": 32,
+      "contains": 32,
+      "natural_end": 32,
+      "all_values_by_question": 4,
+      "questions": 4
+    },
+    "rows": [
+      {
+        "question": "给翁溪准备什么喝的才符合今天的资料？",
+        "expected": "果汁",
+        "answer": "果汁",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "在后来那次更正发生前，翁溪喝什么？",
+        "expected": "茶",
+        "answer": "茶",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "给翁溪准备什么喝的才符合今天的资料？",
+        "expected": "豆浆",
+        "answer": "豆浆",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "在后来那次更正发生前，翁溪喝什么？",
+        "expected": "咖啡",
+        "answer": "咖啡",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "给翁溪准备什么喝的才符合今天的资料？",
+        "expected": "可乐",
+        "answer": "可乐",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "在后来那次更正发生前，翁溪喝什么？",
+        "expected": "牛奶",
+        "answer": "牛奶",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "给翁溪准备什么喝的才符合今天的资料？",
+        "expected": "水",
+        "answer": "水",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "在后来那次更正发生前，翁溪喝什么？",
+        "expected": "果汁",
+        "answer": "果汁",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "给翁溪准备什么喝的才符合今天的资料？",
+        "expected": "酸奶",
+        "answer": "酸奶",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "在后来那次更正发生前，翁溪喝什么？",
+        "expected": "豆浆",
+        "answer": "豆浆",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "给翁溪准备什么喝的才符合今天的资料？",
+        "expected": "茶",
+        "answer": "茶",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "在后来那次更正发生前，翁溪喝什么？",
+        "expected": "可乐",
+        "answer": "可乐",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "给翁溪准备什么喝的才符合今天的资料？",
+        "expected": "咖啡",
+        "answer": "咖啡",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "在后来那次更正发生前，翁溪喝什么？",
+        "expected": "水",
+        "answer": "水",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "给翁溪准备什么喝的才符合今天的资料？",
+        "expected": "牛奶",
+        "answer": "牛奶",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "在后来那次更正发生前，翁溪喝什么？",
+        "expected": "酸奶",
+        "answer": "酸奶",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "现行表格关于孟澜的那项喝的写了什么？",
+        "expected": "果汁",
+        "answer": "果汁",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "原件上孟澜留的是哪样饮品？",
+        "expected": "茶",
+        "answer": "茶",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "现行表格关于孟澜的那项喝的写了什么？",
+        "expected": "豆浆",
+        "answer": "豆浆",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "原件上孟澜留的是哪样饮品？",
+        "expected": "咖啡",
+        "answer": "咖啡",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "现行表格关于孟澜的那项喝的写了什么？",
+        "expected": "可乐",
+        "answer": "可乐",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "原件上孟澜留的是哪样饮品？",
+        "expected": "牛奶",
+        "answer": "牛奶",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "现行表格关于孟澜的那项喝的写了什么？",
+        "expected": "水",
+        "answer": "水",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "原件上孟澜留的是哪样饮品？",
+        "expected": "果汁",
+        "answer": "果汁",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "现行表格关于孟澜的那项喝的写了什么？",
+        "expected": "酸奶",
+        "answer": "酸奶",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "原件上孟澜留的是哪样饮品？",
+        "expected": "豆浆",
+        "answer": "豆浆",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "现行表格关于孟澜的那项喝的写了什么？",
+        "expected": "茶",
+        "answer": "茶",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "原件上孟澜留的是哪样饮品？",
+        "expected": "可乐",
+        "answer": "可乐",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "现行表格关于孟澜的那项喝的写了什么？",
+        "expected": "咖啡",
+        "answer": "咖啡",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "原件上孟澜留的是哪样饮品？",
+        "expected": "水",
+        "answer": "水",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "现行表格关于孟澜的那项喝的写了什么？",
+        "expected": "牛奶",
+        "answer": "牛奶",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      },
+      {
+        "question": "原件上孟澜留的是哪样饮品？",
+        "expected": "酸奶",
+        "answer": "酸奶",
+        "exact": true,
+        "contains": true,
+        "natural_end": true
+      }
+    ]
+  },
+  "fresh_dialogue": {
+    "cases_passed": 4,
+    "cases": 10,
+    "turns_passed": 12,
+    "turns": 21,
+    "rows": [
+      {
+        "case": "换班",
+        "turns": [
+          {
+            "question": "周嘉值早班，何岚值晚班。晚班是谁？只回名字。",
+            "expected": "何岚",
+            "answer": "何岚",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "两人换班，谁值晚班？还是只回名字。",
+            "expected": "周嘉",
+            "answer": "何岚",
+            "correct": false,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": false
+      },
+      {
+        "case": "物件",
+        "turns": [
+          {
+            "question": "我把钥匙放进抽屉，把卡片留在桌上。卡片放哪儿了？只说位置。",
+            "expected": "桌上|桌子上",
+            "answer": "桌上。",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "没在桌上，我刚把卡片挪进钱包。现在在哪儿？只说位置。",
+            "expected": "钱包|钱包里",
+            "answer": "钱包。",
+            "correct": true,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": true
+      },
+      {
+        "case": "周末",
+        "turns": [
+          {
+            "question": "周六去游泳，周日去爬山。周日干什么？只写活动。",
+            "expected": "爬山",
+            "answer": "爬山。",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "周日改成看展了。周六的安排是什么？只写活动。",
+            "expected": "游泳",
+            "answer": "游泳。",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "现在周日呢？只写活动。",
+            "expected": "看展",
+            "answer": "爬山。",
+            "correct": false,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": false
+      },
+      {
+        "case": "次序",
+        "turns": [
+          {
+            "question": "门牌号依次是十七、二十、九。只发第二个号码，写成数字。",
+            "expected": "20",
+            "answer": "二十。",
+            "correct": false,
+            "reasoning_finished": null
+          },
+          {
+            "question": "把最后一个号码移到最前面。现在第二个是哪个？也写数字。",
+            "expected": "17",
+            "answer": "十七。",
+            "correct": false,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": false
+      },
+      {
+        "case": "券数",
+        "turns": [
+          {
+            "question": "我手里有八张券，用掉三张。还剩几张？只报数字。",
+            "expected": "5",
+            "answer": "五张。",
+            "correct": false,
+            "reasoning_finished": null
+          },
+          {
+            "question": "刚才那三张里的两张给退回来了。现在几张？只报数字。",
+            "expected": "7",
+            "answer": "三张。",
+            "correct": false,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": false
+      },
+      {
+        "case": "符号",
+        "turns": [
+          {
+            "question": "把桔子和柚子用冒号连接，只输出这两个词和冒号。",
+            "expected": "桔子[:：]柚子",
+            "answer": "桔子:柚子",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "把后面那个换成柿子，分隔符照旧。",
+            "expected": "桔子[:：]柿子",
+            "answer": "桔子:柿子",
+            "correct": true,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": true
+      },
+      {
+        "case": "安排",
+        "turns": [
+          {
+            "question": "周一的预约要是取消就改周五，没取消就照常。现在取消了，报星期几。",
+            "expected": "周五|星期五",
+            "answer": "周五。",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "如果一开始没有取消，应该是哪天？也只回星期。",
+            "expected": "周一|星期一",
+            "answer": "周一。",
+            "correct": true,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": true
+      },
+      {
+        "case": "颜色",
+        "turns": [
+          {
+            "question": "盒子上原贴红签，出门前换成绿签。现在贴啥颜色？只答颜色。",
+            "expected": "绿|绿色",
+            "answer": "绿签。",
+            "correct": false,
+            "reasoning_finished": null
+          },
+          {
+            "question": "换签之前是什么颜色？只答颜色。",
+            "expected": "红|红色",
+            "answer": "红签。",
+            "correct": false,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": false
+      },
+      {
+        "case": "配料",
+        "turns": [
+          {
+            "question": "今天要做一道不辣的菜，选蒸南瓜还是辣椒炒肉？只写菜名。",
+            "expected": "蒸南瓜",
+            "answer": "辣椒炒肉",
+            "correct": false,
+            "reasoning_finished": null
+          },
+          {
+            "question": "蒸南瓜缺食材。备选有白灼菜心和麻辣豆腐，还是不能辣。只报菜名。",
+            "expected": "白灼菜心",
+            "answer": "白灼菜心",
+            "correct": true,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": false
+      },
+      {
+        "case": "包裹",
+        "turns": [
+          {
+            "question": "小件放在书架，大件放在柜台。哪个在书架？只回小件或大件。",
+            "expected": "小件",
+            "answer": "小件",
+            "correct": true,
+            "reasoning_finished": null
+          },
+          {
+            "question": "把大的也搬到书架。柜台还有件吗？只答有或没有。",
+            "expected": "没有",
+            "answer": "没有",
+            "correct": true,
+            "reasoning_finished": null
+          }
+        ],
+        "all_turns_correct": true
+      }
+    ]
+  }
+}
