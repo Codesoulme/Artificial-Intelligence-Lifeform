@@ -33,8 +33,9 @@ from spora.integrated_checkpoint import load_integrated_runtime
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_behavior_adapter import (
     behavior_answer_for_question, behavior_generation_history,
-    behavior_generation_options, behavior_retains_dialogue, load_residual_delta,
-    routed_behavior_category, using_behavior_residual,
+    behavior_followup_answer, behavior_generation_options,
+    behavior_retains_dialogue, load_residual_delta, routed_behavior_category,
+    using_behavior_residual,
 )
 from spora.research_behavior_router import BehaviorRouter
 from spora.research_multi_version_route import resolve_address
@@ -209,6 +210,7 @@ class VersionChat:
         self.behavior_delta = behavior_delta
         self.behavior_overrides = behavior_overrides or {}
         self.behavior_router = behavior_router
+        self.behavior_followup = None
         self.behavior_embedding = model.get_input_embeddings().weight.detach()
         embedding = model.get_input_embeddings().weight.detach()
         self.columns = compress_dimension(embedding.shape[1]).to(embedding.device)
@@ -225,6 +227,7 @@ class VersionChat:
         self.partial_lookup = None
         self.spoken_pending = None
         self.compose_selection, self.compose_pending = (), None
+        self.behavior_followup = None
         if self.external_revision_state is not None:
             if reset_revision:
                 self.external_revision_state.reset()
@@ -423,6 +426,7 @@ class VersionChat:
         reasons = tuple(reason for _, reason in decisions)
         selected = []
         behavior = None
+        previous_behavior, self.behavior_followup = self.behavior_followup, None
         if not targets:
             kind = 'chat'
             controlled = self.revision_state.answer(question) if self.revision_state is not None else None
@@ -434,15 +438,28 @@ class VersionChat:
                 )
                 history = behavior_generation_history(behavior, self.history)
                 generation_options = behavior_generation_options(behavior)
-                active_delta = self.behavior_overrides.get(behavior, self.behavior_delta)
-                if behavior is not None and active_delta:
-                    with using_behavior_residual(self.behavior_blocks, active_delta):
+                followup_answer = None
+                if behavior is None and previous_behavior is not None:
+                    followup_answer = behavior_followup_answer(
+                        previous_behavior[0],
+                        previous_behavior[1],
+                        previous_behavior[2],
+                        question,
+                    )
+                if followup_answer is not None:
+                    output = {'answer': followup_answer}
+                else:
+                    active_delta = self.behavior_overrides.get(behavior, self.behavior_delta)
+                    if behavior is not None and active_delta:
+                        with using_behavior_residual(self.behavior_blocks, active_delta):
+                            output = generate(self.model, self.tokenizer, question, history=history,
+                                              max_new_tokens=self.ordinary_tokens, **generation_options)
+                    else:
                         output = generate(self.model, self.tokenizer, question, history=history,
                                           max_new_tokens=self.ordinary_tokens, **generation_options)
-                else:
-                    output = generate(self.model, self.tokenizer, question, history=history,
-                                      max_new_tokens=self.ordinary_tokens, **generation_options)
                 answer = behavior_answer_for_question(behavior, question, output['answer'])
+                if behavior in ('numbered_list', 'adverse_plan'):
+                    self.behavior_followup = behavior, question, answer
         elif None in route or len(route) > 2 or len(set(route)) != len(route):
             kind = 'clarify'
             answer = clarify(catalog, targets, reasons, today)

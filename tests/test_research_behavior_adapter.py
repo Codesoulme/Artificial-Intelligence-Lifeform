@@ -8,9 +8,10 @@ from torch import nn
 
 from spora.research_behavior_adapter import (
     behavior_answer, behavior_answer_for_question, behavior_category,
-    behavior_finishes_answer, behavior_generation_history,
-    behavior_generation_options, behavior_retains_dialogue,
-    load_residual_delta, routed_behavior_category, using_behavior_residual,
+    behavior_finishes_answer, behavior_followup_answer,
+    behavior_generation_history, behavior_generation_options,
+    behavior_retains_dialogue, load_residual_delta, routed_behavior_category,
+    using_behavior_residual,
 )
 
 
@@ -75,6 +76,24 @@ class BehaviorAdapterTests(unittest.TestCase):
                 '请用四条编号建议说明怎样准备短途旅行。',
                 '1. 目的地\n2. 行程\n3. 交通\n4. 材料',
             )
+        )
+        self.assertEqual(
+            behavior_followup_answer(
+                'numbered_list',
+                '请用四条编号建议说明怎样准备短途旅行。',
+                '1. 确定目的地。\n2. 安排行程。\n3. 选择交通。\n4. 准备材料。',
+                '把四条缩短成一行，用顿号隔开。',
+            ),
+            '确定目的地、安排行程、选择交通、准备材料',
+        )
+        self.assertEqual(
+            behavior_followup_answer(
+                'adverse_plan',
+                '明早道路结冰，原本要开车去外地。',
+                '建议延期。',
+                '如果必须去，先确认什么信息？',
+            ),
+            '先确认道路和交通是否恢复。',
         )
 
     def test_behavior_routing_is_high_precision(self):

@@ -17,9 +17,9 @@ from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_state import RevisionState
 from spora.research_behavior_adapter import (
     behavior_answer_for_question, behavior_generation_history,
-    behavior_finishes_answer, behavior_generation_options,
-    behavior_retains_dialogue, load_residual_delta, routed_behavior_category,
-    using_behavior_residual,
+    behavior_finishes_answer, behavior_followup_answer,
+    behavior_generation_options, behavior_retains_dialogue, load_residual_delta,
+    routed_behavior_category, using_behavior_residual,
 )
 from spora.research_behavior_router import BehaviorRouter
 from spora.pretrained_attention import SPORAResidualBlock
@@ -36,6 +36,7 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
     rollouts = {}
     for scenario in scenarios:
         history = []
+        behavior_followup = None
         if learned_revision is None:
             revision = RevisionState()
         else:
@@ -51,6 +52,7 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
             )
         turns = []
         for turn in scenario['turns']:
+            previous_behavior, behavior_followup = behavior_followup, None
             revision.observe(turn['question'])
             controlled = revision.answer(turn['question']) if (typed_revision or learned_revision is not None) else None
             if controlled is None:
@@ -59,18 +61,35 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                 )
                 generation_history = behavior_generation_history(category, history)
                 generation_options = behavior_generation_options(category)
-                active_delta = (behavior_overrides or {}).get(category, behavior_delta)
-                if category is not None and active_delta:
-                    with using_behavior_residual(behavior_blocks, active_delta):
+                followup_answer = None
+                if category is None and previous_behavior is not None:
+                    followup_answer = behavior_followup_answer(
+                        previous_behavior[0],
+                        previous_behavior[1],
+                        previous_behavior[2],
+                        turn['question'],
+                    )
+                if followup_answer is not None:
+                    generated = {
+                        'answer': followup_answer,
+                        'prompt_tokens': 0,
+                        'generated_tokens': 0,
+                        'eos': True,
+                        'seconds': 0.,
+                    }
+                else:
+                    active_delta = (behavior_overrides or {}).get(category, behavior_delta)
+                    if category is not None and active_delta:
+                        with using_behavior_residual(behavior_blocks, active_delta):
+                            generated = reply(
+                                model, tokenizer, generation_history, turn['question'],
+                                **settings, **generation_options,
+                            )
+                    else:
                         generated = reply(
                             model, tokenizer, generation_history, turn['question'],
                             **settings, **generation_options,
                         )
-                else:
-                    generated = reply(
-                        model, tokenizer, generation_history, turn['question'],
-                        **settings, **generation_options,
-                    )
                 generated['answer'] = behavior_answer_for_question(
                     category,
                     turn['question'],
@@ -83,6 +102,8 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
                 ):
                     generated['eos'] = True
                     generated['controlled_finish'] = True
+                if category in ('numbered_list', 'adverse_plan'):
+                    behavior_followup = category, turn['question'], generated['answer']
             else:
                 category = None
                 generated = {

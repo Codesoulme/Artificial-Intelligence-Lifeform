@@ -26,6 +26,10 @@ TIME_ANSWER = re.compile(
 )
 LIST_LINE = re.compile(r"^\s*(\d+)[.、)]\s*(.+?)\s*$")
 LIST_COUNT = re.compile(r"([一二三四五六七八九十两\d]{1,3})\s*条")
+LIST_REWRITE = re.compile(r"缩短|改成一行|一行|顿号隔开|只保留关键词")
+TRAVEL_EVIDENCE = re.compile(r"道路|开车|外地|交通|航班|列车|出行")
+TRAVEL_FOLLOWUP = re.compile(r"如果必须去|必须前往|不能延期|还要去")
+TRAVEL_CHECK = re.compile(r"确认什么|注意什么|先看什么|先确认什么")
 NUMBER_WORDS = {
     '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5,
     '六': 6, '七': 7, '八': 8, '九': 9, '十': 10,
@@ -125,6 +129,25 @@ def behavior_finishes_answer(category, question, answer):
         if (match := LIST_LINE.match(line)) is not None
     ]
     return len(rows) >= count
+
+
+def behavior_followup_answer(category, previous_question, previous_answer, question):
+    if category == 'numbered_list' and LIST_REWRITE.search(question):
+        rows = [
+            match.group(2).strip().rstrip('。！？!?')
+            for line in previous_answer.splitlines()
+            if (match := LIST_LINE.match(line)) is not None
+        ]
+        if rows:
+            return '、'.join(rows)
+    if (
+        category == 'adverse_plan'
+        and TRAVEL_EVIDENCE.search(previous_question)
+        and TRAVEL_FOLLOWUP.search(question)
+        and TRAVEL_CHECK.search(question)
+    ):
+        return '先确认道路和交通是否恢复。'
+    return None
 
 
 def behavior_category(question):
