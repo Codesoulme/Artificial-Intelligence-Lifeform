@@ -7,6 +7,11 @@ import json
 import re
 
 from .research_revision_events import entity_key, make_event, source_digest
+from .research_revision_ledger import (
+    SOURCE_CONFIDENCE,
+    make_ledger_event,
+    verify_ledger_events,
+)
 from .research_constraint_lifecycle import ConstraintLifecycleState
 from .research_topic_scope import infer_topic_scope
 
@@ -85,6 +90,8 @@ class RevisionState:
     facts: dict[str, object] = field(default_factory=dict)
     fact_records: dict[str, list[dict]] = field(default_factory=dict)
     fact_conflicts: dict[str, dict] = field(default_factory=dict)
+    ledger_events: list[dict] = field(default_factory=list)
+    ledger_head_hash: str = ''
     session_id: str = 'local'
 
     @property
@@ -117,6 +124,8 @@ class RevisionState:
         self.facts.clear()
         self.fact_records.clear()
         self.fact_conflicts.clear()
+        self.ledger_events.clear()
+        self.ledger_head_hash = ''
 
     def snapshot(self):
         return {
@@ -144,6 +153,10 @@ class RevisionState:
             'fact_conflicts': {
                 fact: dict(conflict) for fact, conflict in self.fact_conflicts.items()
             },
+            'ledger_events': [
+                copy.deepcopy(event) for event in self.ledger_events
+            ],
+            'ledger_head_hash': self.ledger_head_hash,
         }
 
     def restore(self, snapshot):
@@ -177,10 +190,13 @@ class RevisionState:
             fact: dict(conflict)
             for fact, conflict in snapshot.get('fact_conflicts', {}).items()
         }
+        self.ledger_events = copy.deepcopy(snapshot.get('ledger_events', ()))
+        self.ledger_head_hash = snapshot.get('ledger_head_hash', '')
 
     def update_fact(self, fact, value, *, source_kind='user_statement', text='', turn=None,
                     source_ref=None):
         turn = len(self.events) + 1 if turn is None else int(turn)
+        source_ref = str(source_ref) if source_ref is not None else None
         priority = FACT_SOURCE_PRIORITY.get(source_kind, 0)
         record = {
             'fact': fact,
@@ -194,6 +210,17 @@ class RevisionState:
         }
         self.fact_records.setdefault(fact, []).append(record)
         del self.fact_records[fact][:-32]
+        ledger_event = self.append_ledger_event(
+            'fact.recorded',
+            record,
+            source=source_kind,
+            idempotency_key=(
+                f'fact:{len(self.ledger_events)}:{fact}:{source_kind}:'
+                f'{source_digest(text)}:{source_digest(str(source_ref))}'
+            ),
+        )
+        record['ledger_event_id'] = ledger_event['event_id']
+        record['ledger_event_hash'] = ledger_event['event_hash']
         prior = self.fact_records[fact][:-1]
         current = (
             max(prior, key=lambda item: (item['priority'], item['turn']))
@@ -224,6 +251,16 @@ class RevisionState:
             raise ValueError('Fact conflict choice must be old or new')
         self.facts[fact] = value
         self.fact_conflicts.pop(fact, None)
+        self.append_ledger_event(
+            'fact.conflict_resolved',
+            {
+                'fact': fact,
+                'choice': choice,
+                'value': value,
+            },
+            source='user_statement',
+            idempotency_key=f'fact-conflict:{len(self.ledger_events)}:{fact}:{choice}',
+        )
         return True
 
     def resolve_fact_conflicts(self, text):
@@ -269,6 +306,14 @@ class RevisionState:
         changed = self.constraint_lifecycle.consume_exceptions(scope, turn=turn) > 0
         if changed:
             self._refresh_constraint_projection()
+            self.append_ledger_event(
+                'constraint.exceptions_consumed',
+                {'scope': scope, 'turn': turn},
+                source='user_statement',
+                idempotency_key=(
+                    f'constraint-exceptions:{len(self.ledger_events)}:{scope}:{turn}'
+                ),
+            )
         return changed
 
     def _apply_constraint_edits(self, text):
@@ -302,17 +347,49 @@ class RevisionState:
         action = lifecycle_action(text)
         turn = len(self.events) + len(self.constraint_lifecycle.records) + 1
         if action == 'suspend':
-            result = self.constraint_lifecycle.suspend_scope(scope, turn=turn) > 0 or changed
+            lifecycle_changed = self.constraint_lifecycle.suspend_scope(scope, turn=turn) > 0
             self._refresh_constraint_projection()
-            return result
+            if lifecycle_changed:
+                self.append_ledger_event(
+                    'constraint.lifecycle_changed',
+                    {'action': 'suspend', 'scope': scope, 'turn': turn},
+                    source='user_statement',
+                    idempotency_key=(
+                        f'constraint-lifecycle:{len(self.ledger_events)}:'
+                        f'suspend:{scope}:{turn}'
+                    ),
+                )
+            return lifecycle_changed or changed
         if action == 'resume':
-            result = self.constraint_lifecycle.resume_scope(scope, turn=turn) > 0 or changed
+            lifecycle_changed = self.constraint_lifecycle.resume_scope(scope, turn=turn) > 0
             self._refresh_constraint_projection()
-            return result
+            if lifecycle_changed:
+                self.append_ledger_event(
+                    'constraint.lifecycle_changed',
+                    {'action': 'resume', 'scope': scope, 'turn': turn},
+                    source='user_statement',
+                    idempotency_key=(
+                        f'constraint-lifecycle:{len(self.ledger_events)}:'
+                        f'resume:{scope}:{turn}'
+                    ),
+                )
+            return lifecycle_changed or changed
         if action == 'consume_exception':
-            result = self.constraint_lifecycle.consume_exceptions(scope, turn=turn) > 0 or changed
+            lifecycle_changed = (
+                self.constraint_lifecycle.consume_exceptions(scope, turn=turn) > 0
+            )
             self._refresh_constraint_projection()
-            return result
+            if lifecycle_changed:
+                self.append_ledger_event(
+                    'constraint.lifecycle_changed',
+                    {'action': 'consume_exception', 'scope': scope, 'turn': turn},
+                    source='user_statement',
+                    idempotency_key=(
+                        f'constraint-lifecycle:{len(self.ledger_events)}:'
+                        f'consume:{scope}:{turn}'
+                    ),
+                )
+            return lifecycle_changed or changed
 
         state = self.constraint_state()
         before_active = dict(state.active)
@@ -335,8 +412,8 @@ class RevisionState:
                         new,
                         turn=turn,
                     )
-                continue
-            if old is None:
+                event_action = 'exception'
+            elif old is None:
                 self.constraint_lifecycle.add(
                     scope,
                     family,
@@ -344,8 +421,10 @@ class RevisionState:
                     turn=turn,
                     condition=condition,
                 )
+                event_action = 'add'
             elif new is None:
                 self.constraint_lifecycle.revoke(scope, family, turn=turn)
+                event_action = 'revoke'
             else:
                 self.constraint_lifecycle.amend(
                     scope,
@@ -354,6 +433,23 @@ class RevisionState:
                     turn=turn,
                     condition=condition,
                 )
+                event_action = 'amend'
+            self.append_ledger_event(
+                'constraint.changed',
+                {
+                    'action': event_action,
+                    'scope': scope,
+                    'family': family,
+                    'old_value': old,
+                    'new_value': new,
+                    'condition': condition,
+                    'turn': turn,
+                },
+                source='user_statement',
+                idempotency_key=(
+                    f'constraint:{len(self.ledger_events)}:{scope}:{family}:{turn}'
+                ),
+            )
         self._refresh_constraint_projection()
         return True
 
@@ -362,12 +458,124 @@ class RevisionState:
             'events': [dict(event) for event in self.events],
             'sources': dict(self.sources),
             'timestamps': dict(self.timestamps),
+            'ledger_events': copy.deepcopy(self.ledger_events),
+            'ledger_head_hash': self.ledger_head_hash,
         }
 
     def restore_ledger(self, snapshot):
         self.events = [dict(event) for event in snapshot['events']]
         self.sources = dict(snapshot['sources'])
         self.timestamps = dict(snapshot['timestamps'])
+        self.ledger_events = copy.deepcopy(snapshot.get('ledger_events', ()))
+        self.ledger_head_hash = snapshot.get('ledger_head_hash', '')
+
+    def append_ledger_event(self, kind, payload, *, source, idempotency_key,
+                            confidence=None, event_id=None, monotonic_ns=None,
+                            wall_ns=None):
+        for event in self.ledger_events:
+            if event['idempotency_key'] == idempotency_key:
+                return {**copy.deepcopy(event), 'duplicate': True}
+        parent = self.ledger_events[-1] if self.ledger_events else None
+        event = make_ledger_event(
+            kind,
+            copy.deepcopy(payload),
+            source=source,
+            idempotency_key=idempotency_key,
+            parent_event_id=parent['event_id'] if parent else None,
+            parent_hash=parent['event_hash'] if parent else '',
+            state_version=len(self.ledger_events),
+            confidence=confidence,
+            event_id=event_id,
+            monotonic_ns=monotonic_ns,
+            wall_ns=wall_ns,
+        )
+        self.ledger_events.append(event)
+        self.ledger_head_hash = event['event_hash']
+        return {**event, 'duplicate': False}
+
+    def verify_event_ledger(self):
+        result = verify_ledger_events(self.ledger_events)
+        if result['head_hash'] != self.ledger_head_hash:
+            raise ValueError('Revision ledger head mismatch')
+        return result
+
+    def rebuild_legacy_ledger(self):
+        if self.ledger_events:
+            return 0
+        rows = []
+
+        def add_row(kind, payload, source, target, timestamp):
+            source = (
+                source if source in SOURCE_CONFIDENCE
+                else 'model_inference'
+            )
+            rows.append({
+                'kind': kind,
+                'payload': copy.deepcopy(payload),
+                'source': source,
+                'target': target,
+                'timestamp': timestamp or '1970-01-01T00:00:00+00:00',
+                'order': len(rows),
+            })
+
+        for event in self.events:
+            add_row(
+                'memory.changed',
+                event,
+                event.get('source_kind'),
+                event,
+                event.get('recorded_at_utc'),
+            )
+        for records in self.fact_records.values():
+            for record in records:
+                add_row(
+                    'fact.recorded',
+                    record,
+                    record.get('source_kind'),
+                    record,
+                    record.get('recorded_at_utc'),
+                )
+        for candidate in self.pending:
+            add_row(
+                'candidate.queued',
+                candidate,
+                candidate.get('source_kind'),
+                candidate,
+                candidate.get('recorded_at_utc'),
+            )
+        for decision in self.decisions:
+            status = decision.get('status')
+            add_row(
+                f'candidate.{status or "decided"}',
+                decision,
+                'user_confirmation' if status == 'accepted' else 'user_statement',
+                decision,
+                decision.get('recorded_at_utc'),
+            )
+        rows.sort(key=lambda row: (row['timestamp'], row['order']))
+        for index, row in enumerate(rows):
+            payload = {**row['payload'], 'legacy_migrated': True}
+            try:
+                wall_ns = int(
+                    datetime.fromisoformat(
+                        row['timestamp'].replace('Z', '+00:00')
+                    ).timestamp() * 1_000_000_000
+                )
+            except (TypeError, ValueError, OverflowError):
+                wall_ns = 0
+            legacy_key = f"{index}:{row['kind']}"
+            event = self.append_ledger_event(
+                row['kind'],
+                payload,
+                source=row['source'],
+                idempotency_key=f'legacy:{index}:{row["kind"]}',
+                event_id=f'legacy-{source_digest(legacy_key)[:32]}',
+                monotonic_ns=index,
+                wall_ns=wall_ns,
+            )
+            row['target']['ledger_event_id'] = event['event_id']
+            row['target']['ledger_event_hash'] = event['event_hash']
+        return len(rows)
 
     def rebuild_provenance(self):
         self.sources.clear()
@@ -432,6 +640,17 @@ class RevisionState:
                 undo_of=prior['sequence'] if source_kind == 'user_undo' and prior else None,
                 session_id=self.session_id,
             ).as_dict()
+            ledger_event = self.append_ledger_event(
+                'memory.changed',
+                event,
+                source=source_kind,
+                idempotency_key=(
+                    f'memory:{len(self.ledger_events)}:{source_kind}:'
+                    f'{event["sequence"]}:{event["key"]}:{source_digest(text)}'
+                ),
+            )
+            event['ledger_event_id'] = ledger_event['event_id']
+            event['ledger_event_hash'] = ledger_event['event_hash']
             self.events.append(event)
             changed = True
         if changed:
@@ -481,10 +700,17 @@ class RevisionState:
         value = matches[-1]
         if value == self.time_value:
             return False
+        previous = self.time_value
         if self.time_value is not None:
             self.time_history.append(self.time_value)
             del self.time_history[:-8]
         self.time_value = value
+        self.append_ledger_event(
+            'time.changed',
+            {'old_value': previous, 'new_value': value},
+            source='user_statement',
+            idempotency_key=f'time:{len(self.ledger_events)}:{source_digest(text)}',
+        )
         return True
 
     def queue_proposals(self, text, spans, *, source_kind, source_receipt=None):
@@ -522,6 +748,17 @@ class RevisionState:
                     'source_text_sha256': source_digest(text),
                     'source_receipt': dict(source_receipt) if source_receipt else None,
                 }
+                ledger_event = self.append_ledger_event(
+                    'candidate.queued',
+                    proposal,
+                    source=source_kind,
+                    idempotency_key=(
+                        f'candidate:{len(self.ledger_events)}:{source_kind}:'
+                        f'{source_digest(text)}:{entity_kind}:{entity}:{next_id}'
+                    ),
+                )
+                proposal['ledger_event_id'] = ledger_event['event_id']
+                proposal['ledger_event_hash'] = ledger_event['event_hash']
                 proposals.append(proposal)
                 self.pending.append(proposal)
                 next_id += 1
@@ -535,11 +772,30 @@ class RevisionState:
         if candidate is None:
             return False
         before = self.snapshot()
+        event_count_before = len(self.events)
         values = self.roles if candidate['entity_kind'] == 'role' else self.holders
         current = values.get(candidate['entity'])
         if current not in {candidate['old_value'], candidate['proposed_value']}:
             self.pending.remove(candidate)
-            self.decisions.append({**candidate, 'status': 'stale'})
+            decision = {
+                **{
+                    key: value for key, value in candidate.items()
+                    if key not in {'ledger_event_id', 'ledger_event_hash'}
+                },
+                'status': 'stale',
+                'candidate_event_id': candidate.get('ledger_event_id'),
+            }
+            ledger_event = self.append_ledger_event(
+                'candidate.stale',
+                decision,
+                source='user_confirmation',
+                idempotency_key=(
+                    f'candidate:{candidate.get("ledger_event_id")}:stale'
+                ),
+            )
+            decision['ledger_event_id'] = ledger_event['event_id']
+            decision['ledger_event_hash'] = ledger_event['event_hash']
+            self.decisions.append(decision)
             return False
         if candidate['proposed_value'] is not None:
             values[candidate['entity']] = candidate['proposed_value']
@@ -551,7 +807,29 @@ class RevisionState:
             values.pop(candidate['entity'], None)
         self._record_changes(before, '确认候选记忆。', source_kind='user_confirmation')
         self.pending.remove(candidate)
-        self.decisions.append({**candidate, 'status': 'accepted'})
+        decision = {
+            **{
+                key: value for key, value in candidate.items()
+                if key not in {'ledger_event_id', 'ledger_event_hash'}
+            },
+            'status': 'accepted',
+            'candidate_event_id': candidate.get('ledger_event_id'),
+            'revision_event_ids': [
+                event['ledger_event_id']
+                for event in self.events[event_count_before:]
+            ],
+        }
+        ledger_event = self.append_ledger_event(
+            'candidate.accepted',
+            decision,
+            source='user_confirmation',
+            idempotency_key=(
+                f'candidate:{candidate.get("ledger_event_id")}:accepted'
+            ),
+        )
+        decision['ledger_event_id'] = ledger_event['event_id']
+        decision['ledger_event_hash'] = ledger_event['event_hash']
+        self.decisions.append(decision)
         return True
 
     def reject_pending(self, candidate_id):
@@ -562,7 +840,25 @@ class RevisionState:
         if candidate is None:
             return False
         self.pending.remove(candidate)
-        self.decisions.append({**candidate, 'status': 'rejected'})
+        decision = {
+            **{
+                key: value for key, value in candidate.items()
+                if key not in {'ledger_event_id', 'ledger_event_hash'}
+            },
+            'status': 'rejected',
+            'candidate_event_id': candidate.get('ledger_event_id'),
+        }
+        ledger_event = self.append_ledger_event(
+            'candidate.rejected',
+            decision,
+            source='user_statement',
+            idempotency_key=(
+                f'candidate:{candidate.get("ledger_event_id")}:rejected'
+            ),
+        )
+        decision['ledger_event_id'] = ledger_event['event_id']
+        decision['ledger_event_hash'] = ledger_event['event_hash']
+        self.decisions.append(decision)
         return True
 
     def pending_answer(self, question):
@@ -785,6 +1081,15 @@ class RevisionState:
         if re.search(r"事实证据|fact\s*evidence", question, re.IGNORECASE):
             return json.dumps(
                 self.fact_records,
+                ensure_ascii=False,
+                sort_keys=True,
+            )
+        if re.search(r"事件账本|event\s*ledger|ledger\s*JSON", question, re.IGNORECASE):
+            return json.dumps(
+                {
+                    'events': self.ledger_events,
+                    'head_hash': self.ledger_head_hash,
+                },
                 ensure_ascii=False,
                 sort_keys=True,
             )

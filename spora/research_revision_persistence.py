@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 
 from .research_revision_state import RevisionState
+from .research_revision_ledger import verify_ledger_events
 
 
 FORMAT = 'spora-learned-revision-state-v1'
@@ -58,6 +59,14 @@ def load_revision_state(path, expected_head_sha256):
         fact: dict(conflict)
         for fact, conflict in values.get('fact_conflicts', {}).items()
     }
+    state.ledger_events = [
+        dict(event) for event in values.get('ledger_events', ())
+    ]
+    state.ledger_head_hash = values.get('ledger_head_hash', '')
+    state.rebuild_legacy_ledger()
+    ledger = verify_ledger_events(state.ledger_events)
+    if ledger['head_hash'] != state.ledger_head_hash:
+        raise ValueError('Persisted revision ledger head mismatch')
     state.session_id = values.get('session_id', 'local')
     if state.events and (
             not state.sources or not state.timestamps
@@ -69,6 +78,9 @@ def load_revision_state(path, expected_head_sha256):
 def save_revision_state(path, state, expected_head_sha256, revision):
     if type(revision) is not int or revision < 0:
         raise ValueError('Invalid persisted revision number')
+    ledger = verify_ledger_events(state.ledger_events)
+    if ledger['head_hash'] != state.ledger_head_hash:
+        raise ValueError('Revision ledger head mismatch')
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     next_revision = revision + 1
@@ -99,6 +111,8 @@ def save_revision_state(path, state, expected_head_sha256, revision):
             'facts': state.facts,
             'fact_records': state.fact_records,
             'fact_conflicts': state.fact_conflicts,
+            'ledger_events': state.ledger_events,
+            'ledger_head_hash': state.ledger_head_hash,
             'session_id': state.session_id,
         },
     }

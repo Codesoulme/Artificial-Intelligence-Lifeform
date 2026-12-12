@@ -329,6 +329,21 @@ def ingest_text(learned, text, *, source_kind, max_chars=DEFAULT_MAX_CHARS,
         raise ValueError('Fact ingestion requires an explicit fact ledger')
 
     chunks = chunk_text(visible_text, max_chars=max_chars)
+    if hasattr(learned, 'observe_external_bundle'):
+        bundle = learned.observe_external_bundle(
+            chunks,
+            source_kind=source_kind,
+            facts=facts,
+            source_ref=source_ref,
+        )
+        return IngestionResult(
+            tuple(
+                IngestedChunk(chunk, len(spans))
+                for chunk, spans in zip(chunks, bundle['spans'], strict=True)
+            ),
+            bundle['facts'],
+        )
+
     ingested = []
     for chunk in chunks:
         spans = learned.observe_external_text(chunk, source_kind=source_kind)

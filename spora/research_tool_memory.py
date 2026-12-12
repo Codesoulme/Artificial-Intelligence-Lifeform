@@ -124,29 +124,43 @@ class ToolMemoryProxy:
         )
         if not self.registry.verify(receipt, text, expected_source_kind='tool_receipt'):
             raise ValueError('Tool signer is not trusted by the registry')
-        spans = learned.observe_external_text(
-            text,
-            source_kind='tool_receipt',
-            receipt=receipt,
-            signer_registry=self.registry,
-        )
-        fact_summary = (
-            learned.observe_facts(
-                explicit_facts,
+        if hasattr(learned, 'observe_external_bundle'):
+            bundle = learned.observe_external_bundle(
+                text,
                 source_kind='tool_receipt',
                 source_ref=f"receipt:{receipt['receipt_id']}",
+                facts=explicit_facts,
+                receipt=receipt,
+                signer_registry=self.registry,
             )
-            if explicit_facts
-            else {'observed': [], 'facts': {}, 'conflicts': []}
-        )
-        after = [
-            candidate for candidate in learned.state.pending
-            if candidate['id'] not in before
-        ]
+            spans = bundle['spans'][0]
+            fact_summary = bundle['facts']
+            candidate_ids = [proposal['id'] for proposal in bundle['proposals']]
+        else:
+            spans = learned.observe_external_text(
+                text,
+                source_kind='tool_receipt',
+                receipt=receipt,
+                signer_registry=self.registry,
+            )
+            fact_summary = (
+                learned.observe_facts(
+                    explicit_facts,
+                    source_kind='tool_receipt',
+                    source_ref=f"receipt:{receipt['receipt_id']}",
+                )
+                if explicit_facts
+                else {'observed': [], 'facts': {}, 'conflicts': []}
+            )
+            after = [
+                candidate for candidate in learned.state.pending
+                if candidate['id'] not in before
+            ]
+            candidate_ids = [candidate['id'] for candidate in after]
         return {
             'receipt': receipt,
             'spans': len(spans),
-            'candidate_ids': [candidate['id'] for candidate in after],
+            'candidate_ids': candidate_ids,
             'facts': fact_summary,
         }
 

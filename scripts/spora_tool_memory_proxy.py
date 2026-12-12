@@ -64,6 +64,8 @@ def main(args):
         'spans': ingested['spans'],
         'candidate_ids': ingested['candidate_ids'],
         'facts': ingested['facts'],
+        'ledger_event_count': len(learned.state.ledger_events),
+        'ledger_head_hash': learned.state.ledger_head_hash,
         'pending': len(learned.state.pending),
         'seconds': perf_counter() - started,
     }, ensure_ascii=False), flush=True)

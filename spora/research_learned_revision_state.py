@@ -148,7 +148,17 @@ class LearnedRevisionState:
             )
             if current == self.state.constraint_lifecycle.current_scope:
                 return
+            previous = self.state.constraint_lifecycle.current_scope
             self.state.constraint_lifecycle.switch_scope(current)
+            self.state.append_ledger_event(
+                'constraint.scope_changed',
+                {
+                    'old_scope': previous,
+                    'new_scope': current,
+                },
+                source='user_statement',
+                idempotency_key=f'constraint-scope:{len(self.state.ledger_events)}:{current}',
+            )
             self._save()
 
         with self._write_lock():
@@ -393,23 +403,15 @@ class LearnedRevisionState:
     def observe_source(self, text, spans, *, source_kind, receipt=None, receipt_key=None,
                        receipt_public_key=None, expected_signer_id=None, signer_registry=None):
         if source_kind not in TRUSTED_WRITE_SOURCES:
-            if receipt is not None:
-                valid = (
-                    signer_registry.verify(receipt, text, expected_source_kind=source_kind)
-                    if signer_registry is not None
-                    else verify_receipt(
-                        receipt,
-                        text,
-                        key=receipt_key,
-                        public_key=receipt_public_key,
-                        expected_source_kind=source_kind,
-                        expected_signer_id=expected_signer_id,
-                    )
-                )
-                if not valid:
-                    raise ValueError('Source receipt is invalid or belongs to different content')
-            if source_kind == 'tool_receipt' and receipt is None:
-                raise ValueError('Tool receipt source requires an integrity receipt')
+            self._verify_source_receipt(
+                text,
+                source_kind=source_kind,
+                receipt=receipt,
+                receipt_key=receipt_key,
+                receipt_public_key=receipt_public_key,
+                expected_signer_id=expected_signer_id,
+                signer_registry=signer_registry,
+            )
             with self._write_lock():
                 proposals = self.state.queue_proposals(
                     text, spans, source_kind=source_kind,
@@ -422,6 +424,27 @@ class LearnedRevisionState:
         if source_kind != 'user_statement':
             raise ValueError('Only user statements can directly apply source spans')
         self._apply_spans(text, spans)
+
+    def _verify_source_receipt(self, text, *, source_kind, receipt=None, receipt_key=None,
+                               receipt_public_key=None, expected_signer_id=None,
+                               signer_registry=None):
+        if receipt is not None:
+            valid = (
+                signer_registry.verify(receipt, text, expected_source_kind=source_kind)
+                if signer_registry is not None
+                else verify_receipt(
+                    receipt,
+                    text,
+                    key=receipt_key,
+                    public_key=receipt_public_key,
+                    expected_source_kind=source_kind,
+                    expected_signer_id=expected_signer_id,
+                )
+            )
+            if not valid:
+                raise ValueError('Source receipt is invalid or belongs to different content')
+        if source_kind == 'tool_receipt' and receipt is None:
+            raise ValueError('Tool receipt source requires an integrity receipt')
 
     def observe_external_text(self, text, *, source_kind, receipt=None, receipt_key=None,
                               receipt_public_key=None, expected_signer_id=None,
@@ -440,6 +463,85 @@ class LearnedRevisionState:
             signer_registry=signer_registry,
         )
         return spans
+
+    def observe_external_bundle(self, texts, *, source_kind, facts=(), receipt=None,
+                                receipt_key=None, receipt_public_key=None,
+                                expected_signer_id=None, signer_registry=None,
+                                source_ref=None):
+        texts = (texts,) if isinstance(texts, str) else tuple(texts)
+        if not texts or not all(isinstance(text, str) and text for text in texts):
+            raise ValueError('External bundle text is required')
+        if source_kind in TRUSTED_WRITE_SOURCES:
+            raise ValueError('External bundles require an untrusted source kind')
+        if receipt is not None and len(texts) != 1:
+            raise ValueError('Signed source receipts support one text block')
+        self._verify_source_receipt(
+            texts[0],
+            source_kind=source_kind,
+            receipt=receipt,
+            receipt_key=receipt_key,
+            receipt_public_key=receipt_public_key,
+            expected_signer_id=expected_signer_id,
+            signer_registry=signer_registry,
+        )
+        facts = tuple(validate_explicit_fact(fact) for fact in facts)
+        spans = tuple(self.extract_spans(text) for text in texts)
+
+        def mutate():
+            before = self.state.snapshot()
+            ledger_before = self.state.ledger_snapshot()
+            try:
+                proposals = []
+                for text, text_spans in zip(texts, spans, strict=True):
+                    proposals.extend(self.state.queue_proposals(
+                        text,
+                        text_spans,
+                        source_kind=source_kind,
+                        source_receipt=receipt,
+                    ))
+                for fact in facts:
+                    self.state.update_fact(
+                        fact.fact,
+                        fact.value,
+                        source_kind=source_kind,
+                        text=fact.evidence,
+                        source_ref=source_ref,
+                    )
+                if proposals or facts:
+                    self._save()
+            except Exception:
+                self.state.restore(before)
+                self.state.restore_ledger(ledger_before)
+                raise
+            conflicts = [
+                dict(self.state.fact_conflicts[fact.fact])
+                for fact in facts
+                if fact.fact in self.state.fact_conflicts
+            ]
+            self.notice = (
+                '事实存在来源冲突，需要确认。'
+                if conflicts
+                else '已保存为待确认记忆。'
+                if proposals
+                else '事实已更新。'
+                if facts
+                else None
+            )
+            return {
+                'spans': spans,
+                'proposals': proposals,
+                'facts': {
+                    'observed': [fact.fact for fact in facts],
+                    'facts': {
+                        fact.fact: self.state.facts.get(fact.fact)
+                        for fact in facts
+                    },
+                    'conflicts': conflicts,
+                },
+            }
+
+        with self._write_lock():
+            return mutate()
 
     def _apply_spans(self, text, spans):
         def mutate():

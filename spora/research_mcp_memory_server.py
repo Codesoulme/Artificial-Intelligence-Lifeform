@@ -110,6 +110,7 @@ class McpMemoryServer:
                 'source_kind': candidate['source_kind'],
                 'source_label': candidate['source_label'],
                 'recorded_at_utc': candidate.get('recorded_at_utc'),
+                'candidate_event_id': candidate.get('ledger_event_id'),
                 'receipt_id': receipt.get('receipt_id'),
                 'signer_id': receipt.get('signer_id'),
             })
@@ -131,6 +132,12 @@ class McpMemoryServer:
             'fact_conflicts': [
                 dict(conflict)
                 for conflict in getattr(state, 'fact_conflicts', {}).values()
+            ],
+            'ledger_event_count': len(getattr(state, 'ledger_events', ())),
+            'ledger_head_hash': getattr(state, 'ledger_head_hash', ''),
+            'ledger_events': [
+                dict(event)
+                for event in getattr(state, 'ledger_events', ())[-64:]
             ],
             'pending_count': len(state.pending),
             'event_count': len(state.events),
@@ -173,6 +180,8 @@ class McpMemoryServer:
                 'facts',
                 {'observed': [], 'facts': {}, 'conflicts': []},
             ),
+            'ledger_event_count': len(getattr(self.learned.state, 'ledger_events', ())),
+            'ledger_head_hash': getattr(self.learned.state, 'ledger_head_hash', ''),
             'pending': len(self.learned.state.pending),
         }
         if progress is not None:

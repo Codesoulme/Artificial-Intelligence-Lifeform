@@ -81,6 +81,12 @@ class McpMemoryServerTests(unittest.TestCase):
                     }],
                 },
                 fact_conflicts={},
+                ledger_events=[{
+                    'event_id': 'ledger-1',
+                    'kind': 'fact.recorded',
+                    'event_hash': 'hash-1',
+                }],
+                ledger_head_hash='hash-1',
             ),
         )
         self.server = McpMemoryServer(
@@ -118,6 +124,8 @@ class McpMemoryServerTests(unittest.TestCase):
         self.assertEqual(summary['receipt_id'], 'receipt-1')
         self.assertEqual(summary['candidate_ids'], [1])
         self.assertEqual(summary['facts']['observed'], ['formal'])
+        self.assertEqual(summary['ledger_event_count'], 1)
+        self.assertEqual(summary['ledger_head_hash'], 'hash-1')
         self.assertEqual(len(self.learned.state.pending), 1)
 
     def test_unknown_tool_is_reported_as_tool_error(self):
@@ -139,6 +147,7 @@ class McpMemoryServerTests(unittest.TestCase):
             'source_kind': 'tool_receipt',
             'source_label': '工具回执',
             'source_receipt': {'receipt_id': 'r-8', 'signer_id': 'tool-a'},
+            'ledger_event_id': 'candidate-event-8',
         })
         self.learned.state.fact_conflicts['formal'] = {
             'fact': 'formal',
@@ -156,6 +165,7 @@ class McpMemoryServerTests(unittest.TestCase):
         })
         pending_value = json.loads(pending['result']['contents'][0]['text'])
         self.assertEqual(pending_value[0]['receipt_id'], 'r-8')
+        self.assertEqual(pending_value[0]['candidate_event_id'], 'candidate-event-8')
         current = self.server.handle({
             'jsonrpc': '2.0', 'id': 8, 'method': 'resources/read',
             'params': {'uri': RESOURCE_CURRENT},
@@ -168,6 +178,8 @@ class McpMemoryServerTests(unittest.TestCase):
             'tool_receipt',
         )
         self.assertEqual(current_value['fact_conflicts'][0]['fact'], 'formal')
+        self.assertEqual(current_value['ledger_event_count'], 1)
+        self.assertEqual(current_value['ledger_head_hash'], 'hash-1')
         self.assertEqual(current_value['pending_count'], 1)
 
     def test_review_prompt_is_read_only(self):

@@ -58,6 +58,8 @@ def main(args):
         'characters': sum(len(chunk.text) for chunk in ingested),
         'spans': sum(chunk.span_count for chunk in ingested),
         'facts': ingested.facts,
+        'ledger_event_count': len(learned.state.ledger_events),
+        'ledger_head_hash': learned.state.ledger_head_hash,
         'pending': len(learned.state.pending),
         'revision': learned.revision,
         'seconds': perf_counter() - started,
