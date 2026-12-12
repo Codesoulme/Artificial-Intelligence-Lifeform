@@ -43,6 +43,18 @@ class RevisionStateTests(unittest.TestCase):
             state.answer('只输出当前约束状态 JSON，不要解释。'),
             expected,
         )
+        self.assertEqual(
+            state.constraint_lifecycle.current_scope,
+            'conversation',
+        )
+        self.assertEqual(
+            state.constraint_lifecycle.compile_constraints().active['ends_with'],
+            '请确认',
+        )
+        self.assertIn(
+            'superseded',
+            state.answer('只输出约束生命周期 JSON。'),
+        )
         restored = RevisionState()
         restored.restore(state.snapshot())
         self.assertEqual(restored.constraint_state().json(), expected)
@@ -350,6 +362,52 @@ class RevisionStateTests(unittest.TestCase):
         learned.extract_spans = lambda _text: []
         learned._apply_neural_constraint_fallback('按五项编号整理。')
         self.assertEqual(base.constraint_active['numbered_items'], 5)
+
+    def test_topic_constraint_lifecycle_is_persisted_with_revision_state(self):
+        state = RevisionState()
+        first = state.constraint_lifecycle.add('会议', 'numbered_items', 3, turn=1)
+        second = state.constraint_lifecycle.amend('会议', 'numbered_items', 2, turn=2)
+        state.constraint_lifecycle.add('旅行', 'max_chars', 80, turn=3)
+        state.constraint_lifecycle.switch_scope('会议')
+        restored = RevisionState()
+        restored.restore(state.snapshot())
+        self.assertEqual(
+            restored.constraint_lifecycle.records[first]['status'],
+            'superseded',
+        )
+        self.assertEqual(
+            restored.constraint_lifecycle.records[second]['status'],
+            'active',
+        )
+        self.assertEqual(restored.constraint_lifecycle.current_scope, '会议')
+        self.assertEqual(
+            restored.constraint_lifecycle.compile_constraints().active['numbered_items'],
+            2,
+        )
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'revision.json'
+            digest = 'c' * 64
+            learner = LearnedRevisionState(
+                state,
+                None,
+                None,
+                None,
+                state_path=path,
+                head_sha256=digest,
+            )
+            learner._save()
+            reloaded = LearnedRevisionState(
+                RevisionState(),
+                None,
+                None,
+                None,
+                state_path=path,
+                head_sha256=digest,
+            )
+            self.assertEqual(
+                reloaded.state.constraint_lifecycle.snapshot(),
+                state.constraint_lifecycle.snapshot(),
+            )
 
 
 if __name__ == '__main__':

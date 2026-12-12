@@ -13,6 +13,12 @@
 
 选择 Top-1 任务专家而不是继续扩大共享 LoRA，与 [PureLoRA+, arXiv:2612.00077](https://arxiv.org/abs/2612.00077) 关于独立专家可减少跨任务更新干扰的证据一致。
 
+最新结构核对还参考：
+
+- [CLIF, arXiv:2612.12404](https://arxiv.org/abs/2612.12404)：约束需要 topic scope，并显式跟踪生命周期；
+- [StateIF, arXiv:2611.40691](https://arxiv.org/abs/2611.40691)：把指令建模为具有 ACTIVE、SUPERSEDED、REVOKED 等状态的对象；
+- [ComplexIF, arXiv:2611.29775](https://arxiv.org/abs/2611.29775)：多轮、多约束任务仍是强模型显著失败的区域。
+
 ## 已实现
 
 - `spora/research_constraint_state.py`：active/revoked typed state，支持 add/amend/revoke，六类可执行约束。
@@ -25,6 +31,11 @@
 - `research_constraint_parser.py`：从明确的 add/amend/revoke 语句更新 typed state。
 - `research_constraint_guard.py`：在显式状态条件下修复编号、长度、禁用词、必含短语、结尾和无标点冲突。
 - typed state 已并入 `RevisionState` 的 snapshot、undo、角色/时间/来源同事务 JSON 持久化。
+- topic-aware constraint lifecycle 已并入 `RevisionState`：
+  - scope；
+  - ACTIVE / SUPERSEDED / REVOKED / EXPIRED；
+  - supersedes 链；
+  - 按 scope 编译当前约束。
 
 ## 结果
 
@@ -62,6 +73,7 @@
   - 退出并重新启动后，状态 JSON 精确恢复；
   - 撤回编号后，active 只保留结尾要求，revoked 保留 `numbered_items=2` tombstone，未回滚其他状态。
   - 自然改写“能改成两条要点吗”“不要出现‘显然’”“结尾加上‘请确认’”均正确进入同一状态；重新加入编号时保留旧 tombstone。
+  - 生命周期实机链：三条编号（ACTIVE）→ 两条（旧约束 SUPERSEDED）→ 撤回（新约束 REVOKED）；`current_scope=conversation`，supersedes 链和状态均持久输出。
 
 ### 神经约束操作分类器
 

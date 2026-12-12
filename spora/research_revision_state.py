@@ -3,9 +3,11 @@
 import copy
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+import json
 import re
 
 from .research_revision_events import entity_key, make_event, source_digest
+from .research_constraint_lifecycle import ConstraintLifecycleState
 
 
 NAME = r"[\u3400-\u9fff]{2}"
@@ -70,6 +72,7 @@ class RevisionState:
     time_history: list[str] = field(default_factory=list)
     constraint_active: dict[str, object] = field(default_factory=dict)
     constraint_revoked: dict[str, list[object]] = field(default_factory=dict)
+    constraint_lifecycle: ConstraintLifecycleState = field(default_factory=ConstraintLifecycleState)
     session_id: str = 'local'
 
     @property
@@ -98,6 +101,7 @@ class RevisionState:
         self.time_history.clear()
         self.constraint_active.clear()
         self.constraint_revoked.clear()
+        self.constraint_lifecycle = ConstraintLifecycleState()
 
     def snapshot(self):
         return {
@@ -116,6 +120,7 @@ class RevisionState:
             'constraint_revoked': {
                 family: list(values) for family, values in self.constraint_revoked.items()
             },
+            'constraint_lifecycle': self.constraint_lifecycle.snapshot(),
         }
 
     def restore(self, snapshot):
@@ -137,6 +142,9 @@ class RevisionState:
             family: list(values)
             for family, values in snapshot.get('constraint_revoked', {}).items()
         }
+        self.constraint_lifecycle = ConstraintLifecycleState()
+        if snapshot.get('constraint_lifecycle'):
+            self.constraint_lifecycle.restore(snapshot['constraint_lifecycle'])
 
     def constraint_state(self):
         from .research_constraint_state import ConstraintState
@@ -151,8 +159,26 @@ class RevisionState:
     def _apply_constraint_edits(self, text):
         from .research_constraint_parser import apply_constraint_edits
         state = self.constraint_state()
+        before_active = dict(state.active)
+        before_revoked = {
+            family: list(values) for family, values in state.revoked.items()
+        }
         if not apply_constraint_edits(text, state):
             return False
+        scope = self.constraint_lifecycle.current_scope or 'conversation'
+        self.constraint_lifecycle.switch_scope(scope)
+        turn = len(self.events) + len(self.constraint_lifecycle.records) + 1
+        for family in sorted(set(before_active) | set(state.active)):
+            old = before_active.get(family)
+            new = state.active.get(family)
+            if old == new:
+                continue
+            if old is None:
+                self.constraint_lifecycle.add(scope, family, new, turn=turn)
+            elif new is None:
+                self.constraint_lifecycle.revoke(scope, family, turn=turn)
+            else:
+                self.constraint_lifecycle.amend(scope, family, new, turn=turn)
         self.constraint_active = dict(state.active)
         self.constraint_revoked = {
             family: list(values) for family, values in state.revoked.items()
@@ -570,6 +596,12 @@ class RevisionState:
 
     def answer(self, question):
         """Return an answer only when an explicit current-state query matches."""
+        if re.search(r"约束生命周期|lifecycle", question, re.IGNORECASE):
+            return json.dumps(
+                self.constraint_lifecycle.snapshot(),
+                ensure_ascii=False,
+                sort_keys=True,
+            )
         if re.search(r"约束状态|状态\s*JSON", question):
             return self.constraint_state().json()
         if self.time_value is not None and not TIME_OR_PLACE_QUERY.search(question):
