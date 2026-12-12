@@ -6,6 +6,7 @@ from contextlib import ExitStack
 import json
 from pathlib import Path
 import re
+import shutil
 from time import perf_counter
 
 from scripts.audit_spora_chat_backbones import reply
@@ -34,6 +35,40 @@ CONSTRAINT_LAYERS = (
 )
 
 
+def profile_source_paths(profile):
+    profile = Path(profile)
+    names = (
+        'learned-revision-state.json',
+        'learned-revision-associations.pt',
+        'learned-revision-provenance.pt',
+    )
+    paths = [profile / name for name in names if (profile / name).is_file()]
+    segments = profile / 'ledger-segments'
+    if segments.is_dir():
+        paths.extend(sorted(segments.glob('*.json')))
+    return paths
+
+
+def copy_learned_profile(source, destination):
+    source = Path(source)
+    destination = Path(destination)
+    if destination.exists():
+        raise FileExistsError('Preserve the previous isolated learned profile')
+    destination.mkdir(parents=True)
+    for path in profile_source_paths(source):
+        relative = path.relative_to(source)
+        target = destination / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+    required = (
+        destination / 'learned-revision-state.json',
+        destination / 'learned-revision-associations.pt',
+    )
+    if not all(path.is_file() for path in required):
+        raise ValueError('Learned profile template is incomplete')
+    return destination
+
+
 def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learned_revision=None,
              behavior_blocks=None, behavior_delta=None, behavior_overrides=None,
              behavior_router=None, local_controls=True, constraint_router=None,
@@ -54,8 +89,20 @@ def evaluate(model, tokenizer, scenarios, limit, *, typed_revision=False, learne
             state_path = None
             if len(learned_revision) > 2 and learned_revision[2] is not None:
                 safe_name = re.sub(r'[^A-Za-z0-9_.-]', '_', scenario['name'])
-                state_path = learned_revision[2] / f'{safe_name}.json'
-                state_path.parent.mkdir(parents=True, exist_ok=True)
+                profile_template = (
+                    learned_revision[4]
+                    if len(learned_revision) > 4
+                    else None
+                )
+                if profile_template is not None:
+                    profile_path = copy_learned_profile(
+                        profile_template,
+                        learned_revision[2] / safe_name,
+                    )
+                    state_path = profile_path / 'learned-revision-state.json'
+                else:
+                    state_path = learned_revision[2] / f'{safe_name}.json'
+                    state_path.parent.mkdir(parents=True, exist_ok=True)
             revision = LearnedRevisionState.from_files(
                 learned_revision[0], learned_revision[1], learned_model, tokenizer, state_path=state_path,
                 tensor_primary=(len(learned_revision) > 3 and learned_revision[3]),
@@ -190,6 +237,11 @@ def main(args):
     if (not scenarios or len({row['name'] for row in scenarios}) != len(scenarios)
             or any(not row.get('turns') for row in scenarios)):
         raise ValueError('Expected named scenarios with at least one turn')
+    template_paths = (
+        tuple(profile_source_paths(args.learned_profile_template))
+        if args.learned_profile_template is not None
+        else ()
+    )
     source_paths = (
         args.checkpoint,
         *(() if args.no_recurrent else (
@@ -204,6 +256,7 @@ def main(args):
         *((args.constraint_expert_checkpoint,) if args.constraint_expert_checkpoint is not None else ()),
         *((args.constraint_expert_delta,) if args.constraint_expert_delta is not None else ()),
         args.data,
+        *template_paths,
         *(MODEL / name for name in FILES),
         Path(__file__),
     )
@@ -312,7 +365,8 @@ def main(args):
     with torch.inference_mode():
         if args.no_recurrent:
             learned = ((args.learned_revision_head, args.learned_revision_result,
-                        args.output / 'learned-state', args.learned_tensor_primary)
+                        args.output / 'learned-state', args.learned_tensor_primary,
+                        args.learned_profile_template)
                        if args.learned_revision_head is not None else None)
             parent = evaluate(decoder, tokenizer, scenarios, args.max_new_tokens,
                               typed_revision=args.typed_revision, learned_revision=learned,
@@ -363,6 +417,11 @@ if __name__ == '__main__':
     parser.add_argument('--learned-revision-head', type=Path)
     parser.add_argument('--learned-revision-result', type=Path)
     parser.add_argument('--learned-tensor-primary', action='store_true')
+    parser.add_argument(
+        '--learned-profile-template',
+        type=Path,
+        help='Copy this learned profile for each isolated scenario',
+    )
     parser.add_argument('--behavior-residual', type=Path,
                         help='Conditional residual delta for identity, time and numbered-list intents')
     parser.add_argument('--behavior-list-residual', type=Path,
@@ -389,4 +448,9 @@ if __name__ == '__main__':
         parser.error('Choose symbolic or learned revision evaluation, not both')
     if options.learned_tensor_primary and options.learned_revision_head is None:
         parser.error('--learned-tensor-primary requires --learned-revision-head')
+    if (
+        options.learned_profile_template is not None
+        and options.learned_revision_head is None
+    ):
+        parser.error('--learned-profile-template requires learned revision files')
     main(options)
