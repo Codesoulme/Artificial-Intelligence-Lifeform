@@ -70,6 +70,12 @@ LOCATION_QUERY = re.compile(
     r"(?:在哪里|在哪儿|在哪)"
 )
 LOCATION_FALLBACK_QUERY = re.compile(r"如果.*?没有.*?(?:回|去)哪里找")
+PURCHASE_UPDATE = re.compile(
+    r"(?:要买|想买|决定买|改买|买)\s*"
+    r"(?P<quantity>[一二三四五六七八九十两\d]+(?:斤|公斤|个|本|盒|件|份)?)\s*"
+    r"(?P<item>[\u3400-\u9fff]{1,12})"
+)
+PURCHASE_QUERY = re.compile(r"(?:最终|最后).{0,8}(?:买|购)")
 UNKNOWN_DIRECT = re.compile(
     r"猜猜|没有告诉你|没有给我看|没给我看|看不到|未公开数|隐藏位置|"
     r"门外是否|不许猜|我现在在哪座城市"
@@ -925,6 +931,23 @@ class RevisionState:
             self.location_focus,
         ) != before
 
+    def _apply_purchase_state(self, text):
+        matches = list(PURCHASE_UPDATE.finditer(text))
+        if not matches:
+            return False
+        match = matches[-1]
+        value = f'{match.group("quantity")}{match.group("item")}'
+        self.update_fact(
+            'purchase',
+            value,
+            source_kind='user_statement',
+            text=text,
+            turn=len(self.events) + 1,
+        )
+        if re.search(r"后来|改成|改买|决定", text):
+            self.resolve_fact_conflict('purchase', 'new')
+        return True
+
     def clarification(self, question):
         if re.search(r"来源|来自哪|谁告诉|谁说的|具体什么时间|现实时间|墙上时间|UTC|什么时候|哪一次更新|哪次更新|第几次|之前|原来|上一版|以前|上一个|上一次", question):
             return None
@@ -1268,6 +1291,7 @@ class RevisionState:
             before = self.snapshot()
             changed = self._apply_constraint_edits(text)
             changed = self._apply_location_state(text) or changed
+            changed = self._apply_purchase_state(text) or changed
             if changed:
                 self.history.append(before)
                 del self.history[:-8]
@@ -1277,6 +1301,7 @@ class RevisionState:
         self.resolve_conflicts(text)
         self._update_time(text)
         self._apply_constraint_edits(text)
+        self._apply_purchase_state(text)
         for match in ROLE_ASSIGNMENT.finditer(text):
             name, task = match.groups()
             self.names.add(name)
@@ -1387,6 +1412,10 @@ class RevisionState:
                 return conflict['question']
         if re.search(r"约束状态|状态\s*JSON", question):
             return self.constraint_state().json()
+        if PURCHASE_QUERY.search(question) and self.facts.get('purchase'):
+            return f"{self.facts['purchase']}。"
+        if PURCHASE_UPDATE.search(question) and self.facts.get('purchase'):
+            return f"你原本要买{self.facts['purchase']}。"
         location = LOCATION_QUERY.search(question)
         if location is not None:
             item = self._canonical_location_item(location.group('item'))

@@ -25,6 +25,21 @@ class RevisionStateTests(unittest.TestCase):
         self.assertEqual(restored.locations, state.locations)
         self.assertEqual(restored.location_history, state.location_history)
 
+    def test_purchase_replacement_resolves_final_item_and_quantity(self):
+        state = RevisionState()
+        state.observe('我原本要买两斤苹果。')
+        self.assertEqual(state.answer('我原本要买两斤苹果。'), '你原本要买两斤苹果。')
+        state.observe('后来决定不吃苹果，改买三斤梨。只回答最终买什么和数量。')
+        self.assertEqual(state.facts['purchase'], '三斤梨')
+        self.assertEqual(
+            state.answer('只回答最终买什么和数量。'),
+            '三斤梨。',
+        )
+        self.assertEqual(
+            [event['kind'] for event in state.ledger_events].count('fact.recorded'),
+            2,
+        )
+
     def test_explicit_time_updates_are_stored_and_queries_are_deterministic(self):
         state = RevisionState()
         state.observe("会议最初安排在明天上午九点。")
