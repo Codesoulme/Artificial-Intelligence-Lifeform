@@ -159,6 +159,27 @@ class LearnedRevisionState:
         with self._write_lock():
             return mutate()
 
+    def observe_fact(self, fact, value, *, source_kind, text='', turn=None):
+        def mutate():
+            changed = self.state.update_fact(
+                fact,
+                value,
+                source_kind=source_kind,
+                text=text,
+                turn=turn,
+            )
+            if changed:
+                self._save()
+                self.notice = (
+                    f'{fact}存在来源冲突，需要确认。'
+                    if fact in self.state.fact_conflicts
+                    else '事实已更新。'
+                )
+            return changed
+
+        with self._write_lock():
+            return mutate()
+
     def reset(self):
         with self._write_lock():
             self.state.reset()

@@ -54,6 +54,10 @@ def load_revision_state(path, expected_head_sha256):
         fact: [dict(record) for record in records]
         for fact, records in values.get('fact_records', {}).items()
     }
+    state.fact_conflicts = {
+        fact: dict(conflict)
+        for fact, conflict in values.get('fact_conflicts', {}).items()
+    }
     state.session_id = values.get('session_id', 'local')
     if state.events and (
             not state.sources or not state.timestamps
@@ -94,6 +98,7 @@ def save_revision_state(path, state, expected_head_sha256, revision):
             'constraint_lifecycle': state.constraint_lifecycle.snapshot(),
             'facts': state.facts,
             'fact_records': state.fact_records,
+            'fact_conflicts': state.fact_conflicts,
             'session_id': state.session_id,
         },
     }

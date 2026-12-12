@@ -498,6 +498,8 @@ class RevisionStateTests(unittest.TestCase):
         self.assertIs(state.facts['formal'], False)
         self.assertEqual(state.constraint_state().active, {})
         state.observe('现在是正式场合。')
+        self.assertIn('formal', state.fact_conflicts)
+        self.assertTrue(state.resolve_fact_conflicts('以最新说法为准。'))
         self.assertEqual(state.constraint_state().active, {'max_chars': 80})
         state.observe('暂停当前主题的约束。')
         self.assertEqual(state.constraint_state().active, {})
@@ -521,6 +523,7 @@ class RevisionStateTests(unittest.TestCase):
             turn=2,
         )
         self.assertIs(state.facts['formal'], False)
+        self.assertIn('document', state.answer('只输出事实证据 JSON。'))
         self.assertEqual(len(state.fact_records['formal']), 2)
         self.assertEqual(
             [record['source_kind'] for record in state.fact_records['formal']],
@@ -537,7 +540,17 @@ class RevisionStateTests(unittest.TestCase):
             turn=3,
         )
         self.assertIs(state.facts['formal'], False)
-        self.assertIn('document', state.answer('只输出事实证据 JSON。'))
+
+    def test_equal_priority_fact_conflict_requires_resolution(self):
+        state = RevisionState()
+        state.update_fact('formal', True, source_kind='user_statement', turn=1)
+        state.update_fact('formal', False, source_kind='user_statement', turn=2)
+        self.assertIs(state.facts['formal'], True)
+        self.assertIn('formal', state.fact_conflicts)
+        self.assertIn('来源冲突', state.answer('formal 现在是什么？'))
+        self.assertTrue(state.resolve_fact_conflicts('以最新说法为准。'))
+        self.assertIs(state.facts['formal'], False)
+        self.assertFalse(state.fact_conflicts)
 
 
 if __name__ == '__main__':

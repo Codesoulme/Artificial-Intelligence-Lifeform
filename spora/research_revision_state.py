@@ -84,6 +84,7 @@ class RevisionState:
     constraint_lifecycle: ConstraintLifecycleState = field(default_factory=ConstraintLifecycleState)
     facts: dict[str, object] = field(default_factory=dict)
     fact_records: dict[str, list[dict]] = field(default_factory=dict)
+    fact_conflicts: dict[str, dict] = field(default_factory=dict)
     session_id: str = 'local'
 
     @property
@@ -115,6 +116,7 @@ class RevisionState:
         self.constraint_lifecycle = ConstraintLifecycleState()
         self.facts.clear()
         self.fact_records.clear()
+        self.fact_conflicts.clear()
 
     def snapshot(self):
         return {
@@ -138,6 +140,9 @@ class RevisionState:
             'fact_records': {
                 fact: [dict(record) for record in records]
                 for fact, records in self.fact_records.items()
+            },
+            'fact_conflicts': {
+                fact: dict(conflict) for fact, conflict in self.fact_conflicts.items()
             },
         }
 
@@ -168,6 +173,10 @@ class RevisionState:
             fact: [dict(record) for record in records]
             for fact, records in snapshot.get('fact_records', {}).items()
         }
+        self.fact_conflicts = {
+            fact: dict(conflict)
+            for fact, conflict in snapshot.get('fact_conflicts', {}).items()
+        }
 
     def update_fact(self, fact, value, *, source_kind='user_statement', text='', turn=None):
         turn = len(self.events) + 1 if turn is None else int(turn)
@@ -183,10 +192,51 @@ class RevisionState:
         }
         self.fact_records.setdefault(fact, []).append(record)
         del self.fact_records[fact][:-32]
-        current = self.fact_records[fact][-2] if len(self.fact_records[fact]) > 1 else None
-        if current is None or priority >= current['priority']:
+        prior = self.fact_records[fact][:-1]
+        current = (
+            max(prior, key=lambda item: (item['priority'], item['turn']))
+            if prior else None
+        )
+        if current is None or priority > current['priority']:
             self.facts[fact] = value
+            self.fact_conflicts.pop(fact, None)
+        elif priority == current['priority'] and value != current['value']:
+            self.fact_conflicts[fact] = {
+                'fact': fact,
+                'candidates': [current['value'], value],
+                'sources': [current['source_kind'], source_kind],
+                'records': [current, record],
+                'question': f'{fact}存在来源冲突：以之前的值还是最新值为准？',
+            }
         return True
+
+    def resolve_fact_conflict(self, fact, choice):
+        conflict = self.fact_conflicts.get(fact)
+        if conflict is None:
+            return False
+        if choice in ('old', 'previous'):
+            value = conflict['candidates'][0]
+        elif choice in ('new', 'latest'):
+            value = conflict['candidates'][1]
+        else:
+            raise ValueError('Fact conflict choice must be old or new')
+        self.facts[fact] = value
+        self.fact_conflicts.pop(fact, None)
+        return True
+
+    def resolve_fact_conflicts(self, text):
+        if not self.fact_conflicts:
+            return False
+        if re.search(r'之前|原来|旧值|前一个为准', text):
+            choice = 'old'
+        elif re.search(r'最新|后来|现在|新值|后一个为准', text):
+            choice = 'new'
+        else:
+            return False
+        changed = False
+        for fact in list(self.fact_conflicts):
+            changed |= self.resolve_fact_conflict(fact, choice)
+        return changed
 
     def constraint_state(self):
         from .research_constraint_state import ConstraintState
@@ -233,6 +283,8 @@ class RevisionState:
         )
         self.constraint_lifecycle.switch_scope(scope)
         changed = False
+        resolved = self.resolve_fact_conflicts(text)
+        changed = changed or resolved
         updates = fact_updates(text)
         if updates:
             turn = len(self.events) + 1
@@ -734,6 +786,9 @@ class RevisionState:
                 ensure_ascii=False,
                 sort_keys=True,
             )
+        for fact, conflict in self.fact_conflicts.items():
+            if fact in question:
+                return conflict['question']
         if re.search(r"约束状态|状态\s*JSON", question):
             return self.constraint_state().json()
         if self.time_value is not None and not TIME_OR_PLACE_QUERY.search(question):
