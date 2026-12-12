@@ -409,6 +409,50 @@ class RevisionStateTests(unittest.TestCase):
                 state.constraint_lifecycle.snapshot(),
             )
 
+    def test_topic_scopes_isolate_constraints_and_can_expire(self):
+        state = RevisionState()
+        state.observe('会议请用两条编号回答。')
+        state.observe('旅行回答不超过八十个字。')
+        self.assertEqual(state.constraint_state().active, {'max_chars': 80})
+        state.observe('回到会议，当前要求是什么？')
+        self.assertEqual(state.constraint_state().active, {'numbered_items': 2})
+        self.assertEqual(state.constraint_lifecycle.expire_scope('meeting', turn=5), 1)
+        state.observe('会议现在还有什么要求？')
+        self.assertEqual(state.constraint_state().active, {})
+        state.observe('回到旅行当前要求是什么？')
+        self.assertEqual(state.constraint_state().active, {'max_chars': 80})
+
+    def test_learned_query_switches_and_persists_topic_scope(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'revision.json'
+            digest = 'd' * 64
+            state = RevisionState()
+            state.observe('会议请用两条编号回答。')
+            state.observe('旅行回答不超过八十个字。')
+            learned = LearnedRevisionState(
+                state,
+                None,
+                None,
+                None,
+                state_path=path,
+                head_sha256=digest,
+            )
+            learned._save()
+            learned.observe('回到会议，现在要求是什么？')
+            self.assertEqual(state.constraint_lifecycle.current_scope, 'meeting')
+            restored = LearnedRevisionState(
+                RevisionState(),
+                None,
+                None,
+                None,
+                state_path=path,
+                head_sha256=digest,
+            )
+            self.assertEqual(
+                restored.state.constraint_lifecycle.current_scope,
+                'meeting',
+            )
+
 
 if __name__ == '__main__':
     unittest.main()

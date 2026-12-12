@@ -8,6 +8,7 @@ import re
 
 from .research_revision_events import entity_key, make_event, source_digest
 from .research_constraint_lifecycle import ConstraintLifecycleState
+from .research_topic_scope import infer_topic_scope
 
 
 NAME = r"[\u3400-\u9fff]{2}"
@@ -148,6 +149,8 @@ class RevisionState:
 
     def constraint_state(self):
         from .research_constraint_state import ConstraintState
+        if self.constraint_lifecycle.records:
+            return self.constraint_lifecycle.compile_constraints()
         return ConstraintState(
             active=dict(self.constraint_active),
             revoked={
@@ -165,7 +168,10 @@ class RevisionState:
         }
         if not apply_constraint_edits(text, state):
             return False
-        scope = self.constraint_lifecycle.current_scope or 'conversation'
+        scope = infer_topic_scope(
+            text,
+            self.constraint_lifecycle.current_scope,
+        )
         self.constraint_lifecycle.switch_scope(scope)
         turn = len(self.events) + len(self.constraint_lifecycle.records) + 1
         for family in sorted(set(before_active) | set(state.active)):
@@ -417,6 +423,10 @@ class RevisionState:
 
     def observe_spans(self, text, spans):
         """Apply state updates from learned non-overlapping spans."""
+        self.constraint_lifecycle.switch_scope(infer_topic_scope(
+            text,
+            self.constraint_lifecycle.current_scope,
+        ))
         before = self.snapshot()
         self.resolve_conflicts(text)
         ordered = sorted(spans, key=lambda span: (span.start, span.end))
@@ -504,6 +514,10 @@ class RevisionState:
 
     def observe(self, text):
         """Apply explicit assignments and transfers from one user turn."""
+        self.constraint_lifecycle.switch_scope(infer_topic_scope(
+            text,
+            self.constraint_lifecycle.current_scope,
+        ))
         if re.search(r"谁|什么|多少|哪里|哪一|吗|？|\?", text):
             if re.search(r"约束状态|状态\s*JSON", text):
                 return

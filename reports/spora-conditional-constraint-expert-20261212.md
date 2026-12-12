@@ -36,6 +36,10 @@
   - ACTIVE / SUPERSEDED / REVOKED / EXPIRED；
   - supersedes 链；
   - 按 scope 编译当前约束。
+- 自动 topic scope：
+  - meeting / travel / study / backup / kitchen / workplace；
+  - 无明确主题时沿用 current scope；
+  - 查询轮也可切换并持久化 current scope。
 
 ## 结果
 
@@ -74,6 +78,7 @@
   - 撤回编号后，active 只保留结尾要求，revoked 保留 `numbered_items=2` tombstone，未回滚其他状态。
   - 自然改写“能改成两条要点吗”“不要出现‘显然’”“结尾加上‘请确认’”均正确进入同一状态；重新加入编号时保留旧 tombstone。
   - 生命周期实机链：三条编号（ACTIVE）→ 两条（旧约束 SUPERSEDED）→ 撤回（新约束 REVOKED）；`current_scope=conversation`，supersedes 链和状态均持久输出。
+  - 跨主题实机：会议两条编号、旅行八十字段限制互不串用；查询旅行只返回 `max_chars=80`，回到会议只返回 `numbered_items=2`；lifecycle JSON 同时保留两个 active scope。
 
 ### 神经约束操作分类器
 

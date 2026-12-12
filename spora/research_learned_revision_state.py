@@ -127,6 +127,28 @@ class LearnedRevisionState:
         self._rebuild_associations()
         return True
 
+    def _switch_constraint_scope(self, text):
+        from spora.research_topic_scope import infer_topic_scope
+        scope = infer_topic_scope(
+            text,
+            self.state.constraint_lifecycle.current_scope,
+        )
+        if scope == self.state.constraint_lifecycle.current_scope:
+            return
+
+        def mutate():
+            current = infer_topic_scope(
+                text,
+                self.state.constraint_lifecycle.current_scope,
+            )
+            if current == self.state.constraint_lifecycle.current_scope:
+                return
+            self.state.constraint_lifecycle.switch_scope(current)
+            self._save()
+
+        with self._write_lock():
+            mutate()
+
     def reset(self):
         with self._write_lock():
             self.state.reset()
@@ -230,6 +252,7 @@ class LearnedRevisionState:
         ):
             self._undo_update()
             return
+        self._switch_constraint_scope(text)
         if re.search(r"谁|什么|多少|哪里|哪一|吗|？|\?", text):
             from spora.research_constraint_parser import looks_like_constraint_edit
             if not looks_like_constraint_edit(text):
