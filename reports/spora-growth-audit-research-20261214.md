@@ -12,8 +12,10 @@
 
 - MIRAS（arXiv:2504.13173）将可塑记忆拆成记忆结构、写入目标、保留机制和在线更新算法。它支持把学习规则作为独立部件比较，不能把“模型变了”当成一个没有来源的整体结果。
 - MemRL（arXiv:2601.03192）将冻结推理骨干与会根据环境反馈改变效用的情景记忆分开。反馈应该先改变可追踪的经历效用，不应该自动覆盖正式权重。
-- Harness Continual Learning（arXiv:2503.10988）与 HarnessWeaver（arXiv:2512.10942）把经验、能力、路由和提交过程视为可演化状态，并区分运行时适应与参数更新。
-- CPLUS（arXiv:2505.18741）一类持续学习诊断工作指出，已部署输出、冻结表示的可恢复性和表示漂移不是同一个指标；旧能力保持不能只用一个总分代替。
+- [VeRO](https://arxiv.org/abs/2602.22480)记录版本快照、执行轨迹与下游结果。SPORA 将运行时适应、候选构建与正式提交分开，属于本项目的设计选择。
+- [Positive-Congruent Training](https://openaccess.thecvf.com/content/CVPR2021/html/Yan_Positive-Congruent_Training_Towards_Regression-Free_Model_Updates_CVPR_2021_paper.html)考察更新前正确、更新后错误的样本。旧能力保持不能只用总分代替。冻结表示的可恢复性、表示漂移和实际输出需要各自的实测证据。
+
+勘误：原引 2503.10988、2512.10942 和 2505.18741 在 arXiv 原站分别为量子纠错、视觉语言和图像训练研究，不能支持原文归因，已撤下。以上替换来源不作原方法的等同引用。
 
 ## 可证伪假设
 
