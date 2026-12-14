@@ -19,7 +19,7 @@ class Tok:
         return [1 if text=='<think>' else 2]
 
     def decode(self,tokens,**kwargs):
-        return {(1,):'<think>',(2,):'</think>'}.get(tuple(tokens),str(tokens))
+        return {():'',(1,):'<think>',(2,):'</think>'}.get(tuple(tokens),str(tokens))
 
 
 class NumberOracleTests(unittest.TestCase):

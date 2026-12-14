@@ -21,6 +21,7 @@
 /scripts/audit_spora_number_oracle.py text eol=lf
 /scripts/audit_spora_number_context.py text eol=lf
 /data/spora-number-oracle-v1.json text eol=lf
+/scripts/audit_spora_number_worlds.py text eol=lf
 /spora/research_role_transfer.py text eol=lf
 /spora/research_owner_learning.py text eol=lf
 /spora/research_relation_chain.py text eol=lf
