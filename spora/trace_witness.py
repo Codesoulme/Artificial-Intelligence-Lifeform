@@ -63,6 +63,7 @@ class WitnessAuthority:
     next_turn: int = 1
     head: str | None = None
     open_turn: int | None = None
+    open_start: str | None = None
 
     def _issue(self, phase, turn, fields):
         payload = dict(format=FORMAT, phase=phase, event=self.next_event, turn=turn,
@@ -82,10 +83,12 @@ class WitnessAuthority:
                       candidate_count=candidate_count, native=bool(native), streamed=bool(streamed))
         receipt, authority = self._issue('start', self.next_turn, fields)
         return receipt, WitnessAuthority(authority.private_key, authority.next_event,
-                                         self.next_turn + 1, authority.head, self.next_turn)
+                                         self.next_turn + 1, authority.head, self.next_turn,
+                                         _receipt_digest(receipt))
 
     def finish(self, start_receipt, *, output_sha256, selected, candidate_count):
-        if (start_receipt.get('phase') != 'start' or start_receipt.get('turn') != self.open_turn):
+        if (start_receipt.get('phase') != 'start' or start_receipt.get('turn') != self.open_turn
+                or _receipt_digest(start_receipt) != self.open_start):
             raise ValueError('Witness finish does not match the latest turn')
         if type(selected) is not int or not 0 <= selected < candidate_count:
             raise ValueError('Selected candidate is outside the witness range')
@@ -93,7 +96,7 @@ class WitnessAuthority:
             start=_receipt_digest(start_receipt), output_sha256=output_sha256,
             selected=selected, candidate_count=candidate_count))
         return receipt, WitnessAuthority(authority.private_key, authority.next_event,
-                                         authority.next_turn, authority.head, None)
+                                         authority.next_turn, authority.head, None, None)
 
 
 def verify_chain(receipts, public_key):
