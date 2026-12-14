@@ -13,6 +13,11 @@
 /scripts/audit_spora_receipt_time.py text eol=lf
 /scripts/audit_spora_number_roles.py text eol=lf
 /scripts/audit_spora_number_transfer.py text eol=lf
+/scripts/audit_spora_number_scope.py text eol=lf
+/spora/research_number_scope.py text eol=lf
+/data/spora-number-scope-v1.json text eol=lf
+/scripts/audit_spora_number_views.py text eol=lf
+/data/spora-number-views-v1.json text eol=lf
 /spora/research_role_transfer.py text eol=lf
 /spora/research_owner_learning.py text eol=lf
 /spora/research_relation_chain.py text eol=lf
