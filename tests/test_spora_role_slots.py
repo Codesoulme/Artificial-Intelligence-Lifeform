@@ -1,0 +1,31 @@
+import unittest
+
+import torch
+
+from scripts import probe_spora_role_slots as probe
+from spora import research_role_slots as study
+
+
+class RoleSlotTests(unittest.TestCase):
+    def test_composition_requires_four_finite_slots(self):
+        x = torch.arange(16, dtype=torch.float32).reshape(2, 4, 2)
+        self.assertEqual(study.compose(x).shape, (2, 8))
+        with self.assertRaises(ValueError):
+            study.compose(x[:, :3])
+        with self.assertRaises(ValueError):
+            study.compose(torch.full_like(x, float('nan')))
+
+    def test_markers_are_in_source_order(self):
+        text = '陈述：甲把钥匙交给了乙。问题：谁是钥匙的交出者？'
+        positions = probe.markers(text, None)
+        self.assertEqual([text[p] for p in positions[:2]], ['甲', '乙'])
+        self.assertEqual(text[positions[2]-1:positions[2]+1], '钥匙')
+        self.assertEqual(positions[3], len(text)-1)
+
+    def test_slot_probe_preserves_unknown_contract(self):
+        semantic = __import__('spora.research_role_semantics', fromlist=['score'])
+        rows = list(semantic.cases([{'item': '钥匙', 'verb': '交', 'label': 'keys'}], 'one'))
+        pred = [r['label'] for r in rows]
+        pred[0] = 2
+        score = semantic.score([r['label'] for r in rows], pred, rows)
+        self.assertEqual((score['unknown_correct'], score['unknown_invented']), (8, 0))
