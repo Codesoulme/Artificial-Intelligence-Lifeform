@@ -60,6 +60,7 @@ from scripts.spora_unknown_state_probe import fresh_controlled_state
 from spora.current_memory_status import current_memory_status
 from spora.chat_template_text import render_chat_text
 from spora.generation_trace import GenerationTrace, witness_value
+from spora.runtime_binding import create_binding, load_binding, save_binding, verify_binding
 from spora.trace_witness import SubprocessWitness
 from spora.event_ledger import digest
 from spora.candidate_feedback import (
@@ -2389,6 +2390,8 @@ class SporaChat:
                 witness=getattr(self, 'generation_witness', None),
                 context={
                     'base_sha256': WEIGHT_SHA, 'route': effective_provenance_mode,
+                    'runtime_binding_sha256': getattr(self, 'generation_runtime_binding_sha256', None),
+                    'witness_fingerprint': getattr(self, 'generation_witness_fingerprint', None),
                     'question_sha256': digest(question.encode('utf-8')),
                     'record_experience': record_experience,
                     'facts': list(self.last_provenance_facts),
@@ -3328,7 +3331,47 @@ def main():
                 'public_key': witness.public_key_hex,
                 'fingerprint': witness.fingerprint,
             }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        runtime_files = {
+            'base.config': MODEL/'config.json',
+            'base.generation_config': MODEL/'generation_config.json',
+            'base.weights': MODEL/'model.safetensors',
+            'base.tokenizer': MODEL/'tokenizer.json',
+            'base.tokenizer_config': MODEL/'tokenizer_config.json',
+            'runtime.config': ROOT/'configs/spora-free-chat-runtime-v1.json',
+            'runtime.entrypoint': Path(__file__),
+            'runtime.generation_trace': ROOT/'spora/generation_trace.py',
+            'runtime.runtime_binding': ROOT/'spora/runtime_binding.py',
+            'runtime.trace_witness': ROOT/'spora/trace_witness.py',
+            'runtime.witness_authority': ROOT/'scripts/spora_trace_witness_authority.py',
+        }
+        if args.provenance_memory is not None:
+            runtime_files['component.provenance_memory'] = args.provenance_memory
+        if args.free_adapter is not None:
+            runtime_files['component.free_adapter'] = args.free_adapter
+        if args.free_output_adapter is not None:
+            runtime_files['component.free_output_adapter'] = args.free_output_adapter
+        if args.structural_selector is not None:
+            runtime_files['component.structural_selector'] = args.structural_selector
+        if args.structural_profile is not None:
+            runtime_files['component.structural_profile'] = args.structural_profile
+        if getattr(chat, 'working_checkpoint_path', None) is not None:
+            runtime_files['component.structural_checkpoint'] = chat.working_checkpoint_path
+        runtime_values = {
+            'base_weight_sha256': WEIGHT_SHA,
+            'witness_fingerprint': witness.fingerprint,
+        }
+        runtime_binding_path = witness_root/'runtime-binding.json'
+        expected_binding = create_binding(ROOT, runtime_files, runtime_values)
+        if runtime_binding_path.exists():
+            runtime_binding, runtime_binding_sha256 = load_binding(runtime_binding_path)
+            verify_binding(runtime_binding, ROOT, expected_values=runtime_values)
+            if runtime_binding != expected_binding:
+                raise ValueError('Runtime binding definition changed')
+        else:
+            runtime_binding_sha256 = save_binding(runtime_binding_path, expected_binding)
         chat.generation_witness = witness
+        chat.generation_witness_fingerprint = witness.fingerprint
+        chat.generation_runtime_binding_sha256 = runtime_binding_sha256
         chat.require_generation_witness = True
         atexit.register(witness.close)
         chat.generation_trace_path = trace_path

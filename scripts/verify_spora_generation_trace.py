@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT/'runs/open-base-deps'))
 from spora.event_ledger import EventLedger, canonical, digest
 from spora.generation_trace import marker, split_output, value_witness
 from spora.research_source_receipt import create_ed25519_receipt, public_key_fingerprint, verify_receipt
+from spora.runtime_binding import load_binding, verify_binding
 from spora.trace_witness import verify_chain
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
@@ -117,10 +118,14 @@ def check_journal(data, finishes, witnesses):
 
 
 def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, display=None,
-                     witness_public_key=None):
+                     witness_public_key=None, runtime_binding=None, runtime_root=ROOT):
     """Return the exact validated rows for independent replay, never a second database read."""
     if not Path(path).is_file():
         raise FileNotFoundError(path)
+    expected_runtime_binding = None
+    if runtime_binding is not None:
+        binding, expected_runtime_binding = load_binding(runtime_binding)
+        verify_binding(binding, runtime_root)
     with EventLedger.open(path) as ledger:
         ledger.connection.execute('BEGIN')
         chain = ledger.verify()
@@ -147,6 +152,8 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
                 raise ValueError('Prompt boundary mismatch')
             if body['native'] and body['context'].get('forced_prefix'):
                 raise ValueError('Forced tokens mislabeled as reasoning')
+            if expected_runtime_binding is not None and body['context'].get('runtime_binding_sha256') != expected_runtime_binding:
+                raise ValueError('Generation runtime binding mismatch')
             pending[event['event_id']] = (body, [[] for _ in range(body['count'])])
             generation_witnesses.append(body.get('witness') is not None)
             if body.get('witness') is not None:
@@ -233,6 +240,8 @@ if __name__ == '__main__':
     parser.add_argument('--journal', type=Path)
     parser.add_argument('--display', type=Path, help='Single JSON response from the free CLI')
     parser.add_argument('--witness-public-key', type=Path)
+    parser.add_argument('--runtime-binding', type=Path)
+    parser.add_argument('--runtime-root', type=Path, default=ROOT)
     operation = parser.add_mutually_exclusive_group()
     operation.add_argument('--seal', type=Path)
     operation.add_argument('--check-seal', type=Path)
@@ -242,7 +251,8 @@ if __name__ == '__main__':
         parser.error('Use --check-seal and --trusted-fingerprint together')
     tok = AutoTokenizer.from_pretrained(MODEL, local_files_only=True, trust_remote_code=False)
     report = verify(args.path, tok, expected_head=args.expected_head, journal=args.journal, display=args.display,
-                    witness_public_key=args.witness_public_key)
+                    witness_public_key=args.witness_public_key, runtime_binding=args.runtime_binding,
+                    runtime_root=args.runtime_root)
     if args.seal:
         seal, fingerprint = seal_snapshot(report['snapshot'])
         with args.seal.open('x', encoding='utf-8') as stream:

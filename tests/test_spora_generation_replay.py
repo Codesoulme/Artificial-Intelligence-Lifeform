@@ -76,7 +76,7 @@ class ReplayTests(unittest.TestCase):
             trace.commit(0)
             report, finishes = verified_snapshot(path, self.tok)
             self.assertEqual(report['events'], 3)
-            with self.assertRaisesRegex(ValueError, 'turn 0, token 0'), redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(ValueError, 'Input or decode policy mismatch at turn 0'), redirect_stdout(io.StringIO()):
                 replay([self.request], finishes, self.tok, None, self.model)
 
     def test_first_difference_includes_length(self):
