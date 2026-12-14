@@ -1,0 +1,121 @@
+"""Signed, monotonic witnesses for generation boundaries.
+
+The authority is intended to run outside the model process. It attests to the
+request and the reported output digest, while the generation ledger still
+stores the actual token sequence for independent replay.
+"""
+from dataclasses import dataclass
+import base64
+import hashlib
+import json
+
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
+
+
+FORMAT = 'spora-trace-witness-v1'
+
+
+def _canonical(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
+
+
+def digest(value):
+    if isinstance(value, str):
+        value = value.encode('utf-8')
+    return hashlib.sha256(value).hexdigest()
+
+
+def _receipt_digest(receipt):
+    return digest(_canonical(receipt))
+
+
+def _sign(payload, key):
+    signed = dict(payload, signature=base64.urlsafe_b64encode(key.sign(_canonical(payload))).decode('ascii'))
+    return signed
+
+
+def _verify(receipt, public_key):
+    if not isinstance(receipt, dict) or receipt.get('format') != FORMAT:
+        raise ValueError('Invalid witness format')
+    signature = receipt.get('signature')
+    if not isinstance(signature, str):
+        raise ValueError('Missing witness signature')
+    payload = dict(receipt)
+    del payload['signature']
+    try:
+        public_key.verify(base64.urlsafe_b64decode(signature.encode('ascii')), _canonical(payload))
+    except (InvalidSignature, ValueError, UnicodeError):
+        raise ValueError('Invalid witness signature') from None
+
+
+@dataclass(frozen=True)
+class WitnessAuthority:
+    """Issue a single append-only witness chain in an external process."""
+
+    private_key: Ed25519PrivateKey
+    next_event: int = 1
+    next_turn: int = 1
+    head: str | None = None
+    open_turn: int | None = None
+
+    def _issue(self, phase, turn, fields):
+        payload = dict(format=FORMAT, phase=phase, event=self.next_event, turn=turn,
+                       previous=self.head, **fields)
+        receipt = _sign(payload, self.private_key)
+        return receipt, WitnessAuthority(self.private_key, self.next_event + 1,
+                                         self.next_turn, _receipt_digest(receipt))
+
+    def start(self, *, input_sha256, model_sha256, configuration_sha256, context_sha256,
+              candidate_count, native, streamed):
+        if self.open_turn is not None:
+            raise ValueError('A witness turn is already open')
+        if type(candidate_count) is not int or candidate_count < 1:
+            raise ValueError('Candidate count must be positive')
+        fields = dict(input_sha256=input_sha256, model_sha256=model_sha256,
+                      configuration_sha256=configuration_sha256, context_sha256=context_sha256,
+                      candidate_count=candidate_count, native=bool(native), streamed=bool(streamed))
+        receipt, authority = self._issue('start', self.next_turn, fields)
+        return receipt, WitnessAuthority(authority.private_key, authority.next_event,
+                                         self.next_turn + 1, authority.head, self.next_turn)
+
+    def finish(self, start_receipt, *, output_sha256, selected, candidate_count):
+        if (start_receipt.get('phase') != 'start' or start_receipt.get('turn') != self.open_turn):
+            raise ValueError('Witness finish does not match the latest turn')
+        if type(selected) is not int or not 0 <= selected < candidate_count:
+            raise ValueError('Selected candidate is outside the witness range')
+        receipt, authority = self._issue('finish', start_receipt['turn'], dict(
+            start=_receipt_digest(start_receipt), output_sha256=output_sha256,
+            selected=selected, candidate_count=candidate_count))
+        return receipt, WitnessAuthority(authority.private_key, authority.next_event,
+                                         authority.next_turn, authority.head, None)
+
+
+def verify_chain(receipts, public_key):
+    """Verify signatures, sequence continuity, and complete start/finish pairs."""
+    if not isinstance(public_key, Ed25519PublicKey):
+        raise ValueError('An Ed25519 public key is required')
+    if not receipts:
+        raise ValueError('Witness chain is empty')
+    previous = None
+    starts = {}
+    for expected_event, receipt in enumerate(receipts, 1):
+        _verify(receipt, public_key)
+        if receipt.get('event') != expected_event or receipt.get('previous') != previous:
+            raise ValueError('Witness event sequence is not contiguous')
+        phase, turn = receipt.get('phase'), receipt.get('turn')
+        if phase == 'start':
+            if turn in starts:
+                raise ValueError('Duplicate witness start')
+            starts[turn] = receipt
+        elif phase == 'finish':
+            start = starts.get(turn)
+            if start is None or receipt.get('start') != _receipt_digest(start):
+                raise ValueError('Witness finish has no matching start')
+            del starts[turn]
+        else:
+            raise ValueError('Unknown witness phase')
+        previous = _receipt_digest(receipt)
+    if starts:
+        raise ValueError('Witness chain contains an unfinished generation')
+    return dict(events=len(receipts), turns=expected_event // 2, head=previous)

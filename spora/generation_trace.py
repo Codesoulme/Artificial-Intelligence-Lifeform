@@ -59,21 +59,31 @@ def split_output(tokenizer, tokens, native):
 class GenerationTrace:
     """HF streamer: commit each native boundary before decoding the next token."""
 
-    def __init__(self, path, tokenizer, prompt, *, native, count, streamed, context):
+    def __init__(self, path, tokenizer, prompt, *, native, count, streamed, context, witness=None):
         self.path = Path(path)
         self.tokenizer = tokenizer
         self.close = marker(tokenizer, '</think>')
         self.prompt = prompt
         self.native = native
         self.streamed = streamed
+        self.witness = witness
         self.turn = uuid4().hex
         self.rows = [[] for _ in range(count)]
         self.started = self.ended = False
+        self.witness_start = None
+        if witness is not None:
+            self.witness_start, self.witness = witness.start(
+                input_sha256=digest(canonical(prompt).encode('utf-8')),
+                model_sha256=context.get('base_sha256', ''),
+                configuration_sha256=digest(canonical(context.get('options', {})).encode('utf-8')),
+                context_sha256=digest(canonical(context).encode('utf-8')),
+                candidate_count=count, native=native, streamed=streamed)
         factory = EventLedger.open if self.path.exists() else EventLedger.create
         with factory(self.path) as ledger:
             ledger.verify()
             ledger.append('generation.start', dict(prompt=prompt, native=native, count=count,
-                          streamed=streamed, context=context), event_id=self.turn, source='runtime')
+                          streamed=streamed, context=context, witness=self.witness_start),
+                         event_id=self.turn, source='runtime')
 
     def _append(self, kind, payload):
         with EventLedger.open(self.path) as ledger:
@@ -108,8 +118,18 @@ class GenerationTrace:
         return self.outputs
 
     def commit(self, selected):
-        receipt = self._append('finish', dict(tokens=self.rows, outputs=self.outputs, selected=selected))
-        return dict(turn=self.turn, event_hash=receipt['event_hash'],
-                    capture='stream' if self.streamed else 'returned_sequences',
-                    native=self.native, candidates=self.outputs, selected=selected,
-                    faithfulness='untested')
+        payload = dict(tokens=self.rows, outputs=self.outputs, selected=selected)
+        witness_finish = None
+        if self.witness is not None:
+            witness_finish, self.witness = self.witness.finish(
+                self.witness_start,
+                output_sha256=digest(canonical(payload).encode('utf-8')),
+                selected=selected, candidate_count=len(self.rows))
+        receipt = self._append('finish', dict(**payload, witness=witness_finish))
+        result = dict(turn=self.turn, event_hash=receipt['event_hash'],
+                      capture='stream' if self.streamed else 'returned_sequences',
+                      native=self.native, candidates=self.outputs, selected=selected,
+                      faithfulness='untested')
+        if witness_finish is not None:
+            result['witness'] = witness_finish
+        return result
