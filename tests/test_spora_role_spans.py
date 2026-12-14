@@ -7,7 +7,7 @@ from scripts import audit_spora_span_terms as audit
 from scripts import probe_spora_role_spans as probe
 from spora import research_role_spans as study
 from spora.research_context_evidence import Note
-from spora.research_span_terms import locate
+from spora.research_span_terms import locate, resolve
 
 
 class SpanTests(unittest.TestCase):
@@ -92,8 +92,11 @@ class TermTests(unittest.TestCase):
 
     def test_only_the_reviewed_term_follows_reassignment(self):
         for trace in (self.pending, self.revoked):
+            self.assertIsNone(resolve(trace, 'produce', '马铃薯'))
             self.assertIsNone(locate(trace, 'produce', '甲种土豆', '马铃薯'))
             self.assertIsNotNone(locate(trace, 'produce', '甲种土豆', '土豆'))
+        resolution = resolve(self.active, 'produce', '马铃薯')
+        self.assertEqual((resolution.value, resolution.review is not None), ('土豆', True))
         earlier = locate(self.active, 'produce', '甲种土豆，乙种番茄', '马铃薯')
         later = locate(self.active, 'produce', '甲种番茄，乙种土豆', '马铃薯')
         self.assertEqual((earlier.index, later.index), (0, 1))

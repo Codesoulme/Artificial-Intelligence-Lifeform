@@ -104,10 +104,11 @@ def audit(root, events):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
+    parser.add_argument('--output', type=Path)
     parser.add_argument('--verify')
     args = parser.parse_args()
     probe.torch.set_num_threads(2)
-    path = args.root/'terms.json'
+    path = args.output or args.root/'terms.json'
     if args.verify and sha(path) != args.verify:
         raise ValueError('Wrong review record')
     events = read(path)['events'] if args.verify else catalog(read(probe.DATA))

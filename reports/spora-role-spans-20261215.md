@@ -39,6 +39,8 @@
 
 别称定位从待确认 0/432 到确认后 432/432，全部撤回后回到 0/432。原词三个时点都定位正确 432/432。生效期间每批联合正确 324/432，删掉证据和换到其他范围均未返回位置。未解决单句多义、词内子串、同一句冲突或自行发现别称。这只是明确反馈的作用，不是模型无提示迁移。
 
+词义解析现在单独返回主体、当前规范值、版本回执和确认回执。未确认、已撤回、跨范围或多主体同词都返回空值，再由 span 定位消费这个解析结果。新接口在相同 864 条定位题上独立重放一致，结果摘要未变。
+
 ## 复验与下一步
 
 主实验和事后诊断均跨进程复验一致。26 个模块 185 项测试通过，含[原文偏移、同日更正、重名冲突和词条失效](../tests/test_spora_role_spans.py)。正式经历指纹未变。提取清单 SHA-256 为 `fe8cf9e49b122898ba6302f066f31b35fd596a35c72c75457032b3e3515d49f8`。依赖本机隔离产物：
@@ -46,7 +48,7 @@
 ```powershell
 $root = 'runs/research/spora-role-spans-v1-20261215'
 .\.venv\Scripts\python.exe -X utf8 -B scripts/probe_spora_role_spans.py $root --verify 4fc1212a75c31fcc604acfeae731dd740171dd36ed95782edbd722bb46e3cf6a
-.\.venv\Scripts\python.exe -X utf8 -B scripts/audit_spora_span_terms.py $root --verify 29c16360f815deca7b46f964f1be042145d32824a73e8563a03f4a8841fdc279
+.\.venv\Scripts\python.exe -X utf8 -B scripts/audit_spora_span_terms.py $root --output "$root/terms-v2.json" --verify 8f4032352ff6bf127273226f8a9fb672725bd36a0511c7e0d41d17641a277d04
 ```
 
 下一轮先查语义角色、主动被动交换和证据缺失研究。保持属性与人物不变，独立交换语序、参与者、否定、单人或共有；在新题材上测试。对比直接读出、按人分别判断和现有姓名基线，拒绝把找不到证据计成无人。验证有来源的局部更正、未获确认的新例、撤回与旧题退步。未通过前不进入默认对话。

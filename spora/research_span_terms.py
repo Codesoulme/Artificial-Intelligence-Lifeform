@@ -13,8 +13,16 @@ class Match:
     review: str | None
 
 
-def locate(trace, scope, text, query):
-    """One active term and a single supporting clause are both required."""
+@dataclass(frozen=True)
+class Resolution:
+    entity: str
+    value: str
+    version: str
+    review: str | None
+
+
+def resolve(trace, scope, query):
+    """Resolve one current value or one explicitly reviewed alias within a relation."""
     if not query.strip():
         return None
     found = []
@@ -26,10 +34,17 @@ def locate(trace, scope, text, query):
             continue
         review = trace.evidence(entity, relation, query)
         if current.value == query or review is not None:
-            found.append((current, review))
-    if len(found) != 1:
+            found.append(Resolution(entity, current.value, current.event, review))
+    return found[0] if len(found) == 1 else None
+
+
+def locate(trace, scope, text, query):
+    """One active term and a single supporting clause are both required."""
+    if not query.strip():
         return None
-    current, review = found[0]
-    matches = [Match(i, a, b, current.event, review) for i, (a, b, s) in enumerate(spans(text))
-               if current.value in s]
+    resolution = resolve(trace, scope, query)
+    if resolution is None:
+        return None
+    matches = [Match(i, a, b, resolution.version, resolution.review)
+               for i, (a, b, s) in enumerate(spans(text)) if resolution.value in s]
     return matches[0] if len(matches) == 1 else None
