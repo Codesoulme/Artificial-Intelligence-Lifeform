@@ -29,6 +29,12 @@ class RoleSlotTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             probe.markers('陈述：甲把陨石样本交给了乙。问题：谁是玻璃样本的接收者？', None)
 
+    def test_repeated_item_and_multi_action_are_rejected(self):
+        with self.assertRaises(ValueError):
+            probe.markers('陈述：甲把钥匙交给乙，乙又把钥匙交回甲。问题：谁是钥匙的交出者？', None)
+        with self.assertRaises(ValueError):
+            probe.markers('陈述：甲把钥匙交给了乙，甲又把文件交给了乙。问题：谁是钥匙的交出者？', None)
+
     def test_slot_probe_preserves_unknown_contract(self):
         semantic = __import__('spora.research_role_semantics', fromlist=['score'])
         rows = list(semantic.cases([{'item': '钥匙', 'verb': '交', 'label': 'keys'}], 'one'))

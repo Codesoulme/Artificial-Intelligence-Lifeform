@@ -51,7 +51,7 @@ def markers(text, tokenizer):
         raise ValueError('Cannot extract query item')
     item = match.group(1)
     item_start = statement.find(item)
-    if item_start < 0:
+    if item_start < 0 or statement.count(item) != 1 or statement.count('甲') != 1 or statement.count('乙') != 1:
         raise ValueError('Query item missing from statement')
     return (first, second, item_start + len(item) - 1, len(text) - 1)
 
