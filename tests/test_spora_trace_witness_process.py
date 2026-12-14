@@ -1,5 +1,7 @@
 import unittest
+import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 
@@ -91,4 +93,38 @@ class TraceWitnessProcessTests(unittest.TestCase):
             next_finish, second = second.finish(
                 next_start, output_sha256=digest('output'), selected=0, candidate_count=1)
             self.assertEqual(verify_chain([start, abandoned, next_start, next_finish], public_key)['turns'], 2)
+
+    def test_recovery_script_closes_the_generation_ledger(self):
+        from spora.generation_trace import GenerationTrace
+        from tests.test_spora_generation_trace import Tokenizer
+        from scripts.verify_spora_generation_trace import verify
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state = root / 'state.json'
+            private = root / 'private.pem'
+            public = root / 'public.pem'
+            public_record = root / 'public.json'
+            ledger = root / 'generation.sqlite3'
+            command = [sys.executable, str(Path('scripts/spora_trace_witness_authority.py').resolve()),
+                       '--state', str(state), '--private-key', str(private),
+                       '--public-key', str(public)]
+            witness = SubprocessWitness(command)
+            trace = GenerationTrace(
+                ledger, Tokenizer(), [1], native=True, count=1, streamed=True,
+                context={'base_sha256': digest('model'), 'options': {}}, witness=witness)
+            public_record.write_text(json.dumps({
+                'public_key': witness.public_key_hex,
+                'fingerprint': witness.fingerprint,
+            }), encoding='utf-8')
+            witness.close()
+            completed = subprocess.run([
+                sys.executable, 'scripts/abandon_spora_trace_witness.py',
+                '--state', str(state), '--private-key', str(private),
+                '--public-key', str(public), '--ledger', str(ledger),
+                '--reason', 'process_lost',
+            ], cwd=Path(__file__).resolve().parents[1], check=True, capture_output=True, text=True)
+            self.assertIn('ledger_event', completed.stdout)
+            report = verify(ledger, Tokenizer(), witness_public_key=public_record)
+            self.assertEqual(report['turns'][0]['status'], 'abandoned')
 
