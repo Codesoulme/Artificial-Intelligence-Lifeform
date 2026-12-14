@@ -1,5 +1,6 @@
 """Token-position role probe. External slot spans are diagnostic only."""
 import argparse
+import re
 from pathlib import Path
 import sys
 
@@ -38,14 +39,20 @@ def study_rows(frames, split):
 
 
 def markers(text, tokenizer):
-    first = text.index('甲')
-    second = text.index('乙')
-    item_start = text.index('钥匙') if '钥匙' in text else min(
-        i for item in ('文件', '包裹', '票据', '信件', '药品', '器材', '礼物', '合同', '资料', '样品',
-                       '账本', '证明', '工具', '印章', '照片', '档案') if (i := text.find(item)) >= 0)
-    item = next(item for item in ('钥匙', '文件', '包裹', '票据', '信件', '药品', '器材', '礼物',
-                                  '合同', '资料', '样品', '账本', '证明', '工具', '印章', '照片', '档案')
-                 if item in text)
+    statement, separator, question = text.partition('问题：')
+    if not separator:
+        raise ValueError('Missing question boundary')
+    first = statement.index('甲')
+    second = statement.index('乙')
+    match = re.search(r'谁是(.+?)的(?:交出者|接收者)', question)
+    if match is None:
+        match = re.search(r'谁保管了(.+?)？', question)
+    if match is None:
+        raise ValueError('Cannot extract query item')
+    item = match.group(1)
+    item_start = statement.find(item)
+    if item_start < 0:
+        raise ValueError('Query item missing from statement')
     return (first, second, item_start + len(item) - 1, len(text) - 1)
 
 
