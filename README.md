@@ -6,7 +6,7 @@
 
 **DeepSeek 版次记忆试聊**支持登记短值、追问上一版，以及重启后读回。使用 `spora_version_chat.cmd` 打开独立记忆档案。 [本机使用说明](docs/version-chat-local-use.md)
 
-**生成式 UI v1**已加入受控协议、终端渲染和事件账本。模型只能提出已注册组件组成的声明式 UI，宿主验证后渲染；当前不训练语言权重，也不执行模型生成的 HTML、JavaScript 或 shell。使用 `--generative-ui` 体验运行时接线。[研究与时序](docs/generative-ui-research.md)
+**原生生成式 UI** 已列为[成长路线图](docs/spora-growth-roadmap-20261214.md)的并行主线。目标是让 SPORA 自主选择文字或交互界面，并根据实际操作持续修订。现有 `--generative-ui` 可验证和渲染声明式组件。冻结模型在单按钮实验中仅 6/16 完全正确，多轮能力仍在研究中。[研究计划](docs/generative-ui-research.md) · [验证结果](reports/spora-generative-ui-plan-20261215.md)
 
 **Qwen 长度控制研究版**在未遇到 EOS 时自动续写同一回答，基础总预算为 768 token；仍不完整时才提示用户回复“继续”。失败富集 33 轮中，正常 EOS 由 `0/33` 提升到 `12/33`，静默截断由 `33` 降到 0；自然前段 18 轮烟测为 `18/18` 正常收束。严格一次收束发布门仍未通过。[研究、失败边界与下一步](reports/spora-qwen-auto-continuation-20261213.md)
 

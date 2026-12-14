@@ -307,19 +307,37 @@ class GenerativeUIProtocolTests(unittest.TestCase):
         learned = LearnedRevisionState(RevisionState(), None, None, None)
         session = GenerativeUISession(learned)
         first = session.begin('选择下一步', spec, ui_instance_id='ui-first')
+        with self.assertRaisesRegex(GenerativeUISessionError, 'rendered'):
+            session.apply_action('continue', 'continue-action', 'continue', ui_instance_id='ui-first')
         session.render('terminal-markdown-v1')
         with self.assertRaisesRegex(GenerativeUISessionError, 'must follow'):
             session.revise('选择后的界面', next_spec)
         action = session.apply_action(
-            'continue', 'continue-action', 'continue', action_request_id='request-1',
+            'continue', 'continue-action', 'continue', ui_instance_id='ui-first', action_request_id='request-1',
         )
         with self.assertRaisesRegex(GenerativeUISessionError, 'already has'):
-            session.apply_action('continue', 'continue-action', 'stop')
+            session.apply_action('continue', 'continue-action', 'stop', ui_instance_id='ui-first')
         second = session.revise('选择后的界面', next_spec, ui_instance_id='ui-second')
         self.assertEqual(first['payload']['state_version'], 0)
         self.assertEqual(second['payload']['state_version'], 1)
         self.assertEqual(second['payload']['parent_action_event_id'], action['event_id'])
         self.assertEqual(session.model_context()['state_version'], 1)
+
+    def test_stale_click_cannot_target_reused_button_after_revision(self):
+        learned = LearnedRevisionState(RevisionState(), None, None, None)
+        session = GenerativeUISession(learned)
+        session.begin('第一页', table_spec(), ui_instance_id='first')
+        session.render('terminal-markdown-v1')
+        session.apply_action('continue', 'continue-action', 'continue', ui_instance_id='first')
+        session.revise('第二页', table_spec(), ui_instance_id='second')
+        with self.assertRaisesRegex(GenerativeUISessionError, 'rendered'):
+            session.apply_action('continue', 'continue-action', 'continue', ui_instance_id='second')
+        session.render('terminal-markdown-v1')
+        head = learned.state.ledger_head_hash
+        with self.assertRaisesRegex(GenerativeUISessionError, 'stale'):
+            session.apply_action('continue', 'continue-action', 'continue', ui_instance_id='first')
+        self.assertEqual(head, learned.state.ledger_head_hash)
+        session.apply_action('continue', 'continue-action', 'continue', ui_instance_id='second')
 
     def test_mutated_spec_and_dangerous_action_input_cannot_cross_trust_boundaries(self):
         spec = parse_generative_ui(table_spec())

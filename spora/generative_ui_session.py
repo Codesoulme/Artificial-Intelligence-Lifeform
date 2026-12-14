@@ -1,6 +1,6 @@
 """Auditable state transitions for model-generated UI revisions."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 from uuid import uuid4
 
@@ -19,6 +19,7 @@ class GenerativeUIState:
     generated_event_id: str
     state_version: int
     pending_action_event_id: str | None = None
+    rendered_event_id: str | None = None
 
 
 class GenerativeUISession:
@@ -41,16 +42,22 @@ class GenerativeUISession:
 
     def render(self, renderer: str):
         current = self._require_current()
-        return self.revision_state.record_ui_rendered(
+        event = self.revision_state.record_ui_rendered(
             current.spec,
             renderer,
             ui_instance_id=current.ui_instance_id,
             generated_event_id=current.generated_event_id,
         )
+        self.current = replace(current, rendered_event_id=event['event_id'])
+        return event
 
     def apply_action(self, node_id: str, action_id: str, user_input: Any = None,
-                     *, action_request_id: str | None = None):
+                     *, ui_instance_id: str, action_request_id: str | None = None):
         current = self._require_current()
+        if current.ui_instance_id != ui_instance_id:
+            raise GenerativeUISessionError('Action refers to a stale UI instance')
+        if current.rendered_event_id is None:
+            raise GenerativeUISessionError('UI must be rendered before acting')
         if current.pending_action_event_id is not None:
             raise GenerativeUISessionError(
                 'The current UI already has an action awaiting a revision'
@@ -64,9 +71,7 @@ class GenerativeUISession:
             generated_event_id=current.generated_event_id,
             action_request_id=action_request_id,
         )
-        self.current = GenerativeUIState(
-            **{**current.__dict__, 'pending_action_event_id': event['event_id']},
-        )
+        self.current = replace(current, pending_action_event_id=event['event_id'])
         return event
 
     def revise(self, question: str, spec, *, ui_instance_id: str | None = None):
