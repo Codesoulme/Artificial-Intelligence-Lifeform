@@ -1,5 +1,6 @@
 """Synthetic, append-only repair of comparisons whose effective predecessor changed."""
 
+from bisect import bisect_right
 from dataclasses import asdict, dataclass
 from datetime import date
 
@@ -43,22 +44,35 @@ class RepairBook:
         self.comparisons = 0
         self._reports = {}
         self._views = {}
+        self._versions = {}
         self._requests = {}
         self._reviews = {}
         self._withdrawn = set()
         self._latest = None
 
-    def view(self, entity, field, *, known_by=None):
-        cutoff = _day(known_by) if known_by is not None else None
-        for observed, decisions in reversed(self._views.get((entity, field), ())):
-            if cutoff is None or observed <= cutoff:
-                return decisions
-        return ()
+    def view(self, entity, field, *, known_by=None, through_hash=None):
+        """Intersect the inclusive calendar cutoff with an optional global receipt."""
+        views = self._views.get((entity, field), ())
+        stop = len(views)
+        if known_by is not None:
+            stop = bisect_right(views, _day(known_by), key=lambda item: item[0])
+        if through_hash is not None:
+            if not isinstance(through_hash, str) or through_hash not in self._versions:
+                raise ValueError('Unknown observation receipt')
+            stop = bisect_right(views, self._versions[through_hash], hi=stop, key=lambda item: item[1])
+        return views[stop-1][2] if stop else ()
 
-    def history(self, entity, field, *, as_of=None, known_by=None):
+    def history(self, entity, field, *, as_of=None, known_by=None, through_hash=None):
         cutoff = _day(as_of) if as_of is not None else None
-        return tuple(row for row in self.view(entity, field, known_by=known_by)
+        return tuple(row for row in self.view(entity, field, known_by=known_by, through_hash=through_hash)
                      if row.admitted and (cutoff is None or _day(row.effective) <= cutoff))
+
+    def observation(self, entity, field, *, on, known_by=None, through_hash=None):
+        """Exact-day evidence, including its decision status. Never carry a prior day forward."""
+        _day(on)
+        rows = self.view(entity, field, known_by=known_by, through_hash=through_hash)
+        stop = bisect_right(rows, on, key=lambda row: row.effective)
+        return rows[stop-1] if stop and rows[stop-1].effective == on else None
 
     def _project(self, key, reports, day, reviews, withdrawn):
         previous = {r.event: r for r in self.view(*key)}
@@ -144,9 +158,10 @@ class RepairBook:
                 raise ValueError('Unknown or expired target')
         view, calls = self._project(key, reports, day, reviews, withdrawn)
         payload = dict(request=request, projection=digest(canonical([asdict(r) for r in view]).encode('utf-8')))
-        self.ledger.append_ledger_event(self.kind, payload, source='system', confidence=0.,
-                                        idempotency_key=event, event_id=event)
-        self._views.setdefault(key, []).append((day, view))
+        receipt = self.ledger.append_ledger_event(self.kind, payload, source='system', confidence=0.,
+                                                  idempotency_key=event, event_id=event)
+        self._versions[receipt['event_hash']] = receipt['state_version']
+        self._views.setdefault(key, []).append((day, receipt['state_version'], view))
         self._reports[key] = reports
         self._requests[event] = request
         self._reviews, self._withdrawn = reviews, withdrawn
@@ -167,4 +182,6 @@ class RepairBook:
         book.ledger.restore_ledger({**book.ledger.ledger_snapshot(), 'ledger_events': list(events),
                                     'ledger_head_hash': events[-1]['event_hash'] if events else ''})
         book.ledger.verify_event_ledger()
+        # Replay rebuilt the views in order but issued temporary timestamps and hashes.
+        book._versions = {e['event_hash']: e['state_version'] for e in book.ledger.ledger_events}
         return book

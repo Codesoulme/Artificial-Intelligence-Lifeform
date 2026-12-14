@@ -36,6 +36,52 @@ class RepairTests(unittest.TestCase):
     def visible(self, **kwargs):
         return [r.event for r in self.book.history(*self.key, **kwargs)]
 
+    def test_same_day_cutoffs_preserve_each_revision_across_replay(self):
+        self.report('start', 1)
+        self.report('a', 2, 4)
+        self.report('unrelated', 3, 4, address=('other', 'job'))
+        self.report('b', 2, 4)
+        self.undo('undo', 'b', 4)
+        events = self.book.ledger.ledger_events
+        pins = [e['event_hash'] for e in events]
+        for book in (self.book, RepairBook.replay(events, compare, mode='full')):
+            for pin, expected in zip(pins, [None,'a','a','b',None], strict=True):
+                row = book.observation(*self.key, on=day(2), through_hash=pin)
+                self.assertEqual(row.event if row else None, expected)
+                historical = book.history(*self.key, through_hash=pin, known_by=day(3))
+                self.assertEqual([d.event for d in historical], ['start'])
+            self.assertEqual(book.view('other','job',through_hash=pins[1]), ())
+            self.assertEqual(book.observation(*self.key, on=day(2), known_by=day(4)), None)
+            self.assertEqual(book.history(*self.key, as_of=day(2))[-1].event, 'start')
+            self.assertIsNone(book.observation(*self.key, on=day(3)))
+        self.book = book
+        self.report('c', 2, 4)
+        self.assertEqual(self.visible(through_hash=pins[-1]), ['start'])
+        self.assertEqual(self.visible(through_hash=book.ledger.ledger_head_hash), ['start','c'])
+
+    def test_unknown_or_other_branch_receipts_never_fall_back_to_latest(self):
+        self.report('a', 1)
+        fork = RepairBook.replay(self.book.ledger.ledger_events, compare)
+        self.report('b', 2)
+        fork.submit('b', *self.key, day(2), source='user_statement', action='report', effective=day(2), value='other')
+        for pin in ('', 'b', 1, [], fork.ledger.ledger_head_hash):
+            with self.assertRaisesRegex(ValueError, 'receipt'):
+                self.book.history(*self.key, through_hash=pin)
+        with self.assertRaises(ValueError):
+            self.book.observation(*self.key, on='2025-01')
+
+    def test_exact_observation_is_not_a_new_admission(self):
+        self.report('x', 1)
+        self.report('y', 2)
+        pin = self.book.ledger.ledger_head_hash
+        self.review('yes','y','x',2,'change')
+        active = self.book.ledger.ledger_head_hash
+        self.undo('drop','yes',2,action='revoke')
+        self.assertEqual(self.book.observation(*self.key, on=day(2), through_hash=pin).signal, 'alias')
+        self.assertTrue(self.book.observation(*self.key, on=day(2), through_hash=active).admitted)
+        self.assertEqual(self.book.observation(*self.key, on=day(2)).signal, 'uncertain')
+        self.assertEqual(self.visible(), ['x'])
+
     def test_changed_basis_rejudges_only_affected_records(self):
         for mode, expected in [('local', ['a', 'x', 'z', 'end']), ('full', ['a', 'x', 'z', 'end']),
                                ('target_only', ['a', 'x', 'y', 'z', 'end'])]:
