@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT/'runs/open-base-deps'))
 from spora.event_ledger import EventLedger, canonical, digest
 from spora.generation_trace import marker, split_output, value_witness
 from spora.research_source_receipt import create_ed25519_receipt, public_key_fingerprint, verify_receipt
+from spora.trace_witness import verify_chain
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
@@ -39,6 +40,8 @@ def check_display(result, finishes):
     expected = dict(turn=turn, event_hash=receipt['event_hash'], native=start['native'],
                     capture='stream' if start['streamed'] else 'returned_sequences',
                     candidates=finish['outputs'], selected=selected, faithfulness='untested')
+    if finish.get('witness') is not None:
+        expected['witness'] = finish['witness']
     if (canonical(receipt) != canonical(expected) or result['answer'] != finish['outputs'][selected]['answer']
             or result['candidate_index'] != selected or result['provenance_route'] != start['context']['route']
             or result['think_mode'] != ('raw' if start['native'] else 'closed')):
@@ -113,7 +116,8 @@ def check_journal(data, finishes, witnesses):
     return summary
 
 
-def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, display=None):
+def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, display=None,
+                     witness_public_key=None):
     """Return the exact validated rows for independent replay, never a second database read."""
     if not Path(path).is_file():
         raise FileNotFoundError(path)
@@ -127,6 +131,7 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
     pending = {}
     finishes = {}
     witnesses = []
+    trace_witnesses = []
     turns = []
     for event in events:
         body, kind = event['payload'], event['kind']
@@ -142,6 +147,8 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
             if body['native'] and body['context'].get('forced_prefix'):
                 raise ValueError('Forced tokens mislabeled as reasoning')
             pending[event['event_id']] = (body, [[] for _ in range(body['count'])])
+            if body.get('witness') is not None:
+                trace_witnesses.append(body['witness'])
             continue
         turn = body['turn']
         if turn not in pending:
@@ -152,6 +159,8 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
             continue
         if kind != 'generation.finish' or len(body['tokens']) != start['count']:
             raise ValueError('Unexpected generation result')
+        if body.get('witness') is not None:
+            trace_witnesses.append(body['witness'])
         decoded = []
         for tokens, seen in zip(body['tokens'], boundaries, strict=True):
             expected = []
@@ -170,6 +179,19 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
         del pending[turn]
     if pending:
         raise ValueError('Unfinished generation in ledger')
+    if trace_witnesses:
+        if witness_public_key is None:
+            raise ValueError('Witness public key is required')
+        public = json.loads(Path(witness_public_key).read_text(encoding='utf-8'))
+        try:
+            key = Ed25519PublicKey.from_public_bytes(bytes.fromhex(public['public_key']))
+        except (KeyError, ValueError):
+            raise ValueError('Invalid witness public key') from None
+        if public_key_fingerprint(key) != public.get('fingerprint'):
+            raise ValueError('Witness public key fingerprint mismatch')
+        verify_chain(trace_witnesses, key)
+    elif witness_public_key is not None:
+        raise ValueError('Witness public key has no witness chain')
     snapshot = dict(format='spora-trace-snapshot-v1', **chain)
     if journal is not None:
         snapshot.update(check_journal(Path(journal).read_bytes(), finishes, witnesses))
@@ -194,6 +216,7 @@ if __name__ == '__main__':
     parser.add_argument('--expected-head')
     parser.add_argument('--journal', type=Path)
     parser.add_argument('--display', type=Path, help='Single JSON response from the free CLI')
+    parser.add_argument('--witness-public-key', type=Path)
     operation = parser.add_mutually_exclusive_group()
     operation.add_argument('--seal', type=Path)
     operation.add_argument('--check-seal', type=Path)
@@ -202,7 +225,8 @@ if __name__ == '__main__':
     if bool(args.check_seal) != bool(args.trusted_fingerprint):
         parser.error('Use --check-seal and --trusted-fingerprint together')
     tok = AutoTokenizer.from_pretrained(MODEL, local_files_only=True, trust_remote_code=False)
-    report = verify(args.path, tok, expected_head=args.expected_head, journal=args.journal, display=args.display)
+    report = verify(args.path, tok, expected_head=args.expected_head, journal=args.journal, display=args.display,
+                    witness_public_key=args.witness_public_key)
     if args.seal:
         seal, fingerprint = seal_snapshot(report['snapshot'])
         with args.seal.open('x', encoding='utf-8') as stream:

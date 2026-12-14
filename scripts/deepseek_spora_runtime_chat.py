@@ -5,6 +5,7 @@ ambiguous or unsupported requests. It never fabricates a memory address from
 an external answer table.
 """
 import argparse
+import atexit
 import json
 import math
 import os
@@ -59,6 +60,7 @@ from scripts.spora_unknown_state_probe import fresh_controlled_state
 from spora.current_memory_status import current_memory_status
 from spora.chat_template_text import render_chat_text
 from spora.generation_trace import GenerationTrace, witness_value
+from spora.trace_witness import SubprocessWitness
 from spora.event_ledger import digest
 from spora.candidate_feedback import (
     parse_candidate_command,
@@ -2379,6 +2381,7 @@ class SporaChat:
             trace = GenerationTrace(
                 trace_path, self.tokenizer, inputs['input_ids'][0].tolist(),
                 native=think_mode == 'raw', count=candidate_count, streamed=num_beams == 1,
+                witness=getattr(self, 'generation_witness', None),
                 context={
                     'base_sha256': WEIGHT_SHA, 'route': effective_provenance_mode,
                     'question_sha256': digest(question.encode('utf-8')),
@@ -3209,6 +3212,8 @@ def main():
     )
     parser.add_argument('--value-journal', type=Path,
                         default=ROOT/'runs/deepseek-free-profile/value-experience.jsonl')
+    parser.add_argument('--trace-witness-root', type=Path,
+                        default=ROOT/'runs/deepseek-free-profile/trace-witness')
     parser.add_argument('--observe', nargs=2, type=int, metavar=('KEY', 'VALUE'))
     parser.add_argument('--observe-text', help='Opt-in natural-language observation; requires --natural-write-heads')
     parser.add_argument('--preview-observation', action='store_true',
@@ -3290,6 +3295,29 @@ def main():
             free_adapter_path=args.free_adapter,
         )
     if run_free:
+        witness_root = args.trace_witness_root
+        witness_root.mkdir(parents=True, exist_ok=True)
+        witness = SubprocessWitness(command=[
+            sys.executable, str(ROOT/'scripts/spora_trace_witness_authority.py'),
+            '--state', str(witness_root/'state.json'),
+            '--private-key', str(witness_root/'private.pem'),
+            '--public-key', str(witness_root/'public.pem'),
+        ])
+        public_record = witness_root/'public.json'
+        if public_record.exists():
+            recorded = json.loads(public_record.read_text(encoding='utf-8'))
+            if (recorded.get('public_key') != witness.public_key_hex
+                    or recorded.get('fingerprint') != witness.fingerprint):
+                witness.close()
+                raise ValueError('Trace witness public key changed')
+        else:
+            public_record.write_text(json.dumps({
+                'format': 'spora-trace-witness-public-v1',
+                'public_key': witness.public_key_hex,
+                'fingerprint': witness.fingerprint,
+            }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        chat.generation_witness = witness
+        atexit.register(witness.close)
         chat.generation_trace_path = trace_path
     if args.read_intent_floor is not None:
         if not math.isfinite(args.read_intent_floor):
