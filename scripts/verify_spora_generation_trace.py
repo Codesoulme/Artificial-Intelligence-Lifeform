@@ -12,6 +12,7 @@ from spora.event_ledger import EventLedger, canonical, digest
 from spora.generation_trace import marker, split_output, value_witness
 from spora.research_source_receipt import create_ed25519_receipt, public_key_fingerprint, verify_receipt
 from spora.runtime_binding import load_binding, verify_binding
+from spora.trace_anchor import load_anchor, load_public_key, make_payload, verify_anchor
 from spora.trace_witness import verify_chain
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
@@ -118,8 +119,11 @@ def check_journal(data, finishes, witnesses):
 
 
 def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, display=None,
-                     witness_public_key=None, runtime_binding=None, runtime_root=ROOT):
+                     witness_public_key=None, runtime_binding=None, runtime_root=ROOT,
+                     trace_anchor=None, anchor_public_key=None):
     """Return the exact validated rows for independent replay, never a second database read."""
+    if (trace_anchor is None) != (anchor_public_key is None):
+        raise ValueError('Trace anchor and anchor public key must be supplied together')
     if not Path(path).is_file():
         raise FileNotFoundError(path)
     expected_runtime_binding = None
@@ -138,6 +142,7 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
     witnesses = []
     trace_witnesses = []
     generation_witnesses = []
+    witness_snapshot = None
     turns = []
     for event in events:
         body, kind = event['payload'], event['kind']
@@ -157,12 +162,22 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
             pending[event['event_id']] = (body, [[] for _ in range(body['count'])])
             generation_witnesses.append(body.get('witness') is not None)
             if body.get('witness') is not None:
+                if any(body['witness'].get(k) != v for k, v in dict(
+                        phase='start', input_sha256=digest(canonical(body['prompt']).encode('utf-8')),
+                        model_sha256=body['context'].get('base_sha256', ''),
+                        configuration_sha256=digest(canonical(body['context'].get('options', {})).encode('utf-8')),
+                        context_sha256=digest(canonical(body['context']).encode('utf-8')),
+                        candidate_count=body['count'], native=body['native'], streamed=body['streamed']).items()):
+                    raise ValueError('Witness start does not bind the ledger generation')
                 trace_witnesses.append(body['witness'])
             continue
         turn = body['turn']
         if turn not in pending:
             raise ValueError('Unexpected event order')
         start, boundaries = pending[turn]
+        if kind in {'generation.finish', 'generation.abandon'} and (
+                (body.get('witness') is None) != (start.get('witness') is None)):
+            raise ValueError('Witness missing from one generation boundary')
         if kind == 'generation.boundary':
             boundaries[body['candidate']].append(body['prefix'])
             continue
@@ -173,6 +188,10 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
             if body.get('reason_sha256') != digest(reason.encode('utf-8')):
                 raise ValueError('Abandonment reason digest mismatch')
             if body.get('witness') is not None:
+                if (body['witness'].get('phase') != 'abandon'
+                        or body['witness'].get('reason_sha256') != body['reason_sha256']
+                        or body['witness'].get('turn') != start['witness'].get('turn')):
+                    raise ValueError('Witness abandonment does not bind the ledger generation')
                 trace_witnesses.append(body['witness'])
             turns.append(dict(turn=turn, status='abandoned', ended=False,
                               pre_answer_boundary=bool(boundaries[0]), answer_present=False))
@@ -181,6 +200,12 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
         if kind != 'generation.finish' or len(body['tokens']) != start['count']:
             raise ValueError('Unexpected generation result')
         if body.get('witness') is not None:
+            payload = {k: body[k] for k in ('tokens', 'outputs', 'selected')}
+            if any(body['witness'].get(k) != v for k, v in dict(
+                    phase='finish', output_sha256=digest(canonical(payload).encode('utf-8')),
+                    selected=body['selected'], candidate_count=start['count'],
+                    turn=start['witness'].get('turn')).items()):
+                raise ValueError('Witness finish does not bind the ledger generation')
             trace_witnesses.append(body['witness'])
         decoded = []
         for tokens, seen in zip(body['tokens'], boundaries, strict=True):
@@ -212,9 +237,19 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
             raise ValueError('Invalid witness public key') from None
         if public_key_fingerprint(key) != public.get('fingerprint'):
             raise ValueError('Witness public key fingerprint mismatch')
-        verify_chain(trace_witnesses, key)
+        witness_snapshot = verify_chain(trace_witnesses, key)
     elif witness_public_key is not None:
         raise ValueError('Witness public key has no witness chain')
+    if trace_anchor is not None:
+        if witness_snapshot is None or anchor_public_key is None:
+            raise ValueError('Trace anchor requires both witness and anchor public keys')
+        verify_anchor(
+            load_anchor(trace_anchor),
+            ledger_snapshot=chain,
+            witness_snapshot=witness_snapshot,
+            witness_public_key=key,
+            anchor_public_key=load_public_key(anchor_public_key),
+        )
     snapshot = dict(format='spora-trace-snapshot-v1', **chain)
     if journal is not None:
         snapshot.update(check_journal(Path(journal).read_bytes(), finishes, witnesses))
@@ -223,7 +258,10 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
         raise ValueError('Witnessed runtime requires the matching journal')
     if display is not None:
         check_display(json.loads(Path(display).read_text(encoding='utf-8-sig')), finishes)
-    return dict(**chain, turns=turns, snapshot=snapshot, faithfulness='untested'), finishes
+    report = dict(**chain, turns=turns, snapshot=snapshot, faithfulness='untested')
+    if witness_snapshot is not None:
+        report['anchor_payload'] = make_payload(chain, witness_snapshot, key)
+    return report, finishes
 
 
 def verify(path, tokenizer, **kwargs):
@@ -242,6 +280,8 @@ if __name__ == '__main__':
     parser.add_argument('--witness-public-key', type=Path)
     parser.add_argument('--runtime-binding', type=Path)
     parser.add_argument('--runtime-root', type=Path, default=ROOT)
+    parser.add_argument('--trace-anchor', type=Path)
+    parser.add_argument('--anchor-public-key', type=Path)
     operation = parser.add_mutually_exclusive_group()
     operation.add_argument('--seal', type=Path)
     operation.add_argument('--check-seal', type=Path)
@@ -249,10 +289,13 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if bool(args.check_seal) != bool(args.trusted_fingerprint):
         parser.error('Use --check-seal and --trusted-fingerprint together')
+    if bool(args.trace_anchor) != bool(args.anchor_public_key):
+        parser.error('--trace-anchor and --anchor-public-key must be supplied together')
     tok = AutoTokenizer.from_pretrained(MODEL, local_files_only=True, trust_remote_code=False)
     report = verify(args.path, tok, expected_head=args.expected_head, journal=args.journal, display=args.display,
                     witness_public_key=args.witness_public_key, runtime_binding=args.runtime_binding,
-                    runtime_root=args.runtime_root)
+                    runtime_root=args.runtime_root, trace_anchor=args.trace_anchor,
+                    anchor_public_key=args.anchor_public_key)
     if args.seal:
         seal, fingerprint = seal_snapshot(report['snapshot'])
         with args.seal.open('x', encoding='utf-8') as stream:
