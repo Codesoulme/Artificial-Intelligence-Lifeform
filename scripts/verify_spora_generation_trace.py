@@ -132,6 +132,7 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
     finishes = {}
     witnesses = []
     trace_witnesses = []
+    generation_witnesses = []
     turns = []
     for event in events:
         body, kind = event['payload'], event['kind']
@@ -147,6 +148,7 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
             if body['native'] and body['context'].get('forced_prefix'):
                 raise ValueError('Forced tokens mislabeled as reasoning')
             pending[event['event_id']] = (body, [[] for _ in range(body['count'])])
+            generation_witnesses.append(body.get('witness') is not None)
             if body.get('witness') is not None:
                 trace_witnesses.append(body['witness'])
             continue
@@ -192,6 +194,8 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
     if pending:
         raise ValueError('Unfinished generation in ledger')
     if trace_witnesses:
+        if not all(generation_witnesses):
+            raise ValueError('Unwitnessed generation segment cannot join a witnessed ledger')
         if witness_public_key is None:
             raise ValueError('Witness public key is required')
         public = json.loads(Path(witness_public_key).read_text(encoding='utf-8'))
