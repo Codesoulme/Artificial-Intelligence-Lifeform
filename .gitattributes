@@ -11,6 +11,10 @@
 /scripts/capture_spora_time_traces.py text eol=lf
 /scripts/audit_spora_time_*.py text eol=lf
 /scripts/audit_spora_receipt_time.py text eol=lf
+/scripts/audit_spora_number_roles.py text eol=lf
+/spora/research_owner_learning.py text eol=lf
+/spora/research_relation_chain.py text eol=lf
+/spora/research_ttt_ntp.py text eol=lf
 /spora/research_bitemporal_repair.py text eol=lf
 /spora/research_revision_ledger.py text eol=lf
 /spora/research_revision_state.py text eol=lf
