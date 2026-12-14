@@ -42,17 +42,44 @@ def markers(text, tokenizer):
     statement, separator, question = text.partition('问题：')
     if not separator:
         raise ValueError('Missing question boundary')
-    first = statement.index('甲')
-    second = statement.index('乙')
     match = re.search(r'谁是(.+?)的(?:交出者|接收者)', question)
     if match is None:
         match = re.search(r'谁保管了(.+?)？', question)
     if match is None:
         raise ValueError('Cannot extract query item')
     item = match.group(1)
-    item_start = statement.find(item)
-    if item_start < 0 or statement.count(item) != 1 or statement.count('甲') != 1 or statement.count('乙') != 1:
-        raise ValueError('Query item missing from statement')
+    selected = study.select_clause(statement, item, question)
+    if selected is None:
+        raise ValueError('Query item is ambiguous or missing')
+    clause_start, _, clause = selected
+    item_start = clause_start + clause.index(item)
+    if clause.count(item) != 1:
+        raise ValueError('Selected clause is ambiguous')
+    clauses = list(study.spans(statement))
+    selected_index = next((index for index, span in enumerate(clauses) if span == selected), None)
+    if selected_index is None:
+        raise ValueError('Selected clause is missing')
+    scopes = [(selected_index,)]
+    if selected_index + 1 < len(clauses):
+        scopes.append((selected_index, selected_index + 1))
+    if selected_index > 0:
+        scopes.append((selected_index - 1, selected_index))
+    names = None
+    for scope in scopes:
+        positions = []
+        for name in ('甲', '乙'):
+            found = [clauses[index][0] + offset for index in scope
+                     for offset in range(len(clauses[index][2]))
+                     if clauses[index][2].startswith(name, offset)]
+            if len(found) != 1:
+                break
+            positions.append(found[0])
+        else:
+            names = positions
+            break
+    if names is None:
+        raise ValueError('Selected clause names are ambiguous')
+    first, second = names
     return (first, second, item_start + len(item) - 1, len(text) - 1)
 
 

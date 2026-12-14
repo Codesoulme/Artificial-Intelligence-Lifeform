@@ -1,11 +1,27 @@
 """Compose token-position probes for an attribution upper-bound diagnostic."""
+import re
+
 import torch
 from torch.nn import functional as F
 
 from .research_evidence_owner import fit_roles
+from .research_role_spans import spans
 
 
 SLOTS = ('first_person', 'second_person', 'item', 'question_end')
+
+
+def select_clause(statement, item, question):
+    candidates = [(start, stop, text) for start, stop, text in spans(statement) if item in text]
+    if len(candidates) == 1:
+        return candidates[0]
+    if not candidates:
+        return None
+    if re.search(r'第一次|最初|先前', question):
+        return candidates[0]
+    if re.search(r'第二次|后来|后一次|随后', question):
+        return candidates[1] if len(candidates) > 1 else None
+    return None
 
 
 def compose(views):
