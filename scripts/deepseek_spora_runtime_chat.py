@@ -2096,6 +2096,11 @@ class SporaChat:
     ):
         if not isinstance(question, str) or not question.strip():
             raise ValueError('A nonempty question is required')
+        if getattr(self, 'require_generation_witness', False):
+            if not getattr(self, 'generation_trace_path', None):
+                raise ValueError('Generation witness is required')
+            if getattr(self, 'generation_witness', None) is None:
+                raise ValueError('Generation witness authority is required')
         if type(max_new_tokens) is not int or not 1 <= max_new_tokens <= 512:
             raise ValueError('max_new_tokens must be between 1 and 512')
         if think_mode not in {'raw', 'closed'}:
@@ -3324,6 +3329,7 @@ def main():
                 'fingerprint': witness.fingerprint,
             }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         chat.generation_witness = witness
+        chat.require_generation_witness = True
         atexit.register(witness.close)
         chat.generation_trace_path = trace_path
     if args.read_intent_floor is not None:

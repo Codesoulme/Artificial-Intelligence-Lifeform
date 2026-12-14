@@ -163,6 +163,12 @@ class DeepSeekFreeChatTests(unittest.TestCase):
         self.assertIsNone(chat.free_output_adapter)
         self.assertEqual(chat.free_device, 'cuda')
 
+    def test_default_free_entry_rejects_missing_generation_witness(self):
+        chat = object.__new__(SporaChat)
+        chat.require_generation_witness = True
+        with self.assertRaisesRegex(ValueError, 'Generation witness is required'):
+            chat.free_answer('你现在想做什么？')
+
     def test_compact_output_adapter_loads_as_low_rank_increment(self):
         class Base(nn.Module):
             def __init__(self):
