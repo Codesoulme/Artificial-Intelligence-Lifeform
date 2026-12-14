@@ -1,0 +1,27 @@
+{
+  "train": [
+    {"item": "钥匙", "verb": "交", "label": "keys"},
+    {"item": "文件", "verb": "递", "label": "files"},
+    {"item": "包裹", "verb": "送", "label": "parcel"},
+    {"item": "票据", "verb": "转", "label": "receipt"},
+    {"item": "信件", "verb": "寄", "label": "letter"},
+    {"item": "药品", "verb": "发", "label": "medicine"},
+    {"item": "器材", "verb": "搬", "label": "equipment"},
+    {"item": "礼物", "verb": "送", "label": "gift"}
+  ],
+  "dev": [
+    {"item": "合同", "verb": "交", "label": "contract"},
+    {"item": "资料", "verb": "递", "label": "material"},
+    {"item": "样品", "verb": "送", "label": "sample"}
+  ],
+  "one": [
+    {"item": "账本", "verb": "转", "label": "ledger"},
+    {"item": "证明", "verb": "寄", "label": "certificate"},
+    {"item": "工具", "verb": "发", "label": "tool"}
+  ],
+  "two": [
+    {"item": "印章", "verb": "搬", "label": "seal"},
+    {"item": "照片", "verb": "送", "label": "photo"},
+    {"item": "档案", "verb": "递", "label": "archive"}
+  ]
+}
