@@ -23,6 +23,8 @@ CASES = (
     ('浴巾', '条', '色号', (8, 3), 'gap', ((7, 4), (2, 6)), 1),
 )
 ARMS = ('missing', 'counted', 'legacy', 'missing_examples', 'counted_examples')
+V1_RESULT = '1d88e47455ca643d3aea3e0ed2ba5a6ab73256359086c0dd9c50643b4abc2af2'
+V1_SCRIPT = 'ad79de7772f68eea9b69c2f9ba4027eeb26c97b1b9d402cf628bcbcefb62ce22'
 
 
 def possible(task, worlds, observed):
@@ -73,16 +75,24 @@ def prepare(tok):
 def inspect(tok, sequences):
     if len(sequences) != len(CASES):
         raise ValueError('Incomplete batch')
+    size = len(tok)
     summary = []
     for seq in sequences:
         if (not isinstance(seq, list) or not 1 <= len(seq) <= context.LIMIT or
-                any(type(t) is not int or not 0 <= t < len(tok) for t in seq) or
+                any(type(t) is not int or not 0 <= t < size for t in seq) or
                 tok.eos_token_id in seq[:-1] or (len(seq) < context.LIMIT and seq[-1] != tok.eos_token_id)):
             raise ValueError('Invalid sequence')
         parsed = prior.receipt.split_output(tok, seq, True)
         summary.append(dict(length=len(seq), ended=parsed['ended'], status=parsed['status'],
                             body=bool(parsed['answer'].strip())))
     return summary
+
+
+def check_design(obj, bound, pin):
+    # Only the original pinned run predates the vocabulary lookup optimization.
+    expected = dict(bound, script=V1_SCRIPT) if pin == V1_RESULT else bound
+    if obj['bindings'] != expected or set(obj['files']) != set(ARMS):
+        raise ValueError('Changed experimental design')
 
 
 @torch.inference_mode()
@@ -101,8 +111,7 @@ def main():
     save = prior.receipt.readout.short.save
     if args.verify:
         obj = audit.pinned_json(result, args.verify)
-        if obj['bindings'] != bound or set(obj['files']) != set(ARMS):
-            raise ValueError('Changed experimental design')
+        check_design(obj, bound, args.verify)
     else:
         args.root.mkdir(exist_ok=False)
         audit.configure_cuda_reduction_precision()

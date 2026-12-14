@@ -68,3 +68,28 @@ class NumberWorldsTests(unittest.TestCase):
         for bad in ([], [3, 2, 4], [3, 9, 9], [True, 9], [10, 9], [3]*513):
             with self.assertRaisesRegex(ValueError, 'Invalid'):
                 study.inspect(Tok(), [bad]+seqs[1:])
+
+    def test_fixed_vocabulary_is_measured_once_per_batch(self):
+        class Measured(Tok):
+            calls = 0
+
+            def __len__(self):
+                self.calls += 1
+                return super().__len__()
+
+        tok = Measured()
+        sequences = [[3, 2, 4, 9]]*8
+        self.assertEqual(study.inspect(tok, sequences), study.inspect(Tok(), sequences))
+        self.assertEqual(tok.calls, 1)
+
+    def test_legacy_source_is_only_valid_for_its_pinned_result(self):
+        bound = dict(script='current', inputs='inputs')
+        obj = dict(bindings=dict(bound, script=study.V1_SCRIPT), files=dict.fromkeys(study.ARMS))
+        study.check_design(obj, bound, study.V1_RESULT)
+        with self.assertRaisesRegex(ValueError, 'design'):
+            study.check_design(obj, bound, 'new')
+        for key in ('script', 'inputs'):
+            changed = dict(obj, bindings={**obj['bindings'], key: 'other'})
+            with self.assertRaisesRegex(ValueError, 'design'):
+                study.check_design(changed, bound, study.V1_RESULT)
+        study.check_design(dict(obj, bindings=bound), bound, 'new')
