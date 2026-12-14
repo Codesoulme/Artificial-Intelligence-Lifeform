@@ -9,6 +9,7 @@ import torch
 from scripts.audit_spora_version_coverage import write_fresh
 from scripts.spora_version_chat import (
     VersionChat,
+    configure_stdio_utf8,
     compose_followup,
     compose_request,
     confirmed_time,
@@ -24,6 +25,20 @@ from spora.research_version_timeline import VersionQuery
 
 
 class VersionChatCommandTests(unittest.TestCase):
+    def test_utf8_stdio_configuration_is_safe_for_reconfigurable_streams(self):
+        streams = [
+            Mock(reconfigure=Mock()),
+            Mock(reconfigure=Mock()),
+            Mock(reconfigure=Mock()),
+        ]
+        with patch('scripts.spora_version_chat.sys.stdin', streams[0]), \
+             patch('scripts.spora_version_chat.sys.stdout', streams[1]), \
+             patch('scripts.spora_version_chat.sys.stderr', streams[2]):
+            configure_stdio_utf8()
+        streams[0].reconfigure.assert_called_once_with(encoding='utf-8', errors='strict')
+        streams[1].reconfigure.assert_called_once_with(encoding='utf-8', errors='replace')
+        streams[2].reconfigure.assert_called_once_with(encoding='utf-8', errors='replace')
+
     def test_generative_ui_turn_returns_validated_presentation_and_terminal_output(self):
         model = SimpleNamespace(get_input_embeddings=lambda: torch.nn.Embedding(2, 8))
         chat = VersionChat(

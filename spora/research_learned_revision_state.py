@@ -352,14 +352,22 @@ class LearnedRevisionState:
             return mutate()
 
     def record_ui_generated(self, question, spec, *, source='model_inference',
-                            ui_instance_id=None):
+                            ui_instance_id=None, parent_action_event_id=None,
+                            state_version=0):
         if not isinstance(question, str) or not question:
             raise ValueError('UI generation question is required')
         spec = _validated_ui_spec(spec)
+        if type(state_version) is not int or state_version < 0:
+            raise ValueError('UI state version must be a non-negative integer')
         ui_instance_id = _runtime_id(
             ui_instance_id or uuid.uuid4().hex,
             'UI instance id',
         )
+        if parent_action_event_id is not None:
+            parent_action_event_id = _runtime_id(
+                parent_action_event_id,
+                'UI parent action event id',
+            )
 
         def mutate():
             spec_sha256 = _ui_spec_sha256(spec)
@@ -373,6 +381,8 @@ class LearnedRevisionState:
                 'node_count': spec.node_count(),
                 'root_type': spec.root.type,
                 'ui_instance_id': ui_instance_id,
+                'parent_action_event_id': parent_action_event_id,
+                'state_version': state_version,
                 'spec': spec.as_dict(),
             }
             event = self.state.append_ledger_event(
@@ -384,6 +394,8 @@ class LearnedRevisionState:
             if event['duplicate'] and (
                 event['payload'].get('spec_sha256') != spec_sha256
                 or event['payload'].get('question_sha256') != question_sha256
+                or event['payload'].get('parent_action_event_id') != parent_action_event_id
+                or event['payload'].get('state_version') != state_version
             ):
                 raise ValueError('UI instance id was reused for different content')
             if not event['duplicate']:

@@ -73,6 +73,7 @@ UI 树节点包含：
 ## 当前实现
 
 - `spora/generative_ui_protocol.py`：冻结节点类型、组件目录、严格验证、信任边界复验、模型输出契约和 UI 块提取；
+- `spora/generative_ui_session.py`：绑定当前界面版本、已验证动作和下一版界面，拒绝没有动作的越级修订及同一版本的重复动作；
 - `spora/generative_ui_terminal.py`：Markdown/ASCII 终端渲染；
 - `spora/generative_ui_adapters.py`：终端选择与 OpenUI 宿主桥接载荷；
 - `spora/verified_task_protocol.py`：计划、排序等结构化工具结果可携带 `presentation`；

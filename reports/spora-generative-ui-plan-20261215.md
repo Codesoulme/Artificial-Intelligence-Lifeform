@@ -18,9 +18,9 @@ SPORA 已有受限的 `spora-generative-ui-v1` 声明式协议、组件目录、
 
 ## 2026-12-15 基线
 
-通过 `scripts.spora_version_chat --generative-ui --json` 进入真实 DeepSeek/SPORA 入口后，普通问句可以进入生成路径。8 个词元预算的输出没有形成合法 `spora-ui` 块，因此不能计为 UI 生成成功。把预算提高到 16 个词元后，特定的“继续或暂停界面”请求在 `closed_think_inputs` 的分词入口失败，异常为 `TextEncodeInput must be Union[TextInputSequence, Tuple[InputSequence, InputSequence]]`。这条失败尚未定位，不应绕过或转写为成功。
+通过 `scripts.spora_version_chat --generative-ui --json` 进入真实 DeepSeek/SPORA 入口后，普通问句可以进入生成路径。8 个词元预算的输出没有形成合法 `spora-ui` 块，因此不能计为 UI 生成成功。进一步复现确认，特定的“继续或暂停界面”失败来自 Windows PowerShell 管道的 GBK 解码，Python 收到带孤 surrogate 的问题文本，才触发 `TextEncodeInput must be Union[TextInputSequence, Tuple[InputSequence, InputSequence]]`。入口现已统一配置 UTF-8，未加 `-X utf8` 的原始命令可以正常接收中文。修复后的 256 词元烟测仍输出 HTML 说明，没有形成合法 `spora-ui` 块，模型原生 UI 能力仍记为未成立。
 
-现有协议单元测试覆盖合法树、危险字段、动作载荷、终端回退、账本引用、重复请求和恢复。它们属于宿主与存储回归，不能替代模型闭环评测。
+现有协议单元测试覆盖合法树、危险字段、动作载荷、终端回退、账本引用、重复请求和恢复。本轮新增 UI 版本状态机，要求修订引用上一动作，阻止当前版本重复动作和无动作越级修订。相关回归共 34 项通过。它们属于宿主与存储回归，不能替代模型闭环评测。
 
 ## 下一轮实验
 

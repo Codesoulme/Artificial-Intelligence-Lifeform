@@ -99,6 +99,14 @@ AWAKE_RECALL = re.compile(
 AWAKE_HELP = '/status 查看持续状态，/relax 放松，/focus 专注，/sleep 暂停，/wake 唤醒。'
 
 
+def configure_stdio_utf8():
+    """Keep piped Chinese prompts and JSON replies lossless on Windows."""
+    for stream, errors in ((sys.stdin, 'strict'), (sys.stdout, 'replace'), (sys.stderr, 'replace')):
+        reconfigure = getattr(stream, 'reconfigure', None)
+        if reconfigure is not None:
+            reconfigure(encoding='utf-8', errors=errors)
+
+
 def write_request(raw, today):
     parts = [part.strip() for part in raw.split('|')]
     if len(parts) not in (3, 4):
@@ -1002,6 +1010,7 @@ def terminal_lines(interactive):
 
 
 if __name__ == '__main__':
+    configure_stdio_utf8()
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--profile', type=Path, default=Path('runs/spora-local-profile'))
     cli.add_argument('--reader', type=Path, default=Path('runs/spora-dual-version-reply-v1'))

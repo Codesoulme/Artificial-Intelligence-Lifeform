@@ -13,6 +13,7 @@ from spora.generative_ui_protocol import (
     presentation_for_verified_task,
 )
 from spora.generative_ui_terminal import render_terminal_ui
+from spora.generative_ui_session import GenerativeUISession, GenerativeUISessionError
 from spora.research_learned_revision_state import LearnedRevisionState
 from spora.research_revision_state import RevisionState
 
@@ -292,6 +293,33 @@ class GenerativeUIProtocolTests(unittest.TestCase):
                 ui_instance_id='ui-1',
                 generated_event_id=generated['event_id'],
             )
+
+    def test_ui_session_requires_a_bound_action_before_revision(self):
+        spec = parse_generative_ui(table_spec())
+        next_spec = parse_generative_ui({
+            'format': FORMAT,
+            'root': {
+                'id': 'root-next',
+                'type': 'text',
+                'props': {'text': '已收到选择。'},
+            },
+        })
+        learned = LearnedRevisionState(RevisionState(), None, None, None)
+        session = GenerativeUISession(learned)
+        first = session.begin('选择下一步', spec, ui_instance_id='ui-first')
+        session.render('terminal-markdown-v1')
+        with self.assertRaisesRegex(GenerativeUISessionError, 'must follow'):
+            session.revise('选择后的界面', next_spec)
+        action = session.apply_action(
+            'continue', 'continue-action', 'continue', action_request_id='request-1',
+        )
+        with self.assertRaisesRegex(GenerativeUISessionError, 'already has'):
+            session.apply_action('continue', 'continue-action', 'stop')
+        second = session.revise('选择后的界面', next_spec, ui_instance_id='ui-second')
+        self.assertEqual(first['payload']['state_version'], 0)
+        self.assertEqual(second['payload']['state_version'], 1)
+        self.assertEqual(second['payload']['parent_action_event_id'], action['event_id'])
+        self.assertEqual(session.model_context()['state_version'], 1)
 
     def test_mutated_spec_and_dangerous_action_input_cannot_cross_trust_boundaries(self):
         spec = parse_generative_ui(table_spec())
