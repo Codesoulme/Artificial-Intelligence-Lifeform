@@ -1,0 +1,12 @@
+[
+  {
+    "ledger": "runs/research/spora-trace-witness-v1-20261214/isolated.generation.sqlite3",
+    "head": "6893984064c22d9565eb0c8ce7bbb01e33d6451a777d0c109b86c63ff312c9ee",
+    "journal": "runs/research/spora-trace-witness-v1-20261214/isolated.jsonl",
+    "journal_sha256": "14898fc4bd480d821514346b819e63e0be5a8ae933dd93cbe732ef89d20df939",
+    "requests": [
+      {"question":"小乔比小黎高。谁更高？ A.小乔 B.小黎","mode":"auto","reset":true,"budget":512,"record_experience":true},
+      {"question":"你的底座是什么？","mode":"auto","reset":false,"budget":512,"record_experience":true}
+    ]
+  }
+]
