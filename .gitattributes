@@ -27,6 +27,8 @@
 /scripts/run_spora_receipt_streamed.py text eol=lf
 /scripts/deepseek_spora_full_stream_loader.py text eol=lf
 /spora/research_daily_counts.py text eol=lf
+/spora/research_count_status.py text eol=lf
+/scripts/audit_spora_count_status.py text eol=lf
 /spora/research_role_transfer.py text eol=lf
 /spora/research_owner_learning.py text eol=lf
 /spora/research_relation_chain.py text eol=lf
