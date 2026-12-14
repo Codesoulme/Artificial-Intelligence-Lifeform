@@ -70,6 +70,7 @@ class GenerationTrace:
         self.turn = uuid4().hex
         self.rows = [[] for _ in range(count)]
         self.started = self.ended = False
+        self.aborted = False
         self.witness_start = None
         if witness is not None:
             self.witness_start, self.witness = witness.start(
@@ -92,6 +93,8 @@ class GenerationTrace:
 
     def put(self, value):
         ids = value.tolist()
+        if self.aborted:
+            raise ValueError('Generation was abandoned')
         if not self.started:
             if ids != [self.prompt] * len(self.rows):
                 raise ValueError('Generation prompt changed')
@@ -108,6 +111,8 @@ class GenerationTrace:
         self.ended = True
 
     def finish(self, output):
+        if self.aborted:
+            raise ValueError('Generation was abandoned')
         if len(output) != len(self.rows) or any(r[:len(self.prompt)] != self.prompt for r in output):
             raise ValueError('Unexpected generation result')
         rows = [r[len(self.prompt):] for r in output]
@@ -118,6 +123,8 @@ class GenerationTrace:
         return self.outputs
 
     def commit(self, selected):
+        if self.aborted:
+            raise ValueError('Generation was abandoned')
         payload = dict(tokens=self.rows, outputs=self.outputs, selected=selected)
         witness_finish = None
         if self.witness is not None:
@@ -133,3 +140,23 @@ class GenerationTrace:
         if witness_finish is not None:
             result['witness'] = witness_finish
         return result
+
+    def abandon(self, reason):
+        """Close an interrupted turn as permanently unusable evidence."""
+        if self.aborted:
+            raise ValueError('Generation was already abandoned')
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError('Abandonment reason must be non-empty')
+        witness_abandon = None
+        if self.witness is not None:
+            witness_abandon, self.witness = self.witness.abandon(
+                self.witness_start,
+                reason_sha256=digest(reason.encode('utf-8')),
+            )
+        receipt = self._append('abandon', dict(
+            reason=reason,
+            reason_sha256=digest(reason.encode('utf-8')),
+            witness=witness_abandon,
+        ))
+        self.aborted = True
+        return receipt

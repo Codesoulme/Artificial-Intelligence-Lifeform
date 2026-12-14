@@ -64,6 +64,7 @@ class WitnessAuthority:
     head: str | None = None
     open_turn: int | None = None
     open_start: str | None = None
+    open_receipt: dict | None = None
 
     def _issue(self, phase, turn, fields):
         payload = dict(format=FORMAT, phase=phase, event=self.next_event, turn=turn,
@@ -84,7 +85,7 @@ class WitnessAuthority:
         receipt, authority = self._issue('start', self.next_turn, fields)
         return receipt, WitnessAuthority(authority.private_key, authority.next_event,
                                          self.next_turn + 1, authority.head, self.next_turn,
-                                         _receipt_digest(receipt))
+                                         _receipt_digest(receipt), receipt)
 
     def finish(self, start_receipt, *, output_sha256, selected, candidate_count):
         if (start_receipt.get('phase') != 'start' or start_receipt.get('turn') != self.open_turn
@@ -98,6 +99,22 @@ class WitnessAuthority:
         return receipt, WitnessAuthority(authority.private_key, authority.next_event,
                                          authority.next_turn, authority.head, None, None)
 
+    def abandon(self, start_receipt, *, reason_sha256):
+        if (start_receipt.get('phase') != 'start' or start_receipt.get('turn') != self.open_turn
+                or _receipt_digest(start_receipt) != self.open_start):
+            raise ValueError('Witness abandonment does not match the latest turn')
+        if not isinstance(reason_sha256, str) or len(reason_sha256) != 64:
+            raise ValueError('Abandonment reason must be a SHA-256 digest')
+        receipt, authority = self._issue('abandon', start_receipt['turn'], dict(
+            start=_receipt_digest(start_receipt), reason_sha256=reason_sha256))
+        return receipt, WitnessAuthority(authority.private_key, authority.next_event,
+                                         authority.next_turn, authority.head, None, None)
+
+    def abandon_open(self, *, reason_sha256):
+        if self.open_receipt is None:
+            raise ValueError('No recoverable witness turn is open')
+        return self.abandon(self.open_receipt, reason_sha256=reason_sha256)
+
 
 def verify_chain(receipts, public_key):
     """Verify signatures, sequence continuity, and complete start/finish pairs."""
@@ -107,6 +124,7 @@ def verify_chain(receipts, public_key):
         raise ValueError('Witness chain is empty')
     previous = None
     starts = {}
+    closed = 0
     for expected_event, receipt in enumerate(receipts, 1):
         _verify(receipt, public_key)
         if receipt.get('event') != expected_event or receipt.get('previous') != previous:
@@ -121,12 +139,22 @@ def verify_chain(receipts, public_key):
             if start is None or receipt.get('start') != _receipt_digest(start):
                 raise ValueError('Witness finish has no matching start')
             del starts[turn]
+            closed += 1
+        elif phase == 'abandon':
+            start = starts.get(turn)
+            if start is None or receipt.get('start') != _receipt_digest(start):
+                raise ValueError('Witness abandonment has no matching start')
+            if (not isinstance(receipt.get('reason_sha256'), str)
+                    or len(receipt['reason_sha256']) != 64):
+                raise ValueError('Invalid abandonment reason digest')
+            del starts[turn]
+            closed += 1
         else:
             raise ValueError('Unknown witness phase')
         previous = _receipt_digest(receipt)
     if starts:
         raise ValueError('Witness chain contains an unfinished generation')
-    return dict(events=len(receipts), turns=expected_event // 2, head=previous)
+    return dict(events=len(receipts), turns=closed, head=previous)
 
 
 class SubprocessWitness:
@@ -176,6 +204,12 @@ class SubprocessWitness:
 
     def finish(self, start_receipt, **fields):
         return self._request(dict(op='finish', start_receipt=start_receipt, **fields)), self
+
+    def abandon(self, start_receipt, **fields):
+        return self._request(dict(op='abandon', start_receipt=start_receipt, **fields)), self
+
+    def recover(self, **fields):
+        return self._request(dict(op='recover', **fields)), self
 
     def close(self):
         if self.process.poll() is None and self.process.stdin is not None:

@@ -157,6 +157,18 @@ def verified_snapshot(path, tokenizer, *, expected_head=None, journal=None, disp
         if kind == 'generation.boundary':
             boundaries[body['candidate']].append(body['prefix'])
             continue
+        if kind == 'generation.abandon':
+            reason = body.get('reason')
+            if not isinstance(reason, str) or not reason.strip():
+                raise ValueError('Invalid abandonment reason')
+            if body.get('reason_sha256') != digest(reason.encode('utf-8')):
+                raise ValueError('Abandonment reason digest mismatch')
+            if body.get('witness') is not None:
+                trace_witnesses.append(body['witness'])
+            turns.append(dict(turn=turn, status='abandoned', ended=False,
+                              pre_answer_boundary=bool(boundaries[0]), answer_present=False))
+            del pending[turn]
+            continue
         if kind != 'generation.finish' or len(body['tokens']) != start['count']:
             raise ValueError('Unexpected generation result')
         if body.get('witness') is not None:

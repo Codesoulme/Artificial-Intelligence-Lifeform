@@ -2427,6 +2427,13 @@ class SporaChat:
                     **inputs,
                     **options,
                 )
+        except BaseException as error:
+            if trace is not None:
+                try:
+                    trace.abandon(f'generation_exception:{type(error).__name__}')
+                except Exception:
+                    pass
+            raise
         finally:
             if original_head is not None:
                 self.base.lm_head = original_head

@@ -25,7 +25,7 @@ def load_authority(state_path, private_path, public_path):
     if state.get('format') != 'spora-trace-witness-state-v1' or state.get('fingerprint') != expected:
         raise ValueError('Witness state does not match its public key')
     return WitnessAuthority(private, state['next_event'], state['next_turn'], state['head'],
-                            state['open_turn'], state['open_start'])
+                            state['open_turn'], state['open_start'], state.get('open_receipt'))
 
 
 def save_authority(state_path, authority):
@@ -37,6 +37,7 @@ def save_authority(state_path, authority):
         'head': authority.head,
         'open_turn': authority.open_turn,
         'open_start': authority.open_start,
+        'open_receipt': authority.open_receipt,
     }
     temporary = state_path.with_name(state_path.name + '.tmp')
     temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -69,6 +70,11 @@ def main():
             elif operation == 'finish':
                 start = request.pop('start_receipt')
                 receipt, authority = authority.finish(start, **request)
+            elif operation == 'abandon':
+                start = request.pop('start_receipt')
+                receipt, authority = authority.abandon(start, **request)
+            elif operation == 'recover':
+                receipt, authority = authority.abandon_open(**request)
             else:
                 raise ValueError('Unknown witness operation')
             if args.state:

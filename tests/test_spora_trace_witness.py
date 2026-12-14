@@ -50,3 +50,27 @@ class TraceWitnessTests(unittest.TestCase):
             start, output_sha256=digest('out'), selected=0, candidate_count=1)
         self.assertEqual(verify_chain([start, finish], self.public)['turns'], 1)
 
+    def test_abandon_closes_only_the_open_turn_and_allows_continuation(self):
+        start, authority = self.authority.start(
+            input_sha256=digest('interrupted'), model_sha256=digest('model'),
+            configuration_sha256=digest('config'), context_sha256=digest('context'),
+            candidate_count=1, native=True, streamed=True)
+        abandoned, authority = authority.abandon(start, reason_sha256=digest('interrupted'))
+        next_start, authority = authority.start(
+            input_sha256=digest('next'), model_sha256=digest('model'),
+            configuration_sha256=digest('config'), context_sha256=digest('context'),
+            candidate_count=1, native=True, streamed=True)
+        next_finish, authority = authority.finish(
+            next_start, output_sha256=digest('output'), selected=0, candidate_count=1)
+        result = verify_chain([start, abandoned, next_start, next_finish], self.public)
+        self.assertEqual(result['turns'], 2)
+        self.assertEqual(abandoned['phase'], 'abandon')
+
+    def test_abandon_requires_the_current_start(self):
+        start, authority = self.authority.start(
+            input_sha256=digest('one'), model_sha256=digest('model'),
+            configuration_sha256=digest('config'), context_sha256=digest('context'),
+            candidate_count=1, native=True, streamed=True)
+        with self.assertRaisesRegex(ValueError, 'digest'):
+            authority.abandon(start, reason_sha256='short')
+
