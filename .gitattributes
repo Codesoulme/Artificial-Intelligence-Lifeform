@@ -6,6 +6,7 @@
 /scripts/replay_spora_generation.py text eol=lf
 /scripts/verify_spora_generation_trace.py text eol=lf
 /scripts/verify_spora_time_probe.py text eol=lf
+/scripts/verify_spora_time_examples.py text eol=lf
 /scripts/checkpoint_spora_trace.py text eol=lf
 /scripts/capture_spora_time_traces.py text eol=lf
 /scripts/audit_spora_time_*.py text eol=lf
