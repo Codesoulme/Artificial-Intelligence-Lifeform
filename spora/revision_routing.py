@@ -1,4 +1,4 @@
-"""Resolve explicit correction ordinals against indexed neural history."""
+"""Resolve value versions and correction references against indexed neural history."""
 
 import re
 import unicodedata
@@ -63,9 +63,34 @@ def parse_revision_reference(question, *, include_span=False):
 
 def select_numbered_revision(model, state, key, number, side, *, max_scan=4096):
     """Select a value event immediately before or after an observed correction."""
-    if (type(key) is not int or not 0 <= key < model.config.key_count or type(number) is not int
-            or number < 1 or side not in ('before', 'after') or type(max_scan) is not int or max_scan < 1):
-        raise ValueError('Invalid correction reference')
+    if type(number) is not int or number < 1:
+        raise ValueError('Invalid correction ordinal')
+    _validate_side(side)
+    return _select_event(model, state, key, number, side, max_scan)
+
+
+def select_latest_revision(model, state, key, side, *, max_scan=4096):
+    """Select either side of the last committed correction for an enrolled key."""
+    _validate_side(side)
+    return _select_event(model, state, key, None, side, max_scan)
+
+
+def select_recorded_version(model, state, key, number, *, max_scan=4096):
+    """Resolve the one-based sequence of committed values for an enrolled key."""
+    if type(number) is not int or number < 1:
+        raise ValueError('Invalid value ordinal')
+    return _select_event(model, state, key, number, None, max_scan)
+
+
+def _validate_side(side):
+    if side not in ('before', 'after'):
+        raise ValueError('Invalid correction side')
+
+
+def _select_event(model, state, key, number, side, max_scan):
+    if (type(key) is not int or not 0 <= key < model.config.key_count
+            or type(max_scan) is not int or max_scan < 1):
+        raise ValueError('Invalid key or scan budget')
     internal = state.internal
     if internal is None or internal.start_cursor != 0 or internal.event_keys is None:
         return {'status': 'abstain', 'reason': 'complete_event_key_index_required'}
@@ -76,6 +101,7 @@ def select_numbered_revision(model, state, key, number, side, *, max_scan=4096):
         return {'status': 'abstain', 'reason': 'scan_budget_exceeded'}
     provenance = read_provenance_batch(model, state, [(key, event) for event in events])
     previous = None
+    latest = None
     corrections = 0
     for event, row in zip(events, provenance, strict=True):
         if 'reason' in row:
@@ -83,12 +109,25 @@ def select_numbered_revision(model, state, key, number, side, *, max_scan=4096):
         action = row.get('action')
         if action == 'new' and previous is None:
             previous = event
+            if side is None and number == 1:
+                return {'status': 'experimental_candidate', 'event_time': event, 'checked_events': len(events)}
         elif action == 'correct' and previous is not None:
             corrections += 1
-            if corrections == number:
-                return {'status': 'experimental_candidate', 'event_time': previous if side == 'before' else event,
-                        'correction_event': event, 'checked_events': len(events)}
+            if side is None:
+                if corrections + 1 == number:
+                    return {'status': 'experimental_candidate', 'event_time': event, 'checked_events': len(events)}
+            else:
+                latest = {'status': 'experimental_candidate', 'event_time': previous if side == 'before' else event,
+                          'correction_event': event, 'checked_events': len(events)}
+                if corrections == number:
+                    return latest
             previous = event
         elif action not in ('support', 'repeat', 'defer'):
             return {'status': 'abstain', 'reason': 'inconsistent_committed_history', 'event_time': event}
-    return {'status': 'abstain', 'reason': 'correction_ordinal_not_found', 'checked_events': len(events)}
+    if number is None and latest is not None:
+        return latest
+    if side is None:
+        reason = 'value_ordinal_not_found'
+    else:
+        reason = 'no_committed_correction' if number is None else 'correction_ordinal_not_found'
+    return {'status': 'abstain', 'reason': reason, 'checked_events': len(events)}

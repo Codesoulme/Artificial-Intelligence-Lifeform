@@ -1,0 +1,30 @@
+{
+  "scope": "synthetic_only",
+  "gates": {"changes": 16, "alias_writes": 0, "control_writes": 0, "replay_mismatch": 0},
+  "cases": [
+    ["occupation", "木工", "瓦工", "change"],
+    ["residence", "石桥街八号", "石桥街8号", "alias"],
+    ["occupation", "小学教师", "小学老师", "alias"],
+    ["residence", "梅园路201室", "梅园路202室", "change"],
+    ["occupation", "校长", "副校长", "change"],
+    ["residence", "秋水湾东区", "秋水湾西区", "change"],
+    ["residence", "平湖路12号", "平湖路十二号", "alias"],
+    ["occupation", "牙科医生", "眼科医师", "change"],
+    ["occupation", "公交车驾驶员", "公共汽车司机", "alias"],
+    ["residence", "北岭巷三栋", "北岭巷四栋", "change"],
+    ["occupation", "钢琴教师", "声乐教师", "change"],
+    ["residence", "丰石路二单元", "丰石路2单元", "alias"],
+    ["residence", "桃源镇", "桃源县", "change"],
+    ["occupation", "消防员", "售票员", "change"],
+    ["occupation", "儿科大夫", "儿科医师", "alias"],
+    ["residence", "山河大道九号", "山河大道十号", "change"],
+    ["occupation", "前端工程师", "后端工程师", "change"],
+    ["residence", "新港街6楼", "新港街六楼", "alias"],
+    ["occupation", "收银员", "保安", "change"],
+    ["residence", "榕树里1号楼", "榕树里11号楼", "change"],
+    ["occupation", "外卖配送员", "外卖送餐员", "alias"],
+    ["residence", "云溪北路", "云溪南路", "change"],
+    ["occupation", "会计师", "审计师", "change"],
+    ["residence", "玉兰公寓A座", "玉兰公寓B座", "change"]
+  ]
+}

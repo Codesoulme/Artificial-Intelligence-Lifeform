@@ -1,0 +1,30 @@
+{
+  "scope": "synthetic_only",
+  "gates": {"changes": 16, "alias_writes": 0, "control_writes": 0, "replay_mismatch": 0},
+  "cases": [
+    ["residence", "万松路308室", "万松路309室", "change"],
+    ["occupation", "钢琴演奏家", "钢琴家", "alias"],
+    ["occupation", "小学语文老师", "小学数学老师", "change"],
+    ["residence", "文昌巷五号", "文昌巷5号", "alias"],
+    ["occupation", "快递员", "快递站长", "change"],
+    ["residence", "云水街四栋", "云水街十四栋", "change"],
+    ["occupation", "小学教师助理", "小学老师助理", "alias"],
+    ["residence", "榆林街南段", "榆林街北段", "change"],
+    ["residence", "瑞景苑11栋", "瑞景苑十一栋", "alias"],
+    ["occupation", "服装设计师", "室内设计师", "change"],
+    ["occupation", "饮品店店员", "饮品店店长", "change"],
+    ["residence", "东海镇滨湖路", "东海镇滨江路", "change"],
+    ["occupation", "出租汽车驾驶员", "计程车司机", "alias"],
+    ["residence", "光华街22号", "光华街二十二号", "alias"],
+    ["occupation", "消防工程师", "电气工程师", "change"],
+    ["residence", "石龙村三组", "石龙村八组", "change"],
+    ["occupation", "内科医生", "内科大夫", "alias"],
+    ["occupation", "产品经理", "项目经理", "change"],
+    ["residence", "西青路3号楼", "西青路13号楼2单元", "change"],
+    ["residence", "学府街7楼", "学府街七楼", "alias"],
+    ["occupation", "厨师长", "餐厅经理", "change"],
+    ["residence", "海月湾D区", "海月湾C区", "change"],
+    ["occupation", "书店老板", "图书管理员", "change"],
+    ["residence", "南池里", "北池里", "change"]
+  ]
+}

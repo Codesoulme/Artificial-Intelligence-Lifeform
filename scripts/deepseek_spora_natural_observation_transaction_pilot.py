@@ -59,7 +59,7 @@ def build_components(chat):
     return tokenizer, locator, binding_data, polarity, polarity_data, value, value_data, bases
 
 
-def parse_candidate(chat, text, components):
+def parse_candidate(chat, text, components, *, identity_guard=None):
     tokenizer, locator, binding_data, polarity, polarity_data, value, value_data, bases = components
     rows = [{'text': text, 'start': 0, 'end': 0, 'positive': True}]
     vectors, masks, offsets, starts = route.feature_batch(chat.base, tokenizer, rows)
@@ -79,6 +79,10 @@ def parse_candidate(chat, text, components):
     address_scores = similarities[0].tolist()
     address_ok = (single and address[0] == address[1]
                   and min(address_scores) >= binding_data['threshold'])
+    identity_ok = None
+    if identity_guard is not None:
+        identity_ok = bool(address_ok and identity_guard.authorize(text, selected, address[0]))
+        address_ok = bool(address_ok and identity_ok)
     value_text = value_row['value']
     value_index = route.WORDS.index(value_text) if value_text in route.WORDS else None
     polarity_ok = (polarity_index == 0
@@ -92,7 +96,8 @@ def parse_candidate(chat, text, components):
             'authorized': bool(address_ok and polarity_ok and value_ok),
             'confidence': 1.0 if address_ok and polarity_ok and value_ok else 0.0}
     return {'text': text, 'predicted_address': address, 'address_ok': bool(address_ok),
-            'address_scores': address_scores, 'polarity': route.CLASSES[polarity_index],
+            'address_scores': address_scores, 'identity_guard_ok': identity_ok,
+            'polarity': route.CLASSES[polarity_index],
             'polarity_probability': float(probabilities[0]), 'polarity_ok': polarity_ok,
             'value': value_text, 'value_index': value_index, 'value_ok': value_ok,
             'candidate': candidate, 'gate': gate}

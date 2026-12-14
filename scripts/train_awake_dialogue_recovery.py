@@ -61,7 +61,10 @@ def memory_targets(decoder, tokenizer, organism):
 
 @torch.no_grad()
 def evaluate(decoder, tokenizer, memory, questions, *, position_limit=None):
-    model_limit = min(layer.max_length for layer in decoder.base.model.layers if hasattr(layer, 'max_length'))
+    model_limit = min(
+        (layer.max_length for layer in decoder.base.model.layers if hasattr(layer, 'max_length')),
+        default=decoder.base.config.max_position_embeddings,
+    )
     limit = model_limit if position_limit is None else min(model_limit, position_limit)
     turns = [conversation(decoder, tokenizer, case, min(LIMIT, limit), decoding=dict(limit=48)) for case in CASES]
     recalled = score_memory(decoder, tokenizer, memory)

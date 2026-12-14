@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "bounded_authored_multiturn_pilot",
+  "approved_for_pilot": true,
+  "max_schedule_steps": 100,
+  "max_target_shares": {
+    "pretrain": 0.95,
+    "teacher": 0.05
+  },
+  "reviewed_checkpoint_sha256": "fbb79480cbb45b490329231bfa2e079295a7639aaefa6c270c21d901b5d3ed78",
+  "training_source_sha256": {
+    "pretrain": "781088fbcc6c81650d1e01b0e49a7e2a7393034e88399e585f6487073f10acdf",
+    "teacher": "e771c6e8abbf4b370c9eb8a9b5ee62af702abf82ec06e5ad2823d0d657dc8daa"
+  },
+  "basis": {
+    "dialogue_review": "reports/P35-authored-dialogue-v4-review.json",
+    "dialogue_review_sha256": "18f58ad28947c0dc431ef60d6f0483ae3badf5906d50f1db5f5adaa0a879161c",
+    "dialogue_manifest": "runs/p35-authored-dialogue-v4/manifest.json",
+    "dialogue_manifest_sha256": "00e023c9c08e674b289fb3419551e790ebc784f7a093b33fca3745c24f96956b",
+    "dialogue_artifact": "runs/p35-authored-dialogue-v4/teacher-tokens.jsonl",
+    "foundation_review": "reports/P34-continuation-1500-source-review.json",
+    "foundation_review_sha256": "42bc20e5316dce544027379f14d8199cb14a105f31392adae5387fd5abe8ce32"
+  },
+  "scope": "A 100-update diagnostic that reuses the fully reviewed 24-dialogue authored multi-turn curriculum on top of the latest P35 language candidate. The ordinary stream remains dominant and the small authored set is intentionally oversampled only for the bounded pilot.",
+  "limitations": [
+    "Only 24 authored dialogues and 884 assistant targets are available, so overfitting risk is substantial.",
+    "The review is a bounded single-reviewer content and integrity audit, not broad factual certification.",
+    "The fixed development conversations are not a final acceptance set.",
+    "This pilot cannot establish normal free chat, internal parameter memory, consciousness, or identity safety."
+  ]
+}

@@ -19,7 +19,7 @@ from train_awake_absolute_attention import capture as capture_attention
 from train_awake_absolute_attention import fit_attention, relative_error as attention_error, replay_requests
 from train_awake_dialogue_recovery import CORPUS, dialogue_cases
 from train_awake_feedforward_replay import collect_replay, fit as fit_feedforward, paired_targets
-from train_awake_native_outputs import cache_language_targets, train
+from train_awake_native_outputs import cache_language_targets, cache_name_targets, cache_routing_targets, train
 from train_awake_partial_layer import TRAIN_FILES, collect, corpus, relative_mse
 from train_awake_replacement_replay import generate, load_layer_pair
 
@@ -74,7 +74,16 @@ def align_block(decoder, teacher, block, requests, replay, steps):
 
 
 def main(args):
-    fixed = {12: args.layer12, 18: args.layer18}
+    fixed = {}
+    if args.layer9 is not None:
+        fixed[9] = args.layer9
+    fixed.update({12: args.layer12, 18: args.layer18})
+    if args.layer25 is not None:
+        fixed[25] = args.layer25
+    if args.layer26 is not None:
+        fixed[26] = args.layer26
+    if args.layer15 is not None:
+        fixed[15] = args.layer15
     if args.layer24 is not None:
         fixed[24] = args.layer24
     if args.layer21 is not None:
@@ -88,6 +97,8 @@ def main(args):
         paths = (*paths, CORPUS, *TRAIN_FILES)
     if args.resume_block is not None:
         paths = (*paths, args.resume_block)
+    if args.name_head is not None:
+        paths = (*paths, args.name_head, MODEL / 'config.json')
     protected = {path: sha(path) for path in paths}
     provenance = dict(checkpoint_digest=protected[SOURCE], base_digest=protected[MODEL / 'model.safetensors'])
     started = time.perf_counter()
@@ -97,7 +108,10 @@ def main(args):
     loaded = {}
     for index, path in fixed.items():
         report = read(path.parent / 'result.json')
-        if index in (21, 27) and report.get('fixed_layers') != loaded:
+        declared_backbone = report.get('fixed_layers')
+        compatible_backbone = (isinstance(declared_backbone, dict) and bool(declared_backbone)
+                               and all(loaded.get(key) == value for key, value in declared_backbone.items()))
+        if index in (21, 27) and not compatible_backbone:
             raise ValueError(f'Layer {index} requires its training backbone')
         digest = report['candidate_sha256']
         layers[index] = load_native_block(path, decoder.base, index, candidate_digest=digest, **provenance)
@@ -127,11 +141,19 @@ def main(args):
         results[name] = dict(summary=summary, ceval=choices, dialogue=dialogues, memory=memory)
         print(name, summary, flush=True)
 
-    score({2: 'three_blocks', 3: 'four_blocks', 4: 'five_blocks', 5: 'six_blocks'}[len(fixed)])
+    score({2: 'three_blocks', 3: 'four_blocks', 4: 'five_blocks', 5: 'six_blocks'}
+          .get(len(fixed), f'{len(fixed)}_fixed_blocks'))
     if args.compare_candidates:
         candidates = {}
         fixed_digests = {str(index): protected[path] for index, path in fixed.items()}
-        if args.layer27 is not None:
+        if args.layer == 9:
+            # A later fixed backbone can still be used to re-audit a layer-9
+            # candidate; the target layer, rather than the newest frozen
+            # layer, determines the candidate family here.
+            allowed_layers = (9,)
+        elif args.layer == 23:
+            allowed_layers = (23,)
+        elif args.layer27 is not None:
             allowed_layers = SEVENTH_BLOCK_LAYERS
         elif args.layer21 is not None:
             allowed_layers = SIXTH_BLOCK_LAYERS
@@ -140,8 +162,20 @@ def main(args):
         for path in args.compare_candidates:
             report = read(path.parent / 'result.json')
             index = report['layer']
-            if index not in allowed_layers or index in candidates or report['fixed_layers'] != fixed_digests:
+            declared_backbone = report.get('fixed_layers')
+            if index not in allowed_layers or index in candidates:
                 raise ValueError('Expected distinct replacements trained on the selected backbone')
+            if declared_backbone != fixed_digests:
+                declared = {} if not isinstance(declared_backbone, dict) else declared_backbone
+                mismatches = sorted({*declared, *fixed_digests} - {
+                    key for key in set(declared) & set(fixed_digests)
+                    if declared[key] == fixed_digests[key]
+                })
+                raise ValueError(
+                    'Candidate fixed-layer provenance mismatch: '
+                    + ', '.join(f'{key}={declared.get(key)!r}!={fixed_digests.get(key)!r}'
+                                for key in mismatches)
+                )
             candidate = load_native_block(path, decoder.base, index, candidate_digest=report['candidate_sha256'],
                                           **provenance)
             if candidate.max_length < limit:
@@ -224,7 +258,9 @@ def main(args):
         block_error = align_block(decoder, teacher, block, requests, replay, args.local_steps)
     else:
         report = read(args.resume_block.parent / 'result.json')
-        if report['fixed_layers'] != loaded:
+        declared_backbone = report.get('fixed_layers')
+        if (not isinstance(declared_backbone, dict)
+                or not all(loaded.get(key) == value for key, value in declared_backbone.items())):
             raise ValueError('The starting block requires its training backbone')
         block = load_native_block(args.resume_block, decoder.base, args.layer,
                                   candidate_digest=report['candidate_sha256'], **provenance)
@@ -246,13 +282,38 @@ def main(args):
         print('Student continuations', rollout_stats, flush=True)
         examples = continuations
     language = cache_language_targets(decoder, examples)
+    routing_targets = ()
+    name_targets, name_head = (), None
+    if args.name_head is not None:
+        import deepseek_awake_self_name as names
+        from deepseek_awake_recall_intent import matched_rows, rows_for
+        from spora.awake_recall_intent import SelfNameIntent
+
+        fingerprint = {path.name: protected[path] for path in (
+            SOURCE, MODEL / 'model.safetensors', MODEL / 'config.json', MODEL / 'tokenizer.json',
+            MODEL / 'tokenizer_config.json',
+        )}
+        name_head = SelfNameIntent.load(args.name_head, decoder.base.config.hidden_size, fingerprint).head.to('cuda')
+        name_questions = [row['question'] for row in rows_for(names.TRAIN) + matched_rows(names.TRAIN_PAIRS)]
+        name_targets = cache_name_targets(decoder, tokenizer, name_questions, name_head)
+    if args.routing_weight:
+        import deepseek_awake_self_name as names
+        import deepseek_awake_subject_switch as subjects
+        from deepseek_awake_recall_intent import matched_rows, rows_for
+
+        rows = rows_for(names.TRAIN) + matched_rows(names.TRAIN_PAIRS) + subjects.rows_for(subjects.TRAIN)
+        prompts = [encode(tokenizer, [dict(role='user', content=row['question'])]) for row in rows]
+        routing_targets = cache_routing_targets(decoder, prompts)
     history_pairs = history_training_pairs(organism, tokenizer) if args.history_replay else ()
     memory = paired_targets(decoder, tokenizer, organism, history_pairs=history_pairs)
     layers[args.layer] = block
     score('local_alignment' if args.resume_block is None else 'starting_candidate')
     losses, trained_parameters = train(decoder, block, language, memory, args.output_steps, contrast_weight=.5,
                                       reference_weight=args.reference_weight,
-                                      first_token_weight=args.first_token_weight)
+                                      first_token_weight=args.first_token_weight,
+                                      routing_targets=routing_targets, routing_weight=args.routing_weight,
+                                      name_targets=name_targets, name_head=name_head, name_weight=args.name_weight,
+                                      train_projections=args.train_projections)
     score('output_alignment')
 
     if any(sha(path) != digest for path, digest in protected.items()):
@@ -275,10 +336,13 @@ def main(args):
                                             reference_weight=args.reference_weight,
                                             resume_block_sha256=protected.get(args.resume_block),
                                             first_token_weight=args.first_token_weight,
+                                            routing_weight=args.routing_weight, routing_examples=len(routing_targets),
+                                            name_weight=args.name_weight, name_examples=len(name_targets),
                                             history_replay_pairs=len(history_pairs[0]) if history_pairs else 0,
                                             attention_steps=args.attention_steps, component_errors=component_errors,
                                             feedforward_steps=args.feedforward_steps,
                                             student_rollout_tokens=args.student_rollout_tokens,
+                                            train_projections=args.train_projections,
                                             rollout_stats=rollout_stats,
                                             local_error=block_error, losses=losses,
                                             seconds=time.perf_counter() - started,
@@ -288,12 +352,16 @@ def main(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--layer9', type=Path, help='Freeze the verified cross-backbone layer-9 candidate')
     parser.add_argument('--layer12', type=Path, required=True)
     parser.add_argument('--layer18', type=Path, required=True)
     parser.add_argument('--layer24', type=Path, help='Freeze the verified native block at layer 24')
     parser.add_argument('--layer21', type=Path, help='Freeze layer 21 when fitting a sixth block')
-    parser.add_argument('--layer27', type=Path, help='Freeze layer 27 when fitting a seventh block')
-    parser.add_argument('--layer', type=int, choices=(9, 15, 21, INDEX, 25, 26, 27), default=INDEX)
+    parser.add_argument('--layer27', type=Path, help='Freeze layer 27 when fitting a later block')
+    parser.add_argument('--layer25', type=Path, help='Freeze the verified native block at layer 25')
+    parser.add_argument('--layer26', type=Path, help='Freeze the verified native block at layer 26')
+    parser.add_argument('--layer15', type=Path, help='Freeze the verified native block at layer 15')
+    parser.add_argument('--layer', type=int, choices=(9, 15, 21, 23, INDEX, 25, 26, 27), default=INDEX)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--compare-candidates', type=Path, nargs='+', default=(),
                         help='Score frozen checkpoints independently against the selected backbone')
@@ -309,6 +377,10 @@ if __name__ == '__main__':
                         help='Weight on the memory first-token margin during resumed training')
     parser.add_argument('--history-replay', action='store_true',
                         help='Add paired historical values on training-only addresses')
+    parser.add_argument('--routing-weight', type=float, default=0.,
+                        help='Match normalized last-layer features on intent training prompts')
+    parser.add_argument('--name-head', type=Path, help='Frozen identity intent head to match during layer 25 training')
+    parser.add_argument('--name-weight', type=float, default=0.)
     parser.add_argument('--attention-steps', type=int, default=0,
                         help='Fit attention before whole-block alignment and score individual transplants')
     parser.add_argument('--feedforward-steps', type=int, default=0,
@@ -317,6 +389,8 @@ if __name__ == '__main__':
                         help='Weight on reference answers in addition to teacher distribution matching')
     parser.add_argument('--student-rollout-tokens', type=int, default=0,
                         help='Collect fixed student continuations up to this many tokens instead of reference answers')
+    parser.add_argument('--train-projections', action='store_true',
+                        help='Also train QKV and feed-forward input projections during output alignment')
     args = parser.parse_args()
     if min(args.local_steps, args.output_steps) < 1:
         parser.error('Training steps must be positive')
@@ -331,14 +405,39 @@ if __name__ == '__main__':
     if (args.first_token_weight or args.history_replay) and (
             args.compare_candidates or args.screen_layers or (args.resume_block is None and args.layer27 is None)):
         parser.error('--first-token-weight and --history-replay require resumed or seventh-block training')
-    if args.resume_block is not None and (args.layer != 27 or args.attention_steps or args.feedforward_steps):
-        parser.error('--resume-block requires layer 27 without component pretraining')
+    if args.resume_block is not None and (args.layer not in (9, 15, 23, 25, 27) or args.attention_steps or args.feedforward_steps):
+        parser.error('--resume-block requires layer 9, 15, 23, 25 or 27 without component pretraining')
+    if not math.isfinite(args.routing_weight) or args.routing_weight < 0.:
+        parser.error('Routing weight must be finite and nonnegative')
+    if args.routing_weight and (args.resume_block is None or args.layer != 25 or args.layer27 is None):
+        parser.error('--routing-weight requires resuming layer 25 on the six-block backbone')
+    if not math.isfinite(args.name_weight) or args.name_weight < 0.:
+        parser.error('Name weight must be finite and nonnegative')
+    if bool(args.name_weight) != (args.name_head is not None) or (args.name_head is not None and (
+            args.resume_block is None or args.layer != 25 or args.layer27 is None)):
+        parser.error('Identity score matching requires --name-head, a positive --name-weight and resumed layer 25')
     if args.student_rollout_tokens < 0 or (args.student_rollout_tokens and args.reference_weight):
         parser.error('Student continuations require a positive token cap and --reference-weight 0')
     if args.layer27 is not None and (args.layer21 is None or args.layer24 is None):
         parser.error('--layer27 requires --layer21 and --layer24')
+    if args.layer25 is not None and args.layer not in (9, 15, 23, 26, 27):
+        parser.error('--layer25 is only used when fitting layer 9, 15, 23, 26 or 27')
+    if args.layer in (9, 15, 26, 27) and args.layer25 is None:
+        parser.error(f'Layer {args.layer} requires --layer25')
+    if args.layer26 is not None and args.layer not in (9, 15, 23, 27):
+        parser.error('--layer26 is only used when fitting layer 9, 15, 23 or 27')
+    if args.layer in (9, 15, 27) and args.layer26 is None:
+        parser.error(f'Layer {args.layer} requires --layer26')
+    if args.layer15 is not None and args.layer not in (9, 23):
+        parser.error('--layer15 is only used when fitting layer 9 or 23')
+    if args.layer == 9 and args.layer15 is None:
+        parser.error('Layer 9 requires --layer15')
+    if args.layer == 23 and args.layer9 is None:
+        parser.error('Layer 23 requires the verified layer-9 candidate')
+    if args.layer9 is not None and args.layer != 23:
+        parser.error('--layer9 is only used when fitting layer 23')
     if args.screen_layers:
-        screen_layers = SEVENTH_BLOCK_LAYERS if args.layer27 is not None else SIXTH_BLOCK_LAYERS
+        screen_layers = (SIXTH_BLOCK_LAYERS + (15,)) if args.layer27 is not None else SIXTH_BLOCK_LAYERS
         if (args.layer21 is None or args.layer24 is None
                 or len(set(args.screen_layers)) != len(args.screen_layers)
                 or any(index not in screen_layers for index in args.screen_layers)):
@@ -347,11 +446,17 @@ if __name__ == '__main__':
         if args.layer24 is None:
             parser.error('--compare-candidates requires --layer24')
     else:
-        if ((args.layer != INDEX) != (args.layer24 is not None)
-                or (args.layer in (15, 25, 26, 27)) != (args.layer21 is not None)):
-            parser.error('Fifth and later blocks require --layer24. Sixth and later blocks also require --layer21.')
-        if (args.layer27 is not None and args.layer not in SEVENTH_BLOCK_LAYERS
+        # Layer 9 can be resumed on either the historical four-block backbone
+        # or a later backbone that already contains layers 15/21/25/26/27.
+        # The old predicate rejected the latter even though all supplied
+        # frozen layers are validated by the loader and provenance checks.
+        requires_layer24 = args.layer != INDEX
+        requires_layer21 = args.layer in (9, 15, 23, 25, 26, 27)
+        if (bool(args.layer24) != requires_layer24
+                or bool(args.layer21) != requires_layer21):
+            parser.error('This target layer requires the matching verified fixed-layer backbone.')
+        if (args.layer27 is not None and args.layer not in SEVENTH_BLOCK_LAYERS + (9, 15, 23)
                 or args.layer == 26 and args.layer27 is None):
-            parser.error('The seven-block experiment fits layer 25 or 26 with --layer27.')
+            parser.error('The later-block experiment requires a valid target with --layer27.')
     args.output.mkdir()
     main(args)

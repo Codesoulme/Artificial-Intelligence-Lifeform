@@ -1,0 +1,14 @@
+# The replay manifests bind exact bytes, including line endings on Windows.
+/configs/spora-free-chat-runtime-v1.json text eol=lf
+/configs/spora-growth-evaluation-v1.json text eol=lf
+/data/spora-trace-*.json text eol=lf
+/scripts/deepseek_spora_runtime_chat.py text eol=lf
+/scripts/replay_spora_generation.py text eol=lf
+/scripts/verify_spora_generation_trace.py text eol=lf
+/scripts/verify_spora_time_probe.py text eol=lf
+/scripts/checkpoint_spora_trace.py text eol=lf
+/scripts/capture_spora_time_traces.py text eol=lf
+/scripts/audit_spora_time_*.py text eol=lf
+/spora/chat_template_text.py text eol=lf
+/spora/generation_trace.py text eol=lf
+/spora/research_trace_influence.py text eol=lf

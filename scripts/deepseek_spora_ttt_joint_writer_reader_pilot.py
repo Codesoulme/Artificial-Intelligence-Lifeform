@@ -41,7 +41,7 @@ def exact(answer, value):
     return answer.strip().rstrip('。.!！ ').strip() == value
 
 
-def fact_cache(model, tokenizer, wrappers, fact, value, *, decoder_only=False):
+def fact_cache(model, tokenizer, wrappers, fact, value, *, decoder_only=False, include_terminal=False):
     encoded = tokenizer(fact, return_tensors='pt', add_special_tokens=False,
                         return_offsets_mapping=True)
     offsets = encoded.pop('offset_mapping')[0].tolist()
@@ -65,7 +65,7 @@ def fact_cache(model, tokenizer, wrappers, fact, value, *, decoder_only=False):
         for hook in hooks:
             hook.remove()
     indices = torch.tensor(positions, device='cuda', dtype=torch.long)
-    return {
+    result = {
         'keys': {layer: captured[layer].index_select(0, indices) for layer in wrappers},
         'targets': {layer: result.hidden_states[layer + 1][0].detach().float()
                     .index_select(0, indices + 1) for layer in wrappers},
@@ -73,6 +73,9 @@ def fact_cache(model, tokenizer, wrappers, fact, value, *, decoder_only=False):
                            .detach().float(),
         'positions': positions,
     }
+    if include_terminal:
+        result['terminal_keys'] = {layer: activations[-1].clone() for layer, activations in captured.items()}
+    return result
 
 
 def write_memory(wrappers, cache, writers, *, differentiable):

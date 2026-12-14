@@ -50,7 +50,7 @@ def snapshot(module_output):
     return module_output if isinstance(module_output, torch.Tensor) else module_output[0]
 
 
-def capture(decoder, sites, ids):
+def capture(decoder, sites, ids, *, score=last_logits):
     positions = {}
 
     def capture_last(layer, width):
@@ -62,13 +62,13 @@ def capture(decoder, sites, ids):
         for layer, (module, width) in sites.items():
             handle = module.register_forward_hook(capture_last(layer, width))
             hooks.callback(handle.remove)
-        log_probs = last_logits(decoder, ids)
+        log_probs = score(decoder, ids)
     if tuple(positions) != tuple(sites):
         raise RuntimeError('Decoder did not run all probe layers in order')
     return log_probs, positions
 
 
-def patched(decoder, site, ids, replacement):
+def patched(decoder, site, ids, replacement, *, score=last_logits):
     module, width = site
 
     def hook(_module, _args, output):
@@ -78,7 +78,7 @@ def patched(decoder, site, ids, replacement):
 
     handle = module.register_forward_hook(hook)
     try:
-        return last_logits(decoder, ids)
+        return score(decoder, ids)
     finally:
         handle.remove()
 

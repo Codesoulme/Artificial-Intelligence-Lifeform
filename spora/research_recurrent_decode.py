@@ -57,6 +57,8 @@ class RecurrentDecodeLayer(DynamicLayer):
 
 
 class AttentionReplacement(nn.Module):
+    cache_layer_type = RecurrentDecodeLayer
+
     def __init__(self, source, core, *, include_far=True, history_projection='rotary'):
         super().__init__()
         self.source = source
@@ -65,6 +67,9 @@ class AttentionReplacement(nn.Module):
         self.history_projection = history_projection
         self.batched_prefill = True
         self.batched_training = False
+
+    def _new_cache_layer(self):
+        return self.cache_layer_type(self.core)
 
     def forward(self, hidden_states, position_embeddings, attention_mask=None, past_key_values=None,
                 position_ids=None, cache_position=None, **kwargs):
@@ -81,11 +86,11 @@ class AttentionReplacement(nn.Module):
                 raise ValueError('Recurrent attention probe expects a non-offloaded dynamic cache')
             layers, index = past_key_values.layers, self.source.layer_idx
             if index == len(layers):
-                layers.append(RecurrentDecodeLayer(self.core))
+                layers.append(self._new_cache_layer())
             layer = layers[index]
             if type(layer) is DynamicLayer and layer.get_seq_length() == 0:
-                layer = layers[index] = RecurrentDecodeLayer(self.core)
-            if not isinstance(layer, RecurrentDecodeLayer) or layer.core is not self.core:
+                layer = layers[index] = self._new_cache_layer()
+            if type(layer) is not self.cache_layer_type or layer.core is not self.core:
                 raise ValueError('Recurrent layer cache provenance differs from the active attention')
             if cache_position is None or int(cache_position[0]) != layer.get_seq_length():
                 raise ValueError('Recurrent layer cache requires append-only positions')

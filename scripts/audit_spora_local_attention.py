@@ -68,9 +68,13 @@ def bounded_generation(decoder, make_cache):
     def prepare(generation_config, model_kwargs, _generation_mode, batch_size, _max_length):
         if not generation_config.use_cache:
             return
-        if batch_size != 1 or model_kwargs.get('past_key_values') is not None:
-            raise ValueError('Expected fresh bounded storage for a single evaluation sequence')
-        model_kwargs['past_key_values'] = make_cache()
+        # All rows in the natural-memory audit share one prompt length. The
+        # integrated decoder may already have created the bounded cache, so
+        # reuse it and only initialize one when generation has not done so.
+        if batch_size < 1:
+            raise ValueError('Expected bounded storage for a nonempty batch')
+        if model_kwargs.get('past_key_values') is None:
+            model_kwargs['past_key_values'] = make_cache()
     return patch.object(decoder.base, '_prepare_cache_for_generation', prepare)
 
 

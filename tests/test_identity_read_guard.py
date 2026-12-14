@@ -43,6 +43,11 @@ class IdentityReadGuardTests(unittest.TestCase):
         # can detect a locator that drops part of an unknown person's name.
         self.assertTrue(self.guard.authorize(question, self.mask(question, 0, 2), 1))
 
+    def test_nonperson_prefix_can_match_an_enrolled_person(self):
+        question = '小林咖啡馆的招牌饮料是咖啡。'
+        self.assertTrue(self.guard.authorize(question, self.mask(question, 0, 2), 1))
+        self.assertFalse(self.guard.authorize(question, self.mask(question, 0, 5), 1))
+
     def test_outside_and_discontinuous_selections_rejected(self):
         question = '小林喜欢喝什么？'
         mask = self.mask(question, 0, 2)

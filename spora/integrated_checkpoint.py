@@ -25,6 +25,7 @@ from .value_position_checkpoint import (QUERY_KEY_POSITION_PREFIX, VALUE_POSITIO
                                         query_key_position_bundle, value_position_bundle)
 from .state_codec import flatten, restore
 from .internal_memory import observe_sourced as observe_spora_sourced
+from .open_base_query_route import RecordedAddressIndex, resolve_numeric_object
 
 FORMAT = 'spora-integrated-open-base-v2'
 LEGACY_FORMAT = 'spora-integrated-open-base-v1'
@@ -35,7 +36,8 @@ OUTPUT_ADAPTER_FORMAT = 'spora-integrated-open-base-v4'
 class IntegratedSPORARuntime:
     """Own one decoder, one SPORA individual and its durable evolving state."""
 
-    def __init__(self, decoder, organism, state, model_dir, checkpoint_path=None):
+    def __init__(self, decoder, organism, state, model_dir, checkpoint_path=None,
+                 address_index=None):
         if not isinstance(decoder, IntegratedOpenBase):
             raise ValueError('Expected an integrated open-base decoder')
         if (not hasattr(organism, 'write_control') or state.internal is None
@@ -46,6 +48,9 @@ class IntegratedSPORARuntime:
         self.state = state
         self.model_dir = Path(model_dir)
         self.checkpoint_path = None if checkpoint_path is None else Path(checkpoint_path)
+        if address_index is not None and address_index.key_count != organism.config.key_count:
+            raise ValueError('Address index key count does not match the individual')
+        self.address_index = address_index
 
     def generate(self, *args, memory_key=None, memory_mode=0, memory_time=0,
                  memory_output=False, use_event_focus=False, **kwargs):
@@ -55,6 +60,9 @@ class IntegratedSPORARuntime:
             raise ValueError('memory_output must be a boolean')
         if type(use_event_focus) is not bool:
             raise ValueError('use_event_focus must be a boolean')
+        if (memory_key is not None and self.address_index is not None
+                and not self.address_index.contains(memory_key)):
+            raise ValueError('Memory address is not present in the recorded address index')
         if use_event_focus:
             if (memory_key is not None or type(memory_mode) is not int or memory_mode != 0
                     or type(memory_time) is not int or memory_time != 0
@@ -86,6 +94,12 @@ class IntegratedSPORARuntime:
         return self.decoder.generate(*args, memory_state=self.state,
                                      memory_output_logits=memory_output_logits, **kwargs)
 
+    def resolve_numeric_question(self, question):
+        """Resolve a numeric natural query only when its address is recorded."""
+        if self.address_index is None:
+            return None
+        return resolve_numeric_object(question, self.address_index)
+
     def observe_sourced(self, key, value, source, quality, valid_at=None, *, checkpoint_path=None,
                        update_event_focus=False):
         """Apply one guarded SPORA write; publish the new state only after save."""
@@ -95,6 +109,9 @@ class IntegratedSPORARuntime:
         observe = observe_focused if update_event_focus else observe_spora_sourced
         candidate, decision = observe(
             self.organism, self.state, key, value, source, quality, valid_at)
+        candidate_index = self.address_index
+        if candidate_index is not None and decision['action'] != 'defer':
+            candidate_index = candidate_index.add(key)
         destination = self.checkpoint_path if checkpoint_path is None else Path(checkpoint_path)
         if destination is not None:
             save_integrated(destination, self.organism, candidate, self.decoder.reader,
@@ -109,8 +126,10 @@ class IntegratedSPORARuntime:
                             compatible_layers=self.decoder.compatible_block_indices,
                             position_table_max_position=self.decoder.position_table_max_position,
                             position_coefficients=self._position_coefficients(),
-                            anchored_attention=self.decoder.anchored_attention_layout)
+                            anchored_attention=self.decoder.anchored_attention_layout,
+                            address_index=candidate_index)
         self.state = candidate
+        self.address_index = candidate_index
         return decision
 
     def save(self, path=None):
@@ -129,7 +148,8 @@ class IntegratedSPORARuntime:
                         compatible_layers=self.decoder.compatible_block_indices,
                         position_table_max_position=self.decoder.position_table_max_position,
                         position_coefficients=self._position_coefficients(),
-                        anchored_attention=self.decoder.anchored_attention_layout)
+                        anchored_attention=self.decoder.anchored_attention_layout,
+                        address_index=self.address_index)
         self.checkpoint_path = destination
         return destination
 
@@ -196,6 +216,7 @@ def _compatible_blocks(decoder):
         if index in decoder.layer_indices:
             block = block.layer
         yield index, block.base if isinstance(block, SPORAResidualBlock) else block
+
 
 def value_position_modules(decoder):
     if not decoder.compatible_block_indices:
@@ -354,7 +375,8 @@ def save_integrated(path, organism, state, reader, model_dir, layer_indices, *, 
                     residuals=None, value_positions=None, query_key_positions=None, output_adapter=None,
                     feedforward_fractions=None, compatible_layers=None,
                     feedforward_output_layers=(), gelu_gate_layers=(), position_table_max_position=None,
-                    position_coefficients=None, anchored_attention=None):
+                    position_coefficients=None, anchored_attention=None,
+                    address_index=None):
     if type(reader) not in (ScaledOpenBaseMemory, NativeSPORAMemoryReader):
         raise ValueError('Expected a supported scaled SPORA memory reader')
     if (not isinstance(layer_indices, (tuple, list)) or len(layer_indices) != 2
@@ -362,6 +384,10 @@ def save_integrated(path, organism, state, reader, model_dir, layer_indices, *, 
         raise ValueError('Expected two distinct nonnegative layer indices')
     if reader.memory_width != organism.config.memory_width:
         raise ValueError('Reader and individual memory widths differ')
+    if (address_index is not None
+            and (not isinstance(address_index, RecordedAddressIndex)
+                 or address_index.key_count != organism.config.key_count)):
+        raise ValueError('Address index does not match the individual')
     directory = Path(model_dir)
     protected = {(directory / name).resolve() for name in
                  ('model.safetensors', 'config.json', 'tokenizer.json', 'tokenizer_config.json')}
@@ -470,6 +496,8 @@ def save_integrated(path, organism, state, reader, model_dir, layer_indices, *, 
         }
     if feedforward_output_layers:
         metadata['feedforward_output_layers'] = sorted(feedforward_output_layers)
+    if address_index is not None:
+        metadata['address_index'] = address_index.payload()
     if anchor_spec is not None:
         metadata['anchored_attention'] = anchor_spec
     integrity = _digest(metadata, tensors)
@@ -684,7 +712,12 @@ def load_integrated(path, base, model_dir, *, individual_device='cpu', disposabl
                    for index in feedforward_output_layers)
             or len(set(feedforward_output_layers)) != len(feedforward_output_layers)):
         raise ValueError('Invalid feed-forward output layer metadata')
+    address_payload = metadata.get('address_index')
+    if address_payload is not None:
+        address_index = RecordedAddressIndex.from_payload(address_payload)
     organism, state = restore(metadata['individual_schema'], individual_tensors, individual_device)
+    if address_payload is not None and address_index.key_count != organism.config.key_count:
+        raise ValueError('Address index metadata has an incompatible key count')
     if organism.config.memory_width != config['memory_width']:
         raise ValueError('Reader and individual memory widths differ')
     if output_adapter is not None and output_adapter.value_count != organism.config.value_count:
@@ -784,4 +817,8 @@ def load_integrated_runtime(path, base, model_dir, *, individual_device='cpu', d
         raise ValueError('Integrated runtime requires native SPORA DeltaMemorySite reader')
     if not hasattr(organism, 'write_control') or state.internal is None:
         raise ValueError('Integrated checkpoint does not contain guarded write controls')
-    return IntegratedSPORARuntime(decoder, organism, state, model_dir, path)
+    payload = torch.load(path, map_location='cpu', weights_only=True)
+    address_payload = payload['metadata'].get('address_index')
+    address_index = (None if address_payload is None
+                     else RecordedAddressIndex.from_payload(address_payload))
+    return IntegratedSPORARuntime(decoder, organism, state, model_dir, path, address_index)

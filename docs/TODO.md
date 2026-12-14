@@ -15,7 +15,95 @@
 - [x] 检查器偏好专家：126 条真实失败反例，结构化专家从 `38/60` 提升到 `41/60`，但仍不晋级；算术和排序必须继续由可验证工具完成。
 - [x] 可验证工具结果协议：算术、排序、计划、固定解释、未知和澄清返回结构化 `spora-verified-task-v1`；60 轮留出烟测 `60/60`、0 截断。见[工具结果协议](verified-task-protocol.md)。
 - [x] 工具事件接入账本：工具命中写入 `tool.verified_result`，60 轮烟测记录 20 条工具事件，重启后通过哈希链恢复。
-- [ ] **P31自愈与DNA影子原型**：实现受保护的周期快照或EMA影子、人工参数损坏注入、直接回滚／影子恢复／重新训练三组对照。先验证恢复和身份连续性，再考虑自动修复；诊断器不能直接写入在线核心权重。设计依据和证据边界见[P31架构复核](P31-architecture-upgrade-review.md)。
+- [x] 工具结果渲染器首轮：80 条工具 JSON→答案训练、4 场景／20 轮留出；父模型和残差均为 `16/20`，直接工具答案为 `20/20`，渲染残差不晋级。
+- [x] Qwen 回合内自动续写：旧 305 轮截断最严重的 33 个失败回合中，正常 EOS 从 `0/33` 提升到 `12/33`，静默截断从 `33` 降到 0，剩余 21 轮均显式进入可继续分段。严格一次收束门仍未通过。见[自动续写报告](../reports/spora-qwen-auto-continuation-20261213.md)。
+- [x] Qwen 长度分层与目标检查：显式字数、长文意图和长上下文追问使用不同总预算；单回合上限 2048 token，按目标字数 80% 判断完成。精确失败集正常收束从 `2/7` 提升到 `5/7`，普通前段 18 轮全部收束且未达目标为 0。见[长度计划报告](../reports/spora-qwen-length-target-20261213.md)。
+- [x] Qwen 扩写空转恢复：纯元话语会被丢弃并从原上下文直接重写一次；再次失败只返回明确失败提示。长历史限制为 4096 token，6000 字失败组的第四轮由 CUDA 错误恢复为 1554 个非空白字符的实质正文，普通前段 18 轮仍全部收束。见[空转恢复报告](../reports/spora-qwen-meta-retry-20261213.md)。
+- [x] Qwen 长文结构去重：续写提示携带已有标题，禁止同义重复；后处理只删除重复标题并保留正文。模型复测中语义循环从 1 轮降到 0，离线去重后相似标题为 0；普通前段 18 轮为 0 重复、0 未达目标。见[结构保护报告](../reports/spora-qwen-structure-guard-20261213.md)。
+- [x] Qwen 完整 305 轮集成复测：116 个场景、305 轮、0 执行错误；未生成 EOS 由旧基线 `166` 降到 `52`（54.43%→17.05%），静默截断 0，显式继续 63，自动续写 150，目标未达 12，明显重复 9，相似标题 0。严格发布门仍未通过。见[305 轮集成报告](../reports/spora-qwen-wildchat-305-integrated-20261213.md)。
+- [x] Qwen 段间重复保护：候选续写段先检查自身循环和与已有正文的字符/段落重叠，命中后整段丢弃并提前停止。原重复失败专项 22 轮中，明显重复由 `2` 降到 `1`，保护触发 9 轮，执行错误 0。见[段间重复保护报告](../reports/spora-qwen-segment-repetition-guard-20261213.md)。
+- [x] Qwen 首段退化恢复：首段明显循环会整段丢弃并直接重写一次；重写仍失败时只返回明确失败提示。原 8 场景、22 轮重复专项最终达到明显重复 0、执行错误 0；保护触发 9 轮，质量失败 1 轮未展示异常正文。见[段间重复保护报告](../reports/spora-qwen-segment-repetition-guard-20261213.md)。
+- [x] Qwen 最终质量门 305 轮复测：116 场景、305 轮、0 执行错误；未生成 EOS 从上一版 `52` 降到 `50`，明显重复从 `9` 降到 `0`，静默截断 0，相似标题 0。质量门触发 10 轮，质量重试 12 轮，其中 7 轮恢复、5 轮返回明确失败提示。见[最终 305 轮报告](../reports/spora-qwen-wildchat-305-final-20261213.md)。
+- [x] Qwen 无审查自由表达模式：默认 `answer_mode=free`，固定澄清／拒绝／更正文案已撤回；自由模式保留模型原话，质量指标只观察不强制改写。原 5 个固定文案回合自由复测中，所有回答均由 Qwen 自己生成。见[自由表达模式报告](../reports/spora-qwen-free-answer-mode-20261213.md)。
+- [x] Qwen 行为经验账本：自由模式逐轮记录模型选择状态、回答和六维观察；后续用户反馈作为引用事件追加。账本不拦截、不改写、不惩罚回答。真实自由烟测写入 15 条经验。见[自由表达模式报告](../reports/spora-qwen-free-answer-mode-20261213.md)。
+- [ ] Qwen 价值经验内化：从行为经验账本中检索与当前情境相近的自身选择、用户反馈和后果，作为模型的反思材料；区分不愿、不能、不确定和外部禁止，不建设允许／禁止回答词表。
+- [x] DeepSeek / Qwen 共享自由层首通：聊天模板规范化、自由回答和行为经验账本已同时接入两套骨干。DeepSeek 实机保留原始 `</think>`，第二个新进程成功检索第一条经验。见[共享层报告](../reports/deepseek-qwen-shared-free-layer-20261213.md)。
+- [x] DeepSeek / Qwen 同条件首轮对照：8 场景、11 轮、64 token 单段。Qwen 明显循环 0、DeepSeek 8；两边经验回忆均为 10/11。DeepSeek 多次原样输出 `</think>` 和循环。见[同条件对照报告](../reports/deepseek-qwen-free-comparison-20261213.md)。
+- [x] DeepSeek 自由路径运行时根因修复：移除固定 prompt 长度 `position_ids`，关闭 GTX 1060 的 FP16/BF16 低精度归约，并新增绕过 SPORA 集成检查点的 `load_raw_free_chat`。同一 11 轮明显循环由 11/11 降到 0/11，4-gram 重复率由 0.533 降到 0.029。旧循环结论撤回。见[运行时根因与可信基线](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 自由聊天稳定性首轮诊断：原始模板明显循环 8/11、4-gram 重复率 0.568；闭合思考段为 8/11、0.458；闭合加 1.1 重复惩罚与禁 4-gram 为 4/11、0.187，但仍不可读。格式和解码修补不足。见[同条件对照报告](../reports/deepseek-qwen-free-comparison-20261213.md)。
+- [x] DeepSeek 低秩输出头适配首轮：冻结主体、只训练 `lm_head` rank-8 增量，训练损失从 2.3176 降到 1.2979；留出集仍明显循环 6/11、4-gram 重复率 0.347、字符中位数 32，加禁重复后字符中位数 9。过拟合，不晋级，默认路径不加载。见[同条件对照报告](../reports/deepseek-qwen-free-comparison-20261213.md)。
+- [ ] DeepSeek 非审查式广义对话适配：建立训练／开发不重叠的中文多轮分区，比较主体冻结、中间层低秩、`lm_head` 低秩及两层联合适配；验收必须包含自然 EOS、明显循环、语义可读性、经验引用和旧能力保持。不加入固定拒绝／澄清模板，不以训练损失代替实际生成。
+- [x] DeepSeek 最终回答监督数据修正：WildChat 多轮原先监督每条 assistant 消息，包含大量 “How can I assist” 服务句。新增 `target_scope=final`，640 长度形成 397 个训练目标，保留早期回答为上下文但不监督。
+- [x] DeepSeek 普通最终回答适配边界：42 投影 rank-4、500 步把开发 EOS 从 `18/24` 提到 `19/24`、重复率减半，但新增 `1/24` 助手套话，外部自由表达套话 `3/11→4/11`，不晋级。
+- [x] DeepSeek 弱负自称方向与最终回答组合：rank-8、负方向 scale `0.25`、240 步达到 EOS `20/24`、循环 0、重复率 `0.0139→0.0074`、外部套话 `3/11→2/11`，未再次塌缩；但身份题、拒绝话题和自指追问仍失败，仅保留为研究候选。见[最终回答适配边界](../reports/deepseek-final-target-adaptation-20261213.md)。
+- [ ] DeepSeek 自指与记忆结构分流：自指问题先检索真实候选选择和反馈，再决定生成或保持沉默；不再让一个全局语言 adapter 同时承担语言、记忆和自称。
+- [x] DeepSeek SPORA 函数保持结构基底：从旧集成检查点迁移个体、Native reader 和输出头，丢弃第 6/12 层训练替换，生成不带结构替换的新集成检查点。无记忆 greedy parity 达到 `4/4` 逐字一致。
+- [x] DeepSeek 结构 current-memory smoke：显式开启两层 Native reader 后 5 题中仅 1 题发生轻微措辞变化，套话、循环和字符中位数不变；证明读取路径接通，但尚无有意义事实读取，不进入默认。
+- [x] DeepSeek 查询到记忆桥接训练：为结构检查点构建显式查询/记忆配对，训练可验证的地址读取或跨层桥接；不能只提高 reader strength。
+- [x] DeepSeek 结构地址桥接首轮：question-only `PooledAddress` 在 64 个编号、18 训练问法、2 开发问法、2 新问法上达到 train/held/novel both-address `1.0`；抽查 8 个 key 地址全对。
+- [x] DeepSeek 地址后 readout 校准：可写值 `0..7` 的训练 top-1 为 `24/24`，多步 `MemoryReplyAdapter` 在受控 current state 上达到 8 key `8/8`、16 key `16/16`、32 key `32/32`；`memory_output_gain=16`。这只覆盖有限 current 值，不代表开放记忆。
+- [x] DeepSeek 结构时间页首通：同一 key 写入旧/新值，current/past/later 三种模式、8 个 key、每种 2 个问法，地址和答案均 `48/48`；`/memory` 入口按显式时间标记选择对应页。
+- [x] DeepSeek 结构 unknown 门：32 个空 current state 全部返回 `memory_known=false`、`answer=null`、`passed=32/32`，不会把 unknown 强行映射成值。
+- [x] DeepSeek 结构自然问法与姓名覆盖：8 个未训练自然编号问法达到 `8/8`；姓名题原 selector 为 `0/8`，加入姓名训练问法后独立姓名题达到 `8/8`，训练/开发/新问法地址均 `1.0`。
+- [x] DeepSeek 姓名与时间页组合：8 个姓名 × current/past/later × 2 问法，地址与答案均 `48/48`。
+- [x] DeepSeek 未知姓名门：selector v2 保存 `known_names` 注册表；8 个有效 state 值存在时，6 个未注册姓名仍全部 `entity_known=false`、`answer=null`、`passed=6/6`。
+- [ ] DeepSeek 结构记忆开放化：扩展跨语言别名、跨进程状态和真实历史轨迹；当前结果仍限定在有限 8 值、受控两事件状态和项目模板。
+- [ ] DeepSeek 结构证据生成保真：研究候选在结构证据轮使用无旧历史、问题后证据、单事实软接地和检索缺席结果，已通过反向、别名、负控语言和“小宁呢”上下文追问，v18 为 `33/33`；默认路径仍未切换，开放关系和负控语言自然度待扩展。见[实体与时间证据保真](../reports/spora-entity-time-evidence-fidelity-20261214.md)。
+- [x] DeepSeek 中间层低秩与回放首轮：实现第 22、24、27 层零初始化残差、紧凑 v2 适配器和运行时可恢复替换；测试课程、旧回放、128／800 段广义回放及采样。五组均未晋级；结果产生于运行时混杂阶段，只保留为训练管线记录。见[对话适配研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 来源认识小适配器边界：建立 80 条训练、24 条独立开发来源课程，只陈述底座、蒸馏、环境、记忆分层和“无预设使命”，不含助手角色或行为目标。整层 residual、局部投影、投影加输出头及广域六层投影均未稳定替换官方自称；部分候选塌缩成“没有”或另一种官方介绍。layer-24 identity direction 消融也无效，不晋级。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 来源事实运行时层首轮：八个中性来源事实可按 `off/system/user` 检索注入；24 条独立来源题中官方助手套话从 14/24 降至 system 6/24、user 5/24，但逐条检查多为 DeepSeek 公司介绍、训练数据说明或无关知识，没有稳定引用事实。默认保持 `off`，不晋级。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 来源后层全线性适配边界：第 18/20/22/24/26/27 层七类线性投影共 42 个，rank-4、100 步；9/24 开发回答逐字不变，其余多为 DeepSeek 公司介绍或训练数据说明。后层低秩扫描停止。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 来源后层剂量曲线：同 42 个投影提高到 rank-8，分别训练 300、400、500 步。300 步仍多为“无法直接回答”；400 步开始偶尔说出正确底座，但字符中位数仅 18；500 步开始出现来源内容，同时 EOS 降至 20/24、循环 2/24。400 步叠加来源事实后套话为 0、循环为 0，但中位长度仅 17.5 到 31，仍不晋级。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 结构化来源记忆读取：复用 `StructuredTextMemoryCodec`，8/8 来源事实 packet 精确往返；新增 `memory` 注入模式和独立 `provenance_evidence` 返回。原始模型 + memory 仍有 11/24 套话；400 步全线性 + memory 套话和循环为 0，但中位长度 38.5，仍有大量答非所问。默认不启用。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 来源证据使用审计：新增字符 3-gram 证据覆盖率。原始模型 memory 有 5/24 越过使用阈值；400 步全线性 + memory 提高到 10/24，但仅 1/24 完整包含证据，中位覆盖 0.062。`memory_focus` 单事实与双事实指标完全相同，证明瓶颈是模型组织证据，不是事实数量。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 精确来源读出口：新增 `memory_copy`，从结构化 packet 精确解码并用序列 logits processor 读出事实。24 条独立来源题达到证据使用 24/24、完整包含 24/24、覆盖率 1.0、循环和重复 0；这是显式记忆读出口，不代表自由回答能力，默认不启用。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 自动来源路由：`auto` 仅在明确来源问题时进入 `memory_copy`。24/24 来源题正确命中，11/11 普通开放问题保持 `off`；实际 `--free` CLI 已验证来源问题和普通问题分流。实际 CLI 默认 `auto`，库级 `free_answer` 默认 `off`。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 来源记忆跨进程持久化：source hash、codec 配置、packet、metadata 和 token 序列写入 `provenance-memory.pt`；新进程重载后 8/8 事实精确恢复。实际 CLI 带 `--provenance-memory` 时来源问题走 `memory_copy`，普通问题保持 `off`。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 来源 packet 完整性：为每条 packet 增加独立 SHA-256，覆盖 tensor、metadata 和 token 序列；重载时逐条校验并拒绝篡改。实际 memory 已重建，8/8 事实精确。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 来源经验审计：`ValueExperienceStore` 记录 `provenance_route` 和实际 `provenance_facts`；实际 `memory_copy` 来源问答已验证写入 route、base_model fact 和原回答。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 多轮来源路由 smoke：同一进程 8 轮测试中 7 个来源问题分别命中底座、蒸馏、无使命、名称、运行、记忆层和意识事实；中间普通问题保持 `off`。多轮经验事件逐轮记录 route、facts 和回答。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 来源 memory CLI 默认发现：实际 `--free` CLI 在默认 provenance memory 文件存在时自动加载，不要求显式传路径；新进程来源问答验证仍为 `memory_copy`。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 自由聊天运行时清单：新增 `configs/spora-free-chat-runtime-v1.json` 和验证器，锁定权重与 provenance memory 哈希；验证 8/8 事实、24/24 来源路由和 0/11 普通误触发。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 学习型来源路由首轮：字符 n-gram 逻辑回归在 24 来源 / 95 普通开发集上 TP 13、FP 2、FN 11；关键词路由 TP 11、FP 0、FN 13。学习路由提高 recall 但引入误触发，不接入默认 auto，保留为研究工件。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 无 system 提示对照：可信运行时下关闭 system 后官方套话由 5/11 降至 1/11，但字符中位数由 113 降至 64、重复率略升，仍自称 DeepSeek AI 助手且知识错误存在，不晋级。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 无预设身份 prompt：自由聊天默认移除“你是孢子／私人模型”身份句；普通轮只注入底座、蒸馏和无预设使命三条形成事实，不注入名字、性格、兴趣或人生目标。真实 smoke 中原始模型仍自行输出官方助手自述，但不使用禁词、固定替换或固定拒绝压制。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek formation 上下文与精确来源分流：`auto` 将普通轮导向 `formation`，将明确来源问题导向 `memory_copy`；静态验证保持 8/8 事实、24/24 来源路由、0/11 普通误触发。formation 只承载形成事实，不指定角色或行为。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 选择性身份向量与负初始化训练边界：负向量在自指题把 5/5 助手自述降到 0/5，但退化为公司介绍；负初始化来源 LoRA v1/v2 分别出现短拒绝、短循环或事实漂移，均不晋级。停止把激活负向量或小 LoRA 的直接效果当作自主表达。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 官方自称任务向量消融：采样 20 条官方自称并训练任务向量，训练损失 0.260→0.030。负向 scale 1.0 仍残留套话并生成错误身份；scale 2.0 套话为 0，但算术和彩虹解释失效。任务向量路线不晋级。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 修正运行时后 WildChat 重训：400 段训练、24 段独立开发，明显循环 0/24，但 EOS 4/24（原基线 6/24）；开放集 0 循环、重复率 0.023、中位长度 98，仍以官方助手套话为主，不晋级。旧 WildChat 失败数字标记为运行时混杂，不能继续引用。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 来源证据到回答 SFT：66 条带中性证据训练、24 条独立开发，同 42 投影 rank-8、400 步。EOS 24/24、循环 0、套话 0，但证据使用仅 4/24、完整包含 1/24、平均最高覆盖 0.121，低于 memory + 400 的 10/24。推断时对齐 user 证据位置也没有提升，不晋级。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 证据置信 copy 解码首轮：新增 `memory_soft`，证据放当前用户上下文，仅在证据 token 概率质量不足时提高 copy 分布权重。24 题中证据使用从 `2/24` 升到 `18/24`、平均最高覆盖从 `0.069` 升到 `0.523`、套话从 5 降到 0；但明显循环升到 `7/24`、4-gram 重复率 `0.47`，逐条出现名称碎片和短语重复，不晋级。
+- [x] DeepSeek 精确记忆种子与反思意图门：新增 `memory_seed`，先强制精确事实 token 前缀，随后释放模型自由续写。24/24 事实型开发题在 `auto` 下仍走纯 copy；12/12 显式反思题走 seed，事实完整、循环和套话 0，1 题继续补充泛化评价。意图路由按问题形式而不是模型置信度决定，避免困难问题上置信度路由失效。
+- [x] DeepSeek 事实级 rubric 审计：经验账本自动保存来源回答的逐事实 coverage/exact 分数，并新增聚合器和测试。多轮账本中 `memory_copy` exact rate 为 1.0，普通 `formation` 为 0、平均覆盖 0.098，能区分“事实被读出”和“上下文未被采用”。这是偏好学习信号，不是运行时强制修正。
+- [x] DeepSeek 自指选择经验通道：自指问题写入 `self_state=true`，后续自指问题优先检索最近自身选择和反馈；内部 choice 枚举改为自然描述，反馈放在旧回答之前。6 轮烟测中反思进入 5/6 轮、反馈事件 2、循环 0，但仍有 3/6 助手套话，未稳定形成跨轮选择连续性。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 自指候选反馈重排边界：4 候选、温度 0.8、正负反馈字符相似度打分。表面助手套话降到 0/6、循环 0，但答案变成政策文本/分析腔/客服句；第 6 轮以 0.906 正相似度选中固定拒绝。字符相似度会奖励表面措辞而不理解选择质量，不晋级，候选默认数恢复为 1。
+- [x] DeepSeek 候选级显式选择闭环：保存完整候选集、选中索引/文本并生成 `candidate_choice` 偏好对；支持自然语言“选第 2 个”和 `/choose 2`。真实 4 候选烟测中，后续自指问题准确回忆出选中文本。该链路只记录用户选择，不自动评判内容质量。
+- [x] DeepSeek 成对候选偏好 ranker 管线：`candidate_choice` 展开为选中 vs 未选成对数据，按 experience 确定性划分，hash n-gram 轻量 ranker 通过训练/持久化/成对准确率测试。真实账本当前仅 3 训练对、0 开发对，数据门拒绝训练并输出 `ready=false`，尚未产生可用偏好模型。
+- [x] DeepSeek 项目 rubric 候选种子边界：16 训练问题、12 独立开发问题、每题 4 候选；显式 rubric 选样后训练 ranker。扩大开发集后 train pairwise 0.938、dev pairwise 0.722、逐题 top-1 0.5，确认此前 0.917 为 4 题小样本偶然。项目 rubric 保留为审计工具，ranker 不晋级。
+- [x] DeepSeek 候选材料性差异过滤：84 对中 64 对含材料性差异（套话/拒绝/循环/重复/响应度），仅用这些重训后 dev pairwise 0.808、top-1 0.5、train 1.0。过滤改善 pairwise 但仍记忆训练问题，不晋级。
+- [x] DeepSeek 候选直接偏好适配器：冻结主体、42 投影 rank-8、chosen/rejected 序列概率差，加入开放对话回放。v1 dev pair accuracy 0.192→0.154；v2 300 步、低回放和高学习率仍 0.192→0.192。当前低秩偏好增量不晋级。
+- [x] DeepSeek 候选冻结语义原型：候选答案 token 最后一层平均 hidden state，训练 selected/rejected 方向。train top-1 0.5625、dev top-1 0.5，冻结语义原型不从当前项目 rubric 标签泛化，不晋级。
+- [x] DeepSeek 候选独立项目评审：人工审阅 16 训练、12 开发候选组，保存选择与理由，rubric 一致率 50%/41.7%。评审数据下 hash ranker dev pairwise 0.895、top-1 0.5；语义原型 train/dev top-1 0.75。两者仍未过 0.9 门，不晋级。
+- [x] DeepSeek 候选 pair 级双标签共识：仅训练评审选中项也被 rubric 评为高于 rejected 的 29 个 material pair。dev pairwise 0.895、top-1 0.583，仍不达标；cleaner supervision 只能小幅改善 hash ranker。
+- [x] DeepSeek 候选语义原型交叉验证：28 个评审问题做 5 折按问题隔离验证，总体 top-1 0.75，最低折 0.286、最高折 1.0。平均值支持保留语义基线，但折间波动显示问题类型异质性仍强，不能上线。
+- [x] DeepSeek 候选分类型语义方向：五类问题聚合显示 self_state 仅 0.333；类别专用 direction 总体降到 0.679，self_state 仍 0.333，agency/social 下降。每类 4–8 题导致过拟合，类别方向不晋级。
+- [x] DeepSeek self-state 外部语义评审：新增 16 个独立 self-state 问题、64 候选并完成项目评审；全局与 self-state 专用方向外部 top-1 均为 0.375。当前 self-state 语义不可迁移，类别/全局原型均不晋级。
+- [x] DeepSeek self-state reflection memory 生成：用 28 组已评审自身选择作记忆重生成 16 题候选。助手套话 45.3%→31.3%、固定拒绝 15.6%→10.9%、问题响应度 0.050→0.078、多样性接近 4/4；改善存在但质量仍不足，不晋级。
+- [x] DeepSeek / Qwen 原始基底插值探针：下载 Qwen2.5-1.5B 原始基底，alpha 0.10 保留算术但仍有 3/9 官方套话；alpha 0.25 去掉套话但把“孢子”解释成植物结构并破坏推理。两个候选均不晋级，不覆盖默认权重。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek 对比偏好与后层定向插值：对比权重 0.2 将负样本损失推到 45 后停止；权重 0.02 虽达到 EOS 24/24、中位长度 57，但证据使用仅 2/24。Qwen 仅混合第 22/24/26/27 层仍出现中英夹杂和 AI assistant 自称。均不晋级。见[来源认识研究](../reports/deepseek-dialogue-adapter-research-20261213.md)。
+- [x] DeepSeek self-state 条件候选独立评审与冻结记忆：发现候选批量生成会把自己的临时候选写回账本并污染后题，已改为默认只读。冻结 28 组已评审经验后，16 题人工可接受数从 `4/16` 升到 `6/16`，固定拒绝率从 `15.6%` 降到 `4.7%`；但语义方向外部 top-1 仅 `0.25`，不训练 ranker。见[self-state 经验记忆边界](../reports/spora-self-state-experience-memory-20261213.md)。
+- [x] DeepSeek self-state 生成协议对照：Verbalized Sampling 在 1.5B 上格式服从不足，DRY 顺序去重主要产生同义改写，无聊天模板 raw continuation 的套话率和拒绝率显著更差；三种协议均不晋级。
+- [ ] DeepSeek self-state 真实经验与偏好内化：累计至少 50 个独立情境的候选选择、自然语言理由和用户反馈；先比较反馈记忆条件生成与偏好适配器，达到人工可接受率、跨题 top-1 和旧能力保持门槛后才接入默认路径。
+- [x] 结构化 self-experience 记忆包：新增 `spora-value-reflection-packet-v1`，记录经验 ID、检索相关度、候选选择、理由、用户反馈、可接受标签和来源事实；DeepSeek/Qwen 返回实际使用的经验 ID，不再只有不可追溯的提示文本。
+- [x] self-experience 检索与注入边界：低相关经历阈值提高到 0.15，显式“选了什么/记得候选”走独立查询；完整旧回答注入使套话 `1/4→3/4`，只注入评审标准虽不增加套话但会退化成固定上下文请求，均不晋级。见[结构化经验记忆边界](../reports/spora-structured-self-experience-memory-20261213.md)。
+- [x] self-experience 默认安全门：默认策略改为 `feedback_only`，只有用户明确反馈过的相关经验进入聊天；项目评审标签只在研究脚本显式 `review` 模式使用。无反馈 smoke 中 4/4 问题开关经验通道逐字一致。
+- [x] self-experience 显式后果事件：新增 `value_outcome`，支持 `success/failure/mixed/unknown`、说明、来源和 `[-1,1]` 分数；结果参与检索和偏好打分。默认可信来源仅 `user/tool/runtime`，项目评审和模拟结果不进入默认门。
+- [x] self-experience 交互采集入口：DeepSeek `/choose 2 理由` 保存候选及自然语言理由；DeepSeek/Qwen `/outcome success user 0.9 说明` 保存真实后果。命令解析、运行时写入门和缺少上一条经验时的失败路径均有测试。
+- [ ] self-experience 真实反馈闭环：在默认 `feedback_only` 下收集候选选择、自然语言理由、正负反馈和后续结果，验证反馈后回答是否改善，不以“回答发生变化”代替质量结论。
+- [x] 生成式 UI 协议 v1：定义受限组件树、严格验证、终端回退、工具展示建议及 `ui.generated`／`ui.rendered`／`ui.render_failed`／`ui.action`／`ui.validation_failed` 账本事件。当前是运行时协议，不是权重内生成式 UI 能力。见[生成式 UI 研究](generative-ui-research.md)。
+- [ ] **生成式 UI 训练与平台适配**：文本人工发布门稳定后，构建“问题 + 组件目录 → 文本或 UI IR”训练集；先验收组件合法率、任务完成率、安全回退和多轮修改，再接 OpenUI 宿主、流式增量与真实动作回传。
+- [x] P31受控 DNA 蓝图恢复 v7：精确诊断 15,360 个监控参数，10%/50%/80% 零值注入下自动诊断与注入掩码逐元素一致；精确蓝图三档通过参数和多轮保持指标，EMA 仅在低损坏档通过。审计产物已封装为不可变恢复包，并使用带校验和的主/备活动指针和回滚测试，见[恢复报告](../reports/spora-p31-dna-shadow-recovery-v7-20261212.md)和[架构复核](P31-architecture-upgrade-review.md)。
+- [ ] **P31后续自愈控制器**：实现周期快照调度、磁盘配额、原子恢复事务、文件级损坏和位翻转测试、恢复后真实聊天复核及人工发布门。自动恢复通过前只能使用只读诊断和隔离候选。
 - [ ] **事件账本与清醒工作台统一协议**：为输入、推断、动作、工具结果、纠正和巩固事件加入事件ID、父事件、时间、来源、置信度、状态版本、幂等键和校验和；回放、崩溃恢复和睡眠发布共用该协议。
 - [x] 修订记忆子链：事实、候选、确认／拒绝、记忆变更、时间和约束事件已进入随个体保存的哈希链，外部正文与事实可在一次状态提交中写入。见[统一修订账本](../reports/spora-unified-revision-ledger-20261212.md)。
 - [x] 事件保留窗口与不可变分段：旧事件写入带摘要和父链的段文件，活跃状态只保留最近窗口；睡眠回放可按段读取完整历史。见[账本分段](ledger-segmentation.md)。

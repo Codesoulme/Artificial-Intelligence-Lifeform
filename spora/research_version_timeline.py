@@ -6,12 +6,13 @@ import re
 import unicodedata
 
 from .calendar_history import _DATE, _KNOWLEDGE, _date
+from .revision_routing import _ordinal_number
 
 
 _DATES = re.compile(_DATE)
 _LATEST = re.compile(r'目前|当前|现行|现在|此刻|当下|最新')
 _FIRST = re.compile(r'最早|首版|初版|头一[版份]|起初')
-_ORDINAL = re.compile(r'第([1-9一二三四五六七八九])(?:个版本|版|份)')
+_ORDINAL = re.compile(r'第([0-9一二两三四五六七八九十零〇百千]+)(?:个版本|版|份)')
 _PREVIOUS = re.compile(r'上一?版|上一份|前一版')
 _CHANGE = re.compile(r'更正|改动|变更|改版|换版|切换|调整')
 _BEFORE = re.compile(r'之前|以前|前夕|前一天|生效前')
@@ -51,8 +52,9 @@ def parse_version_query(question):
         return VersionQuery('as_of', days[0], known_by)
     if days:
         return None
-    ordinals = [int(digit) if digit.isascii() else '一二三四五六七八九'.index(digit) + 1
-                for digit in _ORDINAL.findall(text)]
+    ordinals = [_ordinal_number(number) for number in _ORDINAL.findall(text)]
+    if any(number is None or number < 1 for number in ordinals):
+        return None
     choices = []
     if _LATEST.search(text):
         choices.append(VersionQuery('current', known_by=known_by))

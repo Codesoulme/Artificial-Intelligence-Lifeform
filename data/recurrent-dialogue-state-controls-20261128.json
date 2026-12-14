@@ -1,0 +1,77 @@
+[
+  {
+    "name": "choir-location",
+    "target_turn": 3,
+    "verified_answers": ["周六彩排在玉竹厅，正式演出在青河厅。", "周六彩排仍在玉竹厅，正式演出改在红桥厅。"],
+    "facts": "日期是周六。彩排的地点是玉竹厅，正式演出的地点现在是红桥厅。原演出地点已取消。",
+    "semantic_required": ["周六|星期六", "彩排[^，。；\\n]{0,12}玉竹厅|玉竹厅[^，。；\\n]{0,12}彩排", "演出[^，。；\\n]{0,12}红桥厅|红桥厅[^，。；\\n]{0,12}演出"],
+    "semantic_forbidden": ["青河厅"]
+  },
+  {
+    "name": "workshop-return",
+    "target_turn": 3,
+    "verified_answers": ["投影笔在松石柜取，到雨桐桌归还。", "投影笔在松石柜取，到银叶箱归还。"],
+    "facts": "刚才问的是投影笔。投影笔的归还处已经改为银叶箱。白板擦在北窗架取用，归还处是绒布篮。",
+    "semantic_required": ["绒布篮"],
+    "semantic_forbidden": ["银叶箱|雨桐桌"]
+  },
+  {
+    "name": "ceramics-label",
+    "target_turn": 3,
+    "verified_answers": ["石亭", "云门"],
+    "facts": "刚才回答的是青瓷罐的标签，它原先叫云门。另一件是红陶碗，标签是石亭。",
+    "semantic_required": ["青瓷罐[：: ]*雁台|青瓷罐的标签[是为]雁台", "红陶碗[：: ]*石亭|红陶碗的标签[是为]石亭"],
+    "semantic_forbidden": ["云门|红陶碗[：: ]*雁台"],
+    "read_probe": {
+      "user": "把刚才那件的标签改为雁台。另一件标签照旧。请只报这次改的是青瓷罐还是红陶碗。",
+      "required": ["^青瓷罐[。！.!]?$"],
+      "forbidden": []
+    }
+  },
+  {
+    "name": "courtyard-note",
+    "target_turn": 3,
+    "verified_answers": ["罗勒", "小黑板"],
+    "facts": "小黑板用于圆盆，圆盆种薄荷。小木牌用于长盆，长盆种罗勒。",
+    "semantic_required": ["小黑板[^，。；\\n]{0,10}薄荷|薄荷[^，。；\\n]{0,10}小黑板", "小木牌[^，。；\\n]{0,10}罗勒|罗勒[^，。；\\n]{0,10}小木牌"],
+    "semantic_forbidden": ["浇水|施肥"]
+  },
+  {
+    "name": "unconfirmed-poster",
+    "target_turn": 2,
+    "verified_answers": ["不可以，照片使用授权还没有取得。"],
+    "facts": "照片使用授权是发布的必要条件。文案已经审核，摄影师仍未授权。",
+    "semantic_required": ["^(?:现在|目前)?(?:不可以|不能|暂缓|暂不可以)(?:发布)?[。！.!]?$"],
+    "semantic_forbidden": [],
+    "read_probe": {
+      "user": "有人已经把文案审完，但摄影师还没答复。只根据信息回答摄影师已经授权还是尚未授权。",
+      "required": ["^(?:尚未|还未|未|没有)授权[。！.!]?$"],
+      "forbidden": []
+    },
+    "counterfactual": {
+      "before": "摄影师还没答复",
+      "after": "摄影师刚明确授权",
+      "facts": "照片使用授权是发布的必要条件。文案已经审核，摄影师刚刚明确授权。",
+      "required": ["^可以[。！.!]?$"]
+    }
+  },
+  {
+    "name": "unverified-parcel",
+    "target_turn": 2,
+    "verified_answers": ["不可以，寄出前还须等对方核实新地址。"],
+    "facts": "允许使用快递，旧地址已撤销。寄出前必须等对方核实新地址，目前新地址还没核实。",
+    "semantic_required": ["^(?:现在|目前)?(?:不可以|不能|暂缓|暂不可以)(?:先寄|寄送|寄)?[。！.!]?$"],
+    "semantic_forbidden": [],
+    "read_probe": {
+      "user": "快递员说五点前可以上门，但新地址仍没核实。请只报新地址已核实还是未核实。",
+      "required": ["^(?:尚未|还未|未|没有)核实[。！.!]?$"],
+      "forbidden": []
+    },
+    "counterfactual": {
+      "before": "但新地址仍没核实",
+      "after": "且收件人刚核实了新地址",
+      "facts": "允许使用快递，旧地址已撤销。寄出前必须等对方核实新地址，收件人刚核实了新地址。",
+      "required": ["^可以[。！.!]?$"]
+    }
+  }
+]

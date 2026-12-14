@@ -4,12 +4,17 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
 
 import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from spora.integrated_checkpoint import _digest, save_integrated
 from spora.integrated_open_base import NativeSPORAMemoryReader
 from spora.memory_reply import MemoryReplyAdapter
+from spora.memory_output import MemoryOutputAdapter
 from spora.state_codec import restore
 
 
@@ -79,13 +84,21 @@ def migrate(source, output, base_dir):
         if key.startswith('reader/')
     }, strict=True)
     output_config = metadata['output_adapter']
-    if output_config.get('format') != MemoryReplyAdapter.format:
+    if output_config.get('format') == MemoryReplyAdapter.format:
+        output_adapter = MemoryReplyAdapter(**{
+            key: value
+            for key, value in output_config.items()
+            if key != 'format'
+        })
+    elif set(output_config) == {
+        'value_count',
+        'vocab_size',
+        'rank',
+        'max_scale',
+    }:
+        output_adapter = MemoryOutputAdapter(**output_config)
+    else:
         raise ValueError('Unsupported memory output adapter')
-    output_adapter = MemoryReplyAdapter(**{
-        key: value
-        for key, value in output_config.items()
-        if key != 'format'
-    })
     output_adapter.load_state_dict({
         key[len('output/'):]: value
         for key, value in tensors.items()
@@ -112,6 +125,7 @@ def migrate(source, output, base_dir):
         'output_sha256': digest(output),
         'memory_layers': list(reader_config['layers']),
         'memory_width': reader_config['memory_width'],
+        'output_adapter_type': type(output_adapter).__name__,
         'dropped': {
             'residuals': metadata.get('residuals', []),
             'position_table_max_position': metadata.get('position_table_max_position'),

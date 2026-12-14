@@ -14,7 +14,11 @@ from torch import nn
 
 from .model import DeltaMemorySite, ModelConfig
 from .memory_output import MemoryOutputAdapter, MemoryOutputLogitsProcessor
-from .memory_reply import MemoryReplyAdapter, MemoryReplyLogitsProcessor
+from .memory_reply import (
+    MemoryReplyAdapter,
+    MemoryReplyConstraintLogitsProcessor,
+    MemoryReplyLogitsProcessor,
+)
 from .open_base_memory import OpenBaseMemory
 from .sleep_memory import history_site
 
@@ -97,7 +101,12 @@ class NativeSPORAMemoryReader(ScaledOpenBaseMemory):
                     or matrix.shape[1:] != (self.memory_width, self.memory_width)
                     or matrix.shape[0] not in (1, hidden.shape[0]) or not matrix.is_floating_point()):
                 raise ValueError('Memory matrices must have shape [1 or batch, memory_width, memory_width]')
-            fixed_matrices.append(matrix.detach().to(device=x.device, dtype=x.dtype).expand(hidden.shape[0], -1, -1))
+            converted = matrix.to(device=x.device, dtype=x.dtype)
+            # Persistent snapshots stay read-only.  A research page router may
+            # supply a differentiable weighted mixture of those snapshots.
+            if not matrix.requires_grad:
+                converted = converted.detach()
+            fixed_matrices.append(converted.expand(hidden.shape[0], -1, -1))
         token_hidden = x.reshape(batch_size * sequence_length, 1, self.hidden_width)
         token_query = query.reshape(batch_size * sequence_length, self.memory_width)
 
@@ -150,7 +159,7 @@ class SPORAGatedFeedForward(nn.Module):
 
 
 class _MemoryDecoderLayer(nn.Module):
-    def __init__(self, layer, reader, site, context):
+    def __init__(self, layer, reader, site, context, page_router=None, cross_layer_bridge=None):
         super().__init__()
         self.layer = layer
         self.attention_type = layer.attention_type
@@ -158,15 +167,42 @@ class _MemoryDecoderLayer(nn.Module):
         self.feedforward_fraction = 0.
         object.__setattr__(self, '_reader', reader)
         object.__setattr__(self, '_memory_context', context)
+        object.__setattr__(self, '_page_router', page_router)
+        object.__setattr__(self, '_cross_layer_bridge', cross_layer_bridge)
 
     def forward(self, *args, **kwargs):
         output = self.layer(*args, **kwargs)
-        if self.feedforward_fraction == 1. or self._memory_context.get() is None:
+        active = self._memory_context.get()
+        if self.feedforward_fraction == 1. or active is None:
             return output
+        if self.site == 1 and self._cross_layer_bridge is not None:
+            output = self._add_cross_layer_state(output, active)
         read = self.read_memory(output)
+        if self.site == 0 and self._cross_layer_bridge is not None:
+            # Carry only the memory-induced delta.  The later layer already
+            # has its own original-language hidden state; copying the full
+            # activation makes the bridge relearn unrelated language signal.
+            active[4]['cross_layer_state'] = read - output
         if self.feedforward_fraction == 0.:
             return read
         return output + (1. - self.feedforward_fraction) * (read - output)
+
+    def _add_cross_layer_state(self, output, active):
+        state = active[4].get('cross_layer_state')
+        if state is None:
+            return output
+        bridge = self._cross_layer_bridge
+        if not callable(bridge):
+            raise ValueError('Cross-layer bridge must be callable')
+        read_mask = active[2]
+        if read_mask is None:
+            return output + bridge(state)
+        mask = read_mask.to(device=output.device).expand(output.shape[0])
+        selected = mask.nonzero(as_tuple=True)[0]
+        if not selected.numel():
+            return output
+        delta = bridge(state.index_select(0, selected))
+        return output.index_copy(0, selected, output.index_select(0, selected) + delta)
 
     def read_feedforward_memory(self, hidden):
         if self.feedforward_fraction == 0. or self._memory_context.get() is None:
@@ -180,9 +216,9 @@ class _MemoryDecoderLayer(nn.Module):
         active = self._memory_context.get()
         if active is None:
             return output
-        matrices, addresses, read_mask, memory_slots = active
+        matrices, addresses, read_mask, memory_slots, route_cache = active
         address = None if addresses is None else addresses[self.site]
-        if read_mask is None and memory_slots is None:
+        if read_mask is None and memory_slots is None and self._page_router is None:
             return self._reader(output, matrices[self.site], self.site, address)
         if not isinstance(output, torch.Tensor) or output.ndim != 3:
             raise ValueError('Layer output must have shape [batch, sequence, hidden_width]')
@@ -194,6 +230,7 @@ class _MemoryDecoderLayer(nn.Module):
         selected = mask.nonzero(as_tuple=True)[0]
         if not selected.numel():
             return output
+        selected_output = output.index_select(0, selected)
 
         def selected_rows(tensor, name):
             if not isinstance(tensor, torch.Tensor) or tensor.ndim < 1 or tensor.shape[0] not in (1, batch):
@@ -203,6 +240,26 @@ class _MemoryDecoderLayer(nn.Module):
         site_matrices = matrices[self.site]
         if memory_slots is None:
             selected_matrices = tuple(selected_rows(matrix, 'Memory matrix') for matrix in site_matrices)
+            router = self._page_router
+            if router is not None and len(selected_matrices) > 1:
+                if not callable(router):
+                    raise ValueError('Memory page router must be callable')
+                if route_cache.get('weights') is None:
+                    route_hidden = (selected_output if getattr(router, 'expects_sequence', False)
+                                    else selected_output[:, -1, :]).to(dtype=selected_matrices[0].dtype)
+                    weights = router(route_hidden, len(selected_matrices))
+                    route_cache['weights'] = weights
+                else:
+                    weights = route_cache['weights']
+                if (not isinstance(weights, torch.Tensor) or weights.shape !=
+                        (selected_output.shape[0], len(selected_matrices))
+                        or not weights.is_floating_point()
+                        or not bool(torch.isfinite(weights).all())):
+                    raise ValueError('Memory page router returned invalid weights')
+                selected_matrix = torch.stack(selected_matrices, dim=1)
+                selected_matrix = (selected_matrix * weights.to(
+                    device=selected_matrix.device, dtype=selected_matrix.dtype)[:, :, None, None]).sum(1)
+                selected_matrices = (selected_matrix,)
         else:
             slots = memory_slots.to(device=output.device).expand(batch).index_select(0, selected)
             if bool(((slots < 0) | (slots >= len(site_matrices))).any()):
@@ -219,7 +276,6 @@ class _MemoryDecoderLayer(nn.Module):
             selected_matrix = stacked_matrices[row_indices, row_slots]
             selected_matrices = (selected_matrix,)
         selected_address = None if address is None else selected_rows(address, 'Memory address')
-        selected_output = output.index_select(0, selected)
         injected = self._reader(selected_output, selected_matrices, self.site, selected_address)
         return output.index_copy(0, selected, injected)
 
@@ -240,7 +296,8 @@ class IntegratedOpenBase(nn.Module):
     is a caller-supplied temporal address, not inferred from natural language.
     """
 
-    def __init__(self, base, reader, layer_indices, output_adapter=None):
+    def __init__(self, base, reader, layer_indices, output_adapter=None, page_router=None,
+                 cross_layer_bridge=None):
         super().__init__()
         if not isinstance(base, nn.Module) or not isinstance(reader, OpenBaseMemory):
             raise ValueError('Expected a base module and an OpenBaseMemory reader')
@@ -259,13 +316,20 @@ class IntegratedOpenBase(nn.Module):
         if output_adapter is not None and not isinstance(output_adapter, (MemoryOutputAdapter, MemoryReplyAdapter)):
             raise ValueError('Expected a memory output adapter')
         self.output_adapter = output_adapter
+        if page_router is not None and not callable(page_router):
+            raise ValueError('Expected a callable memory page router')
+        self.page_router = page_router
+        if cross_layer_bridge is not None and not callable(cross_layer_bridge):
+            raise ValueError('Expected a callable cross-layer state bridge')
+        self.cross_layer_bridge = cross_layer_bridge
         self.layer_indices = tuple(layer_indices)
         self.compatible_block_indices = ()
         self.position_table_max_position = None
         self._anchor_layout = None
         self._memory_context = ContextVar('spora_integrated_memory', default=None)
         for site, index in enumerate(self.layer_indices):
-            layers[index] = _MemoryDecoderLayer(layers[index], reader, site, self._memory_context)
+            layers[index] = _MemoryDecoderLayer(
+                layers[index], reader, site, self._memory_context, page_router, cross_layer_bridge)
 
     @property
     def anchored_attention_layout(self):
@@ -284,6 +348,28 @@ class IntegratedOpenBase(nn.Module):
             install_anchor_mask(self, spec['layers'], spec['window'], spec['prefix'],
                                 snapshot=spec.get('snapshot', 0), full_prefill=spec.get('full_prefill', False))
             self._anchor_layout = spec
+
+    def attach_page_router(self, page_router):
+        """Attach an opt-in page router without changing ordinary forwards."""
+        if page_router is not None and not callable(page_router):
+            raise ValueError('Expected a callable memory page router')
+        self.page_router = page_router
+        for index in self.layer_indices:
+            layer = self.base.model.layers[index]
+            if not isinstance(layer, _MemoryDecoderLayer):
+                raise ValueError('Memory layer wrapper is missing')
+            object.__setattr__(layer, '_page_router', page_router)
+
+    def attach_cross_layer_bridge(self, cross_layer_bridge):
+        """Attach an opt-in state bridge without changing ordinary forwards."""
+        if cross_layer_bridge is not None and not callable(cross_layer_bridge):
+            raise ValueError('Expected a callable cross-layer state bridge')
+        self.cross_layer_bridge = cross_layer_bridge
+        for index in self.layer_indices:
+            layer = self.base.model.layers[index]
+            if not isinstance(layer, _MemoryDecoderLayer):
+                raise ValueError('Memory layer wrapper is missing')
+            object.__setattr__(layer, '_cross_layer_bridge', cross_layer_bridge)
 
     def migrate_pretrained_blocks(self, indices=None):
         """Convert selected Qwen2 blocks while retaining their native functions.
@@ -410,7 +496,8 @@ class IntegratedOpenBase(nn.Module):
         banks, fixed_slots = self._selected_memory_banks(memory_slots, fixed_mask, bank_count)
         matrices = tuple(tuple(snapshot(state.current[site] if slot == 0 else history_site(state.pages[slot - 1], site)[0])
                                for slot in banks) for site in range(2))
-        token = self._memory_context.set((matrices, fixed_addresses, fixed_mask, fixed_slots))
+        route_cache = {'weights': None}
+        token = self._memory_context.set((matrices, fixed_addresses, fixed_mask, fixed_slots, route_cache))
         try:
             yield
         finally:
@@ -428,7 +515,7 @@ class IntegratedOpenBase(nn.Module):
 
     def generate(self, *args, memory_state=None, memory_addresses=None, memory_read_mask=None, memory_slots=None,
                  current_only=False, preserve_memory_grad=False, memory_output_logits=None,
-                 memory_output_gain=1.0, **kwargs):
+                 memory_output_gain=1.0, memory_output_tokens=None, **kwargs):
         if memory_state is not None and len(args) > 1:
             raise ValueError('Memory calls accept at most one positional base argument')
         if memory_state is not None and kwargs.get('past_key_values') is not None:
@@ -444,9 +531,24 @@ class IntegratedOpenBase(nn.Module):
         if memory_output_logits is not None:
             if self.output_adapter is None:
                 raise ValueError('Memory output adapter is not attached')
-            processor_type = (MemoryReplyLogitsProcessor if isinstance(self.output_adapter, MemoryReplyAdapter)
-                              else MemoryOutputLogitsProcessor)
-            processor = processor_type(self.output_adapter, memory_output_logits, memory_output_gain)
+            if memory_output_tokens is not None:
+                if not isinstance(self.output_adapter, MemoryReplyAdapter):
+                    raise ValueError('Constrained memory replies require a reply adapter')
+                processor = MemoryReplyConstraintLogitsProcessor(
+                    memory_output_tokens,
+                    kwargs.get('eos_token_id'),
+                )
+            else:
+                processor_type = (
+                    MemoryReplyLogitsProcessor
+                    if isinstance(self.output_adapter, MemoryReplyAdapter)
+                    else MemoryOutputLogitsProcessor
+                )
+                processor = processor_type(
+                    self.output_adapter,
+                    memory_output_logits,
+                    memory_output_gain,
+                )
             existing = kwargs.get('logits_processor')
             kwargs['logits_processor'] = ([processor] if existing is None else [processor] + list(existing))
         with self._snapshot(memory_state, memory_addresses, current_only, memory_read_mask, memory_slots,

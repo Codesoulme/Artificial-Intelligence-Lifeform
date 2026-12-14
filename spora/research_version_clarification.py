@@ -44,6 +44,17 @@ _CANCEL = re.compile(r'算了|还是算了|先不查了?|暂时不查|先不看�
 _EXPLICIT_READ = re.compile(r'(?:请)?(?:查|查看|查阅|核对|读取)(?:当前版|现行版|首版|初版|第一版|上一版|前一版)(?:吧|即可)?')
 
 
+def classify_version_reply(reply):
+    """Parse a self-contained choice response without reusing arbitrary text as a selection."""
+    text = unicodedata.normalize('NFKC', reply).strip().rstrip('.!?。').strip()
+    if _CANCEL.fullmatch(text):
+        return Intent.DEFER, None
+    for index, pattern in enumerate(_REPLIES):
+        if pattern.fullmatch(text):
+            return Intent.READ, _VERSIONS[index]
+    return Intent.OTHER, None
+
+
 @dataclass(frozen=True)
 class PendingVersion:
     subject: int
@@ -98,14 +109,14 @@ def resolve_version_turn(pending, reply, timelines, today):
     """Consume the pending turn, accepting only an offered, unambiguous reply."""
     if pending is None:
         return VersionDecision(Intent.OTHER)
-    text = unicodedata.normalize('NFKC', reply).strip().rstrip('.!?。').strip()
-    if _CANCEL.fullmatch(text):
+    action, selected = classify_version_reply(reply)
+    if action == Intent.DEFER:
         return VersionDecision(Intent.DEFER)
     revisions = timelines.get(pending.subject)
     if revisions is None or tuple(revisions) != pending.revisions or today != pending.today:
         return VersionDecision(Intent.OTHER)
     for index in pending.offered:
-        if _REPLIES[index].fullmatch(text):
-            slot = select_version(revisions, _VERSIONS[index], today)
+        if _VERSIONS[index] == selected:
+            slot = select_version(revisions, selected, today)
             return VersionDecision(Intent.READ, (pending.subject, slot))
     return VersionDecision(Intent.OTHER)

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "bounded_unlikelihood_multiturn_pilot",
+  "approved_for_pilot": true,
+  "max_schedule_steps": 100,
+  "max_target_shares": {
+    "pretrain": 0.99,
+    "teacher": 0.01
+  },
+  "reviewed_checkpoint_sha256": "d8f86614899e6d629e1f06977ea98b6cf8348c016f06e2006541e35dcc2a5ac9",
+  "training_source_sha256": {
+    "pretrain": "781088fbcc6c81650d1e01b0e49a7e2a7393034e88399e585f6487073f10acdf",
+    "teacher": "e771c6e8abbf4b370c9eb8a9b5ee62af702abf82ec06e5ad2823d0d657dc8daa"
+  },
+  "basis": {
+    "dialogue_review": "reports/P35-authored-dialogue-v4-review.json",
+    "dialogue_review_sha256": "18f58ad28947c0dc431ef60d6f0483ae3badf5906d50f1db5f5adaa0a879161c",
+    "dialogue_manifest": "runs/p35-authored-dialogue-v4/manifest.json",
+    "dialogue_manifest_sha256": "00e023c9c08e674b289fb3419551e790ebc784f7a093b33fca3745c24f96956b",
+    "dialogue_artifact": "runs/p35-authored-dialogue-v4/teacher-tokens.jsonl",
+    "parent_pilot": "runs/p36-authored-multiturn-95-5/checkpoint.pt",
+    "parent_pilot_sha256": "d8f86614899e6d629e1f06977ea98b6cf8348c016f06e2006541e35dcc2a5ac9"
+  },
+  "scope": "A 100-update continuation that retains the P36 multi-turn behavior with 1 percent reviewed authored dialogue and a low-weight repeated four-gram unlikelihood auxiliary objective. This is a bounded generation-loop diagnostic, not release approval.",
+  "limitations": [
+    "The authored curriculum is only 24 dialogues and may be overfit.",
+    "The unlikelihood term is a surface repetition heuristic and cannot judge semantic quality.",
+    "The fixed development conversations are not a final acceptance set.",
+    "This pilot cannot establish normal free chat, internal parameter memory, consciousness, or identity safety."
+  ]
+}

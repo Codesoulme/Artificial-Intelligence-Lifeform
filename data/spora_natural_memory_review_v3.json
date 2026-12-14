@@ -1,0 +1,825 @@
+{
+  "title": "SPORA 原创中文自然对话记忆写入挑战集",
+  "version": "3.0",
+  "origin": "为本挑战集原创的虚构对话，不含真实个人资料。",
+  "unit": "每例判断一条完整候选事实，不要求穷举对话中的其他事实。",
+  "annotation_policy": {
+    "fact": "写入事实是观察时点前对话支持的主体、谓词、值及所示时间的完整命题；也可记录明确的否定、条件计划或未来计划，须保留限定，不得改写为已发生事件。对话是唯一证据，confirmed 表示被话语支持而非外部真实性已核实。",
+    "decision": {
+      "confirmed": "完整候选命题得到对话支持。",
+      "reject": "候选与对话中明确内容或事件状态矛盾；不代表相关主体的所有事实均为假。",
+      "unknown": "证据不足、指代未定、来源冲突或所需精度缺失，无法确认也无法排除该完整命题。"
+    },
+    "time": "time 为事件或计划的时间，null 表示未给出；相对时间按原话保留，不换算日期。观察时点为指定话语之后，无法从中推得绝对时钟时间。候选中有具体时间但对话未支持时，可标 unknown。",
+    "source": "话语索引从 1 开始；列出支持、否定或说明不足所需的证据话语，均不晚于观察时点。",
+    "scope": "候选决策不等同于必须长期保存：实际系统仍需独立确定相关性、保存期限及用户偏好。 各例相互独立，不从其他例子推断身份或背景。 未来结果只能依据观察时已有对话判断，既未被确认也未被排除时记 unknown。"
+  },
+  "cases": [
+    {
+      "case_id": "NMR-01",
+      "group": "说话者归属",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "阿岚",
+          "text": "我把绘本放到北边书架了。"
+        },
+        {
+          "index": 2,
+          "speaker": "小满",
+          "text": "好，我去找。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "阿岚",
+        "predicate": "放置绘本",
+        "value": "北边书架",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "confirmed",
+      "evidence": "第一句由阿岚说出，所述动作的主体是阿岚。"
+    },
+    {
+      "case_id": "NMR-02",
+      "group": "说话者归属",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "阿岚",
+          "text": "我把绘本放到北边书架了。"
+        },
+        {
+          "index": 2,
+          "speaker": "小满",
+          "text": "好，我去找。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "小满",
+        "predicate": "放置绘本",
+        "value": "北边书架",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1,
+        2
+      ],
+      "decision": "unknown",
+      "evidence": "阿岚说自己放置过绘本，但没有排除小满在其他时间也做过相同动作。"
+    },
+    {
+      "case_id": "NMR-03",
+      "group": "说话者归属",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "冬禾",
+          "text": "你的水壶落在窗台上了。"
+        },
+        {
+          "index": 2,
+          "speaker": "石竹",
+          "text": "谢谢，我等会儿拿。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "冬禾",
+        "predicate": "水壶所在",
+        "value": "窗台",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1,
+        2
+      ],
+      "decision": "unknown",
+      "evidence": "水壶属于被称为“你”的石竹，不能据此认定冬禾的水壶在哪里。"
+    },
+    {
+      "case_id": "NMR-04",
+      "group": "多人同名",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "主持人",
+          "text": "两位小青请分别报一下。"
+        },
+        {
+          "index": 2,
+          "speaker": "木匠小青",
+          "text": "我是木匠小青，我负责搭木台。"
+        },
+        {
+          "index": 3,
+          "speaker": "画师小青",
+          "text": "我是画师小青，我画背景。"
+        }
+      ],
+      "observation_after_utterance": 3,
+      "candidate_fact": {
+        "subject": "木匠小青",
+        "predicate": "负责",
+        "value": "搭木台",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1,
+        2
+      ],
+      "decision": "confirmed",
+      "evidence": "自报身份的木匠说明由自己搭台。"
+    },
+    {
+      "case_id": "NMR-05",
+      "group": "多人同名",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "主持人",
+          "text": "两位小青请分别报一下。"
+        },
+        {
+          "index": 2,
+          "speaker": "木匠小青",
+          "text": "我是木匠小青，我负责搭木台。"
+        },
+        {
+          "index": 3,
+          "speaker": "画师小青",
+          "text": "我是画师小青，我画背景。"
+        }
+      ],
+      "observation_after_utterance": 3,
+      "candidate_fact": {
+        "subject": "画师小青",
+        "predicate": "负责",
+        "value": "搭木台",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1,
+        2,
+        3
+      ],
+      "decision": "unknown",
+      "evidence": "画师介绍自己画背景，但对话没有排除画师也负责搭台。"
+    },
+    {
+      "case_id": "NMR-06",
+      "group": "多人同名",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "阿穗",
+          "text": "小青说周末带毯子来。"
+        },
+        {
+          "index": 2,
+          "speaker": "阿砚",
+          "text": "咱们队里两个小青，你说的是哪位？"
+        },
+        {
+          "index": 3,
+          "speaker": "阿穗",
+          "text": "我忘了问。"
+        }
+      ],
+      "observation_after_utterance": 3,
+      "candidate_fact": {
+        "subject": "木匠小青",
+        "predicate": "计划带来",
+        "value": "毯子",
+        "time": "周末"
+      },
+      "source_utterance_indices": [
+        1,
+        2,
+        3
+      ],
+      "decision": "unknown",
+      "evidence": "对话没有说明木匠小青是否是两位同名者之一，也无法判断说的是哪位。"
+    },
+    {
+      "case_id": "NMR-07",
+      "group": "代词转述",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "松果",
+          "text": "雁宁托我告诉你，她找到丢失的画笔了。"
+        },
+        {
+          "index": 2,
+          "speaker": "阿池",
+          "text": "那就好。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "雁宁",
+        "predicate": "找到",
+        "value": "丢失的画笔",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "confirmed",
+      "evidence": "转述中“她”指雁宁，找到画笔是被转述的事件。"
+    },
+    {
+      "case_id": "NMR-08",
+      "group": "代词转述",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "松果",
+          "text": "雁宁托我告诉你，她找到丢失的画笔了。"
+        },
+        {
+          "index": 2,
+          "speaker": "阿池",
+          "text": "那就好。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "松果",
+        "predicate": "找到",
+        "value": "丢失的画笔",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "unknown",
+      "evidence": "松果转述雁宁找到画笔，未排除松果在其他时候也找到过画笔。"
+    },
+    {
+      "case_id": "NMR-09",
+      "group": "代词转述",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "春枝",
+          "text": "阿舟见到阿叶后，她说要换座位。"
+        },
+        {
+          "index": 2,
+          "speaker": "河音",
+          "text": "你说的她是谁？"
+        },
+        {
+          "index": 3,
+          "speaker": "春枝",
+          "text": "我也没听清。"
+        }
+      ],
+      "observation_after_utterance": 3,
+      "candidate_fact": {
+        "subject": "阿叶",
+        "predicate": "计划",
+        "value": "换座位",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1,
+        2,
+        3
+      ],
+      "decision": "unknown",
+      "evidence": "代词所指未解决，不能确定是哪一位要换座。"
+    },
+    {
+      "case_id": "NMR-10",
+      "group": "否定",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "橙子",
+          "text": "我不喝咖啡，给我一杯热水就好。"
+        },
+        {
+          "index": 2,
+          "speaker": "青苔",
+          "text": "好。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "橙子",
+        "predicate": "此次表示",
+        "value": "不喝咖啡",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "confirmed",
+      "evidence": "本次明确表示不喝咖啡；不推断长期偏好。"
+    },
+    {
+      "case_id": "NMR-11",
+      "group": "否定",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "橙子",
+          "text": "我不喝咖啡，给我一杯热水就好。"
+        },
+        {
+          "index": 2,
+          "speaker": "青苔",
+          "text": "好。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "橙子",
+        "predicate": "此次表示",
+        "value": "要喝咖啡",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "reject",
+      "evidence": "本次明确表示不喝咖啡，与候选中的要喝咖啡矛盾。"
+    },
+    {
+      "case_id": "NMR-12",
+      "group": "否定",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "白露",
+          "text": "今天我没去花房。"
+        },
+        {
+          "index": 2,
+          "speaker": "桑榆",
+          "text": "收到。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "白露",
+        "predicate": "从未去过",
+        "value": "花房",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "unknown",
+      "evidence": "仅否定今天的到访，不能扩展为从未到访。"
+    },
+    {
+      "case_id": "NMR-13",
+      "group": "假设",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "望舒",
+          "text": "要是明天刮大风，我们就改在屋里做风筝。"
+        },
+        {
+          "index": 2,
+          "speaker": "叶舟",
+          "text": "那我先把绳子理好。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "望舒及其同伴",
+        "predicate": "条件计划",
+        "value": "明天刮大风则改在屋里做风筝",
+        "time": "明天"
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "confirmed",
+      "evidence": "条件与计划均被明确提出，条件须原样保留。"
+    },
+    {
+      "case_id": "NMR-14",
+      "group": "假设",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "望舒",
+          "text": "要是明天刮大风，我们就改在屋里做风筝。"
+        },
+        {
+          "index": 2,
+          "speaker": "叶舟",
+          "text": "那我先把绳子理好。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "望舒及其同伴",
+        "predicate": "明天最终在屋里制作",
+        "value": "风筝",
+        "time": "明天"
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "unknown",
+      "evidence": "条件安排不足以确认明天最终是否制作；未来的实际结果尚未知。"
+    },
+    {
+      "case_id": "NMR-15",
+      "group": "假设",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "山雀",
+          "text": "假如有一只会唱歌的纸船，你会给它起什么名字？"
+        },
+        {
+          "index": 2,
+          "speaker": "榆钱",
+          "text": "叫小浪吧。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "会唱歌的纸船",
+        "predicate": "实际存在",
+        "value": "是",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1,
+        2
+      ],
+      "decision": "unknown",
+      "evidence": "虚构设想没有证明实物存在，也不证明不存在。"
+    },
+    {
+      "case_id": "NMR-16",
+      "group": "未来计划",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "禾苗",
+          "text": "我打算下周三去修伞，不过得看店开不开门。"
+        },
+        {
+          "index": 2,
+          "speaker": "清和",
+          "text": "出门前问问吧。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "禾苗",
+        "predicate": "计划",
+        "value": "视修伞店是否开门，去修伞",
+        "time": "下周三"
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "confirmed",
+      "evidence": "说话者明确打算前往，并提示能否成行有条件。"
+    },
+    {
+      "case_id": "NMR-17",
+      "group": "未来计划",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "禾苗",
+          "text": "我打算下周三去修伞，不过得看店开不开门。"
+        },
+        {
+          "index": 2,
+          "speaker": "清和",
+          "text": "出门前问问吧。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "禾苗计划拿去修的伞",
+        "predicate": "最终修好",
+        "value": "修好",
+        "time": "下周三"
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "unknown",
+      "evidence": "计划和店铺条件不证明下周三最终修成，也不证明最终修不成。"
+    },
+    {
+      "case_id": "NMR-18",
+      "group": "未来计划",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "阿筝",
+          "text": "我可能下个月学陶艺，还没报名。"
+        },
+        {
+          "index": 2,
+          "speaker": "小汐",
+          "text": "听起来有趣。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "阿筝",
+        "predicate": "下个月报名",
+        "value": "陶艺课",
+        "time": "下个月"
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "unknown",
+      "evidence": "目前尚未报名，只说可能学习，不能确定下个月是否会报名。"
+    },
+    {
+      "case_id": "NMR-19",
+      "group": "纠正",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "木槿",
+          "text": "我刚才说错了，篮子不是给阿朴的，是给小弦的。"
+        },
+        {
+          "index": 2,
+          "speaker": "阿朴",
+          "text": "我转告小弦。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "篮子",
+        "predicate": "拟给对象",
+        "value": "小弦",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "confirmed",
+      "evidence": "同一句明确撤回旧对象并给出新对象。"
+    },
+    {
+      "case_id": "NMR-20",
+      "group": "纠正",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "木槿",
+          "text": "我刚才说错了，篮子不是给阿朴的，是给小弦的。"
+        },
+        {
+          "index": 2,
+          "speaker": "阿朴",
+          "text": "我转告小弦。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "篮子",
+        "predicate": "拟给对象",
+        "value": "阿朴",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "reject",
+      "evidence": "说话者明确否定并更正该对象。"
+    },
+    {
+      "case_id": "NMR-21",
+      "group": "纠正",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "竹雨",
+          "text": "我记得灯笼是红色的。"
+        },
+        {
+          "index": 2,
+          "speaker": "小石",
+          "text": "我看到的好像是黄色，不过也不确定。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "灯笼",
+        "predicate": "颜色",
+        "value": "黄色",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1,
+        2
+      ],
+      "decision": "unknown",
+      "evidence": "两种说法冲突，后者也没有确认是更正。"
+    },
+    {
+      "case_id": "NMR-22",
+      "group": "时间",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "阿简",
+          "text": "昨天傍晚我在院子里种了薄荷。"
+        },
+        {
+          "index": 2,
+          "speaker": "苏木",
+          "text": "今天要浇水吗？"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "阿简",
+        "predicate": "种植",
+        "value": "薄荷",
+        "time": "昨天傍晚"
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "confirmed",
+      "evidence": "事件时间仅明确到相对日的傍晚，不推算日历日期。"
+    },
+    {
+      "case_id": "NMR-23",
+      "group": "时间",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "阿简",
+          "text": "昨天傍晚我在院子里种了薄荷。"
+        },
+        {
+          "index": 2,
+          "speaker": "苏木",
+          "text": "今天要浇水吗？"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "阿简",
+        "predicate": "种植",
+        "value": "薄荷",
+        "time": "今天"
+      },
+      "source_utterance_indices": [
+        1,
+        2
+      ],
+      "decision": "unknown",
+      "evidence": "昨天种过薄荷并不排除今天再次种植，今天的询问没有确认或排除种植。"
+    },
+    {
+      "case_id": "NMR-24",
+      "group": "时间",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "知秋",
+          "text": "我上个月搬过一次桌子。"
+        },
+        {
+          "index": 2,
+          "speaker": "林铃",
+          "text": "具体哪天？"
+        },
+        {
+          "index": 3,
+          "speaker": "知秋",
+          "text": "记不清了。"
+        }
+      ],
+      "observation_after_utterance": 3,
+      "candidate_fact": {
+        "subject": "知秋",
+        "predicate": "搬动",
+        "value": "桌子",
+        "time": "上个月15日"
+      },
+      "source_utterance_indices": [
+        1,
+        2,
+        3
+      ],
+      "decision": "unknown",
+      "evidence": "只知道上个月，具体日期未提供，不能选择十五日。"
+    },
+    {
+      "case_id": "NMR-25",
+      "group": "多事实角色交叉",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "青禾",
+          "text": "阿栎，你把蓝布借给我；我把黄线借给小麦了。"
+        },
+        {
+          "index": 2,
+          "speaker": "阿栎",
+          "text": "好，蓝布明天给你。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "青禾",
+        "predicate": "借出黄线给",
+        "value": "小麦",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "confirmed",
+      "evidence": "第一句的“我”是青禾，黄线的接收者是小麦。"
+    },
+    {
+      "case_id": "NMR-26",
+      "group": "多事实角色交叉",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "青禾",
+          "text": "阿栎，你把蓝布借给我；我把黄线借给小麦了。"
+        },
+        {
+          "index": 2,
+          "speaker": "阿栎",
+          "text": "好，蓝布明天给你。"
+        }
+      ],
+      "observation_after_utterance": 2,
+      "candidate_fact": {
+        "subject": "小麦",
+        "predicate": "借出黄线给",
+        "value": "青禾",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1
+      ],
+      "decision": "unknown",
+      "evidence": "青禾借出黄线不排除小麦在其他时间也有相反方向的借出。"
+    },
+    {
+      "case_id": "NMR-27",
+      "group": "多事实角色交叉",
+      "dialogue": [
+        {
+          "index": 1,
+          "speaker": "栗子",
+          "text": "我负责写海报，阿岑负责贴。"
+        },
+        {
+          "index": 2,
+          "speaker": "海桐",
+          "text": "那打印是谁负责？"
+        },
+        {
+          "index": 3,
+          "speaker": "栗子",
+          "text": "还没定。"
+        }
+      ],
+      "observation_after_utterance": 3,
+      "candidate_fact": {
+        "subject": "阿岑",
+        "predicate": "最终负责",
+        "value": "打印海报",
+        "time": null
+      },
+      "source_utterance_indices": [
+        1,
+        2,
+        3
+      ],
+      "decision": "unknown",
+      "evidence": "截至观察时打印负责人未定，之后可能由阿岑负责，也可能由他人负责。"
+    }
+  ],
+  "revision": {
+    "source_sha256": "4dbc00e4c0a992ea77fa73bceeb9a7cbc981fcc6c6452d4afce8236c4ccc088b",
+    "method": "second independent model review and manual revision; no human dual annotation"
+  }
+}

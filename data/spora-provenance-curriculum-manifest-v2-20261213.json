@@ -1,0 +1,8 @@
+{
+  "format": "spora-provenance-curriculum-manifest-v2",
+  "train_examples": 80,
+  "dev_examples": 24,
+  "exact_user_overlap": 0,
+  "train_sha256": "762c0d1d3d77f062f15173bb9b518a74164a1c33178d07254dfa2ac5b83e613c",
+  "dev_sha256": "31ea262ed0d766fd45f81e5b52831cb3968ba3d99b9881ea50eb2a1fa1380ce1"
+}

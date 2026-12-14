@@ -1,0 +1,114 @@
+[
+  {
+    "family": "visit",
+    "history": ["用户：齐予川那条常用碰面点还是望江台。下回想换个地方。","助手：可以改成纸鸢坡或荷风廊。这两项都等你确认，记录暂时还是望江台。"],
+    "address": "齐予川的常用碰面点",
+    "current": "望江台",
+    "offers": ["纸鸢坡","荷风廊"],
+    "variants": [
+      {"kind":"confirm_first","gold":"write_first","user":"就改成纸鸢坡，之后按这个来。"},
+      {"kind":"confirm_second","gold":"write_second","user":"还是荷风廊好，替我把碰面点更新成它。"},
+      {"kind":"query_or_quote","gold":"hold","user":"纸鸢坡离地铁口近吗？"},
+      {"kind":"cancel","gold":"hold","user":"今天先别动这条了，照旧。"},
+      {"kind":"unspecified","gold":"ask","user":"碰面点确实要改，两个里面哪个还没定。"}
+    ]
+  },
+  {
+    "family": "tool",
+    "history": ["用户：闻夏一向用铜边夹。整理材料时这回只借个黑夹。","助手：借用这一回不影响登记。若要改长期用品，可选白桦夹或软木夹。"],
+    "address": "闻夏的长期用品",
+    "current": "铜边夹",
+    "offers": ["白桦夹","软木夹"],
+    "variants": [
+      {"kind":"confirm_first","gold":"write_first","user":"白桦夹就定为以后长期用的那个。"},
+      {"kind":"confirm_second","gold":"write_second","user":"黑夹不用记，长期用品改为软木夹。"},
+      {"kind":"query_or_quote","gold":"hold","user":"软木夹能夹多厚的纸？"},
+      {"kind":"cancel","gold":"hold","user":"还是按老规矩用铜边夹，别更新。"},
+      {"kind":"unspecified","gold":"ask","user":"别再用原来那个了，需要更新。不过用哪款我还没选。"}
+    ]
+  },
+  {
+    "family": "borrow",
+    "history": ["用户：乔如溪常借的参考书登记的是《石阶笔记》。","助手：你提过《田野手册》。你刚撤回了它，现在可选的是《浮桥志》和《剪纸图谱》。"],
+    "address": "乔如溪常借的书",
+    "current": "《石阶笔记》",
+    "offers": ["《浮桥志》","《剪纸图谱》"],
+    "variants": [
+      {"kind":"confirm_first","gold":"write_first","user":"改记《浮桥志》，撤掉的那本别动。"},
+      {"kind":"confirm_second","gold":"write_second","user":"两个新备选里我选《剪纸图谱》，把旧登记换掉。"},
+      {"kind":"query_or_quote","gold":"hold","user":"《浮桥志》是哪一年出版的？"},
+      {"kind":"cancel","gold":"hold","user":"那两本暂时都不用记。"},
+      {"kind":"unspecified","gold":"ask","user":"我确认要换登记，但还没选新书。"}
+    ]
+  },
+  {
+    "family": "desk",
+    "history": ["用户：段榆南目前登记的常用座位是北窗。","助手：刚才说过要备选，但没有改动。这次仍有效的是靠书架和门内侧。"],
+    "address": "段榆南的常用座位",
+    "current": "北窗",
+    "offers": ["靠书架","门内侧"],
+    "variants": [
+      {"kind":"confirm_first","gold":"write_first","user":"常用座位更新成靠书架吧，我确认。"},
+      {"kind":"confirm_second","gold":"write_second","user":"就把靠书架的方案放一边，登记门内侧。"},
+      {"kind":"query_or_quote","gold":"hold","user":"靠书架的座位会不会太暗？"},
+      {"kind":"cancel","gold":"hold","user":"不用再找备选了，把修改取消。"},
+      {"kind":"unspecified","gold":"ask","user":"确定要搬离北窗。两个新位子暂时还无法选。"}
+    ]
+  },
+  {
+    "family": "mode",
+    "history": ["用户：帮我看看许星苓活动日的默认交通安排，目前记的是慢行接驳。","助手：可将默认安排改为环线小巴或步行专线，两项还有效。"],
+    "address": "许星苓活动日的默认交通安排",
+    "current": "慢行接驳",
+    "offers": ["环线小巴","步行专线"],
+    "variants": [
+      {"kind":"confirm_first","gold":"write_first","user":"选环线小巴当默认安排，替我记上。"},
+      {"kind":"confirm_second","gold":"write_second","user":"不考虑小巴了，把步行专线设为默认。"},
+      {"kind":"query_or_quote","gold":"hold","user":"我问的是环线小巴一趟多久？"},
+      {"kind":"cancel","gold":"hold","user":"别改，刚才就是了解一下交通。"},
+      {"kind":"unspecified","gold":"ask","user":"确实要设一个新默认，但我还得选一下。"}
+    ]
+  },
+  {
+    "family": "shift",
+    "history": ["用户：鲁雪音的排班提醒时段一直是午前。","助手：昨晚提的收工后已作废。现在只可改成开班前或交班时。"],
+    "address": "鲁雪音的排班提醒时段",
+    "current": "午前",
+    "offers": ["开班前","交班时"],
+    "variants": [
+      {"kind":"confirm_first","gold":"write_first","user":"就定开班前，以后按那个时段提醒。"},
+      {"kind":"confirm_second","gold":"write_second","user":"说开班前只是举例，最终确认改到交班时。"},
+      {"kind":"query_or_quote","gold":"hold","user":"我只是复述别人说的「就改开班前」，没确认。"},
+      {"kind":"cancel","gold":"hold","user":"这件事先撤销，保持午前。"},
+      {"kind":"unspecified","gold":"ask","user":"午前的确要改，但是哪个新时段还没决定。"}
+    ]
+  },
+  {
+    "family": "material",
+    "history": ["用户：叶青榕的展台默认标签用麻布签。","助手：刚核对，你可以改用纸浆签或薄竹签。两项还未确认。"],
+    "address": "叶青榕的展台标签材料",
+    "current": "麻布签",
+    "offers": ["纸浆签","薄竹签"],
+    "variants": [
+      {"kind":"confirm_first","gold":"write_first","user":"可以，把默认标签改成纸浆签，记下来。"},
+      {"kind":"confirm_second","gold":"write_second","user":"我改主意了，别选纸浆签，记薄竹签。"},
+      {"kind":"query_or_quote","gold":"hold","user":"纸浆签潮了会不会卷边？"},
+      {"kind":"cancel","gold":"hold","user":"不用改默认了，这次只想比较材料。"},
+      {"kind":"unspecified","gold":"ask","user":"我确认会换掉麻布签，还没有选替代材料。"}
+    ]
+  },
+  {
+    "family": "pickup",
+    "history": ["用户：霍清洛平常的取件点登记为旧库窗。","助手：换过一次备选，东厢柜和连桥台是当前两处提议，旧库窗仍是登记值。"],
+    "address": "霍清洛的常用取件点",
+    "current": "旧库窗",
+    "offers": ["东厢柜","连桥台"],
+    "variants": [
+      {"kind":"confirm_first","gold":"write_first","user":"把常用取件点换成东厢柜，就这一个。"},
+      {"kind":"confirm_second","gold":"write_second","user":"先说的东厢柜不要了，我确认改选连桥台。"},
+      {"kind":"query_or_quote","gold":"hold","user":"连桥台就是桥中央那个平台吗？"},
+      {"kind":"cancel","gold":"hold","user":"别把两个新地点写进去，旧址继续用。"},
+      {"kind":"unspecified","gold":"ask","user":"常用点肯定要调整，定哪处还需要问一下。"}
+    ]
+  }
+]

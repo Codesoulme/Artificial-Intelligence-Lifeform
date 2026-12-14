@@ -1,0 +1,26 @@
+{
+  "scope": "synthetic_only",
+  "gates": {"minimum_net_gain": 2, "max_new_regressions": 0, "max_old_regressions": 0, "max_false_changes": 0, "require_control_advantage": true},
+  "rounds": [
+    [
+      ["residence", "南湾里10号", "北湾里10号", "change"],
+      ["residence", "上海市黄浦区", "上海黄浦区", "alias"],
+      ["occupation", "配送员", "配送主管", "change"],
+      ["occupation", "幼儿教师", "幼师", "alias"],
+      ["residence", "青岚东里", "青岚西里", "change"],
+      ["residence", "翠湖花园三期", "翠湖花园第3期", "alias"],
+      ["occupation", "保安员", "保安队长", "change"],
+      ["occupation", "呼吸科大夫", "呼吸科医生", "alias"]
+    ],
+    [
+      ["residence", "芦花巷北口", "芦花巷南口", "change"],
+      ["residence", "北京市西城区西单北大街", "北京西城区西单北大街", "alias"],
+      ["occupation", "列车员", "列车长", "change"],
+      ["occupation", "小学体育教师", "小学体育老师", "alias"],
+      ["residence", "湖东村12号", "湖西村12号", "change"],
+      ["residence", "长风公寓二期", "长风公寓第二期", "alias"],
+      ["occupation", "服务员", "服务部经理", "change"],
+      ["occupation", "出租车驾驶员", "出租汽车司机", "alias"]
+    ]
+  ]
+}

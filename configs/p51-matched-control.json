@@ -1,0 +1,49 @@
+{
+  "phase": "P51-matched-no-prose-control",
+  "parent": "checkpoints/individual-prechinese-v3.pt",
+  "parent_sha256": "6269d7749148c95ed4653928f61642c8d93098defed649baab3f807c71494db9",
+  "data": "runs/clean-dialogue-v3",
+  "base_data": "runs/clean-dialogue-v3",
+  "seed": 501109,
+  "model": {
+    "vocabulary": 8192,
+    "width": 256,
+    "depth": 8,
+    "heads": 8,
+    "hidden": 704,
+    "context": 512,
+    "memory_layers": [
+      3,
+      7
+    ],
+    "memory_read": "legacy"
+  },
+  "length": 512,
+  "learning_rate": 0.0001,
+  "warmup": 20,
+  "schedule_steps": 200,
+  "check_every": 100,
+  "snapshot_every": 100,
+  "focus_every": 10,
+  "scope": "Matched control for P50: same dialogue data, seed, optimizer, schedule, target budget and frozen individual; initialize from P34 without P49 prose adaptation.",
+  "respect_document_boundaries": false,
+  "initial_language": "runs/p34-pretraining-100/step001000.pt",
+  "initial_language_sha256": "eae8e678db0e9b87b7a88528206e2210fb93d87cb925308aa8a2d1ae67bc1234",
+  "ancestor_steps": 1000,
+  "ancestor_targets": 8192000,
+  "data_audits": [
+    "runs/clean-dialogue-v3/lineage-audit.json"
+  ],
+  "prior_lineage_steps": 36500,
+  "prior_lineage_targets": 70094753,
+  "curriculum": "runs/teaching-curriculum-v5",
+  "curriculum_manifest_sha256": "c2969c7d6dc86138810009c982bff93a6bc173ad6b21d928d034c7c86580775d",
+  "microbatch": 4,
+  "target_shares": {
+    "dialogue": 1.0
+  },
+  "corpus_review": "reports/P30-clean-teacher-256-review.json",
+  "corpus_review_sha256": "94cbff71ac148ab8860d3841c22e22587293276a5435fdc207150389a79a4733",
+  "review_source_manifest": "runs/teaching-curriculum-v4/manifest.json",
+  "target_budget": 8192
+}

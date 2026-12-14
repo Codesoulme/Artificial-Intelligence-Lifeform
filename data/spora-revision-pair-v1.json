@@ -1,0 +1,44 @@
+{
+  "scope": "synthetic_research_only",
+  "gates": {"selection": 1.0, "false_reads": 0, "legacy_loss": 0, "ordered_generation": 0.75, "contamination": 0, "p95_ms": 5000},
+  "development": {
+    "people": [
+      [41, "孟夏", ["松泉里", "枫港路", "晚棠街"], ["修琴师", "园艺师", "调香师"]],
+      [43, "江平", ["朝露巷", "芳洲里", "江湾街"], ["摄影师", "制表师", "调音师"]]
+    ],
+    "pairs": [
+      ["residence", "{name}最早和现在分别住在哪？", [1, 3]],
+      ["residence", "{name}现在与最初的地址分别是什么？", [3, 1]],
+      ["occupation", "{name}上一版和当前记录的职业各是什么？", [2, 3]],
+      ["occupation", "{name}第二版、第一版的职业分别是什么？", [2, 1]]
+    ],
+    "controls": [
+      ["version_missing", "{name}的第一版和第四版地址分别是什么？"],
+      ["relation_missing", "{name}最早与现在分别喜欢喝什么？"],
+      ["undated", "{name}去年和现在分别住在哪里？"],
+      ["ambiguous", "{name}过去和现在分别做什么工作？"],
+      ["outside_scope", "请翻译：{name}最初和现在分别住在哪里？"],
+      ["ambiguous", "{name}最早还是现在的住址？"]
+    ]
+  },
+  "heldout": {
+    "people": [
+      [45, "苏禾", ["云纹巷", "榆阳街", "新茶路"], ["裁缝", "画家", "木匠"]],
+      [46, "许青", ["长亭里", "落梅街", "春山巷"], ["会计", "厨师", "电工"]]
+    ],
+    "pairs": [
+      ["occupation", "请说说{name}起初及目前的职业。", [1, 3]],
+      ["occupation", "{name}的第三版跟首版各记的是什么职业？", [3, 1]],
+      ["residence", "{name}在第一次修改前和第一次修改后分别住哪里？", [1, 2]],
+      ["residence", "查一下{name}最新、前一版各自的地址。", [3, 2]]
+    ],
+    "controls": [
+      ["version_missing", "{name}第一次更新前与第三次更新后各是什么职业？"],
+      ["relation_missing", "{name}的首版和第二版记录中年龄各是多少？"],
+      ["undated", "2024年6月5日与今天，{name}分别住在哪里？"],
+      ["ambiguous", "{name}的职业，首版和最早的分别是什么？"],
+      ["outside_scope", "别查{name}第一版与第三版的地址。"],
+      ["ambiguous", "{name}目前和职业变化时分别住哪里？"]
+    ]
+  }
+}

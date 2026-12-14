@@ -54,3 +54,50 @@ class MemoryReplyLogitsProcessor(LogitsProcessor):
             return scores
         bias = self.bias[:, position].to(scores).repeat_interleave(scores.shape[0] // batch, dim=0)
         return scores + self.gain * bias
+
+
+class MemoryReplyConstraintLogitsProcessor(LogitsProcessor):
+    """Render one selected finite value and stop after its canonical token span."""
+
+    def __init__(self, target_ids, eos_token_id):
+        if (
+            not isinstance(target_ids, torch.Tensor)
+            or target_ids.ndim != 1
+            or target_ids.numel() < 1
+            or target_ids.dtype != torch.long
+            or bool((target_ids < 0).any())
+        ):
+            raise ValueError('Memory reply target tokens must be a long vector')
+        if (
+            type(eos_token_id) is not int
+            or eos_token_id < 0
+            or bool((target_ids == eos_token_id).any())
+        ):
+            raise ValueError('Memory reply requires a distinct valid EOS token')
+        self.target_ids = target_ids.detach().cpu().clone()
+        self.eos_token_id = eos_token_id
+        self.prefix_length = None
+
+    def __call__(self, input_ids, scores):
+        if (
+            input_ids.ndim != 2
+            or scores.ndim != 2
+            or scores.shape[0] != input_ids.shape[0]
+            or scores.shape[0] == 0
+        ):
+            raise ValueError('Generation scores and memory target do not align')
+        if self.prefix_length is None:
+            self.prefix_length = input_ids.shape[1]
+        position = input_ids.shape[1] - self.prefix_length
+        if position < 0:
+            raise ValueError('Generation sequence is shorter than the memory prefix')
+        token = (
+            self.target_ids[position]
+            if position < self.target_ids.numel()
+            else torch.tensor(self.eos_token_id, dtype=torch.long)
+        )
+        if not 0 <= int(token) < scores.shape[1]:
+            raise ValueError('Memory reply target is outside the vocabulary')
+        result = torch.full_like(scores, torch.finfo(scores.dtype).min)
+        result[:, int(token)] = 0
+        return result

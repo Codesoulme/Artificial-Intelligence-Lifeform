@@ -1,0 +1,164 @@
+[
+  {
+    "source": "https://www.info.gov.hk/gia/general/202402/23/P2024022300669.htm",
+    "source_sha256": "3186098068c17ae1c3a7cd00addeb916655b3aee84a742314c74de91933ae788",
+    "date": "2024-02-23",
+    "axis": "stage",
+    "passage": "城市规划委员会表决同意把新田科技城的大纲草图登宪，下一步是征询市民意见。草图会取代现行的新田分区图。",
+    "supported": "委员会同意刊登新田科技城的大纲草图以展开咨询",
+    "contrast": "委员会已经完成对新田科技城大纲草图的公众咨询"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202402/23/P2024022300229.htm",
+    "source_sha256": "c505a08d031b0050f13fe1cce153208077bc5191c5ab1e79c798f116fdf13964",
+    "date": "2024-02-23",
+    "axis": "scope",
+    "passage": "产业署为长沙湾政府合署停车场征集运营投标。牌照为期三年，经营方应将场地用作私家车和摩托车的计费公众停车场。",
+    "supported": "该牌照的招标范围包含摩托车收费停车",
+    "contrast": "该牌照的招标范围包含公共小巴收费停车"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202402/23/P2024022300174.htm",
+    "source_sha256": "dff5d5453dbf271bc041c741e31d21d60acc06e190814fa080ebe97e675bbb4b",
+    "date": "2024-02-23",
+    "axis": "stage",
+    "passage": "政府把长沙湾兼善里的道路工程建议刊上宪报，方案包括永久封路。受影响人士可在四月二十三日前就建议提交书面异议。",
+    "supported": "公告公布了拟永久封闭兼善里的方案",
+    "contrast": "公告确认兼善里已经永久封闭"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202403/27/P2024032700573.htm",
+    "source_sha256": "5dfbbb99f78ce075b8a08db1e76a8750481daedfb8131f2dec8db0ee74b2d3e7",
+    "date": "2024-03-27",
+    "axis": "scope",
+    "passage": "过渡性住房资助评委会答应拨出五百万元，由香港房屋协会把明华大厦部分单位改为第三期过渡性住房，共可新增约五十户。",
+    "supported": "这次获拨款改造的是明华大厦项目第三期",
+    "contrast": "这次获拨款改造的是明华大厦项目第二期"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202404/29/P2024042900238.htm",
+    "source_sha256": "577a983b4172abf0f8b5003fa67b112a9d8cf29866bd2be2b66489a748c5985c",
+    "date": "2024-04-29",
+    "axis": "stage",
+    "passage": "新能源运输基金的督导委员会同意采用修改后的规则，择优审查所有还没处理完的试验申请。到三月底基金累计支持了三百一十九项试验。",
+    "supported": "委员会已经同意用新办法审查未结案的申请",
+    "contrast": "委员会已经同意资助所有未结案的申请"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202407/04/P2024070400241.htm",
+    "source_sha256": "415e2a817e27e9a35d9c73132ffcf78d04c76c9c72d627acb15c460530bfc8e6",
+    "date": "2024-07-04",
+    "axis": "scope",
+    "passage": "立法会表决通过建筑物管理修订草案。在每户平均承担逾三万港元的维修采购中，草案要求至少百分之五的业主或一百名业主亲自投票通过，以较小者为准。",
+    "supported": "草案以两个门槛中较小的一个确定所需的亲自投票人数",
+    "contrast": "草案以两个门槛中较大的一个确定所需的亲自投票人数"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202409/19/P2024091900265.htm",
+    "source_sha256": "f17167a5fbb670804b5e9c2aba5adad862f07746e23622f2385bdeb298238706",
+    "date": "2024-09-19",
+    "axis": "stage",
+    "passage": "行政长官与行政会议已核准洪水桥站的财务安排。运输及物流局随后与港铁签署工程协议，项目预计在二〇三〇年完工。",
+    "supported": "公告时该站的工程协议已经签完",
+    "contrast": "公告时该站的工程建设已经完工"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202409/19/P2024091900287.htm",
+    "source_sha256": "41104015918eddf76e00de07315f9bb4c9db5ed79ca7a743791f4d52dfe68863",
+    "date": "2024-09-19",
+    "axis": "time",
+    "passage": "空運牌照局同意修改大湾区航空的牌照，更新版从二〇二四年九月十九日生效，到二〇二七年二月二十日截止，首尾两天都计算在内。",
+    "supported": "更新后的牌照效期涵盖二〇二七年二月二十日",
+    "contrast": "更新后的牌照效期涵盖二〇二七年二月二十一日"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202409/30/P2024093000517.htm",
+    "source_sha256": "e54fb95a6f1127c4e8b0c9239f1d4e1c55b4f751879511f0e8099573567a4049",
+    "date": "2024-09-30",
+    "axis": "status",
+    "passage": "劳工处宣布，观塘一家职业介绍所多次违反适用守则，涉及服务协议和收费凭据。该处已经撤销这家机构的职业介绍所牌照。",
+    "supported": "报道确认该机构的职业介绍所牌照已经失效",
+    "contrast": "报道确认该机构的职业介绍所牌照继续有效"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202412/05/P2024120500533.htm",
+    "source_sha256": "fd2fe15010417baf3f61bb4d2cc2dc75efbc2f5679de8d0b653b65e1c39112e5",
+    "date": "2024-12-05",
+    "axis": "stage",
+    "passage": "政府宣布将于十二月六日把保护海港修订草案登上宪报。草案建议明确维多利亚港大型填海的监管程序。",
+    "supported": "公告说修订草案预定在十二月六日刊宪",
+    "contrast": "公告说修订条例预定在十二月六日生效"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202502/20/P2025022000244.htm",
+    "source_sha256": "359747d2081862ae6c55b1974f1d5e330858b3fada44a8b0fe5bba9e65832a16",
+    "date": "2025-02-20",
+    "axis": "stage",
+    "passage": "立法会当天表决通过行车隧道的修订草案，为政府接管大榄隧道和实行新的较低收费作准备。",
+    "supported": "报道确认行车隧道修订草案已获立法会通过",
+    "contrast": "报道确认政府已完成接管大榄隧道并已实行新收费"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202507/24/P2025072400344.htm",
+    "source_sha256": "89a4ab1681bed3bd448f737f84555ea5eb74ef8fb9661f2e546d3f32f8a90783",
+    "date": "2025-07-24",
+    "axis": "scope",
+    "passage": "政府为柴湾市政大厦部分楼层的收费停车场经营权招标，牌照期限三年。经营要求是只为私家车及摩托车提供收费车位。",
+    "supported": "招标条件允许经营方给私家车提供收费车位",
+    "contrast": "招标条件允许经营方给大型货车提供收费车位"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202508/15/P2025081500247.htm",
+    "source_sha256": "3297d8def4efa244b150f560323cce622a67c1ba9bfd6108b4408b83285ddebf",
+    "date": "2025-08-15",
+    "axis": "time",
+    "passage": "政府八月宣布，社区牙科支援计划从下一年元旦扩大服务，新增洗牙等项目，同时接替长者牙科服务资助。旧项目也从同一天起停止受理新申请。",
+    "supported": "旧项目停止收件的时间与新计划扩项相同",
+    "contrast": "旧项目停止收件的时间早于新计划扩项"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202509/28/P2025092800622.htm",
+    "source_sha256": "34aa9b8994296d52500aa14bf18befc2b5d6bac24f7ddd82e5767cf3d3caac76",
+    "date": "2025-09-28",
+    "axis": "time",
+    "passage": "康文署在九月二十八日公布，银矿湾等三个因台风暂关的泳滩将在二十九日重新开放。加上先行开放的十二个，二十九日起共有十五个。",
+    "supported": "公布时银矿湾泳滩的重开安排在次日",
+    "contrast": "公布时银矿湾泳滩已经重新开放"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202510/09/P2025100900291.htm",
+    "source_sha256": "e14fe40aae2e88e9b78efb60b965dfa740a80406ebaee37464aef86e317561a3",
+    "date": "2025-10-09",
+    "axis": "stage",
+    "passage": "房委会将从十月十日起向通过详细资格审查的白居二申请者陆续寄出批准信。持信人须在六星期内递交确认书，申领第二市场购房资格证明。",
+    "supported": "批准信可以用来申请第二市场购房资格证明",
+    "contrast": "批准信可以替代第二市场购房资格证明"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202512/25/P2025122500087.htm",
+    "source_sha256": "8947e50fd8c3d9641b40827692ce1e456aa973b81ae52b3fd816936be2d51345",
+    "date": "2025-12-25",
+    "axis": "scope",
+    "passage": "运输署向口岸转机停车场项目批出先导牌照。完整路线计划通往海天中转大楼，这次批准的测试路段从停车场到机场限制区的入口。",
+    "supported": "这张牌照批准在停车场至机场限制区入口之间进行测试",
+    "contrast": "这张牌照批准在停车场至海天中转大楼之间的全路段进行测试"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202601/16/P2026011600277.htm",
+    "source_sha256": "1f20b9b33826a561eae023d96ea6e4f6f7a16f5037c5b1dfaebaa9582e5d17ea",
+    "date": "2026-01-16",
+    "axis": "role",
+    "passage": "香港设计中心主办设计产业交流会，地点是深水埗的DX设计馆，文创产业发展处为活动提供经费。",
+    "supported": "活动由香港设计中心主办，文创产业发展处资助",
+    "contrast": "活动由文创产业发展处主办，香港设计中心资助"
+  },
+  {
+    "source": "https://www.info.gov.hk/gia/general/202603/12/P2026031200592.htm",
+    "source_sha256": "c9042dded3b40a32d68eddae1e5bb89f66d1c5e3af06af97d362468a44410f1c",
+    "date": "2026-03-12",
+    "axis": "role",
+    "passage": "第四届ReMIX香港产品发布会在跑马地举行。香港工业设计师协会负责主办，文创产业发展处提供资助。",
+    "supported": "香港工业设计师协会主办了这次发布会",
+    "contrast": "文创产业发展处主办了这次发布会"
+  }
+]

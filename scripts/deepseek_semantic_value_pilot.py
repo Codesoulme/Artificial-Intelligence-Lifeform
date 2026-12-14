@@ -27,9 +27,9 @@ from scripts.open_base_trajectory_comparison import numeric_correct
 from spora.growing import load
 from spora.language_training import frozen_digest
 from spora.open_base_memory import memory_hooks
+from spora.value_vocabulary import VALUE_WORDS as WORDS
 
 OUTPUT = ROOT / 'runs/deepseek-semantic-value-pilot-20261110'
-WORDS = ('茶', '咖啡', '牛奶', '果汁', '豆浆', '可乐', '水', '酸奶')
 TRAIN_TEMPLATES = ('{name}喜欢喝什么？', '请问{name}偏爱的饮品是什么？',
                    '{name}最喜欢的饮料是？', '告诉我{name}通常喜欢喝的饮品。')
 HELD_TEMPLATES = ('{name}喜欢的饮品是什么？', '请告诉我{name}爱喝什么。')

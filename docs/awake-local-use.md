@@ -121,3 +121,9 @@ New-Item -ItemType Directory -Force runs/spora-awake-local
 ```
 
 实机通过名称读取、连续改问、更正和新进程重载。自由聊天和自然指代仍在评测。详细样本与限制见 [DeepSeek 在线状态实验](../reports/deepseek-awake-chat.md)。
+
+第 25 层候选在第 27 层之后继续接入，训练时固定了六层骨干，并额外保持名称意图的隐藏表示。启动器会先核对第 12、18、24、21、27 层的摘要，再核对第 25 层的训练骨干；缺少前置层或使用了不同候选时会拒绝启动。本轮使用的独立个体命令为：
+
+    .\spora_chat.cmd --layer12-native runs/awake-layer12-paired-contrast-v1/layer-12.pt --layer18-native runs/awake-native-block-v2/layer-18.pt --layer24-native runs/awake-layer24-fourth-block-v1/layer-24.pt --layer21-native runs/awake-layer21-fifth-block-v1/layer-21.pt --layer27-native runs/awake-layer27-history-replay-v1/layer-27.pt --layer25-native runs/awake-layer25-name-alignment-v1/layer-25.pt --memory-file runs/native-layer25-seventh-block-chat-v1/memory.sqlite3 --awake-state runs/native-layer25-name-chat-v1/awake.pt
+
+该候选已验证名称「孢子」、现值读取、同人物连续改问三次，以及睡眠回放和唤醒。它仍是实验开关，普通自由聊天的质量结论继续以独立评测为准。

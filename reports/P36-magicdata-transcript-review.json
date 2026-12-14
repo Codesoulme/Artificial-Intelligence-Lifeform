@@ -1,0 +1,111 @@
+{
+  "review": "P36 MagicData transcript audit",
+  "scope": "Read-only review of all 54 local TXT files and the accompanying provenance record. No audio, other splits, or remote source documentation were examined; findings apply only to this local material.",
+  "source": {
+    "directory": "D:\\SPORA\\runs\\magicdata-transcript-audit-v1",
+    "repository_as_recorded": "MagicDataTech/multi-stream-spontaneous-conversation-training-datasets_chinese",
+    "revision_as_recorded": "156a68949f65c084ea04710825d21dbdb4ae6519",
+    "source_card_as_recorded": "https://huggingface.co/datasets/MagicDataTech/multi-stream-spontaneous-conversation-training-datasets_chinese",
+    "declared_license_as_recorded": "Apache-2.0",
+    "usage_restriction_as_recorded": "Academic research only; no commercial use.",
+    "rights_assessment": "The local record contains both an Apache-2.0 label and a noncommercial research-only statement. Their relationship and applicability to these transcripts were not independently verified. Do not assume commercial or training rights from the license label alone; resolve with authoritative source terms and any required participant permissions.",
+    "audio": "No audio was included or reviewed.",
+    "provenance_verification": "All 54 file SHA-256 values matched provenance.json; the local record is not independent proof of ownership, consent, or license."
+  },
+  "method": {
+    "coverage": "Decoded and parsed every line of every TXT file using UTF-8 with optional BOM; inspected representative passages and all matches from specified privacy and annotation scans. Full-line programmatic reading is not a claim of exhaustive human semantic review.",
+    "row_pattern": "[start,end] TAB speaker TAB sex TAB text; line numbers in examples are one-based.",
+    "privacy_scan": "Searched all rows for ASCII mobile-number and email patterns, longer Arabic or Chinese digit sequences, and Chinese contact, address, name, family, location and health cues; reviewed matched contexts. Patterns and cues are incomplete and do not establish absence of personal information.",
+    "overlap_method": "Pair each pair of files with the same filename prefix before the final speaker field. Count every pair of rows with nonzero speaker fields whose half-open time intervals intersect with positive duration. Multiple intersecting rows can count more than once; this is not a count of unique events or elapsed seconds. No audio verification.",
+    "limitations": "Names, addresses, spoken or obfuscated numbers, indirect identification and sensitive context can be missed. Filename grouping and timestamp alignment are inferred from local naming and observed content, not independently confirmed against annotation documentation. Marker definitions and transcription accuracy were not verified against source instructions or audio."
+  },
+  "statistics": {
+    "txt_files": 54,
+    "bytes": 327747,
+    "lines": 2830,
+    "unicode_characters_including_metadata_and_line_endings": 165640,
+    "text_field_characters_including_markers": 83855,
+    "parsed_rows": 2830,
+    "unparsed_rows": 0,
+    "empty_lines": 0,
+    "nonpositive_duration_rows": 0,
+    "out_of_order_start_times_within_files": 0,
+    "adjacent_overlapping_rows_within_files": 0,
+    "speaker_labeled_rows": 2306,
+    "speaker_zero_none_rows": 524,
+    "speaker_labeled_rows_by_speaker": {"G0019": 318, "G0020": 524, "G0021": 413, "G0022": 476, "G0023": 280, "G0024": 295},
+    "observed_speaker_metadata": "All six nonzero speaker codes are labeled Male; zero is labeled none. These are source annotations, not independently verified identities or demographic representation.",
+    "paired_groups": 27,
+    "files_per_group": 2,
+    "cross_track_speech_overlap_row_pairs": 344,
+    "groups_with_cross_track_speech_overlap": 22,
+    "markers": {
+      "[ENS]": {"occurrences": 438, "files": 43},
+      "[SONANT]": {"occurrences": 45, "files": 18},
+      "[*]": {"occurrences": 39, "files": 23},
+      "[SYSTEM]": {"occurrences": 2, "files": 1},
+      "[+]": {"occurrences": 1, "files": 1}
+    }
+  },
+  "group_inventory": {
+    "description": "Each key is the filename prefix shared by both files; row_counts follow ascending final speaker code. overlap_pairs uses the method above.",
+    "groups": [
+      {"prefix":"A1012_S0004_0","speakers":["G0019","G0020"],"row_counts":[51,89],"overlap_pairs":37},
+      {"prefix":"A1012_S0005_0","speakers":["G0019","G0020"],"row_counts":[32,67],"overlap_pairs":21},
+      {"prefix":"A1012_S0006_0","speakers":["G0019","G0020"],"row_counts":[35,98],"overlap_pairs":21},
+      {"prefix":"A1012_S0007_0","speakers":["G0019","G0020"],"row_counts":[52,89],"overlap_pairs":38},
+      {"prefix":"A1012_S0008_0","speakers":["G0019","G0020"],"row_counts":[41,87],"overlap_pairs":22},
+      {"prefix":"A1012_S0009_0","speakers":["G0019","G0020"],"row_counts":[29,75],"overlap_pairs":5},
+      {"prefix":"A1012_S0010_0","speakers":["G0019","G0020"],"row_counts":[32,74],"overlap_pairs":12},
+      {"prefix":"A1012_S0011_0","speakers":["G0019","G0020"],"row_counts":[42,62],"overlap_pairs":3},
+      {"prefix":"A1012_S0012_0","speakers":["G0019","G0020"],"row_counts":[27,76],"overlap_pairs":4},
+      {"prefix":"A1091_S0004_0","speakers":["G0021","G0022"],"row_counts":[56,62],"overlap_pairs":23},
+      {"prefix":"A1091_S0005_0","speakers":["G0021","G0022"],"row_counts":[62,53],"overlap_pairs":18},
+      {"prefix":"A1091_S0006_0","speakers":["G0021","G0022"],"row_counts":[56,52],"overlap_pairs":13},
+      {"prefix":"A1091_S0007_0","speakers":["G0021","G0022"],"row_counts":[66,66],"overlap_pairs":25},
+      {"prefix":"A1091_S0008_0","speakers":["G0021","G0022"],"row_counts":[50,57],"overlap_pairs":17},
+      {"prefix":"A1091_S0009_0","speakers":["G0021","G0022"],"row_counts":[75,68],"overlap_pairs":26},
+      {"prefix":"A1091_S0010_0","speakers":["G0021","G0022"],"row_counts":[91,51],"overlap_pairs":19},
+      {"prefix":"A1091_S0011_0","speakers":["G0021","G0022"],"row_counts":[35,60],"overlap_pairs":12},
+      {"prefix":"A1091_S0012_0","speakers":["G0021","G0022"],"row_counts":[53,38],"overlap_pairs":11},
+      {"prefix":"A1091_S0013_0","speakers":["G0021","G0022"],"row_counts":[48,54],"overlap_pairs":13},
+      {"prefix":"A1102_S0004_0","speakers":["G0023","G0024"],"row_counts":[43,47],"overlap_pairs":0},
+      {"prefix":"A1102_S0005_0","speakers":["G0023","G0024"],"row_counts":[42,39],"overlap_pairs":0},
+      {"prefix":"A1102_S0006_0","speakers":["G0023","G0024"],"row_counts":[45,45],"overlap_pairs":1},
+      {"prefix":"A1102_S0007_0","speakers":["G0023","G0024"],"row_counts":[34,33],"overlap_pairs":0},
+      {"prefix":"A1102_S0008_0","speakers":["G0023","G0024"],"row_counts":[33,31],"overlap_pairs":0},
+      {"prefix":"A1102_S0009_0","speakers":["G0023","G0024"],"row_counts":[41,41],"overlap_pairs":2},
+      {"prefix":"A1102_S0010_0","speakers":["G0023","G0024"],"row_counts":[43,33],"overlap_pairs":1},
+      {"prefix":"A1102_S0011_0","speakers":["G0023","G0024"],"row_counts":[38,31],"overlap_pairs":0}
+    ]
+  },
+  "findings": {
+    "format_and_grouping": "The files contain timestamped single-channel participant segments plus speaker-0 annotation rows, not complete alternating conversations. Paired tracks show matching topics and shared time coordinates. A single participant can have consecutive segments, interruptions or backchannels; sorting by start time alone does not make overlap sequential or turn fragments into complete responses. Speaker codes recur across sessions and are not assistant/user labels.",
+    "overlap_example": "A1012_S0004_0_G0019.txt line 5 [32.845,43.900] overlaps G0020.txt line 6 [40.640,41.440]. No overlap in a group means none detected between nonzero speaker rows by the stated method, not that the audio lacks overlap.",
+    "markers_and_uncertainty": "[ENS], [SONANT], [*], [SYSTEM], and [+] occur. Their exact definitions cannot be inferred reliably here; [*] is a candidate unintelligible/uncertain annotation, not a verified definition. For example [+] appears inside a speaker text field at A1012_S0004_0_G0019.txt line 9; [SYSTEM] occurs in A1091_S0004_0_G0022.txt lines 43-44. Do not treat any marker as ordinary utterance, silently invent missing words, or assert all annotation meanings without the source specification.",
+    "privacy": {
+      "direct_contact_scan": "No standard contiguous Arabic-digit mainland mobile number or conventional email matched the stated patterns. No full street address or confirmed private person's full name was identified in the inspected candidate contexts; this is not proof of absence. Contact-related words often refer to devices rather than a number. A name-related match at A1091_S0010_0_G0021.txt line 40 concerns a hypothetical device nickname, not a confirmed person.",
+      "indirect_and_sensitive_examples": [
+        {"file":"A1091_S0007_0_G0021.txt","line":17,"clue":"Speaker gives hometown at city and county level; location can combine with recurring speaker labels and other details."},
+        {"file":"A1012_S0007_0_G0020.txt","line":32,"clue":"Speaker locates family home near a named river and describes a flooding event."},
+        {"file":"A1012_S0006_0_G0020.txt","line":18,"clue":"Speaker describes a distinctive family composition."},
+        {"file":"A1091_S0012_0_G0021.txt","line":11,"clue":"Speaker discusses a relative's serious illness; adjacent line adds medical context."},
+        {"file":"A1091_S0010_0_G0022.txt","line":31,"clue":"Speaker mentions a relative's child and approximate age."}
+      ],
+      "assessment": "Personal narratives and combinations of location, family relationships, health information and recurring speaker codes present reidentification and sensitivity risks even without direct contact details. Examples are pointers rather than a complete inventory; avoid reproducing identifiers in downstream datasets."
+    },
+    "content_quality": "Conversational Chinese includes fillers, repetition, incomplete clauses, false starts and uneven segmentation. Some discussions contain personal experiences, opinions, and financial or medical claims whose accuracy and currency were not established. Such speech may be useful for colloquial language modeling but is not curated authoritative advice."
+  },
+  "decisions": {
+    "language_pretraining": {
+      "current": "HOLD: do not ingest or train on this material now.",
+      "future": "Potential small, conditional colloquial-Chinese pretraining candidate only after authoritative rights and consent review; full privacy review and appropriate removal or deidentification; marker-definition verification and documented normalization; deduplication and grouping-aware data splits; overlap-aware handling and quality checks. Exclude uncertain or sensitive material where it cannot be handled reliably. This review does not authorize or perform preparation or training."
+    },
+    "assistant_sft": {
+      "current": "REJECT raw use as assistant SFT.",
+      "reason": "Both tracks are human participants, with no assistant role, instruction/response labels or quality supervision. Fragmented, overlapping turns and first-person life experiences cannot safely be relabeled as assistant behavior; statements may also be unsupported or sensitive.",
+      "future": "Only independently consented and rights-cleared material could be considered for a separately designed, manually curated transformation with verified context, privacy review, accurate roles and rewritten or excluded personal-experience and unsupported advice; this is not an approval of such a transformation."
+    },
+    "action_taken": "Review and report only. No training, transcription edits, or source-file modifications."
+  }
+}

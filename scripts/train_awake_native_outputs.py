@@ -10,6 +10,7 @@ from audit_awake_feedforward_memory import HISTORY, history_cases
 from audit_awake_multiturn_layers import CEVAL_SUBJECTS, ceval_questions
 from audit_awake_native_block import INDEX, evaluate_with_value_switches
 from deepseek_output_aligned_memory import MODEL, SOURCE, read, sha, torch, write
+from spora.awake_recall_intent import intent_features
 from spora.language_training import atomic_save
 from spora.structure_transfer import load_native_block
 from train_awake_dialogue_recovery import CORPUS, dialogue_cases, memory_logits
@@ -23,6 +24,35 @@ def cache_language_targets(decoder, examples):
         (prompt, tail, answer_logits(decoder, prompt, tail).log_softmax(-1).cpu())
         for _, prompt, tail in examples
     ]
+
+
+def routing_features(decoder, prompt):
+    ids = torch.tensor([prompt], device='cuda')
+    output = decoder(input_ids=ids, use_cache=False, logits_to_keep=1, output_hidden_states=True)
+    return torch.nn.functional.normalize(output.hidden_states[-1][0].float(), dim=-1)
+
+
+@torch.no_grad()
+def cache_routing_targets(decoder, prompts):
+    return [(prompt, routing_features(decoder, prompt).cpu()) for prompt in prompts]
+
+
+@torch.no_grad()
+def cache_name_targets(decoder, tokenizer, questions, head):
+    targets = []
+    for question in questions:
+        rendered = tokenizer.apply_chat_template([dict(role='user', content=question)], tokenize=False,
+                                                  add_generation_prompt=True) + '</think>\n\n'
+        encoded = tokenizer(rendered, add_special_tokens=False, return_offsets_mapping=True)
+        start = rendered.index(question)
+        end = start + len(question)
+        positions = [index for index, (left, right) in enumerate(encoded['offset_mapping'])
+                     if left < end and right > start and right > left]
+        prompt = encoded['input_ids']
+        features = routing_features(decoder, prompt)
+        score = head(intent_features(features[-1], features[positions]))
+        targets.append((prompt, positions, score.cpu()))
+    return targets
 
 
 def memory_batches(memory, contrast_weight):
@@ -45,14 +75,25 @@ def memory_batches(memory, contrast_weight):
 
 
 def train(decoder, block, language, memory, steps, contrast_weight=0., *, reference_weight=.25,
-          first_token_weight=0.):
+          first_token_weight=0., routing_targets=(), routing_weight=0., name_targets=(),
+          name_head=None, name_weight=0., train_projections=False):
     modules = (block.position, block.block.norm1, block.block.norm2, block.block.out, block.block.ff[2])
+    if train_projections:
+        # QKV and the first feed-forward projection are the remaining frozen
+        # maps from the structural transplant. Train them only in an explicit
+        # sequence-distillation experiment because they can alter routing.
+        modules = (block.position, block.block.norm1, block.block.norm2, block.block.qkv,
+                   block.block.out, block.block.ff[0], block.block.ff[2])
     parameters = [parameter.requires_grad_(True) for module in modules for parameter in module.parameters()]
     optimizer = torch.optim.AdamW(parameters, lr=2e-5, weight_decay=0.)
     rng = random.Random(74081)
     rng.shuffle(language)
     batches = memory_batches(memory, contrast_weight)
     rng.shuffle(batches)
+    routing_targets = list(routing_targets)
+    rng.shuffle(routing_targets)
+    name_targets = list(name_targets)
+    rng.shuffle(name_targets)
     losses = []
     for index in range(steps):
         optimizer.zero_grad(set_to_none=True)
@@ -62,9 +103,27 @@ def train(decoder, block, language, memory, steps, contrast_weight=0., *, refere
         reference_loss = torch.nn.functional.cross_entropy(logits, torch.tensor(tail, device=logits.device))
         (language_loss + reference_weight * reference_loss).backward()
 
+        routing_loss = 0.
+        if routing_targets:
+            routing_prompt, target = routing_targets[index % len(routing_targets)]
+            actual = routing_features(decoder, routing_prompt)
+            distance = (actual - target.to(actual)).square().sum(dim=-1).mean() / 2
+            (routing_weight * distance).backward()
+            routing_loss = distance.item()
+
+        name_loss = 0.
+        if name_targets:
+            name_prompt, positions, target = name_targets[index % len(name_targets)]
+            features = routing_features(decoder, name_prompt)
+            score = name_head(intent_features(features[-1], features[positions]))
+            loss = torch.nn.functional.smooth_l1_loss(score, target.to(score))
+            (name_weight * loss).backward()
+            name_loss = loss.item()
+
         batch = batches[index % len(batches)]
         metrics = dict(language_kl=language_loss.item(), reference_ce=reference_loss.item(),
-                       memory_kl=0., value_ce=0., memory_contrast=0., first_token_margin=0.)
+                       memory_kl=0., value_ce=0., memory_contrast=0., first_token_margin=0.,
+                       routing_distance=routing_loss, name_score_loss=name_loss)
         for (prompt, tail, kwargs, teacher), contrast in batch:
             logits = memory_logits(decoder, prompt, tail, kwargs)
             memory_loss = divergence(logits, teacher)

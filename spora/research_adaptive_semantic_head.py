@@ -46,13 +46,13 @@ class AdaptiveSemanticHead(nn.Module):
         with torch.no_grad():
             self.gates.bias.copy_(torch.tensor([2., -2.]))
 
-    def adjusted(self, hidden, slot):
+    def adjusted(self, hidden, slot, *, detach_slot=True):
         if (not isinstance(hidden, torch.Tensor) or hidden.ndim < 2
                 or hidden.shape[-1] != self.base.in_features or not isinstance(slot, torch.Tensor)
                 or slot.shape[-1] != self.base.in_features):
             raise ValueError('Invalid hidden state or semantic vector')
         values = hidden.float()
-        slot = slot.detach().to(device=values.device, dtype=values.dtype)
+        slot = (slot.detach() if detach_slot else slot).to(device=values.device, dtype=values.dtype)
         while slot.ndim < values.ndim:
             slot = slot.unsqueeze(-2)
         if slot.ndim != values.ndim or slot.shape[0] not in (1, values.shape[0]):

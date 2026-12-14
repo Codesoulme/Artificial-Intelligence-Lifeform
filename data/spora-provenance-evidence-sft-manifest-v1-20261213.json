@@ -1,0 +1,9 @@
+{
+  "format": "spora-provenance-evidence-sft-manifest-v1",
+  "train_examples": 66,
+  "dev_examples": 24,
+  "train_skipped_without_evidence": 14,
+  "dev_skipped_without_evidence": 0,
+  "train_sha256": "7ece8f794bc4e436aaee0d9531a1c6af26dbaa3077c90116d0ce6769bc9b53ac",
+  "dev_sha256": "d249d36d515087bad9c51f0560a0405ad53f83f6914b299930a9433240f4bee3"
+}

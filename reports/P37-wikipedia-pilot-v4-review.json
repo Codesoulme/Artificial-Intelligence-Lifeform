@@ -1,0 +1,125 @@
+{
+  "review": "P37 Wikipedia pilot v4 independent content and packaging review",
+  "run_path": "D:/SPORA/runs/wikipedia-chinese-data-v4",
+  "reviewed_at": "2026-11-08",
+  "scope": {
+    "development": "All 1337 rows reviewed",
+    "test": "All 1362 rows reviewed",
+    "train": "200 evenly spaced rows reviewed, including first and last; full train content was not reviewed",
+    "checks": [
+      "coherent encyclopedic prose and list/disambiguation residue",
+      "title/category residue and source markup residue",
+      "simplified/traditional script mixing",
+      "factual-claim and privacy/sensitive-information risk cues",
+      "punctuation anomalies",
+      "JSONL schema, manifest file SHA-256 values, record counts, and split-group isolation"
+    ],
+    "training_performed": false,
+    "data_modified": false
+  },
+  "approved_for_pilot": false,
+  "decision": {
+    "status": "not_approved",
+    "reason": "The held-out rows contain frequent empty parenthetical fields, mixed simplified/traditional text, source markup artifacts, list/disambiguation remnants, and punctuation anomalies. The material is not clean enough for even a short pilot without a further cleanup and review pass.",
+    "pilot_limit": "No pilot approval granted by this report."
+  },
+  "reviewed_rows": {
+    "pretrain-development.jsonl": 1337,
+    "pretrain-test.jsonl": 1362,
+    "pretrain-train.jsonl_sample": 200,
+    "heldout_total": 2699,
+    "train_total": 10755
+  },
+  "issue_statistics": {
+    "pretrain-development.jsonl": {
+      "rows": 1337,
+      "rows_with_any_flag": 1048,
+      "empty_parentheses": 448,
+      "mixed_simplified_traditional": 783,
+      "factual_claim_needs_source_check": 200,
+      "privacy_sensitive_cue": 9,
+      "direct_identifier_pattern": 0,
+      "markup_artifact": 74,
+      "list_or_disambiguation": 42,
+      "category_residue": 0,
+      "orphan_latin_tail": 3,
+      "punctuation_anomaly": 46
+    },
+    "pretrain-test.jsonl": {
+      "rows": 1362,
+      "rows_with_any_flag": 1063,
+      "empty_parentheses": 453,
+      "mixed_simplified_traditional": 832,
+      "factual_claim_needs_source_check": 194,
+      "privacy_sensitive_cue": 9,
+      "direct_identifier_pattern": 0,
+      "markup_artifact": 62,
+      "list_or_disambiguation": 33,
+      "category_residue": 0,
+      "orphan_latin_tail": 7,
+      "punctuation_anomaly": 44
+    },
+    "pretrain-train_sample": {
+      "sample_rows": 200,
+      "empty_parentheses": 71,
+      "mixed_simplified_traditional": 117,
+      "factual_claim_needs_source_check": 24,
+      "privacy_sensitive_cue": 1,
+      "direct_identifier_pattern": 0,
+      "markup_artifact": 13,
+      "list_or_disambiguation": 3,
+      "orphan_latin_tail": 1,
+      "punctuation_anomaly": 3
+    },
+    "interpretation": {
+      "coherence": "Most rows are recognizable encyclopedia text, but flagged list/disambiguation rows and markup artifacts are not clean single-topic prose."
+      ,"facts": "Factual claims were not externally verified; the count records claims requiring source checking, not confirmed falsehoods."
+      ,"privacy": "No direct phone, email, or ID pattern was detected by the scan. Cue counts do not establish absence of personal or sensitive information."
+      ,"script": "Mixed-script counts reflect rows containing both members of a conservative simplified/traditional character-pair set."
+    }
+  },
+  "integrity": {
+    "manifest_sha256": "1737ddfe1df8dc3fdad5b215891891276ebfa0e116068e54c8cce3330d0c9994",
+    "manifest_file_sha256_matches": true,
+    "record_counts": {
+      "train": 10755,
+      "development": 1337,
+      "test": 1362
+    },
+    "split_counts_observed": {
+      "train": 10755,
+      "development": 1337,
+      "test": 1362
+    },
+    "jsonl_schema_valid": true,
+    "split_group_isolation": {
+      "groups_total": 13454,
+      "duplicate_group_count": 0,
+      "duplicate_sha256_count": 0,
+      "cross_split_group_count": 0
+    },
+    "file_sha256": {
+      "dialogue-development-tokens.jsonl": "557953b8ddd21120d7168802b36b8752c9e44a4ee386e4520723bd291902c303",
+      "dialogue-development.jsonl": "da2deb84ad158d71946e651493e877a1ca7adcd8744361d0c75aa47df4535b02",
+      "dialogue-test-tokens.jsonl": "d1ec52f62d1f769b34428e4c4734f1fdc70d21a12ef8a283cd1133d8da9aeed9",
+      "dialogue-test.jsonl": "0f5cec08b066aece858ba7a49d59cafc52e07e736508aaee94e1ac5a56366a04",
+      "dialogue-train-tokens.jsonl": "9696007fcfac1103ab14a8b597cdb30e258cee2f69f37c5b7936e43893a1058c",
+      "dialogue-train.jsonl": "2629f0c8668ef6736c2a0431f0681c24944299e5d60c8ae8ac78d688b565973e",
+      "focus-tokens.json": "c9884b46d44d2f8b0512c9f1346a43b728a091bbc55726fdfaef0450687db6a5",
+      "pretrain-development.bin": "3aa7c853553c219cbbb618df7d749e360a0b5c5e5feb321d09ecbce8296205ca",
+      "pretrain-development.jsonl": "9c72ae711c8b8ab4a14201608d9db205d4652f5e673bcdc1d127ebf0b9cb487a",
+      "pretrain-test.bin": "a75986af6ecc0186fabf896da3a260804351cd43153555813f7c91c1331e77e7",
+      "pretrain-test.jsonl": "b5804988609bf25753437aab6b96a1afb1033bc8613a6f78615e3d8d7140965b",
+      "pretrain-train.bin": "29d096ccf54a0de7d121e74c445f66cf4991c49d06eb68c5e0c833506c047199",
+      "pretrain-train.jsonl": "addfa95287fc8d72d193c0f554f3ef1aabbf250f8a881839cd749bb7035ab0a9",
+      "tokenizer.json": "b3629001784896437c4aa9f279f6b4cdc5a534be191b537009e7293f971fda20"
+    },
+    "all_manifest_file_sha256_matches": true
+  },
+  "limitations": [
+    "No external fact checking was performed.",
+    "The privacy scan is pattern and cue based and cannot certify privacy absence.",
+    "The train result is an evenly spaced sample, not a full train review.",
+    "Wikipedia content remains subject to CC BY-SA 4.0 attribution and share-alike obligations."
+  ]
+}

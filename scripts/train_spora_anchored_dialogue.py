@@ -141,12 +141,14 @@ def rollout_followups(decoder, tokenizer):
     return examples
 
 
-def fit(runtime, tokenizer, steps, *, on_policy=False):
+def fit(runtime, tokenizer, steps, *, on_policy=False, teacher_weight=0.20):
     decoder = runtime.decoder
     short, long, memory = get_training(tokenizer, runtime.organism)
     rng = random.Random(SEED)
     memory_reference = teacher_targets(decoder, memory)
-    retention = rng.sample(short, 24)
+    # Full-vocabulary teacher logits are expensive: keep a bounded replay set
+    # instead of materializing one distribution for every dialogue sample.
+    retention = rng.sample(short, min(48, len(short)))
     reference = teacher_targets(decoder, retention)
     pools = [short, long, memory, retention]
     schedule = (0, 1, 0, 2, 1, 3, 0, 1)
@@ -175,7 +177,8 @@ def fit(runtime, tokenizer, steps, *, on_policy=False):
             loss = F.cross_entropy(logits, labels)
         else:
             target = (memory_reference if kind == 2 else reference)[index].float().log_softmax(-1)
-            loss = divergence(logits, target) * (2. if kind == 2 else .65)
+            replay_weight = 2. if kind == 2 else (.65 + teacher_weight)
+            loss = divergence(logits, target) * replay_weight
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(parameters, 1., error_if_nonfinite=True)
@@ -189,6 +192,7 @@ def fit(runtime, tokenizer, steps, *, on_policy=False):
             print('Dialogue fit', row, flush=True)
     decoder.requires_grad_(False)
     return {'steps': steps, 'rank': RANK, 'layers': list(LAYERS), 'on_policy': on_policy,
+            'teacher_weight': teacher_weight,
             'pool_sizes': [len(pool) for pool in pools], 'trace': trace}
 
 
@@ -237,7 +241,8 @@ def main(args):
     academic = list(ceval_questions(args.ceval, tokenizer))
     parent = assess(runtime, tokenizer, academic)
     print('Evaluated anchored parent', flush=True)
-    training = fit(runtime, tokenizer, args.steps, on_policy=args.on_policy)
+    training = fit(runtime, tokenizer, args.steps, on_policy=args.on_policy,
+                   teacher_weight=args.teacher_weight)
     candidate = assess(runtime, tokenizer, academic)
     if individual != frozen_digest(runtime.organism, runtime.state) or any(
         sha(path) != digest for path, digest in inputs.items()
@@ -262,9 +267,10 @@ if __name__ == '__main__':
     parser.add_argument('--ceval', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--steps', type=int, default=192)
+    parser.add_argument('--teacher-weight', type=float, default=.20)
     parser.add_argument('--verify-report', type=Path)
     parser.add_argument('--on-policy', action='store_true', help='Train follow-ups on the loaded model’s actual replies')
     args = parser.parse_args()
-    if args.steps < 8:
-        parser.error('--steps must be at least 8')
+    if args.steps < 8 or args.teacher_weight < 0:
+        parser.error('--steps must be at least 8 and teacher weight must be nonnegative')
     main(args)

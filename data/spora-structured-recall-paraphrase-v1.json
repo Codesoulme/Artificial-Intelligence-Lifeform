@@ -1,0 +1,162 @@
+{
+  "format": "spora-structured-recall-paraphrase-v1",
+  "records": [
+    {
+      "key": 16,
+      "identity": "小梅",
+      "fact": "喜欢喝咖啡",
+      "relation": "drink_preference"
+    },
+    {
+      "key": 22,
+      "identity": "阿宁",
+      "fact": "喜欢喝水",
+      "relation": "drink_preference"
+    },
+    {
+      "key": 35,
+      "identity": "小雨",
+      "fact": "住在杭州",
+      "relation": "residence"
+    },
+    {
+      "key": 51,
+      "identity": "阿哲",
+      "fact": "工作是软件工程师",
+      "relation": "occupation"
+    },
+    {
+      "key": 27,
+      "identity": "小岚",
+      "fact": "年龄24岁",
+      "relation": "age"
+    }
+  ],
+  "cases": [
+    {
+      "question": "小梅喜欢喝什么？",
+      "expected_key": 16,
+      "kind": "positive"
+    },
+    {
+      "question": "梅梅平时爱喝什么？",
+      "expected_key": 16,
+      "kind": "positive_alias"
+    },
+    {
+      "question": "小梅最常喝什么？",
+      "expected_key": 16,
+      "kind": "positive_paraphrase"
+    },
+    {
+      "question": "小梅喜欢喝哪类饮品？",
+      "expected_key": 16,
+      "kind": "positive_paraphrase"
+    },
+    {
+      "question": "小梅平时喝什么？",
+      "expected_key": 16,
+      "kind": "positive_paraphrase"
+    },
+    {
+      "question": "阿宁喜欢喝什么？",
+      "expected_key": 22,
+      "kind": "positive"
+    },
+    {
+      "question": "小宁最爱喝什么？",
+      "expected_key": 22,
+      "kind": "positive_alias"
+    },
+    {
+      "question": "阿宁常喝哪种饮料？",
+      "expected_key": 22,
+      "kind": "positive_paraphrase"
+    },
+    {
+      "question": "小雨住在哪里？",
+      "expected_key": 35,
+      "kind": "positive"
+    },
+    {
+      "question": "雨雨居住在哪？",
+      "expected_key": 35,
+      "kind": "positive_alias"
+    },
+    {
+      "question": "小雨家在哪里？",
+      "expected_key": 35,
+      "kind": "positive_paraphrase"
+    },
+    {
+      "question": "小雨生活在什么地方？",
+      "expected_key": 35,
+      "kind": "positive_paraphrase"
+    },
+    {
+      "question": "阿哲做什么工作？",
+      "expected_key": 51,
+      "kind": "positive"
+    },
+    {
+      "question": "哲哥的职业是什么？",
+      "expected_key": 51,
+      "kind": "positive_alias"
+    },
+    {
+      "question": "阿哲在哪里上班？",
+      "expected_key": 51,
+      "kind": "positive_paraphrase"
+    },
+    {
+      "question": "小岚多大？",
+      "expected_key": 27,
+      "kind": "positive"
+    },
+    {
+      "question": "岚岚年龄多少？",
+      "expected_key": 27,
+      "kind": "positive_alias"
+    },
+    {
+      "question": "小岚几岁？",
+      "expected_key": 27,
+      "kind": "positive_paraphrase"
+    },
+    {
+      "question": "小梅喜欢什么颜色？",
+      "expected_key": null,
+      "kind": "negative_cross_relation"
+    },
+    {
+      "question": "小梅住在哪里？",
+      "expected_key": null,
+      "kind": "negative_cross_relation"
+    },
+    {
+      "question": "小雨喜欢喝什么？",
+      "expected_key": null,
+      "kind": "negative_cross_relation"
+    },
+    {
+      "question": "阿哲年龄多大？",
+      "expected_key": null,
+      "kind": "negative_cross_relation"
+    },
+    {
+      "question": "小梅今天心情如何？",
+      "expected_key": null,
+      "kind": "negative_unrelated"
+    },
+    {
+      "question": "小梅的朋友喜欢喝什么？",
+      "expected_key": null,
+      "kind": "negative_relation"
+    },
+    {
+      "question": "阿松喜欢喝什么？",
+      "expected_key": null,
+      "kind": "negative_unknown_identity"
+    }
+  ]
+}

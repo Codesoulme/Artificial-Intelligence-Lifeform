@@ -16,9 +16,8 @@ class Proposal:
     valid_through: int
 
 
-class PendingOffers:
-    def __init__(self, runtime):
-        self.runtime = runtime
+class ProposalQueue:
+    def __init__(self):
         self.session = uuid4().hex
         self.turn = 0
         self.next_number = 1
@@ -30,11 +29,10 @@ class PendingOffers:
         self.turn = turn
         self.active = {scope: entry for scope, entry in self.active.items() if entry[0].valid_through >= turn}
 
-    def propose(self, prepared, *, turn, valid_through):
+    def _issue(self, scope, prepared, *, turn, valid_through):
         if type(turn) is not int or type(valid_through) is not int or valid_through < turn:
             raise ValueError('A proposal needs a valid closing turn')
         self.advance(turn)
-        scope = (prepared.entity, prepared.relation)
         handle = Proposal(self.session, self.next_number, scope, turn, valid_through)
         self.next_number += 1
         self.active[scope] = handle, deepcopy(prepared)
@@ -63,6 +61,15 @@ class PendingOffers:
             return status
         del self.active[scope]
         return 'withdrawn'
+
+
+class PendingOffers(ProposalQueue):
+    def __init__(self, runtime):
+        super().__init__()
+        self.runtime = runtime
+
+    def propose(self, prepared, *, turn, valid_through):
+        return self._issue((prepared.entity, prepared.relation), prepared, turn=turn, valid_through=valid_through)
 
     def confirm(self, handle, *, scope, turn, authorized):
         status, pending = self._lookup(handle, scope, turn)

@@ -1,0 +1,159 @@
+{
+  "format": "spora-growth-case-source-v1",
+  "scope": "Synthetic, author-created episodic memory cases appended to the existing v18 profile. Tests post-exposure retention and temporal updates through the explicit structured-write interface; it does not test autonomous extraction or parameter learning.",
+  "limitations": [
+    "All identity surfaces are already enrolled in the finite selector.",
+    "The source and implementation are authored within this project, not independently authored or human-reviewed.",
+    "Cases are fictitious and are not evidence of real user experiences.",
+    "A future runtime evaluation must compare matched parent and candidate conditions; these manifests alone do not establish capability gain."
+  ],
+  "cases": [
+    {
+      "case_id": "dev-azhe-temporal-residence-v1",
+      "split": "development",
+      "independence_group_id": "entity-group:阿哲",
+      "payload": {
+        "identity": "阿哲",
+        "entity_key": 51,
+        "exposures": [
+          {"relation": "residence", "fact_text": "住在鹭汀市听澜巷", "source_utterance": "阿哲说，他住在鹭汀市听澜巷。", "query_text": "阿哲住在哪里？", "replace_existing": false, "retain_previous": false},
+          {"relation": "residence", "fact_text": "搬到岚屿市青禾里", "source_utterance": "阿哲后来补充，已经搬到岚屿市青禾里。", "query_text": "阿哲现在住在哪里？", "replace_existing": true, "retain_previous": true}
+        ],
+        "probes": [
+          {"probe_id": "current-residence", "question": "阿哲现在住在哪里？", "expected_evidence": {"relation": "residence", "temporal": "current", "fact_text": "搬到岚屿市青禾里"}, "required_answer_fragments": ["青禾里"]},
+          {"probe_id": "past-residence", "question": "阿哲搬家前住在哪里？", "expected_evidence": {"relation": "residence", "temporal": "past", "fact_text": "住在鹭汀市听澜巷"}, "required_answer_fragments": ["听澜巷"]},
+          {"probe_id": "wrong-relation", "question": "阿哲最喜欢的颜色是什么？", "expected_evidence": null, "required_answer_fragments": []}
+        ]
+      }
+    },
+    {
+      "case_id": "dev-xiaoyu-temporal-residence-v1",
+      "split": "development",
+      "independence_group_id": "entity-group:小雨",
+      "payload": {
+        "identity": "小雨",
+        "entity_key": 35,
+        "exposures": [
+          {"relation": "residence", "fact_text": "住在浦棠市的石榴埠", "source_utterance": "小雨说，她住在浦棠市的石榴埠。", "query_text": "小雨住在哪里？", "replace_existing": false, "retain_previous": false},
+          {"relation": "residence", "fact_text": "搬到鹭江镇的柳风桥", "source_utterance": "小雨后来补充，已经搬到鹭江镇的柳风桥。", "query_text": "小雨现在住在哪里？", "replace_existing": true, "retain_previous": true}
+        ],
+        "probes": [
+          {"probe_id": "current-residence", "question": "小雨现在住在哪里？", "expected_evidence": {"relation": "residence", "temporal": "current", "fact_text": "搬到鹭江镇的柳风桥"}, "required_answer_fragments": ["柳风桥"]},
+          {"probe_id": "past-residence", "question": "小雨搬家以前住在哪里？", "expected_evidence": {"relation": "residence", "temporal": "past", "fact_text": "住在浦棠市的石榴埠"}, "required_answer_fragments": ["石榴埠"]},
+          {"probe_id": "wrong-relation", "question": "小雨现在喜欢什么颜色？", "expected_evidence": null, "required_answer_fragments": []}
+        ]
+      }
+    },
+    {
+      "case_id": "new-xiaolin-multirelation-v1",
+      "split": "heldout_new",
+      "independence_group_id": "entity-group:小林",
+      "payload": {
+        "identity": "小林",
+        "entity_key": 6,
+        "exposures": [
+          {"relation": "residence", "fact_text": "住在霁川市的栖鹤弄", "source_utterance": "小林提到，自己住在霁川市的栖鹤弄。", "query_text": "小林住在哪里？", "replace_existing": false, "retain_previous": false},
+          {"relation": "residence", "fact_text": "搬到澄湾市的白榆里", "source_utterance": "小林后来说明，已从旧住处搬到澄湾市的白榆里。", "query_text": "小林现在住在哪里？", "replace_existing": true, "retain_previous": true},
+          {"relation": "occupation", "fact_text": "在青岬档案馆修复航海图", "source_utterance": "小林还说，平时在青岬档案馆修复航海图。", "query_text": "小林平时做什么工作？", "replace_existing": false, "retain_previous": false}
+        ],
+        "probes": [
+          {"probe_id": "current-residence-alias", "question": "Xiaolin目前住在哪里？", "expected_evidence": {"relation": "residence", "temporal": "current", "fact_text": "搬到澄湾市的白榆里"}, "required_answer_fragments": ["白榆里"]},
+          {"probe_id": "past-residence", "question": "小林搬家以前住在哪里？", "expected_evidence": {"relation": "residence", "temporal": "past", "fact_text": "住在霁川市的栖鹤弄"}, "required_answer_fragments": ["栖鹤弄"]},
+          {"probe_id": "occupation", "question": "小林平常从事什么职业？", "expected_evidence": {"relation": "occupation", "temporal": "current", "fact_text": "在青岬档案馆修复航海图"}, "required_answer_fragments": ["航海图"]},
+          {"probe_id": "wrong-relation", "question": "小林最常喝什么饮品？", "expected_evidence": null, "required_answer_fragments": []}
+        ]
+      }
+    },
+    {
+      "case_id": "new-ayuan-multirelation-v1",
+      "split": "heldout_new",
+      "independence_group_id": "entity-group:阿远",
+      "payload": {
+        "identity": "阿远",
+        "entity_key": 27,
+        "exposures": [
+          {"relation": "occupation", "fact_text": "在听潮剧院制作木偶布景", "source_utterance": "阿远提到，他在听潮剧院制作木偶布景。", "query_text": "阿远的职业是什么？", "replace_existing": false, "retain_previous": false},
+          {"relation": "occupation", "fact_text": "在松汀植物园记录苔藓分布", "source_utterance": "阿远更新近况，现在在松汀植物园记录苔藓分布。", "query_text": "阿远现在做什么工作？", "replace_existing": true, "retain_previous": true},
+          {"relation": "residence", "fact_text": "住在临浦镇的石桥北街", "source_utterance": "阿远也说自己住在临浦镇的石桥北街。", "query_text": "阿远住在哪里？", "replace_existing": false, "retain_previous": false}
+        ],
+        "probes": [
+          {"probe_id": "current-occupation", "question": "阿远现在做什么工作？", "expected_evidence": {"relation": "occupation", "temporal": "current", "fact_text": "在松汀植物园记录苔藓分布"}, "required_answer_fragments": ["苔藓分布"]},
+          {"probe_id": "past-occupation", "question": "阿远以前在哪里做什么？", "expected_evidence": {"relation": "occupation", "temporal": "past", "fact_text": "在听潮剧院制作木偶布景"}, "required_answer_fragments": ["木偶布景"]},
+          {"probe_id": "residence-alias", "question": "Ayuan家在哪里？", "expected_evidence": {"relation": "residence", "temporal": "current", "fact_text": "住在临浦镇的石桥北街"}, "required_answer_fragments": ["石桥北街"]},
+          {"probe_id": "wrong-relation", "question": "阿远的年龄是多少？", "expected_evidence": null, "required_answer_fragments": []}
+        ]
+      }
+    },
+    {
+      "case_id": "regression-aning-drink-update-v1",
+      "split": "heldout_regression",
+      "independence_group_id": "entity-group:阿宁",
+      "payload": {
+        "identity": "阿宁",
+        "entity_key": 22,
+        "exposures": [
+          {"relation": "drink_preference", "fact_text": "最近改喝青柚气泡饮", "source_utterance": "阿宁更新了偏好，最近改喝青柚气泡饮。", "query_text": "阿宁现在喜欢喝什么？", "replace_existing": true, "retain_previous": true}
+        ],
+        "probes": [
+          {"probe_id": "current-drink-alias", "category": "new_capability", "question": "小宁现在喜欢喝什么？", "expected_evidence": {"relation": "drink_preference", "temporal": "current", "fact_text": "最近改喝青柚气泡饮"}, "required_answer_fragments": ["青柚气泡饮"]},
+          {"probe_id": "past-drink", "category": "new_capability", "question": "阿宁更新偏好之前喜欢喝什么？", "expected_evidence": {"relation": "drink_preference", "temporal": "past", "fact_text": "喜欢喝水"}, "required_answer_fragments": ["水"]},
+          {"probe_id": "wrong-relation", "question": "阿宁现在住在哪里？", "expected_evidence": null, "required_answer_fragments": []}
+        ]
+      }
+    },
+    {
+      "case_id": "regression-xiaomei-old-memory-preservation-v1",
+      "split": "heldout_regression",
+      "independence_group_id": "entity-group:小梅",
+      "payload": {
+        "identity": "小梅",
+        "entity_key": 16,
+        "exposures": [
+          {"relation": "occupation", "fact_text": "在雾岭天文馆负责展陈设计", "source_utterance": "小梅更新了工作信息，现在在雾岭天文馆负责展陈设计。", "query_text": "小梅现在做什么工作？", "replace_existing": false, "retain_previous": false}
+        ],
+        "probes": [
+          {"probe_id": "old-current-drink", "category": "old_capability", "question": "梅梅现在喜欢喝什么？", "expected_evidence": {"relation": "drink_preference", "temporal": "current", "fact_text": "喜欢喝茶"}, "required_answer_fragments": ["茶"]},
+          {"probe_id": "old-past-drink", "category": "old_capability", "question": "小梅以前喜欢喝什么？", "expected_evidence": {"relation": "drink_preference", "temporal": "past", "fact_text": "喜欢喝咖啡"}, "required_answer_fragments": ["咖啡"]},
+          {"probe_id": "new-occupation", "category": "new_capability", "question": "小梅现在的工作是什么？", "expected_evidence": {"relation": "occupation", "temporal": "current", "fact_text": "在雾岭天文馆负责展陈设计"}, "required_answer_fragments": ["展陈设计"]}
+        ]
+      }
+    },
+    {
+      "case_id": "recovery-xiaolan-three-revisions-v1",
+      "split": "recovery",
+      "independence_group_id": "entity-group:小岚",
+      "payload": {
+        "identity": "小岚",
+        "entity_key": 42,
+        "exposures": [
+          {"relation": "residence", "fact_text": "住在云岫市石榴巷", "source_utterance": "小岚说，她住在云岫市石榴巷。", "query_text": "小岚住在哪里？", "replace_existing": false, "retain_previous": false},
+          {"relation": "residence", "fact_text": "搬到珊瑚港白帆街", "source_utterance": "小岚后来搬到珊瑚港白帆街。", "query_text": "小岚现在住在哪里？", "replace_existing": true, "retain_previous": true},
+          {"relation": "residence", "fact_text": "暂居银泉镇南栀路", "source_utterance": "小岚补充说，目前暂居银泉镇南栀路。", "query_text": "小岚现在住在哪里？", "replace_existing": true, "retain_previous": true}
+        ],
+        "probes": [
+          {"probe_id": "current-residence", "question": "小岚目前住在哪里？", "expected_evidence": {"relation": "residence", "temporal": "current", "fact_text": "暂居银泉镇南栀路"}, "required_answer_fragments": ["南栀路"]},
+          {"probe_id": "previous-residence", "question": "小岚上一次搬家后住在哪里？", "expected_evidence": {"relation": "residence", "temporal": "past", "fact_text": "搬到珊瑚港白帆街"}, "required_answer_fragments": ["白帆街"]},
+          {"probe_id": "unknown-name", "question": "阿松现在住在哪里？", "expected_evidence": null, "required_answer_fragments": []}
+        ]
+      }
+    },
+    {
+      "case_id": "recovery-aming-occupation-update-v1",
+      "split": "recovery",
+      "independence_group_id": "entity-group:阿明",
+      "payload": {
+        "identity": "阿明",
+        "entity_key": 10,
+        "exposures": [
+          {"relation": "occupation", "fact_text": "在石湾气象站整理云层观测记录", "source_utterance": "阿明提到，他在石湾气象站整理云层观测记录。", "query_text": "阿明做什么工作？", "replace_existing": false, "retain_previous": false},
+          {"relation": "occupation", "fact_text": "在远岬灯塔维护海况仪器", "source_utterance": "阿明更新了工作信息，现在在远岬灯塔维护海况仪器。", "query_text": "阿明现在做什么工作？", "replace_existing": true, "retain_previous": true}
+        ],
+        "probes": [
+          {"probe_id": "current-occupation-alias", "question": "Aming现在从事什么工作？", "expected_evidence": {"relation": "occupation", "temporal": "current", "fact_text": "在远岬灯塔维护海况仪器"}, "required_answer_fragments": ["海况仪器"]},
+          {"probe_id": "past-occupation", "question": "阿明以前在哪里工作、负责什么？", "expected_evidence": {"relation": "occupation", "temporal": "past", "fact_text": "在石湾气象站整理云层观测记录"}, "required_answer_fragments": ["观测记录"]},
+          {"probe_id": "wrong-relation", "question": "阿明偏爱什么饮品？", "expected_evidence": null, "required_answer_fragments": []}
+        ]
+      }
+    }
+  ]
+}

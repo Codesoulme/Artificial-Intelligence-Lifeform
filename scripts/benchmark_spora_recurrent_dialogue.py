@@ -14,6 +14,7 @@ from scripts.audit_spora_recurrent_attention import (
 )
 from scripts.train_spora_dialogue_composition import settings_for
 from spora.pretrained_attention import SPORAPositionTable
+from spora.research_opening_exact_attention import OpeningExactDecodeLayer
 from spora.research_recurrent_decode import DynamicCache, RecurrentDecodeLayer, load_recurrent_replacements, replace
 
 
@@ -102,8 +103,10 @@ def cached_bytes(cache):
     for index, layer in enumerate(cache.layers):
         tensors = (layer.keys, layer.values)
         if isinstance(layer, RecurrentDecodeLayer):
-            tensors = layer.state.tensors()
-        storage[index] = sum(tensor.untyped_storage().nbytes() for tensor in tensors)
+            tensors = () if layer.state is None else layer.state.tensors()
+        if isinstance(layer, OpeningExactDecodeLayer) and layer.exact is not None:
+            tensors = (*tensors, *layer.exact)
+        storage[index] = sum(tensor.untyped_storage().nbytes() for tensor in tensors if tensor is not None)
     return storage
 
 

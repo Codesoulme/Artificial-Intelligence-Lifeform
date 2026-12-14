@@ -706,3 +706,20 @@ GPU 实验用时约 117 秒，峰值显存约 3.80 GiB，输入文件摘要通�
 .venv/Scripts/python.exe scripts/audit_awake_fourth_block.py --layer12 runs/awake-layer12-paired-contrast-v1/layer-12.pt --layer18 runs/awake-native-block-v2/layer-18.pt --layer24 runs/awake-layer24-fourth-block-v1/layer-24.pt --layer21 runs/awake-layer21-fifth-block-v1/layer-21.pt --layer27 runs/awake-layer27-history-replay-v1/layer-27.pt --ceval runs/ceval-layer12-fresh-617524a --subjects high_school_biology middle_school_geography high_school_history --layer 25 --reference-weight 0 --history-replay --first-token-weight 0.5 --output runs/awake-layer25-seventh-block-v1
 .venv/Scripts/python.exe scripts/audit_awake_fourth_block.py --layer12 runs/awake-layer12-paired-contrast-v1/layer-12.pt --layer18 runs/awake-native-block-v2/layer-18.pt --layer24 runs/awake-layer24-fourth-block-v1/layer-24.pt --layer21 runs/awake-layer21-fifth-block-v1/layer-21.pt --layer27 runs/awake-layer27-history-replay-v1/layer-27.pt --ceval runs/ceval-layer9-holdout-617524a --subjects high_school_chemistry middle_school_politics education_science --compare-candidates runs/awake-layer25-seventh-block-v1/layer-25.pt --output runs/awake-layer25-seventh-block-held-v1
 ```
+
+## 第 25 层候选接入运行入口
+
+此前聊天入口支持第 12、18、21、24、27 层候选，但无法加载第 25 层。本轮新增 `--layer25-native`，并要求第 27 层先加载；启动时比较候选报告的 `fixed_layers` 与当前已加载摘要，继续使用底座、个体检查点和训练候选的 SHA-256 绑定。
+
+在名称保持候选 `runs/awake-layer25-name-alignment-v1/layer-25.pt` 上，使用临时 awake 状态和隔离记忆运行聊天入口。序列为清醒、点名查询饮品、连续改问职业和到访地点、睡眠、唤醒。结果如下：
+
+| 项目 | 结果 |
+|---|---:|
+| 名称读取 | `孢子` |
+| 饮品读取 | `米香玄米茶` |
+| 同人物职业追问 | `织机检修师` |
+| 同人物地点追问 | `新荷档案馆` |
+| 睡眠回放 | `replay_verified`，1 条，0 个差异 |
+| 唤醒后状态 | `needs_observation`，符合睡眠后需新观察的约束 |
+
+第 25 层在离线六层骨干对照中保持 `18/51` C-Eval、`12/12` 现值、`12/12` 新地址和 `6/6` 追加记忆；名称保持训练的重载结果与训练后完全一致。该候选改善了结构接入和身份路由的可验证性，但尚未证明自由聊天质量提升，仍不设为默认权重。

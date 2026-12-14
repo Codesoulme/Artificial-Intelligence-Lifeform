@@ -122,12 +122,14 @@ def read_recent_snapshots(path, revision, limit):
     return list(latest.values())
 
 
-def commit_banks(path, payload, revision, digests, *, changed=(), archive=None, recorded=None, repairs=(), hook=None):
+def commit_banks(path, payload, revision, digests, *, changed=(), archive=None, recorded=None, repairs=(),
+                 retire=(), hook=None):
     tensors = _tensors(payload)
-    if not set(digests) <= tensors.keys():
-        raise ValueError('Bank tensor removal is unsupported')
+    retired = set(retire)
+    if set(digests) - tensors.keys() != retired:
+        raise ValueError('Bank tensor retirement must be explicit')
     staged = {}
-    next_digests = dict(digests)
+    next_digests = {key: digest for key, digest in digests.items() if key not in retired}
     for key in (tensors.keys() - digests.keys()) | set(changed):
         record = pack(tensors[key])
         if digests.get(key) != record[-1]:
@@ -145,17 +147,17 @@ def commit_banks(path, payload, revision, digests, *, changed=(), archive=None, 
         path.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=path.parent, prefix='.bank-init-') as folder:
             temporary = Path(folder) / 'banks.sqlite3'
-            next_revision = _commit(temporary, manifest, staged, revision, previous, snapshot, repairs, hook)
+            next_revision = _commit(temporary, manifest, staged, revision, previous, snapshot, repairs, retired, hook)
             try:
                 os.link(temporary, path)
             except FileExistsError as error:
                 raise RevisionConflict('Continuous memory was created by another writer') from error
     else:
-        next_revision = _commit(path, manifest, staged, revision, previous, snapshot, repairs, hook)
+        next_revision = _commit(path, manifest, staged, revision, previous, snapshot, repairs, retired, hook)
     return next_revision, next_digests, sum(len(record[2]) for record in staged.values())
 
 
-def _commit(path, manifest, staged, revision, previous, snapshot, repairs, hook):
+def _commit(path, manifest, staged, revision, previous, snapshot, repairs, retired, hook):
     mode = 'rwc' if revision is None else 'rw'
     with closing(sqlite3.connect(path.as_uri() + '?mode=' + mode, uri=True, timeout=5)) as conn, conn:
         conn.execute('PRAGMA synchronous=FULL')
@@ -170,6 +172,7 @@ def _commit(path, manifest, staged, revision, previous, snapshot, repairs, hook)
             raise RevisionConflict('Continuous memory changed; reload before writing')
         conn.executemany('INSERT OR REPLACE INTO bank_tensors VALUES (?,?,?,?,?,?,?)',
                          [(*key, *record) for key, record in staged.items()])
+        conn.executemany('DELETE FROM bank_tensors WHERE page=? AND field=? AND version=?', sorted(retired))
         next_revision = 0 if revision is None else revision + 1
         if previous is not None:
             conn.execute('CREATE TABLE IF NOT EXISTS bank_history (entity INTEGER NOT NULL, field TEXT NOT NULL, '

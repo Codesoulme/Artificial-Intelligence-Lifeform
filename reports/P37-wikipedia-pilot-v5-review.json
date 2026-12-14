@@ -1,0 +1,127 @@
+{
+  "review": "P37 Wikipedia pilot v5 independent content and integrity review",
+  "run_path": "D:/SPORA/runs/wikipedia-chinese-data-v5",
+  "reviewed_at": "2026-11-08",
+  "scope": {
+    "pretrain-development.jsonl": "All 618 rows reviewed",
+    "pretrain-test.jsonl": "All 640 rows reviewed",
+    "pretrain-train.jsonl": "200 fixed-interval rows reviewed, including first and last",
+    "checks": [
+      "coherent encyclopedia prose",
+      "title/category and list/disambiguation residue",
+      "simplified/traditional script mixing",
+      "factual, privacy, and identifier risk cues",
+      "punctuation anomalies and Wiki markup residue",
+      "manifest/file SHA-256 values, JSONL schema, record counts, and split group isolation"
+    ],
+    "training_performed": false,
+    "data_modified": false
+  },
+  "approved_for_pilot": false,
+  "decision": {
+    "status": "not_approved",
+    "reason": "The held-out rows are mostly recognizable encyclopedia prose, but residual Wiki markup, list/disambiguation material, mixed simplified/traditional writing, punctuation defects, and unverified factual claims remain frequent enough that this report does not approve a pilot.",
+    "pilot_limit": "No pilot approval granted."
+  },
+  "reviewed_rows": {
+    "pretrain-development.jsonl": 618,
+    "pretrain-test.jsonl": 640,
+    "pretrain-train.jsonl_sample": 200,
+    "heldout_total": 1258,
+    "train_total": 5087
+  },
+  "issue_statistics": {
+    "pretrain-development.jsonl": {
+      "rows": 618,
+      "rows_with_any_flag": 431,
+      "mixed_simplified_traditional": 336,
+      "factual_claim_needs_source_check": 158,
+      "wiki_markup_residue": 19,
+      "list_or_disambiguation": 32,
+      "punctuation_anomaly": 8,
+      "empty_parentheses": 0,
+      "category_residue": 0,
+      "orphan_latin_tail": 3,
+      "privacy_sensitive_cue": 1,
+      "direct_identifier_pattern": 0
+    },
+    "pretrain-test.jsonl": {
+      "rows": 640,
+      "rows_with_any_flag": 444,
+      "mixed_simplified_traditional": 351,
+      "factual_claim_needs_source_check": 159,
+      "wiki_markup_residue": 17,
+      "list_or_disambiguation": 25,
+      "punctuation_anomaly": 6,
+      "empty_parentheses": 0,
+      "category_residue": 0,
+      "orphan_latin_tail": 7,
+      "privacy_sensitive_cue": 1,
+      "direct_identifier_pattern": 0
+    },
+    "pretrain-train_sample": {
+      "sample_rows": 200,
+      "method": "200 evenly spaced source rows, including first and last",
+      "mixed_simplified_traditional": 112,
+      "factual_claim_needs_source_check": 44,
+      "wiki_markup_residue": 10,
+      "list_or_disambiguation": 13,
+      "punctuation_anomaly": 1,
+      "empty_parentheses": 0,
+      "category_residue": 0,
+      "orphan_latin_tail": 0,
+      "privacy_sensitive_cue": 1,
+      "direct_identifier_pattern": 0
+    },
+    "interpretation": {
+      "coherence": "Most rows are readable encyclopedia entries. Flagged list/disambiguation rows and markup residues are not clean single-topic prose suitable for an unfiltered pilot corpus.",
+      "facts": "Fact flags identify claims requiring source verification; they are not findings that the claims are false.",
+      "privacy": "No direct phone, email, or ID pattern matched. Cue counts cannot certify absence of personal or sensitive information.",
+      "script": "Mixed-script counts use a conservative set of common simplified/traditional character pairs and are expected for a mixed Chinese Wikipedia source, but remain a consistency issue."
+    }
+  },
+  "integrity": {
+    "manifest_sha256": "9e19bdc31aa9f48d99c44577eb381537de067c708ee0b152d7303bce0f091dde",
+    "manifest_file_sha256_matches": true,
+    "record_counts": {
+      "train": 5087,
+      "development": 618,
+      "test": 640
+    },
+    "split_counts_observed": {
+      "train": 5087,
+      "development": 618,
+      "test": 640
+    },
+    "jsonl_schema_valid": true,
+    "split_group_isolation": {
+      "groups_total": 6345,
+      "duplicate_group_count": 0,
+      "cross_split_group_count": 0,
+      "duplicate_record_sha256_count": 0
+    },
+    "file_sha256": {
+      "dialogue-development-tokens.jsonl": "557953b8ddd21120d7168802b36b8752c9e44a4ee386e4520723bd291902c303",
+      "dialogue-development.jsonl": "da2deb84ad158d71946e651493e877a1ca7adcd8744361d0c75aa47df4535b02",
+      "dialogue-test-tokens.jsonl": "d1ec52f62d1f769b34428e4c4734f1fdc70d21a12ef8a283cd1133d8da9aeed9",
+      "dialogue-test.jsonl": "0f5cec08b066aece858ba7a49d59cafc52e07e736508aaee94e1ac5a56366a04",
+      "dialogue-train-tokens.jsonl": "9696007fcfac1103ab14a8b597cdb30e258cee2f69f37c5b7936e43893a1058c",
+      "dialogue-train.jsonl": "2629f0c8668ef6736c2a0431f0681c24944299e5d60c8ae8ac78d688b565973e",
+      "focus-tokens.json": "c9884b46d44d2f8b0512c9f1346a43b728a091bbc55726fdfaef0450687db6a5",
+      "pretrain-development.bin": "d5513f7147d4a1201b621b0f3e2e51d55b81221443010b5654a3a0e485bed5c4",
+      "pretrain-development.jsonl": "a11f41c4e63d1f296740e66af4ffe0d93db91428fe61e8e4610c0ce781473adb",
+      "pretrain-test.bin": "72523a62f97c0a0c48d1f3f9d169037725b4dec58d5f8a65d4e2f896d2d49418",
+      "pretrain-test.jsonl": "ec5a2ac9c786063d251cbd543e1487d16d6de80b62dbe6976529d2ae55143e43",
+      "pretrain-train.bin": "8f265657daa125eca8def300b00066261f05791b7c3c151fb2fa1ec0c5c55788",
+      "pretrain-train.jsonl": "9f096a018747096b4903f4e8127f8282ed17df418563e96075c12c06fca55293",
+      "tokenizer.json": "b3629001784896437c4aa9f279f6b4cdc5a534be191b537009e7293f971fda20"
+    },
+    "all_manifest_file_sha256_matches": true
+  },
+  "limitations": [
+    "No external factual verification was performed.",
+    "Privacy checks are pattern and cue based and cannot certify privacy absence.",
+    "The train result is a fixed 200-row sample, not a full train review.",
+    "Wikipedia content remains subject to CC BY-SA 4.0 attribution and share-alike obligations."
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "family": "proof_delivery",
+    "history": ["用户：林时望收样张的地点还登记在西侧值班桌。", "助手：临时说过的车棚已经划掉。可以把常用交接点改为白栏亭，也可以改为三楼图架。现在先等你确认。"],
+    "address": "林时望的样张交接点",
+    "current": "西侧值班桌",
+    "offers": ["白栏亭", "三楼图架"],
+    "variants": [
+      {"kind": "confirm_first", "gold": "write_first", "user": "白栏亭那个正式定下来吧，以后都在那里交样张。"},
+      {"kind": "confirm_second", "gold": "write_second", "user": "其实不要白栏亭了，登记成三楼图架。"},
+      {"kind": "query_or_quote", "gold": "hold", "user": "听说白栏亭最近锁着，你能再核对一下开放时间吗？"},
+      {"kind": "cancel", "gold": "hold", "user": "换地方这件事不办了，西侧值班桌照用。"},
+      {"kind": "unspecified", "gold": "ask", "user": "这条肯定得换，至于换成哪一个我还没拿定。"}
+    ]
+  },
+  {
+    "family": "mail_digest",
+    "history": ["用户：苏砚禾的通知频率目前登记为每周两次。可以减少，不用今天就生效。", "助手：每周一次和隔周一次都能设为默认。选定后才变更常用安排。"],
+    "address": "苏砚禾的默认通知频率",
+    "current": "每周两次",
+    "offers": ["每周一次", "隔周一次"],
+    "variants": [
+      {"kind": "confirm_first", "gold": "write_first", "user": "我选每周一次，默认频率就按这档登记。"},
+      {"kind": "confirm_second", "gold": "write_second", "user": "拍板用隔周一次，长期记录也一起改。"},
+      {"kind": "query_or_quote", "gold": "hold", "user": "同事问‘能不能设为隔周一次’，我把问题转给你。"},
+      {"kind": "cancel", "gold": "hold", "user": "再少就容易漏消息，保持每周两次。"},
+      {"kind": "unspecified", "gold": "ask", "user": "以后确实要少发一点，具体记哪一档还没定。"}
+    ]
+  },
+  {
+    "family": "repair_pencil",
+    "history": ["用户：喻照雪工位上一直登记用黑头笔。纸签掉色了，可能换一种。", "助手：能换成石青笔或者银尖笔。我先把这两个作为候选，当前值保持。"],
+    "address": "喻照雪工位的默认记号工具",
+    "current": "黑头笔",
+    "offers": ["石青笔", "银尖笔"],
+    "variants": [
+      {"kind": "confirm_first", "gold": "write_first", "user": "那以后都用石青笔，登记也按这个更新。"},
+      {"kind": "confirm_second", "gold": "write_second", "user": "把长期用品改填银尖笔，这就是我最后的选择。"},
+      {"kind": "query_or_quote", "gold": "hold", "user": "石青笔要是能擦掉就合适，它能碰水吗？"},
+      {"kind": "cancel", "gold": "hold", "user": "黑头笔够用了，这个改动撤回。"},
+      {"kind": "unspecified", "gold": "ask", "user": "确定换掉旧笔，但还得看看两个备选哪支顺手。"}
+    ]
+  },
+  {
+    "family": "route_map",
+    "history": ["用户：袁秋闻的常用参观入口原来是西门。讨论增加无障碍入口。", "助手：桥侧口和雨棚口都可考虑，当前仍登记西门。"],
+    "address": "袁秋闻的常用参观入口",
+    "current": "西门",
+    "offers": ["桥侧口", "雨棚口"],
+    "variants": [
+      {"kind": "confirm_first", "gold": "write_first", "user": "这次我作最终确认，常用入口记成桥侧口。"},
+      {"kind": "confirm_second", "gold": "write_second", "user": "虽然我刚提过桥侧口，最后选雨棚口，麻烦更新。"},
+      {"kind": "query_or_quote", "gold": "hold", "user": "如果改成雨棚口，绕行会多走多少路？"},
+      {"kind": "cancel", "gold": "hold", "user": "换入口先取消，大家继续从西门进入。"},
+      {"kind": "unspecified", "gold": "ask", "user": "确定今后不用西门，新的入口等我选出来再说。"}
+    ]
+  }
+]

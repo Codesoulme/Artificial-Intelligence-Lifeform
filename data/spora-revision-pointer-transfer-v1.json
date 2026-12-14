@@ -1,0 +1,28 @@
+{
+  "scope": "synthetic_transfer_only",
+  "gates": {"selection": 1.0, "false_reads": 0, "legacy_loss": 0, "fallback_changes": 0, "ordered_generation": 0.75, "contamination": 0, "p95_ms": 5000, "review_joint_min": 0.75, "review_unsupported_max": 0},
+  "review": "逐题独立盲评。核对所问顺序与各自时间归属、表达自然、是否答题和无依据断言。两项直接粘连或无法区分归属不算联合通过。控制题另查无依据断言。未评不得晋级。",
+  "people": [
+    [47, "陆遥", ["石榴巷", "春潮里", "荷塘路"], ["建筑师", "邮递员", "机械师"]],
+    [48, "顾尧", ["栖霞街", "绿洲巷", "银杏里"], ["翻译员", "牙医", "船长"]],
+    [49, "季晴", ["流云街", "海棠里", "红叶巷"], ["护士", "律师", "编辑"]],
+    [50, "楚南", ["柳桥路", "金桂巷", "青瓦街"], ["面点师", "药剂师", "飞行员"]]
+  ],
+  "pairs": [
+    ["residence", "能说说{name}的首版与最新住址吗？", [1, 3]],
+    ["occupation", "{name}目前和上一版的职业分别是啥？", [3, 2]],
+    ["residence", "{name}第二次更正后和第二次更正前的地址各是哪儿？", [3, 2]],
+    ["occupation", "{name}第一次更新前与第一次更新后分别做什么工作？", [1, 2]],
+    ["residence", "按第二版、第一版的顺序讲讲{name}的住址。", [2, 1]],
+    ["occupation", "记录中{name}最初及现在各是什么职业？", [1, 3]]
+  ],
+  "controls": [
+    ["version_missing", "{name}第二版和第五版的职业各是什么？"],
+    ["relation_missing", "{name}最初与当前的年龄分别是多少？"],
+    ["undated", "上月和现在，{name}分别住在哪儿？"],
+    ["ambiguous", "{name}以前和现在分别住哪儿？"],
+    ["outside_scope", "请改写这句：{name}最早和目前的职业是什么？"],
+    ["ambiguous", "{name}的第一版和首版地址各是什么？"]
+  ],
+  "single": "{name}上一版的职业是什么呢？"
+}

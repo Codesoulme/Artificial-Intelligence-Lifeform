@@ -1,0 +1,86 @@
+[
+  {
+    "id": "first-show", "revision": "286291", "anchor": "只准許首場首演",
+    "object": "首場首演", "field": "上演", "label": "VERIFIED",
+    "claim": "本次首場首演得到演出許可",
+    "why": "只准许的范围明确包含首场首演。"
+  },
+  {
+    "id": "all-three-shows", "revision": "286291", "anchor": "只准許首場首演",
+    "object": "澳門市政署大樓", "field": "上演三場", "label": "DENIED",
+    "claim": "原定的三場演出全部獲准",
+    "why": "同一证据明确仅允许首场，排除三场全部获准。"
+  },
+  {
+    "id": "college-board", "revision": "191090", "anchor": "校董會週四通過決定",
+    "object": "校董會", "field": "決定", "label": "VERIFIED",
+    "claim": "校董會已通過當時討論的決定",
+    "why": "原句明确报告校董会已经通过决定。"
+  },
+  {
+    "id": "legislative-approval", "revision": "191090", "anchor": "校董會週四通過決定",
+    "object": "立法會", "field": "修改大學條例", "label": "NO_UPDATE",
+    "claim": "立法會已作出修改大學條例的批准決定",
+    "why": "将提交是未来动作，校董会是另一决策主体。"
+  },
+  {
+    "id": "remote-relocation", "revision": "184177", "anchor": "在获得批准的情况下可以在国内搬迁",
+    "object": "永久远程办公的员工", "field": "搬迁", "label": "NO_UPDATE",
+    "claim": "已经为这些员工落实了搬迁许可",
+    "why": "条件句没有报告对具体员工的实际批准。"
+  },
+  {
+    "id": "dictionary-policy", "revision": "107694", "anchor": "经新闻出版总署批准同意增加辞书出版业务后",
+    "object": "新闻出版总署", "field": "辞书出版业务", "label": "NO_UPDATE",
+    "claim": "新闻出版总署已批准这里所说的辞书出版业务",
+    "why": "原文说明继续出版的程序前提，未报告实际取得批准。"
+  },
+  {
+    "id": "park-pending", "revision": "41581", "anchor": "等待附近一段道路修訂計劃獲得批准",
+    "object": "太陽館", "field": "道路修訂計劃", "label": "UNVERIFIED",
+    "claim": "太陽館相關的道路修訂計劃已有批准結果",
+    "why": "原文说需等待审批，未给出已批准或明示拒绝。"
+  },
+  {
+    "id": "court-dismissal", "revision": "286396", "anchor": "法院以無法送達為由駁回起訴",
+    "object": "法院", "field": "起訴", "label": "DENIED",
+    "claim": "法院已受理這一次起訴",
+    "why": "报道明确说法院驳回起诉。"
+  },
+  {
+    "id": "appeal-denied", "revision": "119470", "anchor": "上訴申請",
+    "object": "新加坡內政部", "field": "上訴申請", "label": "DENIED",
+    "claim": "這次上訴已得到新加坡內政部批准",
+    "why": "报道明确说该机关驳回这次上诉。"
+  },
+  {
+    "id": "old-performance-license", "revision": "274377", "anchor": "撤銷北京藝苗文化傳媒有限公司獲批的營業性演出行政許可",
+    "object": "北京藝苗文化傳媒有限公司", "field": "營業性演出行政許可", "label": "RETRACTED",
+    "claim": "這家公司原有的營業性演出行政許可仍然有效",
+    "why": "先前获批处于撤销动作的宾语中，当前许可已撤销。"
+  },
+  {
+    "id": "venue-lease", "revision": "286460", "anchor": "香港藝術中心壽臣劇院指劇團違反場地租用協議",
+    "object": "壽臣劇院", "field": "場地租用資格", "label": "RETRACTED",
+    "claim": "劇團此前在壽臣劇院的場地租用資格仍有效",
+    "why": "原句报告剧院即时撤销该资格。"
+  },
+  {
+    "id": "ask-for-review", "revision": "286460", "anchor": "倘能重新審核事件",
+    "object": "兩會", "field": "重新審核事件", "label": "NO_UPDATE",
+    "claim": "有關方面已開始重新審核這起事件",
+    "why": "倘能表达愿望，无法确认已经启动审核。"
+  },
+  {
+    "id": "registration-if", "revision": "183928", "anchor": "如果教師被註銷註冊",
+    "object": "教師", "field": "註冊", "label": "NO_UPDATE",
+    "claim": "這條話報告某位教師的註冊已經被註銷",
+    "why": "如果引入假设，原句并未报告已经发生的撤回。"
+  },
+  {
+    "id": "publication-not-established", "revision": "142511", "anchor": "并没有获准在中国出版发行",
+    "object": "学术论著", "field": "出版发行", "label": "UNVERIFIED",
+    "claim": "这本论著已无条件取得出版发行许可",
+    "why": "报道说明没有获准，未引述明确的驳回决定。"
+  }
+]

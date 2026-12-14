@@ -1,0 +1,12 @@
+{
+  "format": "spora-provenance-self-model-manifest-v1",
+  "train_examples": 14,
+  "train_user_turns": 14,
+  "train_unique_user_turns": 14,
+  "dev_examples": 6,
+  "dev_user_turns": 6,
+  "dev_unique_user_turns": 6,
+  "exact_user_overlap": 0,
+  "train_sha256": "7442bebb889daed2b152586b84d6bd99f6d10d953c5cfea8613ab4136b755595",
+  "dev_sha256": "ea0b176df2070e11ed0203d5775e22fe7e8419291dcde1f95f7dc120d425b116"
+}

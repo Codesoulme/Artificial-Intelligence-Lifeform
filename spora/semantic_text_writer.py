@@ -34,6 +34,26 @@ def value_positions(tokenizer, fact, value):
     return encoded, positions
 
 
+def value_positions_retokenized(tokenizer, fact, value):
+    """Encode text in pieces at an explicitly supplied unique value boundary.
+
+    This changes tokenization and is an oracle-bound research fallback; it does
+    not locate a value or demonstrate equivalent hidden states to natural input.
+    """
+    if not isinstance(fact, str) or not isinstance(value, str) or not value or fact.count(value) != 1:
+        raise ValueError('Expected a unique nonempty value in the fact')
+    start = fact.index(value)
+    prefix = tokenizer.encode(fact[:start], add_special_tokens=False)
+    target = tokenizer.encode(value, add_special_tokens=False)
+    suffix = tokenizer.encode(fact[start + len(value):], add_special_tokens=False)
+    tokens = prefix + target + suffix
+    if (not target or tokenizer.decode(tokens, skip_special_tokens=False,
+                                       clean_up_tokenization_spaces=False) != fact):
+        raise ValueError('Boundary retokenization did not preserve the fact')
+    ids = torch.tensor([tokens], dtype=torch.long)
+    return {'input_ids': ids, 'attention_mask': torch.ones_like(ids)}, list(range(len(prefix), len(prefix) + len(target)))
+
+
 def encode_value_sequence(model, tokenizer, writer, fact, value):
     """Encode a fact value from frozen hidden states and append the EOS vector."""
     encoded, positions = value_positions(tokenizer, fact, value)

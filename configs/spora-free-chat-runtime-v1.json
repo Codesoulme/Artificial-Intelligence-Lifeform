@@ -1,0 +1,25 @@
+{
+  "format": "spora-free-chat-runtime-manifest-v1",
+  "base_model": {
+    "path": "runs/open-base-deepseek-r1-1.5b-ad9f0ae",
+    "weight_sha256": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945"
+  },
+  "provenance_memory": {
+    "path": "runs/research/deepseek-provenance-memory-v1/provenance-memory.pt",
+    "sha256": "ac86f7c0921f527a2768a727ae983fc5b286ba0b1e9620006e7eec4825e079c5",
+    "source_sha256": "b4d934a4b0a31cfad0aae5b3b1c150f870008cf35558ee1538aa4d3765a5b6e0",
+    "fact_count": 8
+  },
+  "runtime": {
+    "library_default_provenance_mode": "off",
+    "cli_default_provenance_mode": "auto",
+    "default_role_prompt": "none",
+    "ordinary_context": "formation_facts",
+    "provenance_context": "factual_copy_reflective_seed",
+    "default_value_reflection_policy": "feedback_only",
+    "review_memory_debug_only": true,
+    "trusted_outcome_sources": ["user", "tool", "runtime"],
+    "numeric_policy": "disable_fp16_bf16_reduced_precision_reductions",
+    "raw_free_loader": true
+  }
+}

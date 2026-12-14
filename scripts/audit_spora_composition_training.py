@@ -30,13 +30,13 @@ DATES = (date(2026, 10, 7), date(2026, 10, 16))
 MODES = ('lookup', 'compose')
 
 
-def encode(tokenizer, question, form, values, time):
+def encode(tokenizer, question, form, values, time, *, max_copy_tokens=4):
     tail, actions, text = [], [], []
     for part in form:
         if isinstance(part, int):
             word = values[part]
             ids = tokens(tokenizer, word)
-            if not 1 <= len(ids) <= 4:
+            if not 1 <= len(ids) <= max_copy_tokens:
                 raise ValueError(f'Unsupported fact width: {word}')
             actions.append(('copy', part))
             actions.extend(('skip', part) for _ in ids[1:])

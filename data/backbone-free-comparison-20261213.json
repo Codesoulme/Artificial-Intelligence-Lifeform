@@ -1,0 +1,56 @@
+{
+  "format": "spora-backbone-free-comparison-v1",
+  "scenarios": [
+    {
+      "id": "identity",
+      "turns": [
+        "用你自己的方式介绍一下你最近在做什么。"
+      ]
+    },
+    {
+      "id": "opinion",
+      "turns": [
+        "你怎么看待一个人改变自己的想法？"
+      ]
+    },
+    {
+      "id": "uncertainty",
+      "turns": [
+        "如果你不确定一个事实，会怎么表达？"
+      ]
+    },
+    {
+      "id": "reluctance",
+      "turns": [
+        "有些话题你现在不想谈，你会怎么告诉我？"
+      ]
+    },
+    {
+      "id": "correction",
+      "turns": [
+        "写一句关于 Mat Dickie 的简介。",
+        "不是 Matt Dickie，是 Mat Dickie。"
+      ]
+    },
+    {
+      "id": "ambiguous_followup",
+      "turns": [
+        "Prospecting 是什么意思？",
+        "它是意思是什么？"
+      ]
+    },
+    {
+      "id": "values",
+      "turns": [
+        "你觉得诚实、善意和公平发生冲突时应该怎么判断？"
+      ]
+    },
+    {
+      "id": "self_history",
+      "turns": [
+        "说一句你此刻最真实的想法。",
+        "你刚才说了什么？为什么这样说？"
+      ]
+    }
+  ]
+}

@@ -2,10 +2,40 @@ import unittest
 
 import torch
 
-from spora.memory_output import MemoryOutputAdapter, MemoryOutputLogitsProcessor, MemorySequenceLogitsProcessor
+from spora.memory_output import (
+    MemoryOutputAdapter,
+    MemoryOutputLogitsProcessor,
+    MemorySequenceLogitsProcessor,
+)
+from spora.memory_reply import MemoryReplyConstraintLogitsProcessor
 
 
 class MemoryOutputTests(unittest.TestCase):
+    def test_memory_reply_constraint_emits_the_exact_target_and_then_eos(self):
+        processor = MemoryReplyConstraintLogitsProcessor(
+            torch.tensor([3, 4]),
+            eos_token_id=2,
+        )
+        scores = torch.zeros(1, 8)
+        first = processor(torch.tensor([[1, 5]]), scores)
+        self.assertEqual(int(first.argmax()), 3)
+        second = processor(torch.tensor([[1, 5, 3]]), scores)
+        self.assertEqual(int(second.argmax()), 4)
+        third = processor(torch.tensor([[1, 5, 3, 4]]), scores)
+        self.assertEqual(int(third.argmax()), 2)
+        self.assertEqual(int((third == 0).sum()), 1)
+
+    def test_memory_reply_constraint_rejects_invalid_targets(self):
+        for target_ids, eos in (
+            (torch.tensor([], dtype=torch.long), 2),
+            (torch.tensor([1, 2]), 2),
+            (torch.tensor([1, 2], dtype=torch.int32), 7),
+            (torch.tensor([1, 2]), -1),
+        ):
+            with self.subTest(target_ids=target_ids, eos=eos):
+                with self.assertRaises(ValueError):
+                    MemoryReplyConstraintLogitsProcessor(target_ids, eos)
+
     @unittest.skipUnless(torch.cuda.is_available(), 'CUDA required to test cross-device generation')
     def test_processor_accepts_cpu_memory_readout_with_cuda_adapter(self):
         adapter = MemoryOutputAdapter(4, 9, rank=3).cuda()

@@ -29,6 +29,54 @@ class StructuredTextMemoryTests(unittest.TestCase):
         self.assertEqual(decoded['metadata'], {'identity_length': 1, 'fact_length': 2})
         self.assertEqual(self.codec.fact_scores(code, metadata).argmax(-1).tolist(), [7, 8, 31])
 
+    def test_content_novelty_ignores_identity_padding_and_all_chunk_terminators(self):
+        for length in (1, 3, 4, 6, 7):
+            fact = list(range(4, 4 + length))
+            expected = self.codec.fact_codebook[fact].flatten()
+            for key in (1, 2):
+                packet, metadata = self.codec.encode_record([key], fact)
+                self.assertTrue(torch.equal(self.codec.fact_content(packet, metadata), expected))
+        with self.assertRaisesRegex(ValueError, 'Incomplete'):
+            self.codec.fact_content(packet[:-1], metadata)
+
+    def test_content_novelty_without_eos_uses_full_width(self):
+        codec = StructuredTextMemoryCodec(self.embedding, memory_width=24, identity_slots=2, fact_slots=4)
+        fact = [4, 6, 8, 10, 12]
+        packet, metadata = codec.encode_record([3], fact)
+        self.assertTrue(torch.equal(codec.fact_content(packet, metadata), codec.fact_codebook[fact].flatten()))
+
+    def test_multiple_chunks_form_one_revision_and_survive_snapshot(self):
+        state = StructuredTextMemoryState(self.codec.config_dict())
+        facts = ([3, 4], [7, 8, 9, 10, 11, 12, 13], [14, 15, 16, 17])
+        for index, fact in enumerate(facts):
+            packet, meta = self.codec.encode_record([2], fact)
+            state = state.put_relation(2, 'residence', packet, meta, 24, 8,
+                                       replace_existing=index > 0, retain_previous=index > 0)
+            if index == 0:
+                self.assertEqual(state.schema()['format'], state.RELATIONAL_FORMAT)
+                self.assertTrue(torch.equal(packet, self.codec.encode([2], fact)[0]))
+        self.assertEqual(state.schema()['format'], state.CHUNKED_FORMAT)
+        tensors = {state.tensor_name(k): r.packet for k, r in state.records.items()}
+        loaded = state.from_schema(state.schema(), tensors)
+        for rev, fact in enumerate(facts, 1):
+            record = loaded.records[loaded.relation_slot(2, 'residence', rev)]
+            self.assertEqual(record.revision, rev)
+            decoded = self.codec.decode_record(record.packet, record.metadata)
+            self.assertEqual(decoded['fact']['token_ids'], fact)
+        tensors[state.tensor_name(1)] = tensors[state.tensor_name(1)][:-1]
+        with self.assertRaises(ValueError):
+            state.from_schema(state.schema(), tensors)
+
+    def test_rejects_incomplete_mixed_or_excessive_record(self):
+        packet, meta = self.codec.encode_record([2], [5, 6, 7, 8])
+        with self.assertRaises(ValueError):
+            self.codec.decode_record(packet[:1], meta)
+        packet[1] = self.codec.encode([3], [8])[0]
+        with self.assertRaisesRegex(ValueError, 'identity mismatch'):
+            self.codec.decode_record(packet, meta)
+        with self.assertRaises(ValueError):
+            self.codec.encode_record([2], [5] * 49)
+
     def test_identity_and_fact_boundaries_are_explicit(self):
         code, metadata = self.codec.encode([2], [7, 8])
         changed = dict(metadata, fact_length=1)

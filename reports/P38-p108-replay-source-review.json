@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "bounded_p108_replay_diagnostic",
+  "approved_for_pilot": true,
+  "max_schedule_steps": 25,
+  "max_target_shares": {
+    "pretrain": 0.95,
+    "teacher": 0.05
+  },
+  "reviewed_checkpoint_sha256": "e9788b355bf8f408c5a3050a3e3e18cabc3d4422bac4c77840f51aa795ad046a",
+  "training_source_sha256": {
+    "pretrain": "781088fbcc6c81650d1e01b0e49a7e2a7393034e88399e585f6487073f10acdf",
+    "teacher": "c7da2b8b3ec29d60bed8af14ac1b7b928646bb3d40a938881caa6a00bf2a24a0"
+  },
+  "basis": {
+    "original_review": "reports/P234-dialogue-replay-source-review.json",
+    "original_review_sha256": "598ee04f106ebbbddb812a9adcfa8f89be9f0b6114a8baee45fc738d3449f394",
+    "source_candidate_manifest_sha256": "050f7f8e057320e73f642f51b771695261679e16e76f33c1a0bc22df849e5e1e",
+    "source_context_sha256": "c7da2b8b3ec29d60bed8af14ac1b7b928646bb3d40a938881caa6a00bf2a24a0",
+    "derived_curriculum_manifest": "runs/p38-p108-curriculum-v1/manifest.json"
+  },
+  "scope": "A maximum-25-update, 5 percent replay diagnostic using the exact P108 context arm previously approved only for a bounded experiment. The source contains 57 pairs and 4841 assistant targets; this approval does not extend to the upstream corpus or unrestricted training.",
+  "limitations": [
+    "The source was reviewed by models rather than human factual, privacy, rights, or independence certification.",
+    "One pair per reviewed group is not representative of the original corpus.",
+    "The source may overlap ancestor training and the fixed development conversations are not independent final acceptance.",
+    "This pilot cannot establish normal free chat, internal parameter memory, consciousness, or identity safety."
+  ]
+}

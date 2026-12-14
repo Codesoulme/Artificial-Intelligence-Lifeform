@@ -1,0 +1,26 @@
+{
+  "status": "mechanical_screen_only",
+  "approved_for_pilot": false,
+  "experimental_internal_use": true,
+  "data_manifest_sha256": "2a0c4b6b07834a5da599e376a49f175a7492658355a69dc6e6946f9246919a8f",
+  "input_directory": "runs/prose-pretrain-v1",
+  "stats": {
+    "source_records": 254547,
+    "kept_records": 238255,
+    "rejected": {
+      "mechanical_filter": 16290,
+      "exact_duplicate": 2
+    },
+    "train_records": 228689,
+    "train_tokens": 146142362,
+    "development_records": 4721,
+    "development_tokens": 3067940,
+    "test_records": 4845,
+    "test_tokens": 3088186
+  },
+  "limitations": [
+    "Mechanical filtering only; factual claims are not independently verified.",
+    "Some mathematical, citation, and identifier residue may remain.",
+    "Source is CC BY-SA; retain attribution and share-alike obligations."
+  ]
+}

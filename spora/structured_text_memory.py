@@ -13,6 +13,18 @@ from torch import nn
 from torch.nn import functional as F
 
 
+MAX_RECORD_CHUNKS = 16
+
+
+def _packet_shape(config, length):
+    capacity = config['fact_slots'] - (config.get('eos_token_id') is not None)
+    if capacity < 1 or type(length) is not int or not 1 <= length <= capacity * MAX_RECORD_CHUNKS:
+        raise ValueError('Invalid structured fact length')
+    count = (length + capacity - 1) // capacity
+    width = config['memory_width']
+    return (width,) if count == 1 else (count, width)
+
+
 @dataclass
 class StructuredTextRecord:
     packet: torch.Tensor
@@ -26,6 +38,7 @@ class StructuredTextMemoryState:
     FORMAT = 'spora-structured-text-state-v1'
     RELATIONAL_FORMAT = 'spora-structured-text-state-v2'
     VERSIONED_FORMAT = 'spora-structured-text-state-v3'
+    CHUNKED_FORMAT = 'spora-structured-text-state-v4'
 
     def __init__(self, codec_config, records=None, revision=0, relations=None, history=None):
         self.codec_config = dict(codec_config)
@@ -72,9 +85,10 @@ class StructuredTextMemoryState:
                     or type(record.metadata['identity_length']) is not int
                     or type(record.metadata['fact_length']) is not int
                     or not 1 <= record.metadata['identity_length'] <= identity_slots
-                    or not 1 <= record.metadata['fact_length'] <= fact_slots):
+                    or record.metadata['fact_length'] < 1):
                 raise ValueError('Invalid structured text record metadata')
-            if (not isinstance(record.packet, torch.Tensor) or record.packet.shape != (memory_width,)
+            shape = _packet_shape(self.codec_config, record.metadata['fact_length'])
+            if (not isinstance(record.packet, torch.Tensor) or record.packet.shape != shape
                     or record.packet.dtype != torch.float32 or not bool(torch.isfinite(record.packet).all())):
                 raise ValueError('Invalid structured text record packet')
             if record.revision > self.revision:
@@ -103,7 +117,7 @@ class StructuredTextMemoryState:
     def _put(self, key, packet, metadata, memory_width, key_count, relations, history):
         if type(key) is not int or key < 0 or (key_count is not None and key >= key_count):
             raise ValueError('Invalid structured text record key')
-        if not isinstance(packet, torch.Tensor) or packet.shape != (memory_width,):
+        if not isinstance(packet, torch.Tensor) or packet.ndim not in (1, 2) or packet.shape[-1] != memory_width:
             raise ValueError('Structured text packet has the wrong shape')
         records = {index: StructuredTextRecord(value.packet.detach().clone(),
                                                 dict(value.metadata), value.revision)
@@ -170,11 +184,13 @@ class StructuredTextMemoryState:
         if self.history:
             schema['history'] = [{'entity': entity, 'relation': relation, 'slots': list(slots)}
                                  for (entity, relation), slots in sorted(self.history.items())]
+        if any(record.packet.ndim == 2 for record in self.records.values()):
+            schema['format'] = self.CHUNKED_FORMAT
         return schema
 
     @classmethod
     def from_schema(cls, schema, tensors, device='cpu'):
-        if (not isinstance(schema, dict) or schema.get('format') not in (cls.FORMAT, cls.RELATIONAL_FORMAT, cls.VERSIONED_FORMAT)
+        if (not isinstance(schema, dict) or schema.get('format') not in (cls.FORMAT, cls.RELATIONAL_FORMAT, cls.VERSIONED_FORMAT, cls.CHUNKED_FORMAT)
                 or not isinstance(schema.get('codec'), dict)
                 or not isinstance(schema.get('records'), list)):
             raise ValueError('Invalid structured text state schema')
@@ -189,7 +205,10 @@ class StructuredTextMemoryState:
             records[row['key']] = StructuredTextRecord(
                 tensors[name].to(device), dict(row['metadata']), row['revision'])
         relations = {}
-        if schema['format'] != cls.FORMAT:
+        chunked = schema['format'] == cls.CHUNKED_FORMAT
+        if chunked != any(record.packet.ndim == 2 for record in records.values()):
+            raise ValueError('Structured packet format mismatch')
+        if schema['format'] in (cls.RELATIONAL_FORMAT, cls.VERSIONED_FORMAT) or (chunked and 'relations' in schema):
             if not isinstance(schema.get('relations'), list) or not schema['relations']:
                 raise ValueError('Invalid structured text relations schema')
             for row in schema['relations']:
@@ -203,7 +222,7 @@ class StructuredTextMemoryState:
         elif 'relations' in schema:
             raise ValueError('Unexpected relations in legacy schema')
         history = {}
-        if schema['format'] == cls.VERSIONED_FORMAT:
+        if schema['format'] == cls.VERSIONED_FORMAT or (chunked and 'history' in schema):
             if not isinstance(schema.get('history'), list) or not schema['history']:
                 raise ValueError('Missing structured relation history')
             for row in schema['history']:
@@ -321,6 +340,42 @@ class StructuredTextMemoryCodec(nn.Module):
             'identity_length': identity_length,
             'fact_length': fact_length,
         }
+
+    def encode_record(self, identity_ids, fact_ids):
+        from .research_chunked_text import encode_chunks
+
+        chunks = encode_chunks(self, identity_ids, fact_ids, max_chunks=MAX_RECORD_CHUNKS)
+        if len(chunks) == 1:
+            return chunks[0].packet, chunks[0].metadata
+        packet = torch.stack([chunk.packet for chunk in chunks])
+        return packet, {'identity_length': len(identity_ids), 'fact_length': len(fact_ids)}
+
+    def fact_content(self, packet, metadata):
+        """Compare only ordered content vectors, excluding identity, padding and per-block EOS."""
+        length = metadata['fact_length']
+        if packet.shape != _packet_shape(self.config_dict(), length):
+            raise ValueError('Incomplete structured record')
+        start = self.identity_slots * self.identity_slot_width
+        capacity = self.fact_slots - (self.eos_token_id is not None)
+        lanes = packet[..., start:].reshape(-1, self.fact_slots, self.fact_slot_width)
+        return lanes[:, :capacity].reshape(-1, self.fact_slot_width)[:length].flatten()
+
+    def decode_record(self, packet, metadata):
+        from .research_chunked_text import TextChunk, decode_chunks
+
+        length = metadata['fact_length']
+        if packet.shape != _packet_shape(self.config_dict(), length):
+            raise ValueError('Incomplete structured record')
+        if packet.ndim == 1:
+            return self.decode(packet, metadata)
+        capacity = self.fact_slots - (self.eos_token_id is not None)
+        chunks = [TextChunk(i, len(packet), part, {
+            'identity_length': metadata['identity_length'],
+            'fact_length': min(capacity, length - i * capacity),
+        }) for i, part in enumerate(packet)]
+        decoded = decode_chunks(self, chunks, max_chunks=MAX_RECORD_CHUNKS)
+        return {'identity': {'token_ids': decoded['identity_ids']},
+                'fact': {'token_ids': decoded['fact_ids']}, 'metadata': dict(metadata)}
 
     def _metadata(self, metadata):
         if not isinstance(metadata, dict):

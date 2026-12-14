@@ -177,7 +177,7 @@ def score_answer(case, label, output, eos):
     return result
 
 
-def assess(model, tokenizer, head, mode, cases, values):
+def assess(model, tokenizer, head, mode, cases, values, *, require_coverage=True, swap_role_labels=False):
     results = []
     for case, state in zip(cases, values, strict=True):
         roles = SCENES[case['case']]
@@ -186,8 +186,11 @@ def assess(model, tokenizer, head, mode, cases, values):
             versions = {}
             for order, ids in (('forward', (0, 1)), ('reversed', (1, 0))):
                 fields = torch.tensor(descriptors(mode, tuple(roles[index] for index in ids)), device=model.device)
+                if swap_role_labels:
+                    fields = fields.flip(0)
                 answer = reply(model, tokenizer, head, case['question'], tuple(pair[index] for index in ids),
-                               max_new_tokens=48, require_coverage=True, complete_on_eos=True, field_ids=fields)
+                               max_new_tokens=48, require_coverage=require_coverage,
+                               complete_on_eos=require_coverage, field_ids=fields)
                 versions[order] = score_answer(case, label, answer, tokenizer.eos_token_id)
             outputs[label] = versions
         row = dict(case=case['case'], variant=case['variant'], values=case['values'], outputs=outputs)
@@ -305,8 +308,9 @@ def main(args):
                 atomic_save(head.state_dict(), artifact)
             head.load_state_dict(torch.load(artifact, map_location='cpu', weights_only=True), strict=True)
             head.to(model.device).eval().requires_grad_(False)
-            result = assess(model, tokenizer, head, mode, cases, states)
-            if replay and not args.fresh_questions and result['rows'] != replay['results'][mode]['rows']:
+            result = assess(model, tokenizer, head, mode, cases, states, require_coverage=not args.no_coverage,
+                            swap_role_labels=args.swap_role_labels)
+            if replay and not args.fresh_questions and not args.no_coverage and not args.swap_role_labels and result['rows'] != replay['results'][mode]['rows']:
                 raise RuntimeError('Reload changed a saved evaluation output')
             result['head_sha256'] = sha(artifact)
             comparisons[mode] = result
@@ -319,6 +323,8 @@ def main(args):
         raise RuntimeError('A source tensor or the individual changed')
     store_json(args.output / 'result.json', dict(results=comparisons, steps=replay['steps'] if replay else args.steps,
                training_rows=replay['training_rows'] if replay else len(rows), fresh_questions=args.fresh_questions,
+               require_coverage=not args.no_coverage,
+               swap_role_labels=args.swap_role_labels,
                questions={case['case']: case['question'] for case in cases},
                database_sha256=sha(second),
                roles=ROLES, memory=memory, individual_sha256=identity,
@@ -337,6 +343,10 @@ if __name__ == '__main__':
     cli.add_argument('--fresh-questions', action='store_true')
     cli.add_argument('--augment-questions', action='store_true',
                      help='Add paraphrased two-role requests to the training set')
+    cli.add_argument('--no-coverage', action='store_true',
+                     help='Diagnose a saved head without forced copying of all available memories')
+    cli.add_argument('--swap-role-labels', action='store_true',
+                     help='Swap provided role labels while keeping memory values in place')
     args = cli.parse_args()
     if args.steps < 1:
         cli.error('Expected a positive training step count')
@@ -344,4 +354,8 @@ if __name__ == '__main__':
         cli.error('Use each mode at most once')
     if args.fresh_questions and not args.replay:
         cli.error('Fresh questions must use a frozen artifact from --replay')
+    if args.no_coverage and not args.replay:
+        cli.error('The coverage ablation requires a frozen artifact from --replay')
+    if args.swap_role_labels and (not args.replay or args.mode != ['shared']):
+        cli.error('The label intervention requires a frozen shared-role head')
     main(args)

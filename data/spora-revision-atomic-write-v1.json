@@ -1,0 +1,20 @@
+{
+  "scope": "synthetic_write_only",
+  "gates": {"changes": 1.0, "invalid_writes": 0, "alias_writes": 0, "threshold": 0.2},
+  "heldout": [
+    ["occupation", "司机", "导游"], ["occupation", "裁判", "教练"],
+    ["occupation", "矿工", "焊工"], ["occupation", "儿科医生", "眼科医生"],
+    ["occupation", "初中教师", "高中教师"], ["occupation", "记者", "作家"],
+    ["occupation", "医师", "药师"], ["occupation", "歌手", "演员"],
+    ["residence", "金城路一号", "金城路二号"], ["residence", "杏林南街", "杏林北街"],
+    ["residence", "海星镇", "海星村"], ["residence", "嘉园三栋", "嘉园五栋"],
+    ["residence", "东宁里", "西宁里"], ["residence", "银池街", "春晖巷"],
+    ["residence", "河西街101室", "河西街102室"], ["residence", "新桥路甲区", "新桥路乙区"]
+  ],
+  "aliases": [
+    ["occupation", "程序员", "程序设计员"], ["occupation", "理发师", "美发师"],
+    ["occupation", "教师", "老师"], ["occupation", "出租车司机", "的士司机"],
+    ["residence", "北街1号", "北街一号"], ["residence", "清河路十号", "清河路10号"],
+    ["residence", "兰街5栋", "兰街五栋"], ["residence", "江南路三楼", "江南路3楼"]
+  ]
+}

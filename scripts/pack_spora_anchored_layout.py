@@ -15,7 +15,7 @@ from scripts.deepseek_local_baseline import MODEL
 from scripts.deepseek_spora_full_stream_loader import load_full_streamed
 
 
-def main(parent: Path, output: Path, layers: tuple[int, ...]) -> None:
+def main(parent: Path, output: Path, layers: tuple[int, ...], *, full_prefill: bool) -> None:
     if output.exists():
         raise FileExistsError(output)
     if layers != tuple(sorted(set(layers))) or not layers:
@@ -37,7 +37,12 @@ def main(parent: Path, output: Path, layers: tuple[int, ...]) -> None:
     memory_layers = set(metadata["reader"]["layers"])
     if not set(layers) <= compatible or set(layers) & memory_layers:
         raise ValueError("Anchored layers must be compatible and must not be memory sites")
-    layout = {"layers": list(layers), "window": previous["window"], "prefix": previous["prefix"]}
+    layout = {
+        "layers": list(layers),
+        "window": previous["window"],
+        "prefix": previous["prefix"],
+        "full_prefill": full_prefill,
+    }
 
     metadata_without_layout = dict(metadata)
     del metadata_without_layout["anchored_attention"]
@@ -69,5 +74,7 @@ if __name__ == "__main__":
     parser.add_argument("--parent", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--layers", type=int, nargs="+", required=True)
+    parser.add_argument("--full-prefill", action="store_true",
+                        help="Keep the full prompt during prefill and bound only generated history")
     args = parser.parse_args()
-    main(args.parent, args.output, tuple(args.layers))
+    main(args.parent, args.output, tuple(args.layers), full_prefill=args.full_prefill)

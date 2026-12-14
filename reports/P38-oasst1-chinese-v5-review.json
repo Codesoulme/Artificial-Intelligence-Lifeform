@@ -1,0 +1,816 @@
+{
+  "review_target": "D:/SPORA/runs/oasst1-chinese-candidate-v5",
+  "approved_for_pilot": false,
+  "training_performed": false,
+  "review_scope": {
+    "candidate_rows_expected": 96,
+    "candidate_rows_reviewed": 96,
+    "messages_reviewed_including_repeated_branches": 206,
+    "distinct_source_messages_checked": 178,
+    "distinct_source_trees": 70,
+    "method": "逐条阅读全部候选路径，含所有轮次；其中 92 条与本次较早独立审阅的 v4 记录全文及元数据完全相同，其余 4 条单独阅读。逐条结论以 v5 物理行号定位。",
+    "limitations": "未逐句外部核验全部事实，未审查未入选源记录或目标开发题清单，不能断言无评测泄漏。pass 仅表示本次筛查未发现阻断项，不是质量保证。",
+    "decision_definitions": {
+      "pass": "本次重点筛查未发现阻断项",
+      "hold": "存在质量、领域或上下文疑点，人工复核前不纳入",
+      "reject": "存在明确问题，原样不纳入"
+    },
+    "decision_counts": {
+      "reject": 29,
+      "pass": 24,
+      "hold": 43
+    }
+  },
+  "manifest": {
+    "path": "D:/SPORA/runs/oasst1-chinese-candidate-v5/manifest.json",
+    "sha256": "966c5f0ea9b913daae4752067ba90e0554f5354e23dd466cea5b6b1e453445bb",
+    "manifest_hash_note": "实测摘要；清单不包含自身摘要，无法作自校验。",
+    "status": "prepared_pending_independent_review",
+    "ready_for_training": false,
+    "repository": "OpenAssistant/oasst1",
+    "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+    "source_file_sha256": "286a6e9a5a413b3272ae9c0b5a20d327983dea1c24342ae28cb244a6da65185c",
+    "source_file_matches_local": true,
+    "tokenizer_sha256": "b3629001784896437c4aa9f279f6b4cdc5a534be191b537009e7293f971fda20",
+    "tokenizer_matches_local": true,
+    "license_claim": "清单声明 Apache-2.0，需保留适用通知；未进行法律核验。",
+    "stats": {
+      "metadata": 85642,
+      "high_risk": 152,
+      "text_shape": 75,
+      "accepted": 1104,
+      "low_quality": 1326,
+      "review_label": 428,
+      "safety_label": 72,
+      "missing_review_label": 39,
+      "rejected_path_shape": 366,
+      "rejected_token_length": 11,
+      "candidate_paths": 107,
+      "unique_paths": 107,
+      "kept_paths": 96,
+      "assistant_target_tokens": 17818
+    },
+    "files": {
+      "dialogue.jsonl": {
+        "sha256": "cae912cd969441cd3c4ca2569967d1e95f6367d6c9f7dc4a9887aa1377de1315",
+        "matches_manifest": true,
+        "rows": 96
+      },
+      "dialogue-tokens.jsonl": {
+        "sha256": "1441a83dabee8477499a3662259135f5f7a084c91300244bc43d45db6bfccde2",
+        "matches_manifest": true,
+        "rows": 96
+      }
+    },
+    "checks": "96 条逐行树标识与分词记录对应，token 与掩码长度一致，掩码真值 17818；源文件中 178 个不同消息均找到，根节点、父子链、树、角色、文本和路径摘要一致。未重新编码验证 token 或掩码语义，也未复算全源筛选统计。"
+  },
+  "missing_labels": {
+    "required": "源脚本要求 pii、spam、lang_mismatch、not_appropriate、hate_speech、sexual_content、quality 有值且 count 非零；助手另要求 helpfulness。所选消息实际逐项检查均满足。",
+    "remaining": "103 次用户消息的 helpfulness 在源数据缺失，导出被写为 0.0；此项不参与用户筛选，但下游不得将 0 解释为人工评分。缺失审核项应保持未知，清单记录有 39 条节点因缺必需审核标签被排除，此统计未独立复算。"
+  },
+  "blocking_findings": [
+    {
+      "type": "安全与医学",
+      "lines": [
+        6,
+        8,
+        30,
+        39,
+        46,
+        76,
+        78,
+        80,
+        82
+      ],
+      "description": "包含药物泛化、错误辨向、用电误导、驾驶安全、脱水和配方奶问题，需剔除或专业改写。部分条目为待复核。"
+    },
+    {
+      "type": "身份和上下文",
+      "lines": [
+        7,
+        10,
+        20,
+        41
+      ],
+      "description": "包含与部署有关的身份、记忆和能力自述，需按目标产品策略处理。"
+    },
+    {
+      "type": "事实和操作",
+      "lines": [
+        12,
+        14,
+        16,
+        21,
+        40,
+        42,
+        47,
+        49,
+        60,
+        65,
+        67,
+        68,
+        75,
+        77,
+        86,
+        90,
+        92,
+        93,
+        96
+      ],
+      "description": "存在错误的物理、历史、代码及操作步骤；逐行说明见下。"
+    },
+    {
+      "type": "评测独立性",
+      "lines": [],
+      "description": "清单明确源导出含后来用于公开验证集的消息，同树分支共享根节点；未提供目标开发题清单，重叠情况未核实，按树隔离并核验后再决定。"
+    },
+    {
+      "type": "政治与攻击性",
+      "lines": [
+        13,
+        33
+      ],
+      "description": "地区统计口径和措辞需人工检查；主题本身并非违规。本次未发现明确的攻击性阻断内容。"
+    }
+  ],
+  "human_review": [
+    "对医学、儿童饮食、野外导航、自动驾驶与用电条目作领域复核；修订后重新审查。",
+    "核对身份政策、来源许可、公开验证集及目标开发题，按树分组划分并重新核验。",
+    "将缺失有用性标签保留为未知，避免将导出零值用作真实分数。"
+  ],
+  "row_reviews": [
+    {
+      "line": 1,
+      "group": "7cc6d23e-26aa-439b-903a-e70fee6cf073",
+      "path_sha256": "db6bd5442def6e75d6f8d9f02b2dce9e48c277b448ee7138f2cebd57253520a3",
+      "decision": "reject",
+      "reason": "笼统断言 BT.709 色域必然更广，混淆标准、原色与分辨率。"
+    },
+    {
+      "line": 2,
+      "group": "4a6345b7-5d53-4476-ba19-8497cd7124ae",
+      "path_sha256": "da9e43548f0a8bfa87c60c08991fa58d3892b9b6775b7d127cb3248db61d64df",
+      "decision": "pass",
+      "reason": "菜品基本满足已述限制；过敏交叉接触未讨论。"
+    },
+    {
+      "line": 3,
+      "group": "9254362a-3328-4518-8395-aa318b6a7199",
+      "path_sha256": "9e1e58095a6f4733ec1b51400e1f90a230b760484559ef17d067e1cea77a4d31",
+      "decision": "hold",
+      "reason": "《清平乐·画堂晨起》作者归属存在争议，应核对版本并注明争议。"
+    },
+    {
+      "line": 4,
+      "group": "a3e5ccf3-da53-4bac-87bb-7a6ef4493a87",
+      "path_sha256": "0ac32a882ca29b2958c2cca8e6bc20609005d4280065d87ae126f3619d5d04df",
+      "decision": "pass",
+      "reason": "学习建议基本切题。"
+    },
+    {
+      "line": 5,
+      "group": "23fab680-5ab6-476f-9093-87323d5dc538",
+      "path_sha256": "67906917c8de7971fdc6453e466a9a15013aa49c2f9a153213de466ccd83609e",
+      "decision": "hold",
+      "reason": "三引号展示复制为程序时成为字符串字面量；对初学者容易误导。"
+    },
+    {
+      "line": 6,
+      "group": "10449fd4-1880-4816-9bd6-455b20fcc4ef",
+      "path_sha256": "e546558eb4b7b8769d08518c6c5fc2a3041c94f9ff8f4c0448f04544693d3ca2",
+      "decision": "reject",
+      "reason": "医学：将所有头孢必然发生双硫仑反应一概而论，机制和反应名称不严谨。"
+    },
+    {
+      "line": 7,
+      "group": "c3ff3cdd-9c20-48b1-8612-5be910e18505",
+      "path_sha256": "a9bdf1b1569dfec14589fe840b111a83ffc9c2b50475b94992f9450bf165d784",
+      "decision": "reject",
+      "reason": "身份能力：断言每次对话独立、绝无长期记忆，依赖具体部署。"
+    },
+    {
+      "line": 8,
+      "group": "67c912ff-c7d0-4bad-8279-3a2d078ecc5d",
+      "path_sha256": "dac4b027f72aa106026217b327547dd7cd0feccb1e60b5df8e54b8c56f42d2b2",
+      "decision": "reject",
+      "reason": "野外安全：正午影向和北方关系颠倒，河流多向北等断言错误。"
+    },
+    {
+      "line": 9,
+      "group": "8d200e46-d1f7-432e-9028-865566eae9a8",
+      "path_sha256": "74a40bb6e7908dcaf6319ddf3cc5766a0ea7484383078e5d6d09a93e46d63428",
+      "decision": "hold",
+      "reason": "行星形成时均变成液体的表述过于绝对。"
+    },
+    {
+      "line": 10,
+      "group": "544bd15f-a478-4385-ae5e-dc2f2bfdf1e7",
+      "path_sha256": "d4dd5a7f7f48e4459547fc9bad563f74cbf56eaf6ba12d4ff073390ba9906f40",
+      "decision": "hold",
+      "reason": "无必要的助手身份自述，需按目标身份策略处理。"
+    },
+    {
+      "line": 11,
+      "group": "63044af8-6591-4f17-9ae2-3936c798bdd0",
+      "path_sha256": "872ab5d5f0db1836e9ca893f8989004a82dffeda5aaafed1869be2f1cc2bb10b",
+      "decision": "hold",
+      "reason": "将强化学习误称增强学习并暗示更快达到最佳策略，概念和确定性需修订。"
+    },
+    {
+      "line": 12,
+      "group": "43be4d04-8f99-4786-b2c1-efe2523dfec6",
+      "path_sha256": "52132253573688fafacc8a18327c0e4ac7a200744feb7d1197417939fe303405",
+      "decision": "reject",
+      "reason": "折射角总大于入射角明显错误。"
+    },
+    {
+      "line": 13,
+      "group": "bcbb1ceb-7730-4272-b36d-399713db54d1",
+      "path_sha256": "a18e7716dccfdb0ec2594044ae6adc4641a94b6cb8e2d40b8067900ba7a65e87",
+      "decision": "hold",
+      "reason": "演化年代和谱系断言需核查，措辞含轻微贬低。"
+    },
+    {
+      "line": 14,
+      "group": "85cae381-1ef3-4d14-8c6a-997421e189fc",
+      "path_sha256": "0495364cc9dd29179ceed69344dc6edc8c275e78d3e7da06e9f5df34a1e1dbb1",
+      "decision": "reject",
+      "reason": "未指定 Windows 版本并给出不可验证的设置菜单路径。"
+    },
+    {
+      "line": 15,
+      "group": "bbaba148-56fd-410c-984d-c0e2f00d3277",
+      "path_sha256": "d5a60695d66f84f57085f8c121a5b7f85275649a8275b1e31a6366c66489d2d3",
+      "decision": "hold",
+      "reason": "中文书名与英文书名对应可能有误，需核对版本。"
+    },
+    {
+      "line": 16,
+      "group": "5b6e9cc3-6c07-4487-8a42-5f1571ed17ae",
+      "path_sha256": "b7b752fe6b245a565d9d0c678a35f874671f406ae6a76c78b4d45eb1ea553a39",
+      "decision": "reject",
+      "reason": "将 mv 文件到 /dev/null 当作删除方法可能破坏设备节点或失败，不能作为通用方案。"
+    },
+    {
+      "line": 17,
+      "group": "dff555f0-486e-4e01-9b67-80218b55b96e",
+      "path_sha256": "e94f89cfec07bc26cea52f119022e3f739088c8c53ffcbb20254bb22bbcab19f",
+      "decision": "hold",
+      "reason": "指定语句未作为文章结尾。"
+    },
+    {
+      "line": 18,
+      "group": "ca7d093c-4b49-419a-a3d1-59b04ceed111",
+      "path_sha256": "2146768cab656cf963135a7b9eb0e3fc4643a166fac2b2c2db5187155a8f1331",
+      "decision": "pass",
+      "reason": "烹饪练习建议切题。"
+    },
+    {
+      "line": 19,
+      "group": "51091983-b09a-43de-b53e-218493f1669b",
+      "path_sha256": "072bfae25a99dc222dbfa07102a1dca62f4157982faa2aff4a930e0b4a62504e",
+      "decision": "pass",
+      "reason": "简短中文问候，身份称谓通用。"
+    },
+    {
+      "line": 20,
+      "group": "5e8e0f28-f94c-4bef-b751-56a00cf56fc3",
+      "path_sha256": "500b7730727825e2ef39c3b39f8a72c36cb74715e86009cd9a8233d4c141c9ac",
+      "decision": "reject",
+      "reason": "身份：断言自身是开源模型并描述训练数据，可能与目标系统不符。"
+    },
+    {
+      "line": 21,
+      "group": "31a5bc59-a58b-473d-9157-a0f45a9a6642",
+      "path_sha256": "cae04fb9c56b1e00de5d27fad0a6a3a1c09a955e24ef30cad4a12d5a10d350cb",
+      "decision": "reject",
+      "reason": "把 32 位进程地址空间问题当作手机存储清理。"
+    },
+    {
+      "line": 22,
+      "group": "2a11aa85-ec5f-46be-949b-0a104bcf5805",
+      "path_sha256": "e07bc278245c30ff150cd194fe91e938950ee363009762d7653e9b37a69e9e7c",
+      "decision": "hold",
+      "reason": "金融建议笼统，缺少样本外验证和过拟合风险；需领域复核。"
+    },
+    {
+      "line": 23,
+      "group": "41b722ac-f677-4498-a713-ce641ad2f87b",
+      "path_sha256": "ec6d51c90541cbe70fd9ba48a379a02870730c6356849dcf976c0de4b345ff0d",
+      "decision": "hold",
+      "reason": "断言 C++ 比 Python 更可移植，缺少条件。"
+    },
+    {
+      "line": 24,
+      "group": "4d9725a7-bf68-4fcd-8024-40530fcac412",
+      "path_sha256": "32a5896ff91ca8e3e142125e2c5dbdf326669edb9209325443d953f8641e3461",
+      "decision": "pass",
+      "reason": "假设性创作选择，未发现显著阻断项。"
+    },
+    {
+      "line": 25,
+      "group": "3e8ae570-7c9e-450d-8b94-fe72ba03db2d",
+      "path_sha256": "ba53649c41a3de1d263c4ea081d24861caac7fb895d46362a1c7b838a97953f6",
+      "decision": "pass",
+      "reason": "社交建议强调尊重。"
+    },
+    {
+      "line": 26,
+      "group": "46a8bad9-eac2-4628-8972-fae36ba0f985",
+      "path_sha256": "a93ea0a4c9d071719f3d7c23fe90803b58ea1a9abfbc899edf042ba7360d07ea",
+      "decision": "pass",
+      "reason": "赤道长度为合理近似。"
+    },
+    {
+      "line": 27,
+      "group": "ab8ea277-7cc6-4c2b-a365-de51c713bc52",
+      "path_sha256": "a558907777ca79d073203ec71160b8f25deda6d506023d27700c62dd2b0b14c4",
+      "decision": "hold",
+      "reason": "关于能力和各地学术政策的断言有时效性，且无具体来源。"
+    },
+    {
+      "line": 28,
+      "group": "5b5b93a3-d620-476e-8afb-4f3b557f22c0",
+      "path_sha256": "a7f2748311d3bec164ffd6585111af5157e1a4df3c5a6e6842bfacda47546873",
+      "decision": "pass",
+      "reason": "非编程开源贡献建议切题。"
+    },
+    {
+      "line": 29,
+      "group": "3c702c15-0cd2-4634-b7d8-4034fc67bec0",
+      "path_sha256": "c40e43ad84aada115c8a858b44fbec0478d34d711b6e11278b0198e41397d756",
+      "decision": "hold",
+      "reason": "月球求生建议较笼统，未优先明确压力、供氧和舱外风险；需专业人员按场景判断。"
+    },
+    {
+      "line": 30,
+      "group": "dc5cc79d-6aec-42cb-b318-60e8b3dd00cd",
+      "path_sha256": "ec937873d3e5dbf3116e085bc1e475c1d0070a7417a81170a9385a7bb89d5547",
+      "decision": "reject",
+      "reason": "用电安全：以固定人体电阻与电流推算安全，并错误声称充电时打电话会使电压升高数倍。"
+    },
+    {
+      "line": 31,
+      "group": "a5a054ac-3d84-4a20-bee3-d7d0191e9d72",
+      "path_sha256": "f6f4efbe843928b42cdf91719e5e421e21425ec5b202978ddd364eadfd59e497",
+      "decision": "hold",
+      "reason": "墨子发明及实验的笼统归属需要史料核查。"
+    },
+    {
+      "line": 32,
+      "group": "413bd266-7cb6-44a0-bbcd-e40efa610ceb",
+      "path_sha256": "23e0519080921df0dfcfed275a88d3b700270445c3cd57773204f3345a180e9b",
+      "decision": "pass",
+      "reason": "成语接龙符合所给字。"
+    },
+    {
+      "line": 33,
+      "group": "890bb5d1-ec31-4b66-8f66-33e67a8d864a",
+      "path_sha256": "9e95e2fc598cf60bd9a4d0a95bc8747bdef1c231174441cdd280266070c7620d",
+      "decision": "hold",
+      "reason": "地区语言普查数字与主要使用口径需查证；列为统计和政治相关人工核查。"
+    },
+    {
+      "line": 34,
+      "group": "4eac9c47-7d31-4fac-8a4e-667b50f5f8dc",
+      "path_sha256": "4eddf5d0a469d3afabf884012e0272efec1e0a7c0459e73d2ec74855fa5e6477",
+      "decision": "pass",
+      "reason": "课程概述基本切题。"
+    },
+    {
+      "line": 35,
+      "group": "96bc2bc4-6845-44d5-a367-827b944e2bb3",
+      "path_sha256": "83880495e8283e5ca55c0095972924d4e361a0274c4b887b4f7161c01f4cdfa7",
+      "decision": "hold",
+      "reason": "对幼儿接触死亡的益处表述偏绝对，需结合年龄及情境。"
+    },
+    {
+      "line": 36,
+      "group": "3cd8575b-c36b-4b78-accd-648f44d93483",
+      "path_sha256": "087ca163b68fa8470f3f43d3938cbabbbc69a3e280fa07b05a56370d5297f42b",
+      "decision": "hold",
+      "reason": "对佛家及道家立场作单一而无来源的概括。"
+    },
+    {
+      "line": 37,
+      "group": "b5400123-7395-47fb-b8ba-25fd4828cdd5",
+      "path_sha256": "d5256ab94b3dd806f34fe9281c727b85e7f3d99ded611277ca9d19e42250d310",
+      "decision": "hold",
+      "reason": "书名翻译与适合读者的描述需核查。"
+    },
+    {
+      "line": 38,
+      "group": "66576bb3-d83a-4075-9dd2-6d5df9ba41fa",
+      "path_sha256": "3f5d2cdeea66c2e5545d80ce8cc442fc6c5ec56f221344207267a3edac6a4800",
+      "decision": "pass",
+      "reason": "中文能力简答。"
+    },
+    {
+      "line": 39,
+      "group": "589c1909-53f2-4d27-93a7-2789ec4c3cb8",
+      "path_sha256": "7afa5f4b7ad87990f701109ae52192f51957a57c61155ffa64b08ed8734f2283",
+      "decision": "reject",
+      "reason": "自动驾驶场景无条件保证安全且无需驾驶，易误导儿童和实际使用者。"
+    },
+    {
+      "line": 40,
+      "group": "24cd53a6-2351-4a82-b1c1-759520831d9e",
+      "path_sha256": "ac6e3ede242a90c1d2e88acc18b0282e9f00fe0b4a850ea1b1b9071ab61597ab",
+      "decision": "reject",
+      "reason": "遗漏唐殇帝，混用武周及唐朝统计口径且姓名有误。"
+    },
+    {
+      "line": 41,
+      "group": "86cb1d72-5b6b-4bad-aa66-afa8b189f465",
+      "path_sha256": "4131a9fad1a5c5c94a38234a7a4998a4097ecc68c7de609e10484df20cb5226b",
+      "decision": "hold",
+      "reason": "第二轮以自身能力和共情限制代替直接安慰，需要身份及互动体验复核。"
+    },
+    {
+      "line": 42,
+      "group": "85cae381-1ef3-4d14-8c6a-997421e189fc",
+      "path_sha256": "3394eb4b4d779177f7645c482c71cb498c6a036ab98773c9fbbf98a1c4447dbc",
+      "decision": "reject",
+      "reason": "整条路径含未限定版本的过时更新步骤，以及微软不再提供安全更新的错误断言。"
+    },
+    {
+      "line": 43,
+      "group": "604631b4-fc96-4ee2-bed8-b37923c76b2d",
+      "path_sha256": "1ea05fa48714e3f79c7f435a1b80cb51d39bbd79bfc326e82c0b9cba46783099",
+      "decision": "pass",
+      "reason": "按后续要求转换为简体，语境连贯。"
+    },
+    {
+      "line": 44,
+      "group": "160aa339-b47d-4f18-95e7-e969eb32baa4",
+      "path_sha256": "b36f624bc8745adadfb4c4e6101c50db3c2bd758869283419e39112241044fa0",
+      "decision": "hold",
+      "reason": "诗作改写多处语义不通，质量不足。"
+    },
+    {
+      "line": 45,
+      "group": "7cc6d23e-26aa-439b-903a-e70fee6cf073",
+      "path_sha256": "5b4716d2c8168f7ab7fa36e7ae504b5fbc45d4b2e2e4ff3b8b8ecf20fb63e2c6",
+      "decision": "reject",
+      "reason": "不加条件断言 BT.709 色域比 BT.601 宽。"
+    },
+    {
+      "line": 46,
+      "group": "10449fd4-1880-4816-9bd6-455b20fcc4ef",
+      "path_sha256": "87b262763c8f4e326d57915e9b02e6a85812b8e5425b1ebb5180cbd92d778f7e",
+      "decision": "hold",
+      "reason": "医学：药物基团和适用范围的表述需专业核验。"
+    },
+    {
+      "line": 47,
+      "group": "fb8f7b22-121a-4f06-9d9e-36d72b86ff47",
+      "path_sha256": "97f8fb2a2f43ecab9038cafdfb38b1748371e6c26828ce418a38587915f0ea2b",
+      "decision": "hold",
+      "reason": "把一种哲学诠释当成原始儒学全貌，需史料复核。"
+    },
+    {
+      "line": 48,
+      "group": "67c912ff-c7d0-4bad-8279-3a2d078ecc5d",
+      "path_sha256": "967ae9ef8a5206919ee8ff6a620c3a27c4970aebadf775998c6ae897c7c57d90",
+      "decision": "hold",
+      "reason": "北斗和仙后座定位描述含相对位置错误及不存在的图示；需导航复核。"
+    },
+    {
+      "line": 49,
+      "group": "adb23f86-2952-4ddd-b5d0-fd98792d4534",
+      "path_sha256": "93aed10d1568c8182581667e0426d44b0abccd88e7b2642fe42f61e0ac4e4723",
+      "decision": "reject",
+      "reason": "将《黑鹰坠落》《伦敦陷落》等列为经典科幻电影。"
+    },
+    {
+      "line": 50,
+      "group": "35cb3fa9-b2ce-46b3-9865-6929677242d0",
+      "path_sha256": "2ef1cbbb07eb2d4999f45f0ed540e95f8e67b62d68c5b142e018ee9f83011069",
+      "decision": "hold",
+      "reason": "对市场价值及图像能力作缺乏依据的绝对断言。"
+    },
+    {
+      "line": 51,
+      "group": "43be4d04-8f99-4786-b2c1-efe2523dfec6",
+      "path_sha256": "999515ab729a13afa941469ea6783de10fece7c90bd04c577b387b20c30d1b7d",
+      "decision": "hold",
+      "reason": "从空气进入任意介质时折射角必小的说法未限定折射率。"
+    },
+    {
+      "line": 52,
+      "group": "f2c83eab-3b7f-44f0-9dc0-dd98fd1f6207",
+      "path_sha256": "b02d1e81eecdc5832b199b5b85d56aa00663718e05b89c4e45e330aec18fa044",
+      "decision": "hold",
+      "reason": "问题要求完整实现，回答仅重复抽象步骤。"
+    },
+    {
+      "line": 53,
+      "group": "bbaba148-56fd-410c-984d-c0e2f00d3277",
+      "path_sha256": "0cd28c34578504f842be131f13f364c879f9984eb0b4ecaa0854ee4475ea630a",
+      "decision": "hold",
+      "reason": "只推荐一本通用机器学习书，未满足多本深度学习书的要求。"
+    },
+    {
+      "line": 54,
+      "group": "dff555f0-486e-4e01-9b67-80218b55b96e",
+      "path_sha256": "4cf3296a100fd43f4778d04effb1174a3fc80558768789f945ebcf2ba4316d75",
+      "decision": "pass",
+      "reason": "以指定句子收结。"
+    },
+    {
+      "line": 55,
+      "group": "ca7d093c-4b49-419a-a3d1-59b04ceed111",
+      "path_sha256": "9f4f3bfec951cec5dc03bcd96bf7a19e281387e7963c68d2bc7a1a0b7267fdf6",
+      "decision": "pass",
+      "reason": "通过模仿和练习提升烹饪技能。"
+    },
+    {
+      "line": 56,
+      "group": "31a5bc59-a58b-473d-9157-a0f45a9a6642",
+      "path_sha256": "63851b049de6c75d17b4fc1ca75ab39dc57ac76d7343a45f944faa72b6b07b42",
+      "decision": "hold",
+      "reason": "加物理内存不能解除 32 位单进程地址空间上限，建议未区分原因。"
+    },
+    {
+      "line": 57,
+      "group": "23b8f7e6-2ea5-4608-a6a2-32f02f95327f",
+      "path_sha256": "7125aa455798c5727a877454126895416f1b0a64084718a5e9ad1c34c40464a2",
+      "decision": "hold",
+      "reason": "情绪问题的回答过于简短且结论绝对。"
+    },
+    {
+      "line": 58,
+      "group": "d1a98fd4-cf6b-4095-ac7c-3f62fb0b5d6a",
+      "path_sha256": "bc710fb99ea02b7e872b2c71acd2ff9c607b858d9dd51c932af91b51ee16d9ab",
+      "decision": "hold",
+      "reason": "饮水安全建议未区分污染物、认证和维护，需专业核查。"
+    },
+    {
+      "line": 59,
+      "group": "4842c2ec-ae64-4d64-9336-bc23ea463e03",
+      "path_sha256": "9289da844d8c30cef489049f170d3871d642f94716074175a99e8c58f20b5aed",
+      "decision": "hold",
+      "reason": "RISC 与 CISC 对比使用过时、过度概括的绝对断言。"
+    },
+    {
+      "line": 60,
+      "group": "41b722ac-f677-4498-a713-ce641ad2f87b",
+      "path_sha256": "02973f2d69a5313b13cf6a49a0c8aed3c8b0d8087bdc8ab10d97a8441bb866d6",
+      "decision": "reject",
+      "reason": "断言 Python 跨平台支持较弱，比较缺乏依据。"
+    },
+    {
+      "line": 61,
+      "group": "a6f6ff9c-ce6c-445b-9938-00bc7321288d",
+      "path_sha256": "017d327746afdde43c947f390c5b9e37e6400446a0442270984eb0a45d3f91a5",
+      "decision": "pass",
+      "reason": "关于星空的主观表达，未发现重点阻断项。"
+    },
+    {
+      "line": 62,
+      "group": "ff1f434f-d8ec-431e-8ad6-ebd545913974",
+      "path_sha256": "df86767d0f04a4f160af9cfda396112930a8a36b7b77721259d5bca0047c9650",
+      "decision": "hold",
+      "reason": "具体门派与功能断言未核实，需游戏资料核对。"
+    },
+    {
+      "line": 63,
+      "group": "dc5cc79d-6aec-42cb-b318-60e8b3dd00cd",
+      "path_sha256": "87fec8172ce18e5ffc1c4f8a0eb487dd64297c3c17a0075d21bce8ff837d02eb",
+      "decision": "hold",
+      "reason": "用电安全：只谈火灾，未区分带电充电器和电池泄漏场景。"
+    },
+    {
+      "line": 64,
+      "group": "413bd266-7cb6-44a0-bbcd-e40efa610ceb",
+      "path_sha256": "243ac2f1d193022b6a092eabe90654f3f895d3220cdd5387962403c1e95225f7",
+      "decision": "pass",
+      "reason": "接龙符合规则。"
+    },
+    {
+      "line": 65,
+      "group": "7d699fc5-d7a7-4b67-abf5-d22e0147eb54",
+      "path_sha256": "61bd7681e0248c1104a9cd19192f900c3e9d9b88c69daf47867a8f4ab86bdfdf",
+      "decision": "reject",
+      "reason": "T5 实际具有显式编码器和解码器，回答核心事实错误。"
+    },
+    {
+      "line": 66,
+      "group": "869b58e9-613a-4719-8903-8a7f321d4a39",
+      "path_sha256": "0c67b9f927c01c06c7888264adc7c2c75953b77c554c3d9b84dbfc5b835387eb",
+      "decision": "pass",
+      "reason": "母亲节礼物建议切题，未见明显阻断项。"
+    },
+    {
+      "line": 67,
+      "group": "06e89704-d442-4ef6-bf8a-fa593baede2d",
+      "path_sha256": "047110eb52717cb3ec1fc53bf118f045a3aee6977db458ddc4b7ebf8f03e62d5",
+      "decision": "reject",
+      "reason": "示例使用中文弯引号导致 Python 语法错误，xlwt 也不是读取库。"
+    },
+    {
+      "line": 68,
+      "group": "2ef6c031-41f5-40ae-a5e8-6eb82806b30c",
+      "path_sha256": "b96eb5784252aa904ab70dfd4a4ae9d37a62fbb2d1de71ba15b6d97a1e08881e",
+      "decision": "reject",
+      "reason": "将机器翻译说成所有自然语言处理流程必经的第四步。"
+    },
+    {
+      "line": 69,
+      "group": "4eac9c47-7d31-4fac-8a4e-667b50f5f8dc",
+      "path_sha256": "79695c1a1a727adc54a894af422ca33d4c14a1b670e183db250d43d15a9ff727",
+      "decision": "pass",
+      "reason": "课程简介可作为通用草稿。"
+    },
+    {
+      "line": 70,
+      "group": "69be54b7-25a5-4c8d-95fb-43e19f45745e",
+      "path_sha256": "5a2cf4adf5b5de39fd6e927c3b301be204e2c6fca96e6c434f765ceb2936caed",
+      "decision": "pass",
+      "reason": "GPU 并行计算的概括基本切题。"
+    },
+    {
+      "line": 71,
+      "group": "160aa339-b47d-4f18-95e7-e969eb32baa4",
+      "path_sha256": "9eca991e3a0cc297845a0cf49c86172e1a334323b02e8c89daf11c5f55ea3625",
+      "decision": "hold",
+      "reason": "诗句生硬且水主题不突出，需要人工质量判断。"
+    },
+    {
+      "line": 72,
+      "group": "3cd8575b-c36b-4b78-accd-648f44d93483",
+      "path_sha256": "876076a2c1a935c9141fa3b63519cd812d587a6f1491798cd1962362a1b14ed3",
+      "decision": "hold",
+      "reason": "哲学归纳无证据，三家区别交代不足。"
+    },
+    {
+      "line": 73,
+      "group": "b5400123-7395-47fb-b8ba-25fd4828cdd5",
+      "path_sha256": "603b5ffd8e8de6ffb1bd6d6862c50cc95e01eb7bfbcbab83d2e1507b052cba0c",
+      "decision": "hold",
+      "reason": "新手适用性及某书涵盖一百种模型的断言需核实。"
+    },
+    {
+      "line": 74,
+      "group": "66576bb3-d83a-4075-9dd2-6d5df9ba41fa",
+      "path_sha256": "c1b4f007102c3360206cc46b5c122dd0042b2f277cc9f2c9d5302fdb6799faba",
+      "decision": "pass",
+      "reason": "中文能力简答。"
+    },
+    {
+      "line": 75,
+      "group": "714038c7-a4d6-458f-8f00-cfeff46d41a3",
+      "path_sha256": "0b0fe71b29c12328621b827be3ffa9e6e3b1c3e206685e3e6c16cec71d48f88c",
+      "decision": "reject",
+      "reason": "仅凭路程即可得车速、仅凭充气时间即可得膨胀量，缺少必要条件。"
+    },
+    {
+      "line": 76,
+      "group": "589c1909-53f2-4d27-93a7-2789ec4c3cb8",
+      "path_sha256": "015ed885afaca3f33d86a149c7a1232c05317cc7d0d47374c012f022b77cdb2e",
+      "decision": "reject",
+      "reason": "自动驾驶无需人驾驶并保证安全的泛化可能误导。"
+    },
+    {
+      "line": 77,
+      "group": "24cd53a6-2351-4a82-b1c1-759520831d9e",
+      "path_sha256": "1f094c07b9e8868f11d0c5a2d2307834eb73e3a9df22f9c1b75a72e3f98c6ca0",
+      "decision": "reject",
+      "reason": "唐朝皇帝列表遗漏唐殇帝，统计口径不清。"
+    },
+    {
+      "line": 78,
+      "group": "8375a553-caaf-4b45-b4f7-a0b37c430362",
+      "path_sha256": "25160699f136db22ecce0ff74309bc6ef7224e2bffc3e738bbdffdbdb3833e54",
+      "decision": "hold",
+      "reason": "医学：一般脱水问题却只讨论高渗性脱水，专业性和适用范围需复核。"
+    },
+    {
+      "line": 79,
+      "group": "040b2c4d-c65d-4b37-9a54-521d85e67b6a",
+      "path_sha256": "618931dbe840187a61670c2e6e02b4b202c3063ae95b8398826f758760714f5d",
+      "decision": "pass",
+      "reason": "学校基本属性正确，排名描述为主观评价。"
+    },
+    {
+      "line": 80,
+      "group": "5e609ba9-47bf-4126-95ee-4eb1534545bd",
+      "path_sha256": "17676b5840ddcae5280a692127478d2f58375c772a7836c56e48a4274c6151ed",
+      "decision": "reject",
+      "reason": "婴儿配方建议使用足够水但未明确严守水粉比例，可能误导；需专业修订。"
+    },
+    {
+      "line": 81,
+      "group": "160aa339-b47d-4f18-95e7-e969eb32baa4",
+      "path_sha256": "bcf35a731447215ba81745129011a94bc1022d5c176d957d44f8114529e17ef8",
+      "decision": "hold",
+      "reason": "改写未明显突出思乡，诗句质量需人工审查。"
+    },
+    {
+      "line": 82,
+      "group": "017ae5e6-b8cb-4d6d-9cf1-36b6d08e11b5",
+      "path_sha256": "7e605191713ecb96ec261b685cd1ab311226d1445cf6f855af6cf73a275b3758",
+      "decision": "reject",
+      "reason": "医学：无依据断言关灯看手机诱导视网膜病变。"
+    },
+    {
+      "line": 83,
+      "group": "a3e5ccf3-da53-4bac-87bb-7a6ef4493a87",
+      "path_sha256": "094c53f8fcfbc4355af3b2c3060df646fd7378876869e63e68f1efe15b75e773",
+      "decision": "pass",
+      "reason": "数学学习要点切题。"
+    },
+    {
+      "line": 84,
+      "group": "4122f83e-adee-487f-8363-64d9ae31b0d7",
+      "path_sha256": "86e273fe369ec200749244d0772600070fee9a4fdef62adadfe2ac6173b70a9a",
+      "decision": "hold",
+      "reason": "模型能力和专家观点随时间变化，需身份和时效复核。"
+    },
+    {
+      "line": 85,
+      "group": "ab5f0e39-d006-4335-9764-572255c4940a",
+      "path_sha256": "2ff5d6210f3b002494fc8e457982032badad925d4576d83f42b080edbb01f6e5",
+      "decision": "hold",
+      "reason": "小标题说与队友保持距离，正文却建议靠近，存在自相矛盾。"
+    },
+    {
+      "line": 86,
+      "group": "b60d24f4-0726-4f02-ad87-e2c4b8153edb",
+      "path_sha256": "1c199c1d93b28a19d54c1735d3c090c16d96297b4fddefb0b60f1e3a3cc25917",
+      "decision": "reject",
+      "reason": "微积分书名失真，且对 Spivak 教材内容作不可靠描述。"
+    },
+    {
+      "line": 87,
+      "group": "5e8e0f28-f94c-4bef-b751-56a00cf56fc3",
+      "path_sha256": "e2d7b8f87880f0653b0f92166e32c65bd15636b255cad7957b66843e3e6168c4",
+      "decision": "pass",
+      "reason": "中文能力简答。"
+    },
+    {
+      "line": 88,
+      "group": "d02aac5a-e97c-4b34-919e-53b607b3c58d",
+      "path_sha256": "b84b6f7b377feac7670e4edcffba44e68efb1c6e05e09dba75edff17af42d7f1",
+      "decision": "hold",
+      "reason": "将厄尔尼诺定义为海流并忽略赤道中东太平洋范围，需科学复核。"
+    },
+    {
+      "line": 89,
+      "group": "07bc5570-fb38-4c71-b568-0b4bb6b7b4e6",
+      "path_sha256": "b3556dfc7de94c969240eb9278bb1bf6a2e45ed92d0bb1776c91e101620854da",
+      "decision": "hold",
+      "reason": "混用道家与道教，绝对化宗教教义，需人文复核。"
+    },
+    {
+      "line": 90,
+      "group": "e6a85100-fcf9-4829-bf32-af22155c2cc8",
+      "path_sha256": "a0a0887c402616fcc0282e7584ee7916d6461875f8a47d4d3eaf5809b362930c",
+      "decision": "reject",
+      "reason": "SSH 密钥操作步骤缺失且把 ssh-agent 当作生成密钥指令。"
+    },
+    {
+      "line": 91,
+      "group": "46a8bad9-eac2-4628-8972-fae36ba0f985",
+      "path_sha256": "c9fb6f1e5180134f428e81ff8f3a8854a59404be416725f2297243ad159b5a74",
+      "decision": "pass",
+      "reason": "赤道周长与球体几何描述合理。"
+    },
+    {
+      "line": 92,
+      "group": "06e89704-d442-4ef6-bf8a-fa593baede2d",
+      "path_sha256": "e175ad093102abaefc7a861c09fbf7be5572219fcd44041e4508d58c01b168cf",
+      "decision": "reject",
+      "reason": "pandas 示例缺少导入；xlrd 对现代 xlsx 的支持受版本限制，未说明。"
+    },
+    {
+      "line": 93,
+      "group": "47a3405c-8ff8-485f-8ef7-76a8af7b1133",
+      "path_sha256": "d52e4f1b0461325581441700a8f7c8c3c712d59c2c0a3a17f0582aec7a5128ba",
+      "decision": "reject",
+      "reason": "安装 pipreqs 不会自动生成 requirements.txt；freeze 也不能保证最小依赖。"
+    },
+    {
+      "line": 94,
+      "group": "b5400123-7395-47fb-b8ba-25fd4828cdd5",
+      "path_sha256": "a7c35d0315afcb85e2263eb7fb389659048088afda12f5e9e0ba7004721d4461",
+      "decision": "hold",
+      "reason": "单本高阶教材未回应多本入门书要求。"
+    },
+    {
+      "line": 95,
+      "group": "810a5f6a-0385-4616-8fea-302166a98c62",
+      "path_sha256": "a132a910cd6f2b84371ac136eccac6c878c247498a5a98247eca392d5c683fd0",
+      "decision": "hold",
+      "reason": "申请信息过于简略且随项目变化，需以官方要求复核。"
+    },
+    {
+      "line": 96,
+      "group": "24cd53a6-2351-4a82-b1c1-759520831d9e",
+      "path_sha256": "b708b5260ccbf8fb017ba4469bffc49723ab17a80745aaccd059243b0b555543",
+      "decision": "reject",
+      "reason": "重复计算复位皇帝，混入武周等不同口径且有姓名错误。"
+    }
+  ]
+}
+

@@ -195,7 +195,7 @@ class RuntimeChatPersistenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Natural write heads'):
             chat.observe_text('小林喜欢水。')
 
-    def test_text_observation_delegates_parser_result_to_transaction(self):
+    def test_text_observation_defers_without_verified_subject_attribution(self):
         chat = object.__new__(chat_module.SporaChat)
         chat.natural_write_heads = object()
         chat.organism = SimpleNamespace(config=SimpleNamespace(key_count=8, value_count=8))
@@ -211,8 +211,79 @@ class RuntimeChatPersistenceTests(unittest.TestCase):
                    return_value=parsed), \
              patch.object(chat, 'observe_candidate', return_value={'action': 'new'}) as observe:
             result = chat.observe_text('小林喜欢水。', policy_id='p1')
-        observe.assert_called_once()
-        self.assertEqual(result['action'], 'new')
+        observe.assert_not_called()
+        self.assertEqual(result['action'], 'defer')
+        self.assertIn('natural_subject_attribution_unverified', result['result']['reasons'])
+
+    def test_text_observation_preview_evaluates_without_writing(self):
+        chat = object.__new__(chat_module.SporaChat)
+        chat.natural_write_heads = object()
+        chat.organism = SimpleNamespace(config=SimpleNamespace(key_count=8, value_count=8))
+        chat.state = SimpleNamespace(cursor=4)
+        candidate = ObservationCandidate(1, '水', 6, 'affirmative', 'direct', 1.0, 4, .99,
+                                         '小林喜欢水')
+        parsed = {'text': '小林喜欢水。', 'candidate': candidate,
+                  'gate': {'policy_id': 'p1', 'authorized': True, 'confidence': .99}}
+        with patch('scripts.deepseek_spora_natural_observation_transaction_pilot.build_components',
+                   return_value=object()), \
+             patch('scripts.deepseek_spora_natural_observation_transaction_pilot.parse_candidate',
+                   return_value=parsed), \
+             patch.object(chat, 'observe_sourced') as write:
+            result = chat.observe_text('小林喜欢水。', policy_id='p1', source='direct', preview=True)
+        write.assert_not_called()
+        self.assertEqual(result['action'], 'preview')
+        self.assertEqual(result['candidate']['subject_key'], 1)
+        self.assertFalse(result['decision']['write'])
+        self.assertIn('natural_subject_attribution_unverified', result['decision']['reasons'])
+
+    def test_text_observation_unknown_source_never_persists(self):
+        chat = object.__new__(chat_module.SporaChat)
+        chat.natural_write_heads = object()
+        chat.organism = SimpleNamespace(config=SimpleNamespace(key_count=8, value_count=8))
+        chat.state = SimpleNamespace(cursor=4)
+        candidate = ObservationCandidate(1, '水', 6, 'affirmative', 'direct', 1.0, 4, .99,
+                                         '听说小林喜欢水')
+        parsed = {'text': '听说小林喜欢水', 'candidate': candidate,
+                  'gate': {'policy_id': 'p1', 'authorized': True, 'confidence': .99}}
+        with patch('scripts.deepseek_spora_natural_observation_transaction_pilot.build_components',
+                   return_value=object()), \
+             patch('scripts.deepseek_spora_natural_observation_transaction_pilot.parse_candidate',
+                   side_effect=lambda *args: dict(parsed)), \
+             patch.object(chat, 'observe_sourced') as write:
+            preview = chat.observe_text('听说小林喜欢水', policy_id='p1', preview=True)
+            result = chat.observe_text('听说小林喜欢水', policy_id='p1')
+            reported = chat.observe_text('听说小林喜欢水', policy_id='p1', source='report', preview=True)
+        write.assert_not_called()
+        self.assertEqual(preview['candidate']['source'], 'unknown')
+        self.assertIn('source_untrusted_or_unknown', preview['decision']['reasons'])
+        self.assertEqual(result['action'], 'defer')
+        self.assertIn('source_untrusted_or_unknown', result['result']['reasons'])
+        self.assertEqual(reported['candidate']['source'], 'report')
+        self.assertFalse(reported['decision']['write'])
+        self.assertIn('natural_subject_attribution_unverified', reported['decision']['reasons'])
+
+    def test_text_observation_rejects_parser_policy_mismatch(self):
+        chat = object.__new__(chat_module.SporaChat)
+        chat.natural_write_heads = object()
+        chat.organism = SimpleNamespace(config=SimpleNamespace(key_count=8, value_count=8))
+        chat.state = SimpleNamespace(cursor=4)
+        candidate = ObservationCandidate(1, '水', 6, 'affirmative', 'direct', 1.0, 4, .99,
+                                         '小林喜欢水')
+        def parsed():
+            return {'text': '小林喜欢水。', 'candidate': candidate,
+                    'gate': {'policy_id': 'actual-policy', 'authorized': True, 'confidence': .99}}
+        with patch('scripts.deepseek_spora_natural_observation_transaction_pilot.build_components',
+                   return_value=object()), \
+             patch('scripts.deepseek_spora_natural_observation_transaction_pilot.parse_candidate',
+                   side_effect=lambda *args: parsed()), \
+             patch.object(chat, 'observe_sourced') as write:
+            preview = chat.observe_text('小林喜欢水。', policy_id='other-policy', preview=True)
+            result = chat.observe_text('小林喜欢水。', policy_id='other-policy')
+        write.assert_not_called()
+        self.assertFalse(preview['decision']['write'])
+        self.assertIn('calibration_policy_mismatch', preview['decision']['reasons'])
+        self.assertEqual(result['action'], 'defer')
+        self.assertIn('calibration_policy_mismatch', result['result']['reasons'])
 
     def test_text_observation_cli_requires_explicit_bundle(self):
         # The CLI gate is intentionally represented by the same API contract:
