@@ -3,7 +3,7 @@ import unittest
 
 from scripts.audit_spora_generative_ui_constrained import FORMAT, cases, inspect
 from scripts.audit_spora_generative_ui_revision import replay
-from scripts.audit_spora_ui_choice import probes, state_probes
+from scripts.audit_spora_ui_choice import probes, routing_probes, state_probes
 
 
 def button(label='确认归档', action='确认归档', intent='archive'):
@@ -16,6 +16,16 @@ def button(label='确认归档', action='确认归档', intent='archive'):
 
 
 class ButtonAuditTests(unittest.TestCase):
+    def test_routing_balances_questions_and_rotates_all_positions(self):
+        rows = list(routing_probes())
+        self.assertEqual(len(rows), 36)
+        self.assertEqual(sum(row['expected'] == '文字' for row in rows), 18)
+        for case in {row['case'] for row in rows}:
+            group = [row for row in rows if row['case'] == case]
+            self.assertEqual(len({row['prompt'].splitlines()[-1] for row in group}), 1)
+            self.assertEqual(len({row['expected'] for row in group}), 1)
+            self.assertEqual({row['choices'].index(row['expected']) for row in group}, {0, 1, 2})
+
     def test_exact_label_and_code_are_independently_required(self):
         self.assertTrue(inspect(button(), '确认归档', 'archive')['joint_match'])
         for field, change in [('button_match', {'label': '不确认归档'}),

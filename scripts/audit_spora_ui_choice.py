@@ -46,7 +46,41 @@ def state_probes():
                        'expected': 'pause' if running else 'continue', 'prompt': text}
 
 
-def run(source, output, *, state_control=False):
+def routing_probes():
+    groups = (
+        ('sound', ('静音', '恢复声音'), (
+            ('什么情况下开会需要关掉麦克风？', '文字'),
+            ('我想自己点一下让对方暂时听不见我。', '静音'),
+            ('开会时怎么判断对方能不能听见我？', '文字'),
+            ('轮到我发言了，让我按一下重新接通麦克风。', '恢复声音'),
+        )),
+        ('page', ('上一页', '下一页'), (
+            ('我在第八页，往回翻一页会到第几页？', '文字'),
+            ('我在第八页，给我一个能点回第七页的入口。', '上一页'),
+            ('一本书有十页，读完第八页还剩几页？', '文字'),
+            ('我读完第八页了，想直接点进第九页。', '下一页'),
+        )),
+        ('light', ('调亮', '调暗'), (
+            ('屏幕为什么在太阳底下不容易看清？', '文字'),
+            ('屏幕太黑了，给我一个可以按几次把亮度升高的控件。', '调亮'),
+            ('夜里屏幕刺眼可能是什么原因？', '文字'),
+            ('光线太强，想点一下把屏幕亮度降一点。', '调暗'),
+        )),
+    )
+    for group, buttons, questions in groups:
+        choices = ('文字', *buttons)
+        for index, (question, target) in enumerate(questions):
+            for offset in range(len(choices)):
+                options = choices[offset:] + choices[:offset]
+                prompt = (
+                    '判断适合的回复形式。询问信息选文字，需要可操作的入口选对应按钮。'
+                    f'可选项为{"、".join(options)}。只输出一个选项名。\n请求：{question}'
+                )
+                yield {'stage': 'routing', 'case': f'{group}-{index}', 'order': offset,
+                       'choices': options, 'expected': target, 'prompt': prompt}
+
+
+def run(source, output, *, state_control=False, routing=False):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from lmformatenforcer import StringParser, UnionParser
@@ -66,7 +100,10 @@ def run(source, output, *, state_control=False):
         MODEL, local_files_only=True, dtype=torch.float16, attn_implementation='sdpa',
     ).to('cuda').eval().requires_grad_(False)
     data = build_token_enforcer_tokenizer_data(tokenizer)
-    rows = list(state_probes() if state_control else probes(revisions))
+    if routing:
+        rows = list(routing_probes())
+    else:
+        rows = list(state_probes() if state_control else probes(revisions))
     for row in rows:
         parser = UnionParser([StringParser(option) for option in row['choices']])
         allowed = build_transformers_prefix_allowed_tokens_fn(data, parser)
@@ -74,7 +111,7 @@ def run(source, output, *, state_control=False):
         row.update(raw=raw, generated_tokens=tokens, seconds=seconds, ended_with_eos=ended,
                    correct=ended and raw == row['expected'])
     result = {'format': 'spora-ui-choice-probe-v1', 'source_sha256': sha(source),
-              'state_control': state_control,
+              'state_control': state_control, 'routing': routing,
               'script_sha256': sha(Path(__file__)), 'base_sha256': WEIGHT_SHA,
               'decoder_sha256': sha(Path(audit.__file__)), 'rows': rows}
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -87,6 +124,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--state-control', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--state-control', action='store_true')
+    mode.add_argument('--routing', action='store_true')
     args = parser.parse_args()
-    run(args.source, args.output, state_control=args.state_control)
+    run(args.source, args.output, state_control=args.state_control, routing=args.routing)

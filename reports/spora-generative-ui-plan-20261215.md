@@ -71,6 +71,12 @@ v2 曾用中文标签检查英文动作码，且四题正确答案都在第一�
 
 额外构造当前状态、旧按钮与目录顺序的配对对照，仅改变旧按钮前缀。只给当前状态时为 6/8，加入旧信息后为 4/8。前一组只有四个不同提示，其中三个正确。该组含全部合成组合，未使用首版失败输出触发操作。此结果提示旧信息可能干扰选择，样本不足以判断普遍性。
 
+## 文字和按钮的自主选择
+
+用麦克风、翻页、亮度三个新场景各出两条信息问题和两条交互请求。每条请求在文字和两个按钮中三选一，轮换选项位置。共 12 个独立请求，36 次生成。信息问题选文字为 3/18，交互请求正确选中相应按钮为 3/18，另有 3 次选错按钮、12 次误选文字。没有一道题能在三种顺序下都选对。固定选择文字即可得 18/36，本轮仅 6/36。所有输出都以 EOS 结束。
+
+此项限定输出选项，没有生成正文或组件树。明确指定按钮时的高分不能外推到自由选择表达形式。后续将形式判断与动作选择分开测试，加入普通文字答案质量、无需界面的任务和未见场景，复核选项用词及解码对结果的影响。原始记录为 `runs/research/spora-ui-choice-routing-v1-20261215.json`。
+
 ## 复跑和后续
 
 下列命令在仓库根目录运行，使用前述隔离依赖。输出文件须不存在。原始内容留在本机，示例使用新文件名。
@@ -80,6 +86,7 @@ v2 曾用中文标签检查英文动作码，且四题正确答案都在第一�
 .venv/Scripts/python.exe -X utf8 -m scripts.audit_spora_generative_ui_revision runs/research/ui-buttons-repro.json runs/research/ui-flow-repro.json
 .venv/Scripts/python.exe -X utf8 -m scripts.audit_spora_ui_choice runs/research/ui-flow-repro.json runs/research/ui-choice-repro.json
 .venv/Scripts/python.exe -X utf8 -m scripts.audit_spora_ui_choice runs/research/ui-flow-repro.json runs/research/ui-state-repro.json --state-control
+.venv/Scripts/python.exe -X utf8 -m scripts.audit_spora_ui_choice runs/research/ui-flow-repro.json runs/research/ui-routing-repro.json --routing
 ```
 
 本轮记录位于 `runs/research/`，分别为 `spora-generative-ui-constrained-v3-20261215.json`、`spora-generative-ui-revision-v1-20261215.json`、`spora-ui-choice-v1-20261215.json` 和 `spora-ui-choice-state-v1-20261215.json`。相关协议、评分、回放、聊天入口与约束回归 40 项通过。以上均为开发材料。默认路径和模型权重未改，普通回答质量及记忆保持尚未独立验收。
