@@ -43,3 +43,4 @@
 /spora/chat_template_text.py text eol=lf
 /spora/generation_trace.py text eol=lf
 /spora/research_trace_influence.py text eol=lf
+/scripts/audit_spora_date_roles.py text eol=lf

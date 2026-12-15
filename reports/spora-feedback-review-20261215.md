@@ -26,6 +26,8 @@
 .\.venv\Scripts\python.exe -X utf8 -B scripts/probe_spora_feedback_review.py runs/research/spora-feedback-review-v1-20261215 --verify 6fef65a08faf0bb040e537d5ac9edcbac571f4f03ae6b14c93714caf59df4c11
 ```
 
+2026-12-16 复验：上述命令须在原提交 `fe29413b88416a1a354dbb93dcc47a7921a7b79c` 对应的隔离源码和本机依赖下执行。11 项来源均匹配，复核得到 4 项决定、2 项有效。当前版本的 `verify_spora_generation_trace.py` 与快照所固定的版本不同，直接复验按预期拒绝。未放宽校验；历史可重放不代表新版兼容。
+
 ## 边界
 
 预览只适合本机，终端会展示私人内容。没有可信显示硬件、独立签发进程或外部保管的最新指纹。若连可信公钥和各版本凭据一起被替换，单机复核不能保证发现。保留锁只协调遵循现有写入协议的进程，不等于跨文件、参数和发布的原子事务。签名不能证明人确实阅读、判断正确，也不能证明推理文字忠实反映内部计算。
