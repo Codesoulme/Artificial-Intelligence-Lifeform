@@ -1,5 +1,7 @@
 from copy import deepcopy
+from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from scripts import audit_spora_date_roles as trial
 from scripts import score_spora_date_roles as score
@@ -88,3 +90,53 @@ class ReviewTests(unittest.TestCase):
         self.rows['test-0-roles'].reverse()
         with self.assertRaises(ValueError):
             self.grade()
+
+    def test_bound_review_rejects_reassignment(self):
+        bound = {name: [dict(row=dict(row, expected=30), code=code, meta=meta,
+                             sequence=score.digest([index]), offset=index, batch=name)
+                        for index, (row, code, meta) in enumerate(zip(group, self.labels[name], self.info[name]))]
+                 for name, group in self.rows.items()}
+        pin = score.digest(bound)
+        self.assertEqual(score.aggregate(bound, pin), self.grade())
+        for key, value in [('sequence', score.digest([1])), ('batch', 'test-1-roles'), ('code', '000R0'),
+                           ('meta', dict(self.info['test-1-plain'][0], ended=False)),
+                           ('row', dict(self.rows['test-1-plain'][0], expected=31))]:
+            changed = deepcopy(bound)
+            changed['test-1-plain'][0][key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'bindings'):
+                score.aggregate(changed, pin)
+
+    def test_reused_offsets_and_same_length_swap(self):
+        root, parent = Path('current'), Path('prior')
+        review = dict(source='synthetic_project_review', plan='current', result='result', labels=self.labels)
+        prior_rows = {'before': [], 'after-a': [], 'after-b': []}
+        for name, group in self.rows.items():
+            for i, row in enumerate(group):
+                row.update(prompt=f'{name}-{i}', expected=i)
+                if name == 'dev-0-plain':
+                    prior_rows['before'].append(dict(row, mode='shared'))
+                if name == 'dev-1-plain':
+                    prior_rows['after-a' if i < 4 else 'after-b'].extend(
+                        [dict(row, mode='history'), dict(row, mode='active')])
+        files = {}
+        for folder, groups in [(root, self.rows), (parent, prior_rows)]:
+            files[folder/'plan.json'] = dict(rows=groups, synthetic=True, parent='prior')
+            files[folder/'reference.json'] = {}
+            summary = {}
+            for name, rows in groups.items():
+                files[folder/(name+'.json')] = dict(sequences=[[i] for i in range(len(rows))])
+                summary[name] = [dict(ended=True, status='observed', body=True, length=1) for _ in rows]
+            files[folder/'result.json'] = dict(protocol=dict(plan=str(folder)), summary=summary,
+                                               files=dict.fromkeys([*groups, 'reference'], 'pin'))
+        with patch.object(score, 'pinned', side_effect=lambda path, pin: files[path]):
+            bound = score.records(root, parent, review)
+            self.assertEqual(score.aggregate(bound, score.digest(bound)), self.grade())
+            self.assertEqual([r['offset'] for r in bound['dev-1-plain']], [1, 3, 5, 7]*2)
+            self.assertEqual(sum(r['reused'] for g in bound.values() for r in g), 16)
+            seq = files[parent/'after-a.json']['sequences']
+            seq[1], seq[3] = seq[3], seq[1]
+            with self.assertRaisesRegex(ValueError, 'bindings'):
+                score.aggregate(score.records(root, parent, review), score.digest(bound))
+            prior_rows['before'][0]['expected'] += 1
+            with self.assertRaisesRegex(ValueError, 'baseline'):
+                score.records(root, parent, review)
