@@ -28,7 +28,7 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-2026-12-16，第 2 项[锚定公钥交接](../reports/spora-anchor-handoff-20261216.md)已在合成账本跨进程复核，独立保管尚缺。[证据干预](../reports/spora-evidence-pairs-20261216.md)发现两对答案会随无关数量变化。下一步固定输入评估中间文字对最终回答的影响。
+2026-12-16，第 2 项[锚定公钥交接](../reports/spora-anchor-handoff-20261216.md)已在合成账本跨进程复核，独立保管尚缺。[证据干预](../reports/spora-evidence-pairs-20261216.md)发现两对答案会随无关数量变化。[整段替换](../reports/spora-reason-transfer-20261216.md)明显影响正文，下一步分离操作数和结果的影响。
 
 **当前顺序见[架构审阅与训练队列](spora-savm-review-and-training-queue-20261215.md)。** 界面模式候选已隔离归档。第 2 项仍待独立保管与受控轮换。第 3 项已验证[合成账本的多级更新](../reports/spora-derived-memory-propagation-20261215.md)，并完成[冻结骨干自然回答](../reports/spora-temporal-natural-readout-20261215.md)与[有效报告对照](../reports/spora-effective-evidence-20261215.md)。筛选后新题更正后的数字全对，依据也对的只有 3/8，旧题有退步，暂不接入默认路径。
 
