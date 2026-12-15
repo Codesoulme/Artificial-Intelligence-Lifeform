@@ -365,7 +365,7 @@ class LearnedRevisionState:
 
     def record_ui_generated(self, question, spec, *, source='model_inference',
                             ui_instance_id=None, parent_action_event_id=None,
-                            state_version=0, outcome_event_id=None):
+                            state_version=0, outcome_event_id=None, expected_ledger_head=None):
         if not isinstance(question, str) or not question:
             raise ValueError('UI generation question is required')
         spec = _validated_ui_spec(spec)
@@ -382,6 +382,10 @@ class LearnedRevisionState:
             )
 
         def mutate():
+            if expected_ledger_head is not None and (
+                    not expected_ledger_head or self.state.ledger_head_hash != expected_ledger_head
+                    or (self.state_path is not None and not self.state_path.is_file())):
+                raise ValueError('Stale UI evidence')
             if parent_action_event_id is None:
                 if state_version != 0 or outcome_event_id is not None:
                     raise ValueError('Initial UI version must be zero')

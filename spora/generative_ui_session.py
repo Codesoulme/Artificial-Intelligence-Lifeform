@@ -179,7 +179,8 @@ class GenerativeUISession:
         self.current = replace(current, outcome=deepcopy(event['payload']), outcome_event_id=event['event_id'])
         return event
 
-    def revise(self, question: str, spec, *, ui_instance_id: str | None = None):
+    def revise(self, question: str, spec, *, ui_instance_id: str | None = None,
+               expected_ledger_head: str | None = None):
         current = self._require_current()
         if current.pending_action_event_id is None:
             raise GenerativeUISessionError(
@@ -193,6 +194,7 @@ class GenerativeUISession:
             ui_instance_id=ui_instance_id,
             parent_action_event_id=current.pending_action_event_id,
             state_version=current.state_version + 1,
+            expected_ledger_head=expected_ledger_head,
         )
 
     def model_context(self):
@@ -209,7 +211,7 @@ class GenerativeUISession:
         }
 
     def _record_revision(self, question, spec, *, ui_instance_id,
-                         parent_action_event_id, state_version):
+                         parent_action_event_id, state_version, expected_ledger_head=None):
         spec = ensure_valid_ui_spec(spec)
         event = self.revision_state.record_ui_generated(
             question,
@@ -218,6 +220,7 @@ class GenerativeUISession:
             parent_action_event_id=parent_action_event_id,
             state_version=state_version,
             outcome_event_id=self.current.outcome_event_id if self.current else None,
+            expected_ledger_head=expected_ledger_head,
         )
         payload = event['payload']
         self.current = GenerativeUIState(
