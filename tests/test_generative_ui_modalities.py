@@ -3,6 +3,7 @@ import unittest
 import torch
 
 from scripts import audit_spora_ui_sentence_modes as sentence
+from scripts import audit_spora_ui_spoken_feedback as spoken
 from spora.research_ui_effects import EffectIndex
 
 
@@ -11,6 +12,27 @@ capture = audit.capture
 
 
 class ModalityTests(unittest.TestCase):
+    def test_spoken_update_is_scoped_and_reversible(self):
+        rows = spoken.dataset()
+        x = torch.randn(24, 5, 32, generator=torch.Generator().manual_seed(17))
+        parent = dict(mode_w=torch.zeros(32, 3, dtype=torch.double),
+                      mode_b=torch.zeros(3, dtype=torch.double),
+                      slot_w=torch.zeros(32, 2, dtype=torch.double),
+                      slot_b=torch.zeros(2, dtype=torch.double))
+        anchors = x[:2]
+        for active in ([8], [16], [1, 1], [True], [-1]):
+            with self.assertRaises(ValueError):
+                spoken.update(parent, anchors, rows, x, active)
+        changed = spoken.update(parent, anchors, rows, x, [3, 4])
+        self.assertEqual(changed.keys(), parent.keys())
+        self.assertTrue(changed['slot_w'].any())
+        self.assertFalse(parent['slot_w'].any())
+        restored = spoken.update(parent, anchors, rows, x, [])
+        for k, v in parent.items():
+            if k != 'slot_w':
+                self.assertTrue(torch.equal(changed[k], v))
+            self.assertTrue(torch.equal(restored[k], v))
+
     def test_decoding_and_training_boundaries(self):
         rows = capture.dataset()
         for method in ('joint', 'separate'):
