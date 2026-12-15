@@ -93,6 +93,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 第 2 项[同机保管模拟](../reports/spora-anchor-custody-20261216.md)已验证重试、并发交接和持有最新回执时的回退检测。库和回执一起回退仍可通过。真实独立保管尚缺，按队列继续第 3 项合成对照，不复用上轮留出题选版。
 
+第 3 项[人物与知悉时点交叉](../reports/spora-asof-binding-20261216.md)完成。冻结 DeepSeek 跨时点成对正确 2/8，五次取同一人的另一版。下轮独立定位问题中的事实日和知悉截止日，比较现有规则与可撤回读出。先评估能否据此找到正确的记录。无真实经历参与。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
