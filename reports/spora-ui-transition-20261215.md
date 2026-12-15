@@ -31,6 +31,19 @@
 
 带回执的十条跨进程回放全部恢复，仍然只有三条正确修订。共 56 项测试通过。当前这组复核使用了保存的选择，不能用于证明重启后模型重新推理的能力。
 
+## 重启后重新推理
+
+沿用 [ReGenUI-Bench](https://arxiv.org/abs/2612.18589) 的保持与反转配对思路，复测已看过的开发请求。两个进程各自加载并核验冻结 DeepSeek，分别用相同的 32 条训练请求拟合第 21 层读出。首进程写入模拟操作和结果，在内存中计算选择，保留修订前的账本。后一个进程从题库重新计算首轮选择，用场景目录解释恢复出的操作与状态码，再次推理。全部选择完成后才读取首进程的答案作比较。
+
+8 个请求中 3 个首轮就选错，由实验按已知答案拦下。其余 5 个各测试 4 条路径。重启前后 20 次选择全部一致，两组各答对 8 次。按全部预定路径计算为 8/32。
+
+| 操作后的情境 | 应换按钮 | 应保留按钮 |
+|---|---|---|
+| 无后续变化 | 1/5 | 2/5 |
+| 状态再次改变 | 2/5 | 3/5 |
+
+例如会议举手成功后，状态为“已举手”，读出仍选择“举手”。本轮证明在这些样本中可以复现选择，包括原有错误。正确与否由实验根据模拟状态判定，只有正确的选择才写入第二版，12 次错误没有提交。未测独立识别现状，未接入真实外部服务。布局仍为宿主固定单按钮。58 项相关测试通过，包括故意改变重启后的选择与缺失回执两项对照。
+
 ## 复跑
 
 先按上份报告生成反馈记录，使用隔离环境。原始记录只留本机。
@@ -40,4 +53,10 @@
 .venv/Scripts/python.exe -X utf8 -m scripts.audit_spora_ui_transition runs/research/reference-repro.json runs/research/transition-repro.json
 .venv/Scripts/python.exe -X utf8 -m scripts.audit_spora_ui_wording runs/research/wording-repro.json
 .venv/Scripts/python.exe -X utf8 -m scripts.audit_spora_ui_resume runs/research/reference-repro.json runs/research/resume-repro.json
+~~~
+
+冷启动实验可单独运行，不依赖旧预测文件。
+
+~~~powershell
+.venv/Scripts/python.exe -X utf8 -m scripts.audit_spora_ui_restart runs/research/restart-repro.json
 ~~~

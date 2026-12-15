@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.audit_spora_ui_reference import branch, reference
+from scripts import audit_spora_ui_restart as restart
 from scripts.audit_spora_ui_transition import current
 from spora.generative_ui_session import GenerativeUISession, GenerativeUISessionError
 from spora.research_learned_revision_state import LearnedRevisionState
@@ -21,6 +22,40 @@ def control():
 
 
 class RecoveryTests(unittest.TestCase):
+    def test_restart_decisions_are_recomputed_from_receipts(self):
+        answers = {r['question']: r['expected'] for r in restart.requests()}
+
+        def choose(index):
+            def decide(question, buttons):
+                return {'choice': answers.get(question, buttons[index])}
+            return decide
+
+        with TemporaryDirectory() as folder:
+            live = restart.evaluate(Path(folder), choose(0), 'a' * 64, restart=False)
+            cold = restart.evaluate(Path(folder), choose(1), 'a' * 64, restart=True)
+        summary = restart.compare(live, cold)
+        self.assertEqual(summary['entered'], 4 * len(answers))
+        self.assertEqual(summary['agree'], 0)
+        self.assertEqual(summary['cold_correct'], 2 * len(answers))
+        for name in ('normal_switch', 'normal_retain', 'intervened_switch', 'intervened_retain'):
+            self.assertEqual(summary[name]['total'], len(answers))
+        cold[0]['question'] = '状态不一致'
+        with self.assertRaisesRegex(ValueError, 'Different restart inputs'):
+            restart.compare(live, cold)
+
+    def test_restart_does_not_infer_state_from_click(self):
+        session = GenerativeUISession(store())
+        session.begin('首版', control(), ui_instance_id='first')
+        session.render('terminal')
+        click = session.apply_action('control', 'change', ui_instance_id='first', requires_outcome=True)
+        args = (session, ['继续', '暂停'], ('运行中', '已暂停'))
+        with self.assertRaisesRegex(ValueError, 'Missing bound outcome'):
+            restart.observe(*args)
+        session.record_outcome(click['event_id'], applied=True, state_code='state-1')
+        question, label, status, applied = restart.observe(*args)
+        self.assertEqual((label, status, applied), ('继续', '已暂停', True))
+        self.assertIn('操作生效。现在已暂停', question)
+
     def test_required_receipt_cannot_be_skipped_by_another_writer(self):
         with TemporaryDirectory() as folder:
             path = Path(folder) / 'state.json'
