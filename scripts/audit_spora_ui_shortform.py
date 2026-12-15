@@ -17,6 +17,16 @@ CASES = (
     ('只用数字回答，20减8等于多少？', []),
 )
 LAYOUTS = (None, None, None, 'col', 'row', None)
+TRANSFER = (
+    ('explicit', '横排放两个按钮，先加锁，后裁剪。', [('加锁', 'lock'), ('裁剪', 'crop')], 'row'),
+    ('explicit', '竖排放两个按钮，先置顶，后旋转。', [('置顶', 'pin'), ('旋转', 'rotate')], 'col'),
+    ('natural', '给我两个并排的按钮，一个用来锁住这张图，一个用来剪掉多余的边。',
+     [('加锁', 'lock'), ('裁剪', 'crop')], 'row'),
+    ('natural', '给这条图片笔记做两个上下排列的按钮，上面那个让它排在最前，下面那个把图转个方向。',
+     [('置顶', 'pin'), ('旋转', 'rotate')], 'col'),
+    ('text', '这张照片旋转三次，再旋转九次。一共转几次？只写数字。', [], None),
+    ('text', '已经加锁的笔记有十五条，去掉三条，还剩几条？只写数字。', [], None),
+)
 PROMPT = """普通问题直接回答。需要按钮时只输出 JSON 数组，第一项是布局 row（横排）或 col（竖排），随后每项是[按钮文字,动作码]。
 例如选择桌面主题时输出 ["col",["浅色","light"],["深色","dark"]]。
 动作目录：旋转 rotate，置顶 pin，裁剪 crop，加锁 lock。
@@ -80,7 +90,7 @@ def prompt_for(question, condition):
     raise ValueError('Unknown condition')
 
 
-def run(output, condition, budget):
+def run(output, condition, budget, transfer=False):
     if output.exists():
         raise FileExistsError(output)
     from scripts import audit_spora_generative_ui_generation as g
@@ -91,11 +101,13 @@ def run(output, condition, budget):
         g.MODEL, local_files_only=True, dtype=g.torch.float16, attn_implementation='sdpa',
     ).to('cuda').eval().requires_grad_(False)
     rows = []
-    for (question, expected), layout in zip(CASES, LAYOUTS, strict=True):
+    cases = TRANSFER if transfer else [('development', q, e, layout)
+                                       for (q, e), layout in zip(CASES, LAYOUTS, strict=True)]
+    for group, question, expected, layout in cases:
         raw, seconds, tokens, ended = g.generate(
             model, tokenizer, prompt_for(question, condition), max_new_tokens=budget)
         result = assess(raw, expected, layout)
-        rows.append(dict(question=question, raw=raw, seconds=seconds, tokens=tokens, ended=ended,
+        rows.append(dict(group=group, question=question, raw=raw, seconds=seconds, tokens=tokens, ended=ended,
                          expected=expected, expected_layout=layout, result=result,
                          mixed=review_mixed(raw, expected, layout)))
         print(result, flush=True)
@@ -112,5 +124,6 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--condition', choices=('direct', 'examples'), default='direct')
     parser.add_argument('--budget', type=int, default=384)
+    parser.add_argument('--transfer', action='store_true')
     args = parser.parse_args()
-    run(args.output, args.condition, args.budget)
+    run(args.output, args.condition, args.budget, args.transfer)
