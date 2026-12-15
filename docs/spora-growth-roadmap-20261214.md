@@ -28,7 +28,7 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-2026-12-16，第 2 项[锚定公钥交接](../reports/spora-anchor-handoff-20261216.md)已在合成账本跨进程复核，独立保管尚缺。[证据干预](../reports/spora-evidence-pairs-20261216.md)发现两对答案会随无关数量变化。[整段替换](../reports/spora-reason-transfer-20261216.md)明显影响正文。[拆分实验](../reports/spora-reason-factors-20261216.md)中只改中间总和仍答对 8/8，只改输入数量则 8/8 沿用错误输入。转回时间记忆，复核历史回答的取数与计算。[封存答案复核](../reports/spora-date-answer-audit-20261216.md)修正一项数字标注。下一步做一次分层错误归因审计，不再变换日期标签措辞。
+2026-12-16，第 2 项[锚定公钥交接](../reports/spora-anchor-handoff-20261216.md)已在合成账本跨进程复核，独立保管尚缺。[证据干预](../reports/spora-evidence-pairs-20261216.md)发现两对答案会随无关数量变化。[整段替换](../reports/spora-reason-transfer-20261216.md)明显影响正文。[拆分实验](../reports/spora-reason-factors-20261216.md)中只改中间总和仍答对 8/8，只改输入数量则 8/8 沿用错误输入。转回时间记忆，复核历史回答的取数与计算。[封存答案复核](../reports/spora-date-answer-audit-20261216.md)发现二次审阅曾将台灯行误报为画册、把正文与预期错配；原始评分中的答案正确、依据不合格，与正文一致。下一步先绑定题目、期望值、逐字答案及标签，再做分层错误归因审计，不再变换日期标签措辞。
 
 **当前顺序见[架构审阅与训练队列](spora-savm-review-and-training-queue-20261215.md)。** 界面模式候选已隔离归档。第 2 项仍待独立保管与受控轮换。第 3 项已验证[合成账本的多级更新](../reports/spora-derived-memory-propagation-20261215.md)，并完成[冻结骨干自然回答](../reports/spora-temporal-natural-readout-20261215.md)与[有效报告对照](../reports/spora-effective-evidence-20261215.md)。筛选后新题更正后的数字全对，依据也对的只有 3/8，旧题有退步，暂不接入默认路径。
 
