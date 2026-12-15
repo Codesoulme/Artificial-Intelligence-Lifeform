@@ -31,10 +31,10 @@ PARENT_PROFILE = ROOT / (
 )
 PARENT_JOURNAL = journal_path(PARENT_PROFILE)
 SELECTOR = ROOT / 'runs/research/deepseek-spora-structural-name-address-bridge-v3/selector.pt'
-CASE_DIR = ROOT / 'runs/research/spora-growth-case-splits-v2'
-PROTOCOL = ROOT / 'configs/spora-growth-evaluation-v1.json'
+CASE_DIR = ROOT / 'runs/research/spora-growth-case-splits-v3'
+PROTOCOL = ROOT / 'configs/spora-growth-evaluation-v2.json'
 GROWTH_AUDIT = ROOT / 'runs/research/spora-growth-audit-v1-20261214.json'
-DEFAULT_OUTPUT = ROOT / 'runs/research/deepseek-spora-growth-structural-case-suite-v1-20261214'
+DEFAULT_OUTPUT = ROOT / 'runs/research/deepseek-spora-growth-structural-case-suite-v2-20261215'
 PROBE_SETTINGS = {
     'max_new_tokens': 64,
     'provenance_mode': 'off',

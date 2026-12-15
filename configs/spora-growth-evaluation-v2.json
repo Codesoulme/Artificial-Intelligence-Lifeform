@@ -1,0 +1,67 @@
+{
+  "format": "spora-growth-evaluation-protocol-v1",
+  "version": 2,
+  "dimensions": {
+    "new_capability": {
+      "kind": "delta",
+      "minimum_delta": 0.05
+    },
+    "old_capability": {
+      "kind": "delta",
+      "minimum_delta": -0.02
+    },
+    "temporal_continuity": {
+      "kind": "boolean"
+    },
+    "natural_generation": {
+      "kind": "boolean",
+      "evidence_quality": "independent_review"
+    },
+    "recovery": {
+      "kind": "boolean",
+      "evidence_quality": "runtime_replay"
+    },
+    "cost": {
+      "kind": "budget",
+      "limits": {
+        "latency_p95_ms": 5000,
+        "peak_gpu_bytes": 8589934592,
+        "disk_growth_bytes": 2147483648
+      }
+    },
+    "rollback": {
+      "kind": "boolean",
+      "evidence_quality": "exact_artifact"
+    }
+  },
+  "splits": [
+    {
+      "name": "development",
+      "role": "selection",
+      "sealed": false
+    },
+    {
+      "name": "heldout_new",
+      "role": "new_capability",
+      "sealed": true
+    },
+    {
+      "name": "heldout_regression",
+      "role": "old_capability",
+      "sealed": true
+    },
+    {
+      "name": "recovery",
+      "role": "recovery",
+      "sealed": true
+    }
+  ],
+  "publication": {
+    "requires_native_ui_replay": true,
+    "requires_all_dimensions": true,
+    "requires_bound_source_audit": true,
+    "requires_distinct_parent_and_candidate_bundles": true,
+    "validates_declared_artifact_component_hashes": true,
+    "requires_unique_sealed_case_digests": true
+  }
+}

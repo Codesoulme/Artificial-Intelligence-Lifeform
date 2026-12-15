@@ -7,6 +7,7 @@ import unittest
 from spora.growth_audit import GrowthSource, write_growth_manifest
 from spora.growth_evaluation import (
     CASE_SPLIT_FORMAT,
+    artifact_bundle_sha256,
     build_growth_evaluation,
     file_sha256,
     growth_case_digest,
@@ -15,11 +16,58 @@ from spora.growth_evaluation import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = ROOT / 'configs/spora-growth-evaluation-v1.json'
+PROTOCOL = ROOT / 'configs/spora-growth-evaluation-v2.json'
 
 
 def sha(value):
     return hashlib.sha256(value).hexdigest()
+
+
+def page(controls):
+    buttons = [
+        {'id': intent, 'type': 'button', 'props': {'label': label}, 'actions': [{
+            'id': 'do-' + intent, 'kind': 'submit', 'label': label, 'payload': {'intent': intent},
+        }]}
+        for intent, label in controls.items()
+    ]
+    spec = {'format': 'spora-generative-ui-v1',
+            'root': {'id': 'root', 'type': 'row', 'children': buttons}}
+    return '```spora-ui\n' + json.dumps(spec) + '\n```'
+
+
+def write_ui(root, observation, mutate=None):
+    candidate = observation['candidate']
+    replay = {
+        'format': 'spora-native-ui-replay-v1',
+        'candidate_bundle_sha256': artifact_bundle_sha256(
+            candidate['sha256'], candidate.get('components', [])),
+        'case_digests': {name: observation['cases'][name]['case_digest']
+                         for name in ('heldout_new', 'recovery')},
+        'results': {},
+    }
+    for name in replay['case_digests']:
+        manifest = json.loads(Path(observation['cases'][name]['artifact']['path']).read_bytes())
+        for case in manifest['cases']:
+            task = case['payload'].get('native_ui')
+            if not task:
+                continue
+            row = {'source': 'model', 'host_completed': False, 'initial': 'No controls needed.'}
+            replay['results'][case['case_id']] = row
+            if task == 'text':
+                continue
+            controls = task['buttons']
+            remaining = dict(controls)
+            del remaining[task['click']]
+            row.update(initial=page(controls), node=task['click'], action='do-' + task['click'])
+            for key, applied, buttons in [('changed', True, remaining), ('unchanged', False, controls)]:
+                row[key] = dict(applied=applied, intent=task['click'], output=page(buttons))
+                if name == 'recovery':
+                    row[key]['restored'] = page(buttons)
+    if mutate:
+        mutate(replay)
+    path = root / 'ui.json'
+    path.write_text(json.dumps(replay), encoding='utf-8')
+    observation['native_ui'] = {'path': str(path), 'sha256': file_sha256(path)}
 
 
 class GrowthEvaluationTests(unittest.TestCase):
@@ -59,6 +107,13 @@ class GrowthEvaluationTests(unittest.TestCase):
                 }
                 for index in (1, 2)
             ]
+            if name == 'heldout_new':
+                rows[0]['payload']['native_ui'] = 'text'
+                rows[1]['payload']['native_ui'] = {
+                    'buttons': {'sort': 'Sort', 'filter': 'Filter'}, 'click': 'sort'}
+            if name == 'recovery':
+                rows[0]['payload']['native_ui'] = {
+                    'buttons': {'add': 'Add', 'remove': 'Remove'}, 'click': 'remove'}
             artifact.write_text(json.dumps({
                 'format': CASE_SPLIT_FORMAT,
                 'split': name,
@@ -117,6 +172,7 @@ class GrowthEvaluationTests(unittest.TestCase):
                 },
             },
         }
+        write_ui(root, observation)
         observation_path = root / 'observation.json'
         observation_path.write_text(
             json.dumps(observation, ensure_ascii=False, indent=2) + '\n',
@@ -143,11 +199,62 @@ class GrowthEvaluationTests(unittest.TestCase):
             audit, observation, _ = self.make_fixture(root)
             result = build_growth_evaluation(PROTOCOL, observation, audit)
             self.assertTrue(result['publish_ready'])
+            self.assertEqual(result['native_ui']['counts'], dict(text=1, paired=1, recovery=1))
             self.assertEqual(result['status'], 'publish_ready')
             output = root / 'evaluation.json'
             written = write_growth_evaluation(output, PROTOCOL, observation, audit)
             self.assertEqual(written['binding']['source_audit']['status'], 'verified')
             self.assertEqual(json.loads(output.read_text())['status'], 'publish_ready')
+
+    def test_seven_dimensions_alone_do_not_pass(self):
+        with TemporaryDirectory() as directory:
+            audit, path, observation = self.make_fixture(Path(directory))
+            observation.pop('native_ui')
+            path.write_text(json.dumps(observation), encoding='utf-8')
+            result = build_growth_evaluation(PROTOCOL, path, audit)
+            self.assertFalse(result['publish_ready'])
+            self.assertEqual(result['reasons'], ['native_ui:replay_missing'])
+
+    def test_ui_replay_cannot_substitute_controls_source_or_cases(self):
+        pair = 'heldout_new-case-2'
+        for name, mutate in {
+            'template': lambda r: r['results'][pair].update(source='host'),
+            'completed': lambda r: r['results'][pair].update(host_completed=True),
+            'not_text': lambda r: r['results']['heldout_new-case-1'].update(initial=r['results'][pair]['initial']),
+            'missing': lambda r: r['results'][pair].pop('unchanged'),
+            'no_change': lambda r: r['results'][pair]['changed'].update(output=r['results'][pair]['initial']),
+            'wrong_click': lambda r: r['results'][pair].update(node='filter', action='do-filter'),
+            'mislabeled': lambda r: r['results'][pair]['changed'].update(output=page({'filter': 'Sort'})),
+            'wrong_outcome': lambda r: r['results'][pair]['unchanged'].update(applied=0),
+            'invalid_ui': lambda r: r['results'][pair].update(initial='```spora-ui\nbroken\n```'),
+            'wrong_split': lambda r: r['case_digests'].update(recovery='0' * 64),
+            'extra': lambda r: r['results'].update(extra={}),
+            'incomplete': lambda r: r['results'].pop('recovery-case-1'),
+            'changed_after_restart': lambda r: r['results']['recovery-case-1']['changed'].update(
+                restored=page({'add': 'Add'}).replace('root', 'another')),
+        }.items():
+            with self.subTest(name=name), TemporaryDirectory() as directory:
+                root = Path(directory)
+                audit, path, observation = self.make_fixture(root)
+                write_ui(root, observation, mutate)
+                path.write_text(json.dumps(observation), encoding='utf-8')
+                result = build_growth_evaluation(PROTOCOL, path, audit)
+                self.assertFalse(result['publish_ready'])
+                self.assertEqual(result['reasons'], ['native_ui:invalid_replay'])
+
+    def test_ui_file_digest_and_policy_are_required(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            audit, path, _ = self.make_fixture(root)
+            protocol = json.loads(PROTOCOL.read_bytes())
+            protocol['publication'].pop('requires_native_ui_replay')
+            old = root / 'old.json'
+            old.write_text(json.dumps(protocol), encoding='utf-8')
+            result = build_growth_evaluation(old, path, audit)
+            self.assertEqual(result['reasons'], ['native_ui:policy_missing'])
+            (root / 'ui.json').write_bytes(b'{}')
+            result = build_growth_evaluation(PROTOCOL, path, audit)
+            self.assertEqual(result['reasons'], ['native_ui:artifact_digest_mismatch'])
 
     def test_missing_recovery_and_duplicate_heldout_cases_block_publication(self):
         with TemporaryDirectory() as directory:
@@ -212,6 +319,10 @@ class GrowthEvaluationTests(unittest.TestCase):
             result = build_growth_evaluation(PROTOCOL, observation_path, audit)
             self.assertTrue(result['binding']['candidate_parent_distinct'])
             self.assertEqual(result['binding']['candidate']['status'], 'verified')
+            self.assertEqual(result['reasons'], ['native_ui:invalid_replay'])
+            write_ui(root, observation)
+            observation_path.write_text(json.dumps(observation), encoding='utf-8')
+            result = build_growth_evaluation(PROTOCOL, observation_path, audit)
             self.assertTrue(result['publish_ready'])
 
     def test_changed_candidate_component_is_rejected(self):

@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 
 from .growth_audit import load_growth_manifest, verify_growth_manifest
+from .growth_ui_replay import verify_ui_replay
 
 
 FORMAT = 'spora-growth-evaluation-v1'
@@ -117,6 +118,17 @@ def load_protocol(path):
     return protocol, path
 
 
+def artifact_bundle_sha256(primary_sha256, components):
+    return _digest({
+        'format': 'spora-artifact-bundle-v1',
+        'primary_sha256': primary_sha256,
+        'components': [
+            {'name': row['name'], 'sha256': row['sha256']}
+            for row in sorted(components, key=lambda item: item['name'])
+        ],
+    })
+
+
 def _artifact(value, label):
     if not isinstance(value, dict):
         return {
@@ -208,15 +220,9 @@ def _artifact(value, label):
             'sha256': component_sha256,
             'bytes': component_resolved.stat().st_size,
         })
-    bundle_sha256 = _digest({
-        'format': 'spora-artifact-bundle-v1',
-        'primary_sha256': actual,
-        'components': [
-            {'name': row['name'], 'sha256': row['sha256']}
-            for row in sorted(components, key=lambda item: item['name'])
-            if row.get('status') == 'verified'
-        ],
-    })
+    bundle_sha256 = artifact_bundle_sha256(
+        actual, [row for row in components if row['status'] == 'verified']
+    )
     artifact_status = (
         'rejected'
         if any('digest_mismatch' in reason or 'invalid' in reason for reason in component_reasons)
@@ -533,6 +539,31 @@ def _binding(protocol, observation, source_audit_path):
     }
 
 
+def _native_ui(protocol, observation, binding, cases):
+    policy = protocol.get('publication')
+    if not isinstance(policy, dict) or policy.get('requires_native_ui_replay') is not True:
+        return {'status': 'incomplete', 'reason': 'policy_missing'}
+    if binding['status'] != 'verified' or cases['status'] != 'verified':
+        return {'status': 'incomplete', 'reason': 'bindings_unverified'}
+    ref = observation.get('native_ui')
+    if not isinstance(ref, dict) or not _is_sha256(ref.get('sha256')):
+        return {'status': 'incomplete', 'reason': 'replay_missing'}
+    artifact = _artifact(ref, 'native_ui')
+    if artifact['status'] != 'verified':
+        return {'status': artifact['status'], 'reason': artifact.get('reason', 'artifact_invalid')}
+    try:
+        raw = Path(artifact['path']).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != ref['sha256']:
+            raise ValueError('UI replay changed')
+        replay = json.loads(raw)
+        if not isinstance(replay, dict):
+            raise ValueError('Expected UI replay object')
+        counts = verify_ui_replay(replay, binding['candidate']['bundle_sha256'], cases['splits'])
+    except (ValueError, TypeError, KeyError, OSError, RecursionError):
+        return {'status': 'rejected', 'reason': 'invalid_replay', 'artifact': artifact}
+    return {'status': 'passed', 'counts': counts, 'artifact': artifact}
+
+
 def build_growth_evaluation(protocol_path, observation_path, source_audit_path):
     protocol, protocol_path = load_protocol(protocol_path)
     observation, observation_path = _read_json(
@@ -542,13 +573,17 @@ def build_growth_evaluation(protocol_path, observation_path, source_audit_path):
     binding = _binding(protocol, observation, source_audit_path)
     cases = _case_splits(protocol, observation)
     dimensions = _dimensions(protocol, observation)
+    native_ui = _native_ui(protocol, observation, binding, cases)
     dimension_passed = all(row.get('passed') is True for row in dimensions.values())
     publish_ready = (
         binding['status'] == 'verified'
         and cases['status'] == 'verified'
         and dimension_passed
+        and native_ui['status'] == 'passed'
     )
     reasons = list(binding['reasons'])
+    if native_ui['status'] != 'passed':
+        reasons.append('native_ui:' + native_ui['reason'])
     if cases['status'] != 'verified':
         reasons.append('case_binding_incomplete')
     reasons.extend(
@@ -570,6 +605,7 @@ def build_growth_evaluation(protocol_path, observation_path, source_audit_path):
         'binding': binding,
         'cases': cases,
         'dimensions': dimensions,
+        'native_ui': native_ui,
         'publish_ready': publish_ready,
         'status': 'publish_ready' if publish_ready else 'candidate_not_ready',
         'reasons': sorted(set(reasons)),
@@ -602,6 +638,7 @@ __all__ = [
     'PROTOCOL_FORMAT',
     'CASE_SPLIT_FORMAT',
     'SPLITS',
+    'artifact_bundle_sha256',
     'build_growth_evaluation',
     'file_sha256',
     'growth_case_digest',

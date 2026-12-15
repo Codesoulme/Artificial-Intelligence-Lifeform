@@ -22,8 +22,8 @@ from spora.structural_entities import KEYS, NAMES
 
 
 SOURCE = ROOT / 'data/spora-growth-case-source-v1.json'
-PROTOCOL = ROOT / 'configs/spora-growth-evaluation-v1.json'
-DEFAULT_OUTPUT = ROOT / 'runs/research/spora-growth-case-splits-v1'
+PROTOCOL = ROOT / 'configs/spora-growth-evaluation-v2.json'
+DEFAULT_OUTPUT = ROOT / 'runs/research/spora-growth-case-splits-v3'
 
 
 def _read_source(path):
