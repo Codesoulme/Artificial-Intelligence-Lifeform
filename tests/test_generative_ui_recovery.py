@@ -21,6 +21,28 @@ def control():
 
 
 class RecoveryTests(unittest.TestCase):
+    def test_required_receipt_cannot_be_skipped_by_another_writer(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'state.json'
+            session = GenerativeUISession(store(path))
+            session.begin('首版', control(), ui_instance_id='a')
+            session.render('terminal')
+            click = session.apply_action('control', 'change', ui_instance_id='a',
+                                         requires_outcome=True)['event_id']
+            stale = GenerativeUISession.restore(store(path), 'a')
+            with self.assertRaisesRegex(ValueError, 'awaiting'):
+                stale.revise('早到', control())
+            with self.assertRaisesRegex(ValueError, 'awaiting'):
+                store(path).record_ui_generated('早到', control(), parent_action_event_id=click, state_version=1)
+            outcome = session.record_outcome(click, applied=False, state_code='paused')
+            with self.assertRaisesRegex(ValueError, 'Stale'):
+                store(path).record_ui_generated('过期', control(), parent_action_event_id=click, state_version=1)
+            restored = GenerativeUISession.restore(store(path), 'a')
+            revision = restored.revise('重试', control(), ui_instance_id='b')
+            self.assertEqual(revision['payload']['outcome_event_id'], outcome['event_id'])
+            self.assertEqual(GenerativeUISession.restore(store(path), 'a').current.ui_instance_id, 'b')
+            self.assertEqual(store(path).state.ledger_event_count, 5)
+
     def test_resume_from_fresh_process_and_reject_stale_writer(self):
         with TemporaryDirectory() as folder:
             path = Path(folder) / 'state.json'
@@ -116,3 +138,46 @@ class RecoveryTests(unittest.TestCase):
         self.assertTrue(duplicate['duplicate'])
         self.assertEqual(duplicate['event_id'], action['event_id'])
         self.assertEqual(learned.state.ledger_event_count, 3)
+
+    def test_archived_action_and_receipt_survive_duplicate_requests(self):
+        with TemporaryDirectory() as folder:
+            learned = store()
+            ui = GenerativeUISession(learned)
+            first = ui.begin('首版', control(), ui_instance_id='a')
+            ui.render('terminal')
+            click = ui.apply_action('control', 'change', ui_instance_id='a', action_request_id='tap')
+            self.assertIsNone(ui.model_context()['outcome'])
+            receipt = ui.record_outcome(click['event_id'], applied=False, state_code='paused')
+            ui.revise('下一步', control(), ui_instance_id='b')
+            learned.state.compact_ledger(Path(folder), max_active_events=3, keep_events=1)
+            head = learned.state.ledger_head_hash
+            self.assertTrue(learned.record_ui_generated('首版', control(), ui_instance_id='a')['duplicate'])
+            replay = learned.record_ui_action(control(), 'control', 'change', ui_instance_id='a',
+                                              generated_event_id=first['event_id'], action_request_id='tap')
+            self.assertEqual(replay['event_id'], click['event_id'])
+            duplicate = learned.record_ui_outcome(click['event_id'], applied=False, state_code='paused')
+            self.assertEqual(duplicate['event_id'], receipt['event_id'])
+            with self.assertRaisesRegex(ValueError, 'Conflicting'):
+                learned.record_ui_outcome(click['event_id'], applied=True, state_code='running')
+            self.assertEqual(learned.state.ledger_head_hash, head)
+            restored = GenerativeUISession.restore(learned, 'a')
+            self.assertIsNone(restored.model_context()['outcome'])
+            self.assertEqual(restored.current.state_version, 1)
+
+    def test_pending_outcome_persists_and_rejects_stale_receipts(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'state.json'
+            session = GenerativeUISession(store(path))
+            session.begin('首版', control(), ui_instance_id='a')
+            session.render('terminal')
+            click = session.apply_action('control', 'change', ui_instance_id='a')['event_id']
+            with self.assertRaisesRegex(ValueError, 'current pending'):
+                session.record_outcome('unknown', applied=True, state_code='running')
+            with self.assertRaisesRegex(ValueError, 'confirmed'):
+                session.record_outcome(click, applied=1, state_code='running')
+            session.record_outcome(click, applied=True, state_code='running')
+            restored = GenerativeUISession.restore(store(path), 'a')
+            self.assertEqual(restored.model_context(), session.model_context())
+            self.assertTrue(restored.current.outcome['applied'])
+            self.assertEqual(restored.current.outcome['state_code'], 'running')
+            self.assertEqual(store(path).state.ledger_event_count, 4)

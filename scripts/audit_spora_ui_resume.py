@@ -28,6 +28,8 @@ def replay(source, folder, *, resume):
         if 'events' not in branch:
             continue
         row = rows[branch['case']]
+        states = host.STATES[row['case'].split('-')[0]]
+        state_code = f"state-{states.index(branch['status'])}"
         path = folder / f'ui-{i}.json'
         store = open_state(path, digest)
         if not resume:
@@ -37,30 +39,41 @@ def replay(source, folder, *, resume):
             if host.render_terminal_ui(spec) != branch['rendered']:
                 raise ValueError('Initial render mismatch')
             session.render('terminal-markdown-v1')
-            session.apply_action('control', 'change', ui_instance_id='first', action_request_id='sim')
+            action = session.apply_action('control', 'change', ui_instance_id='first',
+                                          action_request_id='sim', requires_outcome=True)
+            session.record_outcome(action['event_id'], applied=branch['accepted'], state_code=state_code)
             continue
 
         session = host.GenerativeUISession.restore(store, 'first')
         context = session.model_context()
         clicked = context['pending_action']
         event = branch['events'][2]
-        if (event['kind'] != 'ui.action' or store.state.ledger_event_count != 3
+        if (event['kind'] != 'ui.action' or store.state.ledger_event_count != 4
                 or not clicked or any(event['payload'][k] != v for k, v in clicked.items())):
             raise ValueError('Restored action mismatch')
+        outcome = context['outcome']
+        if (not context['requires_outcome'] or not outcome or not context['outcome_event_id']
+                or outcome['action_event_id'] != context['pending_action_event_id']
+                or outcome['applied'] is not branch['accepted'] or outcome['state_code'] != state_code):
+            raise ValueError('Restored outcome mismatch')
+        expected = row['buttons'][1 - states.index(branch['status'])]
+        if branch['expected'] != expected:
+            raise ValueError('Wrong expected action for the recorded state')
         choice = branch['prediction']['choice']
         if choice == branch['expected']:
             spec = host.reference(row['buttons'], choice)
             revised = session.revise(branch['question'], spec, ui_instance_id='second')
             if (revised['payload']['parent_action_event_id'] != context['pending_action_event_id']
+                    or revised['payload']['outcome_event_id'] != context['outcome_event_id']
                     or host.render_terminal_ui(spec) != branch['final']):
                 raise ValueError('Revision mismatch')
             session.render('terminal-markdown-v1')
         final = host.GenerativeUISession.restore(open_state(path, digest), 'first')
         if (final.model_context() != session.model_context()
-                or store.state.ledger_event_count != len(branch['events'])
+                or store.state.ledger_event_count != len(branch['events']) + 1
                 or bool(final.current.state_version) != branch['success']):
             raise ValueError('Restart diverged from uninterrupted run')
-        checked.append({'case': row['case'], 'accepted': branch['accepted'],
+        checked.append({'case': row['case'], 'accepted': outcome['applied'], 'state_code': state_code,
                         'revised': bool(final.current.state_version)})
     if resume and (not checked or len(checked) != record['summary']['entered']):
         raise ValueError('Incomplete replay')
@@ -75,7 +88,7 @@ def run(source, output):
                         str(source.resolve()), directory, '--prepare'], check=True,
                        cwd=Path(__file__).resolve().parents[1], timeout=120)
         checked = replay(source, Path(directory), resume=True)
-    result = {'format': 'spora-ui-resume-v1', 'source_sha256': sha256(source.read_bytes()).hexdigest(),
+    result = {'format': 'spora-ui-resume-v2', 'source_sha256': sha256(source.read_bytes()).hexdigest(),
               'script_sha256': sha256(Path(__file__).read_bytes()).hexdigest(),
               'scope': 'Replay of saved selections, no new model inference', 'rows': checked}
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,7 @@
 """Runtime bridge from frozen hidden states to bounded revision state."""
 
 from contextlib import contextmanager
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -351,9 +352,20 @@ class LearnedRevisionState:
         with self._write_lock():
             return mutate()
 
+    def _append_ui_once(self, kind, payload, *, source, idempotency_key):
+        # The standard fast lookup only covers the active tail of the ledger.
+        if self.state.ledger_segments:
+            for event in self.state.all_ledger_events():
+                if event['idempotency_key'] == idempotency_key:
+                    if event['kind'] != kind:
+                        raise ValueError('Conflicting archived UI event')
+                    return {**deepcopy(event), 'duplicate': True}
+        return self.state.append_ledger_event(
+            kind, payload, source=source, idempotency_key=idempotency_key)
+
     def record_ui_generated(self, question, spec, *, source='model_inference',
                             ui_instance_id=None, parent_action_event_id=None,
-                            state_version=0):
+                            state_version=0, outcome_event_id=None):
         if not isinstance(question, str) or not question:
             raise ValueError('UI generation question is required')
         spec = _validated_ui_spec(spec)
@@ -371,7 +383,7 @@ class LearnedRevisionState:
 
         def mutate():
             if parent_action_event_id is None:
-                if state_version != 0:
+                if state_version != 0 or outcome_event_id is not None:
                     raise ValueError('Initial UI version must be zero')
             else:
                 events = self.state.all_ledger_events()
@@ -380,6 +392,12 @@ class LearnedRevisionState:
                 if action is None:
                     raise ValueError('Missing parent UI action')
                 prior = action['payload']
+                receipts = [e['event_id'] for e in events if e['kind'] == 'ui.outcome'
+                            and e['payload']['action_event_id'] == parent_action_event_id]
+                if prior.get('requires_outcome') and not receipts:
+                    raise ValueError('UI action is awaiting an outcome')
+                if receipts != ([] if outcome_event_id is None else [outcome_event_id]):
+                    raise ValueError('Stale UI outcome reference')
                 parent = self._verify_ui_generation_reference(
                     prior['spec_sha256'], prior['ui_instance_id'], prior['generated_event_id'])
                 if state_version != parent['payload']['state_version'] + 1:
@@ -403,7 +421,9 @@ class LearnedRevisionState:
                 'state_version': state_version,
                 'spec': spec.as_dict(),
             }
-            event = self.state.append_ledger_event(
+            if outcome_event_id is not None:
+                payload['outcome_event_id'] = outcome_event_id
+            event = self._append_ui_once(
                 'ui.generated',
                 payload,
                 source=source,
@@ -413,6 +433,7 @@ class LearnedRevisionState:
                 event['payload'].get('spec_sha256') != spec_sha256
                 or event['payload'].get('question_sha256') != question_sha256
                 or event['payload'].get('parent_action_event_id') != parent_action_event_id
+                or event['payload'].get('outcome_event_id') != outcome_event_id
                 or event['payload'].get('state_version') != state_version
             ):
                 raise ValueError('UI instance id was reused for different content')
@@ -441,7 +462,7 @@ class LearnedRevisionState:
                 ui_instance_id,
                 generated_event_id,
             )
-            event = self.state.append_ledger_event(
+            event = self._append_ui_once(
                 'ui.rendered',
                 {
                     'spec_sha256': spec_sha256,
@@ -548,7 +569,9 @@ class LearnedRevisionState:
 
     def record_ui_action(self, spec, node_id, action_id, user_input=None, *,
                          ui_instance_id, generated_event_id,
-                         action_request_id=None):
+                         action_request_id=None, requires_outcome=False):
+        if type(requires_outcome) is not bool:
+            raise ValueError('Invalid UI outcome requirement')
         spec = _validated_ui_spec(spec)
         action = find_declared_action(spec, node_id, action_id)
         ui_instance_id = _runtime_id(ui_instance_id, 'UI instance id')
@@ -589,7 +612,7 @@ class LearnedRevisionState:
             if any(e['kind'] == 'ui.action' and e['payload']['action_request_id'] != action_request_id
                    for e in related):
                 raise ValueError('UI already has an action')
-            event = self.state.append_ledger_event(
+            event = self._append_ui_once(
                 'ui.action',
                 {
                     'spec_sha256': spec_sha256,
@@ -601,6 +624,7 @@ class LearnedRevisionState:
                     'ui_instance_id': ui_instance_id,
                     'generated_event_id': generated_event_id,
                     'action_request_id': action_request_id,
+                    'requires_outcome': requires_outcome,
                 },
                 source='user_statement',
                 idempotency_key=f'ui-action:{action_request_id}',
@@ -610,6 +634,7 @@ class LearnedRevisionState:
                 or event['payload'].get('node_id') != node_id
                 or event['payload'].get('action_id') != action_id
                 or event['payload'].get('user_input') != user_input
+                or event['payload'].get('requires_outcome', False) != requires_outcome
             ):
                 raise ValueError('UI action request id was reused for another action')
             if not event['duplicate']:
@@ -618,6 +643,33 @@ class LearnedRevisionState:
 
         with self._write_lock():
             return mutate()
+
+    def record_ui_outcome(self, action_event_id, *, applied, state_code):
+        """Record a host observation separately from the request that prompted it."""
+        action_event_id = _runtime_id(action_event_id, 'UI action event id')
+        state_code = _runtime_id(state_code, 'UI state code')
+        if type(applied) is not bool:
+            raise ValueError('Expected a confirmed UI outcome')
+        with self._write_lock():
+            events = self.state.all_ledger_events()
+            action = next((e for e in events if e['event_id'] == action_event_id
+                           and e['kind'] == 'ui.action'), None)
+            if action is None:
+                raise ValueError('Unknown UI action')
+            payload = {'action_event_id': action_event_id, 'applied': applied, 'state_code': state_code,
+                       'generated_event_id': action['payload']['generated_event_id'],
+                       'ui_instance_id': action['payload']['ui_instance_id']}
+            for e in events:
+                if e['kind'] == 'ui.outcome' and e['payload']['action_event_id'] == action_event_id:
+                    if e['payload'] != payload:
+                        raise ValueError('Conflicting UI outcome')
+                    return {**deepcopy(e), 'duplicate': True}
+                if e['kind'] == 'ui.generated' and e['payload'].get('parent_action_event_id') == action_event_id:
+                    raise ValueError('Cannot attach outcome after UI revision')
+            event = self._append_ui_once('ui.outcome', payload, source='system',
+                                         idempotency_key=f'ui-outcome:{action_event_id}')
+            self._save()
+            return event
 
     def _verify_ui_generation_reference(self, spec_sha256, ui_instance_id,
                                         generated_event_id):
