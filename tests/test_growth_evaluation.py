@@ -71,7 +71,7 @@ def write_ui(root, observation, mutate=None):
 
 
 class GrowthEvaluationTests(unittest.TestCase):
-    def make_fixture(self, root):
+    def make_fixture(self, root, *, presentation=None):
         source = root / 'values.jsonl'
         source.write_text(
             json.dumps({
@@ -114,6 +114,8 @@ class GrowthEvaluationTests(unittest.TestCase):
             if name == 'recovery':
                 rows[0]['payload']['native_ui'] = {
                     'buttons': {'add': 'Add', 'remove': 'Remove'}, 'click': 'remove'}
+                if presentation is not None:
+                    rows[0]['payload']['native_ui']['presentation'] = presentation
             artifact.write_text(json.dumps({
                 'format': CASE_SPLIT_FORMAT,
                 'split': name,
@@ -241,6 +243,60 @@ class GrowthEvaluationTests(unittest.TestCase):
                 result = build_growth_evaluation(PROTOCOL, path, audit)
                 self.assertFalse(result['publish_ready'])
                 self.assertEqual(result['reasons'], ['native_ui:invalid_replay'])
+
+    def test_sealed_presentation_checks_both_outcomes_and_restored_prose(self):
+        task = dict(mode='mixed', layout='col', order=['remove', 'add'])
+
+        def capture(replay):
+            row = replay['results']['recovery-case-1']
+            controls = {'remove': 'Remove', 'add': 'Add'}
+            row['initial'] = 'Select an operation.\n' + page(controls).replace('"row"', '"col"')
+            for name, buttons in [('changed', {'add': 'Add'}), ('unchanged', controls)]:
+                output = 'Available actions.\n' + page(buttons).replace('"row"', '"col"')
+                row[name].update(output=output, restored=output)
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            audit, path, observation = self.make_fixture(root, presentation=task)
+            for fault in (None, 'no_text', 'layout', 'order', 'restored'):
+                def mutate(replay):
+                    capture(replay)
+                    row = replay['results']['recovery-case-1']
+                    if fault == 'no_text':
+                        row['changed']['output'] = row['changed']['restored'] = (
+                            page({'add': 'Add'}).replace('"row"', '"col"'))
+                    elif fault == 'layout':
+                        row['initial'] = row['initial'].replace('"col"', '"row"')
+                    elif fault == 'order':
+                        reversed_page = page({'add': 'Add', 'remove': 'Remove'})
+                        row['unchanged']['output'] = row['unchanged']['restored'] = (
+                            'Available actions.\n' + reversed_page.replace('"row"', '"col"'))
+                    elif fault == 'restored':
+                        row['changed']['restored'] = 'Edited ' + row['changed']['output']
+
+                with self.subTest(fault=fault):
+                    write_ui(root, observation, mutate)
+                    path.write_text(json.dumps(observation), encoding='utf-8')
+                    result = build_growth_evaluation(PROTOCOL, path, audit)
+                    self.assertEqual(result['publish_ready'], fault is None)
+                    if fault:
+                        self.assertEqual(result['reasons'], ['native_ui:invalid_replay'])
+
+    def test_ui_only_task_requires_exact_presentation_and_no_prose(self):
+        task = dict(mode='ui', layout='row', order=['add', 'remove'])
+        for change in ({}, dict(order=['add', 'add']), dict(layout='grid'), dict(mode='other')):
+            with self.subTest(change=change), TemporaryDirectory() as directory:
+                root = Path(directory)
+                audit, path, observation = self.make_fixture(root, presentation={**task, **change})
+                self.assertEqual(build_growth_evaluation(PROTOCOL, path, audit)['publish_ready'], not change)
+                if not change:
+                    def extra_text(replay):
+                        replay['results']['recovery-case-1']['initial'] = (
+                            'Extra text\n' + page({'add': 'Add', 'remove': 'Remove'}))
+                    write_ui(root, observation, extra_text)
+                    path.write_text(json.dumps(observation), encoding='utf-8')
+                    result = build_growth_evaluation(PROTOCOL, path, audit)
+                    self.assertEqual(result['reasons'], ['native_ui:invalid_replay'])
 
     def test_ui_file_digest_and_policy_are_required(self):
         with TemporaryDirectory() as directory:

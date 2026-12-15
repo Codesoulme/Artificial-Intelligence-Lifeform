@@ -17,15 +17,21 @@ def _response(raw):
     return parts
 
 
-def _buttons(raw, expected):
+def _buttons(raw, expected, presentation=None):
     parts = _response(raw)
     if not parts.spec:
         raise ValueError('Missing model UI')
+    if presentation is not None:
+        root = parts.spec.root
+        if (bool(parts.text.strip()) != (presentation['mode'] == 'mixed')
+                or root.type != presentation['layout']
+                or any(node.type != 'button' for node in root.children)):
+            raise ValueError('Unexpected presentation')
     actual = {}
     stack = [parts.spec.root]
     while stack:
         node = stack.pop()
-        stack.extend(node.children)
+        stack.extend(reversed(node.children))
         if node.type != 'button' and not node.actions:
             continue
         if node.type != 'button' or len(node.actions) != 1:
@@ -39,7 +45,11 @@ def _buttons(raw, expected):
         actual[intent] = action.label
     if actual != expected:
         raise ValueError('Unexpected controls')
-    return parts.spec
+    if presentation is not None:
+        order = [k for k in presentation['order'] if k in expected]
+        if list(actual) != order:
+            raise ValueError('Unexpected button order')
+    return parts
 
 
 def _pair(task, row, recovery):
@@ -47,8 +57,17 @@ def _pair(task, row, recovery):
     if (not isinstance(controls, dict) or len(controls) < 2
             or len(set(controls.values())) != len(controls)):
         raise ValueError('Need distinct controls')
-    first = _buttons(row['initial'], controls)
-    click = find_declared_action(first, row['node'], row['action'])
+    presentation = task.get('presentation')
+    if 'presentation' in task:
+        if (not isinstance(presentation, dict) or set(presentation) != {'mode', 'layout', 'order'}
+                or presentation['mode'] not in ('ui', 'mixed')
+                or presentation['layout'] not in ('row', 'col')
+                or not isinstance(presentation['order'], list)
+                or len(presentation['order']) != len(controls)
+                or set(presentation['order']) != set(controls)):
+            raise ValueError('Invalid presentation task')
+    first = _buttons(row['initial'], controls, presentation)
+    click = find_declared_action(first.spec, row['node'], row['action'])
     if click.payload['intent'] != task['click']:
         raise ValueError('Unexpected action')
     remaining = dict(controls)
@@ -58,9 +77,12 @@ def _pair(task, row, recovery):
         if (not isinstance(branch, dict) or branch.get('applied') is not applied
                 or branch.get('intent') != task['click']):
             raise ValueError('Wrong execution outcome')
-        revised = _buttons(branch['output'], expected)
-        if recovery and _buttons(branch['restored'], expected) != revised:
-            raise ValueError('Restored page differs')
+        revised = _buttons(branch['output'], expected, presentation)
+        if recovery:
+            restored = _buttons(branch['restored'], expected, presentation)
+            if (restored.spec != revised.spec
+                    or (presentation is not None and restored.text != revised.text)):
+                raise ValueError('Restored page differs')
 
 
 def verify_ui_replay(replay, bundle, splits):
