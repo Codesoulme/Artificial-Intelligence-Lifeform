@@ -95,6 +95,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 第 3 项[人物与知悉时点交叉](../reports/spora-asof-binding-20261216.md)完成。冻结 DeepSeek 跨时点成对正确 2/8，五次取同一人的另一版。下轮独立定位问题中的事实日和知悉截止日，比较现有规则与可撤回读出。先评估能否据此找到正确的记录。无真实经历参与。
 
+第 3 项[截止日定位](../reports/spora-cutoff-roles-20261216.md)结果已归档。12 句增补后，留出正确数仍是 7/12，完整组从 1/4 降至 0/4。撤回后参数与预测恢复。下一组逐个定位日期并以新句式复核。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
