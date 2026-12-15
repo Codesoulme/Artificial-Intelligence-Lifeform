@@ -89,6 +89,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 第 2 项[锚定公钥交接](../reports/spora-anchor-handoff-20261216.md)通过合成账本与跨进程复核。新指纹仍待独立保管，尚未部署。[关键与无关证据对照](../reports/spora-evidence-pairs-20261216.md)中，冻结模型 16 份完整回答有 12 份正确。同组四个错误都误用了另一主体的数量。[整段干预](../reports/spora-reason-transfer-20261216.md)中，严格配对后的 14 次相关替换有 13 次跟随来源题答案。[等长拆分](../reports/spora-reason-factors-20261216.md)发现 2 次结果正确但算式错误，均来自纸箱情境的同一替换方向。结束本组干预。[历史答案复核](../reports/spora-date-answer-audit-20261216.md)没有推翻封存标签；它暴露二次复核把台灯题材和画册答案错配。先绑定题目、期望值、逐字答案和标签再汇总。第 3 项停止日期措辞变体，随后做一次未见情境的来源、时间、运算分层审计。真实授权与外部保管另验。
 
+第 3 项[未见情境复核](../reports/spora-revision-views-20261216.md)已完成。更正后只给有效报告使合计数字从 1/4 提高到 4/4，严格通过从 1/4 降至 0/4。完整历史有一组答卷相互一致却都过期。结束呈现对照，第 4 项接续模拟反馈，先核对有效来源变化后旧候选能否失效。保留独立保管和真实许可缺口。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
