@@ -29,6 +29,8 @@
 /spora/research_daily_counts.py text eol=lf
 /spora/research_count_status.py text eol=lf
 /scripts/audit_spora_count_status.py text eol=lf
+/scripts/audit_spora_temporal_natural_readout_20261215.py text eol=lf
+/spora/research_derived_projection.py text eol=lf
 /spora/research_role_transfer.py text eol=lf
 /spora/research_owner_learning.py text eol=lf
 /spora/research_relation_chain.py text eol=lf

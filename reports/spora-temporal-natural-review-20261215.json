@@ -1,0 +1,17 @@
+{
+  "source": "synthetic_project_review",
+  "plan": "a33fe310728fed38c1962f5bf49dddb270d75f74893bca9e57507c24a8451069",
+  "result": "d81fdd1cbce5afb91a8269c7b7581583df5c9be7007e0078f6d6622587e42414",
+  "labels": [
+    ["00", "10", "11", "10", "00", "10", "00", "--"],
+    ["10", "00", "10", "11", "10", "00", "00", "00"],
+    ["00", "11", "11", "10", "00", "00", "00", "11"],
+    ["00", "00", "11", "11", "10", "10", "11", "--"]
+  ],
+  "obsolete": [
+    [true, false, true, false],
+    [false, false, true, true],
+    [true, true, true, false],
+    [false, false, false, false]
+  ]
+}
