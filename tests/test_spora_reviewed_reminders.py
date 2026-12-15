@@ -139,6 +139,45 @@ class ReminderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Stale'):
             self.reader.read(self.pins, 'not the handle')
 
+    def test_equal_derived_time_does_not_restore_old_support(self):
+        start = self.note('notice-a', 600)
+        lead = self.note('lead', 15)
+        self.sign(start)
+        self.sign(lead)
+        initial = self.reader.prepare(self.pins)
+        first = self.reader.read(self.pins, initial)
+        self.assertEqual(first.minute, 585)
+        public = self.owner.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+
+        def check(stale, expected, *deps):
+            with self.assertRaisesRegex(ValueError, 'Stale'):
+                self.reader.read(self.pins, stale)
+            current = self.reader.prepare(self.pins)
+            self.assertNotEqual(current, stale)
+            actual = self.reader.read(self.pins, current)
+            self.assertEqual(actual.minute, expected)
+            self.assertCountEqual(actual.dependencies, deps)
+            self.assertEqual(actual, rebuild(self.service.journal, public, self.pins))
+            return current
+
+        # Both changes arrive before the next read. The net minute does not change.
+        shifted = self.note('notice-a', 660, start)
+        longer = self.note('lead', 75, lead)
+        ds, dl = self.sign(shifted, 'replace'), self.sign(longer, 'replace')
+        shifted_handle = check(initial, 585, ds, dl)
+        self.assertFalse(supported(self.service.active(self.pins), first.dependencies))
+
+        # Return to the original numbers with new evidence, then withdraw the time.
+        restored = self.note('notice-a', 600, shifted)
+        original_lead = self.note('lead', 15, longer)
+        dr, dp = self.sign(restored, 'replace'), self.sign(original_lead, 'replace')
+        restored_handle = check(shifted_handle, 585, dr, dp)
+        with self.assertRaisesRegex(ValueError, 'Stale'):
+            self.reader.read(self.pins, initial)
+        self.sign(restored, 'withdraw')
+        check(restored_handle, None, dp)
+        self.assertFalse(supported(self.service.active(self.pins), first.dependencies))
+
     def test_invalid_minutes_and_previous_day_do_not_schedule(self):
         self.sign(self.note('notice-a', 10))
         self.sign(self.note('lead', 15))
