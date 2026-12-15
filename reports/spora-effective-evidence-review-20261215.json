@@ -1,0 +1,47 @@
+{
+  "source": "synthetic_project_review",
+  "plan": "477c684acf3d67da23488e57b9764690f1bacfdbc2670691dcd69530dd19ae38",
+  "result": "04de09d8b176cbd7af51c17981d7178d7c6685a057de825423ada1ea67f37aa4",
+  "labels": {
+    "regression": [
+      ["00", false, null],
+      ["10", false, "active-add"],
+      ["10", false, null],
+      ["10", false, "active-add"],
+      ["10", false, null],
+      ["10", false, "active-add"],
+      ["11", false, null],
+      ["00", false, "other"]
+    ],
+    "before": [
+      ["10", false, null],
+      ["11", false, "active-add"],
+      ["11", false, null],
+      ["10", false, "active-add"],
+      ["00", false, null],
+      ["10", false, "active-add"],
+      ["11", false, null],
+      ["11", false, "active-add"]
+    ],
+    "after-a": [
+      ["00", true, null],
+      ["10", false, null],
+      ["00", true, "old-add"],
+      ["10", false, "active-add"],
+      ["00", true, null],
+      ["10", false, null],
+      ["00", true, "old-add"],
+      ["10", false, "active-add"]
+    ],
+    "after-b": [
+      ["10", false, null],
+      ["11", false, null],
+      ["00", true, "old-add"],
+      ["11", false, "active-add"],
+      ["10", false, null],
+      ["10", false, null],
+      ["00", true, "old-add"],
+      ["11", false, "active-add"]
+    ]
+  }
+}
