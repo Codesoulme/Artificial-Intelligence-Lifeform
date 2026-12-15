@@ -61,7 +61,8 @@ def _summarize(seen, catalog, revoked):
         if request['action_kind'] != 'submit' or request['user_input'] is not None:
             raise ValueError('Only fixed submit actions supported')
         payload = request['declared_payload']
-        if set(payload) != {'intent'} or not isinstance(payload['intent'], str):
+        if (set(payload) not in ({'intent'}, {'catalog', 'intent'})
+                or payload.get('catalog', catalog) != catalog or not isinstance(payload['intent'], str)):
             raise ValueError('Expected a single catalog action')
         state = entry['result']['state_code']
         effects.setdefault(payload['intent'], {}).setdefault(state, set()).add(key)
