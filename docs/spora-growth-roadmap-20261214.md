@@ -28,7 +28,7 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-2026-12-16。[封存答案复核](../reports/spora-date-answer-audit-20261216.md)已修正，64 条重算一致。[新情境对照](../reports/spora-revision-views-20261216.md)与[同值结果的来源更新](../reports/spora-reviewed-reminders-20261216.md#结果相同但依据过期)已归档。下一步接续第 2 项[锚定公钥交接](../reports/spora-anchor-handoff-20261216.md)，先在隔离端模拟最新指纹保管、重试和竞争写入。独立保管未部署。
+2026-12-16。[封存答案复核](../reports/spora-date-answer-audit-20261216.md)已修正，64 条重算一致。[新情境对照](../reports/spora-revision-views-20261216.md)与[同值结果的来源更新](../reports/spora-reviewed-reminders-20261216.md#结果相同但依据过期)已归档。第 2 项[同机保管模拟](../reports/spora-anchor-custody-20261216.md)通过竞争和重试检查。缺独立权限域，整体回退仍无法发现。继续第 3 项合成证据选择，分开测量依据、时间与运算。
 
 [证据干预](../reports/spora-evidence-pairs-20261216.md)发现两对答案会随无关数量变化。[整段替换](../reports/spora-reason-transfer-20261216.md)明显影响正文。[拆分实验](../reports/spora-reason-factors-20261216.md)中只改中间总和仍答对 8/8，只改输入数量则 8/8 沿用错误输入。
 

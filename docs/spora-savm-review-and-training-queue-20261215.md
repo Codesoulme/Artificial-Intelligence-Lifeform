@@ -91,6 +91,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 第 3 项[未见情境复核](../reports/spora-revision-views-20261216.md)已完成。更正后只给有效报告使合计数字从 1/4 提高到 4/4，严格通过从 1/4 降至 0/4。完整历史有一组答卷相互一致却都过期。结束呈现对照。第 4 项[同值回退模拟](../reports/spora-reviewed-reminders-20261216.md#结果相同但依据过期)通过，转回第 2 项的保管与竞争交接。真实许可仍待核验。
 
+第 2 项[同机保管模拟](../reports/spora-anchor-custody-20261216.md)已验证重试、并发交接和持有最新回执时的回退检测。库和回执一起回退仍可通过。真实独立保管尚缺，按队列继续第 3 项合成对照，不复用上轮留出题选版。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
