@@ -370,6 +370,24 @@ class LearnedRevisionState:
             )
 
         def mutate():
+            if parent_action_event_id is None:
+                if state_version != 0:
+                    raise ValueError('Initial UI version must be zero')
+            else:
+                events = self.state.all_ledger_events()
+                action = next((e for e in events if e['event_id'] == parent_action_event_id
+                               and e['kind'] == 'ui.action'), None)
+                if action is None:
+                    raise ValueError('Missing parent UI action')
+                prior = action['payload']
+                parent = self._verify_ui_generation_reference(
+                    prior['spec_sha256'], prior['ui_instance_id'], prior['generated_event_id'])
+                if state_version != parent['payload']['state_version'] + 1:
+                    raise ValueError('Invalid UI revision version')
+                if any(e['kind'] == 'ui.generated'
+                       and e['payload'].get('parent_action_event_id') == parent_action_event_id
+                       and e['payload']['ui_instance_id'] != ui_instance_id for e in events):
+                    raise ValueError('UI action already has a revision')
             spec_sha256 = _ui_spec_sha256(spec)
             question_sha256 = hashlib.sha256(
                 question.encode('utf-8')
@@ -562,6 +580,15 @@ class LearnedRevisionState:
                 ui_instance_id,
                 generated_event_id,
             )
+            # Refresh and check inside the persisted write lock, not just in the UI session.
+            related = [e for e in self.state.all_ledger_events()
+                       if e['kind'] in ('ui.rendered', 'ui.action')
+                       and e['payload'].get('generated_event_id') == generated_event_id]
+            if not any(e['kind'] == 'ui.rendered' for e in related):
+                raise ValueError('UI must be rendered before acting')
+            if any(e['kind'] == 'ui.action' and e['payload']['action_request_id'] != action_request_id
+                   for e in related):
+                raise ValueError('UI already has an action')
             event = self.state.append_ledger_event(
                 'ui.action',
                 {

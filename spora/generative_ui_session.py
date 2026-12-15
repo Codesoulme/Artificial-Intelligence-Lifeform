@@ -1,10 +1,24 @@
 """Auditable state transitions for model-generated UI revisions."""
 
+from copy import deepcopy
 from dataclasses import dataclass, replace
+from hashlib import sha256
 from typing import Any
 from uuid import uuid4
 
-from .generative_ui_protocol import GenerativeUISpec, ensure_valid_ui_spec
+from .generative_ui_protocol import (
+    GenerativeUISpec, ensure_valid_ui_spec, find_declared_action, validate_action_interaction,
+)
+
+
+def _action_context(spec, event):
+    payload = event['payload']
+    action = find_declared_action(spec, payload['node_id'], payload['action_id'])
+    if action.kind != payload['action_kind'] or action.payload != payload['declared_payload']:
+        raise GenerativeUISessionError('UI action declaration mismatch')
+    validate_action_interaction(action, payload['user_input'])
+    return {key: deepcopy(payload[key]) for key in
+            ('node_id', 'action_id', 'action_kind', 'declared_payload', 'user_input')}
 
 
 class GenerativeUISessionError(ValueError):
@@ -13,13 +27,14 @@ class GenerativeUISessionError(ValueError):
 
 @dataclass(frozen=True)
 class GenerativeUIState:
-    question: str
+    question: str | None
     spec: GenerativeUISpec
     ui_instance_id: str
     generated_event_id: str
     state_version: int
     pending_action_event_id: str | None = None
     rendered_event_id: str | None = None
+    pending_action: dict | None = None
 
 
 class GenerativeUISession:
@@ -28,6 +43,60 @@ class GenerativeUISession:
     def __init__(self, revision_state):
         self.revision_state = revision_state
         self.current: GenerativeUIState | None = None
+
+    @classmethod
+    def restore(cls, revision_state, root_instance_id: str):
+        """Follow one verified UI chain without replaying actions or storing prompt text."""
+        session = cls(revision_state)
+        with revision_state._write_lock():
+            events = revision_state.state.all_ledger_events()
+        roots, children, actions, renders = [], {}, {}, {}
+        for i, event in enumerate(events):
+            kind = event['kind']
+            if kind not in ('ui.generated', 'ui.action', 'ui.rendered'):
+                continue
+            payload = event['payload']
+            if kind == 'ui.generated':
+                parent = payload.get('parent_action_event_id')
+                if parent is not None:
+                    children.setdefault(parent, []).append((i, event))
+                elif payload['ui_instance_id'] == root_instance_id:
+                    roots.append((i, event))
+            else:
+                index = actions if kind == 'ui.action' else renders
+                index.setdefault(payload['generated_event_id'], []).append((i, event))
+
+        version, previous = 0, -1
+        while True:
+            if len(roots) != 1:
+                raise GenerativeUISessionError('Missing or ambiguous UI revision')
+            pos, generation = roots[0]
+            body = generation['payload']
+            if pos <= previous or body.get('state_version') != version:
+                raise GenerativeUISessionError('Invalid UI revision sequence')
+            spec = ensure_valid_ui_spec(body['spec'])
+            if sha256(spec.to_json().encode('utf-8')).hexdigest() != body['spec_sha256']:
+                raise GenerativeUISessionError('UI specification digest mismatch')
+            event_id = generation['event_id']
+            clicks = actions.get(event_id, [])
+            shown = renders.get(event_id, [])
+            for offset, event in shown + clicks:
+                if offset <= pos or any(event['payload'][key] != body[key]
+                                        for key in ('spec_sha256', 'ui_instance_id')):
+                    raise GenerativeUISessionError('Invalid UI event binding')
+            if len(clicks) > 1 or (clicks and (not shown or shown[0][0] >= clicks[0][0])):
+                raise GenerativeUISessionError('Ambiguous or unrendered UI action')
+            pending = clicks[0][1]['event_id'] if clicks else None
+            context = _action_context(spec, clicks[0][1]) if clicks else None
+            if pending not in children:
+                session.current = GenerativeUIState(
+                    None, spec, body['ui_instance_id'], event_id, version, pending,
+                    shown[-1][1]['event_id'] if shown else None, context,
+                )
+                return session
+            previous = clicks[0][0]
+            roots = children[pending]
+            version += 1
 
     def begin(self, question: str, spec, *, ui_instance_id: str | None = None):
         if self.current is not None:
@@ -71,7 +140,8 @@ class GenerativeUISession:
             generated_event_id=current.generated_event_id,
             action_request_id=action_request_id,
         )
-        self.current = replace(current, pending_action_event_id=event['event_id'])
+        self.current = replace(current, pending_action_event_id=event['event_id'],
+                               pending_action=_action_context(current.spec, event))
         return event
 
     def revise(self, question: str, spec, *, ui_instance_id: str | None = None):
@@ -95,6 +165,7 @@ class GenerativeUISession:
             'state_version': current.state_version,
             'spec': current.spec.as_dict(),
             'pending_action_event_id': current.pending_action_event_id,
+            'pending_action': deepcopy(current.pending_action),
         }
 
     def _record_revision(self, question, spec, *, ui_instance_id,

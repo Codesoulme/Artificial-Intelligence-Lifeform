@@ -1,0 +1,118 @@
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+from scripts.audit_spora_ui_reference import branch, reference
+from scripts.audit_spora_ui_transition import current
+from spora.generative_ui_session import GenerativeUISession, GenerativeUISessionError
+from spora.research_learned_revision_state import LearnedRevisionState
+from spora.research_revision_state import RevisionState
+
+
+def store(path=None):
+    return LearnedRevisionState(RevisionState(), None, None, None,
+                                state_path=path, head_sha256='a' * 64)
+
+
+def control():
+    return reference(['继续', '暂停'], '继续')
+
+
+class RecoveryTests(unittest.TestCase):
+    def test_resume_from_fresh_process_and_reject_stale_writer(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'state.json'
+            first = GenerativeUISession(store(path))
+            first.begin('初版', control(), ui_instance_id='root')
+            first.render('terminal')
+            command = (
+                'from tests.test_generative_ui_recovery import store, Path, sys, GenerativeUISession\n'
+                'ui = GenerativeUISession.restore(store(Path(sys.argv[1])), "root")\n'
+                'ui.apply_action("control", "change", ui_instance_id="root", action_request_id="click")\n'
+            )
+            subprocess.run([sys.executable, '-X', 'utf8', '-c', command, str(path)], check=True,
+                           cwd=Path(__file__).resolve().parents[1], timeout=90)
+            with self.assertRaisesRegex(ValueError, 'already has an action'):
+                first.apply_action('control', 'change', ui_instance_id='root', action_request_id='stale')
+            second = GenerativeUISession.restore(store(path), 'root')
+            pending = second.current.pending_action_event_id
+            self.assertTrue(pending)
+            context = second.model_context()
+            self.assertEqual(context['pending_action']['declared_payload'], {'intent': 'option-0'})
+            context['pending_action']['declared_payload'].clear()
+            self.assertEqual(second.model_context()['pending_action']['declared_payload'], {'intent': 'option-0'})
+            stale = GenerativeUISession.restore(store(path), 'root')
+            revised = second.revise('第二版', control(), ui_instance_id='next')
+            self.assertEqual(revised['payload']['parent_action_event_id'], pending)
+            with self.assertRaisesRegex(ValueError, 'already has a revision'):
+                stale.revise('另一版', control(), ui_instance_id='fork')
+            restored = GenerativeUISession.restore(store(path), 'root')
+            self.assertEqual(restored.current.ui_instance_id, 'next')
+            self.assertEqual(restored.current.state_version, 1)
+            self.assertIsNone(restored.current.pending_action_event_id)
+            self.assertIsNone(restored.model_context()['pending_action'])
+            self.assertIsNone(restored.current.rendered_event_id)
+            self.assertIsNone(restored.current.question)
+            with self.assertRaisesRegex(GenerativeUISessionError, 'rendered'):
+                restored.apply_action('control', 'change', ui_instance_id='next')
+            self.assertEqual(store(path).state.ledger_event_count, 4)
+
+    def test_archive_and_interleaved_chains_do_not_cross(self):
+        with TemporaryDirectory() as folder:
+            learned = store()
+            a = GenerativeUISession(learned)
+            b = GenerativeUISession(learned)
+            a.begin('甲', control(), ui_instance_id='a')
+            b.begin('乙', control(), ui_instance_id='b')
+            a.render('terminal')
+            b.render('terminal')
+            a.apply_action('control', 'change', ui_instance_id='a')
+            learned.state.compact_ledger(Path(folder), max_active_events=3, keep_events=1)
+            head = learned.state.ledger_head_hash
+            self.assertTrue(GenerativeUISession.restore(learned, 'a').current.pending_action_event_id)
+            self.assertIsNone(GenerativeUISession.restore(learned, 'b').current.pending_action_event_id)
+            with self.assertRaisesRegex(GenerativeUISessionError, 'Missing'):
+                GenerativeUISession.restore(learned, 'missing')
+            self.assertEqual(head, learned.state.ledger_head_hash)
+
+    def test_ledger_rejects_fabricated_parent_and_unrendered_click(self):
+        learned = store()
+        first = learned.record_ui_generated('甲', control(), ui_instance_id='a')
+        with self.assertRaisesRegex(ValueError, 'rendered'):
+            learned.record_ui_action(control(), 'control', 'change', ui_instance_id='a',
+                                     generated_event_id=first['event_id'])
+        with self.assertRaisesRegex(ValueError, 'Missing parent'):
+            learned.record_ui_generated('乙', control(), parent_action_event_id='absent', state_version=1)
+        self.assertEqual(learned.state.ledger_event_count, 1)
+
+    def test_host_uses_current_state_after_external_change(self):
+        row = {'case': 'meeting-2', 'question': '发言', 'buttons': ['举手', '放下手'], 'expected': '举手'}
+        for accepted in (True, False):
+            for override in (True, False):
+                label = '放下手' if accepted != override else '举手'
+                result = branch(row, '举手', accepted, lambda *_: {'choice': label}, override=override)
+                self.assertTrue(result['success'])
+                self.assertNotIn('上次', current(result['question']))
+                self.assertEqual(result['events'][-2]['payload']['parent_action_event_id'],
+                                 result['events'][2]['event_id'])
+        blocked = branch(row, '放下手', True, self.fail)
+        self.assertNotIn('events', blocked)
+
+    def test_same_request_after_resume_is_idempotent(self):
+        learned = store()
+        session = GenerativeUISession(learned)
+        session.begin('首版', control(), ui_instance_id='root')
+        session.render('terminal')
+        action = session.apply_action('control', 'change', 'option-0', ui_instance_id='root',
+                                      action_request_id='same')
+        restored = GenerativeUISession.restore(learned, 'root')
+        self.assertEqual(restored.model_context(), session.model_context())
+        self.assertEqual(restored.model_context()['pending_action']['user_input'], 'option-0')
+        duplicate = learned.record_ui_action(
+            control(), 'control', 'change', 'option-0', ui_instance_id='root',
+            generated_event_id=restored.current.generated_event_id, action_request_id='same')
+        self.assertTrue(duplicate['duplicate'])
+        self.assertEqual(duplicate['event_id'], action['event_id'])
+        self.assertEqual(learned.state.ledger_event_count, 3)
