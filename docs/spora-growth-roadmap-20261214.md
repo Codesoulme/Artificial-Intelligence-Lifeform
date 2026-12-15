@@ -28,6 +28,8 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
+2026-12-16，第 2 项[锚定公钥交接](../reports/spora-anchor-handoff-20261216.md)已在合成账本跨进程复核，独立保管尚缺。下一步检查公开解释对关键证据和无关改写的反应，单列理由与答案的变化。
+
 **当前顺序见[架构审阅与训练队列](spora-savm-review-and-training-queue-20261215.md)。** 界面模式候选已隔离归档。第 2 项仍待独立保管与受控轮换。第 3 项已验证[合成账本的多级更新](../reports/spora-derived-memory-propagation-20261215.md)，并完成[冻结骨干自然回答](../reports/spora-temporal-natural-readout-20261215.md)与[有效报告对照](../reports/spora-effective-evidence-20261215.md)。筛选后新题更正后的数字全对，依据也对的只有 3/8，旧题有退步，暂不接入默认路径。
 
 2026-12-16，[日期角色对照](../reports/spora-date-roles-20261215.md)已归档，新情境严格通过从原句 5/16 降至标签 0/16，不采用。[可撤回日程](../reports/spora-reviewed-reminders-20261216.md)在 12 个合成检查点与只读重算相同，不据此训练。第 5 项[超时恢复](../reports/spora-ui-delivery-20261216.md)三个分支均未重发。模型 16 条中截断 11 条，另有 4 条误报成功。[独立换序诊断](../reports/spora-ui-receipt-choices-20261216.md)发现字母首分不能代替正文。没有事前预测或容量不足的证据，暂缓第 6、7 项。回查第 2 项独立保管与受控轮换。同时最多训练一个候选，新提案先登记，在收尾时统一评估。下方实验记录中的建议均服从上述队列。
