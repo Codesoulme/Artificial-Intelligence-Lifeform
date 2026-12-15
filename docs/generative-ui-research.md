@@ -41,6 +41,12 @@
 - 输入：文本框、选择、确认；
 - 宿主动作：提交、选择、确认、取消。
 
+### 近期原始研究对本项目的影响
+
+[Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap](https://arxiv.org/abs/2609.23742v1) 在 0.6B–4B 模型上将结构正确率和语义正确率分开：语法约束能消除结构失败，但不能修复指令语义错误。因此 SPORA 分别记录协议合法、呈现形式、控件/动作匹配和内容事实；仅 JSON 合法不算会生成界面。
+
+[When Interfaces Speak: Data-Aware Generative UI Harness for Active Interaction](https://arxiv.org/abs/2610.11123v1) 将交互执行环境与结果审计用于可验证反馈。SPORA 先采用声明式 IR 和受验证宿主回执，交互成功/失败分别回放；模拟回执只验证状态机，不充当真实使用证据。小样本和词面检查也不替代独立内容评审。
+
 ## SPORA 设计
 
 核心格式为 `spora-generative-ui-v1`：
@@ -106,6 +112,8 @@ UI 树节点包含：
 完成协议、验证、终端渲染、工具结果展示和事件账本。此阶段不训练语言权重，因此不能声称模型已经学会自动选择 UI。
 
 ### UI-1：冻结骨干闭环基线，进行中
+
+2026-12-15 冻结骨干[自主呈现基线](../reports/spora-ui-native-autonomy-20261215.md)的两种条件都保留了两条普通文字回答；三个交互请求都没有合法 UI。随后[开放载荷与语法约束对照](../reports/spora-ui-open-payload-20261215.md)的冻结复跑中，自由生成六条均无有效结构，语法约束六条只有一条通过结构检查，严格任务通过为零。约束组常把 `text/ui/mixed` 模式选错，说明结构保证不足以教会形式选择。脚本修改期间产生的旧输出仅作本地无效记录；最终复跑仍使用旧模式字段提示，不能评估显式模式字段的效果。下一步应先验证有明确模式监督的小规模隔离训练，再做未见任务与普通文字回归；不据此改默认入口。
 
 外部执行路径可由宿主在 `apply_action` 设置 `requires_outcome=True`，通过 `record_outcome` 回传是否生效与状态码。待处理、已生效和未生效独立记录。恢复不会重新执行动作，调用方仍需验证回执来源、当前状态和真实后果。
 
