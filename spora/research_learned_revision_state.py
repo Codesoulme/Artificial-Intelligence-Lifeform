@@ -19,6 +19,7 @@ from spora.research_revision_projection import (
     save_provenance_projection,
 )
 from spora.research_file_lock import exclusive_file_lock
+from spora.research_ui_intent import intent_chain
 from spora.research_explicit_facts import validate_explicit_fact
 from spora.research_sleep_replay import plan_sleep_replay
 from spora.research_revision_persistence import load_revision_state, save_revision_state
@@ -365,7 +366,8 @@ class LearnedRevisionState:
 
     def record_ui_generated(self, question, spec, *, source='model_inference',
                             ui_instance_id=None, parent_action_event_id=None,
-                            state_version=0, outcome_event_id=None, expected_ledger_head=None):
+                            state_version=0, outcome_event_id=None, expected_ledger_head=None,
+                            intent_event_id=None):
         if not isinstance(question, str) or not question:
             raise ValueError('UI generation question is required')
         spec = _validated_ui_spec(spec)
@@ -387,7 +389,7 @@ class LearnedRevisionState:
                     or (self.state_path is not None and not self.state_path.is_file())):
                 raise ValueError('Stale UI evidence')
             if parent_action_event_id is None:
-                if state_version != 0 or outcome_event_id is not None:
+                if state_version != 0 or outcome_event_id is not None or intent_event_id is not None:
                     raise ValueError('Initial UI version must be zero')
             else:
                 events = self.state.all_ledger_events()
@@ -404,6 +406,9 @@ class LearnedRevisionState:
                     raise ValueError('Stale UI outcome reference')
                 parent = self._verify_ui_generation_reference(
                     prior['spec_sha256'], prior['ui_instance_id'], prior['generated_event_id'])
+                _, latest = intent_chain(events, parent_action_event_id, parent['payload']['spec'])
+                if latest != intent_event_id or (latest is not None and not expected_ledger_head):
+                    raise ValueError('Missing or stale UI intent reference')
                 if state_version != parent['payload']['state_version'] + 1:
                     raise ValueError('Invalid UI revision version')
                 if any(e['kind'] == 'ui.generated'
@@ -427,6 +432,8 @@ class LearnedRevisionState:
             }
             if outcome_event_id is not None:
                 payload['outcome_event_id'] = outcome_event_id
+            if intent_event_id is not None:
+                payload['intent_event_id'] = intent_event_id
             event = self._append_ui_once(
                 'ui.generated',
                 payload,
@@ -438,6 +445,7 @@ class LearnedRevisionState:
                 or event['payload'].get('question_sha256') != question_sha256
                 or event['payload'].get('parent_action_event_id') != parent_action_event_id
                 or event['payload'].get('outcome_event_id') != outcome_event_id
+                or event['payload'].get('intent_event_id') != intent_event_id
                 or event['payload'].get('state_version') != state_version
             ):
                 raise ValueError('UI instance id was reused for different content')

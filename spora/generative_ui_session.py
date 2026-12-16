@@ -9,6 +9,7 @@ from uuid import uuid4
 from .generative_ui_protocol import (
     GenerativeUISpec, ensure_valid_ui_spec, find_declared_action, validate_action_interaction,
 )
+from .research_ui_intent import intent_chain
 
 
 def _action_context(spec, event):
@@ -38,6 +39,7 @@ class GenerativeUIState:
     outcome: dict | None = None
     outcome_event_id: str | None = None
     requires_outcome: bool = False
+    parent_intent_event_id: str | None = None
 
 
 class GenerativeUISession:
@@ -54,9 +56,12 @@ class GenerativeUISession:
         with revision_state._write_lock():
             events = revision_state.state.all_ledger_events()
         roots, children, actions, renders = [], {}, {}, {}
-        outcomes = {}
+        outcomes, changed = {}, set()
         for i, event in enumerate(events):
             kind = event['kind']
+            if kind == 'ui.intent':
+                changed.add(event['payload']['action_event_id'])
+                continue
             if kind == 'ui.outcome':
                 outcomes.setdefault(event['payload']['action_event_id'], []).append((i, event))
                 continue
@@ -74,13 +79,15 @@ class GenerativeUISession:
                 index.setdefault(payload['generated_event_id'], []).append((i, event))
 
         version, previous, expected_receipt = 0, -1, None
+        expected_intent = None
         while True:
             if len(roots) != 1:
                 raise GenerativeUISessionError('Missing or ambiguous UI revision')
             pos, generation = roots[0]
             body = generation['payload']
             if (pos <= previous or body.get('state_version') != version
-                    or body.get('outcome_event_id') != expected_receipt):
+                    or body.get('outcome_event_id') != expected_receipt
+                    or body.get('intent_event_id') != expected_intent):
                 raise GenerativeUISessionError('Invalid UI revision sequence')
             spec = ensure_valid_ui_spec(body['spec'])
             if sha256(spec.to_json().encode('utf-8')).hexdigest() != body['spec_sha256']:
@@ -95,6 +102,7 @@ class GenerativeUISession:
             if len(clicks) > 1 or (clicks and (not shown or shown[0][0] >= clicks[0][0])):
                 raise GenerativeUISessionError('Ambiguous or unrendered UI action')
             pending = clicks[0][1]['event_id'] if clicks else None
+            latest = intent_chain(events, pending, spec)[1] if pending in changed else None
             context = _action_context(spec, clicks[0][1]) if clicks else None
             receipts = outcomes.get(pending, [])
             required = bool(clicks and clicks[0][1]['payload'].get('requires_outcome', False))
@@ -112,12 +120,13 @@ class GenerativeUISession:
                 session.current = GenerativeUIState(
                     None, spec, body['ui_instance_id'], event_id, version, pending,
                     shown[-1][1]['event_id'] if shown else None, context, deepcopy(outcome),
-                    expected_receipt, required,
+                    expected_receipt, required, expected_intent,
                 )
                 return session
             if required and not receipts:
                 raise GenerativeUISessionError('UI revision missing required outcome')
             previous = receipts[0][0] if receipts else clicks[0][0]
+            expected_intent = latest
             roots = children[pending]
             version += 1
 
@@ -180,7 +189,7 @@ class GenerativeUISession:
         return event
 
     def revise(self, question: str, spec, *, ui_instance_id: str | None = None,
-               expected_ledger_head: str | None = None):
+               expected_ledger_head: str | None = None, intent_event_id: str | None = None):
         current = self._require_current()
         if current.pending_action_event_id is None:
             raise GenerativeUISessionError(
@@ -195,11 +204,12 @@ class GenerativeUISession:
             parent_action_event_id=current.pending_action_event_id,
             state_version=current.state_version + 1,
             expected_ledger_head=expected_ledger_head,
+            intent_event_id=intent_event_id,
         )
 
     def model_context(self):
         current = self._require_current()
-        return {
+        context = {
             'ui_instance_id': current.ui_instance_id,
             'state_version': current.state_version,
             'spec': current.spec.as_dict(),
@@ -209,9 +219,12 @@ class GenerativeUISession:
             'outcome_event_id': current.outcome_event_id,
             'requires_outcome': current.requires_outcome,
         }
+        if current.parent_intent_event_id is not None:
+            context['parent_intent_event_id'] = current.parent_intent_event_id
+        return context
 
     def _record_revision(self, question, spec, *, ui_instance_id,
-                         parent_action_event_id, state_version, expected_ledger_head=None):
+                         parent_action_event_id, state_version, expected_ledger_head=None, intent_event_id=None):
         spec = ensure_valid_ui_spec(spec)
         event = self.revision_state.record_ui_generated(
             question,
@@ -221,6 +234,7 @@ class GenerativeUISession:
             state_version=state_version,
             outcome_event_id=self.current.outcome_event_id if self.current else None,
             expected_ledger_head=expected_ledger_head,
+            intent_event_id=intent_event_id,
         )
         payload = event['payload']
         self.current = GenerativeUIState(
@@ -229,6 +243,7 @@ class GenerativeUISession:
             ui_instance_id=payload['ui_instance_id'],
             generated_event_id=event['event_id'],
             state_version=payload['state_version'],
+            parent_intent_event_id=payload.get('intent_event_id'),
         )
         return event
 
