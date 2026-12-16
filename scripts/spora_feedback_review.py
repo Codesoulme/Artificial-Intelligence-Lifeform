@@ -1,7 +1,7 @@
 """Local, isolated review of exact feedback. No signing key or training in this interface."""
 import argparse
 import base64
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -145,19 +145,26 @@ class Review:
             raise ValueError('Displayed content changed')
         return canonical(fresh)
 
-    def accept(self, pins, envelope):
-        envelope = json.loads(canonical(envelope))
-        if envelope['trace'] != pins.trace or envelope['feedback'] != pins.feedback:
-            raise ValueError('Signed source heads differ')
-        # Serialize cooperating source writers through the decision commit. No JSONL writes here.
+    @contextmanager
+    def _snapshot(self, pins, *, retry=None):
+        """Serialize cooperating source writers through a read or decision commit."""
         with ExitStack() as stack:
             for suffix in ('.generation.sqlite3', '.explicit.sqlite3'):
                 path = self.journal.with_suffix(suffix)
                 connection = sqlite3.connect(path.resolve().as_uri()+'?mode=rw', uri=True)
                 stack.callback(connection.close)
                 connection.execute('BEGIN IMMEDIATE')
-            pin = fingerprint(envelope)
-            state = self._read(pins, retry=pin)
+            yield self._read(pins, retry=retry)
+
+    def snapshot(self, pins):
+        return self._snapshot(pins)
+
+    def accept(self, pins, envelope):
+        envelope = json.loads(canonical(envelope))
+        if envelope['trace'] != pins.trace or envelope['feedback'] != pins.feedback:
+            raise ValueError('Signed source heads differ')
+        pin = fingerprint(envelope)
+        with self._snapshot(pins, retry=pin) as state:
             if state.head == pin:
                 return pin, True
             state.apply(envelope)
