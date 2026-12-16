@@ -3,9 +3,17 @@ import unittest
 
 from scripts import probe_spora_roster_references as probe
 from scripts.check_spora_roster_references import path, reference
+from scripts import check_spora_roster_polarity as polarity
 
 
 class ReferenceTests(unittest.TestCase):
+    def test_consistent_errors_are_not_correct(self):
+        self.assertEqual(len(set(polarity.cases())), 64)
+        scores = polarity.metrics(['pos0']*64)['前者']
+        self.assertEqual(scores, dict(correct=8, complete=0, consistent=8, both=4, first=0, last=0))
+        with self.assertRaises(ValueError):
+            polarity.metrics(['pos0']*63)
+
     def test_balanced_disjoint_material(self):
         train = list(probe.calibration())
         self.assertEqual(Counter(y for _, y in train), {i: 8 for i in range(6)})
