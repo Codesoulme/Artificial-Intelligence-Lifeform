@@ -1,10 +1,13 @@
 import json
 from dataclasses import replace
+from itertools import product
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 import unittest
 
 from scripts import probe_spora_action_address as probe
+from scripts import spora_action_membership as membership
 from tests.test_spora_generation_trace import Tokenizer
 
 
@@ -174,3 +177,89 @@ class GrowingDirectoryTests(unittest.TestCase):
         self.assertIsNone(self.read()[0])
         with self.assertRaisesRegex(ValueError, 'Stale'):
             self.read(expected=handle)
+
+    def start_history(self):
+        head = probe.flow.capture(self.path)
+        for action in (self.first, self.second):
+            head = membership.move(self.path, action, None, '甲', expected=head)
+            if action == self.first:
+                self.partial = head
+        self.anchor = head
+        request = probe.address.continuous_source('甲', '排练时间', [self.first, self.second], head)
+        probe.record_unresolved(self.journal, self.tok, request, probe.address.CONTINUOUS_ROUTE, count=1)
+        trace, self.book, records = probe.review.load(self.journal, self.tok)
+        self.pins = replace(self.pins, trace=trace)
+        self.approve(self.growing, self.first)
+        self.ref = self.approve(next(reversed(records)), self.first)
+        self.third = self.add('排球课', 810)
+        self.current = membership.move(self.path, self.third, None, '甲', expected=probe.flow.capture(self.path))
+
+    def lookup_pair(self, path, current, *, expected=None):
+        queries = [('甲', f'「{phrase}」现在几点开始？', 'reviewed') for phrase in ('音乐时间', '排练时间')]
+        hits = probe.address.lookup(path, self.directory, self.service(), self.pins, queries,
+                                    current=current, expected=expected)
+        return [h.schedule.action if h else None for h in hits], [
+            h.handle(*q) if h else None for h, q in zip(hits, queries, strict=True)]
+
+    def test_same_final_directory_different_history(self):
+        self.start_history()
+        original, handles = self.lookup_pair(self.path, self.current)
+        self.assertEqual(original, [self.first, self.first])
+        for i, action in enumerate((self.third, self.first, self.second)):
+            path = self.path.with_name(f'branch-{i}.json')
+            copyfile(self.path, path)
+            away = membership.move(path, action, '甲', '乙', expected=self.current)
+            with self.assertRaisesRegex(ValueError, 'inconsistent'):
+                self.lookup_pair(path, away)
+            returned = membership.move(path, action, '乙', '甲', expected=away)
+            self.assertEqual(returned.count, self.current.count+2)
+            if action == self.third:
+                self.assertEqual(self.lookup_pair(path, returned, expected=handles), (original, handles))
+            else:
+                self.assertEqual(self.lookup_pair(path, returned)[0], [self.first, None])
+                with self.assertRaisesRegex(ValueError, 'Stale action'):
+                    self.lookup_pair(path, returned, expected=handles)
+            with self.assertRaisesRegex(ValueError, 'Stale membership'):
+                self.lookup_pair(path, self.current)
+        self.sign(self.ref, 'withdraw')
+        self.assertEqual(self.lookup_pair(self.path, self.current)[0], [self.first, None])
+
+    def test_missing_history_and_inconsistent_boundary(self):
+        self.start_history()
+        with self.assertRaisesRegex(ValueError, 'receipt required'):
+            self.lookup_pair(self.path, None)
+        with self.assertRaisesRegex(ValueError, 'Stale membership write'):
+            membership.move(self.path, self.first, '甲', '乙', expected=self.anchor)
+        for action, before in [(self.first, '乙'), ('unknown', None), (self.second, None)]:
+            with self.assertRaisesRegex(ValueError, 'transition'):
+                membership.move(self.path, action, before, '丙', expected=self.current)
+        self.assertEqual(probe.flow.capture(self.path), self.current)
+        history = membership.Membership(probe.flow.store(self.path).state.all_ledger_events())
+        with self.assertRaisesRegex(ValueError, 'Incomplete'):
+            history.continuous(self.partial, '甲', [self.first])
+        with self.assertRaisesRegex(ValueError, 'divergent'):
+            history.continuous(replace(self.anchor, ledger_head_hash='a'*64), '甲', [self.first, self.second])
+        with self.assertRaisesRegex(ValueError, 'Different group'):
+            history.continuous(self.anchor, '甲', [self.first])
+
+
+class IntervalTests(unittest.TestCase):
+    def test_every_start_against_full_snapshots(self):
+        # Independent oracle: intersect complete rosters from every possible start.
+        actions = ('a', 'b', 'c')
+        for transfers in product(actions, repeat=5):
+            events = [dict(kind='ui.action', event_id=a) for a in actions]
+            roster, snapshots = {}, []
+            for action in actions + transfers:
+                old = roster.get(action)
+                roster[action] = 'B' if old == 'A' else 'A'
+                head = membership.ReadReceipt(len(events)+1, f'{len(events)+1:064x}')
+                events.append(dict(kind=membership.KIND, source='system', event_hash=head.ledger_head_hash,
+                                   payload=dict(action=action, before=old, after=roster[action])))
+                if len(roster) == 3:
+                    snapshots.append((head, {a for a in actions if roster[a] == 'A'}))
+            history = membership.Membership(events)
+            for i, (head, original) in enumerate(snapshots):
+                retained = set.intersection(*(group for _, group in snapshots[i:]))
+                self.assertEqual(history.continuous(head, 'A', original), retained == original,
+                                 (transfers, i))
