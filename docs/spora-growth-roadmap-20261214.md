@@ -32,7 +32,7 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 [证据干预](../reports/spora-evidence-pairs-20261216.md)发现两对答案会随无关数量变化。[整段替换](../reports/spora-reason-transfer-20261216.md)明显影响正文。[拆分实验](../reports/spora-reason-factors-20261216.md)中只改中间总和仍答对 8/8，只改输入数量则 8/8 沿用错误输入。
 
-**当前顺序见[架构审阅与训练队列](spora-savm-review-and-training-queue-20261215.md)。** 界面模式候选已隔离归档。第 2 项完成[同机保管模拟](../reports/spora-anchor-custody-20261216.md)，仍待独立保管。第 3 项[冻结模型跨时点回答](../reports/spora-asof-binding-20261216.md)只有 2/8 对同时正确。[日期角色与意图拆分](../reports/spora-temporal-factorization-20261216.md)在新题只有 15/32 对两种断句都取证正确。继续检查不依赖逗号的日期定位及真实缺项。默认入口保持原样。
+**当前顺序见[架构审阅与训练队列](spora-savm-review-and-training-queue-20261215.md)。** 界面模式候选已隔离归档。第 2 项完成[同机保管模拟](../reports/spora-anchor-custody-20261216.md)，仍待独立保管。第 3 项[冻结模型跨时点回答](../reports/spora-asof-binding-20261216.md)只有 2/8 对同时正确。[日期窗口与干扰诊断](../reports/spora-date-windows-20261216.md)在另八组新题中 26/32 对两种写法均取对，但增补样本造成旧题退步。下一步比较合成反馈下的只读检索与局部可撤回更新。默认入口保持原样。
 
 2026-12-16，[日期角色对照](../reports/spora-date-roles-20261215.md)已归档，新情境严格通过从原句 5/16 降至标签 0/16，不采用。[可撤回日程](../reports/spora-reviewed-reminders-20261216.md)在 12 个合成检查点与只读重算相同，不据此训练。第 5 项[超时恢复](../reports/spora-ui-delivery-20261216.md)三个分支均未重发。模型 16 条中截断 11 条，另有 4 条误报成功。[独立换序诊断](../reports/spora-ui-receipt-choices-20261216.md)发现字母首分不能代替正文。没有事前预测或容量不足的证据，暂缓第 6、7 项。回查第 2 项独立保管与受控轮换。同时最多训练一个候选，新提案先登记，在收尾时统一评估。下方实验记录中的建议均服从上述队列。
 
