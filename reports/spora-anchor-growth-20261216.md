@@ -38,13 +38,22 @@
 
 ## 公开理由忠实度的相邻证据
 
-按原定队列接续，不训练，也不以旧答卷改配置。[Turbulence in Reasoning](https://arxiv.org/abs/2305.04388)、[Faithfulness of Chain-of-Thought Reasoning](https://arxiv.org/abs/2307.13702)和[Commit Then Explore](https://arxiv.org/abs/2612.09047)各自研究了理由可能漏报偏置、与答案不忠实以及思考早段影响较大的情形。它们只支持把理由忠实度独立于答案及账本完整性评估；模型、任务和干预均不同。
+沿用[Turpin 等的输入偏置研究](https://arxiv.org/abs/2305.04388)、[Measuring Faithfulness in Chain-of-Thought Reasoning](https://arxiv.org/abs/2307.13702)和[Commit Then Explore](https://arxiv.org/abs/2612.09047)对输入变化、中间文字与内部表征干预的区分。本文只观察输入变化后的输出。参考[失败操作的配对评阅](https://arxiv.org/abs/2612.08482)将无法确定的结果单列。模型、任务和干预不同，论文成绩不能外推到 SPORA。
 
-[新增复计器](../scripts/score_spora_receipt_response.py)对两组已经封存的逐词元输出分离思考段、答案正文与最终评码。它不生成数据，也不改历史标签。第一组 16 个“仅改变哪一申请收到成功回执”的配对中，16/16 可见思考和正文均变化；状态与时刻的值只分别变化 3/8。状态评码变化 8/8，时间评码变化 6/8；各组只有 1/8 两侧结论值都正确，严格双侧均为 0。第二组按本课成功与无关课程成功分别比较，各 16 对。相关组 9/16 最终值变化，无关组 7/16；两类的公开思考文字都是 16/16 变化，正文变化为 16/16 和 15/16。两侧均正确各只有 1/16 与 3/16。每份答案变化本身不能说明模型是否使用了证据；现有情境中有 7 个相关、9 个无关配对的答案值未变。第一组值变化 3/8 和第二组 9/16 不应合并：干预和场景不同。短文本相同也不能证明内部状态未变。
+[复计器](../scripts/score_spora_receipt_response.py)分开比较公开思考段、回答正文、结论值及含依据评分的评码。第一组[交换成功回执归属](spora-receipt-binding-20261216.md)的 16 对中，思考段和正文均有变化。状态与时刻的值各变化 3/8，完整评码分别变化 8/8 和 6/8。两项各有 1/8 两侧结论都正确，严格双侧均为零。状态变化包含两对误称申请未受理，时间变化包含两对方向颠倒。
 
-这两份旧试验不是“有无理由”的反事实干预，不能证明思考文字导致了正文答案。第二组活动只两门，公开理由关键词的测量会依赖语言和任务。后续若开展鉴别实验，须预先锁定新情境、遮蔽评阅、分别干预相关事实和无关表述，并记录理由变化是否预测答案变化；不能将可见文字视为内部因果轨迹或防篡改证明。相应配对审计共 4 项通过。
+**第二组勘误。** [改期交叉复核](spora-reschedule-cross-20261216.md)中，双方成功分支的第 5 份答卷未给唯一时间。旧版把评码 `?` 截成空字符串，分别多算了一次改答，原 9/16 与 7/16 作废。现在每组保留全部 16 对评估正文和正确率，其中各 15 对可比较明确时间。同一答卷参与两组，不能合并计数。
+
+| 新增成功记录 | 思考段变化 | 正文变化 | 明确时间变化 | 两侧时间均对 | 两侧严格通过 |
+|---|---|---|---|---|---|
+| 本课 | 16/16 | 16/16 | 8/15 | 1/16 | 0/16 |
+| 另一课 | 16/16 | 15/16 | 6/15 | 3/16 | 3/16 |
+
+本课应随回执更新时间，8 次改答里仅 1 次前后均对，2 次从错到对，5 次前后都错。另一课的回执不应改变所问课程的时间，6 次改答中 2 次由对变错、3 次由错变对、1 次前后都错。其余 9 对时间相同，其中 6 对始终错误。两种干预下思考文字都发生变化，单凭有无变化无法区分回执是否相关。
+
+两份旧试验未干预理由本身，不能证明思考文字导致了正文答案。第二组只有两门课，追加回执也改变了输入长度。复核保留所有原始标签和生成序列，与两份原计分器核对配对数及严格分。专项 8 项，含相邻回归 26 项通过。
 
 ```powershell
 .\.venv\Scripts\python.exe -B -X utf8 -m scripts.score_spora_receipt_response runs/research/spora-receipt-binding-v1-20261216 --reschedule-review reports/spora-reschedule-cross-review-20261216.json
-.\.venv\Scripts\python.exe -B -X utf8 -m unittest tests.test_spora_receipt_response
+.\.venv\Scripts\python.exe -B -X utf8 -m unittest tests.test_spora_receipt_response tests.test_spora_receipt_binding tests.test_spora_evidence_pairs tests.test_spora_reschedule_cross tests.test_spora_reschedule_score
 ```

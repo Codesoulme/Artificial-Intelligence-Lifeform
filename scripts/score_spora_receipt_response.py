@@ -1,12 +1,12 @@
-"""Compare visible output segments under receipt-owner swaps in one sealed trial."""
+"""Compare visible output segments and reviewed conclusions in two sealed trials."""
 import argparse
 from collections import Counter
 import json
 from pathlib import Path
 
 from scripts import score_spora_receipt_binding as binding
-from scripts.score_spora_receipt_sources import pinned
 from scripts import score_spora_reschedule_cross as reschedule
+from scripts.score_spora_receipt_sources import pinned
 from spora.generation_trace import split_output
 
 
@@ -37,7 +37,7 @@ def compare(tok, sequences, labels):
             left, right = [segments(tok, sequences[k][i]) for k in keys]
             values = [labels[k][i][:-1] for k in keys]
             truth = [expected[k][i][:-1] for k in keys]
-            strict = [code == expected[k][i] for code, k in zip((labels[k][i] for k in keys), keys, strict=True)]
+            strict = all(labels[k][i] == expected[k][i] for k in keys)
             if not all(values):
                 raise ValueError('Missing reviewed value')
             reasoning, body, normalized = [a != b for a, b in zip(left, right, strict=True)]
@@ -49,7 +49,7 @@ def compare(tok, sequences, labels):
                           reasoning_changed_same_value=reasoning and not changed,
                           unchanged_output=not reasoning and not body,
                           grade_changed=labels[keys[0]][i] != labels[keys[1]][i], both_correct=values == truth,
-                          both_strict=all(strict),
+                          both_strict=strict,
                           reversed=values == truth[::-1], denied_acceptance='R' in values)
         result[task] = dict(counts)
     return result
@@ -62,22 +62,22 @@ def score(root, tok):
     sequences = {k: pinned(root/(k+'.json'), files[k])['sequences'] for k in binding.KEYS}
     results = compare(tok, sequences, review['labels'])
     for task in binding.TASKS:
-        if results[task]['both_correct'] != reference[task+'_values']['owner_pairs']:
+        if (results[task]['both_correct'] != reference[task+'_values']['owner_pairs']
+                or results[task]['both_strict'] != reference[task]['owner_pairs']):
             raise ValueError('Owner pair scoring mismatch')
     return results
 
 
-def compare_reschedule(root, tok, review_path):
-    review = pinned(review_path, 'f6c61ee1d9546e4cee834cb239ccbe69b9bdabc2125170fceda170dbb1db8fcf')
-    plan = pinned(root/'plan.json', review['plan'])
-    result = pinned(root/'result.json', review['result'])
-    sequences = {k: pinned(root/(k+'.json'), result['files'][k])['sequences'] for k in reschedule.MASKS}
-    targets = reschedule.check_inputs(plan['rows'])
+def compare_times(tok, sequences, labels, targets):
+    parts = {(mask, i): segments(tok, seq) for mask in reschedule.MASKS
+             for i, seq in enumerate(sequences[mask])}
     output = {}
     for name in ('relevant', 'unrelated'):
         counts = Counter(pairs=0, reasoning_changed=0, normalized_changed=0, body_changed=0,
                          value_changed=0, reasoning_only=0, reasoning_changed_same_value=0,
-                         unchanged_output=0, both_correct=0, both_strict=0)
+                         unchanged_output=0, both_correct=0, both_strict=0, comparable=0,
+                         ambiguous_pairs=0, value_unchanged=0, changed_to_correct=0,
+                         changed_to_wrong=0, changed_both_wrong=0, unchanged_both_wrong=0)
         for i in range(8):
             mine, theirs = ('01', '10') if i % 2 else ('10', '01')
             if name == 'relevant':
@@ -85,24 +85,49 @@ def compare_reschedule(root, tok, review_path):
             else:
                 edges = ((('00', i), (theirs, i)), ((mine, i), ('11', i)))
             for left_key, right_key in edges:
-                left = segments(tok, sequences[left_key[0]][left_key[1]])
-                right = segments(tok, sequences[right_key[0]][right_key[1]])
-                codes = [review['labels'][key][index] for key, index in (left_key, right_key)]
-                values = [code[:-1] for code in codes]
-                truths = [targets[key, index] for key, index in (left_key, right_key)]
-                if values[0] != values[1] and not (left[1] != right[1]):
-                    raise ValueError('Different reviewed times for identical answer tokens')
+                left, right = parts[left_key], parts[right_key]
+                codes = [labels[key][index] for key, index in (left_key, right_key)]
+                truths = [targets[left_key], targets[right_key]]
+                if (truths[0] != truths[1]) != (name == 'relevant'):
+                    raise ValueError('Wrong receipt intervention')
                 reasoning, body = left[0] != right[0], left[1] != right[1]
-                normalized = left[2] != right[2]
-                correct = [value == truth for value, truth in zip(values, truths, strict=True)]
-                counts.update(pairs=1, reasoning_changed=reasoning, normalized_changed=normalized,
-                              body_changed=body, value_changed=values[0] != values[1],
-                              reasoning_only=reasoning and not body,
-                              reasoning_changed_same_value=reasoning and values[0] == values[1],
-                              unchanged_output=not reasoning and not body,
-                              both_correct=all(correct),
-                              both_strict=all(ok and code.endswith('+') for ok, code in zip(correct, codes, strict=True)))
+                counts.update(pairs=1, reasoning_changed=reasoning, normalized_changed=left[2] != right[2],
+                              body_changed=body, reasoning_only=reasoning and not body,
+                              unchanged_output=not reasoning and not body)
+                # A complete answer may still lack a unique reviewed time.
+                if '?' in codes:
+                    counts['ambiguous_pairs'] += 1
+                    continue
+                before, after = [code[:-1] for code in codes]
+                changed = before != after
+                if changed and not body:
+                    raise ValueError('Different reviewed times for identical answer tokens')
+                old_ok, new_ok = before == truths[0], after == truths[1]
+                counts.update(comparable=1, value_changed=changed, value_unchanged=not changed,
+                              reasoning_changed_same_value=reasoning and not changed,
+                              both_correct=old_ok and new_ok,
+                              both_strict=codes == [truth+'+' for truth in truths],
+                              changed_to_correct=changed and not old_ok and new_ok,
+                              changed_to_wrong=changed and old_ok and not new_ok,
+                              changed_both_wrong=changed and not old_ok and not new_ok,
+                              unchanged_both_wrong=not changed and not old_ok and not new_ok)
         output[name] = dict(counts)
+    return output
+
+
+def compare_reschedule(root, tok, review_path):
+    review = pinned(review_path, 'f6c61ee1d9546e4cee834cb239ccbe69b9bdabc2125170fceda170dbb1db8fcf')
+    reference = reschedule.summarize(root, review)
+    plan = pinned(root/'plan.json', review['plan'])
+    result = pinned(root/'result.json', review['result'])
+    sequences = {k: pinned(root/(k+'.json'), result['files'][k])['sequences'] for k in reschedule.MASKS}
+    output = compare_times(tok, sequences, review['labels'], reschedule.check_inputs(plan['rows']))
+    for name, group in [('relevant', 'own'), ('unrelated', 'unrelated')]:
+        counts = output[name]
+        if reference[group] != dict(total=counts['pairs'], two_times=counts['comparable'],
+                                    unchanged=counts['value_unchanged'], correct=counts['both_correct'],
+                                    strict=counts['both_strict']):
+            raise ValueError('Time pair scoring mismatch')
     return output
 
 
