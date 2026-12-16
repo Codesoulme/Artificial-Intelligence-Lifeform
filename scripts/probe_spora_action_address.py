@@ -44,18 +44,22 @@ def cases(alias):
 def setup(root, tok):
     path, journal = root/'ui.json', root/'isolated.jsonl'
     actions = [flow.request(path, plan) for _, plan in REGISTRY]
+    request = address.source('东', PHRASE, actions[:2])
+    record_unresolved(journal, tok, request, address.ROUTE, count=2)
+    return actions
+
+
+def record_unresolved(journal, tok, request, route, *, count):
     trace = journal.with_suffix(prior.TRACE)
     store = ValueExperienceStore(journal, before_append=lambda e: witness_value(trace, journal, e))
-    request = address.source('东', PHRASE, actions[:2])
     prompt = tok.encode(request+'\n</think>', add_special_tokens=False)
-    for _ in range(2):
-        ctx = dict(route=address.ROUTE, synthetic=True, record_experience=True, facts=[],
+    for _ in range(count):
+        ctx = dict(route=route, synthetic=True, record_experience=True, facts=[],
                    computation='synthetic_unresolved', question_sha256=digest(request.encode()))
         run = GenerationTrace(trace, tok, prompt, native=False, count=1, streamed=False, context=ctx)
         run.finish([prompt+tok.encode('unresolved', add_special_tokens=False)+[tok.eos_token_id]])
-        store.record_experience(request, 'unresolved', provenance_route=address.ROUTE, provenance_facts=[],
+        store.record_experience(request, 'unresolved', provenance_route=route, provenance_facts=[],
                                 generation_event_hash=run.commit(0)['event_hash'])
-    return actions
 
 
 def measure(folder, service, pins, stage, actions):

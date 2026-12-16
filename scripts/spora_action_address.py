@@ -10,6 +10,7 @@ from spora.research_ui_action_memory import ActionMemory
 
 
 ROUTE = 'synthetic_action_address_v1'
+GROWTH_ROUTE = 'synthetic_action_address_additions_v1'
 MODES = ('exact', 'lexical', 'reviewed')
 
 
@@ -26,21 +27,33 @@ def source(scope, phrase, catalog):
     return canonical(dict(scope=scope, phrase=phrase, actions=sorted(catalog)))
 
 
+def growth_source(scope, phrase, catalog):
+    return canonical(dict(scope=scope, phrase=phrase, actions=sorted(catalog),
+                          validity='same_scope_with_all_original_actions_and_additions'))
+
+
 def corrections(state, scope, catalog):
     for pin, permission in state.active().items():
         if permission['scope'] != 'correction':
             continue
         ref = permission['observation']
         row = state.records[state.book.index[ref].generation]
-        if row.get('provenance_route') != ROUTE:
+        route = row.get('provenance_route')
+        if route not in (ROUTE, GROWTH_ROUTE):
             continue
         request = json.loads(row['user_input'])
-        if request['scope'] != scope or request['actions'] != sorted(catalog):
+        if request['scope'] != scope:
             continue
+        original = request['actions']
         phrase = request['phrase']
         action = state.book.notes[ref]['text']
-        if source(scope, phrase, catalog) != row['user_input'] or action not in catalog:
+        encode = growth_source if route == GROWTH_ROUTE else source
+        if (not isinstance(original, list) or not all(isinstance(x, str) for x in original)
+                or len(set(original)) != len(original) or action not in original
+                or encode(scope, phrase, original) != row['user_input']):
             raise ValueError('Unbound action correction')
+        if not set(original).issubset(catalog) or (route == ROUTE and original != sorted(catalog)):
+            continue
         yield phrase, action, (pin, ref, 'correction')
 
 

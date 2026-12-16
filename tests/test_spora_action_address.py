@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -79,3 +80,97 @@ class AddressTests(unittest.TestCase):
     def test_single_name_is_not_a_negation_parser(self):
         self.assertIsNone(self.lookup('allowed', phrase='不是蓝晒工坊')[0])
         self.assertIsNone(self.lookup('allowed', phrase='蓝晒工坊」或「草木染工坊')[0])
+
+
+class GrowingDirectoryTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path = Path(temp.name)/'ui.json'
+        self.journal = self.path.with_name('isolated.jsonl')
+        self.directory = []
+        self.first = self.add('编曲课', 600)
+        self.second = self.add('合唱课', 700)
+        self.tok = Tokens()
+        self.key = probe.prior.Ed25519PrivateKey.generate()
+        actions = [self.first, self.second]
+        for encode, route in [(probe.address.source, probe.address.ROUTE),
+                              (probe.address.growth_source, probe.address.GROWTH_ROUTE)]:
+            probe.record_unresolved(self.journal, self.tok, encode('甲', '音乐时间', actions), route, count=1)
+        head, self.book, records = probe.review.load(self.journal, self.tok)
+        self.old, self.growing = records
+        self.pins = probe.review.Heads(head, '', '')
+
+    def add(self, name, minute):
+        plan = probe.flow.Appointment(name, minute, minute+15)
+        self.directory.append(('甲', plan))
+        return probe.flow.request(self.path, plan)
+
+    def service(self):
+        return probe.review.Review(self.journal, self.tok, self.key.public_key())
+
+    def approve(self, generation, action):
+        ref, _ = self.book.submit(generation, 'correction', previous=None, text=action)
+        self.pins = replace(self.pins, feedback=self.book.head)
+        self.sign(ref, 'allow')
+        return ref
+
+    def sign(self, ref, decision):
+        service = self.service()
+        card = service.prepare(self.pins, ref, decision)
+        signed = probe.simulation.simulate(service, self.pins, card, probe.address.fingerprint(card), self.key)
+        pin, duplicate = service.accept(self.pins, signed)
+        self.assertFalse(duplicate)
+        self.pins = replace(self.pins, decision=pin)
+
+    def read(self, *, directory=None, expected=None):
+        query = ('甲', '「音乐时间」现在几点开始？', 'reviewed')
+        hit, = probe.address.lookup(self.path, directory or self.directory, self.service(), self.pins,
+                                    [query], expected=expected)
+        return hit, [hit.handle(*query) if hit else None]
+
+    def test_legacy_scope_never_expands(self):
+        self.approve(self.old, self.first)
+        hit, handle = self.read()
+        self.assertEqual(hit.schedule.action, self.first)
+        self.add('排球课', 800)
+        self.assertIsNone(self.read()[0])
+        with self.assertRaisesRegex(ValueError, 'Stale'):
+            self.read(expected=handle)
+
+    def test_addition_conflict_then_retraction(self):
+        ref = self.approve(self.growing, self.first)
+        hit, handle = self.read()
+        self.assertEqual(hit.schedule.action, self.first)
+        self.assertEqual(hit.sources, ((self.pins.decision, ref, 'correction'),))
+        self.add('排球课', 800)
+        self.assertEqual(self.read(expected=handle)[0], hit)
+        moved = list(self.directory)
+        moved[1] = ('乙', moved[1][1])
+        self.assertIsNone(self.read(directory=moved)[0])
+        collision = self.add('音乐时间', 900)
+        self.assertIsNone(self.read()[0])
+        with self.assertRaisesRegex(ValueError, 'Stale'):
+            self.read(expected=handle)
+        self.sign(ref, 'withdraw')
+        current, _ = self.read()
+        self.assertEqual(current.schedule.action, collision)
+        self.assertFalse(current.sources)
+
+    def test_additions_cannot_be_retroactive_targets(self):
+        later = self.add('排球课', 800)
+        self.approve(self.growing, later)
+        with self.assertRaisesRegex(ValueError, 'Unbound'):
+            self.read()
+
+    def test_conflict_is_recomputed_and_withdrawal_survives_growth(self):
+        self.approve(self.old, self.first)
+        ref = self.approve(self.growing, self.second)
+        self.assertIsNone(self.read()[0])
+        self.add('排球课', 800)
+        hit, handle = self.read()
+        self.assertEqual(hit.schedule.action, self.second)
+        self.sign(ref, 'withdraw')
+        self.assertIsNone(self.read()[0])
+        with self.assertRaisesRegex(ValueError, 'Stale'):
+            self.read(expected=handle)
