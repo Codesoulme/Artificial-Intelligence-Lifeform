@@ -24,6 +24,16 @@ def projection(book):
     return CountProjection(book, 'box', SOURCES, RULES)
 
 
+def ticket_projection(book):
+    sources = {name: (name, '2026-06-07') for name in ('capacity', 'sold', 'refunds')}
+    return CountProjection(book, 'ticket', sources, {
+        'unsold': ('capacity', '-', 'sold'),
+        'retained': ('sold', '-', 'refunds'),
+        'via_sales': ('unsold', '+', 'retained'),
+        'direct': ('capacity', '-', 'refunds'),
+    })
+
+
 def snapshot(result):
     return {name: asdict(fact) for name, fact in result.items()}
 
@@ -112,22 +122,64 @@ class DerivedTests(unittest.TestCase):
                 CountProjection(self.book, 'box', SOURCES, {'x': rule})
 
     def test_fresh_process_replays_each_isolated_prefix(self):
-        events = self.stream()
+        self.check_prefixes(self.stream(), self.plan, projection)
+
+    def test_shared_source_cancels_numerically_but_not_as_evidence(self):
+        plan = ticket_projection(self.book)
+        day, late = '2026-06-07', '2026-06-08'
+        field = count_field('ticket')
+
+        def submit(event, entity, value, received=day):
+            self.book.submit(event, entity, field, received, source='user_statement',
+                             action='report', effective=day, value=str(value))
+
+        submit('limit', 'capacity', 80)
+        submit('returned', 'refunds', 4)
+        submit('original', 'sold', 51)
+        submit('revision', 'sold', 56, late)
+        submit('unrelated', 'other-show', 33, late)
+        self.book.submit('withdraw', 'sold', field, late, source='user_undo',
+                         action='withdraw', target='revision')
+        submit('restore', 'sold', 51, late)
+        events = self.book.ledger.ledger_events
+        rows = [plan.read(through_hash=e['event_hash']) for e in events]
+        expected = [
+            (29, 47, 76, 'original'), (24, 52, 76, 'revision'),
+            (24, 52, 76, 'revision'), (None, None, None, 'revision'),
+            (29, 47, 76, 'restore'),
+        ]
+        affected = ('unsold', 'retained', 'via_sales')
+        for i, (unsold, retained, combined, report) in enumerate(expected, 2):
+            values, recomputed = rows[i]
+            self.assertEqual(tuple(values[k].quantity for k in affected), (unsold, retained, combined))
+            self.assertCountEqual(recomputed, () if i == 4 else affected)
+            self.assertIs(values['direct'], rows[1][0]['direct'])
+            self.assertEqual(values['direct'].quantity, 76)
+            proof = values['via_sales'].evidence
+            self.assertCountEqual([p.name for p in proof], ['capacity', 'sold', 'refunds'])
+            sold = next(p.state for p in proof if p.name == 'sold')
+            self.assertEqual(sold.report, report)
+            self.assertEqual(sold.withdrawal, 'withdraw' if i == 5 else None)
+        self.assertEqual(plan.read(through_hash=events[-1]['event_hash'], known_by=day)[0], rows[2][0])
+        self.check_prefixes(events, plan, ticket_projection)
+
+    def check_prefixes(self, events, plan, factory):
         worker = '''
 import json, sys
-from tests.test_spora_derived_projection import RepairBook, compare, projection, snapshot
+from tests.test_spora_derived_projection import RepairBook, compare, projection, ticket_projection, snapshot
+factory = {'projection': projection, 'ticket_projection': ticket_projection}[sys.argv[1]]
 events = json.load(sys.stdin)
 rows = []
 for i, e in enumerate(events, 1):
     book = RepairBook.replay(events[:i], compare, mode='full')
-    result, _ = projection(book).read(through_hash=e['event_hash'])
+    result, _ = factory(book).read(through_hash=e['event_hash'])
     rows.append(snapshot(result))
 print(json.dumps(rows))
 '''
-        check = subprocess.run([sys.executable, '-B', '-c', worker], input=json.dumps(events),
+        check = subprocess.run([sys.executable, '-B', '-c', worker, factory.__name__], input=json.dumps(events),
                                cwd=Path(__file__).resolve().parents[1], text=True,
                                stdout=subprocess.PIPE, check=True, timeout=60)
         expected = json.loads(check.stdout)
         for i in (*range(len(events)), *reversed(range(len(events)))):
-            state, _ = self.plan.read(through_hash=events[i]['event_hash'])
+            state, _ = plan.read(through_hash=events[i]['event_hash'])
             self.assertEqual(json.loads(json.dumps(snapshot(state))), expected[i])

@@ -225,6 +225,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 [解码层地址核对](../reports/spora-history-layer-address-20261217.md)已完成，历史查询保留时间绑定向量，当前模式不变。147 项回归通过，不代表开放回答提升。第 3 项接着复用只读派生投影，以新情境比较相关更正、无关改动和撤回，检查旧回执与局部重算。先复核第 2 项条件，不更改正式训练安排。
 
+[新场景依赖复核](../reports/spora-shared-source-revision-20261217.md)完成：两种算法同得 76，撤回后只影响有依赖的路径。开放回答的旧人选误用、缺证误指与截断仍未解决。第 2 项审计仍为 `unverified_source`。下一轮仅进入第 4 项合成对照，先复盘已有候选失效和重算实验，查新后复用现有反馈复核工具，对比无记忆、只读、可修订三组在计算与使用之间撤回、无关变动和重启时的结果。不得将模拟回执当作正式许可。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
