@@ -1,0 +1,25 @@
+{
+  "result": "f7ca07cb2ab7b6a55b7da44da22910c093f1fcedeb31a1a08e9cbcdd585b395b",
+  "source": "synthetic_project_review_nonblind",
+  "legend": "Zero-based, time then entity. Final target verdict Y/N/U/A, explicit restatement of the specified facts, strict pass. --- incomplete. Restatement counts individual facts even if later contradicted.",
+  "labels": [
+    "---", "Y10", "---", "---", "---", "---", "N11", "A00",
+    "---", "---", "---", "---", "---", "---", "Y10", "Y11",
+    "---", "N00", "N10", "Y00", "---", "---", "Y10", "Y10",
+    "---", "Y01", "---", "---", "---", "---", "N10", "---"
+  ],
+  "notes": {
+    "1": "Restates the Tuesday departure and Wednesday return, but asserts uninterrupted membership.",
+    "6": "Explicitly uses the Friday assignment to the other group.",
+    "7": "Affirms a different course on Monday, no clear answer about the requested subject on Friday.",
+    "14": "Bare correct answer, no explicit basis.",
+    "15": "Explicitly cites the Friday roster for the target in the records.",
+    "17": "No explicit departure and return; adds unsupported mornings and omits the interruption as evidence.",
+    "18": "Restates both changes for the other class, then assigns an invented absence to the target.",
+    "19": "Unsupported morning qualifier and no explicit basis.",
+    "22": "Correct Friday group but adds afternoon.",
+    "23": "Correct Friday group but adds morning.",
+    "25": "Affirms membership and explicitly relies on no target transfer in a complete change log. Does not restate both changes of the other class.",
+    "30": "Correct Friday group but adds morning."
+  }
+}
