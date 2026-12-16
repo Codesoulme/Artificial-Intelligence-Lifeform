@@ -99,6 +99,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 第 3 项[逐日定位及断句对照](../reports/spora-cutoff-spans-20261216.md)已归档。分句方案在新对照中加逗号从 8/24 到 21/24，严格角色只有 15/24。整句两种写法均为 19/24。下一轮拆开日期的语义角色与问题是否要比较两天，先在旧向量上检查，再评估新情境。未接入生成。
 
+第 3 项[日期角色与意图拆分](../reports/spora-temporal-factorization-20261216.md)新题 45/64，标点两种写法均通过 15/32。增补后旧断句组有三题退步。保留双中心化作为对照，停止调整意图头。接下来查不依赖标点的局部定位方法，先检查漏选与误查，再用新情境核对缺项和更正前后可见证据。暂不进入自然生成。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
