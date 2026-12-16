@@ -135,6 +135,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 第 3 至 5 项[跨活动对照](../reports/spora-receipt-transfer-20261216.md)已结束。三组校准覆盖约 60%/69%，本课两侧导数都有利仅 1/16、0/16。终止初始化试验。先回查第 2 项，仍无真实许可与独立保管时仅做合成研究。复盘[手工状态](../reports/spora-paired-readout-results-20261127.md)、[首选偏差](../reports/spora-ui-receipt-choices-20261216.md)和[跨会话归属](../reports/spora-ui-receipt-owner-20261216.md)，查最新绑定研究。下一问题限定为同会话两份申请、有且仅有一份成功，固定回执数量与位置，交叉交换归属和提问对象；用新活动，配平原定与申请时刻的早晚。分别测冻结模型的状态判断和时间回答，与账本、忽略归属和只看次序的对照比较。未获确认不是被拒绝。保留自然生成、截断及配对记录，不以首词元或宿主代答计分。第 6、7 项暂缓。
 
+第 3 至 5 项[同会话回执绑定](../reports/spora-receipt-binding-20261216.md)收尾。32 条全部完成，状态和时间严格分别为 6/16、4/16，联合 0/16。未决时状态题没有明说成功，但时间题 7/8 已采用申请时刻。放宽两条状态结论后，两种联合配对仍为零。旧题只作回归，不调整提示、不训练、不扩容。第 2 项仍缺独立保管，指定目录可学习许可为零。复盘[改期联测](../reports/spora-reschedule-20261216.md)及[会话重算](../reports/spora-session-reminders-20261216.md)，查新后仅补未覆盖的 CPU 合成检查：无回执、无关成功、本课成功、撤回学习许可，重启前后分别验历史、当前日程与学习范围。许可撤回不撤销已执行动作。已有等价证据则跳过。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
