@@ -1,9 +1,12 @@
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
+from functools import partial
 from multiprocessing import get_context
 from pathlib import Path
+import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
@@ -116,6 +119,27 @@ class RescheduleTests(unittest.TestCase):
             self.assertEqual(candidate.dependencies, updated.start.dependencies if withdraw else current.dependencies)
             self.assertEqual(flow.capture(self.path), final)
         self.assertEqual(final.count, 10)
+
+    def test_preference_is_pinned_through_final_ui_check(self):
+        self.preference()
+        self.decide('allow')
+        capture = flow.capture
+        checks = []
+
+        def capture_with_writer(path):
+            checks.append(path)
+            if len(checks) == 2:
+                with patch.object(sqlite3, 'connect', partial(sqlite3.connect, timeout=0)):
+                    with self.assertRaisesRegex(sqlite3.OperationalError, 'locked'):
+                        self.decide('withdraw')
+            return capture(path)
+
+        with patch.object(flow, 'capture', capture_with_writer):
+            current = flow.candidate(self.path, A, self.service, self.heads)
+        self.assertEqual(checks, [self.path, self.path])
+        self.assertEqual(current.minute, 555)
+        self.decide('withdraw')
+        self.assertIsNone(flow.candidate(self.path, A, self.service, self.heads).minute)
 
     def test_rejection_keeps_time_but_changes_basis(self):
         original = flow.read(flow.snapshot(self.path, self.first), A)

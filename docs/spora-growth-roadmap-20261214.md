@@ -28,7 +28,9 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-**当前接续点（2026-12-17）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 4 项模拟对照。[事件时间线对照](../reports/spora-temporal-labels-20261217.md)中当前投影 8/16，事件顺序 11/16，等长标签无净收益。[按实体选取版本](../reports/spora-effective-time-routing-20261217.md)和[同时间来源并列](../reports/spora-source-ties-20261217.md)已完成有限记忆验证。[历史地址覆盖](../reports/spora-history-layer-address-20261217.md)已修复并核对两个读取点。[共享来源修订](../reports/spora-shared-source-revision-20261217.md)验证了显式依赖传播。下一步检查候选在来源变化后的失效与重建。正式经历来源和学习许可仍未满足，不调提示、不训练。
+**当前接续点（2026-12-17）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 4 项[延迟使用](../reports/spora-delayed-use-20261217.md)模拟完成。下一轮先复查第 2 项，再进入第 5 项，检查同账本另一会话的迟到回执对当前界面修订及重试的影响。正式经历来源和学习许可仍未满足，不调提示、不训练。
+
+第 3 项[事件时间线对照](../reports/spora-temporal-labels-20261217.md)中当前投影 8/16，事件顺序 11/16，等长标签无净收益。[按实体选取版本](../reports/spora-effective-time-routing-20261217.md)和[同时间来源并列](../reports/spora-source-ties-20261217.md)已完成有限记忆验证。[历史地址覆盖](../reports/spora-history-layer-address-20261217.md)已修复并核对两个读取点。[共享来源修订](../reports/spora-shared-source-revision-20261217.md)验证了显式依赖传播。
 
 第 3、5 项[意向历史与当前视图](../reports/spora-ui-state-views-20261216.md)已归档。两侧均无严格通过的关键变化对，26/32 条截断，没有同一分支下两侧都完成的答案，不切换默认读出。
 

@@ -48,11 +48,14 @@ def candidate(path, appointment, service, heads, *, expected=None):
     # A historical schedule never grants permission to reuse an old preference.
     current = capture(path)
     schedule = read(snapshot(path, current), appointment)
-    lead = reminders.sources(service, heads)['lead']
-    result = reminders.reminder(schedule.start, lead)
-    if current != capture(path) or (expected is not None and expected != reminders.handle(result)):
-        raise ValueError('Stale schedule or permission')
-    return result
+    # Keep cooperating preference writers out through the final UI comparison.
+    # The UI ledger is separate; this is still only a point-in-time reading.
+    with service.snapshot(heads) as state:
+        lead = reminders.project(state)['lead']
+        result = reminders.reminder(schedule.start, lead)
+        if current != capture(path) or (expected is not None and expected != reminders.handle(result)):
+            raise ValueError('Stale schedule or permission')
+        return result
 
 
 def store(path=None):

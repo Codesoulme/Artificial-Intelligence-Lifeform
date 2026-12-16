@@ -1,7 +1,5 @@
 """Isolated minute-of-day readout. No scheduling, model updates or real user data."""
-from contextlib import ExitStack
 from dataclasses import asdict, dataclass
-import sqlite3
 from typing import TYPE_CHECKING
 
 from spora.research_feedback_permission import fingerprint
@@ -21,14 +19,11 @@ class Reading:
 
 
 def sources(service, pins):
-    # Same lock order as Review.accept; the read is a snapshot, not an action permit.
-    with ExitStack() as stack:
-        for suffix in ('.generation.sqlite3', '.explicit.sqlite3'):
-            path = service.journal.with_suffix(suffix)
-            db = sqlite3.connect(path.resolve().as_uri()+'?mode=rw', uri=True)
-            stack.callback(db.close)
-            db.execute('BEGIN IMMEDIATE')
-        state = service._read(pins)
+    with service.snapshot(pins) as state:
+        return project(state)
+
+
+def project(state):
     groups = {name: [] for name in SOURCES.values()}
     for pin, item in state.active().items():
         ref, scope = item['observation'], item['scope']
@@ -91,10 +86,26 @@ class SessionReceipt:
         return past
 
     def resume(self, service, current_heads, *, session, expected_digest):
-        """Return only a current reading and whether the old derivation still applies."""
+        """Read a snapshot, not permission to use the result later."""
         past = self.replay(session=session, expected_digest=expected_digest)
         # Never substitute the receipt's historical heads for the host's current ones.
-        rows = sources(service, current_heads)
+        with service.snapshot(current_heads) as state:
+            return self._resolve(past, project(state))
+
+    def consume(self, service, current_heads, *, session, expected_digest, record):
+        """Record a still-valid proposal synchronously in a local simulation only.
+
+        The recorder must not reenter the ledgers, dispatch work or perform I/O.
+        A different derivation requires a fresh proposal, even at the same minute.
+        """
+        past = self.replay(session=session, expected_digest=expected_digest)
+        with service.snapshot(current_heads) as state:
+            current, applies = self._resolve(past, project(state))
+            if applies:
+                record(current)
+            return applies
+
+    def _resolve(self, past, rows):
         inputs = rows['start'], rows['lead']
         if past.minute is not None and inputs == (self.start, self.lead):
             return past, True

@@ -1,10 +1,13 @@
 """Synthetic signed schedule replay; no access to an installed model or user journal."""
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
+from functools import partial
 from multiprocessing import get_context
 from pathlib import Path
+import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
@@ -33,6 +36,13 @@ def recover(journal, public, pins, receipt, session, expected_digest):
     service = review.Review(journal, ScheduleTokens(), Ed25519PublicKey.from_public_bytes(public))
     key = dict(session=session, expected_digest=expected_digest)
     return receipt.replay(**key), receipt.resume(service, pins, **key)
+
+
+def consume_cold(journal, public, pins, receipt, key):
+    service = review.Review(journal, ScheduleTokens(), Ed25519PublicKey.from_public_bytes(public))
+    used = []
+    accepted = receipt.consume(service, pins, record=used.append, **key)
+    return accepted, used
 
 
 class ReminderTests(unittest.TestCase):
@@ -252,6 +262,80 @@ class ReminderTests(unittest.TestCase):
         self.assertEqual(fresh.resume(self.service, self.pins, session='b', expected_digest=fresh.digest()),
                          (trial.Reading(805, (new, dl)), True))
         self.assertEqual(scores, [3, 7, 7])
+
+    def test_delayed_use_requires_the_same_derivation(self):
+        a = self.note('notice-a', 600)
+        da = self.sign(a)
+        dl = self.sign(self.note('lead', 15))
+        receipt = trial.SessionReceipt.capture(self.service, self.pins, session='delayed')
+        key = dict(session='delayed', expected_digest=receipt.digest())
+        held, valid = receipt.resume(self.service, self.pins, **key)
+        self.assertTrue(valid)
+        public = self.owner.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+        scores = [0, 0, 0, 0]
+
+        def check(minute, applies, *deps):
+            rows = trial.sources(self.service, self.pins)
+            direct = trial.reminder(rows['start'], rows['lead'])
+            revised, reusable = receipt.resume(self.service, self.pins, **key)
+            self.assertEqual(direct.minute, minute)
+            self.assertCountEqual(direct.dependencies, deps)
+            self.assertEqual((revised, reusable), (direct, applies))
+            for i, result in enumerate((None, direct.minute, revised.minute, held.minute)):
+                scores[i] += result == minute
+            used = []
+            accepted = receipt.consume(self.service, self.pins, record=used.append, **key)
+            expected = applies, [held] if applies else []
+            self.assertEqual((accepted, used), expected)
+            cold = pool.submit(consume_cold, self.service.journal, public, self.pins, receipt, key)
+            self.assertEqual(cold.result(timeout=60), expected)
+
+        with ProcessPoolExecutor(max_workers=1, mp_context=get_context('spawn')) as pool:
+            check(585, True, da, dl)
+            self.sign(self.note('other', 930))
+            check(585, True, da, dl)
+            b = self.note('notice-b', 660)
+            db = self.sign(b)
+            check(None, False, da, db, dl)
+            self.sign(b, 'withdraw')
+            check(585, True, da, dl)
+            before = self.pins
+            self.sign(a, 'withdraw')
+            with self.assertRaisesRegex(ValueError, 'Decision head mismatch'):
+                receipt.consume(self.service, before, record=self.fail, **key)
+            check(None, False, dl)
+            new = self.sign(self.note('notice-a', 600, previous=a))
+            check(585, False, new, dl)
+        self.assertEqual(scores, [2, 6, 6, 4])
+        fresh = trial.SessionReceipt.capture(self.service, self.pins, session='new')
+        records = []
+        self.assertTrue(fresh.consume(self.service, self.pins, session='new',
+                                      expected_digest=fresh.digest(), record=records.append))
+        self.assertEqual(records, [trial.Reading(585, (new, dl))])
+
+    def test_withdrawal_cannot_commit_inside_local_use(self):
+        a = self.note('notice-a', 600)
+        self.sign(a)
+        self.sign(self.note('lead', 15))
+        receipt = trial.SessionReceipt.capture(self.service, self.pins, session='use')
+        key = dict(session='use', expected_digest=receipt.digest())
+        card = self.service.prepare(self.pins, a, 'withdraw')
+        envelope = simulate(self.service, self.pins, card, fingerprint(card), self.owner)
+        used = []
+
+        def record(current):
+            # Force a real second SQLite connection to contend without sleeping.
+            with patch.object(sqlite3, 'connect', partial(sqlite3.connect, timeout=0)):
+                with self.assertRaisesRegex(sqlite3.OperationalError, 'locked'):
+                    self.service.accept(self.pins, envelope)
+            used.append(current.minute)
+
+        self.assertTrue(receipt.consume(self.service, self.pins, record=record, **key))
+        self.assertEqual(used, [585])
+        pin, duplicate = self.service.accept(self.pins, envelope)
+        self.assertFalse(duplicate)
+        now = replace(self.pins, decision=pin)
+        self.assertFalse(receipt.consume(self.service, now, record=self.fail, **key))
 
     def test_invalid_minutes_and_previous_day_do_not_schedule(self):
         self.sign(self.note('notice-a', 10))

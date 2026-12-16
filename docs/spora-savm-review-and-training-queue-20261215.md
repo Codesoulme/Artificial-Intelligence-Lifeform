@@ -227,6 +227,10 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 [新场景依赖复核](../reports/spora-shared-source-revision-20261217.md)完成：两种算法同得 76，撤回后只影响有依赖的路径。开放回答的旧人选误用、缺证误指与截断仍未解决。第 2 项审计仍为 `unverified_source`。下一轮仅进入第 4 项合成对照，先复盘已有候选失效和重算实验，查新后复用现有反馈复核工具，对比无记忆、只读、可修订三组在计算与使用之间撤回、无关变动和重启时的结果。不得将模拟回执当作正式许可。
 
+[延迟使用](../reports/spora-delayed-use-20261217.md)完成第 4 项本轮模拟。六处当前时间只读和可修订均全对，但首次提案仅三处可沿用。已保护本地同步记录和改期末次比对，未保证外部执行。55 项回归通过，不启动参数实验。
+
+下一轮先复查第 2 项条件，再按第 5 项复盘[双会话](../reports/spora-ui-session-delivery-20261216.md)、[改意](../reports/spora-ui-pending-intent-20261216.md)与[改期](../reports/spora-reschedule-cross-20261216.md)，查阅最新原始研究。优先检查两会话共用一本账时，甲生成修订期间乙收到回执，是否导致甲无关失效、无法重试或重发动作。以甲自身回执变化为相关对照；只补未覆盖分支，核对重启后的实际效果数、最新意向与依据。沿用现有验证，不放宽过期检查。宿主与模型成绩分开，旧题不再调提示，第 6、7 项不提前。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
