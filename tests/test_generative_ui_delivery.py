@@ -1,5 +1,7 @@
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import closing
 from multiprocessing import get_context
+import os
 from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
@@ -7,21 +9,21 @@ import unittest
 
 from scripts.audit_spora_ui_reference import reference
 from spora.generative_ui_session import GenerativeUISession
-from spora.research_ui_delivery import delivery_context, observe
+from spora.research_ui_delivery import delivery_context, observe, reconcile_delivery
 from tests.test_generative_ui_recovery import control, store
 
 
-def recover(path, target, action, root='first'):
+def recover(path, target, action=None, root='first'):
     ui = GenerativeUISession.restore(store(path), root)
+    if action is None:
+        action = ui.current.pending_action_event_id
     before = delivery_context(ui, action)
-    db = sqlite3.connect(target.as_uri() + '?mode=ro', uri=True)
-    try:
-        result = db.execute('SELECT status, state FROM results WHERE action=?', (action,)).fetchone()
-    finally:
-        db.close()
-    if result:
-        observe(ui, action, result[0], state_code=result[1])
-    return before, delivery_context(ui, action)
+
+    def lookup(key):
+        with closing(sqlite3.connect(target.as_uri() + '?mode=ro', uri=True)) as db:
+            return db.execute('SELECT action, status, state FROM results WHERE action=?', (key,)).fetchone()
+
+    return before, reconcile_delivery(ui, lookup)
 
 
 def start(path=None, root='first'):
@@ -49,7 +51,79 @@ def submit(db, click, status):
             db.execute('INSERT INTO effects VALUES (?)', (click['event_id'],))
 
 
+def interrupt(path, target, after_effect):
+    _, click = start(path)
+    if not after_effect:
+        os._exit(41)
+    db = sqlite3.connect(target)
+    submit(db, click, 'applied')
+    os._exit(42)
+
+
 class DeliveryTests(unittest.TestCase):
+    def test_interruption_before_send_and_after_effect(self):
+        visible = []
+        for committed in (False, True):
+            with self.subTest(committed=committed), TemporaryDirectory() as folder:
+                path, target = Path(folder)/'state.json', Path(folder)/'target.sqlite3'
+                with closing(sqlite3.connect(target)) as db:
+                    create_tables(db)
+                worker = get_context('spawn').Process(target=interrupt, args=(path, target, committed))
+                worker.start()
+                try:
+                    worker.join(90)
+                    self.assertEqual(worker.exitcode, 42 if committed else 41)
+                finally:
+                    if worker.is_alive():
+                        worker.terminate()
+                        worker.join()
+                    worker.close()
+
+                original = path.read_bytes()
+                before, waiting = recover(path, target)
+                action = waiting['pending_action_event_id']
+                self.assertTrue(action and waiting['requires_outcome'])
+                self.assertEqual(before, waiting)
+                self.assertEqual((waiting['accepted_seen'], waiting['timeout_seen'], waiting['outcome'],
+                                  waiting['outcome_event_id']), (False, False, None, None))
+                visible.append({k: v for k, v in waiting.items() if k != 'pending_action_event_id'})
+                restored = GenerativeUISession.restore(store(path), 'first')
+                with self.assertRaisesRegex(ValueError, 'awaiting'):
+                    restored.revise('下一步', control())
+                self.assertEqual(path.read_bytes(), original)
+
+                with closing(sqlite3.connect(target)) as db:
+                    if committed:
+                        with db:
+                            db.execute("INSERT INTO results SELECT action, 'applied', 'running' FROM effects")
+                    prior, after = recover(path, target)
+                    self.assertEqual(prior, waiting)
+                    if committed:
+                        self.assertIs(after['outcome']['applied'], True)
+                        self.assertEqual(after['outcome']['action_event_id'], action)
+                        self.assertEqual(after['outcome']['state_code'], 'running')
+                    else:
+                        self.assertEqual(after, waiting)
+                        self.assertEqual(path.read_bytes(), original)
+                    self.assertEqual(recover(path, target), (after, after))
+                    expected = [(action,)] if committed else []
+                    self.assertEqual(db.execute('SELECT action FROM submissions').fetchall(), expected)
+                    self.assertEqual(db.execute('SELECT action FROM effects').fetchall(), expected)
+                self.assertEqual(store(path).state.ledger_event_count, 4 if committed else 3)
+        self.assertEqual(visible[0], visible[1])
+
+    def test_reconciliation_requires_bound_terminal_evidence(self):
+        ui, click = start()
+        action = click['event_id']
+        head = ui.revision_state.state.ledger_head_hash
+        for row in [('other', 'applied', 'running'), (action, 'accepted', None), (action, 'rejected', None)]:
+            with self.assertRaises(ValueError):
+                reconcile_delivery(ui, lambda key: row)
+        self.assertEqual(ui.revision_state.state.ledger_head_hash, head)
+        resolved = reconcile_delivery(ui, lambda key: (key, 'rejected', 'paused'))
+        self.assertIs(resolved['outcome']['applied'], False)
+        self.assertEqual(reconcile_delivery(ui, self.fail), resolved)
+
     def test_legacy_request_survives_archive_and_new_session(self):
         learned = store()
         old = GenerativeUISession(learned)

@@ -73,3 +73,19 @@ def delivery_context(session, action_event_id):
         notices = _observations(store, current)
         context = session.model_context()
     return dict(context, accepted_seen='accepted' in notices, timeout_seen='timeout' in notices)
+
+
+def reconcile_delivery(session, lookup):
+    """Query a read-only source for (action, terminal status, state) or None. Never resend."""
+    action = session.current.pending_action_event_id if session.current else None
+    context = delivery_context(session, action)
+    if context['outcome'] is not None:
+        return context
+    # Do not hold the ledger lock while waiting for the target.
+    result = lookup(action)
+    if result is not None:
+        bound, status, state = result
+        if bound != action or status not in ('applied', 'rejected'):
+            raise GenerativeUISessionError('Expected a terminal receipt for the current action')
+        observe(session, action, status, state_code=state)
+    return delivery_context(session, action)
