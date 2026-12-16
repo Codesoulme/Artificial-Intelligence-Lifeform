@@ -1,0 +1,7 @@
+{
+  "status": "stopped_cuda_oom_before_batch_b_saved",
+  "plan": "de456008503f2a6595512418775de9bbe8a79ea2c58cadc3243bf16b4ed34146",
+  "reference": "b0b5f38925342e2728adfec8c7014ecb97bf0cbb6762da0f35bb3c5b6460d4d0",
+  "a": "02215a9fabe9e44393f8cf281277473faee05003101c93aab2251d69b878d734",
+  "labels": ["---", "N00", "N01", "N00", "N00", "---", "---", "N00"]
+}
