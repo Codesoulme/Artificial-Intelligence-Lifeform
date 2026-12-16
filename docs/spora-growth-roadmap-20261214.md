@@ -28,7 +28,7 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-**当前接续点（2026-12-17）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 4 项[延迟使用](../reports/spora-delayed-use-20261217.md)模拟完成。下一轮先复查第 2 项，再进入第 5 项，检查同账本另一会话的迟到回执对当前界面修订及重试的影响。正式经历来源和学习许可仍未满足，不调提示、不训练。
+**当前接续点（2026-12-17）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 4 项[延迟使用](../reports/spora-delayed-use-20261217.md)和第 5 项[跨会话草稿复核](../reports/spora-ui-projection-retry-20261217.md)已完成模拟。两组均未重发，未测模型生成。下轮先核对第 2 项，再按第 3 项检查冻结骨干的回答是否随历史记忆证据变化。正式来源与学习许可仍缺，不调提示、不训练。
 
 第 3 项[事件时间线对照](../reports/spora-temporal-labels-20261217.md)中当前投影 8/16，事件顺序 11/16，等长标签无净收益。[按实体选取版本](../reports/spora-effective-time-routing-20261217.md)和[同时间来源并列](../reports/spora-source-ties-20261217.md)已完成有限记忆验证。[历史地址覆盖](../reports/spora-history-layer-address-20261217.md)已修复并核对两个读取点。[共享来源修订](../reports/spora-shared-source-revision-20261217.md)验证了显式依赖传播。
 

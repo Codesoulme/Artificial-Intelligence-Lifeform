@@ -1,9 +1,10 @@
 """Synthetic UI delivery experiment. Observations never dispatch an action."""
 from copy import deepcopy
 
+from .event_ledger import canonical
 from .generative_ui_protocol import find_declared_action
 from .generative_ui_session import GenerativeUISessionError
-from .research_learned_revision_state import _ui_spec_sha256
+from .research_learned_revision_state import _runtime_id, _ui_spec_sha256
 from .research_ui_intent import intent_chain, intent_key
 
 
@@ -99,8 +100,8 @@ def record_intent(session, action_event_id, node_id, action_id, *, request_id, p
         return event
 
 
-def delivery_context(session, action_event_id):
-    """Expose seen notices, not a guessed result or a retry instruction."""
+def delivery_context(session, action_event_id, *, retry_from=None):
+    """Read observations; retry_from is only for a delivery-local UI projection."""
     current = _check_action(session, action_event_id)
     store = session.revision_state
     with store._write_lock():
@@ -113,7 +114,64 @@ def delivery_context(session, action_event_id):
             declared = find_declared_action(current.spec, body['node_id'], body['action_id'])
             context.update(intent_event_id=latest, ledger_head=store.state.ledger_head_hash,
                            desired=dict(node_id=body['node_id'], action=declared.as_dict()))
-    return dict(context, accepted_seen='accepted' in notices, timeout_seen='timeout' in notices)
+        context.update(accepted_seen='accepted' in notices, timeout_seen='timeout' in notices)
+        if retry_from is not None:
+            if store.state_path is not None and not store.state_path.is_file():
+                raise GenerativeUISessionError('Missing UI delivery ledger')
+            _check_projection_retry(retry_from, context, events)
+        return context
+
+
+def _check_projection_retry(previous, current, events):
+    # A fresh head is usable only for this view, never for signed or external evidence.
+    head = previous.get('ledger_head') if isinstance(previous, dict) else None
+    # Plain dict equality treats booleans and integers as interchangeable.
+    if (not isinstance(head, str) or not head or not current.get('intent_event_id')
+            or not current['outcome_event_id']
+            or canonical(previous) != canonical(dict(current, ledger_head=head))):
+        raise GenerativeUISessionError('Stale UI projection')
+    receipts = {}
+    for event in reversed(events):
+        if event['event_hash'] == head:
+            break
+        body = event['payload']
+        action = body.get('action_event_id')
+        if (event['kind'] != 'ui.outcome' or event['source'] != 'system'
+                or set(body) != {'action_event_id', 'ui_instance_id', 'generated_event_id',
+                                 'applied', 'state_code'}
+                or not isinstance(action, str) or not action or action in receipts
+                or action == current['pending_action_event_id']
+                or body.get('ui_instance_id') == current['ui_instance_id']
+                or type(body.get('applied')) is not bool
+                or event['idempotency_key'] != f'ui-outcome:{action}'):
+            raise GenerativeUISessionError('Unverified UI ledger change')
+        _runtime_id(body.get('state_code'), 'UI state code')
+        receipts[action] = body
+    else:
+        raise GenerativeUISessionError('Unknown UI projection head')
+
+    # Only actions still open at the old head can receive an independent result.
+    if not receipts:
+        return
+    matched = set()
+    for event in events:
+        kind, body = event['kind'], event['payload']
+        action = event['event_id']
+        if kind == 'ui.action' and action in receipts:
+            receipt = receipts[action]
+            if (action in matched or event['source'] != 'user_statement'
+                    or body.get('requires_outcome') is not True
+                    or any(not body.get(key) or body[key] != receipt.get(key)
+                           for key in ('generated_event_id', 'ui_instance_id'))):
+                raise GenerativeUISessionError('Invalid peer UI action')
+            matched.add(action)
+        if ((kind == 'ui.outcome' and body.get('action_event_id') in receipts)
+                or (kind == 'ui.generated' and body.get('parent_action_event_id') in receipts)):
+            raise GenerativeUISessionError('Peer UI action already closed')
+        if event['event_hash'] == head:
+            break
+    if matched != receipts.keys():
+        raise GenerativeUISessionError('Missing peer UI action')
 
 
 def reconcile_delivery(session, lookup):

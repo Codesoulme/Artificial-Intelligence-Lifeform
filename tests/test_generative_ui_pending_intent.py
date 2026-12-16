@@ -1,10 +1,12 @@
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing
+from copy import deepcopy
 from multiprocessing import get_context
 from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from scripts.train_spora_ui_mode_adapter import ui_spec
 from spora.generative_ui_protocol import parse_generative_ui
@@ -18,8 +20,8 @@ from tests.test_generative_ui_recovery import store
 OPTIONS = ('09:00', '11:00', '14:00', 'Details')
 
 
-def start(path=None, root='first'):
-    ui = GenerativeUISession(store(path))
+def start(path=None, root='first', *, shared=None):
+    ui = GenerativeUISession(shared if shared is not None else store(path))
     ui.begin('Select a time', ui_spec(OPTIONS), ui_instance_id=root)
     ui.render('terminal')
     click = ui.apply_action('choice-0', 'select-0', ui_instance_id=root,
@@ -35,6 +37,161 @@ def choose(ui, action, index, request, previous=None):
 
 def restore(path):
     return GenerativeUISession.restore(store(path), 'first').model_context()
+
+
+class ProjectionRetryTests(unittest.TestCase):
+    def test_peer_receipt_allows_one_local_revision_without_dispatch(self):
+        with ProcessPoolExecutor(max_workers=1, mp_context=get_context('spawn')) as pool:
+            for mine, peer in [('applied', 'rejected'), ('rejected', 'applied')]:
+                with self.subTest(mine=mine), TemporaryDirectory() as folder:
+                    path, target = Path(folder)/'state.json', Path(folder)/'target.sqlite3'
+                    ui, click = start(path)
+                    _, second = start(path, 'second')
+                    action, remote = click['event_id'], second['event_id']
+                    with closing(sqlite3.connect(target)) as db:
+                        create_tables(db)
+                        submit(db, click, mine)
+                        submit(db, second, peer)
+                        with db:
+                            db.execute('INSERT INTO results VALUES (?, ?, ?)', (remote, peer, 'other'))
+                    first = choose(ui, action, 1, 'one')
+                    last = choose(ui, action, 2, 'two', first['event_id'])
+                    receipt = observe(ui, action, mine, state_code='original')
+                    old = delivery_context(ui, action)
+                    proposal = ui.current.spec.as_dict()
+                    nodes = old['spec']['root']['children']
+                    proposal['root']['children'] = [nodes[2], nodes[-1]]
+                    spec = parse_generative_ui(proposal)
+                    before, after = pool.submit(recover, path, target, remote, 'second').result(timeout=90)
+                    self.assertIsNone(before['outcome'])
+                    self.assertIs(after['outcome']['applied'], peer == 'applied')
+                    original = path.read_bytes()
+                    with self.assertRaisesRegex(ValueError, 'Stale UI evidence'):
+                        ui.revise('Selection', spec, ui_instance_id='next',
+                                  intent_event_id=last['event_id'], expected_ledger_head=old['ledger_head'])
+                    self.assertEqual(path.read_bytes(), original)
+                    fresh = GenerativeUISession.restore(store(path), 'first')
+                    new = delivery_context(fresh, action, retry_from=old)
+                    self.assertNotEqual(old['ledger_head'], new['ledger_head'])
+                    self.assertEqual(old, dict(new, ledger_head=old['ledger_head']))
+                    event = fresh.revise('Selection', spec, ui_instance_id='next',
+                                         intent_event_id=new['intent_event_id'], expected_ledger_head=new['ledger_head'])
+                    self.assertEqual(event['payload']['outcome_event_id'], receipt['event_id'])
+                    self.assertEqual(event['payload']['intent_event_id'], last['event_id'])
+                    with self.assertRaisesRegex(ValueError, 'already revised'):
+                        delivery_context(ui, action, retry_from=old)
+                    cold = pool.submit(restore, path).result(timeout=90)
+                    self.assertEqual(cold['spec']['root']['children'], [nodes[2], nodes[-1]])
+                    self.assertEqual(cold['parent_intent_event_id'], last['event_id'])
+                    self.assertIsNone(cold['pending_action'])
+                    self.assertEqual(pool.submit(recover, path, target, remote, 'second').result(timeout=90),
+                                     (after, after))
+                    events = store(path).state.all_ledger_events()
+                    self.assertEqual(sum(e['kind'] == 'ui.action' for e in events), 2)
+                    self.assertEqual(sum(e['kind'] == 'ui.generated' for e in events), 3)
+                    with closing(sqlite3.connect(target)) as db:
+                        self.assertCountEqual(db.execute('SELECT action FROM submissions'), [(action,), (remote,)])
+                        self.assertEqual(db.execute('SELECT action FROM effects').fetchall(),
+                                         [(action if mine == 'applied' else remote,)])
+
+    def test_unbound_or_invalid_peer_receipt_does_not_refresh(self):
+        ui, click = start()
+        shared = ui.revision_state
+        _, second = start(root='second', shared=shared)
+        action, remote = click['event_id'], second['event_id']
+        choose(ui, action, 1, 'one')
+        observe(ui, action, 'applied', state_code='done')
+        old = delivery_context(ui, action)
+        receipt = dict(action_event_id=remote, ui_instance_id='second', applied=False,
+                       generated_event_id=second['payload']['generated_event_id'], state_code='no')
+        for change in (dict(action_event_id='missing'), dict(ui_instance_id='third'),
+                       dict(generated_event_id=click['payload']['generated_event_id']),
+                       dict(applied=0), dict(state_code=''), dict(extra=True),
+                       dict(source='model_inference'), dict(key='wrong')):
+            with self.subTest(change=change):
+                body = dict(receipt, **change)
+                source = body.pop('source', 'system')
+                key = body.pop('key', 'ui-outcome:' + body['action_event_id'])
+                state = deepcopy(shared.state)
+                state.append_ledger_event('ui.outcome', body, source=source, idempotency_key=key)
+                with patch.object(shared, 'state', state), self.assertRaises(ValueError):
+                    delivery_context(ui, action, retry_from=old)
+
+    def test_multiple_peer_receipts_across_archive_and_duplicate(self):
+        ui, click = start()
+        shared = ui.revision_state
+        other, second = start(root='second', shared=shared)
+        third, last = start(root='third', shared=shared)
+        action = click['event_id']
+        choose(ui, action, 1, 'one')
+        observe(ui, action, 'applied', state_code='done')
+        old = delivery_context(ui, action)
+        receipt = observe(other, second['event_id'], 'rejected', state_code='no')
+        observe(third, last['event_id'], 'applied', state_code='yes')
+        with TemporaryDirectory() as folder:
+            state = shared.state
+            state.compact_ledger(Path(folder), max_active_events=4, keep_events=1)
+            fresh = GenerativeUISession.restore(shared, 'first')
+            new = delivery_context(fresh, action, retry_from=old)
+            self.assertEqual(new, dict(old, ledger_head=state.ledger_head_hash))
+            altered = dict(old, outcome=dict(old['outcome'], applied=1))
+            with self.assertRaisesRegex(ValueError, 'Stale UI projection'):
+                delivery_context(fresh, action, retry_from=altered)
+            # The low-level append only checks duplicate keys in the active tail.
+            state.append_ledger_event('ui.outcome', receipt['payload'], source='system',
+                                      idempotency_key=receipt['idempotency_key'])
+            for snapshot in (old, new):
+                with self.assertRaises(ValueError):
+                    delivery_context(fresh, action, retry_from=snapshot)
+
+    def test_own_receipt_and_intent_change_require_new_projection(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder)/'state.json'
+            ui, click = start(path)
+            action = click['event_id']
+            first = choose(ui, action, 1, 'one')
+            pending = delivery_context(ui, action)
+            with self.assertRaisesRegex(ValueError, 'Stale UI projection'):
+                delivery_context(ui, action, retry_from=pending)
+            observe(ui, action, 'applied', state_code='done')
+            with self.assertRaisesRegex(ValueError, 'Stale UI projection'):
+                delivery_context(ui, action, retry_from=pending)
+            old = delivery_context(ui, action)
+            other = GenerativeUISession.restore(store(path), 'first')
+            middle = choose(other, action, 2, 'two', first['event_id'])
+            choose(other, action, 1, 'three', middle['event_id'])
+            self.assertEqual(delivery_context(ui, action)['desired'], old['desired'])
+            with self.assertRaisesRegex(ValueError, 'Stale UI projection'):
+                delivery_context(ui, action, retry_from=old)
+
+    def test_mixed_tail_missing_file_and_write_after_refresh(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder)/'state.json'
+            ui, click = start(path)
+            other, second = start(path, 'second')
+            action, remote = click['event_id'], second['event_id']
+            first = choose(ui, action, 1, 'one')
+            observe(ui, action, 'applied', state_code='done')
+            old = delivery_context(ui, action)
+            observe(other, remote, 'timeout')
+            snapshot = delivery_context(ui, action)
+            observe(other, remote, 'rejected', state_code='no')
+            with self.assertRaisesRegex(ValueError, 'Unverified UI ledger change'):
+                delivery_context(ui, action, retry_from=old)
+            with self.assertRaisesRegex(ValueError, 'Unverified UI ledger change'):
+                delivery_context(ui, action, retry_from=dict(snapshot, ledger_head='absent'))
+            latest = delivery_context(ui, action, retry_from=snapshot)
+            writer = GenerativeUISession.restore(store(path), 'first')
+            choose(writer, action, 2, 'two', first['event_id'])
+            saved = path.read_bytes()
+            with self.assertRaisesRegex(ValueError, 'Stale UI evidence'):
+                ui.revise('Selection', ui_spec(OPTIONS), intent_event_id=latest['intent_event_id'],
+                          expected_ledger_head=latest['ledger_head'])
+            self.assertEqual(path.read_bytes(), saved)
+            path.unlink()
+            with self.assertRaisesRegex(ValueError, 'Missing UI delivery ledger'):
+                delivery_context(ui, action, retry_from=latest)
+            self.assertFalse(path.exists())
 
 
 class PendingIntentTests(unittest.TestCase):
