@@ -28,7 +28,7 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-**当前接续点（2026-12-16）：** [回执梯度复核](../reports/spora-receipt-gradients-20261216.md)发现本课成功前后的梯度大量抵消，原始秩 4 方向只覆盖约 0.3% 的合计能量。[局部候选](../reports/spora-receipt-pairs-20261216.md)继续隔离。按[队列](spora-savm-review-and-training-queue-20261215.md)仅用已封存的训练因子做一次跨组方向对照，不重测留出或追加训练。以下为阶段记录。
+**当前接续点（2026-12-16）：** [跨组方向对照](../reports/spora-receipt-transfer-20261216.md)未通过。覆盖提高，但两处投影各有两折方向不利。停止该初始化方案，[局部候选](../reports/spora-receipt-pairs-20261216.md)继续隔离。按[队列](spora-savm-review-and-training-queue-20261215.md)回查第 2 项后，先验证同一会话内成功回执与申请的绑定，区分认错对象和取错时刻。不重试旧训练，不扩容。以下为阶段记录。
 
 2026-12-16。[封存答案复核](../reports/spora-date-answer-audit-20261216.md)已修正，64 条重算一致。[新情境对照](../reports/spora-revision-views-20261216.md)与[同值结果的来源更新](../reports/spora-reviewed-reminders-20261216.md#结果相同但依据过期)已归档。第 2 项[同机保管模拟](../reports/spora-anchor-custody-20261216.md)通过竞争和重试检查。缺独立权限域，整体回退仍无法发现。继续第 3 项合成证据选择，分开测量依据、时间与运算。
 
