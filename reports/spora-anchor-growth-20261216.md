@@ -35,3 +35,16 @@
 ## 证据边界
 
 两进程共享本机权限。保管库和最新回执同时回退仍可能通过。检查点只绑定生成账本、见证链与见证公钥，经历文件的字节连续性需另按[原有前缀工具](../scripts/checkpoint_spora_trace.py)检查。全量检查成本随历史增长。未测试断电、独立账户或外部设备，未接入默认入口，未产生学习许可。记录完整性不能证明公开理由忠实反映内部因果过程。
+
+## 公开理由忠实度的相邻证据
+
+按原定队列接续，不训练，也不以旧答卷改配置。[Turbulence in Reasoning](https://arxiv.org/abs/2305.04388)、[Faithfulness of Chain-of-Thought Reasoning](https://arxiv.org/abs/2307.13702)和[Commit Then Explore](https://arxiv.org/abs/2612.09047)各自研究了理由可能漏报偏置、与答案不忠实以及思考早段影响较大的情形。它们只支持把理由忠实度独立于答案及账本完整性评估；模型、任务和干预均不同。
+
+[新增复计器](../scripts/score_spora_receipt_response.py)对两组已经封存的逐词元输出分离思考段、答案正文与最终评码。它不生成数据，也不改历史标签。第一组 16 个“仅改变哪一申请收到成功回执”的配对中，16/16 可见思考和正文均变化；状态与时刻的值只分别变化 3/8。状态评码变化 8/8，时间评码变化 6/8；各组只有 1/8 两侧结论值都正确，严格双侧均为 0。第二组按本课成功与无关课程成功分别比较，各 16 对。相关组 9/16 最终值变化，无关组 7/16；两类的公开思考文字都是 16/16 变化。两侧均正确各只有 1/16 与 3/16。每份答案变化本身不能说明模型是否使用了证据；现有情境中有 7 个相关、9 个无关配对的答案值未变。短文本相同也不能证明内部状态未变。
+
+这两份旧试验不是“有无理由”的反事实干预，不能证明思考文字导致了正文答案。第二组活动只两门，公开理由关键词的测量会依赖语言和任务。后续若开展鉴别实验，须预先锁定新情境、遮蔽评阅、分别干预相关事实和无关表述，并记录理由变化是否预测答案变化；不能将可见文字视为内部因果轨迹或防篡改证明。相应配对审计共 4 项通过。
+
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 -m scripts.score_spora_receipt_response runs/research/spora-receipt-binding-v1-20261216 --reschedule-review reports/spora-reschedule-cross-review-20261216.json
+.\.venv\Scripts\python.exe -B -X utf8 -m unittest tests.test_spora_receipt_response
+```
