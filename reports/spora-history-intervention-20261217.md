@@ -1,6 +1,6 @@
 # 旧记录对当前读出的影响
 
-2026-12-17，队列第 3 项。**真实 SPORA 读者的 CPU 对照完成，冻结语言骨干的自由生成尚未完成。** 未训练、未改默认聊天、没有向模型写入正式经历。
+2026-12-17，队列第 3 项。**固定输入和冻结 DeepSeek 正序生成已完成，倒序未完成。** 内部读入影响了生成，但尚未证明能按时间稳定回答。未训练、未改默认聊天、没有向模型写入正式经历。
 
 ## 问题与对照
 
@@ -29,19 +29,58 @@
 
 这说明即使没有地址选择误差，当前矩阵仍会保留旧值的部分影响。尚不知道这是否损害回答，不据此更改写入率。无关替换在历史读出也产生小幅变化，不能宣称数值完全隔离。
 
+## 低内存整模验证
+
+参考[分层调度](https://arxiv.org/abs/2611.01393)并复盘[回执实验](spora-receipt-streamed-20261214.md)。本次是专用的同步读取方案，不是论文调度器的复现。既有共享加载器及默认聊天不变。
+
+- 只把输入词表改为按行读取，少常驻 445 MiB；两次启动时主机提交余量分别为 3882、3885 MiB，仍未达到该版 4139 MiB 的要求。
+- 又将末 8 层的 24 个前馈投影按需传输。首次前向申请 28 MiB 失败，当时分配器预留未分配约 160 MiB，不能确定全由碎片引起。将常驻块合并为连续存储，输出矩阵单独保留。一次退出无堆栈，原因不明。加诊断后另一次进入生成，但主机余量降到 1 GiB 以下，手动停止本次探针；这两次均不计入结果。
+- [最终加载器](../scripts/history_row_loader.py)在核验完整文件后，按实际词元读取输入行。第 9 到 27 层中除第 17 层外，18 层的 54 个前馈投影（1417.5 MiB）共享一个 26.25 MiB 主机缓冲区，同步搬运并在 CUDA 上转换为 FP16。每次前向都需要再次传输，不能据此推断物理磁盘读取量。仅供单流冻结推理，模块参数表不含这些按需权重，不能作为独立模型另存。
+- 28 层均参与计算，保留完整输出投影。分配器上限 1794 MiB；首轮实测准备时主机提交余量减少 581 MiB，启动另留 640 MiB，合计要求 3458 MiB（含 1024 MiB 系统余量）。显存启动要求 2050 MiB。每次骨干前向前再检查可用提交额度至少 1024 MiB、物理内存与系统盘各至少 2 GiB；非连续监控。
+- [对照测试](../tests/test_history_row_loader.py)抽查词表开头、中间、末尾，逐个核实全部 54 个投影和长度 1、12 的测试输入输出，另以第 0 层核对合并后的权重。局部数值相等不证明与全常驻方案的任意生成等价。
+
+## 正序观察，未通过双向复验
+
+本地文件 `history-intervention-20261217-a.json`，SHA-256 为 `040ca79aa260d8aca11edc8d014b1fccbdfd40325bee76c959c01c476854378d`。分配器已用峰值 1717982720 字节，预留峰值 1742733312 字节。仅在本地保存生成序列。
+
+| 问题 | 基准 | 只换本人旧值 | 只换他人值 | 关闭记忆 |
+|---|---|---|---|---|
+| 小雨过去 | 截断 | 酸奶，正确 | 截断 | 截断 |
+| 小雨现在 | 截断 | 截断 | 截断 | 截断 |
+| 阿远过去 | 酸奶，正确 | 未决 | 酸奶，正确 | 截断 |
+| 阿远现在 | 截断 | 截断 | 截断 | 未决 |
+
+[单次边界检查](../scripts/history_boundary_audit.py)核验分词器文件、停止位置，重新解码并校验标签。它不加载模型，不验证实际权重或完整实验协议，不替代双向评分。
+
+- 11/16 到达 96 词元时仍未生成思考结束标记，均未进入回答段。另有 2 项正常结束但不能按原规则判分。不能把截断当成说错事实，也不能将其从配对分母移除。
+- 3 项正确都在第一个词元结束思考，含 EOS 的 4 词元序列完全相同。开启记忆且目标为酸奶时 3/3 如此，另 9 项均未首步结束思考。4 个目标词单独编码均为 1 词元。阿远基准和无关替换不是两道独立题；也没有把酸奶用作当前值，不能区分词偏好、时间角色和读入效果。
+- 更换本人旧值后，两道过去问首步全词表总变差距离依次为 0.8286、0.8815，均在第 1 步分叉；现在问为 0.0771、0.0433，分别在第 33、51 步分叉。只改他人时，过去问为 0.0033、0.0040，完整观测序列分别与基准相同；现在问为 0.0190、0.0326，分别在第 66 步分叉和未分叉。首步分布改变不等于答对。
+- 本人替换后过去问双侧正确并切换 0/2，现在问双侧正确并保持 0/2；无关替换两侧正确分别为 1/2、0/2。尚无理由修改写入率。
+
 ## 验证与接续
 
-CPU 回归 29 项通过。首次整模加载在主机内存分配处失败，无生成结果。增加资源检查后，依赖加载完时可用提交额度 4340 MiB，未到 4584 MiB，提前退出；物理内存和系统盘各至少 2 GiB，显存需至少 3816 MiB，张量分配上限 3560 MiB。不要绕过检查或关闭其他程序。
+低内存版本原有回归 44 项通过。提取共用分类函数后，新增轻量测试 3 项通过，正序全部标签复核一致；尚未重跑重依赖套件。
+
+倒序 06:51 完成 2 项，第三项生成期间系统提交余量降至 896 MiB；06:58 再试，在加载权重前仅剩 635 MiB，均保护退出。两次不拼接、不计分。第二次检查在导入及 CUDA 初始化之后，没有逐阶段读数，不能归因于特定依赖或磁盘。后续轻量预检仅余 3896 MiB，未导入 PyTorch。恢复后先记录各阶段的进程私有提交量和系统余量，再决定是否启动；不降低门槛，不动其他程序。
 
 ```powershell
 $env:PYTHONPATH="$PWD/runs/open-base-deps"
 $env:TMP=$env:TEMP="$PWD/runs/research"
 $env:OMP_NUM_THREADS="2"
-.venv/Scripts/python.exe -B -X utf8 -m unittest tests.test_spora_history_intervention tests.test_runtime_memory_read_selection tests.test_integrated_open_base tests.test_deepseek_memory_page_selection
-.venv/Scripts/python.exe -B -X utf8 -m scripts.probe_spora_history_intervention runs/research/history-intervention-20261217-a.json
+.venv/Scripts/python.exe -B -X utf8 -m unittest tests.test_history_boundary_audit
+.venv/Scripts/python.exe -B -X utf8 -m scripts.history_boundary_audit runs/research/history-intervention-20261217-a.json
+# 以下三条先检查资源，串行执行。保留已有正序文件，倒序完成后才评分。
+.venv/Scripts/python.exe -B -X utf8 -m unittest tests.test_history_row_loader tests.test_score_spora_history_intervention tests.test_spora_history_intervention tests.test_runtime_memory_read_selection tests.test_integrated_open_base tests.test_deepseek_memory_page_selection tests.test_spora_receipt_streamed
 .venv/Scripts/python.exe -B -X utf8 -m scripts.probe_spora_history_intervention runs/research/history-intervention-20261217-b.json --reverse
+.venv/Scripts/python.exe -B -X utf8 -m scripts.score_spora_history_intervention runs/research/history-intervention-20261217-a.json runs/research/history-intervention-20261217-b.json
 ```
 
-最后两条仅在资源允许时串行运行。使用固定 DeepSeek-R1-Distill-Qwen-1.5B、集成 v2、选择器 v3，真实层 5、17（从零计数）。原聊天模板只有用户问题，保留开放思考起始标记，不传证据文本、答案词、输出适配分数或额外生成处理器。每次贪心最多 96 词元。仅在本地保存原始序列。
+正序复现使用同一探针，去掉 `--reverse` 并指定新路径。使用固定 DeepSeek-R1-Distill-Qwen-1.5B、集成 v2、选择器 v3，真实层 5、17（从零计数）。原聊天模板只有用户问题，保留开放思考起始标记，不传证据文本、答案词、输出适配分数或额外生成处理器。每次贪心最多 96 词元。
 
 对齐两次的权重摘要、层、预算及全部规范顺序的 rows，分别核对峰值。比较首步全词表总变差距离、完整序列是否相同和最终答案类别；思考段不计分，未结束单列截断，多义或未匹配的自由措辞单列未决。过去问要求基准和相关替换两侧均正确且答案切换；当前问两侧均须答对相同的新值。无关改动也须双侧正确，不能将两次相同错误记为通过。无记忆分支单列。若无法验证生成，保留断点，不改题、不调提示、不启动新训练。
+
+## 下一假设，待本对照归档后验证
+
+参考 [Legible Failures](https://arxiv.org/abs/2609.11216) 区分可读出与实际使用，参考 [Kerf](https://arxiv.org/abs/2612.19764) 的同题配对比较。前者研究上下文绑定，后者研究提前停止，都不能直接证明本模型的失败原因。保留自然结束，不插入停止符。
+
+先用新合成情境将两个等长目标词分别放入过去、现在：每个人固定第三个干扰值，分别只换旧值或只换新值，同题检查正确切换和无关时间保持。两个人交叉轮换，分别报告首步边界、预算内进入回答、正常结束和双侧答对。若效应只随某个词而变，不算时间能力。新人物组合留作一次独立复核。预算效应另设配对，必须核对原预算内前缀一致，不回填本轮分数。不再用强制前缀的[候选概率](spora-hybrid-revision-likelihood-20261127.md)代替自然回答。

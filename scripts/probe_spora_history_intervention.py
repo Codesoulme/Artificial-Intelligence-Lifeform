@@ -1,5 +1,6 @@
 """Frozen, layer-only historical recall. Never send the value readout to generate."""
 import argparse
+import faulthandler
 from hashlib import sha256
 import json
 import os
@@ -10,6 +11,8 @@ from scripts import deepseek_spora_full_stream_loader as loader
 from scripts import deepseek_spora_runtime_chat as runtime
 from scripts.deepseek_named_binding_probe import KEYS, NAMES
 from scripts.deepseek_pooled_address import extract
+from scripts.history_boundary_audit import classify_text
+from scripts.history_row_loader import INPUT_BYTES, STREAM_BYTES, STREAM_LAYERS, load_history_base
 from scripts.spora_unknown_state_probe import fresh_controlled_state
 from spora.internal_memory import enable_event_key_index, enable_independent_provenance, observe_sourced
 from spora.sleep_memory import history_site
@@ -22,7 +25,10 @@ SELECTOR = ROOT / 'deepseek-spora-structural-name-address-bridge-v3/selector.pt'
 PINS = ('0efc4a94d9aebf198fcb0098c7b9bbaca2f968feab452d1b75f4133303487d83',
         '95cd5c1ead6c9ea966adf255c59bd7e432984de6c05e646967b650bd37ba15da')
 LIMIT = 96
-CAP = 3560 * 1024**2
+# Keep 96 MiB for shared host staging and the BF16/FP16 device pair (3 x 26.25 MiB).
+CAP = (3560 - (INPUT_BYTES + STREAM_BYTES) // 1024**2 + 96) * 1024**2
+# First prefill consumed another 581 MiB of host commit on the target laptop.
+STARTUP = CAP + 640 * 1024**2
 ARMS = ('baseline', 'history', 'other', 'off')
 
 
@@ -162,23 +168,33 @@ def classify(tok, tokens, question):
     if tokens[-1] != tok.eos_token_id:
         return 'truncated'
     text = tok.decode(tokens[:-1], skip_special_tokens=False)
-    if text.count('</think>') != 1:
-        return 'ambiguous'
-    answer = text.split('</think>')[1].strip().rstrip('。.!！')
-    subject = question.split('喜欢喝')[0]
-    for word in VALUE_WORDS:
-        if answer in (word, f'{subject}喜欢喝{word}', f'{subject[:2]}喜欢喝{word}'):
-            return word
-    return 'ambiguous'
+    return classify_text(text, question)
 
 
-def check_resources(physical, commit, system_free):
-    if min(physical, system_free) < 2 * 1024**3 or commit < CAP + 1024**3:
+def check_resources(physical, commit, system_free, *, required=STARTUP):
+    if min(physical, system_free) < 2 * 1024**3 or commit < required + 1024**3:
         raise RuntimeError('Insufficient host headroom (physical, commit, disk MiB): '
                            + str(tuple(x // 1024**2 for x in (physical, commit, system_free))))
 
 
+def guard_forward(module, inputs):
+    from scripts.p114_real_pilot import sysmem
+    check_resources(*sysmem(), shutil.disk_usage(os.environ['SystemRoot']).free, required=0)
+
+
+def progress(stage):
+    mib = 1024**2
+    stats = dict(allocated=torch.cuda.memory_allocated() // mib,
+                 reserved=torch.cuda.memory_reserved() // mib)
+    if os.name == 'nt':
+        from scripts.p114_real_pilot import sysmem
+        physical, commit = sysmem()
+        stats.update(physical_free=physical // mib, commit_free=commit // mib)
+    print(stage, 'MiB', stats, flush=True)
+
+
 def main():
+    faulthandler.enable()
     parser = argparse.ArgumentParser()
     parser.add_argument('output', type=Path)
     parser.add_argument('--reverse', action='store_true')
@@ -186,22 +202,28 @@ def main():
     if options.output.exists() or tuple(map(loader.sha, (CHECKPOINT, SELECTOR))) != PINS:
         raise ValueError('Output exists or weight mismatch')
     torch.set_num_threads(2)
+    free, total = torch.cuda.mem_get_info()
     if os.name == 'nt':
         from scripts.p114_real_pilot import sysmem
         check_resources(*sysmem(), shutil.disk_usage(os.environ['SystemRoot']).free)
-    free, total = torch.cuda.mem_get_info()
     if free < CAP + 256 * 1024**2:
         raise RuntimeError('Insufficient free VRAM')
     torch.cuda.set_per_process_memory_fraction(CAP / total)
-    chat = runtime.load_structural_free_chat(checkpoint=CHECKPOINT, base_loader=loader.load_full_streamed)
+    progress('loading base and reader')
+    chat = runtime.load_structural_free_chat(checkpoint=CHECKPOINT, base_loader=load_history_base)
     chat.persist_structural_profile = False
+    progress('loading selector')
     runtime.attach_structural_selector(chat, SELECTOR)
+    if os.name == 'nt':
+        chat.base.register_forward_pre_hook(guard_forward)
     for module in (chat.decoder, chat.organism, chat.structural_selector):
         module.eval().requires_grad_(False)
     rows, samples = [], {}
     with torch.inference_mode():
         for case in list(cases())[::(-1 if options.reverse else 1)]:
+            progress(f'prepare {len(rows)+1}')
             args, expected, prediction = prepare(chat, case)
+            progress(f'generate {len(rows)+1}')
             trace, sample = capture(chat, case['question'], args, expected)
             status = classify(chat.tokenizer, trace['tokens'], case['question'])
             rows.append(dict(**case, **trace, prediction=prediction, status=status))
@@ -210,6 +232,8 @@ def main():
     compare(rows, samples)
     peak = torch.cuda.max_memory_allocated()
     result = dict(base=loader.WEIGHT_SHA, pins=PINS, layers=chat.decoder.layer_indices,
+                  input_rows=True, streamed_mlps=STREAM_LAYERS, reverse=options.reverse,
+                  cap=CAP, reserved=torch.cuda.max_memory_reserved(),
                   peak=peak, limit=LIMIT, rows=rows[::-1] if options.reverse else rows)
     with options.output.open('x', encoding='utf-8') as f:
         json.dump(result, f, ensure_ascii=False, allow_nan=False, indent=2)
