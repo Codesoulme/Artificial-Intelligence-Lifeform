@@ -20,6 +20,8 @@ from .working_checkpoint_lock import lock_working_checkpoint
 PERMIT_FORMAT = 'spora-execution-bound-learning-permit-v1'
 OUTCOME_FORMAT = 'spora-learning-outcome-receipt-v1'
 USE_EVENT = 'spora.learning-permit.use.v1'
+OUTCOME_EVENT = 'spora.learning-permit.outcome.v1'
+TRIAL_PURPOSE = 'synthetic-correction-replay-v1'
 GENESIS = 'spora.learning-permit.start.v1'
 BINDING_HASHES = ('source_set_sha256', 'trace_head', 'feedback_head', 'decision_head', 'use_head',
                   'parent_checkpoint_sha256', 'candidate_config_sha256')
@@ -140,7 +142,7 @@ def verify_permit(envelope, *, public_key, binding, current_time=None):
 
 @contextmanager
 def reviewed_binding(review, pins, dependencies, *, use_head, parent_checkpoint_sha256, candidate_config_sha256,
-                     purpose, policy_version):
+                     purpose, policy_version, trial_inputs=None):
     """Keep cooperating review writers out until the caller finishes admission."""
     if review.witness_public_key is None:
         raise ValueError('signed generation witness required')
@@ -154,6 +156,8 @@ def reviewed_binding(review, pins, dependencies, *, use_head, parent_checkpoint_
                        candidate_config_sha256=candidate_config_sha256,
                        purpose=purpose, policy_version=policy_version)
         _validate_binding(binding)
+        if trial_inputs is not None:
+            trial_inputs.check_sources(state, links, binding)
         yield binding
 
 
@@ -171,12 +175,16 @@ class PermitUseLedger:
                 initial = ledger.append(GENESIS, {}, event_id=secrets.token_hex(32), source='research-gateway')
                 return initial['event_hash']
 
-    def consume(self, envelope, *, public_key, review, pins, dependencies, job, expected_head):
+    def consume(self, envelope, *, public_key, review, pins, dependencies, job, expected_head, trial_inputs=None):
         """Authorize once against a caller-held current ledger head under a writer lock."""
         _sha(expected_head, 'expected_head')
         envelope = json.loads(canonical(envelope))
-        snapshot = reviewed_binding(review, pins, dependencies, use_head=expected_head, **job)
+        snapshot = reviewed_binding(review, pins, dependencies, use_head=expected_head,
+                                    trial_inputs=trial_inputs, **job)
         with lock_working_checkpoint(self.path), snapshot as binding:
+            isolated_trial = binding['purpose'] == TRIAL_PURPOSE
+            if isolated_trial != (trial_inputs is not None):
+                raise ValueError('trial purpose requires its measured inputs')
             if not self.path.is_file():
                 raise FileNotFoundError(self.path)
             with EventLedger.open(self.path) as ledger:
@@ -186,9 +194,13 @@ class PermitUseLedger:
                 if (events[0]['kind'] != GENESIS or any(e['kind'] != USE_EVENT for e in events[1:])
                         or any(e['source'] != 'research-gateway' for e in events)):
                     raise ValueError('unexpected permit ledger history')
+                if len(events) > 1 and (isolated_trial or events[-1]['payload'].get('isolated_trial')):
+                    raise ValueError('isolated trial already registered')
                 permit = verify_permit(envelope, public_key=public_key, binding=binding)
                 nonce = envelope['body']['nonce']
                 payload = dict(permit_sha256=permit, source_set_sha256=binding['source_set_sha256'])
+                if isolated_trial:
+                    payload['isolated_trial'] = True
                 result = ledger.append(USE_EVENT, payload, event_id=nonce,
                                        source='research-gateway', idempotency_key='permit:' + nonce)
                 if result['duplicate']:
