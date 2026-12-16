@@ -57,20 +57,31 @@
 - 更换本人旧值后，两道过去问首步全词表总变差距离依次为 0.8286、0.8815，均在第 1 步分叉；现在问为 0.0771、0.0433，分别在第 33、51 步分叉。只改他人时，过去问为 0.0033、0.0040，完整观测序列分别与基准相同；现在问为 0.0190、0.0326，分别在第 66 步分叉和未分叉。首步分布改变不等于答对。
 - 本人替换后过去问双侧正确并切换 0/2，现在问双侧正确并保持 0/2；无关替换两侧正确分别为 1/2、0/2。尚无理由修改写入率。
 
+## 读者迁移与训练条件
+
+[读者核验](../scripts/history_reader_audit.py)逐份检查旧训练报告、适配器和四份集成文件的固定摘要。后四份还核对内部完整性、绑定的骨干摘要及读者配置。原生历史版、输出集成 v5、结构版 v1 和回复版 v2 的 48 个读者张量名称、类型、形状和数值一致。去除 `reader/` 前缀后连同配置计算的指纹为 `4a2e8f2bb1dbea8ab1f607b94219dc1c4a43fa1708ff0ae5551d27021ef00369`。
+
+两处读点的输出权重和门偏置与旧适配器对应值相等，输出偏置和门权重为零，符合[迁移逻辑](../spora/integrated_open_base.py)。旧查询投影不属于该复制关系。快照相等不证明中间过程未改动、输入地址相同或整模行为等价。
+
+旧训练 400 步中，饮品主目标按词表顺序各出现 37、38、38、38、37、37、37、38 次，另有 100 次数字回放。这里只统计主目标，不含配对候选。两位人物和四个目标词均在旧训练范围内。[训练循环](../scripts/deepseek_semantic_value_pilot.py)用正确基地址、只读当前矩阵，[答案批次](../scripts/deepseek_full_answer.py)默认给出[思考结束前缀](../scripts/deepseek_addressed_read.py)，前缀不计损失。这一阶段没有直接训练自主结束思考或按历史地址作答。条件差异是待测解释，不能据此认定截断原因。
+
 ## 验证与接续
 
-低内存版本原有回归 44 项通过。提取共用分类函数后，新增轻量测试 3 项通过，正序全部标签复核一致；尚未重跑重依赖套件。
+隔离 CPU 环境（torch 2.5.1+cpu）52 项回归通过。正序文件通过单份协议核验（16 行，摘要与上文一致）。核对本地骨干、分词器、集成文件和选择器摘要，检查问题模板、实验条件、停止位置、判分及记录间的一致性。不重算模型输出或分布距离，不证明生成来源，不出配对分数。
 
 倒序 06:51 完成 2 项，第三项生成期间系统提交余量降至 896 MiB；06:58 再试，在加载权重前仅剩 635 MiB，均保护退出。两次不拼接、不计分。第二次检查在导入及 CUDA 初始化之后，没有逐阶段读数，不能归因于特定依赖或磁盘。后续轻量预检仅余 3896 MiB，未导入 PyTorch。恢复后先记录各阶段的进程私有提交量和系统余量，再决定是否启动；不降低门槛，不动其他程序。
 
 ```powershell
-$env:PYTHONPATH="$PWD/runs/open-base-deps"
+$env:PYTHONPATH="$PWD/runs/research/history-cpu-deps;$PWD/runs/open-base-deps"
 $env:TMP=$env:TEMP="$PWD/runs/research"
 $env:OMP_NUM_THREADS="2"
-.venv/Scripts/python.exe -B -X utf8 -m unittest tests.test_history_boundary_audit
+.venv/Scripts/python.exe -B -X utf8 -m unittest tests.test_history_boundary_audit tests.test_history_reader_audit
+.venv/Scripts/python.exe -B -X utf8 -m scripts.history_reader_audit
+.venv/Scripts/python.exe -B -X utf8 -m scripts.score_spora_history_intervention --audit-forward runs/research/history-intervention-20261217-a.json
 .venv/Scripts/python.exe -B -X utf8 -m scripts.history_boundary_audit runs/research/history-intervention-20261217-a.json
-# 以下三条先检查资源，串行执行。保留已有正序文件，倒序完成后才评分。
+# 本地权重回归使用 CPU。下方倒序另行检查资源，恢复 CUDA 环境后才运行。
 .venv/Scripts/python.exe -B -X utf8 -m unittest tests.test_history_row_loader tests.test_score_spora_history_intervention tests.test_spora_history_intervention tests.test_runtime_memory_read_selection tests.test_integrated_open_base tests.test_deepseek_memory_page_selection tests.test_spora_receipt_streamed
+$env:PYTHONPATH="$PWD/runs/open-base-deps"
 .venv/Scripts/python.exe -B -X utf8 -m scripts.probe_spora_history_intervention runs/research/history-intervention-20261217-b.json --reverse
 .venv/Scripts/python.exe -B -X utf8 -m scripts.score_spora_history_intervention runs/research/history-intervention-20261217-a.json runs/research/history-intervention-20261217-b.json
 ```

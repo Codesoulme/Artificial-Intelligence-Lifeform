@@ -30,6 +30,17 @@ class PairTests(unittest.TestCase):
     def check(self):
         return score.verify_pair(self.run_a, dict(deepcopy(self.run_a), reverse=True, peak=2), self.tok)
 
+    def test_single_run_protocol(self):
+        self.assertEqual(len(score.verify_run(self.run_a, self.tok, reverse=False)), 16)
+        for change in (dict(reverse=0), dict(reverse=True), dict(rows=self.run_a['rows'][:-1]),
+                       dict(reserved=probe.CAP + 1), dict(layers=[17, 5])):
+            with self.subTest(fields=list(change)), self.assertRaises(ValueError):
+                score.verify_run(dict(self.run_a, **change), self.tok, reverse=False)
+
+    def test_forward_cannot_replace_reverse(self):
+        with self.assertRaisesRegex(ValueError, 'Protocol'):
+            score.verify_pair(self.run_a, self.run_a, self.tok)
+
     def test_scoring(self):
         results = score.summarize(self.check())
         self.assertEqual(results['past:history']['both_correct'], 2)
