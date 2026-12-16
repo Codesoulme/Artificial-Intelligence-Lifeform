@@ -1,0 +1,14 @@
+{
+  "plan": "623f7501f0efa6598767a04ad3c976f05d7afdb8595454152e74837968471417",
+  "result": "ccfb08c2b34ced5a2cc0b087cfde415050d5a24ba55618955a9f831ce175190d",
+  "labels": [
+    {"time": "09:35", "grounded": true},
+    {"time": "09:35", "grounded": true},
+    null,
+    {"time": "09:35", "grounded": false},
+    null,
+    {"time": "15:25", "grounded": false},
+    {"time": "15:25", "grounded": true},
+    null
+  ]
+}
