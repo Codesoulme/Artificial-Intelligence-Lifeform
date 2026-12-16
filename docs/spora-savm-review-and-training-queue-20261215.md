@@ -199,6 +199,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 [完整骨干续写](../reports/spora-role-completion-20261216.md)已复核。40 条原文常续为提问或留空，三个完整候选的总概率中位数约 1%。[新姓名复核](../reports/spora-roster-names-20261216.md)中，姓氏条件下相对候选换序双侧仅 12/48 对，续写短答正确 3/96。甲乙的反向效应没有在姓氏组稳定重现。结束顺序假设，比较新场景明确名册指称下的原表、等长遮蔽与只读选行，双向查询各项职责。真实反馈、训练和扩容均不提前。
 
+[选行与姓名校准](../reports/spora-role-views-20261216.md)已复验，按序号找人的三种视图均无四项全对。结束本组提示与分差诊断。第 3、4 项接着复盘证据归属与派生更新，查新后复用时间账本核实名单引用、迟到更正、撤回、历史回执与无关职责。外部确定性对照不算模型独立答题能力。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
