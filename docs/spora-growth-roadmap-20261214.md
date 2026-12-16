@@ -28,7 +28,7 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-**当前接续点（2026-12-16）** 按[执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)推进第 3、4 项。[确认单局部学习](../reports/spora-confirmation-training-20261216.md)改善部分缺证判断，新增 5 道误指，候选已卸载。用新材料复核名单顺序与旧记录的影响。真实学习、正式发布和扩容条件未满足。
+**当前接续点（2026-12-16）** 按[执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)推进第 3、4 项。[确认单局部学习](../reports/spora-confirmation-training-20261216.md)新增 5 道误指，[换序复核](../reports/spora-confirmation-order-20261216.md)中仅 1/8 份未确认记录在三种展示下全对。候选已卸载。回查时间账本如何区分未登记、撤回和换版失效。真实学习、正式发布和扩容条件未满足。
 
 第 3、5 项[意向历史与当前视图](../reports/spora-ui-state-views-20261216.md)已归档。两侧均无严格通过的关键变化对，26/32 条截断，没有同一分支下两侧都完成的答案，不切换默认读出。
 

@@ -213,6 +213,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 [确认单局部训练](../reports/spora-confirmation-training-20261216.md)完成跨进程复验，候选未通过。留出组缺证时只换名单顺序，12/16 对回答发生变化。第 3、4 项先用新合成材料检查调换及移除名单的影响，保留原记录和当前证据。候选冻结，仅作诊断。第 2 项仍缺独立见证，后续工作顺序不变。
 
+[名单变化复核](../reports/spora-confirmation-order-20261216.md)已收尾。未确认组仅 1/8 在三种展示下全对。停止该候选及名单排布实验。第 3、4 项回到时间账本，先复盘已封存回执、查新，检查未登记、明确撤回和名单换版的原因能否跨重启及按当时所知恢复。优先复用现有读出，不提前开始下一次训练。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
