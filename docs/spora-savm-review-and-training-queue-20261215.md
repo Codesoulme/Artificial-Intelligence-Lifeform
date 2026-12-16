@@ -217,6 +217,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 [更正原因查询](../reports/spora-correction-provenance-20261216.md)按回执与日期交叉复验通过。下一轮先核对第 2 项外部依赖，再复盘时间归属与证据充分性研究。用新合成材料对照只展示当前结果和附加来源状态，分别考查冻结骨干的原因判断、有效姓名保持和缺证误指。继续使用原队列，暂不追加训练。
 
+[附状态生成](../reports/spora-correction-provenance-answers-20261216.md)跨进程复验完成。缺证组 20 条完成回答均报出人名，另 4 条截断。结束本组。核对第 2 项后，在第 3、4 项用新的双职责记录比较有效确认判断与当前人选，交叉改变问题和证据归属；保留自由回答和截断检查。暂不训练或调整默认入口。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
