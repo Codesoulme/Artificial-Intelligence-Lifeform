@@ -36,8 +36,9 @@ def _events(path):
 
 
 class _Projection:
-    def __init__(self, journal, tok, pins, public):
-        trace, self.book, self.records = load(journal, tok, trace_head=pins.trace, feedback_head=pins.feedback)
+    def __init__(self, journal, tok, pins, public, witness_public_key=None):
+        trace, self.book, self.records = load(journal, tok, trace_head=pins.trace, feedback_head=pins.feedback,
+                                              witness_public_key=witness_public_key)
         if not trace or not self.book.head or trace != pins.trace or self.book.head != pins.feedback:
             raise ValueError('Missing source pins')
         events = _events(journal.with_suffix('.generation.sqlite3'))
@@ -113,12 +114,13 @@ class _Projection:
 class Review:
     """Require caller-held heads for every read. Rebuild from the sources on every operation."""
 
-    def __init__(self, journal, tok, public):
+    def __init__(self, journal, tok, public, *, witness_public_key=None):
         self.journal, self.tok, self.public = journal, tok, public
+        self.witness_public_key = witness_public_key
         self.path = journal.with_suffix('.review.sqlite3')
 
     def _read(self, pins, retry=None):
-        state = _Projection(self.journal, self.tok, pins, self.public)
+        state = _Projection(self.journal, self.tok, pins, self.public, self.witness_public_key)
         events = _events(self.path) if self.path.exists() else []
         for i, event in enumerate(events, 1):
             parent = state.head
@@ -186,11 +188,13 @@ def main():
     parser.add_argument('--feedback-head', required=True)
     parser.add_argument('--decision-head', required=True, help='Independently retained head, or new for no history')
     parser.add_argument('--public-key', required=True, help='Independent Ed25519 verification key, hex')
+    parser.add_argument('--witness-public-key', type=Path, help='Trusted generation witness public record')
     args = parser.parse_args()
     pins = Heads(args.trace_head, args.feedback_head, '' if args.decision_head == 'new' else args.decision_head)
     try:
         public = audit.Ed25519PublicKey.from_public_bytes(bytes.fromhex(args.public_key))
-        card = Review(args.journal, audit.tokenizer(), public).prepare(pins, args.ref, args.action)
+        service = Review(args.journal, audit.tokenizer(), public, witness_public_key=args.witness_public_key)
+        card = service.prepare(pins, args.ref, args.action)
     except (ValueError, OSError, sqlite3.Error) as exc:
         parser.error(str(exc))
     print(json.dumps(dict(unsigned_review=card, sha256=fingerprint(card)), ensure_ascii=False, indent=2))

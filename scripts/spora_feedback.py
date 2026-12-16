@@ -15,8 +15,9 @@ from spora.generation_trace import value_witness
 from spora.research_explicit_feedback import Feedback, Target
 
 
-def load(journal, tok, *, trace_head=None, feedback_head=None):
-    snapshot, runtime = audit.verified_index(journal, tok, expected_head=trace_head)
+def load(journal, tok, *, trace_head=None, feedback_head=None, witness_public_key=None):
+    snapshot, runtime = audit.verified_index(journal, tok, expected_head=trace_head,
+                                             witness_public_key=witness_public_key)
     data = journal.read_bytes()
     path = journal.with_suffix('.generation.sqlite3')
     with EventLedger(path, sqlite3.connect(path.resolve().as_uri()+'?mode=ro', uri=True)) as ledger:
@@ -66,7 +67,8 @@ def listing(notes, records, *, show=None):
 def run(args, tok, stdin):
     text = stdin.read().rstrip('\r\n') if args.command == 'note' else None
     trace, notes, records = load(args.journal, tok, trace_head=getattr(args, 'trace_head', None),
-                                  feedback_head=getattr(args, 'feedback_head', None))
+                                  feedback_head=getattr(args, 'feedback_head', None),
+                                  witness_public_key=getattr(args, 'witness_public_key', None))
     if args.command in ('list', 'show'):
         result = dict(turns=listing(notes, records, show=getattr(args, 'generation', None)))
     elif args.command in ('note', 'withdraw'):
@@ -90,6 +92,7 @@ def run(args, tok, stdin):
 def parser():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('journal', type=Path)
+    cli.add_argument('--witness-public-key', type=Path, help='Trusted generation witness public record')
     commands = cli.add_subparsers(dest='command', required=True)
     commands.add_parser('list', help='Only witnessed turn references, times and latest note status')
     commands.add_parser('show', help='Locally display a question, answer and latest notes').add_argument('generation')

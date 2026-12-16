@@ -36,7 +36,7 @@ def inventory(data):
                                        for r in rows))
 
 
-def verified_index(journal, tokenizer, *, expected_head=None):
+def verified_index(journal, tokenizer, *, expected_head=None, witness_public_key=None):
     trace = journal.with_suffix('.generation.sqlite3')
     # The existing verifier opens SQLite in WAL mode. Let it operate on a private copy.
     data = journal.read_bytes()
@@ -44,7 +44,8 @@ def verified_index(journal, tokenizer, *, expected_head=None):
         db, log = Path(temp)/'trace.sqlite3', Path(temp)/'journal.jsonl'
         copy_ledger(trace, db)
         log.write_bytes(data)
-        report, _ = verified_snapshot(db, tokenizer, journal=log, expected_head=expected_head)
+        report, _ = verified_snapshot(db, tokenizer, journal=log, expected_head=expected_head,
+                                      witness_public_key=witness_public_key)
         with EventLedger.open(db) as ledger:
             events = ledger.events()
     snapshot = report['snapshot']
