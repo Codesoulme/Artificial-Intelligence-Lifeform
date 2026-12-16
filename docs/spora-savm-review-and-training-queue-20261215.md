@@ -203,6 +203,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 [名单版本基准](../reports/spora-roster-projection-20261216.md)通过十个回执、两项职责的重建。接下来复查第 2 项依赖，核对已有四分类归属、短片段、同词换序实验与近期研究。仅在新合成材料上区分文字引用的类型与位置，比较现有方法和一项局部候选。单列明确、位置、无人、多人及缺证，检查旧能力和撤回。正式资料与默认入口保持独立。
 
+[文字引用](../reports/spora-roster-references-20261216.md)已完成。合成旧题改对 96，未新增旧错，开发场景仍有 12 条误指。下一步只复核一次新情境的肯定与排除换序，不再调整读出参数。保持第 2 项依赖和第 3、4 项顺序。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
