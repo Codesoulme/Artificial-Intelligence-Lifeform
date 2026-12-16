@@ -360,6 +360,25 @@ def _prepare_memory_read(organism, state, key, mode, event_time):
     return args, query(organism, state, keys, modes, times)
 
 
+def _select_effective_memory_event(organism, state, key, mode):
+    if mode not in ('current', 'past', 'later'):
+        raise ValueError('Unsupported memory mode')
+    if mode == 'current':
+        return None
+    if state.cursor < 1:
+        return {'status': 'abstain', 'reason': 'no_observed_events'}
+    from scripts.spora_event_scan_selector import select_event
+
+    order = 'effective_previous' if mode == 'past' else 'effective_latest'
+    return select_event(
+        organism,
+        state,
+        key,
+        order,
+        as_of=state.cursor - 1,
+    )
+
+
 class SporaChat:
     def __init__(self, base, tokenizer, decoder, organism, state, gates, working_sha256=None,
                  natural_write_heads=None, value_store=None,
@@ -1905,13 +1924,30 @@ class SporaChat:
         if temporal_intent == 3:
             raise ValueError('Temporal memory intent is ambiguous')
         mode = ('current', 'past', 'later')[temporal_intent]
-        event_time = (
-            None
-            if mode == 'current'
-            else 0
-            if mode == 'past'
-            else self.state.cursor - 1
+        selection = _select_effective_memory_event(
+            self.organism,
+            self.state,
+            predicted_key,
+            mode,
         )
+        if selection is not None and selection['status'] != 'experimental_candidate':
+            return {
+                'kind': 'structural_memory_answer',
+                'answer': None,
+                'predicted_key': predicted_key,
+                'memory_mode': mode,
+                'event_time': None,
+                'memory_value_index': None,
+                'memory_value': 'unknown',
+                'memory_known': False,
+                'entity_known': True,
+                'event_selection': selection,
+                'limitations': [
+                    'Temporal event selection can abstain on incomplete or uncertain history.',
+                    'Event selection is experimental and cannot certify memory completeness.',
+                ],
+            }
+        event_time = None if selection is None else selection['event_time']
         args, memory_logits = _prepare_memory_read(
             self.organism,
             self.state,
@@ -1935,6 +1971,7 @@ class SporaChat:
                 'memory_value': 'unknown',
                 'memory_known': False,
                 'entity_known': True,
+                'event_selection': selection,
                 'memory_output_gain': getattr(
                     self,
                     'structural_memory_gain',
@@ -1995,6 +2032,7 @@ class SporaChat:
             'predicted_key': predicted_key,
             'memory_mode': mode,
             'event_time': event_time,
+            'event_selection': selection,
             'memory_value_index': value_index,
             'memory_value': (
                 WORDS[value_index]
@@ -2012,6 +2050,7 @@ class SporaChat:
                 'Temporal mode uses explicit question markers.',
                 'Selector is supervised on finite numbered questions.',
                 'Open-world and renamed-entity memory are not covered.',
+                'Event selection is experimental and cannot certify memory completeness.',
             ],
         }
 
@@ -2739,10 +2778,12 @@ class SporaChat:
             result['reason'] = 'unknown_memory'
             return result
         mode = 'current' if temporal_intent == 0 else 'past' if temporal_intent == 1 else 'later'
-        selection = None if mode == 'current' else select_event(
-            organism, state,
-            key, 'effective_previous' if mode == 'past' else 'effective_latest',
-            as_of=state.cursor-1)
+        selection = _select_effective_memory_event(
+            organism,
+            state,
+            key,
+            mode,
+        )
         result['memory_event_selection'] = selection
         if selection is not None and selection['status'] != 'experimental_candidate':
             result['reason'] = 'memory_event_abstain'

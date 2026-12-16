@@ -6,6 +6,7 @@ from unittest.mock import patch
 import torch
 
 from scripts.spora_event_scan_selector import select_event
+from scripts.deepseek_spora_runtime_chat import _select_effective_memory_event
 from spora.durable import RevisionConflict, TensorStore
 from spora.growing import grow, load, new_state, save
 from spora.internal_memory import WriteControl, attach, enable_event_key_index, observe_sourced
@@ -54,6 +55,41 @@ class EventKeyIndexTests(unittest.TestCase):
         self.assertEqual(result['checked_events'], 2)
         self.assertEqual(result['history_events'], 3)
         read.assert_called_once_with(self.model, state, [(2, 0), (2, 2)], 16)
+
+    def test_structural_temporal_route_selects_events_for_the_requested_key(self):
+        state = enable_event_key_index(self.model, self.base)
+        rows = []
+        for key in (3, 2, 4, 2):
+            state, _ = observe_sourced(self.model, state, key, 1, 'direct', 1.0)
+            if key == 2:
+                rows.append({'action': 'new' if len(rows) == 0 else 'correct',
+                             'source': 'direct', 'valid_at': len(rows) * 2 + 1})
+
+        with patch('scripts.spora_event_scan_selector.read_provenance_batch',
+                   return_value=rows) as read:
+            past = _select_effective_memory_event(self.model, state, 2, 'past')
+            later = _select_effective_memory_event(self.model, state, 2, 'later')
+
+        self.assertEqual(past['event_time'], 1)
+        self.assertEqual(later['event_time'], 3)
+        self.assertEqual(read.call_count, 2)
+        self.assertEqual(read.call_args_list[0].args[2], [(2, 1), (2, 3)])
+        self.assertEqual(read.call_args_list[1].args[2], [(2, 1), (2, 3)])
+
+    def test_structural_temporal_route_abstains_without_a_history(self):
+        self.assertIsNone(
+            _select_effective_memory_event(self.model, self.base, 2, 'current')
+        )
+        selection = _select_effective_memory_event(
+            self.model,
+            self.base,
+            2,
+            'past',
+        )
+        self.assertEqual(selection, {
+            'status': 'abstain',
+            'reason': 'no_observed_events',
+        })
 
     def test_selector_handles_no_indexed_events(self):
         state, _ = self.writes()
