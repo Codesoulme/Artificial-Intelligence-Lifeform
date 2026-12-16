@@ -28,7 +28,7 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-**当前接续点（2026-12-17）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 3、4 项。[双职责对照](../reports/spora-dual-confirmation-20261216.md)和[问法复核](../reports/spora-confirmation-frames-20261217.md)暴露撤回状态混淆；[事件时间线对照](../reports/spora-temporal-labels-20261217.md)验证四种投影均来自正确回执分支。当前投影 8/16 明确正确，事件顺序 11/16；等长当前/历史标签对照无净收益。下一步检查项目现有时间记忆的读写及重启路径，不调提示、不训练。正式经历来源和学习许可仍未满足。
+**当前接续点（2026-12-17）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 3、4 项。[事件时间线对照](../reports/spora-temporal-labels-20261217.md)中当前投影 8/16，事件顺序 11/16，等长标签无净收益。[按实体选取版本](../reports/spora-effective-time-routing-20261217.md)和[同时间来源并列](../reports/spora-source-ties-20261217.md)已完成有限记忆验证。接着检查历史地址到解码层的一致性，再验证依赖修订。正式经历来源和学习许可仍未满足，不调提示、不训练。
 
 第 3、5 项[意向历史与当前视图](../reports/spora-ui-state-views-20261216.md)已归档。两侧均无严格通过的关键变化对，26/32 条截断，没有同一分支下两侧都完成的答案，不切换默认读出。
 

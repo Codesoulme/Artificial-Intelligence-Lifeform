@@ -52,6 +52,37 @@ class EventScanTests(unittest.TestCase):
             self.assertEqual(select_event(self.model, self.state, 1, 'effective_latest', as_of=5)['reason'],
                              'missing_effective_time')
 
+    def test_cross_source_tie_does_not_depend_on_order_or_predicted_values(self):
+        self.state.cursor = 2
+        for a, b in [('direct', 'report'), ('report', 'direct')]:
+            rows = [{'action': 'new', 'source': a, 'valid_at': 0},
+                    {'action': 'correct', 'source': b, 'valid_at': 0}]
+            with patch('scripts.spora_event_scan_selector.read_provenance_batch', return_value=rows), \
+                 patch('spora.growing.query', side_effect=AssertionError('not evidence')):
+                result = select_event(self.model, self.state, 1, 'effective_latest', as_of=0)
+                self.assertEqual(result, {'status': 'abstain', 'reason': 'equal_effective_time_source_tie',
+                                          'events': [0, 1], 'sources': [a, b], 'effective_time': 0})
+                previous = select_event(self.model, self.state, 1, 'effective_previous', as_of=0)
+                self.assertEqual(previous['reason'], 'insufficient_effective_candidates')
+                self.assertEqual(select_event(self.model, self.state, 1, 'latest')['event_time'], 1)
+
+    def test_only_target_version_can_tie(self):
+        rows = [{'action': 'new', 'source': 'direct', 'valid_at': 0},
+                {'action': 'correct', 'source': 'report', 'valid_at': 0},
+                {'action': 'correct', 'source': 'direct', 'valid_at': 2},
+                {'action': 'correct', 'source': 'direct', 'valid_at': 2},
+                {'action': 'correct', 'source': 'direct', 'valid_at': 4},
+                {'action': 'correct', 'source': 'report', 'valid_at': 4}]
+        with patch('scripts.spora_event_scan_selector.read_provenance_batch', return_value=rows):
+            def read(order, at=5):
+                return select_event(self.model, self.state, 1, 'effective_' + order, as_of=at)
+
+            self.assertEqual(read('first')['events'], [0, 1])
+            self.assertEqual(read('latest')['events'], [4, 5])
+            self.assertEqual(read('previous')['event_time'], 3)
+            self.assertEqual(read('latest', 2)['event_time'], 3)
+            self.assertEqual(read('previous', 2)['events'], [0, 1])
+
     def test_deferred_factual_observation_blocks_effective_selection(self):
         rows = [{'action': 'new', 'source': 'direct', 'valid_at': 0},
                 {'action': 'correct', 'source': 'direct', 'valid_at': 4},

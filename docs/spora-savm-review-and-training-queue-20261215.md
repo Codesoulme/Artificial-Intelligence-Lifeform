@@ -221,6 +221,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 [双职责与反向复核](../reports/spora-dual-confirmation-20261216.md)发现撤回后仍沿用旧人选。[状态问法](../reports/spora-confirmation-frames-20261217.md)中开放回答明确正确 8/40。[等长标签与事件时间线](../reports/spora-temporal-labels-20261217.md)已核实来源回执和职责映射；事件顺序 11/16 明确正确，当前/历史标签相较中性标签无净收益。下一步回到队列第 3 项，先审查现有时间记忆的读写与重启路径，找出可复现的状态投影断点；之后查原始研究再设计隔离验证。只用合成输入；不训练、不加回答约束、不调整默认入口。真实来源和独立授权仍缺。
 
+[时间路由](../reports/spora-effective-time-routing-20261217.md)已统一两个有限问答入口。[并列来源重放](../reports/spora-source-ties-20261217.md)中 12 组合成账本、72 次选择在新进程复验一致。第 3 项下一步核对历史地址是否被当前地址覆盖，分开检查层输入和输出证据，随后做依赖事实改写对照。真实来源与独立授权仍缺，维持原训练顺序。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。

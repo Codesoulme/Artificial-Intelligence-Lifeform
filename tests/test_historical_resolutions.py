@@ -85,6 +85,23 @@ class HistoricalResolutionTests(unittest.TestCase):
              patch('spora.historical_resolutions.query', return_value=self.logits):
             self.assertEqual(select_event(self.model, self.state, 1, 'effective_previous', as_of=2)['event_time'], 0)
 
+    def test_resolution_only_adds_confirmed_source_to_same_time_group(self):
+        self.provenance.update(source='report', valid_at=1)
+        self.state.internal = SimpleNamespace(start_cursor=0)
+        rows = [{'action': 'new', 'source': 'direct', 'valid_at': 0},
+                {'action': 'correct', 'source': 'direct', 'valid_at': 1}, self.provenance]
+        for decision in ('reject', 'confirm'):
+            self.model.historical_resolutions = HistoricalResolutions(self.model.config.key_count)
+            self.record(decision)
+            with patch('scripts.spora_event_scan_selector.read_provenance_batch', return_value=rows), \
+                 patch('spora.historical_resolutions.query', return_value=self.logits):
+                result = select_event(self.model, self.state, 1, 'effective_latest', as_of=1)
+            if decision == 'reject':
+                self.assertEqual(result['event_time'], 1)
+            else:
+                self.assertEqual(result['reason'], 'equal_effective_time_source_tie')
+                self.assertEqual(result['events'], [1, 2])
+
     def test_invalid_saved_resolution_cannot_be_flattened(self):
         self.record()
         self.model.historical_resolutions.records[0, 1] = self.state.cursor

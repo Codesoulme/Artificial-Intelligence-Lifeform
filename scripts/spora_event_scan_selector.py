@@ -51,7 +51,7 @@ def select_event(model, state, key, order, as_of=None, max_scan=4096, batch_size
     if len(rows) != len(events):
         raise ValueError('Provenance batch did not cover all selected events')
     candidates = []
-    effective_candidates = {}
+    effective_events = {}
     for event, row in zip(events, rows):
         if row.get('reason') == 'unknown_event':
             # With a complete event-key index this event is known to belong to
@@ -74,7 +74,7 @@ def select_event(model, state, key, order, as_of=None, max_scan=4096, batch_size
                 if entry is None:
                     return {'status': 'abstain', 'reason': 'unresolved_factual_observation', 'event_time': event}
                 if entry['decision'] == 'confirm':
-                    effective_candidates[valid_at] = max(event, effective_candidates.get(valid_at, -1))
+                    effective_events.setdefault(valid_at, []).append((event, entry['source']))
                 continue
         if row.get('action') in ('new', 'correct'):
             candidates.append(event)
@@ -83,14 +83,25 @@ def select_event(model, state, key, order, as_of=None, max_scan=4096, batch_size
                 if type(valid_at) is not int or valid_at < 0:
                     return {'status': 'abstain', 'reason': 'missing_effective_time', 'event_time': event}
                 if valid_at <= as_of:
-                    effective_candidates[valid_at] = max(event, effective_candidates.get(valid_at, -1))
+                    effective_events.setdefault(valid_at, []).append((event, row.get('source')))
     if effective:
-        times = sorted(effective_candidates)
+        times = sorted(effective_events)
         index = {'effective_first': 0, 'effective_latest': -1, 'effective_previous': -2}[order]
         if len(times) < (2 if order == 'effective_previous' else 1):
             return {'status': 'abstain', 'reason': 'insufficient_effective_candidates'}
         effective_time = times[index]
-        return {'status': 'experimental_candidate', 'event_time': effective_candidates[effective_time],
+        event_rows = effective_events[effective_time]
+        # Observation order breaks ties within one source class only. Matching
+        # neural predictions cannot establish that two observations agree.
+        if len({source for _, source in event_rows}) > 1:
+            return {
+                'status': 'abstain',
+                'reason': 'equal_effective_time_source_tie',
+                'effective_time': effective_time,
+                'events': [event for event, _ in event_rows],
+                'sources': [source for _, source in event_rows],
+            }
+        return {'status': 'experimental_candidate', 'event_time': event_rows[-1][0],
                 'effective_time': effective_time, 'candidate_count': len(times),
                 'checked_events': len(events), 'history_events': horizon,
                 'warning': 'neural_unknown_may_hide_events;effective_time_decoded_from_provenance'}

@@ -367,8 +367,6 @@ def _select_effective_memory_event(organism, state, key, mode):
         return None
     if state.cursor < 1:
         return {'status': 'abstain', 'reason': 'no_observed_events'}
-    from scripts.spora_event_scan_selector import select_event
-
     order = 'effective_previous' if mode == 'past' else 'effective_latest'
     return select_event(
         organism,
