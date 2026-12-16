@@ -11,8 +11,8 @@ from spora.research_ui_delivery import delivery_context, observe
 from tests.test_generative_ui_recovery import control, store
 
 
-def recover(path, target, action):
-    ui = GenerativeUISession.restore(store(path), 'first')
+def recover(path, target, action, root='first'):
+    ui = GenerativeUISession.restore(store(path), root)
     before = delivery_context(ui, action)
     db = sqlite3.connect(target.as_uri() + '?mode=ro', uri=True)
     try:
@@ -24,13 +24,19 @@ def recover(path, target, action):
     return before, delivery_context(ui, action)
 
 
-def start(path=None):
+def start(path=None, root='first'):
     ui = GenerativeUISession(store(path))
-    ui.begin('继续', control(), ui_instance_id='first')
+    ui.begin('继续', control(), ui_instance_id=root)
     ui.render('terminal')
-    click = ui.apply_action('control', 'change', ui_instance_id='first',
+    click = ui.apply_action('control', 'change', ui_instance_id=root,
                             action_request_id='tap', requires_outcome=True)
     return ui, click
+
+
+def create_tables(db):
+    db.execute('CREATE TABLE results (action TEXT PRIMARY KEY, status TEXT, state TEXT)')
+    db.execute('CREATE TABLE submissions (action TEXT)')
+    db.execute('CREATE TABLE effects (action TEXT)')
 
 
 def submit(db, click, status):
@@ -44,6 +50,98 @@ def submit(db, click, status):
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_legacy_request_survives_archive_and_new_session(self):
+        learned = store()
+        old = GenerativeUISession(learned)
+        old.begin('继续', control(), ui_instance_id='first')
+        old.render('terminal')
+        generation = old.current.generated_event_id
+        _, template = start()
+        legacy = learned.state.append_ledger_event(
+            'ui.action', dict(template['payload'], generated_event_id=generation),
+            source='user_statement', idempotency_key='ui-action:tap')
+
+        def check_retry():
+            head = learned.state.ledger_head_hash
+            args = dict(ui_instance_id='first', generated_event_id=generation, action_request_id='tap')
+            retry = learned.record_ui_action(control(), 'control', 'change', requires_outcome=True, **args)
+            self.assertEqual(retry, dict(legacy, duplicate=True))
+            with self.assertRaisesRegex(ValueError, 'another action'):
+                learned.record_ui_action(control(), 'control', 'change', requires_outcome=False, **args)
+            self.assertEqual(learned.state.ledger_head_hash, head)
+
+        check_retry()
+        other = GenerativeUISession(learned)
+        other.begin('继续', control(), ui_instance_id='second')
+        other.render('terminal')
+        with TemporaryDirectory() as folder:
+            learned.state.compact_ledger(Path(folder), max_active_events=3, keep_events=1)
+            self.assertTrue(learned.state.ledger_segments)
+            fresh = other.apply_action('control', 'change', ui_instance_id='second',
+                                       action_request_id='tap', requires_outcome=True)
+            self.assertFalse(fresh['duplicate'])
+            self.assertNotEqual(fresh['event_id'], legacy['event_id'])
+            check_retry()
+            self.assertEqual(learned.state.ledger_event_count, 6)
+
+    def test_same_request_in_independent_sessions(self):
+        with TemporaryDirectory() as folder, ProcessPoolExecutor(
+                max_workers=1, mp_context=get_context('spawn')) as pool:
+            path, target = Path(folder)/'state.json', Path(folder)/'target.sqlite3'
+            left, first = start(path)
+            right, second = start(path, 'second')
+            a, b = first['event_id'], second['event_id']
+            self.assertNotEqual(a, b)
+            self.assertEqual(left.current.pending_action, right.current.pending_action)
+            self.assertEqual(first['payload']['action_request_id'], second['payload']['action_request_id'])
+            head = store(path).state.ledger_head_hash
+            for ui, foreign in ((left, b), (right, a)):
+                for status, state in (('accepted', None), ('timeout', None),
+                                      ('applied', 'running'), ('rejected', 'paused')):
+                    with self.assertRaisesRegex(ValueError, 'current'):
+                        observe(ui, foreign, status, state_code=state)
+            self.assertEqual(store(path).state.ledger_head_hash, head)
+            db = sqlite3.connect(target)
+            try:
+                create_tables(db)
+                for click, status in ((first, 'applied'), (second, 'rejected')):
+                    submit(db, click, status)
+                    body = click['payload']
+                    retry = store(path).record_ui_action(
+                        control(), 'control', 'change', ui_instance_id=body['ui_instance_id'],
+                        generated_event_id=body['generated_event_id'], action_request_id='tap',
+                        requires_outcome=True)
+                    self.assertEqual((retry['duplicate'], retry['event_id']), (True, click['event_id']))
+                    submit(db, retry, status)
+                observe(left, a, 'accepted')
+                observe(right, b, 'timeout')
+                with db:
+                    db.execute('INSERT INTO results VALUES (?, ?, ?)', (b, 'rejected', 'paused'))
+                before, rejected = pool.submit(recover, path, target, b, 'second').result(timeout=90)
+                self.assertEqual((before['accepted_seen'], before['timeout_seen'], before['outcome']),
+                                 (False, True, None))
+                waiting, unchanged = pool.submit(recover, path, target, a).result(timeout=90)
+                self.assertEqual((waiting['accepted_seen'], waiting['timeout_seen'], waiting['outcome']),
+                                 (True, False, None))
+                self.assertEqual(unchanged, waiting)
+                with db:
+                    db.execute('INSERT INTO results VALUES (?, ?, ?)', (a, 'applied', 'running'))
+                prior, applied = pool.submit(recover, path, target, a).result(timeout=90)
+                self.assertEqual(prior, waiting)
+                self.assertCountEqual(db.execute('SELECT action FROM submissions'), [(a,), (b,)])
+                self.assertEqual(db.execute('SELECT action FROM effects').fetchall(), [(a,)])
+            finally:
+                db.close()
+            for root, action, result, ok, state in (('first', a, applied, True, 'running'),
+                                                    ('second', b, rejected, False, 'paused')):
+                restored = GenerativeUISession.restore(store(path), root)
+                self.assertEqual(delivery_context(restored, action), result)
+                self.assertIs(result['outcome']['applied'], ok)
+                self.assertEqual(result['outcome']['state_code'], state)
+                revision = restored.revise('下一步', control(), ui_instance_id=root + '-next')
+                self.assertEqual(revision['payload']['outcome_event_id'], result['outcome_event_id'])
+            self.assertEqual(store(path).state.ledger_event_count, 12)
+
     def test_reconcile_after_timeout(self):
         with ProcessPoolExecutor(max_workers=1, mp_context=get_context('spawn')) as pool:
             for status in ('applied', 'rejected', None):
@@ -57,9 +155,7 @@ class DeliveryTests(unittest.TestCase):
         observed = 'running' if status == 'applied' else 'paused'
         db = sqlite3.connect(target)
         try:
-            db.execute('CREATE TABLE results (action TEXT PRIMARY KEY, status TEXT, state TEXT)')
-            db.execute('CREATE TABLE submissions (action TEXT)')
-            db.execute('CREATE TABLE effects (action TEXT)')
+            create_tables(db)
             db.execute('INSERT INTO results VALUES (?, ?, ?)', ('unrelated', 'applied', 'running'))
             submit(db, click, status)
             observe(ui, action, 'accepted')

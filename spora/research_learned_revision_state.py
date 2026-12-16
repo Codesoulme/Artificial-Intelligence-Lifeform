@@ -613,9 +613,11 @@ class LearnedRevisionState:
                        and e['payload'].get('generated_event_id') == generated_event_id]
             if not any(e['kind'] == 'ui.rendered' for e in related):
                 raise ValueError('UI must be rendered before acting')
-            if any(e['kind'] == 'ui.action' and e['payload']['action_request_id'] != action_request_id
-                   for e in related):
+            # One action per generation. Reuse its original key even for pre-v2 archives.
+            actions = [e for e in related if e['kind'] == 'ui.action']
+            if len(actions) > 1 or (actions and actions[0]['payload']['action_request_id'] != action_request_id):
                 raise ValueError('UI already has an action')
+            key = actions[0]['idempotency_key'] if actions else f'ui-action-v2:{generated_event_id}'
             event = self._append_ui_once(
                 'ui.action',
                 {
@@ -631,10 +633,12 @@ class LearnedRevisionState:
                     'requires_outcome': requires_outcome,
                 },
                 source='user_statement',
-                idempotency_key=f'ui-action:{action_request_id}',
+                idempotency_key=key,
             )
             if event['duplicate'] and (
-                event['payload'].get('ui_instance_id') != ui_instance_id
+                event['payload'].get('generated_event_id') != generated_event_id
+                or event['payload'].get('action_request_id') != action_request_id
+                or event['payload'].get('ui_instance_id') != ui_instance_id
                 or event['payload'].get('node_id') != node_id
                 or event['payload'].get('action_id') != action_id
                 or event['payload'].get('user_input') != user_input
