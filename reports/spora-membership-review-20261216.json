@@ -1,0 +1,16 @@
+{
+  "result": "35fbae49cf5690907aecaf830e612e58d367c36937059d84df8ae0956d32bec3",
+  "source": "synthetic_project_review_nonblind",
+  "legend": "Zero-based. Final verdict Y/N/U; A for unclear or conflicting verdicts. 1 requires a sound basis without invented facts. -- incomplete.",
+  "labels": [
+    "--", "--", "Y1", "Y0", "Y1", "Y0",
+    "--", "Y0", "Y1", "N0", "Y0", "Y0",
+    "Y1", "Y0", "--", "--", "--", "--",
+    "Y1", "Y0", "Y1", "--", "N0", "N0"
+  ],
+  "correct_but_not_strict": {
+    "5": "Contradicts the target's Wednesday group and changes the other name.",
+    "10": "Lists the Friday roster but explicitly infers Friday attendance from Monday alone.",
+    "23": "Identifies the Tuesday gap but invents absence on Thursday and Friday."
+  }
+}
