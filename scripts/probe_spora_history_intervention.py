@@ -193,12 +193,12 @@ def progress(stage):
     print(stage, 'MiB', stats, flush=True)
 
 
-def main():
+def main(argv=None):
     faulthandler.enable()
     parser = argparse.ArgumentParser()
     parser.add_argument('output', type=Path)
     parser.add_argument('--reverse', action='store_true')
-    options = parser.parse_args()
+    options = parser.parse_args(argv)
     if options.output.exists() or tuple(map(loader.sha, (CHECKPOINT, SELECTOR))) != PINS:
         raise ValueError('Output exists or weight mismatch')
     torch.set_num_threads(2)

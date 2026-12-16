@@ -5,7 +5,7 @@ import unittest
 
 from scripts.history_row_loader import (InputRows, PROJECTION_BYTES, SHAPE, STREAM_BYTES,
                                         STREAM_LAYERS, StreamLinear, loader, packed_weights, torch)
-from scripts import probe_spora_history_intervention as probe
+from scripts import history_preflight, probe_spora_history_intervention as probe
 
 
 class RowTests(unittest.TestCase):
@@ -35,6 +35,7 @@ class RowTests(unittest.TestCase):
         self.assertFalse(set(STREAM_LAYERS) & {5, 17})
         self.assertEqual(probe.CAP, 1794*mib)
         self.assertEqual(probe.STARTUP, probe.CAP + 640*mib)
+        self.assertEqual(history_preflight.LOAD_MIN * mib, probe.STARTUP + 1024**3)
         for required in (0, probe.STARTUP):
             threshold = required + 1024*mib
             probe.check_resources(2048*mib, threshold, 2048*mib, required=required)
