@@ -29,6 +29,12 @@ def rebuild(journal, public, pins):
     return reader.read(pins, reader.prepare(pins))
 
 
+def recover(journal, public, pins, receipt, session, expected_digest):
+    service = review.Review(journal, ScheduleTokens(), Ed25519PublicKey.from_public_bytes(public))
+    key = dict(session=session, expected_digest=expected_digest)
+    return receipt.replay(**key), receipt.resume(service, pins, **key)
+
+
 class ReminderTests(unittest.TestCase):
     def setUp(self):
         root = TemporaryDirectory()
@@ -177,6 +183,75 @@ class ReminderTests(unittest.TestCase):
         self.sign(restored, 'withdraw')
         check(restored_handle, None, dp)
         self.assertFalse(supported(self.service.active(self.pins), first.dependencies))
+
+    def test_receipt_binds_session_sources_and_calculation(self):
+        self.sign(self.note('notice-a', 825))
+        self.sign(self.note('lead', 20))
+        with self.assertRaisesRegex(ValueError, 'Missing session'):
+            trial.SessionReceipt.capture(self.service, self.pins, session=' ')
+        a, b = [trial.SessionReceipt.capture(self.service, self.pins, session=s) for s in ('a', 'b')]
+        self.assertEqual(a.result_hash, b.result_hash)
+        self.assertNotEqual(a.digest(), b.digest())
+        wrong = replace(a, result_hash='wrong')
+        for receipt in (b, replace(a, heads=replace(a.heads, decision='')),
+                        replace(a, start=replace(a.start, minute=826)),
+                        replace(a, lead=replace(a.lead, dependencies=())), wrong):
+            with self.assertRaisesRegex(ValueError, 'Wrong session'):
+                receipt.resume(self.service, self.pins, session='a', expected_digest=a.digest())
+        with self.assertRaisesRegex(ValueError, 'Wrong session'):
+            a.replay(session='b', expected_digest=a.digest())
+        with self.assertRaisesRegex(ValueError, 'Wrong session'):
+            a.replay(session='a', expected_digest=b.digest())
+        with self.assertRaisesRegex(ValueError, 'Historical calculation'):
+            wrong.replay(session='a', expected_digest=wrong.digest())
+
+    def test_past_and_current_diverge_across_restart_and_reapproval(self):
+        a = self.note('notice-a', 825)
+        da = self.sign(a)
+        dl = self.sign(self.note('lead', 20))
+        past = trial.Reading(805, (da, dl))
+        receipt = trial.SessionReceipt.capture(self.service, self.pins, session='a')
+        key = dict(session='a', expected_digest=receipt.digest())
+        scores = [0, 0, 0]
+
+        def check(minute, applies, *deps):
+            rows = trial.sources(self.service, self.pins)
+            direct = trial.reminder(rows['start'], rows['lead'])
+            self.assertEqual(receipt.replay(**key), past)
+            live, eligible = receipt.resume(self.service, self.pins, **key)
+            self.assertEqual(eligible, applies)
+            self.assertEqual(live, direct)
+            self.assertEqual(live.minute, minute)
+            self.assertCountEqual(live.dependencies, deps)
+            for i, value in enumerate((None, direct.minute, live.minute)):
+                scores[i] += value == minute
+
+        check(805, True, da, dl)
+        self.sign(self.note('other', 930))
+        check(805, True, da, dl)
+        b = self.note('notice-b', 870)
+        db = self.sign(b)
+        check(None, False, da, db, dl)
+        self.sign(b, 'withdraw')
+        check(805, True, da, dl)
+        before = self.pins
+        self.sign(a, 'withdraw')
+        with self.assertRaisesRegex(ValueError, 'Decision head mismatch'):
+            receipt.resume(self.service, before, **key)
+        public = self.owner.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+        with ProcessPoolExecutor(max_workers=1, mp_context=get_context('spawn')) as pool:
+            result = pool.submit(recover, self.service.journal, public, self.pins, receipt, **key)
+            self.assertEqual(result.result(timeout=60), (past, (trial.Reading(None, (dl,)), False)))
+        check(None, False, dl)
+        same = self.note('notice-a', 825, previous=a)
+        check(None, False, dl)
+        new = self.sign(same)
+        check(805, False, new, dl)
+        fresh = trial.SessionReceipt.capture(self.service, self.pins, session='b')
+        self.assertNotEqual(receipt.result_hash, fresh.result_hash)
+        self.assertEqual(fresh.resume(self.service, self.pins, session='b', expected_digest=fresh.digest()),
+                         (trial.Reading(805, (new, dl)), True))
+        self.assertEqual(scores, [3, 7, 7])
 
     def test_invalid_minutes_and_previous_day_do_not_schedule(self):
         self.sign(self.note('notice-a', 10))

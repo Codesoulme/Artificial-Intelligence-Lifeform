@@ -1,9 +1,13 @@
 """Isolated minute-of-day readout. No scheduling, model updates or real user data."""
 from contextlib import ExitStack
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 import sqlite3
+from typing import TYPE_CHECKING
 
 from spora.research_feedback_permission import fingerprint
+
+if TYPE_CHECKING:
+    from scripts.spora_feedback_review import Heads
 
 
 ROUTE = 'synthetic_reminder_v1'
@@ -55,6 +59,46 @@ def reminder(start, lead):
 
 def handle(reading):
     return fingerprint([ROUTE, reading.minute, reading.dependencies])
+
+
+@dataclass(frozen=True)
+class SessionReceipt:
+    """Synthetic historical inputs. Retain the session and digest outside the snapshot."""
+
+    session: str
+    heads: 'Heads'
+    start: Reading
+    lead: Reading
+    result_hash: str
+
+    @classmethod
+    def capture(cls, service, pins, *, session):
+        if not isinstance(session, str) or not session.strip():
+            raise ValueError('Missing session')
+        rows = sources(service, pins)
+        start, lead = rows['start'], rows['lead']
+        return cls(session, pins, start, lead, handle(reminder(start, lead)))
+
+    def digest(self):
+        return fingerprint(['spora-session-replay-v1', ROUTE, asdict(self)])
+
+    def replay(self, *, session, expected_digest):
+        if self.session != session or self.digest() != expected_digest:
+            raise ValueError('Wrong session or changed receipt')
+        past = reminder(self.start, self.lead)
+        if handle(past) != self.result_hash:
+            raise ValueError('Historical calculation changed')
+        return past
+
+    def resume(self, service, current_heads, *, session, expected_digest):
+        """Return only a current reading and whether the old derivation still applies."""
+        past = self.replay(session=session, expected_digest=expected_digest)
+        # Never substitute the receipt's historical heads for the host's current ones.
+        rows = sources(service, current_heads)
+        inputs = rows['start'], rows['lead']
+        if past.minute is not None and inputs == (self.start, self.lead):
+            return past, True
+        return reminder(*inputs), False
 
 
 class Reminders:
