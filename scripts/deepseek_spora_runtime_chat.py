@@ -1953,9 +1953,9 @@ class SporaChat:
             mode,
             event_time,
         )
-        args['memory_addresses'] = tuple(
-            address[:1] for address in addresses
-        )
+        # History pages require the event-bound address from _prepare_memory_read.
+        if mode == 'current':
+            args['memory_addresses'] = tuple(address[:1] for address in addresses)
         value_index = int(memory_logits.argmax(-1)[0])
         memory_known = 0 <= value_index < len(WORDS)
         if not memory_known:

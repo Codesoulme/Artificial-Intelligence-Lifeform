@@ -223,6 +223,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 [时间路由](../reports/spora-effective-time-routing-20261217.md)已统一两个有限问答入口。[并列来源重放](../reports/spora-source-ties-20261217.md)中 12 组合成账本、72 次选择在新进程复验一致。第 3 项下一步核对历史地址是否被当前地址覆盖，分开检查层输入和输出证据，随后做依赖事实改写对照。真实来源与独立授权仍缺，维持原训练顺序。
 
+[解码层地址核对](../reports/spora-history-layer-address-20261217.md)已完成，历史查询保留时间绑定向量，当前模式不变。147 项回归通过，不代表开放回答提升。第 3 项接着复用只读派生投影，以新情境比较相关更正、无关改动和撤回，检查旧回执与局部重算。先复核第 2 项条件，不更改正式训练安排。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。

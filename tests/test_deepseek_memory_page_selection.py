@@ -11,7 +11,7 @@ class FakeOrganism(nn.Module):
     def __init__(self):
         super().__init__()
         self.anchor = nn.Parameter(torch.zeros(1))
-        self.config = SimpleNamespace(time_count=64)
+        self.config = SimpleNamespace(time_count=64, key_count=4)
         self.memories = [SimpleNamespace(current_basis=torch.eye(4)) for _ in range(2)]
 
     def representation(self, keys, modes, times):
