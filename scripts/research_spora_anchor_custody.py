@@ -1,4 +1,4 @@
-"""Local custody experiment for key rotations at one fixed generation checkpoint."""
+"""Local custody experiment for anchor rotation and verified checkpoint growth."""
 from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
@@ -55,12 +55,13 @@ def confirm(path, trusted: Pin):
 
 
 def accept(path, previous: Pin, ledger, bundle, *, tokenizer, witness_public_key,
-           journal=None, runtime_binding=None, at_utc=None):
+           journal=None, runtime_binding=None, at_utc=None, previous_ledger_events=None):
     """Recheck the entire public handoff, including retries, before taking the lock."""
     checked = check(ledger, bundle, tokenizer=tokenizer, witness_public_key=witness_public_key,
                     trusted_policy_sha256=previous.policy_sha256,
                     trusted_checkpoint_sha256=previous.checkpoint_sha256,
-                    journal=journal, runtime_binding=runtime_binding, at_utc=at_utc)
+                    journal=journal, runtime_binding=runtime_binding, at_utc=at_utc,
+                    previous_ledger_events=previous_ledger_events)
     successor = Pin(checked['version'], checked['next_policy_sha256'], checked['checkpoint_sha256'])
     if successor.version != previous.version + 1:
         raise ValueError('External version differs from signed policy')
@@ -69,8 +70,8 @@ def accept(path, previous: Pin, ledger, bundle, *, tokenizer, witness_public_key
         db.execute('BEGIN IMMEDIATE')
         current = _current(db)
         if current == previous:
-            db.execute('UPDATE custody SET version=?, policy=?',
-                       (successor.version, successor.policy_sha256))
+            db.execute('UPDATE custody SET version=?, policy=?, checkpoint=?',
+                       (successor.version, successor.policy_sha256, successor.checkpoint_sha256))
         elif current != successor:
             raise ValueError('Stale or competing handoff')
     return successor
