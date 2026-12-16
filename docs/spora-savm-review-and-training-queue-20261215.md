@@ -121,6 +121,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 第 4 项[单词元归属对照](../reports/spora-matched-venues-20261216.md)已复核。基线 4/8，四对都未通过，未改行 28 次逐词元一致。停止此组。第 5 项接续[自由回答](../reports/spora-ui-delivery-20261216.md)、[首词元反例](../reports/spora-ui-receipt-choices-20261216.md)与[双会话恢复](../reports/spora-ui-session-delivery-20261216.md)。参照[失败误报配对研究](https://arxiv.org/abs/2612.08482)及[结果未决研究](https://arxiv.org/abs/2610.41453)，做一次新合成对照：固定操作和提问，交叉改变回执所属会话与成功或拒绝，独立核对可证实的状态和自然答复。另一个会话的终态不能消除当前未决。区分误报、含混和截断，不限回答格式，不重测已通过的宿主恢复协议。不以新题挑提示或训练，第 6、7 项继续暂缓。
 
+第 5 项[回执归属](../reports/spora-ui-receipt-owner-20261216.md)16 题中 10 题正文前截断、5 题正文中截断。唯一完整回答误将未获确认当成未生效。下轮复盘旧预算研究和最新原始资料，照原批次做一次 1024 词元上限复核，保留 3560 MiB 分配限制。历史完整答案和其余 512 词元前缀必须一致，不一致或超预算即停止。分别计新增完成、误报、配对、耗时与显存，不换提示，不强制结束思考。结束后回查第 2 项条件，汇总第 3 至 5 项的共同问题和无训练对照，决定是否具备局部学习立项依据，不在旧题上循环调参。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。

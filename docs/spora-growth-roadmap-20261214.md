@@ -28,7 +28,7 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-**当前接续点（2026-12-16）：** 第 4 项[等长单词元对照](../reports/spora-matched-venues-20261216.md)结束。基线 4/8，证据归属改变后两题截断、一题虚构、一题借用，配对 0/4。未改输入 28/28 复现。按[队列](spora-savm-review-and-training-queue-20261215.md)接续第 5 项，检查模型能否区分本会话与另一会话的操作回执。第 2 项独立保管和真实许可仍缺。以下为阶段记录。
+**当前接续点（2026-12-16）：** 第 4 项[等长单词元对照](../reports/spora-matched-venues-20261216.md)配对 0/4，未改输入 28/28 复现。第 5 项[回执归属](../reports/spora-ui-receipt-owner-20261216.md)有 15/16 截断，唯一完整回答把未获确认判为未生效。按[队列](spora-savm-review-and-training-queue-20261215.md)做一次前缀核对和长度诊断。第 2 项独立保管和真实许可仍缺。以下为阶段记录。
 
 2026-12-16。[封存答案复核](../reports/spora-date-answer-audit-20261216.md)已修正，64 条重算一致。[新情境对照](../reports/spora-revision-views-20261216.md)与[同值结果的来源更新](../reports/spora-reviewed-reminders-20261216.md#结果相同但依据过期)已归档。第 2 项[同机保管模拟](../reports/spora-anchor-custody-20261216.md)通过竞争和重试检查。缺独立权限域，整体回退仍无法发现。继续第 3 项合成证据选择，分开测量依据、时间与运算。
 
