@@ -1,3 +1,4 @@
+from copy import deepcopy
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock
@@ -9,6 +10,22 @@ from scripts import history_demand as demand
 
 
 class ResidualTests(unittest.TestCase):
+    def test_split_regression_requires_original_baseline_and_shared_prefix(self):
+        refs = {name: dict(journal=name, receipts={n: name + n for n in ('8', '32', '64')})
+                for name in demand.SPLIT_LABELS}
+        pairs = {f'{name}-{arm}': deepcopy(ref) for name, ref in refs.items() for arm in demand.CHANGES}
+        name = demand.SPLIT_LABELS[-1]
+        pairs[f'{name}-later']['receipts']['64'] = 'changed'
+        demand.check_pairs(pairs, refs)
+        for arm, n in [('baseline', '64'), ('target', '8'), ('peer', '32')]:
+            trial = deepcopy(pairs)
+            trial[f'{name}-{arm}']['receipts'][n] = 'wrong'
+            with self.assertRaises(audit.bound.UnboundPage):
+                demand.check_pairs(trial, refs)
+        pairs[f'{name}-baseline']['journal'] = 'wrong'
+        with self.assertRaises(audit.bound.UnboundPage):
+            demand.check_pairs(pairs, refs)
+
     def test_matched_suffix_changes_leave_all_other_events_untouched(self):
         probe = SimpleNamespace(KEYS=(6, 22, 35, 51, 16, 27, 42, 10))
         model = SimpleNamespace(config=SimpleNamespace(key_count=64))

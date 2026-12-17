@@ -28,7 +28,7 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-**当前接续点（2026-12-18）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 3 项。[写入与读取核对](../reports/spora-history-binding-20261218.md)拦住本机凭据下 64 个异常组合，整套回退仍不可辨识。[前缀复验](../reports/spora-history-prefix-20261218.md)后，[按需恢复](../reports/spora-history-demand-20261218.md)在 16 个新满页上减小两层无关干扰，均走整页。旧组 4 页按需恢复成功，但缺相应的配对干预。下一步只补分段配对，再决定是否进入冻结语言输出对照。第 2 项仍缺独立见证和学习许可，不提前训练。
+**当前接续点（2026-12-18）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 3 项。[写入与读取核对](../reports/spora-history-binding-20261218.md)拦住本机凭据下 64 个异常组合，整套回退仍不可辨识。[整页](../reports/spora-history-demand-20261218.md)和[分段配对](../reports/spora-history-split-pairs-20261218.md)均在固定输入下降低两层无关干扰。冻结语言首步正序因主机内存不足停止，无成绩。先验新版断点及正倒序，不重录已通过的 16 页。第 2 项仍缺独立见证和学习许可，不提前训练。
 
 第 4 项[延迟使用](../reports/spora-delayed-use-20261217.md)和第 5 项[跨会话草稿复核](../reports/spora-ui-projection-retry-20261217.md)已完成模拟。第 3 项[交叉对照](../reports/spora-history-crossed-20261217.md)与[人物组合复核](../reports/spora-history-holdout-20261217.md)各答对 4/16，均为酸奶，各有 0/8 对双侧正确。[分层复核](../reports/spora-history-sites-20261217.md)完成 CPU、GPU 双向首步，开发组单开 5、17 各答对 0/16。
 
