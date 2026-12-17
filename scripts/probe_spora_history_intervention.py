@@ -106,7 +106,7 @@ def digest(tensor):
     return sha256(tensor.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
 
 
-def capture(chat, question, args, expected):
+def capture(chat, question, args, expected, *, limit=LIMIT):
     tok = chat.tokenizer
     prompt = tok.apply_chat_template([dict(role='user', content=question)], tokenize=False,
                                      add_generation_prompt=True)
@@ -140,7 +140,7 @@ def capture(chat, question, args, expected):
     hooks = [chat.decoder.reader.register_forward_hook(reader), chat.base.register_forward_hook(observe)]
     try:
         ids = chat.decoder.generate(**inputs, **dict(args, use_cache=True), do_sample=False,
-                                    temperature=1., top_p=1., max_new_tokens=LIMIT,
+                                    temperature=1., top_p=1., max_new_tokens=limit,
                                     pad_token_id=tok.eos_token_id, eos_token_id=tok.eos_token_id)
     finally:
         for hook in hooks:
@@ -206,15 +206,9 @@ def progress(stage):
     print(stage, 'MiB', stats, flush=True)
 
 
-def main(argv=None):
-    faulthandler.enable()
-    parser = argparse.ArgumentParser()
-    parser.add_argument('output', type=Path)
-    parser.add_argument('--reverse', action='store_true')
-    parser.add_argument('--crossed', action='store_true')
-    options = parser.parse_args(argv)
-    if options.output.exists() or tuple(map(loader.sha, (CHECKPOINT, SELECTOR))) != PINS:
-        raise ValueError('Output exists or weight mismatch')
+def load_frozen():
+    if tuple(map(loader.sha, (CHECKPOINT, SELECTOR))) != PINS:
+        raise ValueError('Weight mismatch')
     torch.set_num_threads(2)
     free, total = torch.cuda.mem_get_info()
     if os.name == 'nt':
@@ -232,6 +226,19 @@ def main(argv=None):
         chat.base.register_forward_pre_hook(guard_forward)
     for module in (chat.decoder, chat.organism, chat.structural_selector):
         module.eval().requires_grad_(False)
+    return chat
+
+
+def main(argv=None):
+    faulthandler.enable()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--reverse', action='store_true')
+    parser.add_argument('--crossed', action='store_true')
+    options = parser.parse_args(argv)
+    if options.output.exists():
+        raise ValueError('Output exists')
+    chat = load_frozen()
     rows, blocks = [], {}
     plan = list(crossed_cases() if options.crossed else cases())
     if options.crossed:

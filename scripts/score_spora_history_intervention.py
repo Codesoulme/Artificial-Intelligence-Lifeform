@@ -125,6 +125,16 @@ def summarize_crossed(rows, tok):
     return dict(groups=groups, pairs=pairs, observations=details)
 
 
+def verified_tokenizer():
+    model = probe.loader.MODEL
+    for path, pin in ((model / 'model.safetensors', probe.loader.WEIGHT_SHA),
+                      *((model / name, pin) for name, pin in TOKENIZER_PINS.items()),
+                      (probe.CHECKPOINT, probe.PINS[0]), (probe.SELECTOR, probe.PINS[1])):
+        if probe.loader.sha(path) != pin:
+            raise ValueError('Source changed: ' + path.name)
+    return probe.runtime.AutoTokenizer.from_pretrained(model, local_files_only=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--crossed', action='store_true')
@@ -134,13 +144,7 @@ def main():
     options = parser.parse_args()
     if len(options.files) != (1 if options.audit_forward else 2):
         parser.error('Supply forward and reverse files, or --audit-forward with one file')
-    model = probe.loader.MODEL
-    for path, pin in ((model / 'model.safetensors', probe.loader.WEIGHT_SHA),
-                      *((model / name, pin) for name, pin in TOKENIZER_PINS.items()),
-                      (probe.CHECKPOINT, probe.PINS[0]), (probe.SELECTOR, probe.PINS[1])):
-        if probe.loader.sha(path) != pin:
-            raise ValueError('Source changed: ' + path.name)
-    tok = probe.runtime.AutoTokenizer.from_pretrained(model, local_files_only=True)
+    tok = verified_tokenizer()
     files = [p.read_bytes() for p in options.files]
     runs = [json.loads(data) for data in files]
     if options.audit_forward:
