@@ -247,6 +247,8 @@ GPU 首步已完成双向核验，各 64 条一致。仅开 5 复现四对概率
 
 并行只读诊断：[同页历史干扰](../reports/spora-history-page-read-20261217.md)在三事件样本上降低了后来写入对既往读值的影响。64 事件压力测试第 5 层拒绝求解。该路径不接生成，不调整既定实验顺序；先结清上一段两项，再评估稳定性与回退。
 
+2026-12-18 第 3 项[分层复核](../reports/spora-history-sites-20261217.md)收尾，以上采集任务均已结束，不重跑。CPU 和 GPU 各 64 条首步正倒序一致。两种单开在开发组均答对 0/16，双开 4/16，没有单开改对的题。第 2 项复核仍为 `unverified_source`。下一步按[历史页稳定性约定](../reports/spora-page-stability-plan-20261218.md)验证四键两序列、旧失败组、独立 QR、扰动和整页回退。仅做 CPU 隔离诊断，不补签旧页，不接入默认生成，不启动训练或扩容。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
