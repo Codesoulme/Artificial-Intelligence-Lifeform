@@ -69,6 +69,35 @@ class SiteTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sites.restore(path, 'v1', plan)
 
+    def test_failed_writes_keep_last_checkpoint_and_allow_publication_retry(self):
+        with TemporaryDirectory() as folder:
+            output = Path(folder) / 'probe.json'
+            progress = Path(folder) / 'probe.json.partial'
+            state = dict(protocol='v1', pairs=[])
+            sites.save_progress(progress, state)
+            result = dict(rows=[1, 2])
+            with patch.object(sites.os, 'fsync', side_effect=OSError('disk full')):
+                with self.assertRaises(OSError):
+                    sites.save_progress(progress, dict(state, peak=10))
+                with self.assertRaises(OSError):
+                    sites.publish_result(output, progress, result)
+            self.assertEqual(list(Path(folder).iterdir()), [progress])
+            self.assertEqual(sites.restore(progress, 'v1', []), state)
+            sites.publish_result(output, progress, result)
+            self.assertEqual(list(Path(folder).iterdir()), [output])
+            self.assertEqual(json.loads(output.read_bytes()), result)
+
+    def test_publish_never_overwrites_a_competing_result(self):
+        with TemporaryDirectory() as folder:
+            output = Path(folder) / 'probe.json'
+            progress = Path(folder) / 'probe.json.partial'
+            sites.save_progress(progress, dict(protocol='v1', pairs=[]))
+            sites.write_atomic(output, {'original': True}, replace=False)
+            with self.assertRaises(FileExistsError):
+                sites.publish_result(output, progress, {'original': False})
+            self.assertEqual(json.loads(output.read_bytes()), {'original': True})
+            self.assertCountEqual(Path(folder).iterdir(), [output, progress])
+
     def test_interruption_replays_only_unfinished_pairs(self):
         from scripts import score_spora_history_intervention as score
         torch = score.probe.torch
@@ -107,6 +136,9 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(calls[2:4], calls[4:6])
                 self.assertEqual(len(calls), 18)
                 self.assertEqual(len(set(calls)), 16)
+                self.assertEqual(sites.run(*args, progress=path, resume=True),
+                                 (rows, high, reserved))
+                self.assertEqual(len(calls), 18)
                 expected, _, _ = sites.run(*args, progress=path, resume=False)
                 self.assertEqual(rows, expected)
                 for group in rows.values():

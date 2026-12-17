@@ -80,12 +80,31 @@ def signature(value):
     return sha256(json.dumps(value, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 
+def write_atomic(path, data, *, replace):
+    tmp = NamedTemporaryFile('w', dir=path.parent, delete=False, encoding='utf-8')
+    staged = Path(tmp.name)
+    try:
+        with tmp:
+            json.dump(data, tmp, allow_nan=False, ensure_ascii=replace,
+                      indent=None if replace else 2)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+        if replace:
+            staged.replace(path)
+        else:
+            # Publish only a complete archive, without replacing a concurrent result.
+            os.link(staged, path)
+    finally:
+        staged.unlink(missing_ok=True)
+
+
 def save_progress(path, state):
-    with NamedTemporaryFile('w', dir=path.parent, delete=False, encoding='utf-8') as tmp:
-        json.dump(dict(state=state, digest=signature(state)), tmp, allow_nan=False)
-        tmp.flush()
-        os.fsync(tmp.fileno())
-    Path(tmp.name).replace(path)
+    write_atomic(path, dict(state=state, digest=signature(state)), replace=True)
+
+
+def publish_result(output, progress, result):
+    write_atomic(output, result, replace=False)
+    progress.unlink()
 
 
 def restore(path, protocol, plan):
@@ -200,9 +219,7 @@ def main():
     result = dict(protocol='sites-v1', reverse=args.reverse, sources=ARCHIVES,
                   limit=probe.LIMIT if steps else 1, rows=rows,
                   peak=peak, reserved=reserved)
-    with args.output.open('x', encoding='utf-8') as stream:
-        json.dump(result, stream, ensure_ascii=False, allow_nan=False, indent=2)
-    progress.unlink()
+    publish_result(args.output, progress, result)
 
 
 if __name__ == '__main__':
