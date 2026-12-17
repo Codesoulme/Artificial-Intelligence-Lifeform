@@ -28,7 +28,9 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-**当前接续点（2026-12-18）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 4 项[延迟使用](../reports/spora-delayed-use-20261217.md)和第 5 项[跨会话草稿复核](../reports/spora-ui-projection-retry-20261217.md)已完成模拟。第 3 项[交叉对照](../reports/spora-history-crossed-20261217.md)与[人物组合复核](../reports/spora-history-holdout-20261217.md)各答对 4/16，均为酸奶，各有 0/8 对双侧正确。[分层复核](../reports/spora-history-sites-20261217.md)完成 CPU、GPU 双向首步，开发组单开 5、17 各答对 0/16。下一步按[历史页稳定性约定](../reports/spora-page-stability-plan-20261218.md)做只读 CPU 复验。第 2 项仍缺独立见证与学习许可，不调提示、不训练。
+**当前接续点（2026-12-18）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 3 项[历史页稳定性](../reports/spora-page-stability-20261218.md)复验完成：新序列五页通过数值检查，一页整页回退。单独错绑第 5 层时，来源读出未发现。接下来仅在新合成页上核对两层实际写入地址与读取版本，不接入语言生成。第 2 项仍缺独立见证与学习许可，不调提示、不训练。
+
+第 4 项[延迟使用](../reports/spora-delayed-use-20261217.md)和第 5 项[跨会话草稿复核](../reports/spora-ui-projection-retry-20261217.md)已完成模拟。第 3 项[交叉对照](../reports/spora-history-crossed-20261217.md)与[人物组合复核](../reports/spora-history-holdout-20261217.md)各答对 4/16，均为酸奶，各有 0/8 对双侧正确。[分层复核](../reports/spora-history-sites-20261217.md)完成 CPU、GPU 双向首步，开发组单开 5、17 各答对 0/16。
 
 第 3 项[事件时间线对照](../reports/spora-temporal-labels-20261217.md)中当前投影 8/16，事件顺序 11/16，等长标签无净收益。[按实体选取版本](../reports/spora-effective-time-routing-20261217.md)和[同时间来源并列](../reports/spora-source-ties-20261217.md)已完成有限记忆验证。[历史地址覆盖](../reports/spora-history-layer-address-20261217.md)已修复并核对两个读取点。[共享来源修订](../reports/spora-shared-source-revision-20261217.md)验证了显式依赖传播。
 
