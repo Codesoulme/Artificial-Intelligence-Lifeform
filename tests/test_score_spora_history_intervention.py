@@ -60,6 +60,38 @@ class PairTests(unittest.TestCase):
         self.assertEqual(score.first_difference([3, 2, 0], [3, 2, 1, 0]), 3)
         self.assertEqual(score.first_difference([3], [3, 2]), 2)
 
+    def test_crossed_verification(self):
+        self.tok.encode.return_value = [9]
+        self.tok.decode.side_effect = lambda ids, **kw: (
+            '</think>' + probe.VALUE_WORDS[ids[1]-1] if ids[0] == 9 else '酸奶')
+        rows = self.run_a['rows']
+        template = rows[0]
+        self.run_a['protocol'] = 'crossed-v1'
+        for i, case in enumerate(json.loads(json.dumps(list(probe.crossed_cases())))):
+            value = case['expected']
+            rows[i] = dict(template, **case, prediction=value, tokens=[9, value+1, 0],
+                           steps=3, status=probe.VALUE_WORDS[value],
+                           same_tokens=case['arm'] == 'baseline' or case['mode'] != case['varied'],
+                           logits=str(value))
+        with self.assertRaisesRegex(ValueError, 'Protocol'):
+            self.check()
+        reverse = dict(deepcopy(self.run_a), reverse=True)
+        verified = score.verify_pair(self.run_a, reverse, self.tok, crossed=True)
+        summary = score.summarize_crossed(verified, self.tok)
+        self.assertEqual(summary['groups']['all']['correct'], 16)
+        self.assertEqual(sum(v['both_correct'] for v in summary['pairs'].values()), 8)
+        with self.assertRaisesRegex(ValueError, 'order'):
+            score.verify_run(dict(self.run_a, rows=rows[::-1]), self.tok, reverse=False, crossed=True)
+        for row in rows[2:4]:
+            row.update(tokens=[9, 8, 0], status='酸奶', logits='7')
+        rows[0].update(tokens=[8]*96, steps=96, status='truncated')
+        verified = score.verify_run(self.run_a, self.tok, reverse=False, crossed=True)
+        summary = score.summarize_crossed(verified, self.tok)
+        self.assertEqual(summary['pairs']['current:hold']['both_correct'], 1)
+        self.assertEqual(summary['pairs']['past:switch']['both_correct'], 1)
+        self.assertEqual(summary['groups']['all']['truncated:no_boundary'], 1)
+        self.assertEqual(summary['groups']['all']['correct'], 13)
+
     def test_order_disagreement(self):
         other = dict(deepcopy(self.run_a), reverse=True)
         other['rows'][1]['logits'] = 'different'

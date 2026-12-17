@@ -44,6 +44,19 @@ def cases():
                            expected=past if mode == 'past' else current)
 
 
+def crossed_cases():
+    """Hold one time slot fixed and reverse the target order across subjects."""
+    for subject, peer, targets in [(2, 3, (4, 7)), (5, 6, (7, 4))]:
+        for varied in ('past', 'current'):
+            for mode, marker in [('past', '以前'), ('current', '现在')]:
+                for arm, target in zip(('baseline', 'swap'), targets, strict=True):
+                    old, new = (target, 0) if varied == 'past' else (0, target)
+                    yield dict(question=f'{NAMES[subject]}{marker}喜欢喝什么？',
+                               mode=mode, varied=varied, arm=arm,
+                               events=[(KEYS[subject], old), (KEYS[peer], 3), (KEYS[subject], new)],
+                               expected=old if mode == 'past' else new)
+
+
 def prepare(chat, case):
     question = case['question']
     model = chat.organism
@@ -198,6 +211,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument('output', type=Path)
     parser.add_argument('--reverse', action='store_true')
+    parser.add_argument('--crossed', action='store_true')
     options = parser.parse_args(argv)
     if options.output.exists() or tuple(map(loader.sha, (CHECKPOINT, SELECTOR))) != PINS:
         raise ValueError('Output exists or weight mismatch')
@@ -218,23 +232,33 @@ def main(argv=None):
         chat.base.register_forward_pre_hook(guard_forward)
     for module in (chat.decoder, chat.organism, chat.structural_selector):
         module.eval().requires_grad_(False)
-    rows, samples = [], {}
+    rows, blocks = [], {}
+    plan = list(crossed_cases() if options.crossed else cases())
+    if options.crossed:
+        for index in (0, 4, 7):
+            if len(chat.tokenizer.encode(VALUE_WORDS[index], add_special_tokens=False)) != 1:
+                raise ValueError('Expected single-token targets')
     with torch.inference_mode():
-        for case in list(cases())[::(-1 if options.reverse else 1)]:
+        for case in plan[::(-1 if options.reverse else 1)]:
             progress(f'prepare {len(rows)+1}')
             args, expected, prediction = prepare(chat, case)
             progress(f'generate {len(rows)+1}')
             trace, sample = capture(chat, case['question'], args, expected)
             status = classify(chat.tokenizer, trace['tokens'], case['question'])
             rows.append(dict(**case, **trace, prediction=prediction, status=status))
+            group, samples = blocks.setdefault(case.get('varied'), ([], {}))
+            group.append(rows[-1])
             samples[case['question'], case['arm']] = sample
             print(len(rows), case['question'], case['arm'], status, trace['steps'], flush=True)
-    compare(rows, samples)
+    for group, samples in blocks.values():
+        compare(group, samples)
     peak = torch.cuda.max_memory_allocated()
     result = dict(base=loader.WEIGHT_SHA, pins=PINS, layers=chat.decoder.layer_indices,
                   input_rows=True, streamed_mlps=STREAM_LAYERS, reverse=options.reverse,
                   cap=CAP, reserved=torch.cuda.max_memory_reserved(),
                   peak=peak, limit=LIMIT, rows=rows[::-1] if options.reverse else rows)
+    if options.crossed:
+        result['protocol'] = 'crossed-v1'
     with options.output.open('x', encoding='utf-8') as f:
         json.dump(result, f, ensure_ascii=False, allow_nan=False, indent=2)
     print('peak', peak)

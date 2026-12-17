@@ -31,6 +31,22 @@ class FixedInput(Base):
 
 
 class HistoryInterventionTests(unittest.TestCase):
+    def test_crossed_pairs(self):
+        cases = list(probe.crossed_cases())
+        self.assertEqual(len(cases), 16)
+        self.assertEqual(len({(c['varied'], c['question'], c['arm']) for c in cases}), 16)
+        for a, b in zip(cases[::2], cases[1::2], strict=True):
+            self.assertEqual((a['arm'], b['arm']), ('baseline', 'swap'))
+            self.assertEqual(a['question'], b['question'])
+            self.assertEqual(a['varied'], b['varied'])
+            j = 0 if a['varied'] == 'past' else 2
+            self.assertEqual([i for i in range(3) if a['events'][i] != b['events'][i]], [j])
+            self.assertEqual({a['events'][j][1], b['events'][j][1]}, {4, 7})
+            for case in (a, b):
+                self.assertFalse(set(probe.KEYS[:2]) & {k for k, _ in case['events']})
+                self.assertEqual(case['events'][2-j][1], 0)
+                self.assertEqual(case['expected'], case['events'][0 if case['mode'] == 'past' else 2][1])
+
     def test_one_change_at_a_time(self):
         cases = list(probe.cases())
         self.assertEqual(len(cases), 16)
@@ -74,6 +90,14 @@ class HistoryInterventionTests(unittest.TestCase):
         chat = SimpleNamespace(base=base, decoder=decoder.eval(), organism=model.eval(), tokenizer=tok)
         rows, samples = [], {}
         with torch.inference_mode():
+            for case in probe.crossed_cases():
+                key = case['events'][0][0]
+                soft = tuple(torch.nn.functional.normalize(site.current_basis[key:key+1].float(), dim=-1)
+                             for site in model.memories)
+                args, expected, pred = probe.read_case(model, case, soft)
+                self.assertEqual(pred, case['expected'])
+                trace, _ = probe.capture(chat, case['question'], args, expected)
+                self.assertEqual(len(trace['sites']), 2)
             for case in probe.cases():
                 key = case['events'][0][0]
                 soft = tuple(torch.nn.functional.normalize(site.current_basis[key:key+1].float(), dim=-1)
