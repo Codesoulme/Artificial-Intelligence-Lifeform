@@ -28,7 +28,7 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-**当前接续点（2026-12-17）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 4 项[延迟使用](../reports/spora-delayed-use-20261217.md)和第 5 项[跨会话草稿复核](../reports/spora-ui-projection-retry-20261217.md)已完成模拟。第 3 项承接[旧值替换](../reports/spora-history-intervention-20261217.md)的[交叉对照](../reports/spora-history-crossed-20261217.md)正倒序完全一致。所问时段的变化影响更大，但 4/16 正确均为酸奶，8 对没有双侧正确。继续区分自然进入回答与内容正确，暂不改写入率。第 2 项仍缺独立见证与学习许可，不调提示、不训练。
+**当前接续点（2026-12-17）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 4 项[延迟使用](../reports/spora-delayed-use-20261217.md)和第 5 项[跨会话草稿复核](../reports/spora-ui-projection-retry-20261217.md)已完成模拟。第 3 项承接[旧值替换](../reports/spora-history-intervention-20261217.md)的[交叉对照](../reports/spora-history-crossed-20261217.md)及[人物组合复核](../reports/spora-history-holdout-20261217.md)均正倒序一致。两组各答对 4/16，均为酸奶，各有 0/8 对双侧正确。恢复后在开发组分开检查第 5、17 层对首步选择和回答内容的影响，暂不改写入率。第 2 项仍缺独立见证与学习许可，不调提示、不训练。
 
 第 3 项[事件时间线对照](../reports/spora-temporal-labels-20261217.md)中当前投影 8/16，事件顺序 11/16，等长标签无净收益。[按实体选取版本](../reports/spora-effective-time-routing-20261217.md)和[同时间来源并列](../reports/spora-source-ties-20261217.md)已完成有限记忆验证。[历史地址覆盖](../reports/spora-history-layer-address-20261217.md)已修复并核对两个读取点。[共享来源修订](../reports/spora-shared-source-revision-20261217.md)验证了显式依赖传播。
 
