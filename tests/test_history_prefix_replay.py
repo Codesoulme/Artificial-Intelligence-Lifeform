@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import torch
 
@@ -93,6 +93,60 @@ class PrefixReplayTests(unittest.TestCase):
                 audit.full_first(self.snapshots, dict(self.receipts, **{'64': 'wrong'}), self.tails)
             split.assert_not_called()
 
+    def test_lazy_midpoint_is_not_restored_for_a_stable_full_page(self):
+        restore = Mock(side_effect=AssertionError('unexpected midpoint restore'))
+        reads, route = audit.full_first({64: self.snapshots[64]}, self.receipts, self.tails,
+                                        restore_midpoint=restore)
+        self.assertEqual(route, 'full')
+        restore.assert_not_called()
+        for vector, target in zip(reads, self.targets, strict=True):
+            torch.testing.assert_close(vector, target, atol=1e-5, rtol=0)
+
+    def test_lazy_midpoint_is_restored_once_after_full_page_rejection(self):
+        k = self.snapshots[64][0][0][2]
+        k[:, 32] = k[:, 0]
+        self.rebind()
+        restore = Mock(return_value=self.snapshots[32])
+        reads, route = audit.full_first({64: self.snapshots[64]}, self.receipts, self.tails,
+                                        restore_midpoint=restore)
+        self.assertEqual(route, 'split')
+        restore.assert_called_once_with()
+        self.assertTrue(all(torch.isfinite(x).all() for x in reads))
+
+    def test_lazy_midpoint_missing_binding_rejects_without_restore(self):
+        k = self.snapshots[64][0][0][2]
+        k[:, 32] = k[:, 0]
+        self.rebind()
+        restore = Mock(side_effect=AssertionError('must not restore without binding'))
+        receipts = dict(self.receipts)
+        del receipts['32']
+        with self.assertRaises(audit.bound.UnboundPage):
+            audit.full_first({64: self.snapshots[64]}, receipts, self.tails,
+                             restore_midpoint=restore)
+        restore.assert_not_called()
+
+    def test_bad_full_inputs_never_trigger_replay(self):
+        restore = Mock()
+        for snapshots, receipts, tails in [({}, self.receipts, self.tails),
+                                          (self.snapshots, {}, self.tails),
+                                          (self.snapshots, self.receipts, {64: 'wrong'})]:
+            with self.assertRaises(audit.bound.UnboundPage):
+                audit.full_first({n: p for n, p in snapshots.items() if n == 64}, receipts,
+                                 tails, restore_midpoint=restore)
+        restore.assert_not_called()
+
+    def test_bad_restored_state_cannot_be_hidden_by_fallback(self):
+        k = self.snapshots[64][0][0][2]
+        k[:, 32] = k[:, 0]
+        self.rebind()
+        page, rev = self.snapshots[32]
+        for pair in (None, self.snapshots[64], (page, dict(rev, journal_tail='wrong'))):
+            restore = Mock(return_value=pair)
+            with self.assertRaises(audit.bound.UnboundPage):
+                audit.full_first({64: self.snapshots[64]}, self.receipts, self.tails,
+                                 restore_midpoint=restore)
+            restore.assert_called_once_with()
+
     def test_invalid_pairs_are_rejected_before_solving(self):
         for field, value in [('base', '1' * 64), ('encoding', 3), ('ridge', .02), ('keys', [0] * 32)]:
             rev = self.snapshots[32][1]
@@ -121,6 +175,11 @@ class PrefixReplayTests(unittest.TestCase):
                         k[:, pos] = k[:, pos + 1]
                 self.rebind()
                 selected, qr, details = self.read()
+                lazy, route = audit.full_first({64: self.snapshots[64]}, self.receipts, self.tails,
+                                               restore_midpoint=lambda: self.snapshots[32])
+                self.assertEqual(route, 'raw')
+                for candidate, original in zip(lazy, selected, strict=True):
+                    self.assertTrue(torch.equal(candidate, original))
                 self.assertTrue(details['fallback'])
                 self.assertIsNone(qr)
                 for result, (m, _, k) in zip(selected, self.snapshots[64][0], strict=True):

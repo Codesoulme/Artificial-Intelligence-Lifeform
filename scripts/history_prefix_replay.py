@@ -74,14 +74,24 @@ def split_read(snapshots, receipts, tails):
                        conditions=[d.get('condition') for d in heads + ends])
 
 
-def full_first(snapshots, receipts, tails):
-    """Use the midpoint only when the original full-page numerical gate rejects."""
+def full_first(snapshots, receipts, tails, *, restore_midpoint=None):
+    """Restore a bound midpoint only on numerical rejection of the full page."""
+    if END not in snapshots:
+        raise bound.UnboundPage('Missing full page')
     page, rev = snapshots[END]
     if rev['cursor'] != END or not tails.get(END) or rev['journal_tail'] != tails[END]:
         raise bound.UnboundPage('Unexpected full-page version')
     original, _, fallback = bound.checked_read(page, rev, receipts.get(str(END)))
     if not fallback:
         return original, 'full'
+    if SPLIT not in snapshots and restore_midpoint is not None:
+        if not receipts.get(str(SPLIT)) or not tails.get(SPLIT):
+            raise bound.UnboundPage('Missing midpoint binding')
+        restored = restore_midpoint()
+        if not isinstance(restored, tuple) or len(restored) != 2:
+            raise bound.UnboundPage('Invalid midpoint restore')
+        snapshots = dict(snapshots)
+        snapshots[SPLIT] = restored
     result, _, details = split_read(snapshots, receipts, tails)
     return result, 'raw' if details['fallback'] else 'split'
 
@@ -100,14 +110,14 @@ def holdout_event(order, t):
     return dict(bound.event_at(order, t), value=(5*t + 3*(t//4) + 2) % 8)
 
 
-def archive(root, name, order, change, base, entry):
+def archive(root, name, order, change, base, entry, *, event_fn=previous.event):
     path = bound.journal.journal_path(root / name)
     data = bound.journal.load_journal(path, base)
     rows = data['events']
     if data['digest'] != entry['journal'] or len(rows) != END:
         raise bound.UnboundPage('Journal differs from recorded experiment')
     for t, row in enumerate(rows):
-        event = holdout_event(order, t) if change is None else previous.event(order, t, change=change)
+        event = holdout_event(order, t) if change is None else event_fn(order, t, change=change)
         if bound.fingerprint(row['event']) != bound.fingerprint(event):
             raise bound.UnboundPage('Unexpected recorded event')
     return rows, path.stat().st_size

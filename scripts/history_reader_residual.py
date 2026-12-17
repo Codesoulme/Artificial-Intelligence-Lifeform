@@ -79,20 +79,24 @@ def measure(reader, state, page, rev, receipt, hidden):
     # Keep all inputs local so no re-fetch from the live page can bypass validation.
     snapshot = [tuple(x.detach().clone() for x in site) for site in page]
     selected, diagnostics, fallback = bound.checked_read(snapshot, rev, receipt)
+    results = read_column(reader, state, snapshot, selected, fallback, hidden, 0)
+    spectrum = [d.get('rejected') for d in diagnostics]
+    return dict(key=rev['keys'][0], fallback=fallback, rejected_spectra=spectrum, residuals=results)
+
+
+def read_column(reader, state, snapshot, selected, fallback, hidden, column):
     results = {}
-    key = rev['keys'][0]
     for i, (matrix, _, addresses) in enumerate(snapshot):
-        address = addresses[:, 0].reshape(1, -1).contiguous()
+        address = addresses[:, column].reshape(1, -1).contiguous()
         current_args = ([state.current[i]], i, state.current_addresses[i])
         for kind, x in hidden.items():
             before = reader(x, *current_args)
-            replacement = None if fallback else selected[i][:, 0].reshape(1, -1)
+            replacement = None if fallback else selected[i][:, column].reshape(1, -1)
             pair = residuals(reader, x, i, matrix.unsqueeze(0), address, replacement)
             if not torch.equal(before, reader(x, *current_args)):
                 raise ValueError('Current path changed')
             results[kind, i] = pair
-    spectrum = [d.get('rejected') for d in diagnostics]
-    return dict(key=key, fallback=fallback, rejected_spectra=spectrum, residuals=results)
+    return results
 
 
 def replay(root, probe, model, reader, name, order, change, manifest, hidden):

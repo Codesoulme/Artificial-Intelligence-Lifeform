@@ -5,9 +5,34 @@ from unittest.mock import Mock
 import torch
 
 from scripts import history_reader_residual as audit
+from scripts import history_demand as demand
 
 
 class ResidualTests(unittest.TestCase):
+    def test_matched_suffix_changes_leave_all_other_events_untouched(self):
+        probe = SimpleNamespace(KEYS=(6, 22, 35, 51, 16, 27, 42, 10))
+        model = SimpleNamespace(config=SimpleNamespace(key_count=64))
+        orders = list(demand.orders(probe, model))
+        self.assertEqual(len(orders), 4)
+        for _, order in orders:
+            baseline = [demand.event(order, t, change='baseline') for t in range(64)]
+            for arm, pos in [('target', 40), ('later', 44), ('peer', 45)]:
+                rows = [demand.event(order, t, change=arm) for t in range(64)]
+                self.assertEqual([(i, k) for i, row in enumerate(rows) for k in row
+                                  if baseline[i][k] != row[k]], [(pos, 'value')])
+                self.assertEqual(rows[pos]['key'] == rows[40]['key'], arm != 'peer')
+                for i in range(4, 64):
+                    self.assertNotEqual(rows[i]['value'], rows[i - 4]['value'])
+
+    def test_selected_column_and_native_fallback(self):
+        selected = [-torch.eye(8)] * 2
+        for fallback in (True, False):
+            results = audit.read_column(self.reader, self.current, self.page, selected, fallback,
+                                        {'x': torch.zeros(1, 1, 8)}, 6)
+            for raw, fixed in results.values():
+                self.assertTrue(torch.equal(raw, .25 * torch.eye(8)[None, 6:7]))
+                self.assertTrue(torch.equal(fixed, raw if fallback else -raw))
+
     def test_every_arm_has_exactly_one_change_including_two_key_fallback(self):
         for name, order in audit.ORDERS.items():
             rows = {arm: [audit.event(order, t, change=arm) for t in range(64)] for arm in audit.CHANGES}
