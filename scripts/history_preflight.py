@@ -36,8 +36,8 @@ def check(stage, minimum=LOAD_MIN, *, vram=None, vram_min=None):
         raise RuntimeError(f"Stopped after {stage}: {', '.join(failed)}")
 
 
-def run(reverse_output=None, *, crossed_output=None, crossed_reverse=False):
-    if (reverse_output and crossed_output) or (crossed_reverse and not crossed_output):
+def run(reverse_output=None, *, crossed_output=None, crossed_reverse=False, holdout=False):
+    if (reverse_output and crossed_output) or ((crossed_reverse or holdout) and not crossed_output):
         raise ValueError('Choose a single output and protocol')
     output = reverse_output or crossed_output
     if output is not None and output.exists():
@@ -58,7 +58,8 @@ def run(reverse_output=None, *, crossed_output=None, crossed_reverse=False):
     if reverse_output is not None:
         probe.main([str(reverse_output), '--reverse'])
     elif crossed_output is not None:
-        probe.main([str(crossed_output), '--crossed'] + (['--reverse'] if crossed_reverse else []))
+        protocol = '--holdout' if holdout else '--crossed'
+        probe.main([str(crossed_output), protocol] + (['--reverse'] if crossed_reverse else []))
 
 
 if __name__ == '__main__':
@@ -67,6 +68,7 @@ if __name__ == '__main__':
     outputs.add_argument('--reverse-output', type=Path, help='Run the original probe after checks pass')
     outputs.add_argument('--crossed-output', type=Path)
     parser.add_argument('--crossed-reverse', action='store_true')
+    parser.add_argument('--holdout', action='store_true')
     args = parser.parse_args()
     try:
         run(**vars(args))

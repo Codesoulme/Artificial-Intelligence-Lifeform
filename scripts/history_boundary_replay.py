@@ -21,7 +21,11 @@ def replay(probe, chat, row, boundary):
     args, expected, prediction = probe.prepare(chat, row)
     trace, (probs, _) = probe.capture(chat, row['question'], args, expected, limit=1)
     check_step(row, prediction, trace)
-    if int(probs.argmax()) != trace['tokens'][0]:
+    return boundary_stats(probs, boundary, trace['tokens'][0])
+
+
+def boundary_stats(probs, boundary, first):
+    if int(probs.argmax()) != first:
         raise ValueError('First token is not the raw greedy choice')
     p = probs[boundary]
     return dict(probability=float(p), rank=1 + int((probs > p).sum()))

@@ -44,9 +44,10 @@ def cases():
                            expected=past if mode == 'past' else current)
 
 
-def crossed_cases():
+def crossed_cases(*, holdout=False):
     """Hold one time slot fixed and reverse the target order across subjects."""
-    for subject, peer, targets in [(2, 3, (4, 7)), (5, 6, (7, 4))]:
+    left, right = (0, 1) if holdout else (2, 5)
+    for subject, peer, targets in [(left, 3, (4, 7)), (right, 6, (7, 4))]:
         for varied in ('past', 'current'):
             for mode, marker in [('past', '以前'), ('current', '现在')]:
                 for arm, target in zip(('baseline', 'swap'), targets, strict=True):
@@ -234,14 +235,20 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument('output', type=Path)
     parser.add_argument('--reverse', action='store_true')
-    parser.add_argument('--crossed', action='store_true')
+    protocol = parser.add_mutually_exclusive_group()
+    protocol.add_argument('--crossed', action='store_true')
+    protocol.add_argument('--holdout', action='store_true')
     options = parser.parse_args(argv)
     if options.output.exists():
         raise ValueError('Output exists')
     chat = load_frozen()
     rows, blocks = [], {}
-    plan = list(crossed_cases() if options.crossed else cases())
-    if options.crossed:
+    crossed = options.crossed or options.holdout
+    plan = list(crossed_cases(holdout=options.holdout) if crossed else cases())
+    if options.holdout:
+        from scripts.history_boundary_replay import boundary_stats
+        boundary, = chat.tokenizer.encode('</think>', add_special_tokens=False)
+    if crossed:
         for index in (0, 4, 7):
             if len(chat.tokenizer.encode(VALUE_WORDS[index], add_special_tokens=False)) != 1:
                 raise ValueError('Expected single-token targets')
@@ -251,6 +258,11 @@ def main(argv=None):
             args, expected, prediction = prepare(chat, case)
             progress(f'generate {len(rows)+1}')
             trace, sample = capture(chat, case['question'], args, expected)
+            if options.holdout:
+                first = trace['tokens'][0]
+                stats = boundary_stats(sample[0], boundary, first)
+                trace['boundary'] = dict(**stats, greedy=first,
+                                         tied_top=int((sample[0] == sample[0][first]).sum()))
             status = classify(chat.tokenizer, trace['tokens'], case['question'])
             rows.append(dict(**case, **trace, prediction=prediction, status=status))
             group, samples = blocks.setdefault(case.get('varied'), ([], {}))
@@ -264,8 +276,8 @@ def main(argv=None):
                   input_rows=True, streamed_mlps=STREAM_LAYERS, reverse=options.reverse,
                   cap=CAP, reserved=torch.cuda.max_memory_reserved(),
                   peak=peak, limit=LIMIT, rows=rows[::-1] if options.reverse else rows)
-    if options.crossed:
-        result['protocol'] = 'crossed-v1'
+    if crossed:
+        result['protocol'] = 'crossed-holdout-v1' if options.holdout else 'crossed-v1'
     with options.output.open('x', encoding='utf-8') as f:
         json.dump(result, f, ensure_ascii=False, allow_nan=False, indent=2)
     print('peak', peak)

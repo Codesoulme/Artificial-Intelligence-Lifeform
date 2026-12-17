@@ -11,17 +11,37 @@ from scripts import probe_spora_history_intervention as probe
 from scripts.history_boundary_audit import TOKENIZER_PINS, truncation_stage
 
 
-def verify_run(result, tok, *, reverse, crossed=False):
+def verify_boundary(row, boundary):
+    stats = row.get('boundary')
+    if not isinstance(stats, dict):
+        raise ValueError('Missing boundary observation')
+    p, rank, first, ties = (stats.get(k) for k in ('probability', 'rank', 'greedy', 'tied_top'))
+    # The rank counts strictly larger probabilities; argmax breaks ties by index.
+    if (type(p) is not float or not 0 <= p <= 1
+            or type(rank) is not int or not 1 <= rank <= 151936
+            or type(first) is not int or first != row['tokens'][0]
+            or type(ties) is not int or not 1 <= ties <= 151936
+            or p * max(rank, ties) > 1 + 1e-12
+            or (rank == 1 and (p < 1 / 151936 or first > boundary
+                               or (ties == 1 and first != boundary)))
+            or (rank > 1 and (first == boundary or ties >= rank))):
+        raise ValueError('Inconsistent boundary observation')
+
+
+def verify_run(result, tok, *, reverse, crossed=False, holdout=False):
     protocol = dict(base=probe.loader.WEIGHT_SHA, pins=list(probe.PINS), layers=[5, 17],
                     input_rows=True, streamed_mlps=list(probe.STREAM_LAYERS),
                     cap=probe.CAP, limit=96)
-    if (result.get('protocol') != ('crossed-v1' if crossed else None)
+    name = 'crossed-holdout-v1' if holdout else 'crossed-v1' if crossed else None
+    if ((crossed and holdout) or result.get('protocol') != name
             or type(reverse) is not bool or result['reverse'] is not reverse
             or any(result[k] != v for k, v in protocol.items())
             or not 0 < result['peak'] <= result['reserved'] <= probe.CAP):
         raise ValueError('Protocol or allocator mismatch')
     rows = result['rows']
-    plan = probe.crossed_cases() if crossed else probe.cases()
+    plan = probe.crossed_cases(holdout=holdout) if crossed or holdout else probe.cases()
+    if holdout:
+        boundary, = tok.encode('</think>', add_special_tokens=False)
     for row, case in zip(rows, plan, strict=True):
         if any(row[k] != v for k, v in json.loads(json.dumps(case)).items()):
             raise ValueError('Unexpected case or order')
@@ -47,6 +67,12 @@ def verify_run(result, tok, *, reverse, crossed=False):
             raise ValueError('Inconsistent paired metrics')
         if row['logits'] == ref['logits'] and row['first_tv'] != 0:
             raise ValueError('Inconsistent first distribution')
+        if holdout:
+            verify_boundary(row, boundary)
+            change = abs(row['boundary']['probability'] - ref['boundary']['probability'])
+            if (change > row['first_tv'] + 1e-12
+                    or (row['logits'] == ref['logits'] and row['boundary'] != ref['boundary'])):
+                raise ValueError('Inconsistent paired boundary')
         for i, site in enumerate(row['sites']):
             base_site = ref['sites'][i]
             if (site['address'] != base_site['address']
@@ -59,9 +85,9 @@ def verify_run(result, tok, *, reverse, crossed=False):
     return rows
 
 
-def verify_pair(forward, reverse, tok, *, crossed=False):
-    rows = verify_run(forward, tok, reverse=False, crossed=crossed)
-    if rows != verify_run(reverse, tok, reverse=True, crossed=crossed):
+def verify_pair(forward, reverse, tok, *, crossed=False, holdout=False):
+    rows = verify_run(forward, tok, reverse=False, crossed=crossed, holdout=holdout)
+    if rows != verify_run(reverse, tok, reverse=True, crossed=crossed, holdout=holdout):
         raise ValueError('Run order affected observations')
     return rows
 
@@ -96,9 +122,10 @@ def summarize(rows):
     return answer
 
 
-def summarize_crossed(rows, tok):
+def summarize_crossed(rows, tok, *, holdout=False):
     """Only consume verified rows, in canonical order."""
     groups, pairs, details = {}, {}, []
+    contrasts = []
     boundary, = tok.encode('</think>', add_special_tokens=False)
     for a, b in zip(rows[::2], rows[1::2], strict=True):
         role = 'switch' if a['mode'] == a['varied'] else 'hold'
@@ -122,7 +149,19 @@ def summarize_crossed(rows, tok):
             details.append(dict(question=row['question'], varied=row['varied'], word=word,
                                 status=row['status'], first_tv=row['first_tv'], **flags))
         pair['both_correct'] += int(both and (a['status'] != b['status']) == (role == 'switch'))
-    return dict(groups=groups, pairs=pairs, observations=details)
+        if holdout and role == 'switch':
+            soy, yogurt = sorted((a, b), key=lambda r: r['expected'])
+            contrasts.append(dict(
+                question=a['question'], both_correct=both,
+                higher=yogurt['boundary']['probability'] > soy['boundary']['probability'],
+                better_rank=yogurt['boundary']['rank'] < soy['boundary']['rank'],
+                targets={probe.VALUE_WORDS[r['expected']]: dict(
+                    probability=r['boundary']['probability'], rank=r['boundary']['rank'],
+                    first=r['tokens'][0] == boundary) for r in (soy, yogurt)}))
+    result = dict(groups=groups, pairs=pairs, observations=details)
+    if holdout:
+        result['contrasts'] = contrasts
+    return result
 
 
 def verified_tokenizer():
@@ -137,7 +176,9 @@ def verified_tokenizer():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--crossed', action='store_true')
+    protocol = parser.add_mutually_exclusive_group()
+    protocol.add_argument('--crossed', action='store_true')
+    protocol.add_argument('--holdout', action='store_true')
     parser.add_argument('--audit-forward', action='store_true',
                         help='Verify one forward run without scoring')
     parser.add_argument('files', type=Path, nargs='+')
@@ -148,17 +189,19 @@ def main():
     files = [p.read_bytes() for p in options.files]
     runs = [json.loads(data) for data in files]
     if options.audit_forward:
-        rows = verify_run(runs[0], tok, reverse=False, crossed=options.crossed)
+        rows = verify_run(runs[0], tok, reverse=False, crossed=options.crossed, holdout=options.holdout)
         print(json.dumps(dict(paired=False, direction='forward', rows=len(rows),
                               sha256=sha256(files[0]).hexdigest())))
         return
-    rows = verify_pair(*runs, tok, crossed=options.crossed)
+    rows = verify_pair(*runs, tok, crossed=options.crossed, holdout=options.holdout)
+    scores = (summarize_crossed(rows, tok, holdout=options.holdout)
+              if options.crossed or options.holdout else summarize(rows))
     truncations = Counter(truncation_stage(tok, row['tokens']) for row in rows
                           if row['status'] == 'truncated')
     print(json.dumps(dict(sha256=[sha256(data).hexdigest() for data in files],
                           truncations=truncations,
                           peaks=[(r['peak'], r['reserved']) for r in runs],
-                          scores=summarize_crossed(rows, tok) if options.crossed else summarize(rows)),
+                          scores=scores),
                      indent=2, allow_nan=False))
 
 

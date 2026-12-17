@@ -92,6 +92,50 @@ class PairTests(unittest.TestCase):
         self.assertEqual(summary['groups']['all']['truncated:no_boundary'], 1)
         self.assertEqual(summary['groups']['all']['correct'], 13)
 
+    def test_holdout_plan(self):
+        cases = list(probe.crossed_cases(holdout=True))
+        self.assertEqual(len(cases), 16)
+        for i, (case, dev) in enumerate(zip(cases, probe.crossed_cases(), strict=True)):
+            name, key = ('小林', 6) if i < 8 else ('阿宁', 22)
+            events = list(dev['events'])
+            for j in (0, 2):
+                events[j] = (key, events[j][1])
+            self.assertEqual(case, dict(dev, question=name + dev['question'][2:], events=events))
+
+    def test_holdout_pair(self):
+        self.tok.encode.return_value = [9]
+        self.tok.decode.side_effect = lambda ids, **kw: '</think>' + probe.VALUE_WORDS[ids[1]-1]
+        rows = []
+        for case in json.loads(json.dumps(list(probe.crossed_cases(holdout=True)))):
+            value = case['expected']
+            first = 9 if value == 7 else 8
+            stats = dict(probability=.7 if first == 9 else .1, rank=1 if first == 9 else 3,
+                         greedy=first, tied_top=1)
+            rows.append(dict(self.run_a['rows'][0], **case, tokens=[first, value+1, 0], steps=3,
+                             prediction=value, status=probe.VALUE_WORDS[value], boundary=stats,
+                             logits=str(value), first_tv=.65 if case['arm'] == 'swap' and value else 0.,
+                             same_tokens=case['arm'] == 'baseline' or value == 0))
+        run = dict(self.run_a, rows=rows, protocol='crossed-holdout-v1')
+        reverse = dict(deepcopy(run), reverse=True)
+        verified = score.verify_pair(run, reverse, self.tok, holdout=True)
+        pairs = score.summarize_crossed(verified, self.tok, holdout=True)['contrasts']
+        self.assertEqual(len(pairs), 4)
+        for pair in pairs:
+            self.assertTrue(pair['higher'] and pair['better_rank'] and pair['both_correct'])
+            self.assertTrue(pair['targets']['酸奶']['first'])
+            self.assertFalse(pair['targets']['豆浆']['first'])
+        for args in ({}, dict(crossed=True), dict(crossed=True, holdout=True)):
+            with self.assertRaisesRegex(ValueError, 'Protocol'):
+                score.verify_run(run, self.tok, reverse=False, **args)
+        with self.assertRaisesRegex(ValueError, 'order'):
+            score.verify_run(dict(run, rows=rows[::-1]), self.tok, reverse=False, holdout=True)
+        saved = rows[0]['boundary']
+        for change in (dict(probability=float('nan')), dict(probability=-.1), dict(probability=.01),
+                       dict(rank=True), dict(rank=0), dict(rank=1), dict(greedy=9), dict(tied_top=3)):
+            rows[0]['boundary'] = dict(saved, **change)
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'boundary'):
+                score.verify_run(run, self.tok, reverse=False, holdout=True)
+
     def test_order_disagreement(self):
         other = dict(deepcopy(self.run_a), reverse=True)
         other['rows'][1]['logits'] = 'different'

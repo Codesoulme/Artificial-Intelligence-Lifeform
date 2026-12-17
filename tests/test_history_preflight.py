@@ -87,6 +87,16 @@ class PreflightTests(unittest.TestCase):
         pre.run(Path('unused-reverse.json'))
         self.probe.main.assert_called_once_with(['unused-reverse.json', '--reverse'])
 
+    def test_holdout_requires_crossed_output(self):
+        for args in ({}, dict(reverse_output=Path('unused.json'))):
+            with self.assertRaises(ValueError):
+                pre.run(**args, holdout=True)
+        with self.assertRaises(FileExistsError):
+            pre.run(crossed_output=Path(__file__), holdout=True)
+        self.load.assert_not_called()
+        pre.run(crossed_output=Path('unused.json'), holdout=True, crossed_reverse=True)
+        self.probe.main.assert_called_once_with(['unused.json', '--holdout', '--reverse'])
+
     def test_crossed_output(self):
         with self.assertRaises(ValueError):
             pre.run(crossed_reverse=True)
