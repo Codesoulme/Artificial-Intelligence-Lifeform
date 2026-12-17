@@ -99,13 +99,13 @@ def fresh(probe, model):
 
 
 def event_at(order, t):
-    return dict(schema_version=journal.EVENT_SCHEMA_VERSION, key=order[t % 4],
+    return dict(schema_version=journal.EVENT_SCHEMA_VERSION, key=order[t % len(order)],
                 value=(t // 4 + 3 * (t % 4)) % 8, source='direct', quality=1., valid_at=t,
                 cursor_before=t, cursor_after=t + 1, pages_before=1, pages_after=1,
                 action='new' if t < 4 else 'correct')
 
 
-def record(root, probe, model, name, order):
+def record(root, probe, model, name, order, *, make_event=event_at):
     base = probe.PINS[0]
     path = journal.ensure_journal(root / name, base)
     digest = journal.file_sha256(path)
@@ -113,7 +113,7 @@ def record(root, probe, model, name, order):
     receipts = {}
     with capture(model) as columns:
         for t in range(max(PREFIXES)):
-            event = event_at(order, t)
+            event = make_event(order, t)
             state, decision = probe.observe_sourced(model, state, event['key'], event['value'], 'direct', 1., t)
             if (decision['action'] != event['action'] or decision['history_time'] != t
                     or not decision['current_write'] or state.cursor != t + 1
