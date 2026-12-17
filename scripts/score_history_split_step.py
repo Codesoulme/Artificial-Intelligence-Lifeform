@@ -60,6 +60,7 @@ def verify_reads(pair, probe, prompt, page, selected):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('archives', nargs=2, type=Path)
+    parser.add_argument('--compact', action='store_true')
     args = parser.parse_args()
     if torch.version.cuda is not None:
         raise RuntimeError('Use CPU-only torch')
@@ -67,7 +68,7 @@ def main():
     from scripts import score_spora_history_intervention as score
     from scripts.deepseek_spora_delayed_fact_audit import load_individual_from_verified_checkpoint
     probe = score.probe
-    meta = step.metadata(probe)
+    meta = step.metadata(probe, args.compact)
     rows = validate_pair(*(json.loads(p.read_bytes()) for p in args.archives), meta)
     for path in args.archives:
         step.progress.verify_scores(path, rows)

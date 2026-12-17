@@ -8,9 +8,13 @@ import sys
 from unittest.mock import patch
 
 from scripts import history_split_progress as progress
+from scripts import history_compact_cpu as compact
 
 if __name__ == '__main__' and sys.platform == 'win32' and not {'-h', '--help'}.intersection(sys.argv):
-    progress.preflight()
+    if '--compact' in sys.argv:
+        compact.check('before imports', 1664)
+    else:
+        progress.preflight()
 
 import torch
 
@@ -117,16 +121,17 @@ def summarize(rows):
                     for arm in demand.CHANGES} for label, arms in rows.items()}
 
 
-def metadata(probe):
-    sources = (probe, cpu, demand, demand.replay, demand.bound, demand.bound.study, progress,
+def metadata(probe, use_compact=False):
+    from scripts import history_row_loader
+    sources = (probe, cpu, compact, history_row_loader, demand, demand.replay, demand.bound, demand.bound.study, progress,
                sites, probe.runtime, probe.loader)
     return dict(manifest=MANIFEST, base=probe.loader.WEIGHT_SHA, pins=list(probe.PINS),
-                torch=torch.__version__, question=QUESTION,
+                torch=torch.__version__, question=QUESTION, compact=use_compact,
                 code=[sha256(Path(f).read_bytes()).hexdigest() for f in
                       [__file__, *(m.__file__ for m in sources)]])
 
 
-def start(score, reverse, output):
+def start(score, reverse, output, use_compact=False):
     probe = score.probe
     root = probe.ROOT / 'history-split-pairs-20261218-a'
     raw = (root / 'bindings.json').read_bytes()
@@ -136,7 +141,7 @@ def start(score, reverse, output):
     tok = score.verified_tokenizer()
     question_tokens = tok.encode(QUESTION, add_special_tokens=False)
     del tok
-    chat = cpu.load_cpu(probe)
+    chat = compact.load(probe) if use_compact else cpu.load_cpu(probe)
     if (chat.tokenizer.encode(QUESTION, add_special_tokens=False) != question_tokens
             or tuple(chat.decoder.layer_indices) != (5, 17)):
         raise ValueError('Tokenizer or layer mismatch')
@@ -160,14 +165,15 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--reverse', action='store_true')
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--compact', action='store_true')
     opts = parser.parse_args()
     if torch.version.cuda is not None:
         raise RuntimeError('Require CPU-only build')
     torch.set_num_threads(1)
     from scripts import score_spora_history_intervention as score
-    meta = dict(metadata(score.probe), reverse=opts.reverse)
+    meta = dict(metadata(score.probe, opts.compact), reverse=opts.reverse)
     rows = progress.collect(opts.output, meta, demand.SPLIT_LABELS, demand.CHANGES, MODES,
-                            opts.resume, lambda: start(score, opts.reverse, opts.output),
+                            opts.resume, lambda: start(score, opts.reverse, opts.output, opts.compact),
                             lambda rows: finish(opts.output, rows))
     print(sites.signature(rows))
 
