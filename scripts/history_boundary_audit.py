@@ -84,17 +84,24 @@ def audit(run, tok, eos):
                 target_lengths=lengths, distinct_reported_correct=len(sequences), groups=groups)
 
 
-def main():
+def pinned_tokenizer():
     from tokenizers import Tokenizer
 
-    parser = argparse.ArgumentParser()
-    parser.add_argument('file', type=Path)
-    args = parser.parse_args()
     files = {name: (MODEL / name).read_bytes() for name in TOKENIZER_PINS}
     if any(sha256(files[name]).hexdigest() != pin for name, pin in TOKENIZER_PINS.items()):
         raise ValueError('Tokenizer mismatch')
     tok = Tokenizer.from_buffer(files['tokenizer.json'])
     eos = tok.token_to_id(json.loads(files['tokenizer_config.json'])['eos_token']['content'])
+    if eos is None:
+        raise ValueError('Missing EOS')
+    return tok, eos
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('file', type=Path)
+    args = parser.parse_args()
+    tok, eos = pinned_tokenizer()
     data = args.file.read_bytes()
     result = audit(json.loads(data), tok, eos)
     print(json.dumps(dict(sha256=sha256(data).hexdigest(), **result), ensure_ascii=False, indent=2))
