@@ -241,6 +241,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 [小林、阿宁复核](../reports/spora-history-holdout-20261217.md)完成：四对的概率与名次方向全部复现，结构读对 16/16，严格回答正确 4/16，双侧通过 0/8。恢复后先检查第 2 项许可、回顾[旧分层对照](../reports/continuous-reader-site-causal-audit-20261112.md)并查最新原始研究。用开发组比较两处都关、仅第 5 层、仅第 17 层和两处都开，不加回答前缀，分别评估自然进入回答和内容正确性。留出组不用于调参。预算延长另做配对，不改原分。暂不训练、扩容或改默认入口。
 
+第 3 项[分层复核](../reports/spora-history-sites-20261217.md)：CPU 首对双向一致，仅开 17 时换为酸奶，结束标记概率升高但名次从 4 退到 6。下一步先核查 `runs/research/history-sites-cpu-full-20261217-{a,b}.json`、同名 `.partial` 和进程，勿重复启动。正序、倒序和验档均用 `--full`，仅倒序采集加 `--reverse`。保留原 GPU 首步及自然回答协议；不挤占本机服务，不把单题结果外推至全组。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。

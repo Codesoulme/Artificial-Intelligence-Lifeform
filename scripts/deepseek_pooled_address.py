@@ -67,7 +67,7 @@ def question_mask(offsets, attention_mask, texts, questions):
 
 @torch.no_grad()
 def extract(model, tokenizer, questions, batch_size=8, question_only=True, hidden_indices=(6, 18), *,
-            user_prefix='', last_logit_only=False):
+            user_prefix='', last_logit_only=False, device='cuda'):
     if (len(hidden_indices) != 2 or any(type(index) is not int or index < 1 for index in hidden_indices)
             or hidden_indices[0] == hidden_indices[1]):
         raise ValueError('Two distinct positive hidden-state indices are required')
@@ -83,7 +83,7 @@ def extract(model, tokenizer, questions, batch_size=8, question_only=True, hidde
     features = None
     forward_args = {'logits_to_keep': 1} if last_logit_only else {}
     for offset in range(0, len(texts), batch_size):
-        inputs = {k: v[offset:offset + batch_size].to('cuda') for k, v in encoded.items()}
+        inputs = {k: v[offset:offset + batch_size].to(device) for k, v in encoded.items()}
         output = model(**inputs, use_cache=False, output_hidden_states=True, **forward_args)
         if max(hidden_indices) >= len(output.hidden_states):
             raise ValueError('Hidden-state index outside model')

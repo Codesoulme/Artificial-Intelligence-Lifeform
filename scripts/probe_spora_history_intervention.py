@@ -61,8 +61,10 @@ def crossed_cases(*, holdout=False):
 def prepare(chat, case):
     question = case['question']
     model = chat.organism
-    features, masks = extract(chat.base, chat.tokenizer, [question], batch_size=1, last_logit_only=True)
-    soft = chat.structural_selector(features.cuda(), masks.cuda())
+    device = next(model.parameters()).device
+    features, masks = extract(chat.base, chat.tokenizer, [question], batch_size=1,
+                              last_logit_only=True, device=device)
+    soft = chat.structural_selector(features.to(device), masks.to(device))
     keys = [int((a[0] @ b.T).argmax()) for a, b in zip(soft, chat.structural_bases)]
     key = case['events'][0][0]
     mode = case['mode']

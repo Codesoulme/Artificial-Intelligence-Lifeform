@@ -108,7 +108,7 @@ def packed_weights(stream, tensors, data_start, file_size, device):
     return weights
 
 
-def load_history_base():
+def load_history_base(*, device='cuda'):
     path = loader.MODEL / 'model.safetensors'
     stamp = InputRows.identity(path.stat())
     if loader.sha(path) != loader.WEIGHT_SHA:
@@ -120,7 +120,7 @@ def load_history_base():
     with torch.device('meta'):
         base = loader.AutoModelForCausalLM.from_config(config, torch_dtype=torch.float16,
                                                       attn_implementation='sdpa')
-    base.model.rotary_emb = loader.Qwen2RotaryEmbedding(config=config).to('cuda')
+    base.model.rotary_emb = loader.Qwen2RotaryEmbedding(config=config).to(device)
     with path.open('rb') as stream:
         size = int.from_bytes(stream.read(8), 'little')
         if not 0 < size <= min(100_000_000, stamp[1] - 8):
@@ -136,7 +136,7 @@ def load_history_base():
                 t['shape'] != list(expected[k].shape) for k, t in tensors.items()):
             raise ValueError('Base tensor mismatch')
         stream_mlps(base, tensors)
-        weights = packed_weights(stream, tensors, 8 + size, stamp[1], 'cuda')
+        weights = packed_weights(stream, tensors, 8 + size, stamp[1], device)
         base.load_state_dict(weights, strict=True, assign=True)
     if (InputRows.identity(path.stat()) != stamp or base.model.embed_tokens.stamp != stamp
             or any(p.is_meta for p in base.parameters()) or any(b.is_meta for b in base.buffers())):

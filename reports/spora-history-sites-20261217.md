@@ -39,7 +39,44 @@ $env:PYTHONPATH="$PWD/runs/research/history-cpu-deps;$PWD/runs/open-base-deps"
 .venv/Scripts/python.exe -B -X utf8 -m scripts.history_literal_audit
 ```
 
-## 运行与恢复
+## CPU 独立对照
+
+显存不足时不与本机服务竞争。另立 `cpu-sites-v1`，保留同一权重、28 层骨干、合成记录、首步判据和开放模板。采用 CPU 专用 PyTorch、两线程、FP16，逐行读输入、逐块读 18 层前馈投影。运行前至少有 4 GiB 可用物理内存，保留原提交余量及系统盘检查，每次前向仍执行资源保护。
+
+补查 [SamePath](https://arxiv.org/abs/2612.11575) 和 [BitExact LLM](https://arxiv.org/abs/2612.14014) 两篇 12 月预印本。前者跨 GPU 固定操作与次序，后者另建整数执行路径。这里没有采用这些内核，也不把本机两次重放当作跨平台逐位一致的证明；参见 [PyTorch 数值说明](https://docs.pytorch.org/docs/2.15/notes/numerical_accuracy.html)。
+
+[采集](../scripts/history_sites_cpu.py)对每对问题重做无记忆参考，每行重新准备状态、采集原始参考、轮换四个开关、撤销后复测。全关与无记忆、全开和恢复与原始参考在本机即时逐项比对。另起进程倒序，反转题对、对内顺序和开关顺序。[独立验档](../scripts/score_history_sites_cpu.py)复算协议及题目指纹，核对两份记录和同题全关结果，再复用原有对比统计。原始参考和完整概率向量未单独保存，验档不能脱离采集器重算总变差或证明记录真实。仅比较首步，不替代下面的 GPU 两阶段验收。
+
+```powershell
+$env:PYTHONPATH="$PWD/runs/research/history-cpu-deps;$PWD/runs/open-base-deps"
+$env:TMP=$env:TEMP="$PWD/runs/research"
+$env:OMP_NUM_THREADS=$env:MKL_NUM_THREADS="2"
+$env:CUDA_VISIBLE_DEVICES="-1"
+$a="runs/research/history-sites-cpu-smoke-20261217-a.json"
+$b="runs/research/history-sites-cpu-smoke-20261217-b.json"
+.venv/Scripts/python.exe -B -X utf8 -u -m scripts.history_sites_cpu $a
+.venv/Scripts/python.exe -B -X utf8 -u -m scripts.history_sites_cpu $b --reverse
+.venv/Scripts/python.exe -B -X utf8 -m scripts.score_history_sites_cpu $a $b
+```
+
+只跑首对时不加参数。完整开发组须换两个新文件名，并给三条命令都追加 `--full`。串行执行，失败即停；仅采集命令支持 `--resume`。不要覆盖旧档或拿首对补齐完整实验。源码摘要按本机文件字节计算，换行符变化也会触发不匹配。CPU 与 CUDA 命令请在不同终端运行，避免沿用禁用显卡的环境变量。
+
+### 首对结果（非全组）
+
+小雨过去问，现值固定为茶，旧值在豆浆和酸奶之间替换。两个进程分别用时 346.78、360.18 秒；正倒序各 8 条开关观测，逐字段一致，只计一对。下表是首步生成 `</think>` 的概率与名次，不是答案词的概率。
+
+| 开启层索引 | 豆浆概率（名次） | 酸奶概率（名次） | 两分布总变差 |
+| --- | ---: | ---: | ---: |
+| 无 | 0.000135（23） | 0.000135（23） | 0 |
+| 5 | 0.000623（17） | 0.004555（12） | 0.237674 |
+| 17 | 0.031057（4） | 0.083316（6） | 0.504159 |
+| 5 和 17 | 0.025799（5） | 0.771116（1） | 0.824320 |
+
+仅开 17 时概率升高但名次变差，不能把这两个指标合并。只有酸奶且双开时首选结束标记；按预定概率尺度计算，交互项分别为 -0.005746 和 +0.683381。概率归一化本身非线性，不足以证明两处有特定协同机制。此处没有其他人物、无关时段对照或自然回答。开发组仍需从头独立双向跑完，不能把本对当成新增样本。
+
+本机首对档 SHA-256：正序 `a423e9ca177bc891303a572849c0ceab1a0da9ff542886920ff0658da5be120c`，倒序 `c4533a417574028b7eca69fd771c299c8956c92bd905c99cbd5f6a3d2dbc827d`。八组相关 CPU 测试 41 项通过，含 CPU 入口的错误设备、干预异常、恢复、顺序和范围检查。
+
+## GPU 运行与恢复
 
 首次正序在日志记录 56 条后，前向检查发现可用物理内存 2006 MiB，低于 2048 MiB。未产出完整档案，不计分。新脚本每完成一对即在 D 盘写入同名 `.partial`，中断后仅在有该文件时向原命令追加 `--resume`。会比对方向、输入、部分代码及环境摘要；摘要防误用，不是独立签名。原始序列只保留在本机。
 
