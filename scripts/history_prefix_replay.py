@@ -74,14 +74,42 @@ def split_read(snapshots, receipts, tails):
                        conditions=[d.get('condition') for d in heads + ends])
 
 
+def full_first(snapshots, receipts, tails):
+    """Use the midpoint only when the original full-page numerical gate rejects."""
+    page, rev = snapshots[END]
+    if rev['cursor'] != END or not tails.get(END) or rev['journal_tail'] != tails[END]:
+        raise bound.UnboundPage('Unexpected full-page version')
+    original, _, fallback = bound.checked_read(page, rev, receipts.get(str(END)))
+    if not fallback:
+        return original, 'full'
+    result, _, details = split_read(snapshots, receipts, tails)
+    return result, 'raw' if details['fallback'] else 'split'
+
+
+def holdout_cases(probe, model):
+    keys = [k for k in range(16, model.config.key_count) if k not in probe.KEYS]
+    if len(keys) < 16:
+        raise ValueError('Not enough unused keys')
+    for i in range(4):
+        group = keys[4*i:4*i+4]
+        yield f'group-{i}-forward', group, None
+        yield f'group-{i}-reverse', group[::-1], None
+
+
+def holdout_event(order, t):
+    return dict(bound.event_at(order, t), value=(5*t + 3*(t//4) + 2) % 8)
+
+
 def archive(root, name, order, change, base, entry):
     path = bound.journal.journal_path(root / name)
     data = bound.journal.load_journal(path, base)
     rows = data['events']
-    if (data['digest'] != entry['journal'] or len(rows) != END or any(
-            bound.fingerprint(row['event']) != bound.fingerprint(previous.event(order, t, change=change))
-            for t, row in enumerate(rows))):
+    if data['digest'] != entry['journal'] or len(rows) != END:
         raise bound.UnboundPage('Journal differs from recorded experiment')
+    for t, row in enumerate(rows):
+        event = holdout_event(order, t) if change is None else previous.event(order, t, change=change)
+        if bound.fingerprint(row['event']) != bound.fingerprint(event):
+            raise bound.UnboundPage('Unexpected recorded event')
     return rows, path.stat().st_size
 
 
@@ -128,7 +156,7 @@ def errors(reads, target):
                     for read, y in zip(reads, target, strict=True)] for label, part in groups.items()}
 
 
-def measure(probe, model, rows, order, receipts):
+def measure(probe, model, rows, order, receipts, *, compare_policy=False):
     states, snapshots, timing, modes, fallback = {}, {}, {}, {}, {}
     tails = {n: rows[n - 1]['sha256'] for n in bound.PREFIXES}
     for n in bound.PREFIXES:
@@ -146,6 +174,14 @@ def measure(probe, model, rows, order, receipts):
     timing['split'] = perf_counter() - start
     if qr is not None:
         modes['split-qr'] = qr
+    if compare_policy:
+        start = perf_counter()
+        modes['policy'], route = full_first(snapshots, receipts, tails)
+        timing['policy'] = perf_counter() - start
+        expected = modes[{'full': 'checked-64', 'split': 'split', 'raw': 'raw-64'}[route]]
+        if not all(torch.equal(a, b) for a, b in zip(modes['policy'], expected, strict=True)):
+            raise ValueError('Policy changed selected outputs')
+        details['policy'] = route
     if details['fallback'] and not all(torch.equal(a, b) for a, b in zip(modes['split'], modes['raw-64'], strict=True)):
         raise ValueError('Partial fallback')
     first, rev = snapshots[SPLIT]
@@ -171,27 +207,47 @@ def measure(probe, model, rows, order, receipts):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
+    parser.add_argument('--compare-policy', action='store_true')
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument('--record-holdout', action='store_true')
+    options.add_argument('--verify-holdout', metavar='MANIFEST_SHA256')
     args = parser.parse_args()
+    if args.record_holdout and args.compare_policy:
+        parser.error('Policy comparison requires recorded data')
     if torch.version.cuda is not None:
         raise RuntimeError('CPU-only torch required')
     torch.set_num_threads(1)
     from scripts import probe_spora_history_intervention as probe
     from scripts.deepseek_spora_delayed_fact_audit import load_individual_from_verified_checkpoint
-    raw = (args.root / 'bindings.json').read_bytes()
-    if sha256(raw).hexdigest() != MANIFEST:
-        raise bound.UnboundPage('Write manifest mismatch')
-    manifest = json.loads(raw)
+    path = args.root / 'bindings.json'
+    if not args.record_holdout:
+        raw = path.read_bytes()
+        expected = MANIFEST if args.verify_holdout is None else args.verify_holdout
+        if sha256(raw).hexdigest() != expected:
+            raise bound.UnboundPage('Write manifest mismatch')
+        manifest = json.loads(raw)
     previous.pinned.checked(probe.CHECKPOINT, probe.PINS[0])
     model, _ = load_individual_from_verified_checkpoint(probe.CHECKPOINT)
     model.eval().requires_grad_(False)
+    if args.record_holdout:
+        args.root.mkdir(exist_ok=False)
+        manifest = {name: bound.record(args.root, probe, model, name, order, make_event=holdout_event)
+                    for name, order, _ in holdout_cases(probe, model)}
+        with path.open('xb') as stream:
+            stream.write(json.dumps(manifest, sort_keys=True, allow_nan=False).encode())
+        print(bound.journal.file_sha256(path))
+        return
+    cases = [(f'{direction}-{change}', order, change) for direction, order in previous.ORDERS.items()
+             for change in previous.CHANGES] if args.verify_holdout is None else list(holdout_cases(probe, model))
+    if set(manifest) != {name for name, _, _ in cases}:
+        raise bound.UnboundPage('Unexpected case set')
     reports, timings = {}, {}
-    for direction, order in previous.ORDERS.items():
-        for change in previous.CHANGES:
-            name = f'{direction}-{change}'
-            entry = manifest[name]
-            rows, size = archive(args.root, name, order, change, probe.PINS[0], entry)
-            reports[name], timings[name] = measure(probe, model, rows, order, entry['receipts'])
-            reports[name]['journal_bytes'] = size
+    for name, order, change in cases:
+        entry = manifest[name]
+        rows, size = archive(args.root, name, order, change, probe.PINS[0], entry)
+        reports[name], timings[name] = measure(probe, model, rows, order, entry['receipts'],
+                                               compare_policy=args.compare_policy)
+        reports[name]['journal_bytes'] = size
     print(json.dumps(dict(reports=reports, seconds=timings, manifest_bytes=len(raw)), sort_keys=True, allow_nan=False))
 
 

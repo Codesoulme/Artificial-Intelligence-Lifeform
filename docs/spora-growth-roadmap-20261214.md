@@ -28,7 +28,7 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-**当前接续点（2026-12-18）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 3 项[历史页稳定性](../reports/spora-page-stability-20261218.md)发现第 5 层错绑，[写入与读取核对](../reports/spora-history-binding-20261218.md)已拦住本机凭据下的 64 个异常组合，整套回退仍不可辨识。[冻结读取器](../reports/spora-history-reader-residual-20261218.md)在 8、32 条时的无关干扰减小，64 条三组均回退。下一步在合成页上核查已绑定前缀与完整历史的读取差异、成本与更正可见性。第 2 项仍缺独立见证与学习许可，不接入生成或训练。
+**当前接续点（2026-12-18）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 3 项[历史页稳定性](../reports/spora-page-stability-20261218.md)发现第 5 层错绑，[写入与读取核对](../reports/spora-history-binding-20261218.md)已拦住本机凭据下的 64 个异常组合，整套回退仍不可辨识。[冻结读取器](../reports/spora-history-reader-residual-20261218.md)在 8、32 条时无关干扰减小，64 条三组均回退。[前缀复验](../reports/spora-history-prefix-20261218.md)在已见 12 页、新组 4 页补救了整页数值拒绝，新组另 4 页应保留整页解。下一步核对新样本上按需恢复中点的成本和满页两层残差。第 2 项仍缺独立见证与学习许可，不接入生成或训练。
 
 第 4 项[延迟使用](../reports/spora-delayed-use-20261217.md)和第 5 项[跨会话草稿复核](../reports/spora-ui-projection-retry-20261217.md)已完成模拟。第 3 项[交叉对照](../reports/spora-history-crossed-20261217.md)与[人物组合复核](../reports/spora-history-holdout-20261217.md)各答对 4/16，均为酸奶，各有 0/8 对双侧正确。[分层复核](../reports/spora-history-sites-20261217.md)完成 CPU、GPU 双向首步，开发组单开 5、17 各答对 0/16。
 

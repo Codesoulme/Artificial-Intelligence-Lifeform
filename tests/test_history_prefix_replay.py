@@ -71,6 +71,28 @@ class PrefixReplayTests(unittest.TestCase):
                 self.read()
             solve.assert_not_called()
 
+    def test_full_first_does_not_need_or_choose_a_prefix_when_stable(self):
+        with patch.object(audit, 'split_read') as split:
+            reads, route = audit.full_first({64: self.snapshots[64]}, self.receipts, self.tails)
+            self.assertEqual(route, 'full')
+            split.assert_not_called()
+            for vector, target in zip(reads, self.targets, strict=True):
+                torch.testing.assert_close(vector, target, atol=1e-5, rtol=0)
+
+    def test_policy_only_recovers_numerical_rejection(self):
+        k = self.snapshots[64][0][0][2]
+        k[:, 32] = k[:, 0]
+        self.rebind()
+        reads, route = audit.full_first(self.snapshots, self.receipts, self.tails)
+        self.assertEqual(route, 'split')
+        self.assertTrue(all(torch.isfinite(x).all() for x in reads))
+        with self.assertRaises(audit.bound.UnboundPage):
+            audit.full_first(self.snapshots, {'64': self.receipts['64']}, self.tails)
+        with patch.object(audit, 'split_read') as split:
+            with self.assertRaises(audit.bound.UnboundPage):
+                audit.full_first(self.snapshots, dict(self.receipts, **{'64': 'wrong'}), self.tails)
+            split.assert_not_called()
+
     def test_invalid_pairs_are_rejected_before_solving(self):
         for field, value in [('base', '1' * 64), ('encoding', 3), ('ridge', .02), ('keys', [0] * 32)]:
             rev = self.snapshots[32][1]

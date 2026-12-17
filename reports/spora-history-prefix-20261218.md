@@ -14,3 +14,43 @@
 ## 新序列复验约定
 
 旧档两次复验已完成：12 份原单页均回退，分段均未回退，最差误差 9.11419e-5，接近界限。由于这些是已经诊断过的地址，另加一次隔离验证。排除姓名键和本系列已经使用的 0 至 15，取余下最小的 16 个键分成四组，每组四个。每组正向和反向循环各写一页，目标 `(5*t + 3*(t//4) + 2) % 8` 会使同键相邻值相差 7 模 8。每页按原采集流程写满 64 次；仍取 8、32、64 时记录的凭据，另起进程核对。固定同一读法、切分点和两道误差标准。无论成败均报告；仅相对本轮设计留出，不作训练未见声明。
+
+## 实测结果
+
+[实现](../scripts/history_prefix_replay.py)只读本机合成材料。完整页校正触发回退时，两层仍使用原始矩阵读取；这并不等于全部事件读错。以下为每组取两层、各页的最大列欧氏误差，不是语言答题成绩。
+
+| 已见组与读法 | 首事件 | 前 8 条 | 前 32 条 | 后 32 条 |
+| --- | ---: | ---: | ---: | ---: |
+| 四键 8 页，8 条时原读 | 0.26348 | 0.33275 | 不适用 | 不适用 |
+| 四键，8 条时校正 | 2.87e-6 | 2.87e-6 | 不适用 | 不适用 |
+| 四键，32 条时原读 | 0.53927 | 0.99464 | 1.03133 | 不适用 |
+| 四键，32 条时校正 | 4.66e-6 | 9.88e-6 | 9.88e-6 | 不适用 |
+| 四键，64 条原读及整页回退 | 2.03918 | 2.92582 | 3.56672 | 3.92947 |
+| 四键，64 条分段 | 4.66e-6 | 9.88e-6 | 9.88e-6 | 9.115e-5 |
+| 双键 4 页，64 条原读及整页回退 | 2.74691 | 3.39316 | 4.06281 | 3.53813 |
+| 双键，64 条分段 | 5.00e-6 | 7.30e-6 | 7.30e-6 | 3.383e-5 |
+
+已见组 12 页整页求解均退回，分段均通过，Gram 和 QR 最大差小于 1.02e-13。新序列 8 页中，整页成功 4 页，另 4 页回退；分段 8 页均通过，最大误差 6.141e-5，算法差小于 9e-14。新组整页通过的 4 页，整页最大误差约 2.09e-5 至 3.14e-5，改成分段反而约 4.28e-5 至 5.16e-5。分段不能全面替换整页。
+
+**事后策略比较。** 先验证完整页，数值拒绝才尝试已绑定的分段；分段仍不稳则两层退回完整原读。所需凭据缺失或错版则拒绝，不尝试绕过。未用目标值决定路径。已见组 12 页走分段；新组 4 页走整页、4 页走分段。实际返回向量和各自选择的对照逐项一致。策略是在见到新组结果后提出的，仍需新样本验证。由于运行时没有目标，算法一致不保证真实误差始终满足上限。
+
+版本核对：每个对象在两个截止位置各查重放前缀、完整页的观察截止、完整页的生效截止，再查一次最新，共 7 次。已见 280/280、新组 224/224 与事件表序号相符。每页另拒绝缺少中点凭据、最终矩阵配截短索引、整页冒充中点三种错配。选择器读的是原状态，未把校正向量送入它，不能把选对版本归因于分段。
+
+## 成本与复验
+
+每页分别从空状态重放 8、32、64 条，共 104 次事件写入，20 页合计 2080 次每轮。已见组重放含重建地址的中位数约 69、271、537 毫秒；新组约 69、271、542 毫秒。新组事后策略在快照已准备好时中位数为整页 3.46 毫秒、重试分段 8.32 毫秒，各 4 页。不含模型加载、日志读取和重放。没有测按需重放的端到端延时。
+
+旧组日志共 415096 字节、清单 4001 字节，新组日志 276880 字节、清单 2680 字节。每页额外保留中点两层 FP32 矩阵的张量为 64800 字节，未含地址、元数据及序列化。本次仅在内存恢复，没有把估算当作新增文件。每页都需要既有中点写入凭据，不能给缺失记录的旧页补造。
+
+```powershell
+$env:PYTHONPATH="$PWD/runs/research/history-cpu-deps;$PWD/runs/open-base-deps"
+$env:TMP=$env:TEMP="$PWD/runs/research"
+$env:OMP_NUM_THREADS=$env:MKL_NUM_THREADS='1'
+$env:CUDA_VISIBLE_DEVICES='-1'
+$r='runs/research/history-prefix-holdout-20261218-a'
+.venv/Scripts/python.exe -B -X utf8 -m scripts.history_prefix_replay runs/research/history-reader-residual-20261218-b --compare-policy
+.venv/Scripts/python.exe -B -X utf8 -m scripts.history_prefix_replay $r --verify-holdout 266f78da136b408efea8ca5569866b5ca8560286492b1c4dba1258f8b4b62735 --compare-policy
+.venv/Scripts/python.exe -B -X utf8 -m unittest tests.test_history_prefix_replay tests.test_history_reader_residual tests.test_history_page_binding tests.test_history_page_stability tests.test_history_page_read_audit tests.test_history_reader_audit tests.test_spora_history_intervention tests.test_history_site_ablation tests.test_history_sites_cpu tests.test_structural_journal
+```
+
+新组重新采集须用不存在的目录，单独运行 `--record-holdout` 后再核验。去掉 `--compare-policy` 得原实验。独立进程除去 `seconds` 后按 `json.dumps(..., sort_keys=True)` 的 UTF-8 字节计算 SHA-256，旧组 `f3b5262dc6f269abe79aafcee35b2bf786f239b8347161899a2b3e34c0d95da8`，新组 `88d69c02f827e23e5fb368b5aa143dbf5ec140156c41e77d8c8bbd8ffe35f8d9`。带策略分别为 `96a27be307c72d5ec651108500f84cf330ac068aea4ca971610b8381c6f893ad`、`9601626ca4f2b552d7adbd65403b319396d9b0e0575571f4c75f0b6dfc217042`。十组 55 项测试通过，包括独立增广最小二乘、重合地址、两层任一段回退和错误分支拒绝。
