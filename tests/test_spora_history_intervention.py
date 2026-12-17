@@ -3,6 +3,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock
 
+from scripts import history_site_ablation as sites
 from scripts import probe_spora_history_intervention as probe
 from spora.integrated_checkpoint import load_integrated
 from tests.test_integrated_open_base import Base, Decoder
@@ -98,6 +99,7 @@ class HistoryInterventionTests(unittest.TestCase):
                 self.assertEqual(pred, case['expected'])
                 trace, _ = probe.capture(chat, case['question'], args, expected)
                 self.assertEqual(len(trace['sites']), 2)
+                self.check_reader_masks(chat, case, args, expected, pred, trace)
             for case in probe.cases():
                 key = case['events'][0][0]
                 soft = tuple(torch.nn.functional.normalize(site.current_basis[key:key+1].float(), dim=-1)
@@ -125,6 +127,23 @@ class HistoryInterventionTests(unittest.TestCase):
         rows[1]['prompt'] = 'different'
         with self.assertRaisesRegex(ValueError, 'matched prompt'):
             probe.compare(rows, samples)
+
+    def check_reader_masks(self, chat, case, args, expected, prediction, original):
+        # FixedInput supplies a constant token. Compare hidden outputs, not language choices.
+        question = case['question']
+        off, _ = probe.capture(chat, question, {}, [], limit=1)
+        off['prediction'] = None
+        ref = dict(original, expected=case['expected'], prediction=prediction)
+        outputs = {}
+        for mask in ('off', 'five', 'seventeen', 'both'):
+            with self.subTest(question=question, arm=case['arm'], varied=case['varied'], mask=mask):
+                with sites.intervene(chat.decoder, mask):
+                    trace, _ = probe.capture(chat, question, args, expected, limit=1)
+                sites.check_trace(mask, dict(trace, prediction=prediction), ref, off)
+                outputs[mask] = trace['logits']
+        self.assertEqual(len(set(outputs.values())), 4)
+        restored, _ = probe.capture(chat, question, args, expected, limit=1)
+        self.assertEqual(restored, original)
 
     def check_current_rewrite(self, model, rows, samples):
         # With orthogonal entity keys and two trusted writes, the old target
