@@ -35,6 +35,34 @@ def contrasts(rows, refs, boundary):
     return result
 
 
+def path_changes(rows, refs):
+    """Count changed digests, not the magnitude or correctness of the change."""
+    result = {}
+    for i in range(0, len(refs), 2):
+        a, b = refs[i:i+2]
+        if (a['arm'] != 'baseline' or b['arm'] != 'swap'
+                or any(a[k] != b[k] for k in ('question', 'mode', 'varied'))):
+            raise ValueError('Unmatched history pair')
+        kind = 'switch' if a['varied'] == a['mode'] else 'control'
+        key = f"{a['mode']}:{kind}"
+        group = result.setdefault(key, dict(pairs=0, inputs={}, outputs={}))
+        group['pairs'] += 1
+        # check_trace already establishes identical inputs across all masks per row.
+        left, right = rows['both'][i:i+2]
+        for layer, x, y in zip(('five', 'seventeen'), left['sites'], right['sites'], strict=True):
+            counts = group['inputs'].setdefault(layer, dict(address=0, bank=0, read=0))
+            for field in counts:
+                counts[field] += int(x[field] != y[field])
+        for mask, traces in rows.items():
+            x, y = traces[i:i+2]
+            counts = group['outputs'].setdefault(mask, dict(five=0, seventeen=0, logits=0, first=0))
+            for layer, sx, sy in zip(('five', 'seventeen'), x['sites'], y['sites'], strict=True):
+                counts[layer] += int(sx['residual'] != sy['residual'])
+            counts['logits'] += int(x['logits'] != y['logits'])
+            counts['first'] += int(x['tokens'][0] != y['tokens'][0])
+    return result
+
+
 def answers(data, steps, refs, tok):
     if (data['protocol'] != 'sites-v1' or data['sources'] != list(sites.ARCHIVES)
             or data['limit'] != 96 or type(data['reverse']) is not bool
@@ -71,7 +99,7 @@ def main():
     off, refs = sites.references(score, tok)
     rows = sites.paired_steps(args.steps, score, off, refs, boundary)
     report = dict(sha256=[sha256(p.read_bytes()).hexdigest() for p in args.steps],
-                  comparisons=contrasts(rows, refs, boundary))
+                  comparisons=contrasts(rows, refs, boundary), path_changes=path_changes(rows, refs))
     if args.answers:
         raw = args.answers.read_bytes()
         report['answer_sha256'] = sha256(raw).hexdigest()

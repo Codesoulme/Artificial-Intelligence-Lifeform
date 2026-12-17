@@ -10,6 +10,33 @@ from scripts import history_site_ablation as sites
 
 
 class SiteTests(unittest.TestCase):
+    def test_path_changes_separate_stable_choice_from_stable_distribution(self):
+        from scripts.score_history_sites import path_changes
+        refs = [dict(question=mode, mode=mode, varied=varied, arm=arm)
+                for mode in ('past', 'current') for varied in ('past', 'current')
+                for arm in ('baseline', 'swap')]
+        rows = {key: [] for key in sites.MASKS}
+        for ref in refs:
+            swapped = ref['arm'] == 'swap'
+            target = swapped and ref['mode'] == ref['varied']
+            for mask, enabled in sites.MASKS.items():
+                readers = [dict(address='same', bank=swapped, read=target, residual=target and j in enabled)
+                           for j in range(2)]
+                rows[mask].append(dict(sites=readers, logits=target and bool(enabled),
+                                       tokens=[int(target and mask == 'both')]))
+        changes = path_changes(rows, refs)
+        for mode in ('past', 'current'):
+            switch = changes[mode + ':switch']
+            self.assertEqual(switch['pairs'], 1)
+            self.assertEqual(switch['outputs']['five'], dict(five=1, seventeen=0, logits=1, first=0))
+            self.assertEqual(switch['outputs']['both']['first'], 1)
+            self.assertEqual(switch['outputs']['off']['logits'], 0)
+            control = changes[mode + ':control']
+            self.assertEqual(control['inputs']['seventeen'], dict(address=0, bank=1, read=0))
+            self.assertEqual(control['outputs']['both']['logits'], 0)
+        with self.assertRaisesRegex(ValueError, 'Unmatched'):
+            path_changes(rows, refs[::-1])
+
     def test_switch_direction_is_by_value_not_order(self):
         from scripts.score_history_sites import contrasts
         refs = [dict(question='q', mode='past', varied=v, expected=w)

@@ -35,14 +35,33 @@ def verify_rows(rows, cases, prompts, score, boundary):
                 raise ValueError('Inconsistent CPU distance or boundary')
 
 
+def verify_protocol(data, meta, cases, reverse):
+    expected = dict(meta, reverse=reverse)
+    if (data['reverse'] is not reverse or data['digest'] != sites.signature([expected, cases])
+            or any(data[k] != value for k, value in expected.items())):
+        raise ValueError('CPU protocol mismatch')
+
+
+def check_progress(forward, partial, meta, cases, prompts, score):
+    verify_protocol(forward, meta, cases, False)
+    rows = forward['rows']
+    verify_rows(rows, cases, prompts, score, meta['boundary'])
+    plan = [('cpu', j) for j in reversed(range(0, len(cases), 2))]
+    digest = sites.signature([dict(meta, reverse=True), cases])
+    pairs = sites.restore(partial, digest, plan)['pairs'] if partial.exists() else []
+    for item, (_, j) in zip(pairs, plan):
+        expected = [{mask: rows[mask][i] for mask in sites.MASKS} for i in (j, j+1)]
+        if sites.signature(item['rows']) != sites.signature(expected):
+            raise ValueError(f'Reverse checkpoint differs at pair {j // 2}')
+    return dict(forward_pairs=len(plan), matched_reverse_pairs=len(pairs), scored=False)
+
+
 def verify_pair(runs, meta, cases, prompts, score):
-    for reverse, data in zip((False, True), runs, strict=True):
-        expected = dict(meta, reverse=reverse)
-        if (data['reverse'] is not reverse or data['digest'] != sites.signature([expected, cases])
-                or any(data[k] != value for k, value in expected.items())):
-            raise ValueError('CPU protocol mismatch')
-    rows = runs[0]['rows']
-    if sites.signature(rows) != sites.signature(runs[1]['rows']):
+    forward, reverse = runs
+    verify_protocol(forward, meta, cases, False)
+    verify_protocol(reverse, meta, cases, True)
+    rows = forward['rows']
+    if sites.signature(rows) != sites.signature(reverse['rows']):
         raise ValueError('Order-dependent CPU observations')
     verify_rows(rows, cases, prompts, score, meta['boundary'])
     return rows
@@ -52,13 +71,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('steps', nargs=2, type=Path)
     parser.add_argument('--full', action='store_true')
+    parser.add_argument('--check-progress', action='store_true',
+                        help='Check forward and any reverse checkpoint without scoring')
     args = parser.parse_args()
     import torch
     if torch.version.cuda is not None:
         raise RuntimeError('Use the CPU-only torch build')
     from scripts import score_spora_history_intervention as score
     from scripts import history_row_loader, deepseek_pooled_address
-    from scripts.score_history_sites import contrasts
+    from scripts.score_history_sites import contrasts, path_changes
     probe = score.probe
     tok = score.verified_tokenizer()
     boundary, = tok.encode('</think>', add_special_tokens=False)
@@ -71,11 +92,18 @@ def main():
     meta = dict(protocol='cpu-sites-v1', torch=torch.__version__, base=probe.loader.WEIGHT_SHA,
                 pins=list(probe.PINS), boundary=boundary,
                 source=[sha256(Path(m.__file__).read_bytes()).hexdigest() for m in modules])
+    if args.check_progress:
+        forward, reverse = args.steps
+        if reverse.exists() or reverse.suffix == '.partial':
+            parser.error('Pass the unpublished reverse output path; for published runs omit --check-progress')
+        print(json.dumps(check_progress(json.loads(forward.read_bytes()), Path(str(reverse) + '.partial'),
+                                        meta, cases, prompts, score)))
+        return
     raw = [p.read_bytes() for p in args.steps]
     rows = verify_pair(list(map(json.loads, raw)), meta, cases, prompts, score)
     print(json.dumps(dict(scope='development' if args.full else 'smoke',
                           sha256=[sha256(b).hexdigest() for b in raw],
-                          comparisons=contrasts(rows, cases, boundary)),
+                          comparisons=contrasts(rows, cases, boundary), path_changes=path_changes(rows, cases)),
                      allow_nan=False, ensure_ascii=False))
 
 

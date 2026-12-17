@@ -62,6 +62,31 @@ class CpuSiteTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     audit.verify_pair(bad, *args)
 
+    def test_reverse_checkpoint_checks_only_completed_pairs_and_never_scores(self):
+        rows = self.run_pair(False, self.capture)
+        cases = self.cases + self.cases
+        forward = dict(self.meta, reverse=False)
+        forward['digest'] = cpu.sites.signature([forward, cases])
+        forward['rows'] = {mask: group * 2 for mask, group in rows.items()}
+        digest = cpu.sites.signature([dict(self.meta, reverse=True), cases])
+        items = [{mask: group[i] for mask, group in rows.items()} for i in range(2)]
+        pairs = [dict(mask='cpu', start=j, rows=deepcopy(items)) for j in (2, 0)]
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'probe.partial'
+            args = forward, path, self.meta, cases, self.prompts, self.score
+            for count in range(3):
+                if count:
+                    cpu.sites.save_progress(path, dict(protocol=digest, pairs=pairs[:count]))
+                self.assertEqual(audit.check_progress(*args),
+                                 dict(forward_pairs=2, matched_reverse_pairs=count, scored=False))
+            cpu.sites.save_progress(path, dict(protocol=digest, pairs=pairs[::-1]))
+            with self.assertRaisesRegex(ValueError, 'incompatible'):
+                audit.check_progress(*args)
+            pairs[0]['rows'][0]['five']['logits'] = 'changed'
+            cpu.sites.save_progress(path, dict(protocol=digest, pairs=pairs))
+            with self.assertRaisesRegex(ValueError, 'differs at pair 1'):
+                audit.check_progress(*args)
+
     def test_abort_restores_reader_and_detects_drift(self):
         for fail_at in (3, 7):
             calls = 0
