@@ -243,6 +243,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 第 3 项[分层复核](../reports/spora-history-sites-20261217.md)：CPU 首对双向一致，仅开 17 时换为酸奶，结束标记概率升高但名次从 4 退到 6。下一步先核查 `runs/research/history-sites-cpu-full-20261217-{a,b}.json`、同名 `.partial` 和进程，勿重复启动。正序、倒序和验档均用 `--full`，仅倒序采集加 `--reverse`。保留原 GPU 首步及自然回答协议；不挤占本机服务，不把单题结果外推至全组。
 
+GPU 首步已完成双向核验，各 64 条一致。仅开 5 复现四对概率、名次方向，只有双开使四个酸奶条件首选结束标记。无关时段改动在两处读值均可见。接续同一报告的 `history-sites-answers-20261217-v2.json` 单开自然回答和 CPU 全组倒序；先检查进程、正式文件和断点，不重跑已发布的 GPU 首步。两种设备分别验档，仍不训练。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
