@@ -28,7 +28,7 @@ Qwen 分支继续作为语言对照和共享层测试对象。它不代表 DeepS
 
 ## 从这里接着做
 
-**当前接续点（2026-12-18）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 3 项[历史页稳定性](../reports/spora-page-stability-20261218.md)复验完成：新序列五页通过数值检查，一页整页回退。单独错绑第 5 层时，来源读出未发现。接下来仅在新合成页上核对两层实际写入地址与读取版本，不接入语言生成。第 2 项仍缺独立见证与学习许可，不调提示、不训练。
+**当前接续点（2026-12-18）** [执行队列](spora-savm-review-and-training-queue-20261215.md#当前接续)第 3 项[历史页稳定性](../reports/spora-page-stability-20261218.md)发现第 5 层错绑。[写入与读取核对](../reports/spora-history-binding-20261218.md)中，新页逐条重建两层均吻合，64 个异常组合在求解前被拒绝。连同旧凭据一起回退仍不可辨识。接下来只用合成页与固定隐藏输入检查两层读取器残差，不接入语言生成。第 2 项仍缺独立见证与学习许可，不调提示、不训练。
 
 第 4 项[延迟使用](../reports/spora-delayed-use-20261217.md)和第 5 项[跨会话草稿复核](../reports/spora-ui-projection-retry-20261217.md)已完成模拟。第 3 项[交叉对照](../reports/spora-history-crossed-20261217.md)与[人物组合复核](../reports/spora-history-holdout-20261217.md)各答对 4/16，均为酸奶，各有 0/8 对双侧正确。[分层复核](../reports/spora-history-sites-20261217.md)完成 CPU、GPU 双向首步，开发组单开 5、17 各答对 0/16。
 
