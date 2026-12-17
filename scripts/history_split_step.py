@@ -51,28 +51,50 @@ def observe_read(reader, expected, replacements, digest):
         raise ValueError('Expected two reader interventions')
 
 
-def sample(probe, chat, state, page, key, selected, reverse):
+def sample(probe, chat, state, page, key, selected, reverse, output):
     controls, _ = addressed_memory_controls(chat.organism, state, key, demand.COLUMN)
     args = dict(memory_state=state, current_only=False, **controls)
     expected = [(m[None], k[:, demand.COLUMN].reshape(1, -1)) for m, _, k in page]
     replacements = [v[:, demand.COLUMN].reshape(1, -1) for v in selected]
-    traces, probs = {}, {}
+    traces = {}
     for mode in MODES[::-1] if reverse else MODES:
         vectors = replacements if mode == 'split' else None
-        with observe_read(chat.decoder.reader, expected, vectors, probe.digest) as seen:
-            trace, (p, _) = probe.capture(chat, QUESTION, args, expected, limit=1)
+        scores = []
+
+        def capture_logits(module, inputs, result):
+            scores.append(result.logits[0, -1].detach().float().cpu().contiguous().numpy().tobytes())
+
+        with chat.base.register_forward_hook(capture_logits):
+            with observe_read(chat.decoder.reader, expected, vectors, probe.digest) as seen:
+                trace, (p, _) = probe.capture(chat, QUESTION, args, expected, limit=1)
+        raw, = scores
+        progress.score_bytes(output, trace['logits'], raw)
         if int(p.argmax()) != trace['tokens'][0]:
             raise ValueError('Unexpected greedy choice')
         for site, observation in zip(trace['sites'], seen, strict=True):
             # capture computes matrix @ query, not the vector passed to the native site.
             site['matrix_read'] = site.pop('read')
             site.update(observation)
-        traces[mode], probs[mode] = trace, p
+        traces[mode] = trace
     for a, b in zip(traces['raw']['sites'], traces['split']['sites'], strict=True):
         if (any(a[k] != b[k] for k in ('address', 'bank', 'matrix_read', 'raw', 'positions'))
                 or a['raw'] != a['used'] or b['raw'] == b['used']):
             raise ValueError('Unmatched reader inputs or missing intervention')
-    return traces, probs
+    return traces
+
+
+def finish(output, rows):
+    for traces in rows.values():
+        probs = {}
+        for arm, pair in traces.items():
+            probs[arm] = {}
+            for mode, trace in pair.items():
+                data = progress.score_bytes(output, trace['logits'])
+                scores = torch.frombuffer(bytearray(data), dtype=torch.float32)
+                if not torch.isfinite(scores).all() or trace['tokens'] != [int(scores.argmax())]:
+                    raise ValueError('Invalid stored scores')
+                probs[arm][mode] = scores.double().softmax(-1)
+        compare(traces, probs)
 
 
 def compare(traces, probs):
@@ -104,7 +126,7 @@ def metadata(probe):
                       [__file__, *(m.__file__ for m in sources)]])
 
 
-def start(score, reverse):
+def start(score, reverse, output):
     probe = score.probe
     root = probe.ROOT / 'history-split-pairs-20261218-a'
     raw = (root / 'bindings.json').read_bytes()
@@ -120,21 +142,15 @@ def start(score, reverse):
         raise ValueError('Tokenizer or layer mismatch')
     groups, refs = demand.split_reference(probe.ROOT / 'history-prefix-holdout-20261218-a', probe, chat.organism)
     demand.check_pairs(manifest, refs)
-    stride = -1 if reverse else 1
 
     @torch.no_grad()
-    def run(label):
-        traces, probs = {}, {}
-        for arm in tuple(demand.CHANGES)[::stride]:
-            name = f'{label}-{arm}'
-            _, state, page, key, selected, route, restores, _ = demand.prepare_page(
-                root, probe, chat.organism, name, groups[label], arm, manifest[name])
-            if route != 'split' or restores != 1:
-                raise ValueError('Changed numerical decision')
-            traces[arm], probs[arm] = sample(probe, chat, state, page, key, selected, reverse)
-            print(name, 'complete', flush=True)
-        compare(traces, probs)
-        return traces
+    def run(label, arm):
+        name = f'{label}-{arm}'
+        _, state, page, key, selected, route, restores, _ = demand.prepare_page(
+            root, probe, chat.organism, name, groups[label], arm, manifest[name])
+        if route != 'split' or restores != 1:
+            raise ValueError('Changed numerical decision')
+        return sample(probe, chat, state, page, key, selected, reverse, output)
 
     return run
 
@@ -151,7 +167,8 @@ def main():
     from scripts import score_spora_history_intervention as score
     meta = dict(metadata(score.probe), reverse=opts.reverse)
     rows = progress.collect(opts.output, meta, demand.SPLIT_LABELS, demand.CHANGES, MODES,
-                            opts.resume, lambda: start(score, opts.reverse))
+                            opts.resume, lambda: start(score, opts.reverse, opts.output),
+                            lambda rows: finish(opts.output, rows))
     print(sites.signature(rows))
 
 

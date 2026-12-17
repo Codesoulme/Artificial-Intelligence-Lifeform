@@ -1,7 +1,10 @@
 from copy import deepcopy
 from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import torch
 
@@ -27,6 +30,42 @@ class SplitStepTests(unittest.TestCase):
     def call(self, i):
         matrix, address = self.expected[i]
         return self.reader(self.x, [matrix], i, address)
+
+    def test_first_step_pair_round_trip_without_language_weights(self):
+        base = torch.nn.Identity()
+        chat = SimpleNamespace(base=base, decoder=SimpleNamespace(reader=self.reader), organism=None)
+        page = [(m[0], None, k.T.expand(-1, 64)) for m, k in self.expected]
+        selected = [-k.double() for _, _, k in page]
+        prompt = torch.arange(5)[None]
+
+        def capture(chat, question, args, expected, *, limit):
+            self.assertEqual(limit, 1)
+            sites = []
+            for i, (m, k) in enumerate(expected):
+                x = self.call(i)
+                sites.append(dict(address=digest(k), bank=digest(m), read=digest(k),
+                                  residual=digest(x), norm=float(x.norm())))
+            logits = torch.zeros(1, 1, 151936)
+            logits[0, 0, 1] = x.sum()
+            base(SimpleNamespace(logits=logits))
+            p = logits[0, 0].double().softmax(-1)
+            return dict(steps=1, prompt=digest(prompt), sites=sites, tokens=[int(p.argmax())],
+                        logits=digest(logits)), (p, [])
+
+        probe = SimpleNamespace(capture=capture, digest=digest)
+        with TemporaryDirectory() as tmp, patch.object(step, 'addressed_memory_controls', return_value=({}, None)):
+            path = Path(tmp) / 'pair.json'
+            pair = step.sample(probe, chat, None, page, 0, selected, False, path)
+            self.assertEqual(pair, step.sample(probe, chat, None, page, 0, selected, True, path))
+            self.assertFalse(base._forward_hooks)
+            score.verify_reads(pair, probe, prompt, page, selected)
+            arms = {arm: deepcopy(pair) for arm in step.demand.CHANGES}
+            for mode in step.MODES:
+                arms['target'][mode] = deepcopy(pair['split' if mode == 'raw' else 'raw'])
+            rows = {'test': arms}
+            step.finish(path, rows)
+            self.assertGreater(arms['target']['split']['tv'], 0.)
+            step.progress.verify_scores(path, rows)
 
     def test_observed_vectors_cover_every_prompt_position_and_restore(self):
         before = [self.call(i) for i in range(2)]

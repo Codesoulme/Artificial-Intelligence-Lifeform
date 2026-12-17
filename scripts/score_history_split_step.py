@@ -69,6 +69,8 @@ def main():
     probe = score.probe
     meta = step.metadata(probe)
     rows = validate_pair(*(json.loads(p.read_bytes()) for p in args.archives), meta)
+    for path in args.archives:
+        step.progress.verify_scores(path, rows)
     root = probe.ROOT / 'history-split-pairs-20261218-a'
     data = (root / 'bindings.json').read_bytes()
     if sha256(data).hexdigest() != step.MANIFEST:
