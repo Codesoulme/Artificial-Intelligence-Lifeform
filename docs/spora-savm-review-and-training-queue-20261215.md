@@ -245,6 +245,8 @@ SAVM（State-Action-Verify-Memory）适合作为系统级检查清单，不是�
 
 GPU 首步已完成双向核验，各 64 条一致。仅开 5 复现四对概率、名次方向，只有双开使四个酸奶条件首选结束标记。无关时段改动在两处读值均可见。接续同一报告的 `history-sites-answers-20261217-v2.json` 单开自然回答和 CPU 全组倒序；先检查进程、正式文件和断点，不重跑已发布的 GPU 首步。两种设备分别验档，仍不训练。
 
+并行只读诊断：[同页历史干扰](../reports/spora-history-page-read-20261217.md)在三事件样本上降低了后来写入对既往读值的影响。64 事件压力测试第 5 层拒绝求解。该路径不接生成，不调整既定实验顺序；先结清上一段两项，再评估稳定性与回退。
+
 ## 研究来源
 
 论文依据为公开摘要及对应研究范围。文档第一篇校正三个通道、候选下标与收益范围，标注第七章原稿中断处。古籍依据为[系辞上](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi65.html)、[系辞下](https://www.quanxue.cn/ct_rujia/zhouyi/zhouyi66.html)及[荀子·大略](https://www.quanxue.cn/ct_rujia/xunzi/xunzi27.html)。后篇八表改用可检验的问题，区分已有技术和项目假设。
