@@ -75,6 +75,31 @@ class SiteTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 answers(bad, steps, refs, tok)
 
+    def test_answer_changes_are_paired_and_off_is_not_replicated(self):
+        from scripts.score_history_sites import compare_answers, score
+        tok = Mock(eos_token_id=0)
+        tok.encode.return_value = [9]
+        tok.decode.side_effect = lambda ids, **kwargs: '</think>answer' if ids[0] == 9 else 'unfinished'
+        refs = [dict(question='q', mode='past', varied=varied, expected=word,
+                     tokens=[9, 1, 0], status=label, first_tv=0.)
+                for varied, word, label in [('past', 4, '豆浆'), ('past', 7, 'ambiguous'),
+                                             ('current', 0, '茶'), ('current', 0, '豆浆')]]
+        single = deepcopy(refs)
+        single[0].update(tokens=[1] * 96, status='truncated')
+        single[1].update(status='酸奶')
+        singles = dict(five=score.summarize_crossed(single, tok))
+        off = {'q': dict(question='q', arm='off', tokens=[1] * 96, status='truncated')}
+        report = compare_answers(singles, refs, off, tok)
+        self.assertEqual(report['relative_to_both']['five'], dict(gained=1, retained=1, lost=1, neither=1))
+        self.assertEqual(report['off']['n'], 1)
+        self.assertEqual(report['off']['truncated:no_boundary'], 1)
+        self.assertNotIn('correct', report['off'])
+        with self.assertRaisesRegex(ValueError, 'no-memory'):
+            compare_answers(singles, refs, {}, tok)
+        singles['five']['observations'].reverse()
+        with self.assertRaisesRegex(ValueError, 'Unmatched answer'):
+            compare_answers(singles, refs, off, tok)
+
     def test_reject_damaged_or_incompatible_progress(self):
         with TemporaryDirectory() as folder:
             path = Path(folder) / 'probe.partial'

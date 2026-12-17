@@ -1,5 +1,6 @@
 """Score paired first steps separately from optional natural completions."""
 import argparse
+from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -89,6 +90,39 @@ def answers(data, steps, refs, tok):
     return results
 
 
+def compare_answers(singles, refs, off, tok):
+    """Compare verified single-reader answers to the original paired development set."""
+    both = score.summarize_crossed(refs, tok)
+    transitions = {}
+    for mask, report in singles.items():
+        counts = Counter(gained=0, lost=0, retained=0, neither=0)
+        for old, new in zip(both['observations'], report['observations'], strict=True):
+            if any(old[k] != new[k] for k in ('question', 'varied', 'word')):
+                raise ValueError('Unmatched answer rows')
+            if old['correct']:
+                counts['retained' if new['correct'] else 'lost'] += 1
+            else:
+                counts['gained' if new['correct'] else 'neither'] += 1
+        transitions[mask] = counts
+
+    # The old off run has a different target assignment. Count stops, not accuracy.
+    if set(off) != {r['question'] for r in refs}:
+        raise ValueError('Unmatched no-memory questions')
+    boundary, = tok.encode('</think>', add_special_tokens=False)
+    stops = Counter(n=len(off), eos=0, first=0, body=0, ambiguous=0)
+    for question, row in off.items():
+        if row['question'] != question or row['arm'] != 'off':
+            raise ValueError('Unexpected no-memory row')
+        tokens = row['tokens']
+        finished = tokens[-1] == tok.eos_token_id
+        stage = score.truncation_stage(tok, tokens[:-1] if finished else tokens)
+        stops.update(eos=int(finished), first=int(tokens[0] == boundary),
+                     body=int(stage == 'body_started'), ambiguous=int(row['status'] == 'ambiguous'))
+        if not finished:
+            stops['truncated:' + stage] += 1
+    return dict(both=both, off=stops, relative_to_both=transitions)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('steps', nargs=2, type=Path)
@@ -104,6 +138,7 @@ def main():
         raw = args.answers.read_bytes()
         report['answer_sha256'] = sha256(raw).hexdigest()
         report['answers'] = answers(json.loads(raw), rows, refs, tok)
+        report['comparison'] = compare_answers(report['answers'], refs, off, tok)
     print(json.dumps(report, ensure_ascii=False, allow_nan=False))
 
 
