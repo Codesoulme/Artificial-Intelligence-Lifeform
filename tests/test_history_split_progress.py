@@ -20,9 +20,12 @@ class ProgressTests(unittest.TestCase):
         self.labels = ('a', 'b', 'c')
         self.arms = ('base', 'edit')
         self.modes = ('raw', 'split')
+        self.scores = bytes(151936 * 4)
+        self.key = sha256(self.scores).hexdigest()
+        progress.score_bytes(self.path, self.key, self.scores)
 
     def pair(self, label, arm):
-        return {mode: label + arm for mode in self.modes}
+        return {mode: dict(condition=label + arm, logits=self.key) for mode in self.modes}
 
     def collect(self, start, resume=False):
         return progress.collect(self.path, self.meta, self.labels, self.arms, self.modes, resume, start)
@@ -59,6 +62,26 @@ class ProgressTests(unittest.TestCase):
         self.assertFalse(self.partial.exists())
         with self.assertRaises(ValueError):
             self.collect(load)
+
+    def test_resume_checks_referenced_scores_before_loading_weights(self):
+        run = Mock(side_effect=[self.pair('a', 'base'), RuntimeError('interrupted')])
+        with self.assertRaises(RuntimeError):
+            self.collect(lambda: run)
+        before = self.partial.read_bytes()
+        path = Path(str(self.path) + '.scores') / (self.key + '.f32')
+        path.unlink()
+        load = Mock()
+        with self.assertRaises(FileNotFoundError):
+            self.collect(load, True)
+        path.write_bytes(b'x' + self.scores[1:])
+        with self.assertRaisesRegex(ValueError, 'Damaged score vector'):
+            self.collect(load, True)
+        load.assert_not_called()
+        self.assertEqual(self.partial.read_bytes(), before)
+        path.write_bytes(self.scores)
+        with patch.object(progress, 'score_bytes', wraps=progress.score_bytes) as read:
+            self.collect(lambda: self.pair, True)
+            read.assert_called_once_with(self.path, self.key)
 
     def test_reverse_final_publication_retry_does_not_load(self):
         self.meta['reverse'] = True

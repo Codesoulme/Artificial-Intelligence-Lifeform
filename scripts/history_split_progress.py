@@ -84,6 +84,17 @@ def collect(output, meta, labels, arms, modes, resume, start, finish=None):
         if (saved['digest'] != sites.signature(state) or state['protocol'] != protocol
                 or not all(rows.values()) or completed != order[:len(completed)]):
             raise ValueError('Invalid or incompatible split checkpoint')
+        # The checkpoint commits references, not the separate score files.
+        checked = set()
+        for label, arm in completed:
+            pair = rows[label][arm]
+            if set(pair) != set(modes):
+                raise ValueError('Incomplete split checkpoint pair')
+            for trace in pair.values():
+                digest = trace['logits']
+                if digest not in checked:
+                    score_bytes(output, digest)
+                    checked.add(digest)
     # A condition is atomic: never reuse just one of the two reader modes.
     run = None
     for label, arm in order:
@@ -93,9 +104,8 @@ def collect(output, meta, labels, arms, modes, resume, start, finish=None):
             if run is None:
                 run = start()
             group[arm] = run(label, arm)
-        if set(group[arm]) != set(modes):
-            raise ValueError('Incomplete split checkpoint pair')
-        if not saved_pair:
+            if set(group[arm]) != set(modes):
+                raise ValueError('Incomplete split checkpoint pair')
             sites.save_progress(progress, dict(protocol=protocol, rows=rows))
             print('saved', label, arm, flush=True)
     if finish is not None:
