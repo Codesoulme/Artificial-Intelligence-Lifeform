@@ -1,0 +1,1 @@
+{"passed":false,"same":true,"scores":{"known":{"allok":[1.0,1.0,1.0],"missed":0,"other":0,"right":[1.0,1.0,1.0],"wrong":[0.0,0.0,0.0]},"mixed":{"allok":[1.0,1.0,1.0],"missed":0,"other":0,"right":[1.0,1.0,1.0],"wrong":[0.0,0.0,0.0]},"novel":{"allok":[0.0,0.0,0.0],"missed":1152,"other":0,"right":[0.25,0.25,0.25],"wrong":[0.0,0.0,0.0]}}}

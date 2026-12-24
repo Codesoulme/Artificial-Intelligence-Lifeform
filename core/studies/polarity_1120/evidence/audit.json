@@ -1,0 +1,1 @@
+{"passed":false,"scores":[{"error":3.3306690738754696e-15,"loss":[257,107],"totals":{"contrast":9,"plain":9}},{"error":3.1086244689504383e-15,"loss":[257,107],"totals":{"contrast":9,"plain":9}},{"error":3.1086244689504383e-15,"loss":[257,107],"totals":{"contrast":9,"plain":9}}]}

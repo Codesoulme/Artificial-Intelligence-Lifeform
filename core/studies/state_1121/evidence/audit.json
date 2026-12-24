@@ -1,0 +1,1 @@
+{"passed":false,"scores":[{"action":[0.75,0.75],"combine":[0.5,1.0],"learn":[0.5,1.0],"old":[1.0,0.75],"outer":[0.75,0.75]},{"action":[0.75,0.75],"combine":[0.5,1.0],"learn":[0.5,1.0],"old":[1.0,0.75],"outer":[0.75,0.75]},{"action":[0.75,0.75],"combine":[0.5,1.0],"learn":[0.5,1.0],"old":[1.0,0.75],"outer":[0.75,0.75]}],"transfer":false}
