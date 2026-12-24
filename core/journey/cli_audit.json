@@ -1,0 +1,1 @@
+{"passed":true,"resources":{"bad":{"cpu_job_seconds":3.953125,"peak_job_bytes":145453056,"processes":10},"normal":{"cpu_job_seconds":3.921875,"peak_job_bytes":146395136,"processes":10}},"verified_traces":10}

@@ -4,6 +4,10 @@
 
 ## Core 持续学习研究
 
+**[运行同一个体的连续学习原型](core/journey/README.md)** · [一条完整经历](core/journey/TRACE.md) · [对照与失败](core/journey/RESULTS.md)
+
+从仓库根目录运行 `python core/journey/demo.py run-1`，需要 NumPy。三个种子合计，新组合从 72 提高到 96/96。门网络加表达到相同成绩。两个来源同时出错时，三次都误写并漏改。
+
 [研究导航与复验入口](core/README.md) · [状态](core/STATUS.md) · [决策](core/DECISION.md) · [失败记录和早期实验](core/history/)
 
 近期工作覆盖个人参数、组合迁移、冲突核实和跨进程恢复。固定范围内的更正有所改善，任意范围、开放语言和成本优势仍未解决。现有证据不足以确认 AGI 潜力。

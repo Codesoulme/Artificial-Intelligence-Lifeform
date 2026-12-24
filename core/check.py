@@ -29,3 +29,35 @@ for row, recorded in zip(rows, scores):
 with zipfile.ZipFile(root/'studies/portable_1102/evidence/spora_control_1102.zip') as z:
     assert z.testzip() is None and len(z.namelist()) == 6
 print('Verified',len(files),'files and',len(reports),'report pairs')
+
+# Inspect the saved individuals without needing NumPy or the original laboratory.
+def signature(value):
+    raw = json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+    return hashlib.sha256(raw).hexdigest()
+
+journey = root/'journey'
+all_scores = json.loads((journey/'report.json').read_bytes())
+assert len(all_scores)==3
+for sub, condition in [('sample','portable'), ('failure','portable_bad'),
+                       ('trained','trained'), ('trained_failure','trained_bad')]:
+    folder = journey/sub
+    before, after, saved, world = [json.loads((folder/(k+'.json')).read_bytes())
+                                   for k in ('before','after','snapshot','world')]
+    assert before['world']==after['world']==saved['world']==signature(world)
+    assert before['pid']==saved['pid']!=after['pid']
+    assert len(before['rows'])==5
+    for arm in before['rows']:
+        trace = before['rows'][arm]['trace']+after['rows'][arm]['trace']
+        assert len(trace)==7 and trace[4]['state']==saved['snapshots'][arm]['state']
+        assert trace[4]['sha256']==saved['snapshots'][arm]['sha256']
+        assert all(t['sha256']==signature(t['state']) for t in trace)
+        assert all(trace[4][k]==trace[5][k] for k in ('sha256','rules','places'))
+        metrics = all_scores[0][condition][arm]
+        assert sum(x==y[3] for x,y in zip(trace[1]['rules'][96:],world['novel']))==metrics['novel']
+        assert int(trace[3]['state']['events'][-1]['written'])==metrics['false_write']
+        assert int(trace[4]['places'][0]!=world['notices'][1][0])==metrics['missed']
+    for run in all_scores:
+        c = run[condition]['core']
+        assert c['restart'] and c['novel']==32 and c['continued']==2
+        assert c['false_write']==c['missed']==int(condition.endswith('_bad'))
+print('Verified 20 seven-stage records, snapshots, restart and both failure conditions')

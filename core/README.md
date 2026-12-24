@@ -1,5 +1,9 @@
 # SPORA Core 研究档案
 
+**近期交付**　[连续原型](journey/README.md) · [首份逐步记录](journey/TRACE.md) · [五组对照](journey/RESULTS.md)
+
+T1128 至 T1130 贯通建档、迁移、第二技能、冲突、更正、重启和续学。在仓库根目录运行 `python core/journey/demo.py run-1`。加 `--correlated` 并换新目录复现错误多数。
+
 从[本轮状态](STATUS.md)、[决策依据](DECISION.md)和[语言路线](CORE_LANGUAGE_PATH.md)进入。阶段结论限于本地合成任务，不能确认 AGI 潜力。
 
 |要验证的问题|结果与证据|

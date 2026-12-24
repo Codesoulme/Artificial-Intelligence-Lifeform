@@ -1,0 +1,1 @@
+{"blind_equal":60,"cases":{"portable":[true,true,true],"portable_bad":[false,false,false],"trained":[true,true,true],"trained_bad":[false,false,false]},"corrupt_rejected":60,"passed":false,"replayed":60}
