@@ -1,5 +1,7 @@
 # SPORA Core 研究档案
 
+**[T1131 至 T1136 · 更新规则与过期读数](feedback/README.md)**　两个离线入口可重算 20 组对照。混合训练提高了连贯误导条件下的成绩，依然未超过线性对照。
+
 **近期交付**　[连续原型](journey/README.md) · [首份逐步记录](journey/TRACE.md) · [五组对照](journey/RESULTS.md)
 
 T1128 至 T1130 贯通建档、迁移、第二技能、冲突、更正、重启和续学。在仓库根目录运行 `python core/journey/demo.py run-1`。加 `--correlated` 并换新目录复现错误多数。

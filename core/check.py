@@ -61,3 +61,14 @@ for sub, condition in [('sample','portable'), ('failure','portable_bad'),
         assert c['restart'] and c['novel']==32 and c['continued']==2
         assert c['false_write']==c['missed']==int(condition.endswith('_bad'))
 print('Verified 20 seven-stage records, snapshots, restart and both failure conditions')
+
+feedback = root/'feedback'
+for name in ('report.json','mixed_report.json'):
+    rows=json.loads((feedback/name).read_bytes())
+    assert len(rows)==3
+    assert all(set(row['groups'])=={'full','sparse'} for row in rows)
+    assert all(len(g)==5 for row in rows for g in row['groups'].values())
+    assert not any(row['passed'] for row in rows)
+lag=[row['groups']['full']['on_change']['arms']['mixed'] for row in rows]
+assert sum(x['affected'] for x in lag)==3022 and sum(x['lag_right'] for x in lag)==214
+print('Verified feedback report coverage. Re-run feedback/reproduce*.py for numerical checks.')

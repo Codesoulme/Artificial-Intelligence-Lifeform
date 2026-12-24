@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1131 至 T1136 · 更新规则与过期读数](core/feedback/README.md)**　两个离线入口可重算 20 组对照。混合训练提高了连贯误导条件下的成绩，依然未超过线性对照。
+
 **[运行同一个体的连续学习原型](core/journey/README.md)** · [一条完整经历](core/journey/TRACE.md) · [对照与失败](core/journey/RESULTS.md)
 
 从仓库根目录运行 `python core/journey/demo.py run-1`，需要 NumPy。三个种子合计，新组合从 72 提高到 96/96。门网络加表达到相同成绩。两个来源同时出错时，三次都误写并漏改。
