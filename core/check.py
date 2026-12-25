@@ -72,3 +72,26 @@ for name in ('report.json','mixed_report.json'):
 lag=[row['groups']['full']['on_change']['arms']['mixed'] for row in rows]
 assert sum(x['affected'] for x in lag)==3022 and sum(x['lag_right'] for x in lag)==214
 print('Verified feedback report coverage. Re-run feedback/reproduce*.py for numerical checks.')
+
+def data(name):
+    return json.loads((feedback/name).read_bytes())
+for study,count in [(1137,2),(1138,3),(1139,5)]:
+    records=data(f'report_{study}.json')
+    assert len(records)==3 and all(set(r['groups'])=={'full','sparse'} for r in records)
+    assert all(len(c)==count and not any(g['passed'] for g in c.values()) for r in records for c in r['groups'].values())
+for i,rec in enumerate(data('report_1140.json')):
+    initial=data(f'origin{i}.json')
+    assert rec['origin']==initial['sha256']==signature(initial['state'])
+    assert not rec['passed'] and not rec['refused'] and rec['extra']==161
+    if i==0:assert initial==json.loads((journey/'failure/after.json').read_bytes())['rows']['core']['trace'][-1]
+for key,stage in [('mid','half'),('final','end')]:
+    obj=data('example_'+stage+'.json')
+    assert signature(obj['snapshot'])==obj['sha256']==data('report_1140.json')[0][key]
+    assert obj['snapshot']['weights']==signature(data('time_weights0.json'))
+first=data('example_before.json');last=data('example_after.json')
+assert first['rules']==last['rules']==data('origin0.json')['rules']
+assert first['trace'][-1]['places']==last['initial']
+steps=first['trace']+last['trace'];assert [s['t'] for s in steps]==list(range(96))
+assert all(sum(e['refresh'] for e in steps[j:j+4])==1 for j in range(0,96,4))
+assert data('audit_1140.json')['engineering'] and data('audit_1141.json')['passed']
+print('Verified 60 timing comparisons, three origins, checkpoint, final state and 96-step example.')

@@ -1,4 +1,16 @@
-# Core · CORE_LANGUAGE_PATH · T1102–T1136 摘录
+# Core · CORE_LANGUAGE_PATH · T1102–T1141 摘录
+
+[时间线索与四层续接](feedback/TIME.md)
+
+[T1137](feedback/REVIEW_1137.md) 旧读数即便精确，也可能与多个新方向相容，时间标志不等于当前事实。
+
+[T1138](feedback/REVIEW_1138.md) 消息过期和内容已变是两种判断。不得用局部子集的胜出替代整体误写、漏改与旧能力复测。
+
+[T1139](feedback/REVIEW_1139.md) 迟到的判断可以修订对时间信号的信任。仍未表现出对来源或话语含义的自主理解。
+
+[T1140](feedback/REVIEW_1140.md) 重启后未决通知的可靠接续依赖显式在途记录，程序提供的语义和核实接口仍不可省略。
+
+[T1141](feedback/REVIEW_1141.md) 规范化的外部测量接口仍是前提。需要区分不确定、暂缓判断、实际误写与最终漏改。
 
 [延迟反馈、误写与过期读数](feedback/README.md)
 
