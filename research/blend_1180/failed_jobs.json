@@ -1,0 +1,110 @@
+{
+  "blend1180-20261225203123": {
+    "name": "pilot",
+    "wall": 1.2646430999739096,
+    "cpu": 0.34375,
+    "job_peak_bytes": 393494528,
+    "gap_ms": 40.710799978114665,
+    "flags": 3352,
+    "error": "exit 1"
+  },
+  "blend1180-20261225203251": {
+    "name": "pilot",
+    "wall": 1.2652860999805853,
+    "cpu": 0.453125,
+    "job_peak_bytes": 393375744,
+    "gap_ms": 44.615000020712614,
+    "flags": 3352,
+    "error": "exit 1"
+  },
+  "blend1180-20261225203414": {
+    "name": "pilot",
+    "wall": 180.0004511999432,
+    "cpu": 76.5,
+    "job_peak_bytes": 435482624,
+    "gap_ms": 39.70279998611659,
+    "flags": 3352,
+    "error": "limit"
+  },
+  "blend1180-20261225204314": {
+    "name": "pilot",
+    "wall": 180.00621179991867,
+    "cpu": 76.15625,
+    "job_peak_bytes": 435871744,
+    "gap_ms": 56.673399987630546,
+    "flags": 3352,
+    "error": "limit"
+  },
+  "blend1180-20261225210322": {
+    "name": "pilot",
+    "wall": 180.0063010000158,
+    "cpu": 76.765625,
+    "job_peak_bytes": 435613696,
+    "gap_ms": 45.18259991891682,
+    "flags": 3352,
+    "error": "limit"
+  },
+  "blend1180-chunk-20261225205309": {
+    "name": "pilot",
+    "wall": 180.00887989997864,
+    "cpu": 77.15625,
+    "job_peak_bytes": 436072448,
+    "gap_ms": 49.35480002313852,
+    "flags": 3352,
+    "error": "limit"
+  },
+  "blend1180-compact-20261225210835": {
+    "name": "pilot",
+    "wall": 180.00976210006047,
+    "cpu": 77.90625,
+    "job_peak_bytes": 435560448,
+    "gap_ms": 45.03979999572039,
+    "flags": 3352,
+    "error": "limit"
+  },
+  "blend1180-debug-20261225204730": {
+    "name": "116200",
+    "wall": 24.628071399987675,
+    "cpu": 20.53125,
+    "job_peak_bytes": 116555776,
+    "gap_ms": 105.55879992898554,
+    "flags": 3312,
+    "error": "limit"
+  },
+  "blend1180-debug-20261225204844": {
+    "name": "pilot",
+    "wall": 180.00056389998645,
+    "cpu": 77.015625,
+    "job_peak_bytes": 435937280,
+    "gap_ms": 38.17149996757507,
+    "flags": 3352,
+    "error": "limit"
+  },
+  "blend1180-single-20261225205746": {
+    "name": "pilot",
+    "wall": 180.00078749994282,
+    "cpu": 75.953125,
+    "job_peak_bytes": 435216384,
+    "gap_ms": 53.92410000786185,
+    "flags": 3352,
+    "error": "limit"
+  },
+  "blend1180-smallcore-20261225211307": {
+    "name": "pilot",
+    "wall": 180.00569240003824,
+    "cpu": 76.703125,
+    "job_peak_bytes": 435916800,
+    "gap_ms": 40.195200010202825,
+    "flags": 3352,
+    "error": "limit"
+  },
+  "blend1180-sparse-20261225211849": {
+    "name": "pilot",
+    "wall": 180.0068273000652,
+    "cpu": 77.09375,
+    "job_peak_bytes": 435212288,
+    "gap_ms": 53.33819997031242,
+    "flags": 3352,
+    "error": "limit"
+  }
+}

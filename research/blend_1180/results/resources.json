@@ -1,0 +1,74 @@
+{
+  "main-audit": {
+    "name": "main-audit",
+    "wall": 63.00874449999537,
+    "cpu": 25.640625,
+    "job_peak_bytes": 104337408,
+    "gap_ms": 90.06019996013492,
+    "flags": 3352,
+    "error": null
+  },
+  "main": {
+    "name": "main",
+    "wall": 28.693191200029105,
+    "cpu": 11.796875,
+    "job_peak_bytes": 107134976,
+    "gap_ms": 39.260299992747605,
+    "flags": 3352,
+    "error": null
+  },
+  "pilot-audit": {
+    "name": "pilot-audit",
+    "wall": 29.878448299947195,
+    "cpu": 12.828125,
+    "job_peak_bytes": 91361280,
+    "gap_ms": 51.330799935385585,
+    "flags": 3352,
+    "error": null
+  },
+  "pilot": {
+    "name": "pilot",
+    "wall": 21.86262289993465,
+    "cpu": 9.1875,
+    "job_peak_bytes": 88768512,
+    "gap_ms": 38.59609994105995,
+    "flags": 3352,
+    "error": null
+  },
+  "repeat-audit": {
+    "name": "repeat-audit",
+    "wall": 58.69586470001377,
+    "cpu": 24.375,
+    "job_peak_bytes": 104808448,
+    "gap_ms": 39.661700022406876,
+    "flags": 3352,
+    "error": null
+  },
+  "repeat": {
+    "name": "repeat",
+    "wall": 27.991006499971263,
+    "cpu": 11.78125,
+    "job_peak_bytes": 107278336,
+    "gap_ms": 35.54929990787059,
+    "flags": 3352,
+    "error": null
+  },
+  "post-main": {
+    "name": "post-main",
+    "wall": 3.400080000050366,
+    "cpu": 1.296875,
+    "job_peak_bytes": 110497792,
+    "gap_ms": 17.437800066545606,
+    "flags": 3352,
+    "error": null
+  },
+  "post-repeat": {
+    "name": "post-repeat",
+    "wall": 3.253318900009617,
+    "cpu": 1.28125,
+    "job_peak_bytes": 110903296,
+    "gap_ms": 20.603499957360327,
+    "flags": 3352,
+    "error": null
+  }
+}
