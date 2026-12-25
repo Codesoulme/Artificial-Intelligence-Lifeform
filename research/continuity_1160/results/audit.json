@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "runs": 24,
+  "paired_seeds": 12,
+  "distinct_process_ids": 24,
+  "corrupt_snapshot_checks_per_run": 5,
+  "replay_checks_per_run": 5,
+  "failures": [],
+  "core_criteria_passed": {
+    "normal": 12,
+    "correlated": 0
+  }
+}
