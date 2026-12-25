@@ -1,0 +1,22 @@
+[
+  {
+    "name": "main-0",
+    "wall": 6.437717600027099,
+    "cpu": 1.8125,
+    "job_peak_bytes": 69140480,
+    "gap_ms": 58.226300054229796,
+    "flags": 3436,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  {
+    "name": "repeat-0",
+    "wall": 6.392480000038631,
+    "cpu": 1.875,
+    "job_peak_bytes": 69627904,
+    "gap_ms": 16.951499972492456,
+    "flags": 3436,
+    "error": null,
+    "supervisor": "monitored-launch"
+  }
+]
