@@ -1,4 +1,12 @@
-# Core · CORE_LANGUAGE_PATH · T1102–T1150 摘录
+# Core · CORE_LANGUAGE_PATH · T1102–T1153 摘录
+
+[沿用旧经验还是从头估计](feedback/TRANSFER.md)
+
+[T1151](feedback/REVIEW_1151.md) 旧经验与当前条件的相关性需要通过后续证据检查，不能预先提供匹配标签。
+
+[T1152](feedback/REVIEW_1152.md) 三份便携个体接续，核实仍依赖已给定的地址、来源位和延迟裁决。重启一致不能说明能理解自由表述。
+
+[T1153](feedback/REVIEW_1153.md) 复现的是固定编码和已给定的仿真回执。不能把误写的逐步重现解释为开放对话能力。
 
 [写入、核实与跨环境迁移](feedback/REVISION.md)
 

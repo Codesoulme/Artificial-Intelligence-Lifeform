@@ -125,3 +125,40 @@ for g,advantage in [('full',38),('sparse',23)]:
     totals={a:sum(round(c['arms'][a]['first']*768) for c in selected) for a in ('same','zero','opposite')}
     assert totals==revision['early'][g] and totals['same']-totals['zero']==advantage
 print('Verified 132 revision comparisons, error durations and early transfer counts.')
+
+trust=data('report_1151.json')
+assert len(trust)==3 and not data('audit_1151.json')['passed']
+for g,expected in [('full',-8),('sparse',-19)]:
+    def early(arm):
+        return sum(c['early'] for r in trust for c in r['groups'][g]['arms'][arm]['parts'].values())
+    assert early('adaptive')-early('reset')==expected
+    assert all(not r['groups'][g]['passed'] and not any(r['groups'][g]['absolute']) for r in trust)
+portable=data('report_1152.json')
+jobs=data('report_1153.json')
+assert len(portable)==3 and len(jobs)==6 and data('audit_1153.json')['passed']
+assert {(x['index'],x['branch']) for x in jobs}=={(i,b) for i in range(3) for b in ('change','steady')}
+for job in jobs:
+    i=job['index'];case=portable[i][job['branch']]
+    assert case['initial']==data('report_1140.json')[i]['final']
+    assert not case['passed'] and not case['mismatch'] and case['table']==case['adaptive']
+    assert job['errors']==96-case['adaptive']['current']
+for branch,values in [('steady',[112,113,113]),('change',[111,110,111])]:
+    group=[q[branch] for q in portable]
+    assert [sum(x['adaptive']['post'] for x in group)]+[sum(x['controls'][k]['metrics']['post'] for x in group) for k in ('inherit','reset')]==values
+before,after=[data('transfer_'+k+'.json') for k in ('before','after')]
+for part,name,t in ((before,'mid',50),(after,'final',96)):
+    snapshot=part['snapshot']
+    assert signature(snapshot)==part['sha256']==portable[0]['change'][name]
+    assert snapshot['weights']==signature(data('context_weights0.json')['context'])
+    assert snapshot['t']==t and [h['t'] for h in snapshot['pending']]==list(range(t-3,t))
+assert before['rules']==after['rules']==data('origin0.json')['rules']
+assert before['initial']==data('example_after.json')['trace'][-1]['places']
+assert before['trace'][-1]['places']==after['initial']
+trace=before['trace']+after['trace']
+assert [x['t'] for x in trace]==list(range(96))
+errors=data('transfer_errors.json')
+assert len({q['t'] for q in errors})==len(errors)==96-portable[0]['change']['adaptive']['current']
+for q in errors:
+    row=trace[q['t']]
+    assert row['places'][q['key']]==q['observed']!=q['expected'] and row['key']==q['key']
+print('Verified transfer comparisons, six restarts and the published example with all its errors.')
