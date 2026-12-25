@@ -95,3 +95,11 @@ steps=first['trace']+last['trace'];assert [s['t'] for s in steps]==list(range(96
 assert all(sum(e['refresh'] for e in steps[j:j+4])==1 for j in range(0,96,4))
 assert data('audit_1140.json')['engineering'] and data('audit_1141.json')['passed']
 print('Verified 60 timing comparisons, three origins, checkpoint, final state and 96-step example.')
+
+limits=data('report_1143.json')
+assert len(limits)==5 and all(r['incompatible'] for r in limits.values())
+for case,r in data('report_1142.json').items():
+    assert r['none']<=limits[case]['current']<=r['budget']<=r['all']
+    assert limits[case]['miss_bound']>=r['miss_bound']
+assert data('audit_1144.json')['passed'] and len(data('report_1144.json'))==3
+print('Verified five oracle comparisons and three CLI jobs. Run feedback/reproduce_bounds.py for exact arithmetic.')

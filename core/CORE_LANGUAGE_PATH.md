@@ -1,4 +1,12 @@
-# Core · CORE_LANGUAGE_PATH · T1102–T1141 摘录
+# Core · CORE_LANGUAGE_PATH · T1102–T1144 摘录
+
+[观测限制与离线验收](feedback/TIME.md)
+
+[T1142](feedback/REVIEW_1142.md) 过期的已知旧信息即使准确也无法独立辨认新变化。要区分当下应答及延后更正。
+
+[T1143](feedback/REVIEW_1143.md) 同一消息可以先暂缓再确认。明确响应时间、何时采纳和最终结果会影响可实现的承诺。
+
+[T1144](feedback/REVIEW_1144.md) 续跑跨进程成功仍依赖外部规范地址、裁决和记录。下一步量化延后使用新知识的代价。
 
 [时间线索与四层续接](feedback/TIME.md)
 
