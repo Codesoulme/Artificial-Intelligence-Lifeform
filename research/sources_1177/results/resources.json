@@ -1,0 +1,110 @@
+{
+  "launcher": {
+    "cpu": 0.015625,
+    "error": "exit 1",
+    "flags": 3346,
+    "gap_ms": 35.64020001795143,
+    "job_peak_bytes": 6778880,
+    "name": "launcher",
+    "wall": 0.10333310009445995
+  },
+  "launcher2": {
+    "cpu": 3.171875,
+    "error": null,
+    "flags": 3346,
+    "gap_ms": 38.8012999901548,
+    "job_peak_bytes": 104157184,
+    "name": "launcher2",
+    "wall": 8.888060900033452
+  },
+  "main": {
+    "cpu": 8.59375,
+    "error": null,
+    "flags": 3346,
+    "gap_ms": 36.55870002694428,
+    "job_peak_bytes": 81125376,
+    "name": "main",
+    "wall": 20.93539310002234
+  },
+  "main-audit": {
+    "cpu": 8.375,
+    "error": null,
+    "flags": 3346,
+    "gap_ms": 39.04329997021705,
+    "job_peak_bytes": 86142976,
+    "name": "main-audit",
+    "wall": 19.767695300048217
+  },
+  "main-demo": {
+    "cpu": 3.109375,
+    "error": null,
+    "flags": 3346,
+    "gap_ms": 31.607899931259453,
+    "job_peak_bytes": 95068160,
+    "name": "main-demo",
+    "wall": 7.718039000057615
+  },
+  "main-diagnosis": {
+    "cpu": 0.53125,
+    "error": null,
+    "flags": 3346,
+    "gap_ms": 17.524999915622175,
+    "job_peak_bytes": 20262912,
+    "name": "main-diagnosis",
+    "wall": 1.5328366999747232
+  },
+  "pilot": {
+    "cpu": 5.65625,
+    "error": null,
+    "flags": 3346,
+    "gap_ms": 36.7581999162212,
+    "job_peak_bytes": 78196736,
+    "name": "pilot",
+    "wall": 13.304907899932005
+  },
+  "pilot-audit": {
+    "cpu": 6.015625,
+    "error": null,
+    "flags": 3346,
+    "gap_ms": 65.22850005421788,
+    "job_peak_bytes": 76808192,
+    "name": "pilot-audit",
+    "wall": 14.369441900053062
+  },
+  "repeat": {
+    "cpu": 8.640625,
+    "error": null,
+    "flags": 3346,
+    "gap_ms": 86.7989999242127,
+    "job_peak_bytes": 81743872,
+    "name": "repeat",
+    "wall": 20.908700799918734
+  },
+  "repeat-audit": {
+    "cpu": 8.28125,
+    "error": null,
+    "flags": 3346,
+    "gap_ms": 54.94499998167157,
+    "job_peak_bytes": 84623360,
+    "name": "repeat-audit",
+    "wall": 19.407719200011343
+  },
+  "repeat-demo": {
+    "cpu": 2.921875,
+    "error": null,
+    "flags": 3346,
+    "gap_ms": 38.02649991121143,
+    "job_peak_bytes": 95330304,
+    "name": "repeat-demo",
+    "wall": 7.80371320003178
+  },
+  "repeat-diagnosis": {
+    "cpu": 0.625,
+    "error": null,
+    "flags": 3346,
+    "gap_ms": 20.468899980187416,
+    "job_peak_bytes": 20684800,
+    "name": "repeat-diagnosis",
+    "wall": 1.5398755999049172
+  }
+}
