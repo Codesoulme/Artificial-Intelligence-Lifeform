@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1171 · 短暂反转后何时改判](research/duration_1171/REVIEW.md)**　相同的核实历史在不同环境中可能需要相反判断。附九组配对检验及同一记录能否兼顾三项要求的复核。
+
 **[T1170 · 更早的核实证据能否改善判断](research/history_1170/REVIEW.md)**　循环网络会用到历史，但在五步后恢复的条件下错误更多，综合未通过。另见 [T1169 · 四级更新为何只跟最近反馈](research/speed_1169/REVIEW.md)。
 
 **[T1167 · 四层读写与跨进程主动核实](research/active_1167/REVIEW.md)**　首个体恢复三份待查记录。另见 [T1168 · 消息一致时的漏查](research/coverage_1168/REVIEW.md)，增加抽查覆盖后仍未超过交替抽查。

@@ -1,0 +1,92 @@
+{
+  "main-alias": {
+    "name": "main-alias",
+    "wall": 4.929322899901308,
+    "cpu": 1.859375,
+    "job_peak_bytes": 26087424,
+    "gap_ms": 76.56129996757954,
+    "flags": 3334,
+    "error": null
+  },
+  "main-audit": {
+    "name": "main-audit",
+    "wall": 5.386797700077295,
+    "cpu": 2.453125,
+    "job_peak_bytes": 42119168,
+    "gap_ms": 14.317100052721798,
+    "flags": 3334,
+    "error": null
+  },
+  "main-tail": {
+    "name": "main-tail",
+    "wall": 2.947727999999188,
+    "cpu": 1.1875,
+    "job_peak_bytes": 24907776,
+    "gap_ms": 37.21809992566705,
+    "flags": 3334,
+    "error": null
+  },
+  "main": {
+    "name": "main",
+    "wall": 5.998932700022124,
+    "cpu": 2.765625,
+    "job_peak_bytes": 84799488,
+    "gap_ms": 24.616500013507903,
+    "flags": 3334,
+    "error": null
+  },
+  "pilot-audit": {
+    "name": "pilot-audit",
+    "wall": 2.15842380002141,
+    "cpu": 1.015625,
+    "job_peak_bytes": 39104512,
+    "gap_ms": 19.60750005673617,
+    "flags": 3334,
+    "error": null
+  },
+  "pilot": {
+    "name": "pilot",
+    "wall": 4.6777197000337765,
+    "cpu": 1.96875,
+    "job_peak_bytes": 75411456,
+    "gap_ms": 38.09639997780323,
+    "flags": 3334,
+    "error": null
+  },
+  "repeat-alias": {
+    "name": "repeat-alias",
+    "wall": 4.057097300072201,
+    "cpu": 1.84375,
+    "job_peak_bytes": 25739264,
+    "gap_ms": 22.34250004403293,
+    "flags": 3334,
+    "error": null
+  },
+  "repeat-audit": {
+    "name": "repeat-audit",
+    "wall": 5.62412590009626,
+    "cpu": 2.3125,
+    "job_peak_bytes": 40394752,
+    "gap_ms": 32.65149996150285,
+    "flags": 3334,
+    "error": null
+  },
+  "repeat-tail": {
+    "name": "repeat-tail",
+    "wall": 2.708528699935414,
+    "cpu": 1.171875,
+    "job_peak_bytes": 26161152,
+    "gap_ms": 15.585400047712028,
+    "flags": 3334,
+    "error": null
+  },
+  "repeat": {
+    "name": "repeat",
+    "wall": 6.296081700013019,
+    "cpu": 2.765625,
+    "job_peak_bytes": 84832256,
+    "gap_ms": 17.89170003030449,
+    "flags": 3334,
+    "error": null
+  }
+}
