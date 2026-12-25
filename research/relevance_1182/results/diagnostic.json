@@ -1,0 +1,269 @@
+{
+  "mean_recent": {
+    "return/blend": [
+      0.5204535460769297,
+      0.5284008702663426,
+      0.5462639278830637,
+      0.570801739135321,
+      0.5883144404584474
+    ],
+    "return/equal": [
+      0.5205816549405226,
+      0.5287131356158818,
+      0.5489553318425718,
+      0.5746070297894833,
+      0.5916006718671786
+    ],
+    "return/frequency": [
+      0.5268522231642467,
+      0.5387428554505467,
+      0.5657887723486602,
+      0.5978476368075912,
+      0.6029239552846822
+    ],
+    "stable/blend": [
+      0.5204535460769297,
+      0.5284008702663426,
+      0.5435362578383688,
+      0.554320595565365,
+      0.5722440298981988
+    ],
+    "stable/equal": [
+      0.5205816549405226,
+      0.5287131356158818,
+      0.5454025603179868,
+      0.5578865304914952,
+      0.5762957495206529
+    ],
+    "stable/frequency": [
+      0.5268522231642467,
+      0.5387428554505467,
+      0.5554376831299737,
+      0.5713566906684682,
+      0.5822370359321806
+    ],
+    "switch/blend": [
+      0.5204535460769297,
+      0.5284008702663426,
+      0.5462639278830637,
+      0.570801739135321,
+      0.5967112811229052
+    ],
+    "switch/equal": [
+      0.5205816549405226,
+      0.5287131356158818,
+      0.5489553318425718,
+      0.5746070297894833,
+      0.6031967013787175
+    ],
+    "switch/frequency": [
+      0.5268522231642467,
+      0.5387428554505467,
+      0.5657887723486602,
+      0.5978476368075912,
+      0.6242761127300037
+    ]
+  },
+  "scores": {
+    "return/blend": {
+      "actual": 176,
+      "duplicate": 245,
+      "expected": 175.50530176000004,
+      "n": 1280
+    },
+    "return/constant": {
+      "actual": 168,
+      "duplicate": 232,
+      "expected": 174.46873292800004,
+      "n": 1280
+    },
+    "return/equal": {
+      "actual": 158,
+      "duplicate": 218,
+      "expected": 173.35242803200003,
+      "n": 1280
+    },
+    "return/frequency": {
+      "actual": 174,
+      "duplicate": 286,
+      "expected": 178.77448038400001,
+      "n": 1280
+    },
+    "return/given": {
+      "actual": 147,
+      "duplicate": 0,
+      "expected": 155.96996608000006,
+      "n": 1280
+    },
+    "return/graph": {
+      "actual": 155,
+      "duplicate": 100,
+      "expected": 163.94357248000006,
+      "n": 1280
+    },
+    "return/masked": {
+      "actual": 160,
+      "duplicate": 209,
+      "expected": 172.63480345600004,
+      "n": 1280
+    },
+    "return/mixed": {
+      "actual": 159,
+      "duplicate": 205,
+      "expected": 172.31585920000006,
+      "n": 1280
+    },
+    "return/random": {
+      "actual": 218,
+      "duplicate": 806,
+      "expected": 220.23723366399997,
+      "n": 1280
+    },
+    "return/recent": {
+      "actual": 186,
+      "duplicate": 460,
+      "expected": 192.64855552000003,
+      "n": 1280
+    },
+    "return/uniform": {
+      "actual": 173,
+      "duplicate": 218,
+      "expected": 173.35242803200003,
+      "n": 1280
+    },
+    "stable/blend": {
+      "actual": 633,
+      "duplicate": 481,
+      "expected": 599.8449246720002,
+      "n": 4608
+    },
+    "stable/constant": {
+      "actual": 652,
+      "duplicate": 516,
+      "expected": 602.6356869120002,
+      "n": 4608
+    },
+    "stable/equal": {
+      "actual": 626,
+      "duplicate": 474,
+      "expected": 599.2867722240002,
+      "n": 4608
+    },
+    "stable/frequency": {
+      "actual": 650,
+      "duplicate": 751,
+      "expected": 621.3736619520002,
+      "n": 4608
+    },
+    "stable/given": {
+      "actual": 580,
+      "duplicate": 0,
+      "expected": 561.4918778880002,
+      "n": 4608
+    },
+    "stable/graph": {
+      "actual": 614,
+      "duplicate": 343,
+      "expected": 588.8413478400001,
+      "n": 4608
+    },
+    "stable/masked": {
+      "actual": 617,
+      "duplicate": 362,
+      "expected": 590.3563330560003,
+      "n": 4608
+    },
+    "stable/mixed": {
+      "actual": 608,
+      "duplicate": 410,
+      "expected": 594.1836641280001,
+      "n": 4608
+    },
+    "stable/random": {
+      "actual": 802,
+      "duplicate": 2786,
+      "expected": 783.636552192,
+      "n": 4608
+    },
+    "stable/recent": {
+      "actual": 660,
+      "duplicate": 1143,
+      "expected": 652.6301990400002,
+      "n": 4608
+    },
+    "stable/uniform": {
+      "actual": 623,
+      "duplicate": 386,
+      "expected": 592.2699985920002,
+      "n": 4608
+    },
+    "switch/blend": {
+      "actual": 394,
+      "duplicate": 1347,
+      "expected": 388.150417152,
+      "n": 2304
+    },
+    "switch/constant": {
+      "actual": 394,
+      "duplicate": 1355,
+      "expected": 388.78830566399995,
+      "n": 2304
+    },
+    "switch/equal": {
+      "actual": 394,
+      "duplicate": 1392,
+      "expected": 391.73854003199995,
+      "n": 2304
+    },
+    "switch/frequency": {
+      "actual": 381,
+      "duplicate": 1193,
+      "expected": 375.871063296,
+      "n": 2304
+    },
+    "switch/given": {
+      "actual": 288,
+      "duplicate": 0,
+      "expected": 280.7459389440001,
+      "n": 2304
+    },
+    "switch/graph": {
+      "actual": 399,
+      "duplicate": 1162,
+      "expected": 373.399245312,
+      "n": 2304
+    },
+    "switch/masked": {
+      "actual": 387,
+      "duplicate": 1148,
+      "expected": 372.282940416,
+      "n": 2304
+    },
+    "switch/mixed": {
+      "actual": 395,
+      "duplicate": 1138,
+      "expected": 371.485579776,
+      "n": 2304
+    },
+    "switch/random": {
+      "actual": 405,
+      "duplicate": 1377,
+      "expected": 390.54249907199994,
+      "n": 2304
+    },
+    "switch/recent": {
+      "actual": 359,
+      "duplicate": 1004,
+      "expected": 360.8009472,
+      "n": 2304
+    },
+    "switch/uniform": {
+      "actual": 381,
+      "duplicate": 1279,
+      "expected": 382.7283648,
+      "n": 2304
+    }
+  },
+  "separate": 0.12185153600000005,
+  "shared": 0.20158759999999995
+}
