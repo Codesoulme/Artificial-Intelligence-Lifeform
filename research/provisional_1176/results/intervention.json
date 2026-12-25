@@ -1,0 +1,65 @@
+{
+  "both": {
+    "anchor_writes": 4,
+    "changed_rows": 163,
+    "erase": [
+      13,
+      11
+    ],
+    "snapshot": 18
+  },
+  "double": {
+    "anchor_writes": 4,
+    "changed_rows": 163,
+    "erase": [
+      8,
+      -6
+    ],
+    "snapshot": 18
+  },
+  "keep": {
+    "anchor_writes": 2,
+    "changed_rows": 161,
+    "erase": [
+      0,
+      0
+    ],
+    "snapshot": 17
+  },
+  "noise": {
+    "anchor_writes": 2,
+    "changed_rows": 153,
+    "erase": [
+      0,
+      0
+    ],
+    "snapshot": 20
+  },
+  "return": {
+    "anchor_writes": 6,
+    "changed_rows": 167,
+    "erase": [
+      9,
+      -7
+    ],
+    "snapshot": 18
+  },
+  "split": {
+    "anchor_writes": 3,
+    "changed_rows": 162,
+    "erase": [
+      0,
+      0
+    ],
+    "snapshot": 18
+  },
+  "unanimous": {
+    "anchor_writes": 5,
+    "changed_rows": 166,
+    "erase": [
+      0,
+      0
+    ],
+    "snapshot": 17
+  }
+}
