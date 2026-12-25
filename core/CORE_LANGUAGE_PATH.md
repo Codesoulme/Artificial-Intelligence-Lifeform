@@ -1,4 +1,18 @@
-# Core · CORE_LANGUAGE_PATH · T1102–T1144 摘录
+# Core · CORE_LANGUAGE_PATH · T1102–T1150 摘录
+
+[写入、核实与跨环境迁移](feedback/REVISION.md)
+
+[T1145](feedback/REVIEW_1145.md) 暂存期间的错误回答仍有代价。原有裁决只判断外来消息，能否主动查证自身判断需要不同接口。
+
+[T1146](feedback/REVIEW_1146.md) 核实既有知识是否仍成立，有时比核实新结论更有帮助。尚未自动确定问题的含义。
+
+[T1147](feedback/REVIEW_1147.md) 模型可以在不同问题上接受一位监督，但核实对象仍由外部程序决定。
+
+[T1148](feedback/REVIEW_1148.md) 跨地址记忆能否反映共享条件，必须在新对象上和同样出现频率的环境中验证。
+
+[T1149](feedback/REVIEW_1149.md) 同样的时间标志仍可对应不同的变化模式，历史裁决可能提供额外信息，尚不能自主识别当前适用范围。
+
+[T1150](feedback/REVIEW_1150.md) 没有提供当前目标与旧环境的真实关系标签时，仍须自己决定是否沿用已有经验。
 
 [观测限制与离线验收](feedback/TIME.md)
 

@@ -103,3 +103,25 @@ for case,r in data('report_1142.json').items():
     assert limits[case]['miss_bound']>=r['miss_bound']
 assert data('audit_1144.json')['passed'] and len(data('report_1144.json'))==3
 print('Verified five oracle comparisons and three CLI jobs. Run feedback/reproduce_bounds.py for exact arithmetic.')
+
+revision = data('audit_1150.json')
+assert revision['passed'] and revision['conditions']==132
+num=0
+for number in range(1145,1150):
+    rows=data(f'report_{number}.json')
+    assert len(rows)==3 and all(not r['passed'] for r in rows)
+    for row in rows:
+        for group in row['groups'].values():
+            for case in (group['conditions'] if number==1149 else group).values():
+                num+=1
+                for q in case['arms'].values():
+                    assert q['waiting']+q['damage_time']+q['initial_time']==q['errors']==round((1-q['mean'])*46080)
+assert num==132
+rows=data('report_1149.json')
+cases=[c for row in rows for g in row['groups'].values() for c in g['conditions'].values()]
+assert len(cases)==12 and sum(c['passed'] for c in cases)==3 and not any(c['absolute'] for c in cases)
+for g,advantage in [('full',38),('sparse',23)]:
+    selected=[c for row in rows for c in row['groups'][g]['conditions'].values()]
+    totals={a:sum(round(c['arms'][a]['first']*768) for c in selected) for a in ('same','zero','opposite')}
+    assert totals==revision['early'][g] and totals['same']-totals['zero']==advantage
+print('Verified 132 revision comparisons, error durations and early transfer counts.')
