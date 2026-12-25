@@ -162,3 +162,47 @@ for q in errors:
     row=trace[q['t']]
     assert row['places'][q['key']]==q['observed']!=q['expected'] and row['key']==q['key']
 print('Verified transfer comparisons, six restarts and the published example with all its errors.')
+
+# Count each paired test world once per branch. Do not treat branches as independent people.
+summary=data('audit_1157.json')
+assert summary['passed'] and len(data('report_1157.json'))==18
+cases=arms=0
+split={}
+for n in (1154,1155,1156):
+    rows=data(f'report_{n}.json');audit=data(f'audit_{n}.json')
+    assert len(rows)==3 and not audit['passed'] and audit['absolute']==0
+    assert sum(g['passed'] for row in rows for g in row['groups'].values())==audit['joint']
+    for i,row in enumerate(rows):
+        personal=data(f'personal_{n}_{i}.json')
+        assert set(row['groups'])==set(personal)=={'full','sparse'}
+        for key,group in row['groups'].items():
+            assert not any(group['absolute'])
+            shapes={'pooled':(48,2,4)}
+            if n!=1156:shapes['cue']=(48,2,4)
+            if n!=1154:shapes.update(deltas=(48,2,2),rates=(48,2,2))
+            if n==1155:shapes['selector']=(48,)
+            if n==1156:shapes['taught']=(2,48,2,2)
+            def check_shape(x,shape):
+                if not shape:return isinstance(x,(int,float))
+                return isinstance(x,list) and len(x)==shape[0] and all(check_shape(v,shape[1:]) for v in x)
+            assert set(shapes)==set(personal[key])
+            for field,shape in shapes.items():assert check_shape(personal[key][field],shape),(n,i,key,field)
+            world=group['cases']
+            if n==1156:
+                part=split.setdefault(key,dict(all=0,out=0,back=0,other=0))
+                for a,b in zip(world['steady'],world['switch']):
+                    assert all(a[k]['early']==b[k]['early'] for k in a)
+                    for label,k in [('all','correct'),('out','out'),('back','back')]:
+                        part[label]+=b['track'][k]-b['reset'][k]
+                part['other']=part['all']-part['out']-part['back']
+                world=world['steady']+world['switch']
+            assert len(world)==(8 if n==1156 else 4)
+            for trial in world:
+                cases+=1;arms+=len(trial)
+                assert len({(v['refresh'],v['visible'],v['calls']) for v in trial.values()})==1
+                for v in trial.values():
+                    assert v['errors']==v['waiting']+v['damage_time']+v['initial_time']
+                    assert round(v['current']*4608)==v['correct']
+assert cases==summary['cases']==96 and arms==summary['arms']==672
+assert split==summary['split']==dict(full=dict(all=74,out=-58,back=-79,other=211),sparse=dict(all=-71,out=-36,back=-24,other=-11))
+print('Verified personal weight coverage, 672 comparisons and both post-change windows.')

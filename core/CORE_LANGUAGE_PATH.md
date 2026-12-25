@@ -1,4 +1,14 @@
-# Core · CORE_LANGUAGE_PATH · T1102–T1153 摘录
+# Core · CORE_LANGUAGE_PATH · T1102–T1157 摘录
+
+[环境提示消失后怎样学习](feedback/PERSONAL.md)
+
+[T1154](feedback/REVIEW_1154.md) 不同个体靠延迟回执找到了与变化有关的输入维度，未验证自然语言中能否独立提取线索。
+
+[T1155](feedback/REVIEW_1155.md) 程序可用核实答复调整两类经验的相对权重。维度和标志由外部编码，未验证语言理解。
+
+[T1156](feedback/REVIEW_1156.md) 移除了场景代码，时间和方向输入仍有固定含义。不能推出自主识别语言语境。
+
+[T1157](feedback/REVIEW_1157.md) 核对的是有限合成输入上的个人参数，未得到开放语境的证据。
 
 [沿用旧经验还是从头估计](feedback/TRANSFER.md)
 
