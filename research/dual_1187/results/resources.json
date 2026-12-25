@@ -1,0 +1,262 @@
+{
+  "diagnose-main-0": {
+    "name": "diagnose-main-0",
+    "wall": 13.85854789998848,
+    "cpu": 2.109375,
+    "job_peak_bytes": 113954816,
+    "gap_ms": 51.05360003653914,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "diagnose-repeat-0": {
+    "name": "diagnose-repeat-0",
+    "wall": 7.69738819997292,
+    "cpu": 1.015625,
+    "job_peak_bytes": 91914240,
+    "gap_ms": 314.5940999966115,
+    "flags": 3376,
+    "error": "limit",
+    "supervisor": "monitored-launch"
+  },
+  "diagnose-repeat-1": {
+    "name": "diagnose-repeat-1",
+    "wall": 13.736638100002892,
+    "cpu": 2.671875,
+    "job_peak_bytes": 113987584,
+    "gap_ms": 43.72509999666363,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "main-audit-0": {
+    "name": "main-audit-0",
+    "wall": 24.921397000085562,
+    "cpu": 4.59375,
+    "job_peak_bytes": 156393472,
+    "gap_ms": 319.7280999738723,
+    "flags": 3376,
+    "error": "limit",
+    "supervisor": "monitored-launch"
+  },
+  "main-audit-1": {
+    "name": "main-audit-1",
+    "wall": 60.50103450007737,
+    "cpu": 10.8125,
+    "job_peak_bytes": 160178176,
+    "gap_ms": 58.813100098632276,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "main-fit-0": {
+    "name": "main-fit-0",
+    "wall": 12.960181900067255,
+    "cpu": 2.265625,
+    "job_peak_bytes": 65564672,
+    "gap_ms": 62.7343999221921,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "main-life-0": {
+    "name": "main-life-0",
+    "wall": 4.423116499907337,
+    "cpu": 0.4375,
+    "job_peak_bytes": 19640320,
+    "gap_ms": 374.0674000000581,
+    "flags": 3376,
+    "error": "limit",
+    "supervisor": "monitored-launch"
+  },
+  "main-life-1": {
+    "name": "main-life-1",
+    "wall": 21.21388819999993,
+    "cpu": 3.546875,
+    "job_peak_bytes": 77504512,
+    "gap_ms": 49.19039993546903,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "main-resume-0": {
+    "name": "main-resume-0",
+    "wall": 13.197382800048217,
+    "cpu": 2.1875,
+    "job_peak_bytes": 76898304,
+    "gap_ms": 52.07979993429035,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "main-test-0": {
+    "name": "main-test-0",
+    "wall": 68.56124519999139,
+    "cpu": 10.765625,
+    "job_peak_bytes": 138674176,
+    "gap_ms": 76.14549994468689,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "pilot-audit-0": {
+    "name": "pilot-audit-0",
+    "wall": 10.72754749993328,
+    "cpu": 1.171875,
+    "job_peak_bytes": 73854976,
+    "gap_ms": 52.20140004530549,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "pilot-fit-0": {
+    "name": "pilot-fit-0",
+    "wall": 5.384216799982823,
+    "cpu": 0.71875,
+    "job_peak_bytes": 55529472,
+    "gap_ms": 39.51259993482381,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "pilot-life-0": {
+    "name": "pilot-life-0",
+    "wall": 20.734323899960145,
+    "cpu": 3.515625,
+    "job_peak_bytes": 77246464,
+    "gap_ms": 54.16699999477714,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "pilot-resume-0": {
+    "name": "pilot-resume-0",
+    "wall": 1.4189922999357805,
+    "cpu": 0.109375,
+    "job_peak_bytes": 5206016,
+    "gap_ms": 407.49430004507303,
+    "flags": 3376,
+    "error": "limit",
+    "supervisor": "monitored-launch"
+  },
+  "pilot-resume-1": {
+    "name": "pilot-resume-1",
+    "wall": 15.982758700032718,
+    "cpu": 1.984375,
+    "job_peak_bytes": 77045760,
+    "gap_ms": 71.72270002774894,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "pilot-test-0": {
+    "name": "pilot-test-0",
+    "wall": 4.615013199974783,
+    "cpu": 0.75,
+    "job_peak_bytes": 22654976,
+    "gap_ms": 48.80879994016141,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "repeat-audit-0": {
+    "name": "repeat-audit-0",
+    "wall": 10.337023600004613,
+    "cpu": 1.5625,
+    "job_peak_bytes": 130306048,
+    "gap_ms": 367.1836000867188,
+    "flags": 3376,
+    "error": "limit",
+    "supervisor": "monitored-launch"
+  },
+  "repeat-audit-1": {
+    "name": "repeat-audit-1",
+    "wall": 66.01318370003719,
+    "cpu": 11.453125,
+    "job_peak_bytes": 160628736,
+    "gap_ms": 58.39120002929121,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "repeat-fit-0": {
+    "name": "repeat-fit-0",
+    "wall": 12.831348500098102,
+    "cpu": 1.6875,
+    "job_peak_bytes": 64794624,
+    "gap_ms": 57.18240002170205,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "repeat-life-0": {
+    "name": "repeat-life-0",
+    "wall": 5.305645699962042,
+    "cpu": 0.875,
+    "job_peak_bytes": 71593984,
+    "gap_ms": 106.41200002282858,
+    "flags": 3376,
+    "error": "limit",
+    "supervisor": "monitored-launch"
+  },
+  "repeat-life-1": {
+    "name": "repeat-life-1",
+    "wall": 20.19724269991275,
+    "cpu": 3.203125,
+    "job_peak_bytes": 77344768,
+    "gap_ms": 44.45580008905381,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "repeat-resume-0": {
+    "name": "repeat-resume-0",
+    "wall": 12.789077499997802,
+    "cpu": 2.171875,
+    "job_peak_bytes": 77385728,
+    "gap_ms": 47.52130003180355,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "repeat-test-0": {
+    "name": "repeat-test-0",
+    "wall": 63.38015169999562,
+    "cpu": 10.90625,
+    "job_peak_bytes": 138452992,
+    "gap_ms": 304.62519999127835,
+    "flags": 3376,
+    "error": "limit",
+    "supervisor": "monitored-launch"
+  },
+  "repeat-test-1": {
+    "name": "repeat-test-1",
+    "wall": 63.50613350002095,
+    "cpu": 11.375,
+    "job_peak_bytes": 139280384,
+    "gap_ms": 73.72430001851171,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "threshold-main-0": {
+    "name": "threshold-main-0",
+    "wall": 9.459496299969032,
+    "cpu": 1.46875,
+    "job_peak_bytes": 105140224,
+    "gap_ms": 82.72860001306981,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  },
+  "threshold-repeat-0": {
+    "name": "threshold-repeat-0",
+    "wall": 7.9192274999804795,
+    "cpu": 1.25,
+    "job_peak_bytes": 104988672,
+    "gap_ms": 48.76700008753687,
+    "flags": 3376,
+    "error": null,
+    "supervisor": "monitored-launch"
+  }
+}
