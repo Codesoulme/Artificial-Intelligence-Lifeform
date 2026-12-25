@@ -1,0 +1,245 @@
+{
+  "diagnostic-main": {
+    "name": "diagnostic-main",
+    "wall": 0.1390691000269726,
+    "cpu": 0.0,
+    "job_peak_bytes": 499712,
+    "gap_ms": 138.6081000091508,
+    "flags": 3358,
+    "error": "limit"
+  },
+  "main-audit": {
+    "name": "main-audit",
+    "wall": 64.69104079995304,
+    "cpu": 26.40625,
+    "job_peak_bytes": 110145536,
+    "gap_ms": 50.96139991655946,
+    "flags": 3358,
+    "error": null
+  },
+  "main": {
+    "name": "main",
+    "wall": 38.00117060006596,
+    "cpu": 15.40625,
+    "job_peak_bytes": 110211072,
+    "gap_ms": 46.3344999589026,
+    "flags": 3358,
+    "error": null
+  },
+  "pilot-audit": {
+    "name": "pilot-audit",
+    "wall": 36.44644089997746,
+    "cpu": 14.609375,
+    "job_peak_bytes": 94666752,
+    "gap_ms": 36.85809997841716,
+    "flags": 3358,
+    "error": null
+  },
+  "pilot": {
+    "name": "pilot",
+    "wall": 28.17865699995309,
+    "cpu": 10.703125,
+    "job_peak_bytes": 93573120,
+    "gap_ms": 39.780199993401766,
+    "flags": 3358,
+    "error": null
+  },
+  "repeat-audit-retry": {
+    "name": "repeat-audit-retry",
+    "wall": 3.7140341999474913,
+    "cpu": 0.984375,
+    "job_peak_bytes": 27537408,
+    "gap_ms": 289.8753999033943,
+    "flags": 3358,
+    "error": "limit"
+  },
+  "repeat-audit-retry2": {
+    "name": "repeat-audit-retry2",
+    "wall": 50.791473599965684,
+    "cpu": 13.09375,
+    "job_peak_bytes": 86585344,
+    "gap_ms": 175.19719991832972,
+    "flags": 3358,
+    "error": "limit"
+  },
+  "repeat-audit": {
+    "name": "repeat-audit",
+    "wall": 24.406145999906585,
+    "cpu": 9.015625,
+    "job_peak_bytes": 108986368,
+    "gap_ms": 101.01049998775125,
+    "flags": 3358,
+    "error": "limit"
+  },
+  "repeat": {
+    "name": "repeat",
+    "wall": 36.79090969997924,
+    "cpu": 14.9375,
+    "job_peak_bytes": 110587904,
+    "gap_ms": 36.06019995640963,
+    "flags": 3358,
+    "error": null
+  },
+  "stage-batch0-0": {
+    "name": "stage-batch0-0",
+    "wall": 15.787216800032184,
+    "cpu": 4.53125,
+    "job_peak_bytes": 31657984,
+    "gap_ms": 66.84840004891157,
+    "flags": 3358,
+    "error": null
+  },
+  "stage-batch1-0": {
+    "name": "stage-batch1-0",
+    "wall": 17.175389499985613,
+    "cpu": 4.484375,
+    "job_peak_bytes": 31227904,
+    "gap_ms": 63.4499000152573,
+    "flags": 3358,
+    "error": null
+  },
+  "stage-batch2-0": {
+    "name": "stage-batch2-0",
+    "wall": 15.613743799971417,
+    "cpu": 4.453125,
+    "job_peak_bytes": 31780864,
+    "gap_ms": 66.2089999532327,
+    "flags": 3358,
+    "error": null
+  },
+  "stage-batch3-0": {
+    "name": "stage-batch3-0",
+    "wall": 17.443019500002265,
+    "cpu": 4.703125,
+    "job_peak_bytes": 30695424,
+    "gap_ms": 69.45459998678416,
+    "flags": 3358,
+    "error": null
+  },
+  "stage-combine-0": {
+    "name": "stage-combine-0",
+    "wall": 4.050447199959308,
+    "cpu": 0.828125,
+    "job_peak_bytes": 38617088,
+    "gap_ms": 88.33519998006523,
+    "flags": 3358,
+    "error": null
+  },
+  "stage-diagnostic-main-0": {
+    "name": "stage-diagnostic-main-0",
+    "wall": 4.712682799901813,
+    "cpu": 1.109375,
+    "job_peak_bytes": 99414016,
+    "gap_ms": 62.77129997033626,
+    "flags": 3358,
+    "error": null
+  },
+  "stage-diagnostic-repeat-0": {
+    "name": "stage-diagnostic-repeat-0",
+    "wall": 5.431740200030617,
+    "cpu": 1.3125,
+    "job_peak_bytes": 98820096,
+    "gap_ms": 98.60449994448572,
+    "flags": 3358,
+    "error": null
+  },
+  "stage-physical-0": {
+    "name": "stage-physical-0",
+    "wall": 8.41230570001062,
+    "cpu": 1.765625,
+    "job_peak_bytes": 92626944,
+    "gap_ms": 158.59619993716478,
+    "flags": 3358,
+    "error": "limit"
+  },
+  "stage-physical-1": {
+    "name": "stage-physical-1",
+    "wall": 42.284836899954826,
+    "cpu": 11.625,
+    "job_peak_bytes": 93458432,
+    "gap_ms": 251.14020006731153,
+    "flags": 3358,
+    "error": "limit"
+  },
+  "stage-physical-2": {
+    "name": "stage-physical-2",
+    "wall": 47.235664700041525,
+    "cpu": 15.234375,
+    "job_peak_bytes": 93446144,
+    "gap_ms": 119.53909997828305,
+    "flags": 3358,
+    "error": "limit"
+  },
+  "stage-resume-0": {
+    "name": "stage-resume-0",
+    "wall": 35.021290700067766,
+    "cpu": 6.796875,
+    "job_peak_bytes": 92901376,
+    "gap_ms": 91.6788000613451,
+    "flags": 3358,
+    "error": null
+  },
+  "stage-snap0-0": {
+    "name": "stage-snap0-0",
+    "wall": 33.08460699999705,
+    "cpu": 5.421875,
+    "job_peak_bytes": 92819456,
+    "gap_ms": 95.56270006578416,
+    "flags": 3358,
+    "error": null
+  },
+  "stage-snap1-0": {
+    "name": "stage-snap1-0",
+    "wall": 29.387340100016445,
+    "cpu": 6.296875,
+    "job_peak_bytes": 93323264,
+    "gap_ms": 77.6538000209257,
+    "flags": 3358,
+    "error": null
+  },
+  "stage-snap2-0": {
+    "name": "stage-snap2-0",
+    "wall": 24.06708329997491,
+    "cpu": 4.3125,
+    "job_peak_bytes": 93188096,
+    "gap_ms": 158.55399996507913,
+    "flags": 3358,
+    "error": "limit"
+  },
+  "stage-snap2-1": {
+    "name": "stage-snap2-1",
+    "wall": 32.3336329999147,
+    "cpu": 6.703125,
+    "job_peak_bytes": 93220864,
+    "gap_ms": 86.05469996109605,
+    "flags": 3358,
+    "error": null
+  },
+  "stage-training-0": {
+    "name": "stage-training-0",
+    "wall": 4.2706887000240386,
+    "cpu": 1.171875,
+    "job_peak_bytes": 27435008,
+    "gap_ms": 81.41930005513132,
+    "flags": 3358,
+    "error": null
+  },
+  "attempt1-pilot": {
+    "name": "pilot",
+    "wall": 29.35748889995739,
+    "cpu": 11.78125,
+    "job_peak_bytes": 93585408,
+    "gap_ms": 37.981399917043746,
+    "flags": 3358,
+    "error": null
+  },
+  "attempt1-pilot-audit": {
+    "name": "pilot-audit",
+    "wall": 36.792090100003406,
+    "cpu": 14.953125,
+    "job_peak_bytes": 94461952,
+    "gap_ms": 41.121500078588724,
+    "flags": 3358,
+    "error": "exit 1"
+  }
+}

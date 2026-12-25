@@ -1,0 +1,1432 @@
+{
+  "pilot": {
+    "seed": 242999,
+    "issue": "equality asserted on two not-yet-taught addresses",
+    "records": {
+      "core": [
+        {
+          "step": "birth",
+          "places": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "sha256": "e48f7a2805f01b7a49b4fa3e39833fa998c9b99a72c55ecf9daa8623864bcb51"
+        },
+        {
+          "step": "rules",
+          "places": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "sha256": "147599472013e3bccd8003882347716ada18aa616bd8217bab1e27d5b04ac8f9"
+        },
+        {
+          "step": "lesson",
+          "places": [
+            1,
+            3,
+            3,
+            0,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "058c719fa9338411fd2bde56d0ac4286b8a4c985e3ab64d7ac043c35d0f835f1"
+        },
+        {
+          "step": "calibration",
+          "places": [
+            1,
+            3,
+            3,
+            0,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "0d5ac8b10a8f54097d646106fea5b4036caaa7b4dcae0a9ee964c5f826ff2101"
+        },
+        {
+          "step": "message0",
+          "places": [
+            1,
+            3,
+            3,
+            0,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "8f271f7dfdebda4b9b7d0206b127b8a9051a7dc6f094d66d1973a23348096137"
+        },
+        {
+          "step": "message1",
+          "places": [
+            1,
+            3,
+            3,
+            0,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "70a53c7f622dae114b0e767375a8c195adbb270fe1bca0735e825077fee1c1a8"
+        },
+        {
+          "step": "message2",
+          "places": [
+            1,
+            3,
+            0,
+            0,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "8ff2919433fc6612e46550d86614df0b9f4351bae9d26619e66510907774b138"
+        },
+        {
+          "step": "message3",
+          "places": [
+            1,
+            3,
+            0,
+            1,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "4c2c06e3d693d35839b6ad57baf254817b23e2aae9ef973128c9de764eb7ccf9"
+        },
+        {
+          "step": "message4",
+          "places": [
+            1,
+            3,
+            0,
+            1,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "f67be12cd8b8bfd9e1c6e3b9f4ff0914e025191e1fc529177bacc1e1466670c5"
+        },
+        {
+          "step": "message5",
+          "places": [
+            1,
+            3,
+            0,
+            2,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "b1904f816b32fe77342170e51589934f591fbd6bb3c947022080f1de55ec97e0"
+        },
+        {
+          "step": "message6",
+          "places": [
+            1,
+            3,
+            0,
+            2,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "592a16a7c31ae73739804bf390c12c3c79976d139e14b25d219a2171f3e8e76c"
+        },
+        {
+          "step": "message7",
+          "places": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "259b40f6712ba53d596f5dc123d95bb7fe48e615836cb5e0e47e633d87732259"
+        },
+        {
+          "step": "message8",
+          "places": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "3d328f98e9d9b3c12b3b3455a452ca0885cd03a5cc77a9ed55ece65921b12b71"
+        },
+        {
+          "step": "message9",
+          "places": [
+            2,
+            2,
+            0,
+            2,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "11cad3e2d637cab26ed284f89578d67b8a81e24b37f3451548e5ade03c0ceb07"
+        },
+        {
+          "step": "message10",
+          "places": [
+            2,
+            2,
+            1,
+            2,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "a7ae66e3ba0b7fe3321dd40a4710a4cb83328002081d89be31c89537eb84fd2d"
+        },
+        {
+          "step": "message11",
+          "places": [
+            2,
+            2,
+            1,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "d6c94afc2eff9475765d4dded6cc14356e011e8e15e0de04c730417355f9a315"
+        },
+        {
+          "step": "message12",
+          "places": [
+            2,
+            2,
+            1,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "7f5a4be7bbd3e2dcfe333e9465a182878d7e0d0c4653f834cd4b3f1f1fcb29c7"
+        },
+        {
+          "step": "message13",
+          "places": [
+            2,
+            2,
+            1,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "9b72212078232578164f40738d02c28b8989363e121702aa8088236b150ee913"
+        },
+        {
+          "step": "message14",
+          "places": [
+            2,
+            2,
+            1,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "6faa695cb46bf50080a6b0b3fbf6358ba79f435b65920a329ef3013e717fb532"
+        },
+        {
+          "step": "message15",
+          "places": [
+            2,
+            1,
+            1,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "c90e311c02472a8de54d1ce319c8d73c7d58d18930b3516d636f8bfa7a8383c9"
+        },
+        {
+          "step": "message16",
+          "places": [
+            2,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "001fe66e125830bdbb5df8f8c865bc3fb04187f7904232df098fadd671ed559e"
+        },
+        {
+          "step": "message17",
+          "places": [
+            2,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "96fee0debadb6eb8e88578dca0545fc167a35000f93192abf9b7146d22e0add4"
+        },
+        {
+          "step": "pending",
+          "places": [
+            2,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "6944e14644e7a007d1abd7dacef32e5f618e424925b6149de426923648b0dd21"
+        },
+        {
+          "step": "message18",
+          "places": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "d10449c48805d3a585ba159b1e4024f9a61541502dae23db525b65f244641b6e"
+        },
+        {
+          "step": "message19",
+          "places": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "213cb910e54fc034444c997cb5189482e92f963d99757d07d42d66e2454386aa"
+        },
+        {
+          "step": "message20",
+          "places": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "81eedc90851326fd9243789303515bd2e3703178375f6bb1d481050d3e26b153"
+        },
+        {
+          "step": "message21",
+          "places": [
+            0,
+            1,
+            1,
+            2,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "c0d568b17e0f98b4219f38110f91816e7b16ab7246fc2d504dee52795d446476"
+        },
+        {
+          "step": "message22",
+          "places": [
+            0,
+            1,
+            2,
+            2,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "a8473b6356533c4d34f111905cf147d99adfcca5239c2f311692fde6609dce5a"
+        },
+        {
+          "step": "message23",
+          "places": [
+            0,
+            1,
+            2,
+            2,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "f1a0b5b57c522970ea61e1d8b56fa32b156716ce5ac65950d27ecde9bcf56f31"
+        },
+        {
+          "step": "message24",
+          "places": [
+            2,
+            1,
+            2,
+            2,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "d8c77757b9dc4300b845a13c566c533109fcdad4eb70c7764055abedf0a27a66"
+        },
+        {
+          "step": "message25",
+          "places": [
+            2,
+            1,
+            2,
+            2,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "53cfa0fbe069fdf64ccd617033421de34ed993a6c7b36f9e29888b6558e17e0d"
+        },
+        {
+          "step": "message26",
+          "places": [
+            2,
+            1,
+            2,
+            2,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "6e1cde582fd07237c031af2e855c72e64f414089f20c0b29b6105a672ccd349f"
+        },
+        {
+          "step": "message27",
+          "places": [
+            2,
+            1,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "d03b1e6bc4c0ee64c5a0ff2d304f9206e9a0a081832e5b0b24ed42ce78a59efd"
+        },
+        {
+          "step": "message28",
+          "places": [
+            2,
+            1,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "e3aa9a3a16f56512fdc2de6c7e7526711dc9a6dba97fa156b0e9d4a8f46fc378"
+        },
+        {
+          "step": "message29",
+          "places": [
+            1,
+            1,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "c776f0ca09f7334ae9395835cbe04b9aff71f85140eb5a39a945a6dcfa1bfe09"
+        },
+        {
+          "step": "message30",
+          "places": [
+            1,
+            1,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "a8e7ed8b0ac02b909227053d9ac75157444ff2cf29d303e62082c4d39285201f"
+        },
+        {
+          "step": "message31",
+          "places": [
+            1,
+            1,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "8c3b1afd3c4ea00f126629ebae46de9e8279bfecd682057295e5da287501860e"
+        },
+        {
+          "step": "message32",
+          "places": [
+            1,
+            3,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "4d286fa21008d3ffea4b7c7cf1895aac753fbc7689f25e3bd23860c25a5eaa6c"
+        },
+        {
+          "step": "message33",
+          "places": [
+            1,
+            3,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "2bf421e78a515ea8808b63e07f32aae688687a751112bdfbda6917db9e96375e"
+        },
+        {
+          "step": "message34",
+          "places": [
+            1,
+            3,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "2a6bcbcb12dc81cab07e0e8130322bb5923c85425de4e75c88b9b8e4fa2773c6"
+        },
+        {
+          "step": "message35",
+          "places": [
+            1,
+            3,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            3,
+            3
+          ],
+          "sha256": "c0f2fe691282a93786c3f983fd095021843e1265d77a51bd3b5d0c8b9a42af68"
+        },
+        {
+          "step": "continue",
+          "places": [
+            1,
+            3,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            0,
+            2
+          ],
+          "sha256": "f89ab83f0d8b59680b4b549083a51ce9f02476c0664ace4f998c2b68a91dcda0"
+        }
+      ],
+      "gate_table": [
+        {
+          "step": "birth",
+          "places": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "sha256": "8ef9867199d9e01331cf4c6545c51d373e6c2f974420bd79d5d419e56066a318"
+        },
+        {
+          "step": "rules",
+          "places": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "sha256": "963d9bf6829afd5d8876e84467a5a55745fe245a626aa710640d3642eac0ee3a"
+        },
+        {
+          "step": "lesson",
+          "places": [
+            1,
+            3,
+            3,
+            0,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "57e436f4f6b152619ac29ffb9339226e5a3b2e962a5c05b5209d95556b7281f1"
+        },
+        {
+          "step": "calibration",
+          "places": [
+            1,
+            3,
+            3,
+            0,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "4d5e335d9e9f2b6db042b28ef3a7248ff5ab381923d36e5b7bbb99054530ee55"
+        },
+        {
+          "step": "message0",
+          "places": [
+            1,
+            3,
+            3,
+            0,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "ad2f241170a79cf6c3c64a57ba246ad8a1a0a996828e45790fbeb685f8d19646"
+        },
+        {
+          "step": "message1",
+          "places": [
+            1,
+            3,
+            3,
+            0,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "12ff9f6f2f7c1af09f9ba7d257341ff2487f10d1ea9aaa46488b3f6acc1676f4"
+        },
+        {
+          "step": "message2",
+          "places": [
+            1,
+            3,
+            0,
+            0,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "40d748d282720f764c5a9a66af90e048c8979bec9b2037b013bc6921834ed0bb"
+        },
+        {
+          "step": "message3",
+          "places": [
+            1,
+            3,
+            0,
+            1,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "e4592260e706748895b1c55d76fce8d6162624e065513220f8754ebf3fa07fd2"
+        },
+        {
+          "step": "message4",
+          "places": [
+            1,
+            3,
+            0,
+            1,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "9c1caa376243235478777e87981e04fdff089a888ae4bcea23ff19d073b58040"
+        },
+        {
+          "step": "message5",
+          "places": [
+            1,
+            3,
+            0,
+            2,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "720a362567f33de63f584d785c3f97a1442d59124c6f9b28b9d9bb6394677f8d"
+        },
+        {
+          "step": "message6",
+          "places": [
+            1,
+            3,
+            0,
+            2,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "083418b7c08b18736114aab9dacdda8289ca60e63470a3a15aa9cbe2900580d7"
+        },
+        {
+          "step": "message7",
+          "places": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "bf7cc510db9ed8cff58b50ef84600d980272b14caa4314fd23c58c064d6f994a"
+        },
+        {
+          "step": "message8",
+          "places": [
+            2,
+            3,
+            0,
+            2,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "088409b18a5ca95be51bbaf44467cb9a30f7e6b5a11bfbe739d0796e4a7074a4"
+        },
+        {
+          "step": "message9",
+          "places": [
+            2,
+            2,
+            0,
+            2,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "63e153a11071536a27b90b31e8af98bef3d7641dd43bc1b180fe48262a3e6533"
+        },
+        {
+          "step": "message10",
+          "places": [
+            2,
+            2,
+            1,
+            2,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "97c6ac9e3732ea6c3f647d1b7f347f0b7b2e3e5e5baf435064c60045b4380d44"
+        },
+        {
+          "step": "message11",
+          "places": [
+            2,
+            2,
+            1,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "f510617d79b29fc451675b5f4821a30f8b8a6e038b687a2564f1ab75eaff90b0"
+        },
+        {
+          "step": "message12",
+          "places": [
+            2,
+            2,
+            1,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "9402397711eb42736a2fa61cc7b693c2bf7a5c856604511bf02c665a003bd95c"
+        },
+        {
+          "step": "message13",
+          "places": [
+            2,
+            2,
+            1,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "1d3912965de93636978406b336a6865f3de82a1247de46b6aa7c342feef4d8d6"
+        },
+        {
+          "step": "message14",
+          "places": [
+            2,
+            2,
+            1,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "67b17531d0ea73009558becc3bc23daef634e6bdfbcea334d4e0566c5d985cce"
+        },
+        {
+          "step": "message15",
+          "places": [
+            2,
+            1,
+            1,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "aea732add4963c7536f7f5b710dc96edb7e4585f482cb2deae71914b4d679cf6"
+        },
+        {
+          "step": "message16",
+          "places": [
+            2,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "b9b850e91a84df29a78598f715e5547590123d4ee77e7f37f39700adb96845a0"
+        },
+        {
+          "step": "message17",
+          "places": [
+            2,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "d813ebc26ef15fbc8e147bfcc7b58d81a00b81b6f9c9afd6b0559f1260c5ee85"
+        },
+        {
+          "step": "pending",
+          "places": [
+            2,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "8d8ef2cd49e314e165ce3f1ac092362b00190e05be4612abebf5e9589b66f6fc"
+        },
+        {
+          "step": "message18",
+          "places": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "d6a13776565ae8008ec4f0f3bcf6f034d23bc7bc89524c5a120c06d0cb8711ae"
+        },
+        {
+          "step": "message19",
+          "places": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "8dd0bd540a219c20c0e128fddef7680d1b3aa92b14ebcc34aa2810371a5f5439"
+        },
+        {
+          "step": "message20",
+          "places": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "f5643ef4d29454e397cd21bdd175cb35c09839dfb71deb80ba50d395baa6a502"
+        },
+        {
+          "step": "message21",
+          "places": [
+            0,
+            1,
+            1,
+            2,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "47935b0a28536886675494292183754101d1ddf2c8798db3a551ee34de647c0c"
+        },
+        {
+          "step": "message22",
+          "places": [
+            0,
+            1,
+            2,
+            2,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "e81ac47d6136e08b35bc9aeb2057e9dc3f637d5b8005798802d50f7f24880775"
+        },
+        {
+          "step": "message23",
+          "places": [
+            0,
+            1,
+            2,
+            2,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "7065688b3c52cfef23ded0630e3e4a49753730ade3fccbfba5ab2bd821631c68"
+        },
+        {
+          "step": "message24",
+          "places": [
+            2,
+            1,
+            2,
+            2,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "b90526137738c552a779a080a3559ed465f448ccca635ca9cd8b2bfe5213bb68"
+        },
+        {
+          "step": "message25",
+          "places": [
+            2,
+            1,
+            2,
+            2,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "612317a6401038710c4e260dbdce75b0fbfefe76596297deb5847d644c8d0b4c"
+        },
+        {
+          "step": "message26",
+          "places": [
+            2,
+            1,
+            2,
+            2,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "117090e86c1e630ce23f7aac406c96a3819cae0692de95f4ef8cac555468dadd"
+        },
+        {
+          "step": "message27",
+          "places": [
+            2,
+            1,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "240496078cb3deb2831850f04aab9124b75f88a4bf0340c49f63be2aae6ed7b2"
+        },
+        {
+          "step": "message28",
+          "places": [
+            2,
+            1,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "1e489713d01fdf27d851118ac3e9d89b3c765707ca93fce36d813b90484b795e"
+        },
+        {
+          "step": "message29",
+          "places": [
+            1,
+            1,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "55bcce3e1d415e9c242eb3b0a24a98f1e0b6262c815893bbf1a7c41c612d7620"
+        },
+        {
+          "step": "message30",
+          "places": [
+            1,
+            1,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "5cf88b500ea3fbbb94bc0e04b90a5a7cb9b51b08982d3337e146da1b985f9057"
+        },
+        {
+          "step": "message31",
+          "places": [
+            1,
+            1,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "db8ade2bb0cf727dddc3e3cbacb8c5b49a4e10e88f2742353dc96c7a48e17875"
+        },
+        {
+          "step": "message32",
+          "places": [
+            1,
+            3,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "197cf0ba1b44620d4e625de7d5b4af674d969dcd002531c2be904f7279a966e6"
+        },
+        {
+          "step": "message33",
+          "places": [
+            1,
+            3,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "4788cef99c707c80f327519f76a1c1a7ef7e30f00babcb592a4adefec644f89a"
+        },
+        {
+          "step": "message34",
+          "places": [
+            1,
+            3,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "001626ccb8ff17a2ff4e43e0a0556ce0d48fa363b628075960779c489d5b3514"
+        },
+        {
+          "step": "message35",
+          "places": [
+            1,
+            3,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            -1,
+            -1
+          ],
+          "sha256": "364ea77d730bd6fca25a9c8c152fdb25521d2f39002933e0d1f74163455165d5"
+        },
+        {
+          "step": "continue",
+          "places": [
+            1,
+            3,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            0,
+            2
+          ],
+          "sha256": "b710cb05a95ac1227acc78390dc336535e6d50500e7114331f8ac2732a6239d2"
+        }
+      ]
+    },
+    "original_audit_sha256": "fb312c7852ae7fcea423656c2a5ab4aa9879c22397dfcec659a06f7d97964d2c",
+    "same_core_and_events_after_fix": true
+  },
+  "interruptions": {
+    "diagnostic-main": {
+      "name": "diagnostic-main",
+      "wall": 0.1390691000269726,
+      "cpu": 0.0,
+      "job_peak_bytes": 499712,
+      "gap_ms": 138.6081000091508,
+      "flags": 3358,
+      "error": "limit"
+    },
+    "repeat-audit-retry": {
+      "name": "repeat-audit-retry",
+      "wall": 3.7140341999474913,
+      "cpu": 0.984375,
+      "job_peak_bytes": 27537408,
+      "gap_ms": 289.8753999033943,
+      "flags": 3358,
+      "error": "limit"
+    },
+    "repeat-audit-retry2": {
+      "name": "repeat-audit-retry2",
+      "wall": 50.791473599965684,
+      "cpu": 13.09375,
+      "job_peak_bytes": 86585344,
+      "gap_ms": 175.19719991832972,
+      "flags": 3358,
+      "error": "limit"
+    },
+    "repeat-audit": {
+      "name": "repeat-audit",
+      "wall": 24.406145999906585,
+      "cpu": 9.015625,
+      "job_peak_bytes": 108986368,
+      "gap_ms": 101.01049998775125,
+      "flags": 3358,
+      "error": "limit"
+    },
+    "stage-physical-0": {
+      "name": "stage-physical-0",
+      "wall": 8.41230570001062,
+      "cpu": 1.765625,
+      "job_peak_bytes": 92626944,
+      "gap_ms": 158.59619993716478,
+      "flags": 3358,
+      "error": "limit"
+    },
+    "stage-physical-1": {
+      "name": "stage-physical-1",
+      "wall": 42.284836899954826,
+      "cpu": 11.625,
+      "job_peak_bytes": 93458432,
+      "gap_ms": 251.14020006731153,
+      "flags": 3358,
+      "error": "limit"
+    },
+    "stage-physical-2": {
+      "name": "stage-physical-2",
+      "wall": 47.235664700041525,
+      "cpu": 15.234375,
+      "job_peak_bytes": 93446144,
+      "gap_ms": 119.53909997828305,
+      "flags": 3358,
+      "error": "limit"
+    },
+    "stage-snap2-0": {
+      "name": "stage-snap2-0",
+      "wall": 24.06708329997491,
+      "cpu": 4.3125,
+      "job_peak_bytes": 93188096,
+      "gap_ms": 158.55399996507913,
+      "flags": 3358,
+      "error": "limit"
+    }
+  }
+}
