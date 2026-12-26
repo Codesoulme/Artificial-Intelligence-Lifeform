@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1209 · 改变回执向量的训练能否改善迁移](research/valuelearn_1209/REVIEW.md)**　接通组和原生组都只通过 0/192 对。附[逐题回放](research/valuelearn_1209/viewer.py)与[独立复核](research/valuelearn_1209/audit.py)。
+
 **[T1208 · 写入目标能收到后续任务的梯度吗](research/valuepath_1208/REVIEW.md)**　8 组检验通过，尚未测量训练后的迁移。附[离线回放](research/valuepath_1208/viewer.py)与[独立复核](research/valuepath_1208/audit.py)。
 
 **[T1207 · 跨提示教学能让模型切换依据吗](research/cuepairs_1207/REVIEW.md)**　排序组通过 1/192 对，唯一通过项换回执后仍给同一组答案。附[逐题回放](research/cuepairs_1207/viewer.py)与[独立复核](research/cuepairs_1207/audit.py)。
