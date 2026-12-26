@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1205 · 把属性放到最后有用吗](research/position_1205/REVIEW.md)**　排除组 14/16 项写入差异增强。六种顺序均未通过迁移检验。附[逐例回放](research/position_1205/viewer.py)与[独立复算](research/position_1205/audit.py)。
+
 **[T1204 · 教学题变了，两层矩阵和回答怎样变](research/localize_1204/REVIEW.md)**　单独读取第二或第四层写入均为 0/384 对。附[九格回放](research/localize_1204/viewer.py)与[只读核验](research/localize_1204/audit.py)。
 
 **[T1203 · 排除一种错误答案能教会迁移吗](research/exclusion_1203/REVIEW.md)**　首批相关采用与无关复述均为 95/128。留出考题两组均为 0/192 对。附[逐例回放](research/exclusion_1203/viewer.py)与[独立核验](research/exclusion_1203/audit.py)。

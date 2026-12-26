@@ -1,0 +1,140 @@
+{
+  "exclude": {
+    "betterThanOtherTail": {
+      "key": 9,
+      "written": 8
+    },
+    "orders": {
+      "ABC": {
+        "adopted": 96,
+        "changedBoth": 0,
+        "changedPrior": 0,
+        "changedQuestion": 0,
+        "changedSupport": 0,
+        "copied": 96,
+        "matchedAdopted": 96,
+        "matchedCopied": 96
+      },
+      "ACB": {
+        "adopted": 96,
+        "changedBoth": 37,
+        "changedPrior": 48,
+        "changedQuestion": 37,
+        "changedSupport": 0,
+        "copied": 96,
+        "matchedAdopted": 91,
+        "matchedCopied": 91
+      },
+      "BAC": {
+        "adopted": 96,
+        "changedBoth": 6,
+        "changedPrior": 16,
+        "changedQuestion": 6,
+        "changedSupport": 1,
+        "copied": 96,
+        "matchedAdopted": 94,
+        "matchedCopied": 94
+      },
+      "BCA": {
+        "adopted": 96,
+        "changedBoth": 62,
+        "changedPrior": 84,
+        "changedQuestion": 62,
+        "changedSupport": 1,
+        "copied": 96,
+        "matchedAdopted": 98,
+        "matchedCopied": 99
+      },
+      "CAB": {
+        "adopted": 96,
+        "changedBoth": 41,
+        "changedPrior": 60,
+        "changedQuestion": 41,
+        "changedSupport": 1,
+        "copied": 96,
+        "matchedAdopted": 94,
+        "matchedCopied": 94
+      },
+      "CBA": {
+        "adopted": 96,
+        "changedBoth": 78,
+        "changedPrior": 96,
+        "changedQuestion": 78,
+        "changedSupport": 1,
+        "copied": 96,
+        "matchedAdopted": 88,
+        "matchedCopied": 88
+      }
+    },
+    "passed": 14
+  },
+  "full": {
+    "betterThanOtherTail": {
+      "key": 2,
+      "written": 2
+    },
+    "orders": {
+      "ABC": {
+        "adopted": 49,
+        "changedBoth": 0,
+        "changedPrior": 0,
+        "changedQuestion": 0,
+        "changedSupport": 0,
+        "copied": 49,
+        "matchedAdopted": 49,
+        "matchedCopied": 49
+      },
+      "ACB": {
+        "adopted": 49,
+        "changedBoth": 57,
+        "changedPrior": 56,
+        "changedQuestion": 57,
+        "changedSupport": 0,
+        "copied": 49,
+        "matchedAdopted": 49,
+        "matchedCopied": 49
+      },
+      "BAC": {
+        "adopted": 49,
+        "changedBoth": 29,
+        "changedPrior": 32,
+        "changedQuestion": 29,
+        "changedSupport": 0,
+        "copied": 49,
+        "matchedAdopted": 48,
+        "matchedCopied": 48
+      },
+      "BCA": {
+        "adopted": 49,
+        "changedBoth": 85,
+        "changedPrior": 84,
+        "changedQuestion": 85,
+        "changedSupport": 0,
+        "copied": 49,
+        "matchedAdopted": 49,
+        "matchedCopied": 49
+      },
+      "CAB": {
+        "adopted": 49,
+        "changedBoth": 63,
+        "changedPrior": 60,
+        "changedQuestion": 63,
+        "changedSupport": 0,
+        "copied": 49,
+        "matchedAdopted": 49,
+        "matchedCopied": 49
+      },
+      "CBA": {
+        "adopted": 49,
+        "changedBoth": 84,
+        "changedPrior": 84,
+        "changedQuestion": 84,
+        "changedSupport": 0,
+        "copied": 49,
+        "matchedAdopted": 48,
+        "matchedCopied": 48
+      }
+    },
+    "passed": 4
+  }
+}
