@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1218 · 冻结终点重放实际训练配对](research/replay_1218/REVIEW.md)**　冻结终点重放训练时的教学与问题配对，原提示门通过 9/64 对，加上任务提示乘法后为 11/64。第二批两种设置均为 0/32。附[独立复算](research/replay_1218/audit_replay.py)和[逐例对照](research/replay_1218/results/score.json)。
+
 **[T1217 · 在读写键中保留任务提示](research/context_1217/REVIEW.md)**　任务提示参与读写键后，旧题误触发从 1108/4096 降到 75/4096。实际配对从 27/192 升到 34/192，第二批仍为 0/96。隔离检查通过，答题未过。附[独立复算](research/context_1217/verify.py)和[逐例对照](research/context_1217/results/score.json)。
 
 **[T1216 · 换任务后的个人响应](research/boundary_1216/REVIEW.md)**　提示开启组的 724 次旧题误触发中，714 次保留了教学指定属性。同内容换到旧任务后，363/512 次仍触发。实际旧题损坏为零。附[独立复算](research/boundary_1216/recount.py)和[逐例对照](research/boundary_1216/results/rows.json)。
