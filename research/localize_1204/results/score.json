@@ -1,0 +1,1914 @@
+{
+  "282000-exclude-c34": {
+    "held": {
+      "answers": {
+        "both": {
+          "different": 1,
+          "joint": 0,
+          "related": 36,
+          "repeat": 36
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 36,
+          "repeat": 36
+        },
+        "mixed": {
+          "different": 1,
+          "joint": 0,
+          "related": 36,
+          "repeat": 36
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 36,
+          "repeat": 36
+        }
+      },
+      "common": true,
+      "layers": {
+        "2": {
+          "content": false,
+          "directional": false,
+          "distance": 0.01326135008010492,
+          "nonzero": 48,
+          "ratio": 0.014140984175506991,
+          "receipt": 0.9235783669360662,
+          "valid": 48,
+          "written": 0.7131014645541746
+        },
+        "4": {
+          "content": false,
+          "directional": false,
+          "distance": 0.0057635504984326815,
+          "nonzero": 48,
+          "ratio": 0.006476062842461811,
+          "receipt": 0.9003010190741387,
+          "valid": 48,
+          "written": 0.7355623615602824
+        }
+      },
+      "n": 48,
+      "shift": 0.45923065394163126,
+      "terms": {
+        "fourth": {
+          "absMedian": 0.00022082030773162842,
+          "median": 6.623566150609772e-06,
+          "near": 36,
+          "negative": 6,
+          "positive": 6
+        },
+        "fourthOnly": {
+          "absMedian": 0.00022555887699127197,
+          "median": 6.645917892511566e-06,
+          "near": 36,
+          "negative": 6,
+          "positive": 6
+        },
+        "interaction": {
+          "absMedian": 1.6887982684510305e-07,
+          "median": 6.457169848816946e-08,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.4588185970981915,
+          "median": 0.4588185970981915,
+          "near": 0,
+          "negative": 0,
+          "positive": 48
+        },
+        "related": {
+          "absMedian": 0.45962139964103693,
+          "median": 0.45962139964103693,
+          "near": 0,
+          "negative": 0,
+          "positive": 48
+        },
+        "second": {
+          "absMedian": 0.0002525796492894583,
+          "median": 1.2052555878910853e-05,
+          "near": 28,
+          "negative": 9,
+          "positive": 11
+        },
+        "secondOnly": {
+          "absMedian": 0.00024830798308056456,
+          "median": 1.0644396146120005e-05,
+          "near": 28,
+          "negative": 9,
+          "positive": 11
+        },
+        "total": {
+          "absMedian": 0.00046286980311077697,
+          "median": 1.1523564656501506e-05,
+          "near": 22,
+          "negative": 13,
+          "positive": 13
+        }
+      }
+    },
+    "maxDiff": 5.960464477539062e-07,
+    "shared": "1bcbb8db647835320deee3fcdeffc238f3940963ac261f6b2591139a2db47dbc",
+    "swap": 0.0,
+    "trained": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "fourth": {
+          "different": 1,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        }
+      },
+      "common": true,
+      "layers": {
+        "2": {
+          "content": false,
+          "directional": false,
+          "distance": 0.013923241164265115,
+          "nonzero": 16,
+          "ratio": 0.014954318414033961,
+          "receipt": 0.9235776506698052,
+          "valid": 16,
+          "written": 0.7130771636054662
+        },
+        "4": {
+          "content": false,
+          "directional": false,
+          "distance": 0.006147014166637422,
+          "nonzero": 16,
+          "ratio": 0.006827953367033491,
+          "receipt": 0.900287233570138,
+          "valid": 16,
+          "written": 0.7355812904217687
+        }
+      },
+      "n": 16,
+      "shift": 0.4588916127880414,
+      "terms": {
+        "fourth": {
+          "absMedian": 0.0001743845641612729,
+          "median": 3.0572215716229145e-06,
+          "near": 12,
+          "negative": 2,
+          "positive": 2
+        },
+        "fourthOnly": {
+          "absMedian": 0.000169525543848692,
+          "median": 3.0994415283758237e-06,
+          "near": 12,
+          "negative": 2,
+          "positive": 2
+        },
+        "interaction": {
+          "absMedian": 1.3659397757326275e-07,
+          "median": 8.44399133392848e-08,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.4585384552677472,
+          "median": 0.4585384552677472,
+          "near": 0,
+          "negative": 0,
+          "positive": 16
+        },
+        "related": {
+          "absMedian": 0.45922306180000305,
+          "median": 0.45922306180000305,
+          "near": 0,
+          "negative": 0,
+          "positive": 16
+        },
+        "second": {
+          "absMedian": 0.0002543826897938861,
+          "median": 1.0279317696898493e-05,
+          "near": 10,
+          "negative": 3,
+          "positive": 3
+        },
+        "secondOnly": {
+          "absMedian": 0.000254819790522276,
+          "median": 1.0346372922187541e-05,
+          "near": 10,
+          "negative": 3,
+          "positive": 3
+        },
+        "total": {
+          "absMedian": 0.0004969338575998572,
+          "median": 1.906355222058842e-05,
+          "near": 8,
+          "negative": 4,
+          "positive": 4
+        }
+      }
+    }
+  },
+  "282000-exclude-c35": {
+    "held": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 36,
+          "repeat": 36
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 36,
+          "repeat": 36
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 36,
+          "repeat": 36
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 34,
+          "repeat": 34
+        }
+      },
+      "common": true,
+      "layers": {
+        "2": {
+          "content": false,
+          "directional": false,
+          "distance": 0.016507844145250188,
+          "nonzero": 48,
+          "ratio": 0.01769372272492135,
+          "receipt": 0.925668156853064,
+          "valid": 48,
+          "written": 0.7116009659245319
+        },
+        "4": {
+          "content": false,
+          "directional": false,
+          "distance": 0.007066881676642829,
+          "nonzero": 48,
+          "ratio": 0.0078942639760958,
+          "receipt": 0.9005252537842056,
+          "valid": 48,
+          "written": 0.7360490920434648
+        }
+      },
+      "n": 48,
+      "shift": 0.4637607435385387,
+      "terms": {
+        "fourth": {
+          "absMedian": 0.0002985695997873572,
+          "median": -3.136694431277176e-06,
+          "near": 27,
+          "negative": 11,
+          "positive": 10
+        },
+        "fourthOnly": {
+          "absMedian": 0.0002984652916590558,
+          "median": -3.1441450119018555e-06,
+          "near": 27,
+          "negative": 11,
+          "positive": 10
+        },
+        "interaction": {
+          "absMedian": 1.043081284679559e-07,
+          "median": -3.9736429868764134e-08,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.4637607435385387,
+          "median": 0.4637607435385387,
+          "near": 0,
+          "negative": 0,
+          "positive": 48
+        },
+        "related": {
+          "absMedian": 0.46365763743718474,
+          "median": 0.46365763743718474,
+          "near": 0,
+          "negative": 0,
+          "positive": 48
+        },
+        "second": {
+          "absMedian": 0.0003854110836982727,
+          "median": -2.217789491015809e-05,
+          "near": 24,
+          "negative": 12,
+          "positive": 12
+        },
+        "secondOnly": {
+          "absMedian": 0.00038819511731463807,
+          "median": -2.613166968029601e-05,
+          "near": 24,
+          "negative": 12,
+          "positive": 12
+        },
+        "total": {
+          "absMedian": 0.0005281170209248676,
+          "median": -4.630784193682125e-05,
+          "near": 17,
+          "negative": 17,
+          "positive": 14
+        }
+      }
+    },
+    "maxDiff": 7.152557373046875e-07,
+    "shared": "1bcbb8db647835320deee3fcdeffc238f3940963ac261f6b2591139a2db47dbc",
+    "swap": 0.0,
+    "trained": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 11,
+          "repeat": 11
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 11,
+          "repeat": 11
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 11,
+          "repeat": 11
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 11,
+          "repeat": 11
+        }
+      },
+      "common": true,
+      "layers": {
+        "2": {
+          "content": false,
+          "directional": false,
+          "distance": 0.01869393556598019,
+          "nonzero": 16,
+          "ratio": 0.019941167155287508,
+          "receipt": 0.9256675096815263,
+          "valid": 16,
+          "written": 0.7115953202228814
+        },
+        "4": {
+          "content": false,
+          "directional": false,
+          "distance": 0.007547610601963505,
+          "nonzero": 16,
+          "ratio": 0.00841191309497747,
+          "receipt": 0.9005038689418678,
+          "valid": 16,
+          "written": 0.7361126602612669
+        }
+      },
+      "n": 16,
+      "shift": 0.46297406653563183,
+      "terms": {
+        "fourth": {
+          "absMedian": 0.00028406083583831787,
+          "median": -1.8055240313119558e-06,
+          "near": 10,
+          "negative": 3,
+          "positive": 3
+        },
+        "fourthOnly": {
+          "absMedian": 0.00028360386689502137,
+          "median": -1.6788641612475175e-06,
+          "near": 10,
+          "negative": 3,
+          "positive": 3
+        },
+        "interaction": {
+          "absMedian": 1.341104507446289e-07,
+          "median": 1.4901161082825354e-08,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.4631249010562897,
+          "median": 0.4631249010562897,
+          "near": 0,
+          "negative": 0,
+          "positive": 16
+        },
+        "related": {
+          "absMedian": 0.4626777370770772,
+          "median": 0.4626777370770772,
+          "near": 0,
+          "negative": 0,
+          "positive": 16
+        },
+        "second": {
+          "absMedian": 0.0004900246858597079,
+          "median": -1.3055900732666936e-05,
+          "near": 3,
+          "negative": 7,
+          "positive": 6
+        },
+        "secondOnly": {
+          "absMedian": 0.0004927764336267737,
+          "median": -1.3132890065437053e-05,
+          "near": 3,
+          "negative": 7,
+          "positive": 6
+        },
+        "total": {
+          "absMedian": 0.00047215819358825684,
+          "median": -4.513065020245177e-05,
+          "near": 8,
+          "negative": 4,
+          "positive": 4
+        }
+      }
+    }
+  },
+  "282000-full-c34": {
+    "held": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        }
+      },
+      "common": false,
+      "layers": {
+        "2": {
+          "content": false,
+          "directional": false,
+          "distance": 0.008800068538762161,
+          "nonzero": 48,
+          "ratio": 0.0281623080745505,
+          "receipt": 0.3100226456141061,
+          "valid": 48,
+          "written": 0.2297115232443866
+        },
+        "4": {
+          "content": false,
+          "directional": false,
+          "distance": 0.006695462843472168,
+          "nonzero": 48,
+          "ratio": 0.013400041238153946,
+          "receipt": 0.49951821423728593,
+          "valid": 48,
+          "written": 0.37761046096351136
+        }
+      },
+      "n": 48,
+      "shift": 0.005067539711793259,
+      "terms": {
+        "fourth": {
+          "absMedian": 1.1071562767035747e-05,
+          "median": 7.686515649182879e-07,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "fourthOnly": {
+          "absMedian": 1.1151035626724703e-05,
+          "median": 8.46882661192927e-07,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "interaction": {
+          "absMedian": 9.437402087586477e-08,
+          "median": 2.2351741797710378e-08,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.005057421823342637,
+          "median": 0.005057421823342637,
+          "near": 0,
+          "negative": 0,
+          "positive": 48
+        },
+        "related": {
+          "absMedian": 0.005069603522618607,
+          "median": 0.005069603522618607,
+          "near": 0,
+          "negative": 0,
+          "positive": 48
+        },
+        "second": {
+          "absMedian": 3.0721227328028844e-06,
+          "median": -3.15407911941068e-07,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "secondOnly": {
+          "absMedian": 3.111859162650832e-06,
+          "median": -3.3775965373183947e-07,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "total": {
+          "absMedian": 1.1280179023742676e-05,
+          "median": 2.2103389105132543e-07,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        }
+      }
+    },
+    "maxDiff": 4.023313522338867e-07,
+    "shared": "e1eb47bb978cf216d6c863088900534e59057ccec45842a909cdfb49e99e7b72",
+    "swap": 0.0,
+    "trained": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        }
+      },
+      "common": false,
+      "layers": {
+        "2": {
+          "content": false,
+          "directional": false,
+          "distance": 0.008567903435897329,
+          "nonzero": 16,
+          "ratio": 0.028301219558153914,
+          "receipt": 0.31000069969152055,
+          "valid": 16,
+          "written": 0.2294727860548837
+        },
+        "4": {
+          "content": false,
+          "directional": false,
+          "distance": 0.007904206450792779,
+          "nonzero": 16,
+          "ratio": 0.015910063482207876,
+          "receipt": 0.4999989996526777,
+          "valid": 16,
+          "written": 0.37924763258530847
+        }
+      },
+      "n": 16,
+      "shift": 0.0048039977749188695,
+      "terms": {
+        "fourth": {
+          "absMedian": 1.3541430234909058e-05,
+          "median": 2.1358331044399326e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "fourthOnly": {
+          "absMedian": 1.3535221417754206e-05,
+          "median": 2.4835268656181464e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "interaction": {
+          "absMedian": 5.960464477539063e-08,
+          "median": 4.221995672515355e-08,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.0048039977749188695,
+          "median": 0.0048039977749188695,
+          "near": 0,
+          "negative": 0,
+          "positive": 16
+        },
+        "related": {
+          "absMedian": 0.004806026816368103,
+          "median": 0.004806026816368103,
+          "near": 0,
+          "negative": 0,
+          "positive": 16
+        },
+        "second": {
+          "absMedian": 3.1429032484701913e-06,
+          "median": 2.8312206268310547e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "secondOnly": {
+          "absMedian": 3.196299076087261e-06,
+          "median": 3.0795733134414416e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "total": {
+          "absMedian": 2.0963450272880324e-05,
+          "median": 2.1606683731079102e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        }
+      }
+    }
+  },
+  "282000-full-c35": {
+    "held": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 13,
+          "repeat": 13
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 13,
+          "repeat": 13
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 13,
+          "repeat": 13
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        }
+      },
+      "common": false,
+      "layers": {
+        "2": {
+          "content": false,
+          "directional": false,
+          "distance": 0.019126977962170742,
+          "nonzero": 48,
+          "ratio": 0.06361154217667095,
+          "receipt": 0.3091941408950342,
+          "valid": 48,
+          "written": 0.22870665782474436
+        },
+        "4": {
+          "content": false,
+          "directional": false,
+          "distance": 0.012594874574318751,
+          "nonzero": 48,
+          "ratio": 0.025172766233329525,
+          "receipt": 0.5006638424416494,
+          "valid": 48,
+          "written": 0.3790983336986611
+        }
+      },
+      "n": 48,
+      "shift": 0.004987709224224091,
+      "terms": {
+        "fourth": {
+          "absMedian": 4.7907233238223684e-05,
+          "median": -1.5012919902801514e-06,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "fourthOnly": {
+          "absMedian": 4.794696966806816e-05,
+          "median": -1.5695889790875994e-06,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "interaction": {
+          "absMedian": 1.1920928954384236e-07,
+          "median": 1.2417634309702663e-08,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.005001316467920958,
+          "median": 0.005001316467920958,
+          "near": 0,
+          "negative": 0,
+          "positive": 48
+        },
+        "related": {
+          "absMedian": 0.0049580857157707214,
+          "median": 0.0049580857157707214,
+          "near": 0,
+          "negative": 0,
+          "positive": 48
+        },
+        "second": {
+          "absMedian": 9.55536961555481e-06,
+          "median": 7.57475693904941e-08,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "secondOnly": {
+          "absMedian": 9.526809056581431e-06,
+          "median": -2.2351741790771484e-08,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "total": {
+          "absMedian": 4.283090432484482e-05,
+          "median": 4.681448141738431e-06,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        }
+      }
+    },
+    "maxDiff": 5.960464477539062e-07,
+    "shared": "e1eb47bb978cf216d6c863088900534e59057ccec45842a909cdfb49e99e7b72",
+    "swap": 0.0,
+    "trained": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        }
+      },
+      "common": false,
+      "layers": {
+        "2": {
+          "content": false,
+          "directional": false,
+          "distance": 0.018176967852175107,
+          "nonzero": 16,
+          "ratio": 0.06024922382685267,
+          "receipt": 0.3089051236598369,
+          "valid": 16,
+          "written": 0.2288590100768595
+        },
+        "4": {
+          "content": false,
+          "directional": false,
+          "distance": 0.015060529801314053,
+          "nonzero": 16,
+          "ratio": 0.02983585697378565,
+          "receipt": 0.5005716325641408,
+          "valid": 16,
+          "written": 0.38078651800133545
+        }
+      },
+      "n": 16,
+      "shift": 0.004857294261455522,
+      "terms": {
+        "fourth": {
+          "absMedian": 4.2906651894228376e-05,
+          "median": -4.979471365587629e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "fourthOnly": {
+          "absMedian": 4.298736651736634e-05,
+          "median": -5.016724268641637e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "interaction": {
+          "absMedian": 1.0679165518556744e-07,
+          "median": 4.4703483574604075e-08,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.004858165979385362,
+          "median": 0.004858165979385362,
+          "near": 0,
+          "negative": 0,
+          "positive": 16
+        },
+        "related": {
+          "absMedian": 0.00485213100910184,
+          "median": 0.00485213100910184,
+          "near": 0,
+          "negative": 0,
+          "positive": 16
+        },
+        "second": {
+          "absMedian": 1.0391076405824595e-05,
+          "median": 3.601113955191415e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "secondOnly": {
+          "absMedian": 1.0254482428251332e-05,
+          "median": 2.632538477626012e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "total": {
+          "absMedian": 4.8639873663547384e-05,
+          "median": -5.712111790512342e-08,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        }
+      }
+    }
+  },
+  "283000-exclude-c34": {
+    "held": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        }
+      },
+      "common": true,
+      "layers": {
+        "2": {
+          "content": false,
+          "directional": false,
+          "distance": 0.011882072047734081,
+          "nonzero": 48,
+          "ratio": 0.01410009445686504,
+          "receipt": 0.8439078774959545,
+          "valid": 48,
+          "written": 0.7681500693964189
+        },
+        "4": {
+          "content": false,
+          "directional": false,
+          "distance": 0.008596513102788491,
+          "nonzero": 48,
+          "ratio": 0.011934056707646456,
+          "receipt": 0.7221039464950261,
+          "valid": 48,
+          "written": 0.6774614588913359
+        }
+      },
+      "n": 48,
+      "shift": 0.05294819921255112,
+      "terms": {
+        "fourth": {
+          "absMedian": 2.1807849407085023e-05,
+          "median": 3.104408574650108e-08,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "fourthOnly": {
+          "absMedian": 2.197424570704598e-05,
+          "median": 1.7384688022481498e-08,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "interaction": {
+          "absMedian": 1.8378098809446186e-07,
+          "median": -4.718701041017681e-08,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.05294819921255112,
+          "median": 0.05294819921255112,
+          "near": 0,
+          "negative": 12,
+          "positive": 36
+        },
+        "related": {
+          "absMedian": 0.05287141104539239,
+          "median": 0.05287141104539239,
+          "near": 0,
+          "negative": 12,
+          "positive": 36
+        },
+        "second": {
+          "absMedian": 0.00017995387315755673,
+          "median": 7.79827435792857e-07,
+          "near": 40,
+          "negative": 4,
+          "positive": 4
+        },
+        "secondOnly": {
+          "absMedian": 0.00017940501372026851,
+          "median": 5.836288134997147e-07,
+          "near": 40,
+          "negative": 4,
+          "positive": 4
+        },
+        "total": {
+          "absMedian": 0.00017020106315612793,
+          "median": 1.8030405042335218e-06,
+          "near": 40,
+          "negative": 4,
+          "positive": 4
+        }
+      }
+    },
+    "maxDiff": 1.430511474609375e-06,
+    "shared": "582af68298ddb82353927b0254d1a7dadde131dc3fa7998b104262364f7c7d61",
+    "swap": 0.0,
+    "trained": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        }
+      },
+      "common": true,
+      "layers": {
+        "2": {
+          "content": false,
+          "directional": false,
+          "distance": 0.018152362176536672,
+          "nonzero": 16,
+          "ratio": 0.021463643870240877,
+          "receipt": 0.8439130047683057,
+          "valid": 16,
+          "written": 0.7678133700413685
+        },
+        "4": {
+          "content": false,
+          "directional": false,
+          "distance": 0.007842744974703468,
+          "nonzero": 16,
+          "ratio": 0.010860931053204351,
+          "receipt": 0.7221005024661561,
+          "valid": 16,
+          "written": 0.677270503328347
+        }
+      },
+      "n": 16,
+      "shift": 0.05286259700854623,
+      "terms": {
+        "fourth": {
+          "absMedian": 2.563372254371643e-05,
+          "median": -2.384185791015625e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "fourthOnly": {
+          "absMedian": 2.508610486995355e-05,
+          "median": 1.0927518212522358e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "interaction": {
+          "absMedian": 1.4404455828120888e-07,
+          "median": -6.208817171504677e-08,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.05286259700854623,
+          "median": 0.05286259700854623,
+          "near": 0,
+          "negative": 4,
+          "positive": 12
+        },
+        "related": {
+          "absMedian": 0.05301099767287576,
+          "median": 0.05301099767287576,
+          "near": 0,
+          "negative": 4,
+          "positive": 12
+        },
+        "second": {
+          "absMedian": 0.000364307314157597,
+          "median": 2.3990869520984504e-06,
+          "near": 12,
+          "negative": 2,
+          "positive": 2
+        },
+        "secondOnly": {
+          "absMedian": 0.00036433587471651485,
+          "median": 2.553065617805217e-06,
+          "near": 12,
+          "negative": 2,
+          "positive": 2
+        },
+        "total": {
+          "absMedian": 0.0003748560945192603,
+          "median": 2.7095278103406173e-06,
+          "near": 8,
+          "negative": 4,
+          "positive": 4
+        }
+      }
+    }
+  },
+  "283000-exclude-c35": {
+    "held": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        }
+      },
+      "common": true,
+      "layers": {
+        "2": {
+          "content": false,
+          "directional": false,
+          "distance": 0.010019589212576657,
+          "nonzero": 48,
+          "ratio": 0.011865712177308144,
+          "receipt": 0.844111145755889,
+          "valid": 48,
+          "written": 0.7675742280978035
+        },
+        "4": {
+          "content": false,
+          "directional": false,
+          "distance": 0.0056110851245622356,
+          "nonzero": 48,
+          "ratio": 0.007783939941749854,
+          "receipt": 0.72256879947765,
+          "valid": 48,
+          "written": 0.6785439412372489
+        }
+      },
+      "n": 48,
+      "shift": 0.052796920140584236,
+      "terms": {
+        "fourth": {
+          "absMedian": 1.8337120612332836e-05,
+          "median": -6.208817165953562e-08,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "fourthOnly": {
+          "absMedian": 1.837313175201416e-05,
+          "median": -2.3345152533327251e-07,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "interaction": {
+          "absMedian": 1.6391277291027961e-07,
+          "median": -5.960464455334602e-08,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.052872881293296814,
+          "median": 0.052872881293296814,
+          "near": 0,
+          "negative": 12,
+          "positive": 36
+        },
+        "related": {
+          "absMedian": 0.0527542382478714,
+          "median": 0.0527542382478714,
+          "near": 0,
+          "negative": 12,
+          "positive": 36
+        },
+        "second": {
+          "absMedian": 0.00016902387142181396,
+          "median": -1.1896093685681564e-06,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "secondOnly": {
+          "absMedian": 0.00016903380552923952,
+          "median": -1.0629494984204513e-06,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "total": {
+          "absMedian": 0.00017582873503374508,
+          "median": -1.6863147418444413e-06,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        }
+      }
+    },
+    "maxDiff": 1.430511474609375e-06,
+    "shared": "582af68298ddb82353927b0254d1a7dadde131dc3fa7998b104262364f7c7d61",
+    "swap": 0.0,
+    "trained": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        }
+      },
+      "common": true,
+      "layers": {
+        "2": {
+          "content": false,
+          "directional": false,
+          "distance": 0.011848097034648078,
+          "nonzero": 16,
+          "ratio": 0.013972989983111132,
+          "receipt": 0.8441817867718386,
+          "valid": 16,
+          "written": 0.7674114669249137
+        },
+        "4": {
+          "content": false,
+          "directional": false,
+          "distance": 0.0058665702440794075,
+          "nonzero": 16,
+          "ratio": 0.008119983738733,
+          "receipt": 0.7225529219388354,
+          "valid": 16,
+          "written": 0.6783444774515524
+        }
+      },
+      "n": 16,
+      "shift": 0.05267329514026642,
+      "terms": {
+        "fourth": {
+          "absMedian": 1.714378595352173e-05,
+          "median": -2.558032672350663e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "fourthOnly": {
+          "absMedian": 1.7151236534118652e-05,
+          "median": -3.079573313025108e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "interaction": {
+          "absMedian": 1.2417634298600433e-07,
+          "median": -1.043081283569336e-07,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.05270388225714373,
+          "median": 0.05270388225714373,
+          "near": 0,
+          "negative": 4,
+          "positive": 12
+        },
+        "related": {
+          "absMedian": 0.05267329514026642,
+          "median": 0.05267329514026642,
+          "near": 0,
+          "negative": 4,
+          "positive": 12
+        },
+        "second": {
+          "absMedian": 0.0002128245929876038,
+          "median": -1.4714896677814338e-06,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "secondOnly": {
+          "absMedian": 0.0002124930421509852,
+          "median": -1.5472372372205e-06,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "total": {
+          "absMedian": 0.00024051964282989502,
+          "median": -1.589457193862387e-06,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        }
+      }
+    }
+  },
+  "283000-full-c34": {
+    "held": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        }
+      },
+      "common": false,
+      "layers": {
+        "2": {
+          "content": true,
+          "directional": false,
+          "distance": 0.1861088516651328,
+          "nonzero": 48,
+          "ratio": 0.4490896851223604,
+          "receipt": 0.42767348715073905,
+          "valid": 48,
+          "written": 0.33484037020348945
+        },
+        "4": {
+          "content": true,
+          "directional": false,
+          "distance": 0.11224172937154325,
+          "nonzero": 48,
+          "ratio": 0.3010025054451382,
+          "receipt": 0.42318247095221495,
+          "valid": 48,
+          "written": 0.3546297119282065
+        }
+      },
+      "n": 48,
+      "shift": 0.0038921684026717585,
+      "terms": {
+        "fourth": {
+          "absMedian": 0.0001452186455329907,
+          "median": 1.6621003548308866e-05,
+          "near": 32,
+          "negative": 8,
+          "positive": 8
+        },
+        "fourthOnly": {
+          "absMedian": 0.00014552101492881775,
+          "median": 1.6761322816194468e-05,
+          "near": 32,
+          "negative": 8,
+          "positive": 8
+        },
+        "interaction": {
+          "absMedian": 1.7384688061339304e-07,
+          "median": 1.2417634254191512e-08,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.0040559321641922,
+          "median": 3.0475358168274846e-05,
+          "near": 0,
+          "negative": 24,
+          "positive": 24
+        },
+        "related": {
+          "absMedian": 0.0035071447491645813,
+          "median": 0.0008615031838417053,
+          "near": 1,
+          "negative": 22,
+          "positive": 25
+        },
+        "second": {
+          "absMedian": 0.00027729943394663725,
+          "median": -4.269306858380173e-05,
+          "near": 27,
+          "negative": 12,
+          "positive": 9
+        },
+        "secondOnly": {
+          "absMedian": 0.0002768834431966516,
+          "median": -4.267444213229554e-05,
+          "near": 27,
+          "negative": 12,
+          "positive": 9
+        },
+        "total": {
+          "absMedian": 0.00036839147408807005,
+          "median": -1.877546310535827e-06,
+          "near": 24,
+          "negative": 13,
+          "positive": 11
+        }
+      }
+    },
+    "maxDiff": 1.430511474609375e-06,
+    "shared": "a835bc6996a084a31f293fc3be066564462e1e2034a4fc6a64ad243f4c726f13",
+    "swap": 0.0,
+    "trained": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        }
+      },
+      "common": false,
+      "layers": {
+        "2": {
+          "content": true,
+          "directional": false,
+          "distance": 0.10652392489730167,
+          "nonzero": 16,
+          "ratio": 0.25994882955500076,
+          "receipt": 0.45098883236027565,
+          "valid": 16,
+          "written": 0.3514403911797854
+        },
+        "4": {
+          "content": true,
+          "directional": false,
+          "distance": 0.06840320655824862,
+          "nonzero": 16,
+          "ratio": 0.1633872459763309,
+          "receipt": 0.3905871438541544,
+          "valid": 16,
+          "written": 0.3054918452481663
+        }
+      },
+      "n": 16,
+      "shift": 0.003559327373901966,
+      "terms": {
+        "fourth": {
+          "absMedian": 2.5609508156748673e-05,
+          "median": -7.376074790982345e-06,
+          "near": 15,
+          "negative": 0,
+          "positive": 1
+        },
+        "fourthOnly": {
+          "absMedian": 2.5605161984743052e-05,
+          "median": -7.204711437225342e-06,
+          "near": 15,
+          "negative": 0,
+          "positive": 1
+        },
+        "interaction": {
+          "absMedian": 1.1796752602544203e-07,
+          "median": -9.064873063291401e-08,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.0035381304721037177,
+          "median": 0.0011098086833953857,
+          "near": 0,
+          "negative": 8,
+          "positive": 8
+        },
+        "related": {
+          "absMedian": 0.0036037725706895007,
+          "median": 0.0011519292990366248,
+          "near": 0,
+          "negative": 8,
+          "positive": 8
+        },
+        "second": {
+          "absMedian": 0.00014361863334977354,
+          "median": -8.31559300422946e-05,
+          "near": 15,
+          "negative": 1,
+          "positive": 0
+        },
+        "secondOnly": {
+          "absMedian": 0.00014349073171621152,
+          "median": -8.327762285872953e-05,
+          "near": 15,
+          "negative": 1,
+          "positive": 0
+        },
+        "total": {
+          "absMedian": 0.00021832063794124945,
+          "median": -2.5582810243007792e-05,
+          "near": 12,
+          "negative": 2,
+          "positive": 2
+        }
+      }
+    }
+  },
+  "283000-full-c35": {
+    "held": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 12,
+          "repeat": 12
+        }
+      },
+      "common": false,
+      "layers": {
+        "2": {
+          "content": true,
+          "directional": false,
+          "distance": 0.19353700151143036,
+          "nonzero": 48,
+          "ratio": 0.4722531982176825,
+          "receipt": 0.4289177495068056,
+          "valid": 48,
+          "written": 0.33784030457449743
+        },
+        "4": {
+          "content": true,
+          "directional": false,
+          "distance": 0.13872205604906696,
+          "nonzero": 48,
+          "ratio": 0.3429432317327814,
+          "receipt": 0.41929998082300624,
+          "valid": 48,
+          "written": 0.34872480167257014
+        }
+      },
+      "n": 48,
+      "shift": 0.003229538599650139,
+      "terms": {
+        "fourth": {
+          "absMedian": 0.00023049861192706023,
+          "median": 1.614292462759348e-07,
+          "near": 28,
+          "negative": 10,
+          "positive": 10
+        },
+        "fourthOnly": {
+          "absMedian": 0.00023095309734350034,
+          "median": 2.4835268674916477e-08,
+          "near": 28,
+          "negative": 10,
+          "positive": 10
+        },
+        "interaction": {
+          "absMedian": 2.6822090143374666e-07,
+          "median": 4.718701046568796e-08,
+          "near": 48,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.003121795753637968,
+          "median": 0.0011159628629683893,
+          "near": 2,
+          "negative": 21,
+          "positive": 25
+        },
+        "related": {
+          "absMedian": 0.00339289009571081,
+          "median": 8.951127529144287e-05,
+          "near": 0,
+          "negative": 24,
+          "positive": 24
+        },
+        "second": {
+          "absMedian": 0.0006516252954799906,
+          "median": 5.336726705232331e-05,
+          "near": 22,
+          "negative": 12,
+          "positive": 14
+        },
+        "secondOnly": {
+          "absMedian": 0.0006502668062847716,
+          "median": 5.343432227772338e-05,
+          "near": 22,
+          "negative": 12,
+          "positive": 14
+        },
+        "total": {
+          "absMedian": 0.0005897680918375559,
+          "median": 3.0073026816068715e-05,
+          "near": 23,
+          "negative": 13,
+          "positive": 12
+        }
+      }
+    },
+    "maxDiff": 1.430511474609375e-06,
+    "shared": "a835bc6996a084a31f293fc3be066564462e1e2034a4fc6a64ad243f4c726f13",
+    "swap": 0.0,
+    "trained": {
+      "answers": {
+        "both": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "fourth": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "mixed": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "off": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        },
+        "second": {
+          "different": 0,
+          "joint": 0,
+          "related": 4,
+          "repeat": 4
+        }
+      },
+      "common": false,
+      "layers": {
+        "2": {
+          "content": true,
+          "directional": false,
+          "distance": 0.10082947745287055,
+          "nonzero": 16,
+          "ratio": 0.2443669056814249,
+          "receipt": 0.4514227048885241,
+          "valid": 16,
+          "written": 0.352733002982983
+        },
+        "4": {
+          "content": true,
+          "directional": false,
+          "distance": 0.062082669696772376,
+          "nonzero": 16,
+          "ratio": 0.14833738758519552,
+          "receipt": 0.3905385999898203,
+          "valid": 16,
+          "written": 0.30472397084721553
+        }
+      },
+      "n": 16,
+      "shift": 0.0036478390296300622,
+      "terms": {
+        "fourth": {
+          "absMedian": 3.163826962310212e-05,
+          "median": -9.06487305940562e-07,
+          "near": 15,
+          "negative": 1,
+          "positive": 0
+        },
+        "fourthOnly": {
+          "absMedian": 3.17146380742761e-05,
+          "median": -1.0058283806124724e-06,
+          "near": 15,
+          "negative": 1,
+          "positive": 0
+        },
+        "interaction": {
+          "absMedian": 1.1424223589351357e-07,
+          "median": -2.4835269396561444e-09,
+          "near": 16,
+          "negative": 0,
+          "positive": 0
+        },
+        "other": {
+          "absMedian": 0.0037295110523700714,
+          "median": 0.0011934687693914148,
+          "near": 0,
+          "negative": 8,
+          "positive": 8
+        },
+        "related": {
+          "absMedian": 0.0036237202584744055,
+          "median": 0.0011286089817683087,
+          "near": 0,
+          "negative": 8,
+          "positive": 8
+        },
+        "second": {
+          "absMedian": 0.0001631292204061774,
+          "median": 5.58160245418271e-05,
+          "near": 15,
+          "negative": 0,
+          "positive": 1
+        },
+        "secondOnly": {
+          "absMedian": 0.00016319503386821865,
+          "median": 5.555152893066406e-05,
+          "near": 15,
+          "negative": 0,
+          "positive": 1
+        },
+        "total": {
+          "absMedian": 0.00023745372891414984,
+          "median": 2.9606123765291148e-05,
+          "near": 12,
+          "negative": 2,
+          "positive": 2
+        }
+      }
+    }
+  }
+}

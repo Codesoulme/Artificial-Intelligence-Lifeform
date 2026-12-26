@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1204 · 教学题变了，两层矩阵和回答怎样变](research/localize_1204/REVIEW.md)**　单独读取第二或第四层写入均为 0/384 对。附[九格回放](research/localize_1204/viewer.py)与[只读核验](research/localize_1204/audit.py)。
+
 **[T1203 · 排除一种错误答案能教会迁移吗](research/exclusion_1203/REVIEW.md)**　首批相关采用与无关复述均为 95/128。留出考题两组均为 0/192 对。附[逐例回放](research/exclusion_1203/viewer.py)与[独立核验](research/exclusion_1203/audit.py)。
 
 **[T1202 · 两种经历，同样的回执](research/pairing_1202/REVIEW.md)**　成对组 0/256，打散组 3/256。附[逐题回放](research/pairing_1202/viewer.py)与[只读复核](research/pairing_1202/audit.py)。
