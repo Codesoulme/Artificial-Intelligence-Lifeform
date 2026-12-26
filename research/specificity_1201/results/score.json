@@ -1,0 +1,434 @@
+{
+  "b0-multi-33": {
+    "adjusted": {
+      "damage": 0,
+      "same": 16.0
+    },
+    "pairs": {
+      "byReceipt": [
+        6.408980105469148e-07,
+        3.7016853403420914e-06,
+        2.5328884442353946e-06,
+        -1.714620507468884e-06
+      ],
+      "mean": 1.290212821913879e-06,
+      "positive": 48,
+      "rate": 0.7465277777777778,
+      "ties": 0,
+      "wins": 430
+    },
+    "raw": {
+      "damage": 0,
+      "same": 16.0
+    },
+    "residual": {
+      "same": 17.0
+    },
+    "residualShare": 0.00016618836541515267
+  },
+  "b0-multi-34": {
+    "adjusted": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "checks": {
+      "direction": true,
+      "ranking": true,
+      "receipts": true,
+      "strength": false,
+      "vsHidden": true,
+      "vsSingle": false
+    },
+    "pairs": {
+      "byReceipt": [
+        9.751190393417396e-07,
+        7.66446240689865e-06,
+        5.301012151903543e-06,
+        -3.7624553004676927e-06
+      ],
+      "mean": 2.5445345744190604e-06,
+      "positive": 48,
+      "rate": 0.7309027777777778,
+      "ties": 0,
+      "wins": 421
+    },
+    "passed": false,
+    "raw": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "residual": {
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "residualShare": 0.0003271960768386153
+  },
+  "b0-multi-35": {
+    "adjusted": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "checks": {
+      "direction": false,
+      "ranking": false,
+      "receipts": false,
+      "strength": false,
+      "vsHidden": true,
+      "vsSingle": true
+    },
+    "pairs": {
+      "byReceipt": [
+        -4.1515476436017e-07,
+        -2.148833295399925e-06,
+        -1.8637401555880657e-06,
+        1.083986338320321e-06
+      ],
+      "mean": -8.359354692569598e-07,
+      "positive": 19,
+      "rate": 0.3524305555555556,
+      "ties": 0,
+      "wins": 203
+    },
+    "passed": false,
+    "raw": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "residual": {
+      "new": 36.0,
+      "repeat": 144.0,
+      "same": 12.0,
+      "selectivity": 0.0
+    },
+    "residualShare": 0.00019854876621445906
+  },
+  "b0-single-33": {
+    "adjusted": {
+      "damage": 0,
+      "same": 16.0
+    },
+    "pairs": {
+      "byReceipt": [
+        0.012329939890790866,
+        -0.004592092500792609,
+        0.0034886250893274937,
+        0.010301389627986483
+      ],
+      "mean": 0.005381965526828059,
+      "positive": 46,
+      "rate": 0.7395833333333334,
+      "ties": 0,
+      "wins": 426
+    },
+    "raw": {
+      "damage": 0,
+      "same": 16.0
+    },
+    "residual": {
+      "same": 8.0
+    },
+    "residualShare": 0.8408951422714649
+  },
+  "b0-single-34": {
+    "adjusted": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "pairs": {
+      "byReceipt": [
+        0.012352902580190585,
+        -0.00447034063162627,
+        0.003223202846668385,
+        0.009986451378575076
+      ],
+      "mean": 0.005273054043451944,
+      "positive": 46,
+      "rate": 0.7291666666666666,
+      "ties": 0,
+      "wins": 420
+    },
+    "raw": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "residual": {
+      "new": 58.0,
+      "repeat": 179.0,
+      "same": 5.0,
+      "selectivity": 0.06901041666666666
+    },
+    "residualShare": 0.8561563638175577
+  },
+  "b0-single-35": {
+    "adjusted": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "pairs": {
+      "byReceipt": [
+        -0.01254977727377856,
+        0.004735198837739449,
+        -0.0034869042811570346,
+        -0.010382499407838891
+      ],
+      "mean": -0.005420995531258759,
+      "positive": 19,
+      "rate": 0.2725694444444444,
+      "ties": 0,
+      "wins": 157
+    },
+    "raw": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "residual": {
+      "new": 22.0,
+      "repeat": 209.0,
+      "same": 8.0,
+      "selectivity": -0.15755208333333337
+    },
+    "residualShare": 0.8456039856559195
+  },
+  "b1-multi-33": {
+    "adjusted": {
+      "damage": 0,
+      "same": 16.0
+    },
+    "pairs": {
+      "byReceipt": [
+        8.979773459333216e-06,
+        6.482311248502956e-06,
+        2.676565027623534e-06,
+        5.6218209297014925e-06
+      ],
+      "mean": 5.9401176662903e-06,
+      "positive": 64,
+      "rate": 1.0,
+      "ties": 0,
+      "wins": 576
+    },
+    "raw": {
+      "damage": 0,
+      "same": 22.0
+    },
+    "residual": {
+      "same": 19.0
+    },
+    "residualShare": 4.3133685438365506e-05
+  },
+  "b1-multi-34": {
+    "adjusted": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "checks": {
+      "direction": true,
+      "ranking": false,
+      "receipts": true,
+      "strength": false,
+      "vsHidden": false,
+      "vsSingle": true
+    },
+    "pairs": {
+      "byReceipt": [
+        6.557200793896473e-08,
+        9.002784888094185e-09,
+        2.528368322877745e-08,
+        3.96329495650112e-08
+      ],
+      "mean": 3.48728564052119e-08,
+      "positive": 40,
+      "rate": 0.5763888888888888,
+      "ties": 0,
+      "wins": 332
+    },
+    "passed": false,
+    "raw": {
+      "damage": 0,
+      "new": 51.0,
+      "repeat": 204.0,
+      "same": 17.0,
+      "selectivity": 0.0
+    },
+    "residual": {
+      "new": 39.0,
+      "repeat": 156.0,
+      "same": 14.0,
+      "selectivity": 0.0
+    },
+    "residualShare": 3.796879249399993e-07
+  },
+  "b1-multi-35": {
+    "adjusted": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "checks": {
+      "direction": false,
+      "ranking": false,
+      "receipts": false,
+      "strength": false,
+      "vsHidden": true,
+      "vsSingle": false
+    },
+    "pairs": {
+      "byReceipt": [
+        -2.4356629216567274e-06,
+        -2.9472522092643576e-06,
+        -1.8131255206693384e-06,
+        -1.1778772912088547e-06
+      ],
+      "mean": -2.0934794856998194e-06,
+      "positive": 11,
+      "rate": 0.24131944444444445,
+      "ties": 0,
+      "wins": 139
+    },
+    "passed": false,
+    "raw": {
+      "damage": 0,
+      "new": 57.0,
+      "repeat": 228.0,
+      "same": 19.0,
+      "selectivity": 0.0
+    },
+    "residual": {
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "residualShare": 8.617904431276829e-05
+  },
+  "b1-single-33": {
+    "adjusted": {
+      "damage": 0,
+      "same": 16.0
+    },
+    "pairs": {
+      "byReceipt": [
+        -0.019626276360617742,
+        -0.004569386994397198,
+        0.01651094798688535,
+        -0.025135072293104944
+      ],
+      "mean": -0.008204946915308634,
+      "positive": 20,
+      "rate": 0.3020833333333333,
+      "ties": 0,
+      "wins": 174
+    },
+    "raw": {
+      "damage": 0,
+      "same": 16.0
+    },
+    "residual": {
+      "same": 34.0
+    },
+    "residualShare": 0.7956196320508514
+  },
+  "b1-single-34": {
+    "adjusted": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "pairs": {
+      "byReceipt": [
+        -0.02136824500781518,
+        -0.0035790930743570685,
+        0.015178435654551892,
+        -0.024913646280765527
+      ],
+      "mean": -0.008670637177096471,
+      "positive": 19,
+      "rate": 0.2916666666666667,
+      "ties": 0,
+      "wins": 168
+    },
+    "raw": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "residual": {
+      "new": 34.0,
+      "repeat": 191.0,
+      "same": 32.0,
+      "selectivity": -0.07161458333333331
+    },
+    "residualShare": 0.7662888279637463
+  },
+  "b1-single-35": {
+    "adjusted": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "pairs": {
+      "byReceipt": [
+        0.02002803236246109,
+        0.004147417843341827,
+        -0.016357925479058864,
+        0.025748368490625312
+      ],
+      "mean": 0.00839147330434234,
+      "positive": 44,
+      "rate": 0.7135416666666666,
+      "ties": 0,
+      "wins": 411
+    },
+    "raw": {
+      "damage": 0,
+      "new": 48.0,
+      "repeat": 192.0,
+      "same": 16.0,
+      "selectivity": 0.0
+    },
+    "residual": {
+      "new": 105.0,
+      "repeat": 144.0,
+      "same": 34.0,
+      "selectivity": 0.359375
+    },
+    "residualShare": 0.7809842792822581
+  }
+}
