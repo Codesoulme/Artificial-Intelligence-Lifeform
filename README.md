@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1200 · 回执写到了哪道题](research/feedback_1200/REVIEW.md)**　第二批重答净增 6 题，两批在相关和无关题上使用回执的比例相同。附[逐题交互对照](research/feedback_1200/viewer.py)和[只读核验](research/feedback_1200/audit1200.py)。
+
 **[T1199 · 改答是不是学会了新规则](research/episodes_1199/REVIEW.md)**　两批改答 69 次，实际少答对 4 题。附[交互回放生成器](research/episodes_1199/viewer.py)、14 组对照及回执干预。
 
 **[T1198 · 第三层更新与少样本迁移](research/transfer_1198/REVIEW.md)**　[T1197 的梯度与复原检查](research/inplace_1197/REVIEW.md)通过。两批 256 个留出答案均未随开关改变，附七种方案、逐例轨迹和机制诊断。

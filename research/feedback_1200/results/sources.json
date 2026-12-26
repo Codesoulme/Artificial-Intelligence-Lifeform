@@ -1,0 +1,12 @@
+{
+  "core/journey/fast190.py": "9000b24cb7cb3d6ca0ad9aac6de8da392ce339e8d001def3643511404eb0a70e",
+  "core/journey/spora189.py": "bcbfb0806b265b3df5824e3fbd8e6dc40a8da3b4396b71881122fef91dee1423",
+  "core/journey/tape189.py": "31e3230e5ba304b29fc87cc7b997a3203a9f08a4d47027d41e70a04c55729f8b",
+  "research/episodes_1199/PLAN.md": "cc4efaedf33f4840cea1694c19524a43fbc7eb19ec6a6fb63948756f35dc32ae",
+  "research/episodes_1199/teach.py": "1ad73b43be84e05d4e86cceddd3964ef7d2c6b97693f6c4b4d981300055741ac",
+  "research/feedback_1200/PLAN.md": "4eb07961a633891951ba005a550abc055868b039c9c43a6a63420cd241ffaad3",
+  "research/feedback_1200/branch.py": "1e7b5a6860e4192462a1a2c1e40583eb5d99c91f9bf267d995b3ef94ec2e9534",
+  "research/feedback_1200/measure.py": "c0947f2f287e4ced1e162ee5e32c919db5016888bfd2317f2cd43dd27886d021",
+  "research/inplace_1197/temporary.py": "19d6789e412598c862e7999181d9751006fc16994df9f7b39babd216a5bf64f0",
+  "research/transfer_1198/run.py": "395090e794b971abcc03235100cf3af6c030604d15926f955f485dfd95cbb28a"
+}
