@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1211 · 整体放大一次教学的影响够用吗](research/gain_1211/REVIEW.md)**　遍历所有非负倍数，四条件中最弱一项至多通过 8/48 对。附[离线复算](research/gain_1211/gain.py)和[计数复核](research/gain_1211/audit.py)。
+
 **[T1210 · 选对内容之后，答案会改变吗](research/cuepool_1210/REVIEW.md)**　提示组通过 7/192 对，固定输入组通过 6 对，第二批未通过。附[逐题回放](research/cuepool_1210/viewer.py)与[独立复核](research/cuepool_1210/audit.py)。
 
 **[T1209 · 改变回执向量的训练能否改善迁移](research/valuelearn_1209/REVIEW.md)**　接通组和原生组都只通过 0/192 对。附[逐题回放](research/valuelearn_1209/viewer.py)与[独立复核](research/valuelearn_1209/audit.py)。
