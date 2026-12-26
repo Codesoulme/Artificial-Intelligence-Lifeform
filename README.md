@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1207 · 跨提示教学能让模型切换依据吗](research/cuepairs_1207/REVIEW.md)**　排序组通过 1/192 对，唯一通过项换回执后仍给同一组答案。附[逐题回放](research/cuepairs_1207/viewer.py)与[独立复核](research/cuepairs_1207/audit.py)。
+
 **[T1206 · 共用投影能选对经历吗](research/alignment_1206/REVIEW.md)**　3 组均为 0/384 对。相同坐标在两种提示下常偏向同一属性。附[逐题回放](research/alignment_1206/viewer.py)与[独立复核](research/alignment_1206/audit.py)。
 
 **[T1205 · 把属性放到最后有用吗](research/position_1205/REVIEW.md)**　排除组 14/16 项写入差异增强。六种顺序均未通过迁移检验。附[逐例回放](research/position_1205/viewer.py)与[独立复算](research/position_1205/audit.py)。
