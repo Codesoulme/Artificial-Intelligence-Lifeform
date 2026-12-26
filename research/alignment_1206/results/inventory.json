@@ -1,0 +1,22 @@
+{
+  "282000-exclude": {
+    "observations": 192,
+    "sameStep": 0,
+    "signatures": 32
+  },
+  "282000-full": {
+    "observations": 192,
+    "sameStep": 0,
+    "signatures": 32
+  },
+  "283000-exclude": {
+    "observations": 192,
+    "sameStep": 0,
+    "signatures": 32
+  },
+  "283000-full": {
+    "observations": 192,
+    "sameStep": 0,
+    "signatures": 32
+  }
+}

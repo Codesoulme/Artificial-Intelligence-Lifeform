@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1206 · 共用投影能选对经历吗](research/alignment_1206/REVIEW.md)**　3 组均为 0/384 对。相同坐标在两种提示下常偏向同一属性。附[逐题回放](research/alignment_1206/viewer.py)与[独立复核](research/alignment_1206/audit.py)。
+
 **[T1205 · 把属性放到最后有用吗](research/position_1205/REVIEW.md)**　排除组 14/16 项写入差异增强。六种顺序均未通过迁移检验。附[逐例回放](research/position_1205/viewer.py)与[独立复算](research/position_1205/audit.py)。
 
 **[T1204 · 教学题变了，两层矩阵和回答怎样变](research/localize_1204/REVIEW.md)**　单独读取第二或第四层写入均为 0/384 对。附[九格回放](research/localize_1204/viewer.py)与[只读核验](research/localize_1204/audit.py)。
