@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1202 · 两种经历，同样的回执](research/pairing_1202/REVIEW.md)**　成对组 0/256，打散组 3/256。附[逐题回放](research/pairing_1202/viewer.py)与[只读复核](research/pairing_1202/audit.py)。
+
 **[T1201 · 能否分清反馈对应的内容](research/specificity_1201/REVIEW.md)**　扣除共同变化后，重答从 22/64 回到 16/64。附[逐题比较](research/specificity_1201/viewer.py)与[独立复核](research/specificity_1201/verify.py)。
 
 **[T1200 · 回执写到了哪道题](research/feedback_1200/REVIEW.md)**　第二批重答净增 6 题，两批在相关和无关题上使用回执的比例相同。附[逐题交互对照](research/feedback_1200/viewer.py)和[只读核验](research/feedback_1200/audit1200.py)。

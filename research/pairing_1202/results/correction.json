@@ -1,0 +1,6 @@
+{
+  "new": "        ref=rows[n-n%4]\n        for current,prior_z in zip([r['prediction'],*r['frozen']],[ref['prediction'],*ref['frozen']],strict=True):\n            assert answer(current)==answer(prior_z)\n            assert max(abs(x-y) for x,y in zip(current,prior_z,strict=True))<=1e-4",
+  "old": "        assert r['prediction']==rows[n-n%4]['prediction'] and r['frozen']==rows[n-n%4]['frozen']",
+  "original": "617cfffcdd348a23bd41cb31964236c92d58c31164e95a2ad2597d02b8fbcc7c",
+  "originalRaw": "98296cea41833626d4b91b2b2a1788a2993c6a03431605de21165d6f64b44ba7"
+}
