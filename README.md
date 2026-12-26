@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1199 · 改答是不是学会了新规则](research/episodes_1199/REVIEW.md)**　两批改答 69 次，实际少答对 4 题。附[交互回放生成器](research/episodes_1199/viewer.py)、14 组对照及回执干预。
+
 **[T1198 · 第三层更新与少样本迁移](research/transfer_1198/REVIEW.md)**　[T1197 的梯度与复原检查](research/inplace_1197/REVIEW.md)通过。两批 256 个留出答案均未随开关改变，附七种方案、逐例轨迹和机制诊断。
 
 **[T1196 · 同预算下的复查时机](research/block_1196/REVIEW.md)**　相对固定日程少漏改 1,008 条、多错用 747 次。附可逐帧查看方向参数的[离线回放生成器](research/block_1196/viewer.py)、双进程演示和五种记忆对照。

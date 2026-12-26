@@ -1,0 +1,11 @@
+{
+  "core/journey/fast190.py": "9000b24cb7cb3d6ca0ad9aac6de8da392ce339e8d001def3643511404eb0a70e",
+  "core/journey/spora189.py": "bcbfb0806b265b3df5824e3fbd8e6dc40a8da3b4396b71881122fef91dee1423",
+  "core/journey/tape189.py": "31e3230e5ba304b29fc87cc7b997a3203a9f08a4d47027d41e70a04c55729f8b",
+  "research/episodes_1199/PLAN.md": "cc4efaedf33f4840cea1694c19524a43fbc7eb19ec6a6fb63948756f35dc32ae",
+  "research/episodes_1199/evaluate.py": "674ba6f3cc6bf0afd8c74f3ca52e823ae1de18630169520b2cf4db11179c6572",
+  "research/episodes_1199/score.py": "e1528b7faed18e53ac33d9a722590f0160238b46dc2d00684dcafa11c465c699",
+  "research/episodes_1199/teach.py": "1ad73b43be84e05d4e86cceddd3964ef7d2c6b97693f6c4b4d981300055741ac",
+  "research/inplace_1197/temporary.py": "19d6789e412598c862e7999181d9751006fc16994df9f7b39babd216a5bf64f0",
+  "research/transfer_1198/run.py": "395090e794b971abcc03235100cf3af6c030604d15926f955f485dfd95cbb28a"
+}
