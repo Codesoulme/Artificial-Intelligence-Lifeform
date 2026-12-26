@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1221 · 第四层无写入偏好校准](research/prior_1221/REVIEW.md)**　保护组把留出配对从 34/192 提高到 54/192。第一批 34→32，第二批 0→22，四条件均低于 24/48。自由组通过 48/192。附[独立复算](research/prior_1221/verify.py)和[逐例对照](research/prior_1221/results/score.json)。
+
 **[T1220 · 竞争类约束与等量原目标](research/margin_1220/REVIEW.md)**　两组各追加 96 批训练后，竞争类目标通过 44/192 对，原目标通过 42/192 对，未追加训练时为 34/192。第二批两组都只过 1/96。附[独立复算](research/margin_1220/verify.py)和[逐例对照](research/margin_1220/results/score.json)。
 
 **[T1219 · 两侧任务损失](research/pressure_1219/REVIEW.md)**　任务提示乘法开启后，64 对原例的两项平均损失逐对优于禁写与错配，仍有 53 对未答对。四条件的相关损失都下降，无关排除损失都上升。附[独立复算](research/pressure_1219/recount.py)和[逐例对照](research/pressure_1219/results/rows.json)。

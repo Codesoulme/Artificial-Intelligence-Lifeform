@@ -1,0 +1,3082 @@
+{
+  "282000-34": [
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.007244929671287537
+      },
+      "query": [
+        16,
+        25,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.13080354779958725
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.00193709135055542
+      },
+      "query": [
+        16,
+        25,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.082159623503685
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.00012479722499847412
+      },
+      "query": [
+        16,
+        25,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.12937918305397034
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.0028365999460220337
+      },
+      "query": [
+        16,
+        25,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.08712722361087799
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.0011380165815353394
+      },
+      "query": [
+        16,
+        26,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.13903379440307617
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.0051191747188568115
+      },
+      "query": [
+        16,
+        26,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.08751608431339264
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.0072593092918396
+      },
+      "query": [
+        16,
+        26,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.13975688815116882
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.003101825714111328
+      },
+      "query": [
+        16,
+        26,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.09473524987697601
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.0012798458337783813
+      },
+      "query": [
+        16,
+        27,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.1277492642402649
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.005074530839920044
+      },
+      "query": [
+        16,
+        27,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.08361636102199554
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.0073058754205703735
+      },
+      "query": [
+        16,
+        27,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.12579841166734695
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.003081902861595154
+      },
+      "query": [
+        16,
+        27,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.08849023282527924
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.029330521821975708
+      },
+      "query": [
+        17,
+        24,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.26783908903598785
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.023711368441581726
+      },
+      "query": [
+        17,
+        24,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.15181993693113327
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.028554946184158325
+      },
+      "query": [
+        17,
+        24,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.27764664590358734
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.01810416579246521
+      },
+      "query": [
+        17,
+        24,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.15764352679252625
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.024386167526245117
+      },
+      "query": [
+        17,
+        26,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.2650976628065109
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.0199718177318573
+      },
+      "query": [
+        17,
+        26,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.15087351202964783
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.023613184690475464
+      },
+      "query": [
+        17,
+        26,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.28008778393268585
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.01497851312160492
+      },
+      "query": [
+        17,
+        26,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.15473301708698273
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.02679935097694397
+      },
+      "query": [
+        17,
+        27,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.2471783459186554
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.021726414561271667
+      },
+      "query": [
+        17,
+        27,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.14299341291189194
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.0256386399269104
+      },
+      "query": [
+        17,
+        27,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.2532997354865074
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.016209013760089874
+      },
+      "query": [
+        17,
+        27,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.14771036058664322
+      }
+    },
+    {
+      "other": {
+        "answer": 2,
+        "gainLead": 6.097555160522461e-05
+      },
+      "query": [
+        18,
+        24,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.10500359535217285
+      }
+    },
+    {
+      "other": {
+        "answer": 2,
+        "gainLead": 3.579258918762207e-05
+      },
+      "query": [
+        18,
+        24,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06844507157802582
+      }
+    },
+    {
+      "other": {
+        "answer": 2,
+        "gainLead": -0.005995005369186401
+      },
+      "query": [
+        18,
+        24,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.08109284937381744
+      }
+    },
+    {
+      "other": {
+        "answer": 2,
+        "gainLead": -0.00031350553035736084
+      },
+      "query": [
+        18,
+        24,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.07576543092727661
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.006327897310256958
+      },
+      "query": [
+        18,
+        25,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.10561609268188477
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.004218071699142456
+      },
+      "query": [
+        18,
+        25,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06873539090156555
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.0009128451347351074
+      },
+      "query": [
+        18,
+        25,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.08153036236763
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.0038617998361587524
+      },
+      "query": [
+        18,
+        25,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.07586660981178284
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.002432405948638916
+      },
+      "query": [
+        18,
+        27,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.10445547103881836
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.0014404058456420898
+      },
+      "query": [
+        18,
+        27,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06887789815664291
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.009258508682250977
+      },
+      "query": [
+        18,
+        27,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.08036220818758011
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.0014205873012542725
+      },
+      "query": [
+        18,
+        27,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.07702158391475677
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.033474624156951904
+      },
+      "query": [
+        19,
+        24,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.11493140459060669
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.01694682240486145
+      },
+      "query": [
+        19,
+        24,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.09024307131767273
+      }
+    },
+    {
+      "other": {
+        "answer": 2,
+        "gainLead": 0.03321823477745056
+      },
+      "query": [
+        19,
+        24,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.10394245386123657
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.018123716115951538
+      },
+      "query": [
+        19,
+        24,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06942255795001984
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0113297700881958
+      },
+      "query": [
+        19,
+        25,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.10782155394554138
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.005211442708969116
+      },
+      "query": [
+        19,
+        25,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.0844363421201706
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.010272324085235596
+      },
+      "query": [
+        19,
+        25,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.09681433439254761
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.006098836660385132
+      },
+      "query": [
+        19,
+        25,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06471672654151917
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.028468012809753418
+      },
+      "query": [
+        19,
+        26,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.11475443840026855
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.014117658138275146
+      },
+      "query": [
+        19,
+        26,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.08966320008039474
+      }
+    },
+    {
+      "other": {
+        "answer": 2,
+        "gainLead": 0.02735358476638794
+      },
+      "query": [
+        19,
+        26,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.1046212911605835
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.015284329652786255
+      },
+      "query": [
+        19,
+        26,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.0693684071302414
+      }
+    }
+  ],
+  "282000-35": [
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.015239238739013672
+      },
+      "query": [
+        16,
+        25,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.1013675332069397
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.01200556755065918
+      },
+      "query": [
+        16,
+        25,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.07890364527702332
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.018597155809402466
+      },
+      "query": [
+        16,
+        25,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.10689602792263031
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.011909008026123047
+      },
+      "query": [
+        16,
+        25,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.0773545354604721
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.03267660737037659
+      },
+      "query": [
+        16,
+        26,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.11375802755355835
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.02312202751636505
+      },
+      "query": [
+        16,
+        26,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.08488672971725464
+      }
+    },
+    {
+      "other": {
+        "answer": 2,
+        "gainLead": 0.03330111503601074
+      },
+      "query": [
+        16,
+        26,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.10542061924934387
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.02379131317138672
+      },
+      "query": [
+        16,
+        26,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.07149602472782135
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.015609651803970337
+      },
+      "query": [
+        16,
+        27,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.09770023077726364
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.012500286102294922
+      },
+      "query": [
+        16,
+        27,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06708744913339615
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.017786294221878052
+      },
+      "query": [
+        16,
+        27,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.10436870902776718
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.011648200452327728
+      },
+      "query": [
+        16,
+        27,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06979881227016449
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.029024511575698853
+      },
+      "query": [
+        17,
+        24,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.09359275549650192
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.02094510942697525
+      },
+      "query": [
+        17,
+        24,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06785251200199127
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.02562742680311203
+      },
+      "query": [
+        17,
+        24,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.09686265140771866
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.017302818596363068
+      },
+      "query": [
+        17,
+        24,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06825529783964157
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.02733127772808075
+      },
+      "query": [
+        17,
+        26,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.11603519320487976
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.01956941932439804
+      },
+      "query": [
+        17,
+        26,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.08566710352897644
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.027209945023059845
+      },
+      "query": [
+        17,
+        26,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.10679437965154648
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.01972736418247223
+      },
+      "query": [
+        17,
+        26,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.07200899720191956
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.014758646488189697
+      },
+      "query": [
+        17,
+        27,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.09983870387077332
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.011568844318389893
+      },
+      "query": [
+        17,
+        27,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06812892854213715
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.015974074602127075
+      },
+      "query": [
+        17,
+        27,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.10582014173269272
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.010449975728988647
+      },
+      "query": [
+        17,
+        27,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.07136713713407516
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.031233936548233032
+      },
+      "query": [
+        18,
+        24,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.08835132420063019
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.022889837622642517
+      },
+      "query": [
+        18,
+        24,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06403324007987976
+      }
+    },
+    {
+      "other": {
+        "answer": 2,
+        "gainLead": 0.028196826577186584
+      },
+      "query": [
+        18,
+        24,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.09368805587291718
+      }
+    },
+    {
+      "other": {
+        "answer": 2,
+        "gainLead": 0.019252389669418335
+      },
+      "query": [
+        18,
+        24,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.06501056253910065
+      }
+    },
+    {
+      "other": {
+        "answer": 2,
+        "gainLead": -0.012709170579910278
+      },
+      "query": [
+        18,
+        25,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.10178932547569275
+      }
+    },
+    {
+      "other": {
+        "answer": 2,
+        "gainLead": -0.00980597734451294
+      },
+      "query": [
+        18,
+        25,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.07605691254138947
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.014597147703170776
+      },
+      "query": [
+        18,
+        25,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.10795283317565918
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.009649038314819336
+      },
+      "query": [
+        18,
+        25,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.07785508036613464
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.012952208518981934
+      },
+      "query": [
+        18,
+        27,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.09592819213867188
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.01038321852684021
+      },
+      "query": [
+        18,
+        27,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06566616892814636
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.013981491327285767
+      },
+      "query": [
+        18,
+        27,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.10402297228574753
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.009469695389270782
+      },
+      "query": [
+        18,
+        27,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06818792223930359
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.033890753984451294
+      },
+      "query": [
+        19,
+        24,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.09342045336961746
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.02421567589044571
+      },
+      "query": [
+        19,
+        24,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.06822264939546585
+      }
+    },
+    {
+      "other": {
+        "answer": 2,
+        "gainLead": 0.02980634570121765
+      },
+      "query": [
+        19,
+        24,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.0958079919219017
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.020470410585403442
+      },
+      "query": [
+        19,
+        24,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.06832604110240936
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.014202922582626343
+      },
+      "query": [
+        19,
+        25,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.10039198398590088
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.010982632637023926
+      },
+      "query": [
+        19,
+        25,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.07763290405273438
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.016740083694458008
+      },
+      "query": [
+        19,
+        25,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.10498460382223129
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.01086115837097168
+      },
+      "query": [
+        19,
+        25,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.07585038244724274
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.03205981105566025
+      },
+      "query": [
+        19,
+        26,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.11593803763389587
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.022663339972496033
+      },
+      "query": [
+        19,
+        26,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.08646859228610992
+      }
+    },
+    {
+      "other": {
+        "answer": 2,
+        "gainLead": 0.03186129778623581
+      },
+      "query": [
+        19,
+        26,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 2,
+        "gainLead": 0.10672686249017715
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.023088403046131134
+      },
+      "query": [
+        19,
+        26,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.0716668888926506
+      }
+    }
+  ],
+  "283000-34": [
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.005808830261230469
+      },
+      "query": [
+        16,
+        24,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.02012312412261963
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.006155490875244141
+      },
+      "query": [
+        16,
+        24,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.03691267967224121
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.006923854351043701
+      },
+      "query": [
+        16,
+        24,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.02681630849838257
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.004819989204406738
+      },
+      "query": [
+        16,
+        24,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.032831430435180664
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.005779266357421875
+      },
+      "query": [
+        16,
+        25,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.01947033405303955
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.006117582321166992
+      },
+      "query": [
+        16,
+        25,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.03433513641357422
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.0067961812019348145
+      },
+      "query": [
+        16,
+        25,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.025205671787261963
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.004708051681518555
+      },
+      "query": [
+        16,
+        25,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.029903888702392578
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.004682779312133789
+      },
+      "query": [
+        16,
+        27,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.019205451011657715
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.004990577697753906
+      },
+      "query": [
+        16,
+        27,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.03456127643585205
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.005639135837554932
+      },
+      "query": [
+        16,
+        27,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.0247572660446167
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.003796100616455078
+      },
+      "query": [
+        16,
+        27,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.029693961143493652
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0011067390441894531
+      },
+      "query": [
+        17,
+        24,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.015717506408691406
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0026938915252685547
+      },
+      "query": [
+        17,
+        24,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.020154356956481934
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0018126964569091797
+      },
+      "query": [
+        17,
+        24,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.01899087429046631
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0021077394485473633
+      },
+      "query": [
+        17,
+        24,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.016535699367523193
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.0014449357986450195
+      },
+      "query": [
+        17,
+        25,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.016470909118652344
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.003278017044067383
+      },
+      "query": [
+        17,
+        25,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.02027982473373413
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.0022050142288208008
+      },
+      "query": [
+        17,
+        25,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.020261168479919434
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.002494335174560547
+      },
+      "query": [
+        17,
+        25,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.016479074954986572
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0014204978942871094
+      },
+      "query": [
+        17,
+        26,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.015805721282958984
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.003155350685119629
+      },
+      "query": [
+        17,
+        26,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.01987546682357788
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0021011829376220703
+      },
+      "query": [
+        17,
+        26,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.01927286386489868
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.002543926239013672
+      },
+      "query": [
+        17,
+        26,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.016254723072052002
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.00445634126663208
+      },
+      "query": [
+        18,
+        25,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.029920756816864014
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.007020711898803711
+      },
+      "query": [
+        18,
+        25,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.028612494468688965
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.007587552070617676
+      },
+      "query": [
+        18,
+        25,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.03315854072570801
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": -0.00642848014831543
+      },
+      "query": [
+        18,
+        25,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.024846434593200684
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.002928316593170166
+      },
+      "query": [
+        18,
+        26,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.02841317653656006
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.004765868186950684
+      },
+      "query": [
+        18,
+        26,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.027559876441955566
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.00535207986831665
+      },
+      "query": [
+        18,
+        26,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.03110802173614502
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.004486203193664551
+      },
+      "query": [
+        18,
+        26,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.024109959602355957
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.0035788416862487793
+      },
+      "query": [
+        18,
+        27,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.030422687530517578
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.0056188106536865234
+      },
+      "query": [
+        18,
+        27,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.028716444969177246
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.006352603435516357
+      },
+      "query": [
+        18,
+        27,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.03256189823150635
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": -0.005269527435302734
+      },
+      "query": [
+        18,
+        27,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.02503383159637451
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0018591880798339844
+      },
+      "query": [
+        19,
+        24,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.015155315399169922
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0025045275688171387
+      },
+      "query": [
+        19,
+        24,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.03470432758331299
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0024167895317077637
+      },
+      "query": [
+        19,
+        24,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.02305358648300171
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0020475387573242188
+      },
+      "query": [
+        19,
+        24,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.02864706516265869
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.0022290945053100586
+      },
+      "query": [
+        19,
+        26,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.015453457832336426
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.0028603672981262207
+      },
+      "query": [
+        19,
+        26,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.0347214937210083
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.0027285218238830566
+      },
+      "query": [
+        19,
+        26,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.02321016788482666
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.0023766160011291504
+      },
+      "query": [
+        19,
+        26,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.028876185417175293
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.002448439598083496
+      },
+      "query": [
+        19,
+        27,
+        34
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.015871047973632812
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.003000795841217041
+      },
+      "query": [
+        19,
+        27,
+        34
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.03434479236602783
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.003036022186279297
+      },
+      "query": [
+        19,
+        27,
+        34
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.0231131911277771
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.002462446689605713
+      },
+      "query": [
+        19,
+        27,
+        34
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.027915120124816895
+      }
+    }
+  ],
+  "283000-35": [
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.005396604537963867
+      },
+      "query": [
+        16,
+        24,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.016648173332214355
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.008046269416809082
+      },
+      "query": [
+        16,
+        24,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.029066860675811768
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.005733609199523926
+      },
+      "query": [
+        16,
+        24,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.02271294593811035
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.006403148174285889
+      },
+      "query": [
+        16,
+        24,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.02207636833190918
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.00386965274810791
+      },
+      "query": [
+        16,
+        25,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.023397088050842285
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.007052183151245117
+      },
+      "query": [
+        16,
+        25,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.033606886863708496
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.004236578941345215
+      },
+      "query": [
+        16,
+        25,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.02569413185119629
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.006180763244628906
+      },
+      "query": [
+        16,
+        25,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.027362823486328125
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.004595398902893066
+      },
+      "query": [
+        16,
+        27,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.02185535430908203
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.007123112678527832
+      },
+      "query": [
+        16,
+        27,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.04040563106536865
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.005330681800842285
+      },
+      "query": [
+        16,
+        27,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.023985326290130615
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0058983564376831055
+      },
+      "query": [
+        16,
+        27,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.03439593315124512
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.004780411720275879
+      },
+      "query": [
+        17,
+        24,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.015464544296264648
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.007296085357666016
+      },
+      "query": [
+        17,
+        24,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.03007596731185913
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0050882697105407715
+      },
+      "query": [
+        17,
+        24,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.021969318389892578
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.005903005599975586
+      },
+      "query": [
+        17,
+        24,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.02193748950958252
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.002543210983276367
+      },
+      "query": [
+        17,
+        25,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.02103400230407715
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.005872607231140137
+      },
+      "query": [
+        17,
+        25,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.0331270694732666
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0031448006629943848
+      },
+      "query": [
+        17,
+        25,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.0232391357421875
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.00505375862121582
+      },
+      "query": [
+        17,
+        25,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.025841712951660156
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0041201114654541016
+      },
+      "query": [
+        17,
+        26,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.015408039093017578
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.007373809814453125
+      },
+      "query": [
+        17,
+        26,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.024573326110839844
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.005384683609008789
+      },
+      "query": [
+        17,
+        26,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.017824649810791016
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.005669355392456055
+      },
+      "query": [
+        17,
+        26,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.019956231117248535
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0033044815063476562
+      },
+      "query": [
+        18,
+        25,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.022379636764526367
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.005842924118041992
+      },
+      "query": [
+        18,
+        25,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.03483098745346069
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0034973621368408203
+      },
+      "query": [
+        18,
+        25,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.025905251502990723
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.00499725341796875
+      },
+      "query": [
+        18,
+        25,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.027309417724609375
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0021131038665771484
+      },
+      "query": [
+        18,
+        26,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.016349315643310547
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0029642581939697266
+      },
+      "query": [
+        18,
+        26,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.02553534507751465
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0017516613006591797
+      },
+      "query": [
+        18,
+        26,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.019282817840576172
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0019138455390930176
+      },
+      "query": [
+        18,
+        26,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.021178007125854492
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.003949403762817383
+      },
+      "query": [
+        18,
+        27,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.02116680145263672
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.005721092224121094
+      },
+      "query": [
+        18,
+        27,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.04056143760681152
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0044043660163879395
+      },
+      "query": [
+        18,
+        27,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.024326562881469727
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0047713518142700195
+      },
+      "query": [
+        18,
+        27,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.03462421894073486
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.003404855728149414
+      },
+      "query": [
+        19,
+        24,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.015359759330749512
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.005285024642944336
+      },
+      "query": [
+        19,
+        24,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.029446303844451904
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.003298342227935791
+      },
+      "query": [
+        19,
+        24,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.022136926651000977
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0037821531295776367
+      },
+      "query": [
+        19,
+        24,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.022337913513183594
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0033158063888549805
+      },
+      "query": [
+        19,
+        26,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.015040397644042969
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.005136430263519287
+      },
+      "query": [
+        19,
+        26,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.024732589721679688
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.003719508647918701
+      },
+      "query": [
+        19,
+        26,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.01816779375076294
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.0036306381225585938
+      },
+      "query": [
+        19,
+        26,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.02000904083251953
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.005044102668762207
+      },
+      "query": [
+        19,
+        27,
+        35
+      ],
+      "receipt": 0,
+      "related": {
+        "answer": 0,
+        "gainLead": 0.020352482795715332
+      }
+    },
+    {
+      "other": {
+        "answer": 1,
+        "gainLead": 0.00797891616821289
+      },
+      "query": [
+        19,
+        27,
+        35
+      ],
+      "receipt": 1,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.04092717170715332
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.005704045295715332
+      },
+      "query": [
+        19,
+        27,
+        35
+      ],
+      "receipt": 2,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.023637890815734863
+      }
+    },
+    {
+      "other": {
+        "answer": 0,
+        "gainLead": 0.0062482357025146484
+      },
+      "query": [
+        19,
+        27,
+        35
+      ],
+      "receipt": 3,
+      "related": {
+        "answer": 1,
+        "gainLead": 0.03460705280303955
+      }
+    }
+  ]
+}
