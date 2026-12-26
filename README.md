@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1222 · 快矩阵改动与证据适用范围](research/energy_1222/REVIEW.md)**　用当前问题读取快矩阵的改动，强制四选一从 34/192 提高到 144/192。允许无依据时暂缓则通过 192/192。第一批提示 35 与固定门同为 36/48，没有达到领先 5 对的要求。附[独立复算](research/energy_1222/verify.py)和[逐例对照](research/energy_1222/results/score.json)。
+
 **[T1221 · 第四层无写入偏好校准](research/prior_1221/REVIEW.md)**　保护组把留出配对从 34/192 提高到 54/192。第一批 34→32，第二批 0→22，四条件均低于 24/48。自由组通过 48/192。附[独立复算](research/prior_1221/verify.py)和[逐例对照](research/prior_1221/results/score.json)。
 
 **[T1220 · 竞争类约束与等量原目标](research/margin_1220/REVIEW.md)**　两组各追加 96 批训练后，竞争类目标通过 44/192 对，原目标通过 42/192 对，未追加训练时为 34/192。第二批两组都只过 1/96。附[独立复算](research/margin_1220/verify.py)和[逐例对照](research/margin_1220/results/score.json)。
