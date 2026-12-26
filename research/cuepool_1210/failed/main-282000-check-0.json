@@ -1,0 +1,1 @@
+{"name": "main-282000-check-0", "wall": 2.7211850999156013, "cpu": 0.546875, "job_peak_bytes": 65470464, "gap_ms": 26.066599995829165, "flags": 3540, "error": "exit 1", "supervisor": "monitored-launch", "watcher_offset": 1}

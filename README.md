@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1210 · 选对内容之后，答案会改变吗](research/cuepool_1210/REVIEW.md)**　提示组通过 7/192 对，固定输入组通过 6 对，第二批未通过。附[逐题回放](research/cuepool_1210/viewer.py)与[独立复核](research/cuepool_1210/audit.py)。
+
 **[T1209 · 改变回执向量的训练能否改善迁移](research/valuelearn_1209/REVIEW.md)**　接通组和原生组都只通过 0/192 对。附[逐题回放](research/valuelearn_1209/viewer.py)与[独立复核](research/valuelearn_1209/audit.py)。
 
 **[T1208 · 写入目标能收到后续任务的梯度吗](research/valuepath_1208/REVIEW.md)**　8 组检验通过，尚未测量训练后的迁移。附[离线回放](research/valuepath_1208/viewer.py)与[独立复核](research/valuepath_1208/audit.py)。
