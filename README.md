@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1215 · 同题参照与旧题误触发](research/selfread_1215/REVIEW.md)**　以重答原题的分数变化为参照，提示门开关中心均能区分 192/192 对，但开启时原模型只答对 23 对，旧题相似度误触发 724/4096 次。附[独立复算](research/selfread_1215/recount.py)和[逐例对照](research/selfread_1215/results/rows.json)。
+
 **[T1214 · 减去个人写入的共同响应](research/center_1214/REVIEW.md)**　提示组相关升、无关降从 16/192 增至 118/192 对，实际答题却从 27 对降至 23 对。第二批方向过线，最终通过 0/96 对。附[独立复算](research/center_1214/verify.py)和[逐例对照](research/center_1214/results/score.json)。
 
 **[T1213 · 无关教学也会推高回执类别吗](research/sign_1213/REVIEW.md)**　176/192 对出现共同上升。无关复述 50 次，其中 48 次沿用写前首选。附[复算入口](research/sign_1213/signs.py)。

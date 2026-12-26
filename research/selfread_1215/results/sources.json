@@ -1,0 +1,14 @@
+{
+  "research/center_1214/results/282000-constant-c34/trace.json.gz": "d315e8188c519841eefc46b0c504602f935a26fb44b5e4d7f0cb16c97f6d92c9",
+  "research/center_1214/results/282000-constant-c35/trace.json.gz": "2575a682f33c4d37c5df165c18f693f7cac68cde182e96ccfb57aba56be91160",
+  "research/center_1214/results/282000-cue-c34/trace.json.gz": "a7624ce4af7e3092d4abe318b0854cf03d2b307ecc09a72e0b59ff4940262287",
+  "research/center_1214/results/282000-cue-c35/trace.json.gz": "0d4ac3fcd733b035ecd085e8b78a31bdc623a53059a9ff66e65e6852b377f2c8",
+  "research/center_1214/results/283000-constant-c34/trace.json.gz": "4194dcda202d5108e509aac1a9f3153a56504bd9040c5b4c92894a3eec055773",
+  "research/center_1214/results/283000-constant-c35/trace.json.gz": "7baa0080bf70352ce256936d61ffe9d98e1e46caa1b690313c481127434b2a8e",
+  "research/center_1214/results/283000-cue-c34/trace.json.gz": "7ba9b4fcd99e71d3f6c4274f8d30139dc3f8a749b0f905e2bce8b5dd84a593a3",
+  "research/center_1214/results/283000-cue-c35/trace.json.gz": "667b84fc3c40e14bded17fe4371b93db12631cd79a05c114d7ee9d69bf92c18e",
+  "research/center_1214/results/records.json": "dc97e3a129f263e1c2ea5d2547394569c742dd52d4da815baa02ec62f55b2e35",
+  "research/selfread_1215/PLAN.md": "eb83f9353bf8965e6289eb1a5d72434e3c98b0bb1078cb61fdc414ab0d377fa6",
+  "research/selfread_1215/inspect_response.py": "94b23150d719d81fd4ff895d3534411d6a82157b2118543f7c7b3916525c4f16",
+  "research/selfread_1215/recount.py": "76e81b9dd829d4a5fb4a16fc7ed2485e0204eaec0842849950e0682209f789b0"
+}
