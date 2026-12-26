@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1220 · 竞争类约束与等量原目标](research/margin_1220/REVIEW.md)**　两组各追加 96 批训练后，竞争类目标通过 44/192 对，原目标通过 42/192 对，未追加训练时为 34/192。第二批两组都只过 1/96。附[独立复算](research/margin_1220/verify.py)和[逐例对照](research/margin_1220/results/score.json)。
+
 **[T1219 · 两侧任务损失](research/pressure_1219/REVIEW.md)**　任务提示乘法开启后，64 对原例的两项平均损失逐对优于禁写与错配，仍有 53 对未答对。四条件的相关损失都下降，无关排除损失都上升。附[独立复算](research/pressure_1219/recount.py)和[逐例对照](research/pressure_1219/results/rows.json)。
 
 **[T1218 · 冻结终点重放实际训练配对](research/replay_1218/REVIEW.md)**　冻结终点重放训练时的教学与问题配对，原提示门通过 9/64 对，加上任务提示乘法后为 11/64。第二批两种设置均为 0/32。附[独立复算](research/replay_1218/audit_replay.py)和[逐例对照](research/replay_1218/results/score.json)。
