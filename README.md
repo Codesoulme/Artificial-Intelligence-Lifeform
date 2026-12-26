@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1213 · 无关教学也会推高回执类别吗](research/sign_1213/REVIEW.md)**　176/192 对出现共同上升。无关复述 50 次，其中 48 次沿用写前首选。附[复算入口](research/sign_1213/signs.py)。
+
 **[T1212 · 学习怎样读出个人写入](research/projection_1212/REVIEW.md)**　开启后通过 27/192 对，关闭时为 7 对，第二批只过 1 对。附[独立计分](research/projection_1212/verify.py)和[逐例对照](research/projection_1212/results/response.json)。
 
 **[T1211 · 整体放大一次教学的影响够用吗](research/gain_1211/REVIEW.md)**　遍历所有非负倍数，四条件中最弱一项至多通过 8/48 对。附[离线复算](research/gain_1211/gain.py)和[计数复核](research/gain_1211/audit.py)。
