@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1219 · 两侧任务损失](research/pressure_1219/REVIEW.md)**　任务提示乘法开启后，64 对原例的两项平均损失逐对优于禁写与错配，仍有 53 对未答对。四条件的相关损失都下降，无关排除损失都上升。附[独立复算](research/pressure_1219/recount.py)和[逐例对照](research/pressure_1219/results/rows.json)。
+
 **[T1218 · 冻结终点重放实际训练配对](research/replay_1218/REVIEW.md)**　冻结终点重放训练时的教学与问题配对，原提示门通过 9/64 对，加上任务提示乘法后为 11/64。第二批两种设置均为 0/32。附[独立复算](research/replay_1218/audit_replay.py)和[逐例对照](research/replay_1218/results/score.json)。
 
 **[T1217 · 在读写键中保留任务提示](research/context_1217/REVIEW.md)**　任务提示参与读写键后，旧题误触发从 1108/4096 降到 75/4096。实际配对从 27/192 升到 34/192，第二批仍为 0/96。隔离检查通过，答题未过。附[独立复算](research/context_1217/verify.py)和[逐例对照](research/context_1217/results/score.json)。
