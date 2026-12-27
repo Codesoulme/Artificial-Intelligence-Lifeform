@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1259 · 给出类别数能否改变迁移结果](research/scale_1259/REVIEW.md)**　提供类别总数后，读出层在五种留出规模的 8651 项上全对，含 27 项应作答。另测大规模压力题错 208/399，均在正分平局时错误出答。附[独立复算](research/scale_1259/audit.py)和[逐例对照](research/scale_1259/results/decisions.json.gz)。
+
 **[T1258 · 从旧经历学习补全和暂缓](research/learned_1258/REVIEW.md)**　在条件保护的 6912 道目标题中，旧判断正确 6887，学习读出正确 6908，修复 21，新增失分 0。达到本轮增益判据。类别数变化检查未通过。附[独立复算](research/learned_1258/audit.py)和[逐例对照](research/learned_1258/results/decisions.json.gz)。
 
 **[T1257 · 只在读数变化时保护](research/trigger_1257/REVIEW.md)**　条件保护在 1152 次更正中调用 24 次。AA、AB、BA、BB 新损伤依次为 0 / 0 / 0 / 0，九步全对为 88 / 94 / 86 / 96 段（各 96 段）。未达到预设标准。相对普通组新增 0 项失分，阻止自身候选恢复 0/3 次。附[独立复算](research/trigger_1257/audit.py)和[逐例对照](research/trigger_1257/results/decisions.json.gz)。

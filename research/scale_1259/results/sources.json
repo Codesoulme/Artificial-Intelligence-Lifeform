@@ -1,0 +1,9 @@
+{
+  "research/learned_1258/results/decisions.json.gz": "c072e7c60d97ba06911fbd0fa3d4e52f3bbf97ccae104f2e638c52a0f67c915b",
+  "research/learned_1258/results/records.json": "62c0f5286c43871087b202f6c23696bd2950b60d0ae5866a93059557c3326849",
+  "research/learned_1258/results/weights.json": "c9164e10de0507708991411bc42862c56d904764a5ec9053e2b37edbd1249823",
+  "research/scale_1259/PLAN.md": "3421b659fd95ca08b6fa91066c73a1982012bd2da20795ed06b00609123dd6e2",
+  "research/scale_1259/audit.py": "ed7df0ec472ba33c65d03ee4cc23c0c348fc9613b99f7e61a93d5aac28d62d46",
+  "research/scale_1259/readout.py": "da8bf8f8c4f566247145864ddeb2ea3b88749be04a779c02e53d5e31560ee56d",
+  "research/scale_1259/score.py": "fd65e4816595945eabafdc8c82c726b860acf85e656360218e8dd91a603e8fec"
+}
