@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1244 · 定向移除旧贡献再写入](research/erase_1244/REVIEW.md)**　同批 96 段中，先移除待改输入的旧贡献再写入一次，新值回读和未教目标正确数均从 25 升至 96。恢复 71 项，未损失原先正确项。与显式替换表持平。附[独立复算](research/erase_1244/audit.py)和[逐例对照](research/erase_1244/results/decisions.json.gz)。
+
 **[T1243 · 更正前后的类别分数变化](research/change_1243/REVIEW.md)**　只看更正后的校正分数，新值读对 25/96。对照同一输入写前与写后的分数，六选一位置和新类别同时答对 96/96，包含全部 71 个旧值残留案例。附[独立复算](research/change_1243/audit.py)和[逐例对照](research/change_1243/results/decisions.json.gz)。
 
 **[T1242 · 一次真实更正后的读出](research/amend_1242/REVIEW.md)**　收到一次授权更正后，只有 25/96 段读回新值并答对未教目标。另 71 段仍读出旧值并暂缓，其中 69 段的目标首选已正确。显式替换回执表答对 96/96。四格均未通过。附[独立复算](research/amend_1242/audit.py)和[逐例对照](research/amend_1242/results/decisions.json.gz)。
