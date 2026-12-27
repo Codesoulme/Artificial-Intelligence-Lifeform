@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1256 · 更正前能否找出易损记忆](research/warning_1256/REVIEW.md)**　写前联合分差在 AA、BA 分别找到 7/11、8/11，未过预设标准。写后回读发现全部 22 次损伤，另有 6 次变化全部是恢复。附[独立复算](research/warning_1256/audit.py)和[逐例对照](research/warning_1256/results/decisions.json.gz)。
+
 **[T1255 · 教学经历和输入位置交叉检查](research/cross_1255/REVIEW.md)**　AA、AB、BA、BB 的更正后新损伤依次为 11 / 0 / 11 / 0 次，九步全对依次为 78 / 94 / 77 / 96 段（各 96 段）。优先检查 A 坐标。附[独立复算](research/cross_1255/audit.py)和[逐例对照](research/cross_1255/results/decisions.json.gz)。
 
 **[T1254 · 更换配对复验输入保护](research/shift_1254/REVIEW.md)**　更换配对后，未保护组与保护组均为 96/96 段九步全对。两组新损伤均为零，没有可修复的错误，未通过额外收益判据。附[独立复算](research/shift_1254/audit.py)和[逐例对照](research/shift_1254/results/decisions.json.gz)。

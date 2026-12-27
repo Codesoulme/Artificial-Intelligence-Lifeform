@@ -1,0 +1,326 @@
+{
+  "candidate": false,
+  "cells": {
+    "aa": {
+      "changed": {
+        "fn": 0,
+        "fp": 5,
+        "recovered": 5,
+        "steps": {
+          "alarmOnly": 4,
+          "both": 11,
+          "damageOnly": 0,
+          "neither": 273
+        },
+        "tn": 1424,
+        "tp": 11
+      },
+      "disagree": {
+        "fn": 9,
+        "fp": 79,
+        "recovered": 5,
+        "steps": {
+          "alarmOnly": 68,
+          "both": 5,
+          "damageOnly": 6,
+          "neither": 209
+        },
+        "tn": 1350,
+        "tp": 2
+      },
+      "fixed": {
+        "fn": 4,
+        "fp": 281,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 277,
+          "both": 11,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1148,
+        "tp": 7
+      },
+      "fourth": {
+        "fn": 6,
+        "fp": 283,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 277,
+          "both": 11,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1146,
+        "tp": 5
+      },
+      "joint": {
+        "fn": 4,
+        "fp": 281,
+        "recovered": 5,
+        "steps": {
+          "alarmOnly": 277,
+          "both": 11,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1148,
+        "tp": 7
+      },
+      "second": {
+        "fn": 5,
+        "fp": 282,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 277,
+          "both": 11,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1147,
+        "tp": 6
+      }
+    },
+    "ab": {
+      "changed": {
+        "fn": 0,
+        "fp": 0,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 0,
+          "both": 0,
+          "damageOnly": 0,
+          "neither": 288
+        },
+        "tn": 1440,
+        "tp": 0
+      },
+      "disagree": {
+        "fn": 0,
+        "fp": 0,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 0,
+          "both": 0,
+          "damageOnly": 0,
+          "neither": 288
+        },
+        "tn": 1440,
+        "tp": 0
+      },
+      "fixed": {
+        "fn": 0,
+        "fp": 288,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 288,
+          "both": 0,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1152,
+        "tp": 0
+      },
+      "fourth": {
+        "fn": 0,
+        "fp": 288,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 288,
+          "both": 0,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1152,
+        "tp": 0
+      },
+      "joint": {
+        "fn": 0,
+        "fp": 288,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 288,
+          "both": 0,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1152,
+        "tp": 0
+      },
+      "second": {
+        "fn": 0,
+        "fp": 288,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 288,
+          "both": 0,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1152,
+        "tp": 0
+      }
+    },
+    "ba": {
+      "changed": {
+        "fn": 0,
+        "fp": 1,
+        "recovered": 1,
+        "steps": {
+          "alarmOnly": 1,
+          "both": 10,
+          "damageOnly": 0,
+          "neither": 277
+        },
+        "tn": 1428,
+        "tp": 11
+      },
+      "disagree": {
+        "fn": 7,
+        "fp": 91,
+        "recovered": 1,
+        "steps": {
+          "alarmOnly": 74,
+          "both": 5,
+          "damageOnly": 5,
+          "neither": 204
+        },
+        "tn": 1338,
+        "tp": 4
+      },
+      "fixed": {
+        "fn": 5,
+        "fp": 282,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 278,
+          "both": 10,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1147,
+        "tp": 6
+      },
+      "fourth": {
+        "fn": 4,
+        "fp": 281,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 278,
+          "both": 10,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1148,
+        "tp": 7
+      },
+      "joint": {
+        "fn": 3,
+        "fp": 280,
+        "recovered": 1,
+        "steps": {
+          "alarmOnly": 278,
+          "both": 10,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1149,
+        "tp": 8
+      },
+      "second": {
+        "fn": 6,
+        "fp": 283,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 278,
+          "both": 10,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1146,
+        "tp": 5
+      }
+    },
+    "bb": {
+      "changed": {
+        "fn": 0,
+        "fp": 0,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 0,
+          "both": 0,
+          "damageOnly": 0,
+          "neither": 288
+        },
+        "tn": 1440,
+        "tp": 0
+      },
+      "disagree": {
+        "fn": 0,
+        "fp": 0,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 0,
+          "both": 0,
+          "damageOnly": 0,
+          "neither": 288
+        },
+        "tn": 1440,
+        "tp": 0
+      },
+      "fixed": {
+        "fn": 0,
+        "fp": 288,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 288,
+          "both": 0,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1152,
+        "tp": 0
+      },
+      "fourth": {
+        "fn": 0,
+        "fp": 288,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 288,
+          "both": 0,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1152,
+        "tp": 0
+      },
+      "joint": {
+        "fn": 0,
+        "fp": 288,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 288,
+          "both": 0,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1152,
+        "tp": 0
+      },
+      "second": {
+        "fn": 0,
+        "fp": 288,
+        "recovered": 0,
+        "steps": {
+          "alarmOnly": 288,
+          "both": 0,
+          "damageOnly": 0,
+          "neither": 0
+        },
+        "tn": 1152,
+        "tp": 0
+      }
+    }
+  },
+  "conditional": true
+}
