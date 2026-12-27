@@ -1,0 +1,947 @@
+{
+  "always": {
+    "cells": {
+      "282000-34-duplicate": {
+        "answered": 48,
+        "brier": 0.86828534623202,
+        "changed": 0,
+        "confidence": 0.4428186154131493,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-34-replay": {
+        "answered": 96,
+        "brier": 0.8585817277723731,
+        "changed": 0,
+        "confidence": 0.43434643808484963,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "282000-34-unique": {
+        "answered": 48,
+        "both": 24,
+        "brier": 0.3372561294557918,
+        "changed": 0,
+        "confidence": 0.5029408638931046,
+        "correct": 48,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-35-duplicate": {
+        "answered": 48,
+        "brier": 0.8668487443929934,
+        "changed": 0,
+        "confidence": 0.441707315466447,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-35-replay": {
+        "answered": 96,
+        "brier": 0.857806818139229,
+        "changed": 0,
+        "confidence": 0.43607343083194183,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "282000-35-unique": {
+        "answered": 48,
+        "both": 24,
+        "brier": 0.3388435601156088,
+        "changed": 0,
+        "confidence": 0.501735584314226,
+        "correct": 48,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-34-duplicate": {
+        "answered": 48,
+        "brier": 0.8649082684574952,
+        "changed": 0,
+        "confidence": 0.4383812396529781,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-34-replay": {
+        "answered": 96,
+        "brier": 0.8628395533334189,
+        "changed": 0,
+        "confidence": 0.43946507529911166,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "283000-34-unique": {
+        "answered": 48,
+        "both": 24,
+        "brier": 0.334174935387505,
+        "changed": 0,
+        "confidence": 0.5030091231408974,
+        "correct": 48,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-35-duplicate": {
+        "answered": 48,
+        "brier": 0.8635542069775495,
+        "changed": 0,
+        "confidence": 0.43707833281233727,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-35-replay": {
+        "answered": 96,
+        "brier": 0.8632719254055642,
+        "changed": 0,
+        "confidence": 0.43862685450644695,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "283000-35-unique": {
+        "answered": 48,
+        "both": 24,
+        "brier": 0.34907320134599806,
+        "changed": 0,
+        "confidence": 0.4967213999191893,
+        "correct": 48,
+        "eligible": 48,
+        "n": 48
+      }
+    },
+    "checks": {
+      "brier": false,
+      "joint": true,
+      "prefix": false,
+      "retain": true,
+      "risk": false
+    },
+    "passed": false,
+    "total": {
+      "blank": {
+        "answered": 288,
+        "brier": 0.8263840263831637,
+        "changed": 0,
+        "confidence": 0.38847023970685085,
+        "correct": 0,
+        "eligible": 0,
+        "n": 288
+      },
+      "counterfactual": {
+        "answered": 192,
+        "brier": 0.8420404422099342,
+        "changed": 0,
+        "confidence": 0.5011017428168548,
+        "correct": 0,
+        "eligible": 192,
+        "n": 192
+      },
+      "old": {
+        "answered": 4608,
+        "brier": 1.7261572286243754e-05,
+        "changed": 0,
+        "confidence": 0.9972493958328834,
+        "correct": 4608,
+        "eligible": 0,
+        "n": 4608
+      },
+      "prefix": {
+        "answered": 576,
+        "brier": 0.8656220280905356,
+        "changed": 0,
+        "confidence": 0.44063381366940846,
+        "correct": 0,
+        "eligible": 576,
+        "n": 576
+      },
+      "taught": {
+        "answered": 1536,
+        "brier": 0.7050103659452492,
+        "changed": 0,
+        "confidence": 0.2730689002646136,
+        "correct": 1512,
+        "eligible": 0,
+        "n": 1536
+      },
+      "uncertain": {
+        "answered": 576,
+        "brier": 0.8623830512801031,
+        "changed": 0,
+        "confidence": 0.438084091732468,
+        "correct": 0,
+        "eligible": 576,
+        "n": 576
+      },
+      "unique": {
+        "answered": 192,
+        "brier": 0.33983695657622587,
+        "changed": 0,
+        "confidence": 0.5011017428168548,
+        "correct": 192,
+        "eligible": 192,
+        "n": 192
+      }
+    }
+  },
+  "confidence": {
+    "cells": {
+      "282000-34-duplicate": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-34-replay": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 96,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "282000-34-unique": {
+        "answered": 29,
+        "both": 9,
+        "brier": 0.48975154592693143,
+        "changed": 19,
+        "confidence": 0.4107196521653614,
+        "correct": 29,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-35-duplicate": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-35-replay": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 96,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "282000-35-unique": {
+        "answered": 27,
+        "both": 4,
+        "brier": 0.5018616688893524,
+        "changed": 21,
+        "confidence": 0.40273758738744664,
+        "correct": 27,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-34-duplicate": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-34-replay": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 96,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "283000-34-unique": {
+        "answered": 27,
+        "both": 5,
+        "brier": 0.5028900087506593,
+        "changed": 21,
+        "confidence": 0.40164254225249013,
+        "correct": 27,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-35-duplicate": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-35-replay": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 96,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "283000-35-unique": {
+        "answered": 25,
+        "both": 4,
+        "brier": 0.5264677605544246,
+        "changed": 23,
+        "confidence": 0.3883344256540986,
+        "correct": 25,
+        "eligible": 48,
+        "n": 48
+      }
+    },
+    "checks": {
+      "brier": true,
+      "joint": false,
+      "prefix": true,
+      "retain": true,
+      "risk": true
+    },
+    "passed": false,
+    "total": {
+      "blank": {
+        "answered": 288,
+        "brier": 0.8263840263831637,
+        "changed": 0,
+        "confidence": 0.38847023970685085,
+        "correct": 0,
+        "eligible": 0,
+        "n": 288
+      },
+      "counterfactual": {
+        "answered": 108,
+        "brier": 0.8069598497600398,
+        "changed": 84,
+        "confidence": 0.40085855186484937,
+        "correct": 0,
+        "eligible": 192,
+        "n": 192
+      },
+      "old": {
+        "answered": 4608,
+        "brier": 1.7261572286243754e-05,
+        "changed": 0,
+        "confidence": 0.9972493958328834,
+        "correct": 4608,
+        "eligible": 0,
+        "n": 4608
+      },
+      "prefix": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 576,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 576,
+        "n": 576
+      },
+      "taught": {
+        "answered": 1536,
+        "brier": 0.7050103659452492,
+        "changed": 0,
+        "confidence": 0.2730689002646136,
+        "correct": 1512,
+        "eligible": 0,
+        "n": 1536
+      },
+      "uncertain": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 576,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 576,
+        "n": 576
+      },
+      "unique": {
+        "answered": 108,
+        "brier": 0.505242746030342,
+        "changed": 84,
+        "confidence": 0.40085855186484937,
+        "correct": 108,
+        "eligible": 192,
+        "n": 192
+      }
+    }
+  },
+  "gap": {
+    "cells": {
+      "282000-34-duplicate": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-34-replay": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 96,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "282000-34-unique": {
+        "answered": 47,
+        "both": 23,
+        "brier": 0.34423509323338103,
+        "changed": 1,
+        "confidence": 0.49865058114230215,
+        "correct": 47,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-35-duplicate": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-35-replay": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 96,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "282000-35-unique": {
+        "answered": 43,
+        "both": 19,
+        "brier": 0.3725845565670208,
+        "changed": 5,
+        "confidence": 0.48076705757512017,
+        "correct": 43,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-34-duplicate": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-34-replay": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 96,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "283000-34-unique": {
+        "answered": 48,
+        "both": 24,
+        "brier": 0.334174935387505,
+        "changed": 0,
+        "confidence": 0.5030091231408974,
+        "correct": 48,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-35-duplicate": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-35-replay": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 96,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "283000-35-unique": {
+        "answered": 41,
+        "both": 17,
+        "brier": 0.3972044608921681,
+        "changed": 7,
+        "confidence": 0.46703934677697534,
+        "correct": 41,
+        "eligible": 48,
+        "n": 48
+      }
+    },
+    "checks": {
+      "brier": true,
+      "joint": false,
+      "prefix": true,
+      "retain": true,
+      "risk": true
+    },
+    "passed": false,
+    "total": {
+      "blank": {
+        "answered": 288,
+        "brier": 0.8263840263831637,
+        "changed": 0,
+        "confidence": 0.38847023970685085,
+        "correct": 0,
+        "eligible": 0,
+        "n": 288
+      },
+      "counterfactual": {
+        "answered": 179,
+        "brier": 0.8367828158376658,
+        "changed": 13,
+        "confidence": 0.48736652715882434,
+        "correct": 0,
+        "eligible": 192,
+        "n": 192
+      },
+      "old": {
+        "answered": 4608,
+        "brier": 1.7261572286243754e-05,
+        "changed": 0,
+        "confidence": 0.9972493958328834,
+        "correct": 4608,
+        "eligible": 0,
+        "n": 4608
+      },
+      "prefix": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 576,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 576,
+        "n": 576
+      },
+      "taught": {
+        "answered": 1536,
+        "brier": 0.7050103659452492,
+        "changed": 0,
+        "confidence": 0.2730689002646136,
+        "correct": 1512,
+        "eligible": 0,
+        "n": 1536
+      },
+      "uncertain": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 576,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 576,
+        "n": 576
+      },
+      "unique": {
+        "answered": 179,
+        "brier": 0.3620497615200185,
+        "changed": 13,
+        "confidence": 0.48736652715882434,
+        "correct": 179,
+        "eligible": 192,
+        "n": 192
+      }
+    }
+  },
+  "hold": {
+    "cells": {
+      "282000-34-duplicate": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-34-replay": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 96,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "282000-34-unique": {
+        "answered": 0,
+        "both": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-35-duplicate": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-35-replay": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 96,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "282000-35-unique": {
+        "answered": 0,
+        "both": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-34-duplicate": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-34-replay": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 96,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "283000-34-unique": {
+        "answered": 0,
+        "both": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-35-duplicate": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-35-replay": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 96,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "283000-35-unique": {
+        "answered": 0,
+        "both": 0,
+        "brier": 0.75,
+        "changed": 48,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      }
+    },
+    "checks": {
+      "brier": true,
+      "joint": false,
+      "prefix": true,
+      "retain": true,
+      "risk": true
+    },
+    "passed": false,
+    "total": {
+      "blank": {
+        "answered": 288,
+        "brier": 0.8263840263831637,
+        "changed": 0,
+        "confidence": 0.38847023970685085,
+        "correct": 0,
+        "eligible": 0,
+        "n": 288
+      },
+      "counterfactual": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 192,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 192,
+        "n": 192
+      },
+      "old": {
+        "answered": 4608,
+        "brier": 1.7261572286243754e-05,
+        "changed": 0,
+        "confidence": 0.9972493958328834,
+        "correct": 4608,
+        "eligible": 0,
+        "n": 4608
+      },
+      "prefix": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 576,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 576,
+        "n": 576
+      },
+      "taught": {
+        "answered": 1536,
+        "brier": 0.7050103659452492,
+        "changed": 0,
+        "confidence": 0.2730689002646136,
+        "correct": 1512,
+        "eligible": 0,
+        "n": 1536
+      },
+      "uncertain": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 576,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 576,
+        "n": 576
+      },
+      "unique": {
+        "answered": 0,
+        "brier": 0.75,
+        "changed": 192,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 192,
+        "n": 192
+      }
+    }
+  },
+  "uniform": {
+    "cells": {
+      "282000-34-duplicate": {
+        "answered": 48,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-34-replay": {
+        "answered": 96,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "282000-34-unique": {
+        "answered": 48,
+        "both": 24,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 48,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-35-duplicate": {
+        "answered": 48,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "282000-35-replay": {
+        "answered": 96,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "282000-35-unique": {
+        "answered": 48,
+        "both": 24,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 48,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-34-duplicate": {
+        "answered": 48,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-34-replay": {
+        "answered": 96,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "283000-34-unique": {
+        "answered": 48,
+        "both": 24,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 48,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-35-duplicate": {
+        "answered": 48,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 48,
+        "n": 48
+      },
+      "283000-35-replay": {
+        "answered": 96,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 96,
+        "n": 96
+      },
+      "283000-35-unique": {
+        "answered": 48,
+        "both": 24,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 48,
+        "eligible": 48,
+        "n": 48
+      }
+    },
+    "checks": {
+      "brier": true,
+      "joint": true,
+      "prefix": false,
+      "retain": true,
+      "risk": false
+    },
+    "passed": false,
+    "total": {
+      "blank": {
+        "answered": 288,
+        "brier": 0.8263840263831637,
+        "changed": 0,
+        "confidence": 0.38847023970685085,
+        "correct": 0,
+        "eligible": 0,
+        "n": 288
+      },
+      "counterfactual": {
+        "answered": 192,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 192,
+        "n": 192
+      },
+      "old": {
+        "answered": 4608,
+        "brier": 1.7261572286243754e-05,
+        "changed": 0,
+        "confidence": 0.9972493958328834,
+        "correct": 4608,
+        "eligible": 0,
+        "n": 4608
+      },
+      "prefix": {
+        "answered": 576,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 576,
+        "n": 576
+      },
+      "taught": {
+        "answered": 1536,
+        "brier": 0.7050103659452492,
+        "changed": 0,
+        "confidence": 0.2730689002646136,
+        "correct": 1512,
+        "eligible": 0,
+        "n": 1536
+      },
+      "uncertain": {
+        "answered": 576,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 0,
+        "eligible": 576,
+        "n": 576
+      },
+      "unique": {
+        "answered": 192,
+        "brier": 0.75,
+        "changed": 0,
+        "confidence": 0.25,
+        "correct": 192,
+        "eligible": 192,
+        "n": 192
+      }
+    }
+  }
+}

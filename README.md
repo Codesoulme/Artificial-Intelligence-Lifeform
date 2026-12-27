@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1233 · 证据不足时暂缓作答](research/abstain_1233/REVIEW.md)**　未确定的 576 项全部暂缓，Brier 从 0.8624 降到 0.7500。代价是一一对应组少答 13 道原本正确的新题，两题同时答对从 96/96 降到 83/96，最弱组 17/24，未达 22/24。附[独立复算](research/abstain_1233/audit.py)和[逐例对照](research/abstain_1233/results/decisions.json.gz)。
+
 **[T1232 · 第二快矩阵回读](research/residual_1232/REVIEW.md)**　直接读取救回 21/24 个旧错，新增 1/1512 个错误，最弱位置 21/24，主检验未过。隐向量校正对照答对 1536/1536。附[独立复算](research/residual_1232/audit.py)和[逐例对照](research/residual_1232/results/score.json)。
 
 **[T1231 · 换配对与重复反馈](research/variation_1231/REVIEW.md)**　换坐标和配对后，一一对应组两题同时正确 96/96。三组已教项共答对 1512/1536，最弱一项 19/24。未确定答案的 576 项平均最高概率 43.81%，Brier 0.8624，超过 0.76 上限。两初值均未通过。附[独立复算](research/variation_1231/audit.py)和[逐例对照](research/variation_1231/results/score.json)。

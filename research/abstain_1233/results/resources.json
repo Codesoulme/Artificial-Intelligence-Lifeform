@@ -1,0 +1,38 @@
+[
+  {
+    "attempt": "a",
+    "cpu": 0.625,
+    "error": null,
+    "flags": 5277,
+    "gap_ms": 77.6607000734657,
+    "job_peak_bytes": 23207936,
+    "name": "audit-0",
+    "supervisor": "monitored-launch",
+    "wall": 2.4052532999776304,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 0.625,
+    "error": null,
+    "flags": 5277,
+    "gap_ms": 82.90789998136461,
+    "job_peak_bytes": 26443776,
+    "name": "main-0",
+    "supervisor": "monitored-launch",
+    "wall": 2.5145992999896407,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 0.546875,
+    "error": null,
+    "flags": 5277,
+    "gap_ms": 78.40340002439916,
+    "job_peak_bytes": 26415104,
+    "name": "repeat-0",
+    "supervisor": "monitored-launch",
+    "wall": 2.4953810999868438,
+    "watcher_offset": 1
+  }
+]
