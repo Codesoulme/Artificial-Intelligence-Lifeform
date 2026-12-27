@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1236 · 校正与任务分离](research/separation_1236/REVIEW.md)**　读出校正使可确定题实际答对从 318/384 升至 332/384。另一任务回执和先后顺序造成的翻转分别从 20 降到 14、54 降到 42，均未减半。主检验未通过。附[独立复算](research/separation_1236/audit.py)和[逐例对照](research/separation_1236/results/score.json)。
+
 **[T1235 · 区分另一任务反馈和教学先后](research/order_1235/REVIEW.md)**　保持本侧可确定时，只换另一任务的一条回执，20/192 对改变是否作答。只交换教学先后，54/192 对改变。两种对照中的原首选都没变。附[独立复算](research/order_1235/audit.py)和[逐例对照](research/order_1235/results/decisions.json.gz)。
 
 **[T1234 · 混合教学复验](research/mixed_1234/REVIEW.md)**　换坐标和配对后，隐向量校正把已教项从 1707/1728 提至 1728/1728，修复 21 项且零新增，主检验通过。单独测暂缓对照时，一一组两题同时正确仅 64/96，未过。附[独立复算](research/mixed_1234/audit.py)和[逐例对照](research/mixed_1234/results/score.json)。
