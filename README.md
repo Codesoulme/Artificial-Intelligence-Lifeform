@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1241 · 回读能否发现矛盾](research/consistency_1241/REVIEW.md)**　在两批第六步记录中，校正回读配合外部重复检查挡住 384/384 项可见矛盾，保留 576/576 项正确补全，重复教学时 0/192 出答。显式回执表同样全对。附[独立复算](research/consistency_1241/audit.py)和[逐例对照](research/consistency_1241/results/decisions.json.gz)。
+
 **[T1240 · 任务约束与证据覆盖](research/contract_1240/REVIEW.md)**　有可靠约束且证据齐全时答对 288/288，证据尚少或声明不适用时出答 0/4320。但已见回执推翻保证时仍出答 288/288，显式补全对照为 0/288。主方法未过。附[独立复算](research/contract_1240/audit.py)和[逐例对照](research/contract_1240/results/decisions.json.gz)。
 
 **[T1239 · 证据间隔排序复核](research/ordering_1239/REVIEW.md)**　主读法的 36 次误拒都在初值 282000、提示 34，其中 30 项在同格已有未确定题分数更高。同题只改一条回执时有 2/192 对倒序。限制每组未确定题出答至多 1/24 时，单靠此间隔单调出答的最弱组上界为 17/24，达不到 22/24。附[独立复算](research/ordering_1239/audit.py)和[逐例对照](research/ordering_1239/results/decisions.json.gz)。

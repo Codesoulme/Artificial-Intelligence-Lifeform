@@ -1,0 +1,98 @@
+[
+  {
+    "attempt": "a",
+    "cpu": 0.703125,
+    "error": null,
+    "flags": 6084,
+    "gap_ms": 16.283500008285046,
+    "job_peak_bytes": 21630976,
+    "name": "audit-0",
+    "supervisor": "monitored-launch",
+    "wall": 2.2407266999362037,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 0.0,
+    "error": "limit",
+    "flags": 6084,
+    "gap_ms": 100.47489998396486,
+    "job_peak_bytes": 499712,
+    "name": "main-0",
+    "supervisor": "monitored-launch",
+    "wall": 0.20357479993253946,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 0.765625,
+    "error": "limit",
+    "flags": 6084,
+    "gap_ms": 102.17690002173185,
+    "job_peak_bytes": 21946368,
+    "name": "main-1",
+    "supervisor": "monitored-launch",
+    "wall": 2.520429400028661,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 0.78125,
+    "error": "limit",
+    "flags": 6084,
+    "gap_ms": 105.77369993552566,
+    "job_peak_bytes": 20983808,
+    "name": "main-2",
+    "supervisor": "monitored-launch",
+    "wall": 2.692710400093347,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 0.8125,
+    "error": "limit",
+    "flags": 6084,
+    "gap_ms": 100.55820003617555,
+    "job_peak_bytes": 21954560,
+    "name": "main-3",
+    "supervisor": "monitored-launch",
+    "wall": 2.577258800039999,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 0.75,
+    "error": "limit",
+    "flags": 6084,
+    "gap_ms": 101.10400000121444,
+    "job_peak_bytes": 21958656,
+    "name": "main-4",
+    "supervisor": "monitored-launch",
+    "wall": 2.697074000025168,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 0.859375,
+    "error": null,
+    "flags": 6084,
+    "gap_ms": 14.677300001494586,
+    "job_peak_bytes": 21946368,
+    "name": "main-5",
+    "supervisor": "monitored-launch",
+    "wall": 2.715971300029196,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 0.921875,
+    "error": null,
+    "flags": 6084,
+    "gap_ms": 19.867399940267205,
+    "job_peak_bytes": 21393408,
+    "name": "repeat-0",
+    "supervisor": "monitored-launch",
+    "wall": 2.5814088999759406,
+    "watcher_offset": 1
+  }
+]
