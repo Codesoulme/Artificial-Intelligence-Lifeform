@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1250 · 连续三次局部更正](research/successive_1250/REVIEW.md)**　主方案九步全对 78/96 段。每次刚教的回执 864/864 读对，先前改值保持 288/288，但其他已教项错读 18 次，可确定目标 727/752，复验未通过。附[独立复算](research/successive_1250/audit.py)和[逐例对照](research/successive_1250/results/decisions.json.gz)。
+
 **[T1249 · 个人回读与任务占比](research/routing_1249/REVIEW.md)**　只用列空间覆盖判断个人回读后，三组共消除 27 次漏开和 24 次错读，没有新增错误。只有清动量组在这批存档上全对。附[独立复算](research/routing_1249/audit.py)和[逐例对照](research/routing_1249/results/decisions.json.gz)。
 
 **[T1248 · 连续写入与非交替教学](research/stream_1248/REVIEW.md)**　清动量让可确定的未教题从 380/384 提至 384/384，但刚教的回执错读从 8 次增至 9 次。三组均未通过。附[独立复算](research/stream_1248/audit.py)和[逐例对照](research/stream_1248/results/decisions.json.gz)。
