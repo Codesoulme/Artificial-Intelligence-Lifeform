@@ -1,0 +1,12 @@
+{
+  "failure": "UnboundLocalError: m in goldset lookup, audit.py line 55",
+  "fixed": "goldset[seed,number,j,mode,cue]=gold",
+  "locked": {
+    "audit.py": "fe39a1a01acc60b1267de955f7ff4a3a70dbf90349b57095783fe5cf5fa354ee",
+    "score.py": "3123858a6438b08429cba6750492b5eee4ebe7be53b7874375d99bfef2927ead"
+  },
+  "original": "goldset[seed,n,j,m,first]=gold",
+  "revised": {
+    "audit.py": "778f04c15fb7dca3fa3d32637bff367c59a326cb10d23c73a3381f748bfb5deb"
+  }
+}
