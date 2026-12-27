@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1229 · 按问题分离证据](research/binding_1229/REVIEW.md)**　需要不同答案时，两题同时答对从 0/96 升至 96/96，交换类别证据后回到 0/96。已教内容回读 1142/1152，最弱一项 19/24，低于预设 22/24。全版未通过。附[独立复算](research/binding_1229/audit.py)和[逐例对照](research/binding_1229/results/score.json)。
+
 **[T1228 · 双任务交替写入](research/interleave_1228/REVIEW.md)**　两任务交替写入后，需要同一答案时两题同时正确 95/96，需要不同答案时 0/96。单独学习两种情形均为 96/96。共享排序无法把反馈归给对应任务。附[独立复算](research/interleave_1228/audit.py)和[逐例对照](research/interleave_1228/results/score.json)。
 
 **[T1227 · 固定门槛复验](research/holdout_1227/REVIEW.md)**　固定 1/8 在另一组坐标通过全部四组预设检查。同状态回读从 135/1536 增至 1536/1536。两族等权新题 58.62%，但有重复的规则仅 17.24%，低于禁写 25%。附[独立复算](research/holdout_1227/audit.py)和[逐例对照](research/holdout_1227/results/score.json)。
