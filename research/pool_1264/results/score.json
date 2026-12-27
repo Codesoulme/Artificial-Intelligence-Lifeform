@@ -1,0 +1,2504 @@
+{
+  "better": true,
+  "consistent": true,
+  "groups": {
+    "282000": {
+      "abstain": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "cue": {
+        "answered": 12,
+        "different": 380,
+        "fixed": 380,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 484,
+        "wrong": 12
+      },
+      "frozen": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "main": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n0": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "n1": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n16": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n2": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n24": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n4": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n8": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "one": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "pair": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "reference": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "refit": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "reverse": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "shared": {
+        "answered": 184,
+        "different": 184,
+        "fixed": 184,
+        "lost": 0,
+        "miss": 184,
+        "n": 864,
+        "right": 680,
+        "wrong": 0
+      },
+      "single": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "two": {
+        "answered": 60,
+        "different": 428,
+        "fixed": 428,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 436,
+        "wrong": 60
+      }
+    },
+    "283000": {
+      "abstain": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "cue": {
+        "answered": 12,
+        "different": 380,
+        "fixed": 380,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 484,
+        "wrong": 12
+      },
+      "frozen": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "main": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n0": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "n1": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n16": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n2": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n24": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n4": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n8": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "one": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "pair": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "reference": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "refit": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "reverse": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "shared": {
+        "answered": 184,
+        "different": 184,
+        "fixed": 184,
+        "lost": 0,
+        "miss": 184,
+        "n": 864,
+        "right": 680,
+        "wrong": 0
+      },
+      "single": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "two": {
+        "answered": 60,
+        "different": 428,
+        "fixed": 428,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 436,
+        "wrong": 60
+      }
+    },
+    "all": {
+      "abstain": {
+        "answered": 0,
+        "different": 736,
+        "fixed": 736,
+        "lost": 0,
+        "miss": 736,
+        "n": 1728,
+        "right": 992,
+        "wrong": 0
+      },
+      "cue": {
+        "answered": 24,
+        "different": 760,
+        "fixed": 760,
+        "lost": 0,
+        "miss": 736,
+        "n": 1728,
+        "right": 968,
+        "wrong": 24
+      },
+      "frozen": {
+        "answered": 0,
+        "different": 736,
+        "fixed": 736,
+        "lost": 0,
+        "miss": 736,
+        "n": 1728,
+        "right": 992,
+        "wrong": 0
+      },
+      "main": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 1728,
+        "right": 1728,
+        "wrong": 0
+      },
+      "n0": {
+        "answered": 0,
+        "different": 736,
+        "fixed": 736,
+        "lost": 0,
+        "miss": 736,
+        "n": 1728,
+        "right": 992,
+        "wrong": 0
+      },
+      "n1": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 1728,
+        "right": 1728,
+        "wrong": 0
+      },
+      "n16": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 1728,
+        "right": 1728,
+        "wrong": 0
+      },
+      "n2": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 1728,
+        "right": 1728,
+        "wrong": 0
+      },
+      "n24": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 1728,
+        "right": 1728,
+        "wrong": 0
+      },
+      "n4": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 1728,
+        "right": 1728,
+        "wrong": 0
+      },
+      "n8": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 1728,
+        "right": 1728,
+        "wrong": 0
+      },
+      "one": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 1728,
+        "right": 1728,
+        "wrong": 0
+      },
+      "pair": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 1728,
+        "right": 1728,
+        "wrong": 0
+      },
+      "reference": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 1728,
+        "right": 1728,
+        "wrong": 0
+      },
+      "refit": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 1728,
+        "right": 1728,
+        "wrong": 0
+      },
+      "reverse": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 1728,
+        "right": 1728,
+        "wrong": 0
+      },
+      "shared": {
+        "answered": 368,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 1728,
+        "right": 1360,
+        "wrong": 0
+      },
+      "single": {
+        "answered": 0,
+        "different": 736,
+        "fixed": 736,
+        "lost": 0,
+        "miss": 736,
+        "n": 1728,
+        "right": 992,
+        "wrong": 0
+      },
+      "two": {
+        "answered": 120,
+        "different": 856,
+        "fixed": 856,
+        "lost": 0,
+        "miss": 736,
+        "n": 1728,
+        "right": 872,
+        "wrong": 120
+      }
+    },
+    "block0": {
+      "abstain": {
+        "answered": 0,
+        "different": 256,
+        "fixed": 256,
+        "lost": 0,
+        "miss": 256,
+        "n": 576,
+        "right": 320,
+        "wrong": 0
+      },
+      "cue": {
+        "answered": 8,
+        "different": 264,
+        "fixed": 264,
+        "lost": 0,
+        "miss": 256,
+        "n": 576,
+        "right": 312,
+        "wrong": 8
+      },
+      "frozen": {
+        "answered": 0,
+        "different": 256,
+        "fixed": 256,
+        "lost": 0,
+        "miss": 256,
+        "n": 576,
+        "right": 320,
+        "wrong": 0
+      },
+      "main": {
+        "answered": 256,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n0": {
+        "answered": 0,
+        "different": 256,
+        "fixed": 256,
+        "lost": 0,
+        "miss": 256,
+        "n": 576,
+        "right": 320,
+        "wrong": 0
+      },
+      "n1": {
+        "answered": 256,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n16": {
+        "answered": 256,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n2": {
+        "answered": 256,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n24": {
+        "answered": 256,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n4": {
+        "answered": 256,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n8": {
+        "answered": 256,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "one": {
+        "answered": 256,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "pair": {
+        "answered": 256,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "reference": {
+        "answered": 256,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "refit": {
+        "answered": 256,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "reverse": {
+        "answered": 256,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "shared": {
+        "answered": 128,
+        "different": 128,
+        "fixed": 128,
+        "lost": 0,
+        "miss": 128,
+        "n": 576,
+        "right": 448,
+        "wrong": 0
+      },
+      "single": {
+        "answered": 0,
+        "different": 256,
+        "fixed": 256,
+        "lost": 0,
+        "miss": 256,
+        "n": 576,
+        "right": 320,
+        "wrong": 0
+      },
+      "two": {
+        "answered": 34,
+        "different": 290,
+        "fixed": 290,
+        "lost": 0,
+        "miss": 256,
+        "n": 576,
+        "right": 286,
+        "wrong": 34
+      }
+    },
+    "block1": {
+      "abstain": {
+        "answered": 0,
+        "different": 240,
+        "fixed": 240,
+        "lost": 0,
+        "miss": 240,
+        "n": 576,
+        "right": 336,
+        "wrong": 0
+      },
+      "cue": {
+        "answered": 8,
+        "different": 248,
+        "fixed": 248,
+        "lost": 0,
+        "miss": 240,
+        "n": 576,
+        "right": 328,
+        "wrong": 8
+      },
+      "frozen": {
+        "answered": 0,
+        "different": 240,
+        "fixed": 240,
+        "lost": 0,
+        "miss": 240,
+        "n": 576,
+        "right": 336,
+        "wrong": 0
+      },
+      "main": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n0": {
+        "answered": 0,
+        "different": 240,
+        "fixed": 240,
+        "lost": 0,
+        "miss": 240,
+        "n": 576,
+        "right": 336,
+        "wrong": 0
+      },
+      "n1": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n16": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n2": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n24": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n4": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n8": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "one": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "pair": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "reference": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "refit": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "reverse": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "shared": {
+        "answered": 120,
+        "different": 120,
+        "fixed": 120,
+        "lost": 0,
+        "miss": 120,
+        "n": 576,
+        "right": 456,
+        "wrong": 0
+      },
+      "single": {
+        "answered": 0,
+        "different": 240,
+        "fixed": 240,
+        "lost": 0,
+        "miss": 240,
+        "n": 576,
+        "right": 336,
+        "wrong": 0
+      },
+      "two": {
+        "answered": 24,
+        "different": 264,
+        "fixed": 264,
+        "lost": 0,
+        "miss": 240,
+        "n": 576,
+        "right": 312,
+        "wrong": 24
+      }
+    },
+    "block2": {
+      "abstain": {
+        "answered": 0,
+        "different": 240,
+        "fixed": 240,
+        "lost": 0,
+        "miss": 240,
+        "n": 576,
+        "right": 336,
+        "wrong": 0
+      },
+      "cue": {
+        "answered": 8,
+        "different": 248,
+        "fixed": 248,
+        "lost": 0,
+        "miss": 240,
+        "n": 576,
+        "right": 328,
+        "wrong": 8
+      },
+      "frozen": {
+        "answered": 0,
+        "different": 240,
+        "fixed": 240,
+        "lost": 0,
+        "miss": 240,
+        "n": 576,
+        "right": 336,
+        "wrong": 0
+      },
+      "main": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n0": {
+        "answered": 0,
+        "different": 240,
+        "fixed": 240,
+        "lost": 0,
+        "miss": 240,
+        "n": 576,
+        "right": 336,
+        "wrong": 0
+      },
+      "n1": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n16": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n2": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n24": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n4": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "n8": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "one": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "pair": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "reference": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "refit": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "reverse": {
+        "answered": 240,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 576,
+        "right": 576,
+        "wrong": 0
+      },
+      "shared": {
+        "answered": 120,
+        "different": 120,
+        "fixed": 120,
+        "lost": 0,
+        "miss": 120,
+        "n": 576,
+        "right": 456,
+        "wrong": 0
+      },
+      "single": {
+        "answered": 0,
+        "different": 240,
+        "fixed": 240,
+        "lost": 0,
+        "miss": 240,
+        "n": 576,
+        "right": 336,
+        "wrong": 0
+      },
+      "two": {
+        "answered": 62,
+        "different": 302,
+        "fixed": 302,
+        "lost": 0,
+        "miss": 240,
+        "n": 576,
+        "right": 274,
+        "wrong": 62
+      }
+    },
+    "complete": {
+      "abstain": {
+        "answered": 0,
+        "different": 736,
+        "fixed": 736,
+        "lost": 0,
+        "miss": 736,
+        "n": 736,
+        "right": 0,
+        "wrong": 0
+      },
+      "cue": {
+        "answered": 0,
+        "different": 736,
+        "fixed": 736,
+        "lost": 0,
+        "miss": 736,
+        "n": 736,
+        "right": 0,
+        "wrong": 0
+      },
+      "frozen": {
+        "answered": 0,
+        "different": 736,
+        "fixed": 736,
+        "lost": 0,
+        "miss": 736,
+        "n": 736,
+        "right": 0,
+        "wrong": 0
+      },
+      "main": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 736,
+        "right": 736,
+        "wrong": 0
+      },
+      "n0": {
+        "answered": 0,
+        "different": 736,
+        "fixed": 736,
+        "lost": 0,
+        "miss": 736,
+        "n": 736,
+        "right": 0,
+        "wrong": 0
+      },
+      "n1": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 736,
+        "right": 736,
+        "wrong": 0
+      },
+      "n16": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 736,
+        "right": 736,
+        "wrong": 0
+      },
+      "n2": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 736,
+        "right": 736,
+        "wrong": 0
+      },
+      "n24": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 736,
+        "right": 736,
+        "wrong": 0
+      },
+      "n4": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 736,
+        "right": 736,
+        "wrong": 0
+      },
+      "n8": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 736,
+        "right": 736,
+        "wrong": 0
+      },
+      "one": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 736,
+        "right": 736,
+        "wrong": 0
+      },
+      "pair": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 736,
+        "right": 736,
+        "wrong": 0
+      },
+      "reference": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 736,
+        "right": 736,
+        "wrong": 0
+      },
+      "refit": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 736,
+        "right": 736,
+        "wrong": 0
+      },
+      "reverse": {
+        "answered": 736,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 736,
+        "right": 736,
+        "wrong": 0
+      },
+      "shared": {
+        "answered": 368,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 736,
+        "right": 368,
+        "wrong": 0
+      },
+      "single": {
+        "answered": 0,
+        "different": 736,
+        "fixed": 736,
+        "lost": 0,
+        "miss": 736,
+        "n": 736,
+        "right": 0,
+        "wrong": 0
+      },
+      "two": {
+        "answered": 0,
+        "different": 736,
+        "fixed": 736,
+        "lost": 0,
+        "miss": 736,
+        "n": 736,
+        "right": 0,
+        "wrong": 0
+      }
+    },
+    "conflict": {
+      "abstain": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "cue": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "frozen": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "main": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "n0": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "n1": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "n16": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "n2": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "n24": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "n4": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "n8": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "one": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "pair": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "reference": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "refit": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "reverse": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "shared": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "single": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      },
+      "two": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 160,
+        "right": 160,
+        "wrong": 0
+      }
+    },
+    "cue34": {
+      "abstain": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "cue": {
+        "answered": 12,
+        "different": 380,
+        "fixed": 380,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 484,
+        "wrong": 12
+      },
+      "frozen": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "main": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n0": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "n1": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n16": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n2": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n24": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n4": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n8": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "one": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "pair": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "reference": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "refit": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "reverse": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "shared": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "single": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "two": {
+        "answered": 80,
+        "different": 448,
+        "fixed": 448,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 416,
+        "wrong": 80
+      }
+    },
+    "cue35": {
+      "abstain": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "cue": {
+        "answered": 12,
+        "different": 380,
+        "fixed": 380,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 484,
+        "wrong": 12
+      },
+      "frozen": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "main": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n0": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "n1": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n16": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n2": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n24": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n4": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n8": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "one": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "pair": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "reference": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "refit": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "reverse": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "shared": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "single": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "two": {
+        "answered": 40,
+        "different": 408,
+        "fixed": 408,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 456,
+        "wrong": 40
+      }
+    },
+    "early": {
+      "abstain": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "cue": {
+        "answered": 24,
+        "different": 24,
+        "fixed": 24,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 808,
+        "wrong": 24
+      },
+      "frozen": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "main": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "n0": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "n1": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "n16": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "n2": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "n24": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "n4": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "n8": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "one": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "pair": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "reference": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "refit": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "reverse": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "shared": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "single": {
+        "answered": 0,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 832,
+        "wrong": 0
+      },
+      "two": {
+        "answered": 120,
+        "different": 120,
+        "fixed": 120,
+        "lost": 0,
+        "miss": 0,
+        "n": 832,
+        "right": 712,
+        "wrong": 120
+      }
+    },
+    "first34": {
+      "abstain": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "cue": {
+        "answered": 12,
+        "different": 380,
+        "fixed": 380,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 484,
+        "wrong": 12
+      },
+      "frozen": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "main": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n0": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "n1": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n16": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n2": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n24": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n4": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n8": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "one": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "pair": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "reference": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "refit": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "reverse": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "shared": {
+        "answered": 184,
+        "different": 184,
+        "fixed": 184,
+        "lost": 0,
+        "miss": 184,
+        "n": 864,
+        "right": 680,
+        "wrong": 0
+      },
+      "single": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "two": {
+        "answered": 72,
+        "different": 440,
+        "fixed": 440,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 424,
+        "wrong": 72
+      }
+    },
+    "first35": {
+      "abstain": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "cue": {
+        "answered": 12,
+        "different": 380,
+        "fixed": 380,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 484,
+        "wrong": 12
+      },
+      "frozen": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "main": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n0": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "n1": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n16": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n2": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n24": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n4": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "n8": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "one": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "pair": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "reference": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "refit": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "reverse": {
+        "answered": 368,
+        "different": 0,
+        "fixed": 0,
+        "lost": 0,
+        "miss": 0,
+        "n": 864,
+        "right": 864,
+        "wrong": 0
+      },
+      "shared": {
+        "answered": 184,
+        "different": 184,
+        "fixed": 184,
+        "lost": 0,
+        "miss": 184,
+        "n": 864,
+        "right": 680,
+        "wrong": 0
+      },
+      "single": {
+        "answered": 0,
+        "different": 368,
+        "fixed": 368,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 496,
+        "wrong": 0
+      },
+      "two": {
+        "answered": 48,
+        "different": 416,
+        "fixed": 416,
+        "lost": 0,
+        "miss": 368,
+        "n": 864,
+        "right": 448,
+        "wrong": 48
+      }
+    }
+  },
+  "keep": true,
+  "use": true
+}
