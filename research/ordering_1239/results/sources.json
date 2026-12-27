@@ -1,0 +1,21 @@
+{
+  "research/carry_1238/results/282000-c34-p0/trace.json.gz": "2c42358c404b98b7c07ccaa0a7ac55e42379e70c87e5f78ae6b2e849f9d1e271",
+  "research/carry_1238/results/282000-c34-p1/trace.json.gz": "ef7e89ca45d49953304a90c311d36f93dc8e0896f07b7860aad08812baba6ded",
+  "research/carry_1238/results/282000-c34-p17/trace.json.gz": "f607ad4a8a796a8168391e5b21c1df9d5a74f14b1d4bc1523856807024a30876",
+  "research/carry_1238/results/282000-c34-p9/trace.json.gz": "87cea52fa6ed4086cead0d97eccfa0df993ccd34660622578af5855cdd1bac1d",
+  "research/carry_1238/results/282000-c35-p1/trace.json.gz": "0350a607b5d3f617acaba386d595bf7329c89594d714fb7139944ff865280f1a",
+  "research/carry_1238/results/282000-c35-p17/trace.json.gz": "467ecaed9f9872b44564abc42e4df3deb1205317a517e99a51fa0b5dcae0f1b6",
+  "research/carry_1238/results/282000-c35-p9/trace.json.gz": "436cec8015abc073d4b864d6888ab31207c5398498d2506674e4f520a264e2cf",
+  "research/carry_1238/results/283000-c34-p0/trace.json.gz": "b6578b4cd0985f37181d2bb55a7c757b0522d0a9138060c7ed4bbb5c225f04c9",
+  "research/carry_1238/results/283000-c34-p1/trace.json.gz": "090e5827db22b27599792ebe6ea0e798671d9081ea7839c4b1d2d2ccb2409721",
+  "research/carry_1238/results/283000-c34-p17/trace.json.gz": "d93ec1de408067adea4beda65038a1c6f30c390617f304bf1b52f7141611a913",
+  "research/carry_1238/results/283000-c34-p9/trace.json.gz": "35591c188300e7b0207efbad2cdd8b748d07d68dbb85622a508f9d51335c7513",
+  "research/carry_1238/results/283000-c35-p1/trace.json.gz": "c11112f1ed193e63620eb5313c26dfde2e5ddf3fc09d4fa17cf5f0226f3d1ba7",
+  "research/carry_1238/results/283000-c35-p17/trace.json.gz": "d22825df0628085178508883aaa53dfb61f35fa5cf5eee8ed1d1001d44628eca",
+  "research/carry_1238/results/283000-c35-p9/trace.json.gz": "b4752968ab8822b8545012e2cb353a0c64828dfda6615d0d932e377362425047",
+  "research/carry_1238/results/records.json": "dbd16e51711fb9226640e2b005659e4b60c8f6fcb295e5edb362414bca77a49a",
+  "research/carry_1238/results/score.json": "08d7141f48d307a07125bb2e3eb50c6dc4b7551898f7da40fd24c0ed42540b89",
+  "research/ordering_1239/PLAN.md": "a6c116a069febd6fcdd30dc75696a8b41f711fa8f2cf87191cf500ac7132cc9d",
+  "research/ordering_1239/audit.py": "a0e034c5d367294034e5186d6aa448e0614c3c7fcad04c407b7b3225448c7b66",
+  "research/ordering_1239/score.py": "ec760b9118ec33e3f474932286e1447c79007187810a08885c807d623512d5f9"
+}

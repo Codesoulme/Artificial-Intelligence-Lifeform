@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1239 · 证据间隔排序复核](research/ordering_1239/REVIEW.md)**　主读法的 36 次误拒都在初值 282000、提示 34，其中 30 项在同格已有未确定题分数更高。同题只改一条回执时有 2/192 对倒序。限制每组未确定题出答至多 1/24 时，单靠此间隔单调出答的最弱组上界为 17/24，达不到 22/24。附[独立复算](research/ordering_1239/audit.py)和[逐例对照](research/ordering_1239/results/decisions.json.gz)。
+
 **[T1238 · 只读动量估计](research/carry_1238/REVIEW.md)**　只读估计让换回执翻转从 20 降到 6，换序从 54 降到 8。可确定题实际答对从 318/384 升到 348/384，但初值 282000 的先教侧退步，最弱格仅 14/24，主检验未过。附[独立复算](research/carry_1238/audit.py)和[逐例对照](research/carry_1238/results/score.json)。
 
 **[T1237 · 末步动量干预](research/momentum_1237/REVIEW.md)**　清除末步继承动量改变了 69/384 次决定。后教侧误拒从 56 降至 41，先教侧却从 10 增至 50。原投影实际答对从 318 降到 293，未通过。附[独立复算](research/momentum_1237/audit.py)和[逐例对照](research/momentum_1237/results/score.json)。
