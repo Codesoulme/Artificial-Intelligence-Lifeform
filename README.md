@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1261 · 两层读数怎样合并](research/blend_1261/REVIEW.md)**　旧经历选出第二层 57%、第四层 43%。等权组 5 次误读、4 次误拒，拟合后各剩 2 次，九步全对从 381/384 升至 383/384。未过全对判据。附[独立复算](research/blend_1261/audit.py)和[逐例对照](research/blend_1261/results/decisions.json.gz)。
+
 **[T1260 · 平局暂缓的适用范围](research/ties_1260/REVIEW.md)**　冻结参数后，最高正分并列时暂缓，消除了压力题的 208 次误答。精确算术核验覆盖 2 至 64 类的合法计数。旧模型题仍有 4 次误拒。附[独立复算](research/ties_1260/audit.py)和[逐例对照](research/ties_1260/results/decisions.json.gz)。
 
 **[T1259 · 给出类别数能否改变迁移结果](research/scale_1259/REVIEW.md)**　提供类别总数后，读出层在五种留出规模的 8651 项上全对，含 27 项应作答。另测大规模压力题错 208/399，均在正分平局时错误出答。附[独立复算](research/scale_1259/audit.py)和[逐例对照](research/scale_1259/results/decisions.json.gz)。

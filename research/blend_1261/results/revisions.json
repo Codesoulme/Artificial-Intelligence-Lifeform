@@ -1,0 +1,9 @@
+{
+  "a": {
+    "design.lock": {
+      "PLAN.md": "746ca428c3664db5cfb15c8f18ff74b74497f574ae09276fd647db57e86f930a",
+      "audit.py": "15f594d74d993e45c0dde0a204edc04670b7c93de40e3a2541ef23ecceae36eb",
+      "score.py": "ebb8f076b64a98b2e9f94a86d80ece172ac0ab767a1e7a3d6f94309d3d9d4444"
+    }
+  }
+}
