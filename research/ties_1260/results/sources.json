@@ -1,0 +1,10 @@
+{
+  "research/scale_1259/readout.py": "da8bf8f8c4f566247145864ddeb2ea3b88749be04a779c02e53d5e31560ee56d",
+  "research/scale_1259/results/decisions.json.gz": "9cc5304b62d8f39620559ae2ec25f1681f540d81630848ae63153a05c0d69ad8",
+  "research/scale_1259/results/records.json": "1d859afd9ae29af3e58f9b789c5b7b7c191f0cb735832638e45c2b9535101953",
+  "research/scale_1259/results/weights.json": "c8c015c700739f7b0359518f0493ee7924800ac4ded02cb45696d77e34075b0f",
+  "research/ties_1260/PLAN.md": "6e38a4e365129c596ecabd57d5e76f01845fcde1b3935c34969b71801e4dc539",
+  "research/ties_1260/audit.py": "70daf60821beeec673bf287ab2c6c921ee13660a9f2846f1a87a39b28125c683",
+  "research/ties_1260/readout.py": "272fda83f96a28d996d5ad474ec8a1709eb9d42e480bfd83f57eccd3dfbf0d77",
+  "research/ties_1260/score.py": "2fe321107150b4d14116d7f0330f93d34ee1cbf4b9e33fc3d8ca9f6f3208450a"
+}
