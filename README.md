@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1242 · 一次真实更正后的读出](research/amend_1242/REVIEW.md)**　收到一次授权更正后，只有 25/96 段读回新值并答对未教目标。另 71 段仍读出旧值并暂缓，其中 69 段的目标首选已正确。显式替换回执表答对 96/96。四格均未通过。附[独立复算](research/amend_1242/audit.py)和[逐例对照](research/amend_1242/results/decisions.json.gz)。
+
 **[T1241 · 回读能否发现矛盾](research/consistency_1241/REVIEW.md)**　在两批第六步记录中，校正回读配合外部重复检查挡住 384/384 项可见矛盾，保留 576/576 项正确补全，重复教学时 0/192 出答。显式回执表同样全对。附[独立复算](research/consistency_1241/audit.py)和[逐例对照](research/consistency_1241/results/decisions.json.gz)。
 
 **[T1240 · 任务约束与证据覆盖](research/contract_1240/REVIEW.md)**　有可靠约束且证据齐全时答对 288/288，证据尚少或声明不适用时出答 0/4320。但已见回执推翻保证时仍出答 288/288，显式补全对照为 0/288。主方法未过。附[独立复算](research/contract_1240/audit.py)和[逐例对照](research/contract_1240/results/decisions.json.gz)。
