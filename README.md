@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1246 · 分层回读分歧的代价](research/disagreement_1246/REVIEW.md)**　更正前两层有 5 次分歧，覆盖已知的 1 次错读，另有 4 次正确回读会被误拒。普通更正后 146 次错读中有 109 次两层一致却都错。附[独立复算](research/disagreement_1246/audit.py)和[逐例对照](research/disagreement_1246/results/decisions.json.gz)。
+
 **[T1245 · 新组合更正复验](research/novel_1245/REVIEW.md)**　换组合后，定向更正的新值回读与未教目标均为 96/96，普通写入两项均为 21/96。更正前有一次把刚收到的 1 读成 2，六项回读共 575/576，未达到全对要求，整轮未过。附[独立复算](research/novel_1245/audit.py)和[逐例对照](research/novel_1245/results/decisions.json.gz)。
 
 **[T1244 · 定向移除旧贡献再写入](research/erase_1244/REVIEW.md)**　同批 96 段中，先移除待改输入的旧贡献再写入一次，新值回读和未教目标正确数均从 25 升至 96。恢复 71 项，未损失原先正确项。与显式替换表持平。附[独立复算](research/erase_1244/audit.py)和[逐例对照](research/erase_1244/results/decisions.json.gz)。

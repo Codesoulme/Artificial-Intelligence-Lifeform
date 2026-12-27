@@ -1,0 +1,20 @@
+{
+  "research/amend_1242/results/282000-c34.json.gz": "2a99dea8e6b4280c7c8f9b34a455e0e265686480fca6cb027449a34937eb4379",
+  "research/amend_1242/results/282000-c35.json.gz": "7ebe5cf09c0fceb7f855e9049e804b9ad6cd93cee43e0c7cc551e4614ffaa9d8",
+  "research/amend_1242/results/283000-c34.json.gz": "663d4c87868e125c01b0d85b8950919494b33a877190a15077c8ce939b27e6e4",
+  "research/amend_1242/results/283000-c35.json.gz": "cee14c11502f8a2adab1da5d53a951957b9da66cbd10a1bcda258ea25be0dda6",
+  "research/amend_1242/results/records.json": "a80bcff5016e062c64a26156778a664b8c528dadcf1e7bef1921182e2961a3e4",
+  "research/disagreement_1246/PLAN.md": "e767063f7e97cd4dfcaa864b78cbe72ad6c1ff87888934af124e4f6e7e57974c",
+  "research/disagreement_1246/audit.py": "d23f411fcdd79686147fcd76c1c9e734e84c0f2d03dbf5853067b4d9c2bb62ed",
+  "research/disagreement_1246/score.py": "eeec61a85fdb00dad9c6863cc6e75ec9e88de88e9600fef33d2c837043b6c323",
+  "research/erase_1244/results/282000-c34.json.gz": "3c9d950d33fe0167b1033639ee6b522837b0c76f47663f72d5eeae4d9d53877d",
+  "research/erase_1244/results/282000-c35.json.gz": "269f852c04652a2baa1028176c84515160367f80931344eee512d49fbf299074",
+  "research/erase_1244/results/283000-c34.json.gz": "1c5871dc57b9aae51eed382ee74a29ba3995a14c142890e662e5021daaf1f08f",
+  "research/erase_1244/results/283000-c35.json.gz": "3dc62deb8ec28ca6fd0f529643b616a40e22b04ad42d2ccae5b51510dbeec520",
+  "research/erase_1244/results/records.json": "03dea8c57aac7a3880140d1cd30ff6d12326e60078c3fac23255af495a55c44a",
+  "research/novel_1245/results/282000-c34.json.gz": "419ddcbfb99eb39a319d64eb4c45f14cf67d8311e712fd05aaf6c3e7a50a6997",
+  "research/novel_1245/results/282000-c35.json.gz": "7c67ed3943b3a6c6d6b4d470e10724108840a66e57495c1b2213b63a9f23ac78",
+  "research/novel_1245/results/283000-c34.json.gz": "7c0edc4d6d474ccb93379f579812574fde8bae2fc2804bbf60bc5c9767c235e8",
+  "research/novel_1245/results/283000-c35.json.gz": "f113d20c301a07f314ca0b3e70af8514b3f423155e57d01090db3868aef7c554",
+  "research/novel_1245/results/records.json": "e4e3da1a746478f1bc614e40133d84bd35f4f8801f79b8211a488946d6abc551"
+}
