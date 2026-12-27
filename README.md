@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1263 · 新配对上从头复测初教保护](research/fresh_1263/REVIEW.md)**　新配对从头各跑 96 段，九步全对由仅更正时的 96 段变为第二步起保护的 96 段。逐项修复 0 处，新增失分 0 处。仅满足保留判据，未证明增益。附[独立复算](research/fresh_1263/audit.py)和[逐例对照](research/fresh_1263/results/decisions.json.gz)。
+
 **[T1262 · 新学一项时也检查先前记忆](research/early_1262/REVIEW.md)**　将保护提前到第二步，等权读法在 384 段中九步全过 384 段，原范围为 381 段。初教保护 3 步，更正保护 21 步。达到已知开发样本判据。附[独立复算](research/early_1262/audit.py)和[逐例对照](research/early_1262/results/decisions.json.gz)。
 
 **[T1261 · 两层读数怎样合并](research/blend_1261/REVIEW.md)**　旧经历选出第二层 57%、第四层 43%。等权组 5 次误读、4 次误拒，拟合后各剩 2 次，九步全对从 381/384 升至 383/384。未过全对判据。附[独立复算](research/blend_1261/audit.py)和[逐例对照](research/blend_1261/results/decisions.json.gz)。
