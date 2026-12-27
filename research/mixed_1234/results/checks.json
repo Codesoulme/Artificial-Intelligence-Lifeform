@@ -1,0 +1,27 @@
+{
+  "crossSlot": {
+    "282000": {
+      "count": 163,
+      "maximum": 2.384185791015625e-07
+    },
+    "283000": {
+      "count": 163,
+      "maximum": 4.76837158203125e-07
+    }
+  },
+  "design": {
+    "PLAN.md": "ad16ac880ab7f4ed37eb9ce972548e050fc4b63b30aad9ef94ae9cb6f2a55402",
+    "mixed.py": "037c7ba3c437ef743f03e79e47386f76c6b9ab20cf162943a426470828abb744",
+    "reproduce.py": "942c2ddba9271a1854bb2e2bf4d0d90f551d967487b3f3b3005618379528e4fa"
+  },
+  "first": {
+    "audit.py": "2ed857fbab70e64e0adec7526e7da80503cef38a9e76ac7808cacbcb6674339f",
+    "score.py": "af4f65332c6204d801004439656e6216cbd15b006f2ddef22b8af7f8bdaa4ab9"
+  },
+  "firstFailure": "cross-slot exact score equality",
+  "firstTest": "assert blind.setdefault((hist,j),initial)==initial",
+  "second": {
+    "audit.py": "2ed857fbab70e64e0adec7526e7da80503cef38a9e76ac7808cacbcb6674339f",
+    "score.py": "6b5e6b4f2e674f8555a2a9294b2a937356770b0d371d032b356727fec4f57175"
+  }
+}

@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1234 · 混合教学复验](research/mixed_1234/REVIEW.md)**　换坐标和配对后，隐向量校正把已教项从 1707/1728 提至 1728/1728，修复 21 项且零新增，主检验通过。单独测暂缓对照时，一一组两题同时正确仅 64/96，未过。附[独立复算](research/mixed_1234/audit.py)和[逐例对照](research/mixed_1234/results/score.json)。
+
 **[T1233 · 证据不足时暂缓作答](research/abstain_1233/REVIEW.md)**　未确定的 576 项全部暂缓，Brier 从 0.8624 降到 0.7500。代价是一一对应组少答 13 道原本正确的新题，两题同时答对从 96/96 降到 83/96，最弱组 17/24，未达 22/24。附[独立复算](research/abstain_1233/audit.py)和[逐例对照](research/abstain_1233/results/decisions.json.gz)。
 
 **[T1232 · 第二快矩阵回读](research/residual_1232/REVIEW.md)**　直接读取救回 21/24 个旧错，新增 1/1512 个错误，最弱位置 21/24，主检验未过。隐向量校正对照答对 1536/1536。附[独立复算](research/residual_1232/audit.py)和[逐例对照](research/residual_1232/results/score.json)。
