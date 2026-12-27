@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1225 · 连续三次教学与排序](research/rank_1225/REVIEW.md)**　三次不同教学后，带人工偏好的软排序在两族等权时从 28.74% 升至 58.62%，四组均达到该分布首选上界。但正常顺序回读仅 61/768，第三项 0/256，四组均未通过。附[独立复算](research/rank_1225/audit.py)和[逐例对照](research/rank_1225/results/score.json)。
+
 **[T1224 · 唯一性与额外反馈](research/ambiguity_1224/REVIEW.md)**　在唯一与重复两族各半的四值任务中，即使已知正确属性且看完另外三个取值，覆盖至少一半时最低条件误排率仍为 7.89%，高于 5% 上限。目标答对的理论上界从 28.74% 增至 58.62%。附[独立复算](research/ambiguity_1224/audit.py)和[逐例对照](research/ambiguity_1224/results/prefixes.json)。
 
 **[T1223 · 从个人更新识别任务范围和排除类别](research/scope_1223/REVIEW.md)**　单次教学后，主组从快矩阵读对 256/256 个回执类别，留出题按相关采用、无关排除通过 192/192 对，关闭排除时 144/192。第一批提示 35 的固定门也通过 48/48，未达到预设领先要求。附[独立复算](research/scope_1223/verify.py)和[逐例对照](research/scope_1223/results/score.json)。

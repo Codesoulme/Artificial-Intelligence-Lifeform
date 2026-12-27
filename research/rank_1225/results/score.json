@@ -1,0 +1,7290 @@
+{
+  "282000-34": {
+    "bytes": 131072,
+    "checks": {
+      "brier": true,
+      "disabled": true,
+      "native": true,
+      "normalProtection": true,
+      "normalRecall": false,
+      "one": true,
+      "order": true,
+      "reverseProtection": true,
+      "reverseRecall": false,
+      "same": true,
+      "wrong": true
+    },
+    "consistent": 62,
+    "damage": {
+      "normal": {
+        "cross": 0,
+        "errors": 0,
+        "lost": 0,
+        "offErrors": 0,
+        "old": 0,
+        "recall": [
+          0,
+          14,
+          0
+        ],
+        "seen": [
+          0,
+          14,
+          0
+        ]
+      },
+      "reverse": {
+        "cross": 0,
+        "errors": 0,
+        "lost": 0,
+        "offErrors": 0,
+        "old": 0,
+        "recall": [
+          0,
+          1,
+          5
+        ],
+        "seen": [
+          0,
+          1,
+          5
+        ]
+      }
+    },
+    "groups": {
+      "balanced": {
+        "brier": 895.1164432463611,
+        "hits": {
+          "disabled": 348,
+          "energy": 348,
+          "native": 348,
+          "one": 400,
+          "reverse": 816,
+          "same": 400,
+          "scope": 400,
+          "three": 816,
+          "two": 504,
+          "wrong": 192
+        },
+        "total": 1392
+      },
+      "repeated": {
+        "brier": 209.52799531095982,
+        "hits": {
+          "disabled": 58,
+          "energy": 58,
+          "native": 58,
+          "one": 56,
+          "reverse": 40,
+          "same": 56,
+          "scope": 56,
+          "three": 40,
+          "two": 52,
+          "wrong": 64
+        },
+        "total": 232
+      },
+      "uniform": {
+        "brier": 218.71876970107982,
+        "hits": {
+          "disabled": 64,
+          "energy": 64,
+          "native": 64,
+          "one": 64,
+          "reverse": 64,
+          "same": 64,
+          "scope": 64,
+          "three": 64,
+          "two": 64,
+          "wrong": 64
+        },
+        "total": 256
+      },
+      "unique": {
+        "brier": 9.190774390120042,
+        "hits": {
+          "disabled": 6,
+          "energy": 6,
+          "native": 6,
+          "one": 8,
+          "reverse": 24,
+          "same": 8,
+          "scope": 8,
+          "three": 24,
+          "two": 12,
+          "wrong": 0
+        },
+        "total": 24
+      }
+    },
+    "items": [
+      [
+        18,
+        25,
+        34
+      ],
+      [
+        17,
+        25,
+        34
+      ],
+      [
+        19,
+        25,
+        34
+      ]
+    ],
+    "pairs": [
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "prob": [
+          0.00834933288975289,
+          0.34257800746143185,
+          0.32413266223994674,
+          0.3249399974088685
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 0,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 1,
+          "three": 2,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "prob": [
+          0.0185484330783933,
+          0.2226822235444398,
+          0.38408878261278534,
+          0.3746805607643816
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          0,
+          2
+        ],
+        "prob": [
+          0.015952867203297267,
+          0.38661271945234355,
+          0.22142990573499616,
+          0.37600450760936305
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 0,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          0,
+          3
+        ],
+        "prob": [
+          0.016295479770445633,
+          0.38186295154869887,
+          0.3773842535232111,
+          0.22445731515764433
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 0,
+          "three": 2,
+          "two": 2,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "prob": [
+          0.10152591500722107,
+          0.06027898222621842,
+          0.4400190611483494,
+          0.39817604161821113
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 0,
+          "three": 2,
+          "two": 2,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          1,
+          1
+        ],
+        "prob": [
+          0.14485009677429483,
+          0.03989789630674654,
+          0.4301178025016222,
+          0.3851342044173365
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 0,
+          "three": 3,
+          "two": 2,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          1,
+          2
+        ],
+        "prob": [
+          0.1542237114167408,
+          0.08005677410936574,
+          0.30742248581289144,
+          0.4582970286610021
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 0,
+          "three": 2,
+          "two": 2,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          1,
+          3
+        ],
+        "prob": [
+          0.15427895244994247,
+          0.07807683702920755,
+          0.49552706612420694,
+          0.2721171443966431
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          2,
+          0
+        ],
+        "prob": [
+          0.10054502880354894,
+          0.4067096438281029,
+          0.04753879608785271,
+          0.4452065312804955
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          2,
+          1
+        ],
+        "prob": [
+          0.1584767558476133,
+          0.28497440236728594,
+          0.06454698312062224,
+          0.49200185866447854
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          2,
+          2
+        ],
+        "prob": [
+          0.126027623490532,
+          0.39836774027631494,
+          0.03519911285028618,
+          0.4404055233828669
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          2,
+          3
+        ],
+        "prob": [
+          0.14777417941963333,
+          0.45491548331783604,
+          0.06491191590459976,
+          0.33239842135793085
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 1,
+          "three": 2,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          3,
+          0
+        ],
+        "prob": [
+          0.09552857775766374,
+          0.39361119902024705,
+          0.4510234223896936,
+          0.059836800832395655
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 1,
+          "three": 2,
+          "two": 2,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          3,
+          1
+        ],
+        "prob": [
+          0.15469645651033137,
+          0.2628394589204994,
+          0.5045008777620438,
+          0.0779632068071255
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          3,
+          2
+        ],
+        "prob": [
+          0.14263985093140763,
+          0.4486211427773229,
+          0.32757038250146137,
+          0.081168623789808
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 1,
+          "three": 2,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          3,
+          3
+        ],
+        "prob": [
+          0.12355109091799613,
+          0.3849554701894237,
+          0.44750206433524725,
+          0.04399137455733295
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 2,
+          "same": 0,
+          "scope": 1,
+          "three": 2,
+          "two": 2,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          0,
+          0
+        ],
+        "prob": [
+          0.032693441797384704,
+          0.14958162902116282,
+          0.41562201486429473,
+          0.4021029143171577
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 2,
+          "same": 0,
+          "scope": 1,
+          "three": 2,
+          "two": 2,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          0,
+          1
+        ],
+        "prob": [
+          0.0502467759730753,
+          0.11307202341117423,
+          0.4298033654456795,
+          0.40687783517007103
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 3,
+          "same": 0,
+          "scope": 1,
+          "three": 3,
+          "two": 2,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          0,
+          2
+        ],
+        "prob": [
+          0.06575704673924813,
+          0.16150090540142492,
+          0.3027052225104539,
+          0.4700368253488731
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 2,
+          "same": 0,
+          "scope": 1,
+          "three": 2,
+          "two": 2,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          0,
+          3
+        ],
+        "prob": [
+          0.06728326105536418,
+          0.15833913747848002,
+          0.48566259704283377,
+          0.28871500442332215
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 2,
+          "same": 0,
+          "scope": 0,
+          "three": 2,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "prob": [
+          0.22975881368850007,
+          0.02623496431230008,
+          0.39846970296766804,
+          0.34553651903153176
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          1,
+          1
+        ],
+        "prob": [
+          0.3857563570593283,
+          0.011954698055808967,
+          0.32751491415784106,
+          0.27477403072702167
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          1,
+          2
+        ],
+        "prob": [
+          0.4358891274115616,
+          0.022647091598184503,
+          0.2126302161813846,
+          0.3288335648088692
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          1,
+          3
+        ],
+        "prob": [
+          0.426568628568965,
+          0.022547252048827234,
+          0.37485593078191565,
+          0.17602818860029207
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 3,
+          "same": 0,
+          "scope": 1,
+          "three": 3,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          2,
+          0
+        ],
+        "prob": [
+          0.30475782081257624,
+          0.15673849097077971,
+          0.06271040043675212,
+          0.47579328777989205
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          2,
+          1
+        ],
+        "prob": [
+          0.45007556313894864,
+          0.10083952000591209,
+          0.046394324020244695,
+          0.4026905928348946
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          2,
+          2
+        ],
+        "prob": [
+          0.43541446879740847,
+          0.12448396529281747,
+          0.0340224579613692,
+          0.40607910794840474
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "prob": [
+          0.4999138114396662,
+          0.13971845166763391,
+          0.0633747989850646,
+          0.29699293790763537
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 2,
+          "same": 0,
+          "scope": 1,
+          "three": 2,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          3,
+          0
+        ],
+        "prob": [
+          0.3024061891899274,
+          0.1363280399387608,
+          0.4876747013563251,
+          0.07359106951498663
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          3,
+          1
+        ],
+        "prob": [
+          0.4463319170729846,
+          0.08462269775247548,
+          0.41620492978986723,
+          0.052840455384672684
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          3,
+          2
+        ],
+        "prob": [
+          0.5016697244441173,
+          0.12252957310029292,
+          0.30349728702940637,
+          0.07230341542618342
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          3,
+          3
+        ],
+        "prob": [
+          0.43716075291442363,
+          0.10665030892281821,
+          0.41646702183149836,
+          0.03972191633125968
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 1,
+          "three": 1,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          0,
+          0
+        ],
+        "prob": [
+          0.02759385994090415,
+          0.4156391243939338,
+          0.14937540849510927,
+          0.4073916071700527
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          0,
+          1
+        ],
+        "prob": [
+          0.06191359751367348,
+          0.2815870077903305,
+          0.18067040848761176,
+          0.47582898620838415
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 1,
+          "three": 1,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          0,
+          2
+        ],
+        "prob": [
+          0.03821680208623683,
+          0.42355661891387236,
+          0.11779530824091827,
+          0.4204312707589726
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 1,
+          "three": 1,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          0,
+          3
+        ],
+        "prob": [
+          0.05394354207761702,
+          0.4742682611002891,
+          0.1708808591148143,
+          0.3009073377072796
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          1,
+          0
+        ],
+        "prob": [
+          0.29476995949502455,
+          0.07477541907052919,
+          0.17974274302211038,
+          0.45071187841233584
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          1,
+          1
+        ],
+        "prob": [
+          0.4559697708999491,
+          0.03409142696115512,
+          0.14811442489329238,
+          0.3618243772456034
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          1,
+          2
+        ],
+        "prob": [
+          0.4659023677441981,
+          0.04682546685719221,
+          0.11326449990789253,
+          0.3740076654907172
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          1,
+          3
+        ],
+        "prob": [
+          0.5161312822453958,
+          0.06380098064897119,
+          0.16404934575374763,
+          0.25601839135188525
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          2,
+          0
+        ],
+        "prob": [
+          0.2081827443315372,
+          0.3614662119746857,
+          0.020481072650902394,
+          0.4098699710428748
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 1,
+          "three": 0,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          2,
+          1
+        ],
+        "prob": [
+          0.40817180003390136,
+          0.1849460519417587,
+          0.020528770080275136,
+          0.38635337794406477
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          2,
+          2
+        ],
+        "prob": [
+          0.3457135621568134,
+          0.2955849180654216,
+          0.008961751586426354,
+          0.34973976819133873
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 1,
+          "three": 0,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          2,
+          3
+        ],
+        "prob": [
+          0.40304563786311703,
+          0.34130424764664746,
+          0.01795901740035994,
+          0.23769109708987554
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 1,
+          "three": 1,
+          "two": 0,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          3,
+          0
+        ],
+        "prob": [
+          0.28584501031632675,
+          0.44990511285075124,
+          0.19035974897834412,
+          0.07389012785457791
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          3,
+          1
+        ],
+        "prob": [
+          0.5167459731128661,
+          0.23094503567450936,
+          0.1825938108934813,
+          0.06971518031914332
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          3,
+          2
+        ],
+        "prob": [
+          0.45917855926670287,
+          0.3711055246529741,
+          0.12175156097962589,
+          0.04796435510069714
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          3,
+          3
+        ],
+        "prob": [
+          0.4472715644578643,
+          0.36427635022912996,
+          0.1537314020614599,
+          0.03472068325154583
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 0,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 1,
+          "three": 2,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          0,
+          0
+        ],
+        "prob": [
+          0.03732965601236745,
+          0.39990086087075555,
+          0.4383358100965223,
+          0.12443367302035468
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 1,
+          "three": 2,
+          "two": 2,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          0,
+          1
+        ],
+        "prob": [
+          0.07691431188420529,
+          0.2734368628718248,
+          0.5076075540569664,
+          0.14204127118700344
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 1,
+          "three": 1,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          0,
+          2
+        ],
+        "prob": [
+          0.06842054826655752,
+          0.45888177433054195,
+          0.33393766038358713,
+          0.13876001701931331
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 1,
+          "three": 2,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          0,
+          3
+        ],
+        "prob": [
+          0.050468864919333556,
+          0.39927271165512757,
+          0.4500199291164241,
+          0.10023849430911479
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 0,
+          "three": 2,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          1,
+          0
+        ],
+        "prob": [
+          0.29929072428935505,
+          0.07963256394987432,
+          0.4963204065041996,
+          0.12475630525657105
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          1,
+          1
+        ],
+        "prob": [
+          0.44235955238208263,
+          0.03898223973477718,
+          0.41578703596638183,
+          0.10287117191675817
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          1,
+          2
+        ],
+        "prob": [
+          0.5051689261080857,
+          0.07128178239983672,
+          0.31016803903890855,
+          0.11338125245316907
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          1,
+          3
+        ],
+        "prob": [
+          0.4465837897435318,
+          0.051601315401225534,
+          0.42146295347289875,
+          0.08035194138234392
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 1,
+          "three": 1,
+          "two": 0,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          2,
+          0
+        ],
+        "prob": [
+          0.3130372765576702,
+          0.4492654583312244,
+          0.0758321089082392,
+          0.16186515620286623
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          2,
+          1
+        ],
+        "prob": [
+          0.5185840521188868,
+          0.25516825581444447,
+          0.07547732767452521,
+          0.1507703643921435
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          2,
+          2
+        ],
+        "prob": [
+          0.4527847862267732,
+          0.3753441295353765,
+          0.0393555906308209,
+          0.13251549360702952
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          2,
+          3
+        ],
+        "prob": [
+          0.4632285272873367,
+          0.3736329797359639,
+          0.051832268662262745,
+          0.11130622431443653
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 1,
+          "three": 2,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          3,
+          0
+        ],
+        "prob": [
+          0.22353552701347018,
+          0.32419425525200096,
+          0.428717929355139,
+          0.023552288379389927
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 1,
+          "three": 0,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          3,
+          1
+        ],
+        "prob": [
+          0.40920712774776535,
+          0.16224912090650204,
+          0.4059163117352792,
+          0.022627439610453364
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 1,
+          "three": 0,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          3,
+          2
+        ],
+        "prob": [
+          0.41615526575757394,
+          0.30949019346845574,
+          0.2537486732348703,
+          0.02060586753909993
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 1,
+          "energy": 1,
+          "native": 1,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 1,
+          "three": 2,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          3,
+          3
+        ],
+        "prob": [
+          0.3611623101999651,
+          0.2595505556381103,
+          0.36809837588545086,
+          0.011188758276473813
+        ],
+        "route": "soft"
+      }
+    ],
+    "passed": false,
+    "pre": 49,
+    "prefixes": 172,
+    "query": [
+      16,
+      25,
+      34
+    ],
+    "routes": {
+      "normal": {
+        "base": 0,
+        "seen": 0,
+        "soft": 64
+      },
+      "reverse": {
+        "base": 0,
+        "seen": 0,
+        "soft": 64
+      }
+    }
+  },
+  "282000-35": {
+    "bytes": 131072,
+    "checks": {
+      "brier": true,
+      "disabled": true,
+      "native": true,
+      "normalProtection": true,
+      "normalRecall": false,
+      "one": true,
+      "order": true,
+      "reverseProtection": true,
+      "reverseRecall": false,
+      "same": true,
+      "wrong": true
+    },
+    "consistent": 62,
+    "damage": {
+      "normal": {
+        "cross": 0,
+        "errors": 0,
+        "lost": 0,
+        "offErrors": 0,
+        "old": 0,
+        "recall": [
+          15,
+          5,
+          0
+        ],
+        "seen": [
+          15,
+          5,
+          0
+        ]
+      },
+      "reverse": {
+        "cross": 0,
+        "errors": 0,
+        "lost": 0,
+        "offErrors": 0,
+        "old": 0,
+        "recall": [
+          12,
+          0,
+          3
+        ],
+        "seen": [
+          12,
+          0,
+          3
+        ]
+      }
+    },
+    "groups": {
+      "balanced": {
+        "brier": 867.9976774198717,
+        "hits": {
+          "disabled": 348,
+          "energy": 348,
+          "native": 296,
+          "one": 400,
+          "reverse": 816,
+          "same": 400,
+          "scope": 400,
+          "three": 816,
+          "two": 504,
+          "wrong": 192
+        },
+        "total": 1392
+      },
+      "repeated": {
+        "brier": 210.00334520699033,
+        "hits": {
+          "disabled": 58,
+          "energy": 58,
+          "native": 60,
+          "one": 56,
+          "reverse": 40,
+          "same": 56,
+          "scope": 56,
+          "three": 40,
+          "two": 52,
+          "wrong": 64
+        },
+        "total": 232
+      },
+      "uniform": {
+        "brier": 218.20981561384897,
+        "hits": {
+          "disabled": 64,
+          "energy": 64,
+          "native": 64,
+          "one": 64,
+          "reverse": 64,
+          "same": 64,
+          "scope": 64,
+          "three": 64,
+          "two": 64,
+          "wrong": 64
+        },
+        "total": 256
+      },
+      "unique": {
+        "brier": 8.206470406858658,
+        "hits": {
+          "disabled": 6,
+          "energy": 6,
+          "native": 4,
+          "one": 8,
+          "reverse": 24,
+          "same": 8,
+          "scope": 8,
+          "three": 24,
+          "two": 12,
+          "wrong": 0
+        },
+        "total": 24
+      }
+    },
+    "items": [
+      [
+        16,
+        27,
+        35
+      ],
+      [
+        16,
+        24,
+        35
+      ],
+      [
+        16,
+        26,
+        35
+      ]
+    ],
+    "pairs": [
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 2,
+          "three": 1,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "prob": [
+          0.007670989160905176,
+          0.3474831884149865,
+          0.32385187132949356,
+          0.3209939510946148
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 2,
+          "three": 2,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "prob": [
+          0.024031381151005823,
+          0.20062268236054936,
+          0.39870158809551626,
+          0.3766443483929286
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 2,
+          "three": 1,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          0,
+          2
+        ],
+        "prob": [
+          0.01860117062103161,
+          0.40102560659652603,
+          0.19589067099628701,
+          0.3844825517861553
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 2,
+          "three": 2,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          0,
+          3
+        ],
+        "prob": [
+          0.019888982117664128,
+          0.3913752398815505,
+          0.39450038396787435,
+          0.1942353940329111
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "prob": [
+          0.04640231219632332,
+          0.13090448561305792,
+          0.43118690362763945,
+          0.3915062985629793
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          1,
+          1
+        ],
+        "prob": [
+          0.1275931232893978,
+          0.050946838811333856,
+          0.43804558514564246,
+          0.3834144527536259
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 2,
+          "three": 3,
+          "two": 2,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          1,
+          2
+        ],
+        "prob": [
+          0.10843044109435537,
+          0.14651688902468063,
+          0.268917814368033,
+          0.47613485551293105
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          1,
+          3
+        ],
+        "prob": [
+          0.10298594835634368,
+          0.14407310161334855,
+          0.5082804675649893,
+          0.24466048246531844
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 2,
+          "three": 1,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          2,
+          0
+        ],
+        "prob": [
+          0.035977608394238164,
+          0.4280877477032488,
+          0.11727408120758387,
+          0.4186605626949292
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 2,
+          "three": 3,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          2,
+          1
+        ],
+        "prob": [
+          0.10723573593677549,
+          0.2445006549443285,
+          0.151757577761427,
+          0.496506031357469
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 1,
+          "three": 3,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          2,
+          2
+        ],
+        "prob": [
+          0.10019650894565643,
+          0.4230070765801787,
+          0.04337344701165605,
+          0.4334229674625088
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 2,
+          "three": 1,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          2,
+          3
+        ],
+        "prob": [
+          0.10920585036194863,
+          0.49651122171816287,
+          0.14752956964139674,
+          0.2467533582784918
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          3,
+          0
+        ],
+        "prob": [
+          0.037086317340997293,
+          0.40191024477831616,
+          0.43180183658086724,
+          0.1292016012998194
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          3,
+          1
+        ],
+        "prob": [
+          0.09899407442195651,
+          0.2305121184082131,
+          0.5137353843989204,
+          0.1567584227709101
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 2,
+          "three": 1,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          3,
+          2
+        ],
+        "prob": [
+          0.10615528380049871,
+          0.4819079558851498,
+          0.25551574349574896,
+          0.1564210168186025
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          3,
+          3
+        ],
+        "prob": [
+          0.10849549246959406,
+          0.3883073635824784,
+          0.45446614580712014,
+          0.04873099814080733
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 2,
+          "same": 0,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          0,
+          0
+        ],
+        "prob": [
+          0.048108853512323684,
+          0.11516472890432616,
+          0.4326644375132012,
+          0.40406198007014893
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 2,
+          "same": 0,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          0,
+          1
+        ],
+        "prob": [
+          0.15266716967924387,
+          0.04296293085774292,
+          0.42775447122719135,
+          0.3766154282358219
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 3,
+          "same": 0,
+          "scope": 2,
+          "three": 3,
+          "two": 2,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          0,
+          2
+        ],
+        "prob": [
+          0.16707325092933312,
+          0.10023569767941888,
+          0.25165514789960614,
+          0.4810359034916418
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 2,
+          "same": 0,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          0,
+          3
+        ],
+        "prob": [
+          0.1669284272646854,
+          0.09671949066127646,
+          0.5112160033791305,
+          0.22513607869490748
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 2,
+          "same": 0,
+          "scope": 2,
+          "three": 2,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "prob": [
+          0.21236774830485688,
+          0.027562074974239226,
+          0.4080133493212538,
+          0.3520568273996501
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          1,
+          1
+        ],
+        "prob": [
+          0.37203023973232224,
+          0.010761395284165505,
+          0.33454794298043644,
+          0.2826604220030758
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          1,
+          2
+        ],
+        "prob": [
+          0.42489729295543877,
+          0.022157866465135807,
+          0.21324061456906893,
+          0.33970422601035644
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          1,
+          3
+        ],
+        "prob": [
+          0.41321614090824593,
+          0.02129699876531467,
+          0.3826567487983812,
+          0.18283011152805811
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 3,
+          "same": 0,
+          "scope": 2,
+          "three": 3,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          2,
+          0
+        ],
+        "prob": [
+          0.2367746597573685,
+          0.11175194094206871,
+          0.15746908318397962,
+          0.494004316116583
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          2,
+          1
+        ],
+        "prob": [
+          0.44727321804925413,
+          0.04078243651945975,
+          0.13231063225113968,
+          0.3796337131801465
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          2,
+          2
+        ],
+        "prob": [
+          0.43904568469974187,
+          0.10257658379640018,
+          0.046555210443126424,
+          0.4118225210607317
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "prob": [
+          0.522477698713531,
+          0.10155846801277035,
+          0.15103812575555783,
+          0.22492570751814076
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 2,
+          "same": 0,
+          "scope": 2,
+          "three": 2,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          3,
+          0
+        ],
+        "prob": [
+          0.2224335341111837,
+          0.1033383566350452,
+          0.5171365104803987,
+          0.15709159877337253
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          3,
+          1
+        ],
+        "prob": [
+          0.4282919663222085,
+          0.03539193701640714,
+          0.4082013455062672,
+          0.1281147511551172
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          3,
+          2
+        ],
+        "prob": [
+          0.5173494458645505,
+          0.09643239527953544,
+          0.23563332878754853,
+          0.15058483006836554
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 2,
+          "three": 2,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          3,
+          3
+        ],
+        "prob": [
+          0.42922407839513144,
+          0.09491608960390584,
+          0.4299887218444515,
+          0.04587111015651123
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 2,
+          "three": 1,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          0,
+          0
+        ],
+        "prob": [
+          0.04420092959879025,
+          0.4324960772660042,
+          0.09897448949977916,
+          0.4243285036354264
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          0,
+          1
+        ],
+        "prob": [
+          0.17266029000736105,
+          0.23331505800045696,
+          0.10204929692283625,
+          0.49197535506934564
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          0,
+          2
+        ],
+        "prob": [
+          0.12966527389825136,
+          0.41014489845284124,
+          0.034354113931462565,
+          0.42583571371744483
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 1,
+          "three": 1,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          0,
+          3
+        ],
+        "prob": [
+          0.1636465159809184,
+          0.4915877229320628,
+          0.09488672756887383,
+          0.2498790335181449
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 1,
+          "three": 3,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          1,
+          0
+        ],
+        "prob": [
+          0.24480316905144953,
+          0.15681241380225844,
+          0.1117599255084067,
+          0.4866244916378853
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          1,
+          1
+        ],
+        "prob": [
+          0.45777468899438933,
+          0.048796617282557644,
+          0.11039838939810889,
+          0.38303030432494417
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          1,
+          2
+        ],
+        "prob": [
+          0.4376368132550375,
+          0.12067265603263003,
+          0.04066180763023163,
+          0.40102872308210075
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          1,
+          3
+        ],
+        "prob": [
+          0.5169978881826196,
+          0.14259550161619952,
+          0.09346420221606443,
+          0.24694240798511646
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          2,
+          0
+        ],
+        "prob": [
+          0.18301335094576504,
+          0.39159367685959234,
+          0.021447037285683312,
+          0.4039459349089592
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 1,
+          "three": 0,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          2,
+          1
+        ],
+        "prob": [
+          0.4034268436625771,
+          0.18927820037188714,
+          0.021742547271530226,
+          0.38555240869400564
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          2,
+          2
+        ],
+        "prob": [
+          0.3313338927505371,
+          0.317916447802978,
+          0.008175198953678091,
+          0.34257446049280693
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 1,
+          "three": 0,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          2,
+          3
+        ],
+        "prob": [
+          0.40359510361538165,
+          0.37023570757413987,
+          0.022267082455489456,
+          0.20390210635498895
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 1,
+          "three": 1,
+          "two": 0,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          3,
+          0
+        ],
+        "prob": [
+          0.23800184304979718,
+          0.4850249072944592,
+          0.10578343712764886,
+          0.17118981252809473
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          3,
+          1
+        ],
+        "prob": [
+          0.516852427515692,
+          0.22465626642778322,
+          0.09412399646424367,
+          0.164367309592281
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          3,
+          2
+        ],
+        "prob": [
+          0.43692376630831725,
+          0.38250741701827595,
+          0.041061546969355864,
+          0.13950726970405092
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          3,
+          3
+        ],
+        "prob": [
+          0.4504893374945878,
+          0.38493210114563675,
+          0.11026526046457596,
+          0.054313300895199604
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          0,
+          0
+        ],
+        "prob": [
+          0.04575742975244373,
+          0.4153476815907195,
+          0.4336252203186506,
+          0.1052696683381861
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          0,
+          1
+        ],
+        "prob": [
+          0.17096473007908455,
+          0.21847468763499983,
+          0.5110205656297626,
+          0.099540016656153
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 2,
+          "three": 1,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          0,
+          2
+        ],
+        "prob": [
+          0.1623651436364057,
+          0.4808673298707613,
+          0.25946969578591855,
+          0.09729783070691443
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          0,
+          3
+        ],
+        "prob": [
+          0.13834727920156265,
+          0.3800279973885777,
+          0.4428839394510421,
+          0.03874078395881746
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 2,
+          "three": 2,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          1,
+          0
+        ],
+        "prob": [
+          0.23540184311269888,
+          0.14718216291347536,
+          0.5093940080794327,
+          0.10802198589439307
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          1,
+          1
+        ],
+        "prob": [
+          0.441071173187519,
+          0.04510502753738715,
+          0.4132903941392678,
+          0.10053340513582591
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          1,
+          2
+        ],
+        "prob": [
+          0.5146027671393775,
+          0.13511335628759227,
+          0.2550747115743722,
+          0.095209164998658
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          1,
+          3
+        ],
+        "prob": [
+          0.4262338668539056,
+          0.11490653478407696,
+          0.4196915370062259,
+          0.03916806135579134
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 2,
+          "three": 1,
+          "two": 0,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          2,
+          0
+        ],
+        "prob": [
+          0.24387861239577358,
+          0.4865855536170025,
+          0.15920111971044168,
+          0.11033471427678235
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          2,
+          1
+        ],
+        "prob": [
+          0.5198478703083045,
+          0.22367485704587567,
+          0.15648882640323392,
+          0.099988446242586
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 1,
+          "three": 0,
+          "two": 0,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          2,
+          2
+        ],
+        "prob": [
+          0.4428168997643131,
+          0.3981265606778305,
+          0.05063950428187358,
+          0.10841703527598295
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 2,
+          "three": 0,
+          "two": 0,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          2,
+          3
+        ],
+        "prob": [
+          0.4438698423524021,
+          0.3761744245043012,
+          0.13474210811398074,
+          0.04521362502931593
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          3,
+          0
+        ],
+        "prob": [
+          0.19335435256568376,
+          0.35616738647083984,
+          0.42471625376899613,
+          0.025762007194480394
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 2,
+          "three": 0,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          3,
+          1
+        ],
+        "prob": [
+          0.40216862643094087,
+          0.17312340989041605,
+          0.4014377299984629,
+          0.023270233680180292
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 2,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 2,
+          "three": 0,
+          "two": 2,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          3,
+          2
+        ],
+        "prob": [
+          0.41470050081812954,
+          0.3437933802122517,
+          0.2165173803837647,
+          0.024988738585854157
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 2,
+          "energy": 2,
+          "native": 1,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 2,
+          "three": 2,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          3,
+          3
+        ],
+        "prob": [
+          0.34617689051166123,
+          0.28339785685258756,
+          0.3603266970710609,
+          0.010098555564690418
+        ],
+        "route": "soft"
+      }
+    ],
+    "passed": false,
+    "pre": 49,
+    "prefixes": 172,
+    "query": [
+      16,
+      25,
+      35
+    ],
+    "routes": {
+      "normal": {
+        "base": 0,
+        "seen": 0,
+        "soft": 64
+      },
+      "reverse": {
+        "base": 0,
+        "seen": 0,
+        "soft": 64
+      }
+    }
+  },
+  "283000-34": {
+    "bytes": 131072,
+    "checks": {
+      "brier": true,
+      "disabled": true,
+      "native": true,
+      "normalProtection": true,
+      "normalRecall": false,
+      "one": true,
+      "order": true,
+      "reverseProtection": true,
+      "reverseRecall": false,
+      "same": true,
+      "wrong": true
+    },
+    "consistent": 63,
+    "damage": {
+      "normal": {
+        "cross": 0,
+        "errors": 0,
+        "lost": 0,
+        "offErrors": 0,
+        "old": 0,
+        "recall": [
+          14,
+          1,
+          0
+        ],
+        "seen": [
+          14,
+          1,
+          0
+        ]
+      },
+      "reverse": {
+        "cross": 0,
+        "errors": 0,
+        "lost": 0,
+        "offErrors": 0,
+        "old": 0,
+        "recall": [
+          8,
+          0,
+          8
+        ],
+        "seen": [
+          8,
+          0,
+          8
+        ]
+      }
+    },
+    "groups": {
+      "balanced": {
+        "brier": 866.0305323324562,
+        "hits": {
+          "disabled": 348,
+          "energy": 348,
+          "native": 348,
+          "one": 400,
+          "reverse": 816,
+          "same": 400,
+          "scope": 400,
+          "three": 816,
+          "two": 504,
+          "wrong": 192
+        },
+        "total": 1392
+      },
+      "repeated": {
+        "brier": 209.3498454353712,
+        "hits": {
+          "disabled": 58,
+          "energy": 58,
+          "native": 58,
+          "one": 56,
+          "reverse": 40,
+          "same": 56,
+          "scope": 56,
+          "three": 40,
+          "two": 52,
+          "wrong": 64
+        },
+        "total": 232
+      },
+      "uniform": {
+        "brier": 217.5560866776589,
+        "hits": {
+          "disabled": 64,
+          "energy": 64,
+          "native": 64,
+          "one": 64,
+          "reverse": 64,
+          "same": 64,
+          "scope": 64,
+          "three": 64,
+          "two": 64,
+          "wrong": 64
+        },
+        "total": 256
+      },
+      "unique": {
+        "brier": 8.206241242287668,
+        "hits": {
+          "disabled": 6,
+          "energy": 6,
+          "native": 6,
+          "one": 8,
+          "reverse": 24,
+          "same": 8,
+          "scope": 8,
+          "three": 24,
+          "two": 12,
+          "wrong": 0
+        },
+        "total": 24
+      }
+    },
+    "items": [
+      [
+        18,
+        24,
+        34
+      ],
+      [
+        17,
+        24,
+        34
+      ],
+      [
+        19,
+        24,
+        34
+      ]
+    ],
+    "pairs": [
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "prob": [
+          0.012131620514946068,
+          0.367467119236072,
+          0.27690222040490364,
+          0.3434990398440783
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 1,
+          "three": 3,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "prob": [
+          0.031000707110131566,
+          0.197404077337146,
+          0.3542765318070468,
+          0.4173186837456756
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          0,
+          2
+        ],
+        "prob": [
+          0.022464085009094407,
+          0.41509412285826436,
+          0.1815226309552245,
+          0.3809191611774166
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          0,
+          3
+        ],
+        "prob": [
+          0.026541753605861692,
+          0.4367025664966802,
+          0.3473808790173272,
+          0.1893748008801309
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "prob": [
+          0.032554294119936,
+          0.19751295017364293,
+          0.3512251058375482,
+          0.4187076498688729
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          1,
+          1
+        ],
+        "prob": [
+          0.09085332908845056,
+          0.07188910918858014,
+          0.39358566970726006,
+          0.44367189201570917
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          1,
+          2
+        ],
+        "prob": [
+          0.0782217680542824,
+          0.2122103534180288,
+          0.21826184515023586,
+          0.49130603337745304
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 1,
+          "three": 2,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          1,
+          3
+        ],
+        "prob": [
+          0.09358422009087945,
+          0.22431456939316655,
+          0.4698048257824199,
+          0.2122963847335341
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          2,
+          0
+        ],
+        "prob": [
+          0.03165315400887029,
+          0.4166125732339704,
+          0.14399142731128617,
+          0.4077428454458732
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 1,
+          "three": 3,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          2,
+          1
+        ],
+        "prob": [
+          0.10345576897940396,
+          0.20083587239780357,
+          0.17854956331315913,
+          0.5171587953096334
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          2,
+          2
+        ],
+        "prob": [
+          0.07252136650348798,
+          0.4374150318753242,
+          0.06533476130305015,
+          0.4247288403181377
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          2,
+          3
+        ],
+        "prob": [
+          0.09576006224189114,
+          0.5264111511210756,
+          0.17215642678523718,
+          0.2056723598517961
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          3,
+          0
+        ],
+        "prob": [
+          0.02837471976470408,
+          0.4324683343270317,
+          0.3390208256263079,
+          0.20013612028195643
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 1,
+          "three": 2,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          3,
+          1
+        ],
+        "prob": [
+          0.09986470280368134,
+          0.19736055293822846,
+          0.46442162080162447,
+          0.23835312345646578
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          3,
+          2
+        ],
+        "prob": [
+          0.07420297025785434,
+          0.5176825366277685,
+          0.19992759677964234,
+          0.2081868963347347
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          3,
+          3
+        ],
+        "prob": [
+          0.07995272096095969,
+          0.46058117814324184,
+          0.3937280722265436,
+          0.06573802866925496
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 3,
+          "same": 0,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          0,
+          0
+        ],
+        "prob": [
+          0.07006372041052204,
+          0.09854797671193524,
+          0.3847230667491923,
+          0.44666523612835035
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 3,
+          "same": 0,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          0,
+          1
+        ],
+        "prob": [
+          0.17151586541880895,
+          0.0312128210657325,
+          0.3799738957523792,
+          0.4172974177630794
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 3,
+          "same": 0,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          0,
+          2
+        ],
+        "prob": [
+          0.16654240345815607,
+          0.09616193562537872,
+          0.23444936320785445,
+          0.5028462977086107
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 2,
+          "same": 0,
+          "scope": 0,
+          "three": 2,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          0,
+          3
+        ],
+        "prob": [
+          0.18908111608446876,
+          0.10900962789486013,
+          0.494420539126532,
+          0.20748871689413909
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 3,
+          "same": 0,
+          "scope": 0,
+          "three": 3,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "prob": [
+          0.19488462247837554,
+          0.025444562353949554,
+          0.3705371647468037,
+          0.4091336504208713
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          1,
+          1
+        ],
+        "prob": [
+          0.34096013666536895,
+          0.008579766656333105,
+          0.3172466255204623,
+          0.3332134711578357
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 3,
+          "same": 0,
+          "scope": 0,
+          "three": 3,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          1,
+          2
+        ],
+        "prob": [
+          0.3842130263986202,
+          0.02031530599320176,
+          0.20230905378644443,
+          0.39316261382173373
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          1,
+          3
+        ],
+        "prob": [
+          0.40835159322511916,
+          0.02374473653462378,
+          0.3967575160047825,
+          0.17114615423547458
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 3,
+          "same": 0,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          2,
+          0
+        ],
+        "prob": [
+          0.20989001584028896,
+          0.10361499852552436,
+          0.16438949299966998,
+          0.5221054926345167
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 3,
+          "same": 0,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          2,
+          1
+        ],
+        "prob": [
+          0.4021064908737745,
+          0.027469080507202107,
+          0.1539518456503012,
+          0.4164725829687223
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 3,
+          "same": 0,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          2,
+          2
+        ],
+        "prob": [
+          0.39984236591622047,
+          0.08778280414758577,
+          0.062097159989440376,
+          0.45027766994675344
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 0,
+          "three": 0,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "prob": [
+          0.5101480999676208,
+          0.11024318726899987,
+          0.17978758582336446,
+          0.19982112694001491
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 2,
+          "same": 0,
+          "scope": 0,
+          "three": 2,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          3,
+          0
+        ],
+        "prob": [
+          0.21179931902071686,
+          0.0964927140342815,
+          0.4751354202979598,
+          0.21657254664704176
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          3,
+          1
+        ],
+        "prob": [
+          0.4098794761018043,
+          0.02312151183603547,
+          0.38612576771288415,
+          0.18087324434927607
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 0,
+          "same": 0,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          3,
+          2
+        ],
+        "prob": [
+          0.49044038193899486,
+          0.08737427809372332,
+          0.22818502332055915,
+          0.1940003166467227
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 0,
+          "reverse": 2,
+          "same": 0,
+          "scope": 0,
+          "three": 2,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          3,
+          3
+        ],
+        "prob": [
+          0.429807174492576,
+          0.0838779036141067,
+          0.4315613334794251,
+          0.05475358841389215
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          0,
+          0
+        ],
+        "prob": [
+          0.06335291321926813,
+          0.4152557296225457,
+          0.07756635068607863,
+          0.4438250064721076
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          0,
+          1
+        ],
+        "prob": [
+          0.18593939158742606,
+          0.18105607991391656,
+          0.10088922328381439,
+          0.532115305214843
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          0,
+          2
+        ],
+        "prob": [
+          0.14816882369337153,
+          0.3991324135844424,
+          0.028580486212448346,
+          0.42411827650973777
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 0,
+          "three": 1,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          0,
+          3
+        ],
+        "prob": [
+          0.18796753282746062,
+          0.512730089082795,
+          0.09590797344722966,
+          0.20339440464251457
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          1,
+          0
+        ],
+        "prob": [
+          0.18480820020121064,
+          0.2041390934938823,
+          0.08495416608478545,
+          0.5260985402201216
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          1,
+          1
+        ],
+        "prob": [
+          0.40091146625170077,
+          0.057426661359365805,
+          0.08625389590835267,
+          0.4554079764805808
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          1,
+          2
+        ],
+        "prob": [
+          0.3536474519501988,
+          0.1810794841339647,
+          0.02715405137035878,
+          0.43811901254547775
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 0,
+          "three": 0,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          1,
+          3
+        ],
+        "prob": [
+          0.4815307315341406,
+          0.2210979133614416,
+          0.09607814889338617,
+          0.2012932062110315
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          2,
+          0
+        ],
+        "prob": [
+          0.17094555472953274,
+          0.3763122539377433,
+          0.023931585305639467,
+          0.4288106060270846
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          2,
+          1
+        ],
+        "prob": [
+          0.3537623783317457,
+          0.1746502122022596,
+          0.026938092430556,
+          0.4446493170354387
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          2,
+          2
+        ],
+        "prob": [
+          0.2775882742116911,
+          0.3343236321971368,
+          0.0108371253484433,
+          0.37725096824272886
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 0,
+          "three": 1,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          2,
+          3
+        ],
+        "prob": [
+          0.3555178128872588,
+          0.4081317950906862,
+          0.027457580690898802,
+          0.2088928113311562
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          3,
+          0
+        ],
+        "prob": [
+          0.19355618809053418,
+          0.48883176286254426,
+          0.08684472221277917,
+          0.23076732683414225
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 0,
+          "three": 0,
+          "two": 1,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          3,
+          1
+        ],
+        "prob": [
+          0.47404722966906193,
+          0.1886318522613877,
+          0.10211334884315659,
+          0.23520756922639374
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          3,
+          2
+        ],
+        "prob": [
+          0.3510291172699608,
+          0.41583768318359154,
+          0.03122003737117073,
+          0.2019131621752769
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          3,
+          3
+        ],
+        "prob": [
+          0.3968802589586877,
+          0.4420565191037773,
+          0.08974960505836295,
+          0.07131361687917204
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          0,
+          0
+        ],
+        "prob": [
+          0.06502945625853088,
+          0.4474721379755999,
+          0.3921346247296888,
+          0.09536378103618033
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 0,
+          "three": 2,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          0,
+          1
+        ],
+        "prob": [
+          0.2026904171005389,
+          0.18077190905401178,
+          0.502866919658056,
+          0.1136707541873934
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          0,
+          2
+        ],
+        "prob": [
+          0.17426375954293427,
+          0.515144176944226,
+          0.22221676019533929,
+          0.08837530331750044
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          0,
+          3
+        ],
+        "prob": [
+          0.1636655545413728,
+          0.41234162233169164,
+          0.39912908463962576,
+          0.02486373848730978
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 0,
+          "three": 2,
+          "two": 2,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          1,
+          0
+        ],
+        "prob": [
+          0.2098725593840416,
+          0.20000135142487305,
+          0.4916043067993635,
+          0.09852178239172173
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 0,
+          "three": 0,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          1,
+          1
+        ],
+        "prob": [
+          0.4317443466196799,
+          0.05205644511800779,
+          0.42886052240138617,
+          0.08733868586092605
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 0,
+          "three": 0,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          1,
+          2
+        ],
+        "prob": [
+          0.48723582937381366,
+          0.19586922911202204,
+          0.23419722149950997,
+          0.08269772001465427
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 0,
+          "three": 2,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          1,
+          3
+        ],
+        "prob": [
+          0.39325838394141716,
+          0.16857027608899977,
+          0.4163697362293372,
+          0.021801603740245833
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          2,
+          0
+        ],
+        "prob": [
+          0.21516504244811913,
+          0.5030467405275362,
+          0.1702127408711857,
+          0.11157547615315899
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 0,
+          "three": 0,
+          "two": 1,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          2,
+          1
+        ],
+        "prob": [
+          0.50069807330324,
+          0.19145639971377612,
+          0.18847154848168787,
+          0.119373978501296
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          2,
+          2
+        ],
+        "prob": [
+          0.39081442213329576,
+          0.44461799221437937,
+          0.07069978189243753,
+          0.0938678037598873
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          2,
+          3
+        ],
+        "prob": [
+          0.38599861046705264,
+          0.4174997141712542,
+          0.16543371561317302,
+          0.03106795974852
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 0,
+          "three": 1,
+          "two": 2,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          3,
+          0
+        ],
+        "prob": [
+          0.1848324050526882,
+          0.39994907573320765,
+          0.39092012026600564,
+          0.02429839894809838
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 0,
+          "three": 2,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          3,
+          1
+        ],
+        "prob": [
+          0.40077318500358633,
+          0.15694696621537535,
+          0.41648836286807794,
+          0.025791485912960262
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 0,
+          "three": 1,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          3,
+          2
+        ],
+        "prob": [
+          0.3683879753146571,
+          0.3998595555236858,
+          0.21053159669137972,
+          0.02122087247027733
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 0,
+          "three": 2,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          3,
+          3
+        ],
+        "prob": [
+          0.31672095891598406,
+          0.3277380800788114,
+          0.34793903444293905,
+          0.007601926562265307
+        ],
+        "route": "soft"
+      }
+    ],
+    "passed": false,
+    "pre": 49,
+    "prefixes": 172,
+    "query": [
+      16,
+      24,
+      34
+    ],
+    "routes": {
+      "normal": {
+        "base": 0,
+        "seen": 0,
+        "soft": 64
+      },
+      "reverse": {
+        "base": 0,
+        "seen": 0,
+        "soft": 64
+      }
+    }
+  },
+  "283000-35": {
+    "bytes": 131072,
+    "checks": {
+      "brier": true,
+      "disabled": true,
+      "native": true,
+      "normalProtection": true,
+      "normalRecall": false,
+      "one": true,
+      "order": true,
+      "reverseProtection": true,
+      "reverseRecall": false,
+      "same": true,
+      "wrong": true
+    },
+    "consistent": 63,
+    "damage": {
+      "normal": {
+        "cross": 0,
+        "errors": 0,
+        "lost": 0,
+        "offErrors": 0,
+        "old": 0,
+        "recall": [
+          12,
+          0,
+          0
+        ],
+        "seen": [
+          12,
+          0,
+          0
+        ]
+      },
+      "reverse": {
+        "cross": 0,
+        "errors": 0,
+        "lost": 0,
+        "offErrors": 0,
+        "old": 0,
+        "recall": [
+          24,
+          0,
+          18
+        ],
+        "seen": [
+          24,
+          0,
+          18
+        ]
+      }
+    },
+    "groups": {
+      "balanced": {
+        "brier": 859.079140162081,
+        "hits": {
+          "disabled": 348,
+          "energy": 348,
+          "native": 348,
+          "one": 400,
+          "reverse": 816,
+          "same": 400,
+          "scope": 400,
+          "three": 816,
+          "two": 504,
+          "wrong": 192
+        },
+        "total": 1392
+      },
+      "repeated": {
+        "brier": 210.78963829699134,
+        "hits": {
+          "disabled": 58,
+          "energy": 58,
+          "native": 58,
+          "one": 56,
+          "reverse": 40,
+          "same": 56,
+          "scope": 56,
+          "three": 40,
+          "two": 52,
+          "wrong": 64
+        },
+        "total": 232
+      },
+      "uniform": {
+        "brier": 218.60723227185716,
+        "hits": {
+          "disabled": 64,
+          "energy": 64,
+          "native": 64,
+          "one": 64,
+          "reverse": 64,
+          "same": 64,
+          "scope": 64,
+          "three": 64,
+          "two": 64,
+          "wrong": 64
+        },
+        "total": 256
+      },
+      "unique": {
+        "brier": 7.817593974865769,
+        "hits": {
+          "disabled": 6,
+          "energy": 6,
+          "native": 6,
+          "one": 8,
+          "reverse": 24,
+          "same": 8,
+          "scope": 8,
+          "three": 24,
+          "two": 12,
+          "wrong": 0
+        },
+        "total": 24
+      }
+    },
+    "items": [
+      [
+        16,
+        26,
+        35
+      ],
+      [
+        16,
+        25,
+        35
+      ],
+      [
+        16,
+        27,
+        35
+      ]
+    ],
+    "pairs": [
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "prob": [
+          0.010899587129684564,
+          0.3549832293421066,
+          0.2823520440007728,
+          0.3517651395274361
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 1,
+          "three": 3,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "prob": [
+          0.03550251792332936,
+          0.16453186532290728,
+          0.3623098970029141,
+          0.4376557197508493
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          0,
+          2
+        ],
+        "prob": [
+          0.02068312890637011,
+          0.4036027922377347,
+          0.1844057230950685,
+          0.3913083557608266
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          0,
+          3
+        ],
+        "prob": [
+          0.027627696792106544,
+          0.43418033746938367,
+          0.36480895880906455,
+          0.17338300692944514
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "prob": [
+          0.04931600799166323,
+          0.12524056503500744,
+          0.370788015772873,
+          0.45465541120045644
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          1,
+          1
+        ],
+        "prob": [
+          0.15584078915599303,
+          0.03385103230736912,
+          0.3729690583684887,
+          0.4373391201681491
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          1,
+          2
+        ],
+        "prob": [
+          0.16000877079426357,
+          0.08445752468976236,
+          0.24219473155577637,
+          0.5133389729601977
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 0,
+          "three": 2,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          1,
+          3
+        ],
+        "prob": [
+          0.1872620927109413,
+          0.10513451068122003,
+          0.4894160604269315,
+          0.21818733618090716
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          2,
+          0
+        ],
+        "prob": [
+          0.04002561872539633,
+          0.41872884429734847,
+          0.11136353140492633,
+          0.429882005572329
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          0,
+          2,
+          1
+        ],
+        "prob": [
+          0.15784573985071532,
+          0.18393530969570693,
+          0.12268139897003051,
+          0.5355375514835472
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 3,
+          "same": 1,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          2,
+          2
+        ],
+        "prob": [
+          0.13017157059040427,
+          0.4140536736445228,
+          0.032315060679788774,
+          0.4234596950852843
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 0,
+          "three": 1,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          2,
+          3
+        ],
+        "prob": [
+          0.1654905163235352,
+          0.526747146779987,
+          0.10458760730426701,
+          0.2031747295922108
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          3,
+          0
+        ],
+        "prob": [
+          0.04367359715211083,
+          0.44740778306204065,
+          0.3822071754054405,
+          0.126711444380408
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 2,
+          "same": 1,
+          "scope": 0,
+          "three": 2,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          3,
+          1
+        ],
+        "prob": [
+          0.1766040677597402,
+          0.1954591233229332,
+          0.4953924724704062,
+          0.1325443364469205
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          0,
+          3,
+          2
+        ],
+        "prob": [
+          0.15713720588882457,
+          0.5183960366129842,
+          0.2411285416865545,
+          0.08333821581163674
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 1,
+          "reverse": 1,
+          "same": 1,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          0,
+          3,
+          3
+        ],
+        "prob": [
+          0.14994038262395848,
+          0.4246368997583699,
+          0.3984995571829228,
+          0.026923160434748766
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          0,
+          0
+        ],
+        "prob": [
+          0.039080681265052826,
+          0.15363700589127657,
+          0.3647990686141365,
+          0.4424832442295341
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          0,
+          1
+        ],
+        "prob": [
+          0.12502943798184876,
+          0.04263119577094576,
+          0.3887034355105946,
+          0.4436359307366109
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 1,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          0,
+          2
+        ],
+        "prob": [
+          0.09318129696173066,
+          0.1553469584759741,
+          0.23672093688177914,
+          0.5147508076805161
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 2,
+          "same": 3,
+          "scope": 1,
+          "three": 2,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          0,
+          3
+        ],
+        "prob": [
+          0.11246713958987745,
+          0.17937075947618472,
+          0.49158758952437753,
+          0.21657451140956036
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "prob": [
+          0.17229788603633078,
+          0.030368080842984837,
+          0.36409685902880834,
+          0.4332371740918759
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          1,
+          1
+        ],
+        "prob": [
+          0.334318480515414,
+          0.008626493397901794,
+          0.31106723551736004,
+          0.3459877905693242
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          1,
+          2
+        ],
+        "prob": [
+          0.3904075558491201,
+          0.01917186434617872,
+          0.19171076658843672,
+          0.39870981321626436
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 0,
+          "three": 0,
+          "two": 3,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          1,
+          3
+        ],
+        "prob": [
+          0.41706736549677276,
+          0.025081036426256073,
+          0.38873487219219277,
+          0.16911672588477852
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          1,
+          2,
+          0
+        ],
+        "prob": [
+          0.18962145674064848,
+          0.15442062566753548,
+          0.12079989451012625,
+          0.5351580230816898
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          2,
+          1
+        ],
+        "prob": [
+          0.401160317946608,
+          0.03620844984580597,
+          0.1245562397564615,
+          0.4380749924511245
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          2,
+          2
+        ],
+        "prob": [
+          0.38366706153496144,
+          0.1419598317956982,
+          0.03445516540352384,
+          0.43991794126581646
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 0,
+          "three": 0,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "prob": [
+          0.5027237857879692,
+          0.17611856903104037,
+          0.11552219141345625,
+          0.20563545376753417
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 2,
+          "same": 3,
+          "scope": 0,
+          "three": 2,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          1,
+          3,
+          0
+        ],
+        "prob": [
+          0.21191337940485394,
+          0.16520903323138378,
+          0.49375431519181673,
+          0.12912327217194558
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          3,
+          1
+        ],
+        "prob": [
+          0.42483698884453813,
+          0.03811615315494352,
+          0.41239131000023793,
+          0.12465554800028039
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          3,
+          2
+        ],
+        "prob": [
+          0.5013289782600021,
+          0.15886426699933795,
+          0.24984834993279414,
+          0.08995840480786572
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 2,
+          "same": 3,
+          "scope": 0,
+          "three": 2,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          1,
+          3,
+          3
+        ],
+        "prob": [
+          0.410180387394012,
+          0.1471788635413375,
+          0.41472552112755945,
+          0.027915227937090985
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          0,
+          0
+        ],
+        "prob": [
+          0.026130398098587134,
+          0.410698162774179,
+          0.15762173524509127,
+          0.40554970388214273
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 1,
+          "three": 3,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          0,
+          1
+        ],
+        "prob": [
+          0.09744671874360793,
+          0.18355937753652163,
+          0.19780753124209502,
+          0.5211863724777754
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          0,
+          2
+        ],
+        "prob": [
+          0.09545709983973967,
+          0.4316762714387458,
+          0.04603212034434791,
+          0.42683450837716663
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          0,
+          3
+        ],
+        "prob": [
+          0.0997440123643337,
+          0.5315739898137788,
+          0.18251134655598225,
+          0.18617065126590518
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          1,
+          0
+        ],
+        "prob": [
+          0.1935716960260312,
+          0.0868218495249446,
+          0.19987417008741484,
+          0.5197322843616093
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          1,
+          1
+        ],
+        "prob": [
+          0.3944234506684361,
+          0.02310484007903525,
+          0.17175557203071454,
+          0.41071613722181416
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          1,
+          2
+        ],
+        "prob": [
+          0.3931510848031065,
+          0.10803435615839828,
+          0.04897321305036127,
+          0.4498413459881341
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 0,
+          "three": 0,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          1,
+          3
+        ],
+        "prob": [
+          0.5019864231745715,
+          0.10721149727441927,
+          0.19986155534385897,
+          0.19094052420715024
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 0
+        },
+        "labels": [
+          2,
+          2,
+          0
+        ],
+        "prob": [
+          0.14896352587845968,
+          0.40360344285513344,
+          0.02773349011502762,
+          0.4196995411513791
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          2,
+          1
+        ],
+        "prob": [
+          0.38632964094395295,
+          0.14705082449145138,
+          0.03166693073282527,
+          0.43495260383177037
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 3,
+          "same": 3,
+          "scope": 0,
+          "three": 3,
+          "two": 3,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          2,
+          2
+        ],
+        "prob": [
+          0.2882814610156713,
+          0.34394824183479195,
+          0.010026049599249139,
+          0.3577442475502877
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 0,
+          "three": 1,
+          "two": 3,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          2,
+          3
+        ],
+        "prob": [
+          0.3761878100574069,
+          0.4324811365078575,
+          0.03482423766927501,
+          0.1565068157654606
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          2,
+          3,
+          0
+        ],
+        "prob": [
+          0.19347723445976242,
+          0.5223383396724325,
+          0.19646709669474458,
+          0.08771732917306037
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 0,
+          "same": 3,
+          "scope": 0,
+          "three": 0,
+          "two": 1,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          3,
+          1
+        ],
+        "prob": [
+          0.5115165631935492,
+          0.1815587982828804,
+          0.20946102830371943,
+          0.0974636102198509
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          3,
+          2
+        ],
+        "prob": [
+          0.3893271618010937,
+          0.450067170132751,
+          0.05034691567890267,
+          0.11025875238725252
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 3,
+          "reverse": 1,
+          "same": 3,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 1
+        },
+        "labels": [
+          2,
+          3,
+          3
+        ],
+        "prob": [
+          0.38144524674716596,
+          0.42180847515437925,
+          0.17096441916985528,
+          0.025781858928599494
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          0,
+          0
+        ],
+        "prob": [
+          0.03136122181259032,
+          0.43804265058336117,
+          0.3675507820055505,
+          0.16304534559849798
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 1,
+          "three": 2,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          0,
+          1
+        ],
+        "prob": [
+          0.11296975385329351,
+          0.20167830167785183,
+          0.4894614028349968,
+          0.19589054163385783
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 1,
+          "three": 1,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          0,
+          2
+        ],
+        "prob": [
+          0.09749075273099993,
+          0.5265988853316145,
+          0.22814237505824972,
+          0.14776798687913584
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          0,
+          3
+        ],
+        "prob": [
+          0.11142284221862575,
+          0.43992667109765043,
+          0.4103413078042656,
+          0.0383091788794582
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 0,
+          "three": 2,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          1,
+          0
+        ],
+        "prob": [
+          0.22172033526000107,
+          0.10141097997171566,
+          0.483115286462097,
+          0.19375339830618615
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          1,
+          1
+        ],
+        "prob": [
+          0.42072800954966755,
+          0.027487651757738416,
+          0.3918499068518638,
+          0.15993443184073017
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          1,
+          2
+        ],
+        "prob": [
+          0.5016203780843232,
+          0.10188546340741474,
+          0.24312958247124397,
+          0.15336457603701809
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 0,
+          "three": 0,
+          "two": 0,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          1,
+          3
+        ],
+        "prob": [
+          0.4268745254293711,
+          0.11094136576261315,
+          0.4230253618271551,
+          0.03915874698086068
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 2
+        },
+        "labels": [
+          3,
+          2,
+          0
+        ],
+        "prob": [
+          0.19978600210977987,
+          0.5246994220822648,
+          0.10291008076708966,
+          0.17260449504086559
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 0,
+          "three": 0,
+          "two": 1,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          2,
+          1
+        ],
+        "prob": [
+          0.5119108734491244,
+          0.1920475655450182,
+          0.11586591682073562,
+          0.1801756441851216
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          2,
+          2
+        ],
+        "prob": [
+          0.3822913193423709,
+          0.43636998326849363,
+          0.038297457893449405,
+          0.14304123949568612
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 0,
+          "three": 1,
+          "two": 1,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          2,
+          3
+        ],
+        "prob": [
+          0.40369549740004607,
+          0.4348791188166722,
+          0.12334645917502028,
+          0.03807892460826137
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 0,
+          "three": 1,
+          "two": 2,
+          "wrong": 3
+        },
+        "labels": [
+          3,
+          3,
+          0
+        ],
+        "prob": [
+          0.1699901937062317,
+          0.4172843610593058,
+          0.38923885045308837,
+          0.023486594781374156
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 0,
+          "same": 2,
+          "scope": 0,
+          "three": 0,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          3,
+          1
+        ],
+        "prob": [
+          0.40946436548710413,
+          0.15652847937372563,
+          0.4083553229091797,
+          0.025651832229990602
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 1,
+          "same": 2,
+          "scope": 0,
+          "three": 1,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          3,
+          2
+        ],
+        "prob": [
+          0.37230397244874824,
+          0.41150505769618045,
+          0.19460474343052583,
+          0.021586226424545416
+        ],
+        "route": "soft"
+      },
+      {
+        "choices": {
+          "disabled": 0,
+          "energy": 0,
+          "native": 0,
+          "one": 2,
+          "reverse": 2,
+          "same": 2,
+          "scope": 0,
+          "three": 2,
+          "two": 2,
+          "wrong": 1
+        },
+        "labels": [
+          3,
+          3,
+          3
+        ],
+        "prob": [
+          0.31835154529094667,
+          0.3352820448870537,
+          0.33925003139776067,
+          0.007116378424238991
+        ],
+        "route": "soft"
+      }
+    ],
+    "passed": false,
+    "pre": 49,
+    "prefixes": 172,
+    "query": [
+      16,
+      24,
+      35
+    ],
+    "routes": {
+      "normal": {
+        "base": 0,
+        "seen": 0,
+        "soft": 64
+      },
+      "reverse": {
+        "base": 0,
+        "seen": 0,
+        "soft": 64
+      }
+    }
+  }
+}
