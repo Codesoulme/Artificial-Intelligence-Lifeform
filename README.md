@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1235 · 区分另一任务反馈和教学先后](research/order_1235/REVIEW.md)**　保持本侧可确定时，只换另一任务的一条回执，20/192 对改变是否作答。只交换教学先后，54/192 对改变。两种对照中的原首选都没变。附[独立复算](research/order_1235/audit.py)和[逐例对照](research/order_1235/results/decisions.json.gz)。
+
 **[T1234 · 混合教学复验](research/mixed_1234/REVIEW.md)**　换坐标和配对后，隐向量校正把已教项从 1707/1728 提至 1728/1728，修复 21 项且零新增，主检验通过。单独测暂缓对照时，一一组两题同时正确仅 64/96，未过。附[独立复算](research/mixed_1234/audit.py)和[逐例对照](research/mixed_1234/results/score.json)。
 
 **[T1233 · 证据不足时暂缓作答](research/abstain_1233/REVIEW.md)**　未确定的 576 项全部暂缓，Brier 从 0.8624 降到 0.7500。代价是一一对应组少答 13 道原本正确的新题，两题同时答对从 96/96 降到 83/96，最弱组 17/24，未达 22/24。附[独立复算](research/abstain_1233/audit.py)和[逐例对照](research/abstain_1233/results/decisions.json.gz)。
