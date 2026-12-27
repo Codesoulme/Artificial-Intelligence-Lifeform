@@ -1,0 +1,10 @@
+{
+  "research/amend_1242/results/282000-c34.json.gz": "2a99dea8e6b4280c7c8f9b34a455e0e265686480fca6cb027449a34937eb4379",
+  "research/amend_1242/results/282000-c35.json.gz": "7ebe5cf09c0fceb7f855e9049e804b9ad6cd93cee43e0c7cc551e4614ffaa9d8",
+  "research/amend_1242/results/283000-c34.json.gz": "663d4c87868e125c01b0d85b8950919494b33a877190a15077c8ce939b27e6e4",
+  "research/amend_1242/results/283000-c35.json.gz": "cee14c11502f8a2adab1da5d53a951957b9da66cbd10a1bcda258ea25be0dda6",
+  "research/amend_1242/results/records.json": "a80bcff5016e062c64a26156778a664b8c528dadcf1e7bef1921182e2961a3e4",
+  "research/change_1243/PLAN.md": "89bb608e90e2d8708a1c4961c419b902b527b3f4fe97147c6dc47b10dbcb567e",
+  "research/change_1243/audit.py": "f5527342fa18e6b6f6a39111f715b1c2285b6b23164a9993015e0a18d3879a23",
+  "research/change_1243/score.py": "e9dedea56fc892e9c9d48758d0210d760367e0e862bbfb5b8408d18b192706bf"
+}

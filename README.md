@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1243 · 更正前后的类别分数变化](research/change_1243/REVIEW.md)**　只看更正后的校正分数，新值读对 25/96。对照同一输入写前与写后的分数，六选一位置和新类别同时答对 96/96，包含全部 71 个旧值残留案例。附[独立复算](research/change_1243/audit.py)和[逐例对照](research/change_1243/results/decisions.json.gz)。
+
 **[T1242 · 一次真实更正后的读出](research/amend_1242/REVIEW.md)**　收到一次授权更正后，只有 25/96 段读回新值并答对未教目标。另 71 段仍读出旧值并暂缓，其中 69 段的目标首选已正确。显式替换回执表答对 96/96。四格均未通过。附[独立复算](research/amend_1242/audit.py)和[逐例对照](research/amend_1242/results/decisions.json.gz)。
 
 **[T1241 · 回读能否发现矛盾](research/consistency_1241/REVIEW.md)**　在两批第六步记录中，校正回读配合外部重复检查挡住 384/384 项可见矛盾，保留 576/576 项正确补全，重复教学时 0/192 出答。显式回执表同样全对。附[独立复算](research/consistency_1241/audit.py)和[逐例对照](research/consistency_1241/results/decisions.json.gz)。

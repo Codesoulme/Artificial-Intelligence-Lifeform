@@ -1,0 +1,563 @@
+{
+  "cells": {
+    "282000-34": {
+      "absolute": {
+        "echo": 17,
+        "joint": 0,
+        "located": 0,
+        "n": 24,
+        "new": 9,
+        "reported": 24,
+        "ties": 0,
+        "wins": 9,
+        "worst": -0.46182117089456376
+      },
+      "disabled": {
+        "echo": 0,
+        "joint": 0,
+        "located": 0,
+        "n": 24,
+        "new": 0,
+        "reported": 0,
+        "ties": 120,
+        "wins": 0,
+        "worst": 0.0
+      },
+      "layer2": {
+        "echo": 34,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.13522063770174914
+      },
+      "layer4": {
+        "echo": 59,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.18389955082188472
+      },
+      "mean": {
+        "echo": 35,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.16875019193665616
+      },
+      "reverse": {
+        "echo": 62,
+        "joint": 0,
+        "located": 24,
+        "n": 24,
+        "new": 0,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.16875019193665616
+      },
+      "rise": {
+        "echo": 35,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.37123007840936406
+      }
+    },
+    "282000-35": {
+      "absolute": {
+        "echo": 17,
+        "joint": 0,
+        "located": 0,
+        "n": 24,
+        "new": 10,
+        "reported": 24,
+        "ties": 0,
+        "wins": 10,
+        "worst": -0.46495356561301016
+      },
+      "disabled": {
+        "echo": 0,
+        "joint": 0,
+        "located": 0,
+        "n": 24,
+        "new": 0,
+        "reported": 0,
+        "ties": 120,
+        "wins": 0,
+        "worst": 0.0
+      },
+      "layer2": {
+        "echo": 38,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.15770498401233513
+      },
+      "layer4": {
+        "echo": 62,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.2170335524359483
+      },
+      "mean": {
+        "echo": 44,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.17931082320626357
+      },
+      "reverse": {
+        "echo": 61,
+        "joint": 0,
+        "located": 24,
+        "n": 24,
+        "new": 0,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.17931082320626357
+      },
+      "rise": {
+        "echo": 44,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.33903178283795193
+      }
+    },
+    "283000-34": {
+      "absolute": {
+        "echo": 17,
+        "joint": 0,
+        "located": 0,
+        "n": 24,
+        "new": 3,
+        "reported": 24,
+        "ties": 0,
+        "wins": 29,
+        "worst": -0.4564273860504383
+      },
+      "disabled": {
+        "echo": 0,
+        "joint": 0,
+        "located": 0,
+        "n": 24,
+        "new": 0,
+        "reported": 0,
+        "ties": 120,
+        "wins": 0,
+        "worst": 0.0
+      },
+      "layer2": {
+        "echo": 58,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.13468468658152305
+      },
+      "layer4": {
+        "echo": 59,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.21977855030872664
+      },
+      "mean": {
+        "echo": 52,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.22840952655741892
+      },
+      "reverse": {
+        "echo": 52,
+        "joint": 0,
+        "located": 24,
+        "n": 24,
+        "new": 0,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.22840952655741892
+      },
+      "rise": {
+        "echo": 52,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.3675849167615136
+      }
+    },
+    "283000-35": {
+      "absolute": {
+        "echo": 17,
+        "joint": 0,
+        "located": 0,
+        "n": 24,
+        "new": 3,
+        "reported": 24,
+        "ties": 0,
+        "wins": 29,
+        "worst": -0.4418411788433122
+      },
+      "disabled": {
+        "echo": 0,
+        "joint": 0,
+        "located": 0,
+        "n": 24,
+        "new": 0,
+        "reported": 0,
+        "ties": 120,
+        "wins": 0,
+        "worst": 0.0
+      },
+      "layer2": {
+        "echo": 62,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.13424843457569155
+      },
+      "layer4": {
+        "echo": 60,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.2064065286634546
+      },
+      "mean": {
+        "echo": 54,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.23699679694369796
+      },
+      "reverse": {
+        "echo": 50,
+        "joint": 0,
+        "located": 24,
+        "n": 24,
+        "new": 0,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.23699679694369796
+      },
+      "rise": {
+        "echo": 54,
+        "joint": 24,
+        "located": 24,
+        "n": 24,
+        "new": 24,
+        "reported": 24,
+        "ties": 0,
+        "wins": 120,
+        "worst": 0.3872772004517887
+      }
+    },
+    "all": {
+      "absolute": {
+        "echo": 68,
+        "joint": 0,
+        "located": 0,
+        "n": 96,
+        "new": 25,
+        "reported": 96,
+        "ties": 0,
+        "wins": 77,
+        "worst": -0.46495356561301016
+      },
+      "disabled": {
+        "echo": 0,
+        "joint": 0,
+        "located": 0,
+        "n": 96,
+        "new": 0,
+        "reported": 0,
+        "ties": 480,
+        "wins": 0,
+        "worst": 0.0
+      },
+      "layer2": {
+        "echo": 192,
+        "joint": 96,
+        "located": 96,
+        "n": 96,
+        "new": 96,
+        "reported": 96,
+        "ties": 0,
+        "wins": 480,
+        "worst": 0.13424843457569155
+      },
+      "layer4": {
+        "echo": 240,
+        "joint": 96,
+        "located": 96,
+        "n": 96,
+        "new": 96,
+        "reported": 96,
+        "ties": 0,
+        "wins": 480,
+        "worst": 0.18389955082188472
+      },
+      "mean": {
+        "echo": 185,
+        "joint": 96,
+        "located": 96,
+        "n": 96,
+        "new": 96,
+        "reported": 96,
+        "ties": 0,
+        "wins": 480,
+        "worst": 0.16875019193665616
+      },
+      "reverse": {
+        "echo": 225,
+        "joint": 0,
+        "located": 96,
+        "n": 96,
+        "new": 0,
+        "reported": 96,
+        "ties": 0,
+        "wins": 480,
+        "worst": 0.16875019193665616
+      },
+      "rise": {
+        "echo": 185,
+        "joint": 96,
+        "located": 96,
+        "n": 96,
+        "new": 96,
+        "reported": 96,
+        "ties": 0,
+        "wins": 480,
+        "worst": 0.33903178283795193
+      }
+    },
+    "changed": {
+      "absolute": {
+        "echo": 16,
+        "joint": 0,
+        "located": 0,
+        "n": 25,
+        "new": 25,
+        "reported": 25,
+        "ties": 0,
+        "wins": 8,
+        "worst": -0.46495356561301016
+      },
+      "disabled": {
+        "echo": 0,
+        "joint": 0,
+        "located": 0,
+        "n": 25,
+        "new": 0,
+        "reported": 0,
+        "ties": 125,
+        "wins": 0,
+        "worst": 0.0
+      },
+      "layer2": {
+        "echo": 40,
+        "joint": 25,
+        "located": 25,
+        "n": 25,
+        "new": 25,
+        "reported": 25,
+        "ties": 0,
+        "wins": 125,
+        "worst": 0.2865584634246972
+      },
+      "layer4": {
+        "echo": 63,
+        "joint": 25,
+        "located": 25,
+        "n": 25,
+        "new": 25,
+        "reported": 25,
+        "ties": 0,
+        "wins": 125,
+        "worst": 0.5206688053298762
+      },
+      "mean": {
+        "echo": 49,
+        "joint": 25,
+        "located": 25,
+        "n": 25,
+        "new": 25,
+        "reported": 25,
+        "ties": 0,
+        "wins": 125,
+        "worst": 0.42112854188475995
+      },
+      "reverse": {
+        "echo": 59,
+        "joint": 0,
+        "located": 25,
+        "n": 25,
+        "new": 0,
+        "reported": 25,
+        "ties": 0,
+        "wins": 125,
+        "worst": 0.42112854188475995
+      },
+      "rise": {
+        "echo": 49,
+        "joint": 25,
+        "located": 25,
+        "n": 25,
+        "new": 25,
+        "reported": 25,
+        "ties": 0,
+        "wins": 125,
+        "worst": 0.5253102985845235
+      }
+    },
+    "stale": {
+      "absolute": {
+        "echo": 52,
+        "joint": 0,
+        "located": 0,
+        "n": 71,
+        "new": 0,
+        "reported": 71,
+        "ties": 0,
+        "wins": 69,
+        "worst": -0.4418411788433122
+      },
+      "disabled": {
+        "echo": 0,
+        "joint": 0,
+        "located": 0,
+        "n": 71,
+        "new": 0,
+        "reported": 0,
+        "ties": 355,
+        "wins": 0,
+        "worst": 0.0
+      },
+      "layer2": {
+        "echo": 152,
+        "joint": 71,
+        "located": 71,
+        "n": 71,
+        "new": 71,
+        "reported": 71,
+        "ties": 0,
+        "wins": 355,
+        "worst": 0.13424843457569155
+      },
+      "layer4": {
+        "echo": 177,
+        "joint": 71,
+        "located": 71,
+        "n": 71,
+        "new": 71,
+        "reported": 71,
+        "ties": 0,
+        "wins": 355,
+        "worst": 0.18389955082188472
+      },
+      "mean": {
+        "echo": 136,
+        "joint": 71,
+        "located": 71,
+        "n": 71,
+        "new": 71,
+        "reported": 71,
+        "ties": 0,
+        "wins": 355,
+        "worst": 0.16875019193665616
+      },
+      "reverse": {
+        "echo": 166,
+        "joint": 0,
+        "located": 71,
+        "n": 71,
+        "new": 0,
+        "reported": 71,
+        "ties": 0,
+        "wins": 355,
+        "worst": 0.16875019193665616
+      },
+      "rise": {
+        "echo": 136,
+        "joint": 71,
+        "located": 71,
+        "n": 71,
+        "new": 71,
+        "reported": 71,
+        "ties": 0,
+        "wins": 355,
+        "worst": 0.33903178283795193
+      }
+    }
+  },
+  "checks": {
+    "disabled": true,
+    "joint": true,
+    "known": true
+  },
+  "passed": true
+}
