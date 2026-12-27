@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1247 · 末步动量与历史读数](research/inherit_1247/REVIEW.md)**　在相同前五步后，只清第六步继承动量修复了唯一错读，末条两层分歧从 5 次降到 4 次。单独移除待写输入原有读数也修复错读，分歧为零。附[独立复算](research/inherit_1247/audit.py)和[逐例对照](research/inherit_1247/results/decisions.json.gz)。
+
 **[T1246 · 分层回读分歧的代价](research/disagreement_1246/REVIEW.md)**　更正前两层有 5 次分歧，覆盖已知的 1 次错读，另有 4 次正确回读会被误拒。普通更正后 146 次错读中有 109 次两层一致却都错。附[独立复算](research/disagreement_1246/audit.py)和[逐例对照](research/disagreement_1246/results/decisions.json.gz)。
 
 **[T1245 · 新组合更正复验](research/novel_1245/REVIEW.md)**　换组合后，定向更正的新值回读与未教目标均为 96/96，普通写入两项均为 21/96。更正前有一次把刚收到的 1 读成 2，六项回读共 575/576，未达到全对要求，整轮未过。附[独立复算](research/novel_1245/audit.py)和[逐例对照](research/novel_1245/results/decisions.json.gz)。
