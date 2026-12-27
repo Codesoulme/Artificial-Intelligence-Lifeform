@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1252 · 分开测量移除与写入](research/stages_1252/REVIEW.md)**　更正阶段主组 11 次先前回执从对变错，全部发生在移除之后的写入环节。直接写入重现其中 6 次，新值正确数却从 288 降到 201。附[独立复算](research/stages_1252/audit.py)和[逐例对照](research/stages_1252/results/decisions.json.gz)。
+
 **[T1251 · 回读损伤与自行恢复](research/damage_1251/REVIEW.md)**　18 次先前回执错读拆为 13 次从对变错和 5 次持续错读。13 次中 8 次发生在另一任务写入后。另有 8 道未教题在三项均读对时仍答错。附[独立复算](research/damage_1251/audit.py)和[逐例对照](research/damage_1251/results/decisions.json.gz)。
 
 **[T1250 · 连续三次局部更正](research/successive_1250/REVIEW.md)**　主方案九步全对 78/96 段。每次刚教的回执 864/864 读对，先前改值保持 288/288，但其他已教项错读 18 次，可确定目标 727/752，复验未通过。附[独立复算](research/successive_1250/audit.py)和[逐例对照](research/successive_1250/results/decisions.json.gz)。
