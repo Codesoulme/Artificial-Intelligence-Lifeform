@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1248 · 连续写入与非交替教学](research/stream_1248/REVIEW.md)**　清动量让可确定的未教题从 380/384 提至 384/384，但刚教的回执错读从 8 次增至 9 次。三组均未通过。附[独立复算](research/stream_1248/audit.py)和[逐例对照](research/stream_1248/results/decisions.json.gz)。
+
 **[T1247 · 末步动量与历史读数](research/inherit_1247/REVIEW.md)**　在相同前五步后，只清第六步继承动量修复了唯一错读，末条两层分歧从 5 次降到 4 次。单独移除待写输入原有读数也修复错读，分歧为零。附[独立复算](research/inherit_1247/audit.py)和[逐例对照](research/inherit_1247/results/decisions.json.gz)。
 
 **[T1246 · 分层回读分歧的代价](research/disagreement_1246/REVIEW.md)**　更正前两层有 5 次分歧，覆盖已知的 1 次错读，另有 4 次正确回读会被误拒。普通更正后 146 次错读中有 109 次两层一致却都错。附[独立复算](research/disagreement_1246/audit.py)和[逐例对照](research/disagreement_1246/results/decisions.json.gz)。
