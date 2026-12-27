@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1262 · 新学一项时也检查先前记忆](research/early_1262/REVIEW.md)**　将保护提前到第二步，等权读法在 384 段中九步全过 384 段，原范围为 381 段。初教保护 3 步，更正保护 21 步。达到已知开发样本判据。附[独立复算](research/early_1262/audit.py)和[逐例对照](research/early_1262/results/decisions.json.gz)。
+
 **[T1261 · 两层读数怎样合并](research/blend_1261/REVIEW.md)**　旧经历选出第二层 57%、第四层 43%。等权组 5 次误读、4 次误拒，拟合后各剩 2 次，九步全对从 381/384 升至 383/384。未过全对判据。附[独立复算](research/blend_1261/audit.py)和[逐例对照](research/blend_1261/results/decisions.json.gz)。
 
 **[T1260 · 平局暂缓的适用范围](research/ties_1260/REVIEW.md)**　冻结参数后，最高正分并列时暂缓，消除了压力题的 208 次误答。精确算术核验覆盖 2 至 64 类的合法计数。旧模型题仍有 4 次误拒。附[独立复算](research/ties_1260/audit.py)和[逐例对照](research/ties_1260/results/decisions.json.gz)。

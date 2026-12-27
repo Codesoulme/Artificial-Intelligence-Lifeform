@@ -1,0 +1,331 @@
+{
+  "changes": {
+    "aa-283000-34-14-6": {
+      "base": [
+        "item1",
+        "target0"
+      ],
+      "early": [],
+      "earlyFit": [],
+      "fit": []
+    },
+    "aa-283000-35-14-5": {
+      "base": [
+        "item1"
+      ],
+      "early": [],
+      "earlyFit": [],
+      "fit": []
+    },
+    "aa-283000-35-14-6": {
+      "base": [
+        "item1",
+        "target0"
+      ],
+      "early": [],
+      "earlyFit": [],
+      "fit": []
+    },
+    "ba-283000-35-00-5": {
+      "base": [
+        "item3",
+        "target1"
+      ],
+      "early": [],
+      "earlyFit": [],
+      "fit": [
+        "item3",
+        "target1"
+      ]
+    },
+    "ba-283000-35-00-6": {
+      "base": [
+        "item3",
+        "target1"
+      ],
+      "early": [],
+      "earlyFit": [],
+      "fit": [
+        "item3",
+        "target1"
+      ]
+    }
+  },
+  "counts": {
+    "blocked": 0,
+    "damage": 25,
+    "early": 3,
+    "late": 21,
+    "newFork": 3,
+    "prevented": 25,
+    "restored": 0,
+    "worsened": 0
+  },
+  "groups": {
+    "aa-base": {
+      "fixed": 0,
+      "forgot": 0,
+      "lost": 0,
+      "miss": 2,
+      "n": 864,
+      "perfect": 94,
+      "previous": 3
+    },
+    "aa-early": {
+      "fixed": 5,
+      "lost": 0,
+      "n": 864,
+      "perfect": 96
+    },
+    "aa-earlyFit": {
+      "fixed": 5,
+      "lost": 0,
+      "n": 864,
+      "perfect": 96
+    },
+    "aa-fit": {
+      "fixed": 5,
+      "lost": 0,
+      "n": 864,
+      "perfect": 96
+    },
+    "ab-base": {
+      "fixed": 0,
+      "lost": 0,
+      "n": 864,
+      "perfect": 96
+    },
+    "ab-early": {
+      "fixed": 0,
+      "lost": 0,
+      "n": 864,
+      "perfect": 96
+    },
+    "ab-earlyFit": {
+      "fixed": 0,
+      "lost": 0,
+      "n": 864,
+      "perfect": 96
+    },
+    "ab-fit": {
+      "fixed": 0,
+      "lost": 0,
+      "n": 864,
+      "perfect": 96
+    },
+    "all-base": {
+      "fixed": 0,
+      "forgot": 0,
+      "lost": 0,
+      "miss": 4,
+      "n": 3456,
+      "perfect": 381,
+      "previous": 5
+    },
+    "all-early": {
+      "fixed": 9,
+      "lost": 0,
+      "n": 3456,
+      "perfect": 384
+    },
+    "all-earlyFit": {
+      "fixed": 9,
+      "lost": 0,
+      "n": 3456,
+      "perfect": 384
+    },
+    "all-fit": {
+      "fixed": 5,
+      "forgot": 0,
+      "lost": 0,
+      "miss": 2,
+      "n": 3456,
+      "perfect": 383,
+      "previous": 2
+    },
+    "ba-base": {
+      "fixed": 0,
+      "forgot": 0,
+      "lost": 0,
+      "miss": 2,
+      "n": 864,
+      "perfect": 95,
+      "previous": 2
+    },
+    "ba-early": {
+      "fixed": 4,
+      "lost": 0,
+      "n": 864,
+      "perfect": 96
+    },
+    "ba-earlyFit": {
+      "fixed": 4,
+      "lost": 0,
+      "n": 864,
+      "perfect": 96
+    },
+    "ba-fit": {
+      "fixed": 0,
+      "forgot": 0,
+      "lost": 0,
+      "miss": 2,
+      "n": 864,
+      "perfect": 95,
+      "previous": 2
+    },
+    "bb-base": {
+      "fixed": 0,
+      "lost": 0,
+      "n": 864,
+      "perfect": 96
+    },
+    "bb-early": {
+      "fixed": 0,
+      "lost": 0,
+      "n": 864,
+      "perfect": 96
+    },
+    "bb-earlyFit": {
+      "fixed": 0,
+      "lost": 0,
+      "n": 864,
+      "perfect": 96
+    },
+    "bb-fit": {
+      "fixed": 0,
+      "lost": 0,
+      "n": 864,
+      "perfect": 96
+    },
+    "live-base": {
+      "fixed": 0,
+      "forgot": 0,
+      "lost": 0,
+      "miss": 4,
+      "n": 216,
+      "perfect": 21,
+      "previous": 5
+    },
+    "live-early": {
+      "fixed": 9,
+      "lost": 0,
+      "n": 216,
+      "perfect": 24
+    },
+    "live-earlyFit": {
+      "fixed": 9,
+      "lost": 0,
+      "n": 216,
+      "perfect": 24
+    },
+    "live-fit": {
+      "fixed": 5,
+      "forgot": 0,
+      "lost": 0,
+      "miss": 2,
+      "n": 216,
+      "perfect": 23,
+      "previous": 2
+    },
+    "reused-base": {
+      "fixed": 0,
+      "lost": 0,
+      "n": 3240,
+      "perfect": 360
+    },
+    "reused-early": {
+      "fixed": 0,
+      "lost": 0,
+      "n": 3240,
+      "perfect": 360
+    },
+    "reused-earlyFit": {
+      "fixed": 0,
+      "lost": 0,
+      "n": 3240,
+      "perfect": 360
+    },
+    "reused-fit": {
+      "fixed": 0,
+      "lost": 0,
+      "n": 3240,
+      "perfect": 360
+    }
+  },
+  "passes": true,
+  "triggers": {
+    "aa-283000-34-03-7": [
+      3
+    ],
+    "aa-283000-34-05-7": [
+      3
+    ],
+    "aa-283000-34-14-6": [
+      1
+    ],
+    "aa-283000-35-00-8": [
+      1
+    ],
+    "aa-283000-35-03-7": [
+      3
+    ],
+    "aa-283000-35-04-9": [
+      5
+    ],
+    "aa-283000-35-07-9": [
+      5
+    ],
+    "aa-283000-35-10-9": [
+      5
+    ],
+    "aa-283000-35-13-9": [
+      5
+    ],
+    "aa-283000-35-14-5": [
+      1
+    ],
+    "aa-283000-35-16-9": [
+      5
+    ],
+    "aa-283000-35-19-9": [
+      5
+    ],
+    "ba-283000-34-03-9": [
+      2,
+      4
+    ],
+    "ba-283000-34-12-9": [
+      5
+    ],
+    "ba-283000-34-16-9": [
+      3
+    ],
+    "ba-283000-35-00-5": [
+      3
+    ],
+    "ba-283000-35-00-8": [
+      5
+    ],
+    "ba-283000-35-03-8": [
+      4
+    ],
+    "ba-283000-35-05-8": [
+      5
+    ],
+    "ba-283000-35-06-9": [
+      5
+    ],
+    "ba-283000-35-12-8": [
+      5
+    ],
+    "ba-283000-35-16-9": [
+      3
+    ],
+    "ba-283000-35-17-8": [
+      5
+    ],
+    "ba-283000-35-17-9": [
+      5
+    ]
+  }
+}
