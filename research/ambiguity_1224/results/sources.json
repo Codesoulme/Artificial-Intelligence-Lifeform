@@ -1,0 +1,11 @@
+{
+  "research/ambiguity_1224/PLAN.md": "178ed8f586cb4ee9d28420ff5bd674e8ae04ae34e24a0bd0ff678e2f86873128",
+  "research/ambiguity_1224/audit.py": "e632b08541c43948324f913736afaab51154b6249df279f51e937c934dc2eab4",
+  "research/ambiguity_1224/enumerate_rules.py": "eba4ed3a07573a6d65512b91b215e1820a23635fec251ae5a972bf459cebd451",
+  "research/scope_1223/results/282000-cue-c34/trace.json.gz": "6ceab547a9c903ed605eb5e0bbc03d156be3e49326993276f70417f2d03faf10",
+  "research/scope_1223/results/282000-cue-c35/trace.json.gz": "8d8bc9961e2bb3385cfd32944112066382bdbaf7534d1e6f575ae3d9ceb29a7c",
+  "research/scope_1223/results/283000-cue-c34/trace.json.gz": "e50bd86d5f7ea940f887d6079ba90f7971207e94422fd67d43c33232beb6a8ce",
+  "research/scope_1223/results/283000-cue-c35/trace.json.gz": "b6cf4dda7f21a9a791cd00cf04226cbd6709bbfc562fa7bbe9d2d0cf38a71359",
+  "research/scope_1223/results/records.json": "6395ad473897b5116f20fd06f81fc19b36abcd31461ec2ab3bccf728b5732140",
+  "research/scope_1223/results/score.json": "4bc9f3a9a7a6a281c528bee57fb0f8a8a7502750666f536c13c7dc4e99af1a9e"
+}

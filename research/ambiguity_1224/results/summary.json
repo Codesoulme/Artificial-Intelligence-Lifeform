@@ -1,0 +1,1878 @@
+{
+  "decision": {
+    "exclude": false,
+    "prediction": true
+  },
+  "results": {
+    "balanced": {
+      "distinct": [
+        {
+          "ambiguousFamily": [
+            1,
+            1
+          ],
+          "bestHalf": [
+            4,
+            29
+          ],
+          "family": [
+            1,
+            2
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                4,
+                29
+              ],
+              "totalError": [
+                4,
+                29
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                4,
+                29
+              ],
+              "totalError": [
+                4,
+                29
+              ]
+            }
+          },
+          "target": [
+            25,
+            87
+          ],
+          "weight": 1392
+        },
+        {
+          "ambiguousFamily": [
+            25,
+            29
+          ],
+          "bestHalf": [
+            3,
+            25
+          ],
+          "family": [
+            37,
+            58
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                4,
+                29
+              ],
+              "totalError": [
+                4,
+                29
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                25,
+                29
+              ],
+              "risk": [
+                3,
+                25
+              ],
+              "totalError": [
+                3,
+                29
+              ]
+            }
+          },
+          "target": [
+            21,
+            58
+          ],
+          "weight": 1392
+        },
+        {
+          "ambiguousFamily": [
+            19,
+            29
+          ],
+          "bestHalf": [
+            3,
+            38
+          ],
+          "family": [
+            49,
+            58
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                4,
+                29
+              ],
+              "totalError": [
+                4,
+                29
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                19,
+                29
+              ],
+              "risk": [
+                3,
+                38
+              ],
+              "totalError": [
+                3,
+                58
+              ]
+            }
+          },
+          "target": [
+            17,
+            29
+          ],
+          "weight": 1392
+        }
+      ],
+      "reask": [
+        {
+          "ambiguousFamily": [
+            1,
+            1
+          ],
+          "bestHalf": [
+            4,
+            29
+          ],
+          "family": [
+            1,
+            2
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                4,
+                29
+              ],
+              "totalError": [
+                4,
+                29
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                4,
+                29
+              ],
+              "totalError": [
+                4,
+                29
+              ]
+            }
+          },
+          "target": [
+            25,
+            87
+          ],
+          "weight": 1392
+        },
+        {
+          "ambiguousFamily": [
+            1,
+            1
+          ],
+          "bestHalf": [
+            4,
+            29
+          ],
+          "family": [
+            1,
+            2
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                4,
+                29
+              ],
+              "totalError": [
+                4,
+                29
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                4,
+                29
+              ],
+              "totalError": [
+                4,
+                29
+              ]
+            }
+          },
+          "target": [
+            25,
+            87
+          ],
+          "weight": 1392
+        },
+        {
+          "ambiguousFamily": [
+            1,
+            1
+          ],
+          "bestHalf": [
+            4,
+            29
+          ],
+          "family": [
+            1,
+            2
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                4,
+                29
+              ],
+              "totalError": [
+                4,
+                29
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                4,
+                29
+              ],
+              "totalError": [
+                4,
+                29
+              ]
+            }
+          },
+          "target": [
+            25,
+            87
+          ],
+          "weight": 1392
+        }
+      ],
+      "replay": {
+        "mask": 9216,
+        "native": 16600,
+        "off": 16704,
+        "scoped": 19200,
+        "total": 66816
+      }
+    },
+    "repeated": {
+      "distinct": [
+        {
+          "ambiguousFamily": [
+            0,
+            1
+          ],
+          "bestHalf": [
+            8,
+            29
+          ],
+          "family": [
+            1,
+            1
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                8,
+                29
+              ],
+              "totalError": [
+                8,
+                29
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                8,
+                29
+              ],
+              "totalError": [
+                8,
+                29
+              ]
+            }
+          },
+          "target": [
+            8,
+            29
+          ],
+          "weight": 232
+        },
+        {
+          "ambiguousFamily": [
+            0,
+            1
+          ],
+          "bestHalf": [
+            54,
+            203
+          ],
+          "family": [
+            1,
+            1
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                8,
+                29
+              ],
+              "totalError": [
+                8,
+                29
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                21,
+                29
+              ],
+              "risk": [
+                2,
+                7
+              ],
+              "totalError": [
+                6,
+                29
+              ]
+            }
+          },
+          "target": [
+            8,
+            29
+          ],
+          "weight": 232
+        },
+        {
+          "ambiguousFamily": [
+            0,
+            1
+          ],
+          "bestHalf": [
+            1,
+            4
+          ],
+          "family": [
+            1,
+            1
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                8,
+                29
+              ],
+              "totalError": [
+                8,
+                29
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                9,
+                29
+              ],
+              "risk": [
+                1,
+                3
+              ],
+              "totalError": [
+                3,
+                29
+              ]
+            }
+          },
+          "target": [
+            8,
+            29
+          ],
+          "weight": 232
+        }
+      ],
+      "reask": [
+        {
+          "ambiguousFamily": [
+            0,
+            1
+          ],
+          "bestHalf": [
+            8,
+            29
+          ],
+          "family": [
+            1,
+            1
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                8,
+                29
+              ],
+              "totalError": [
+                8,
+                29
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                8,
+                29
+              ],
+              "totalError": [
+                8,
+                29
+              ]
+            }
+          },
+          "target": [
+            8,
+            29
+          ],
+          "weight": 232
+        },
+        {
+          "ambiguousFamily": [
+            0,
+            1
+          ],
+          "bestHalf": [
+            8,
+            29
+          ],
+          "family": [
+            1,
+            1
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                8,
+                29
+              ],
+              "totalError": [
+                8,
+                29
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                8,
+                29
+              ],
+              "totalError": [
+                8,
+                29
+              ]
+            }
+          },
+          "target": [
+            8,
+            29
+          ],
+          "weight": 232
+        },
+        {
+          "ambiguousFamily": [
+            0,
+            1
+          ],
+          "bestHalf": [
+            8,
+            29
+          ],
+          "family": [
+            1,
+            1
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                8,
+                29
+              ],
+              "totalError": [
+                8,
+                29
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                8,
+                29
+              ],
+              "totalError": [
+                8,
+                29
+              ]
+            }
+          },
+          "target": [
+            8,
+            29
+          ],
+          "weight": 232
+        }
+      ],
+      "replay": {
+        "mask": 3072,
+        "native": 2788,
+        "off": 2784,
+        "scoped": 2688,
+        "total": 11136
+      }
+    },
+    "uniform": {
+      "distinct": [
+        {
+          "ambiguousFamily": [
+            1,
+            1
+          ],
+          "bestHalf": [
+            1,
+            4
+          ],
+          "family": [
+            29,
+            32
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                1,
+                4
+              ],
+              "totalError": [
+                1,
+                4
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                1,
+                4
+              ],
+              "totalError": [
+                1,
+                4
+              ]
+            }
+          },
+          "target": [
+            1,
+            4
+          ],
+          "weight": 256
+        },
+        {
+          "ambiguousFamily": [
+            3,
+            4
+          ],
+          "bestHalf": [
+            1,
+            4
+          ],
+          "family": [
+            29,
+            32
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                1,
+                4
+              ],
+              "totalError": [
+                1,
+                4
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                3,
+                4
+              ],
+              "risk": [
+                1,
+                4
+              ],
+              "totalError": [
+                3,
+                16
+              ]
+            }
+          },
+          "target": [
+            1,
+            4
+          ],
+          "weight": 256
+        },
+        {
+          "ambiguousFamily": [
+            3,
+            8
+          ],
+          "bestHalf": [
+            1,
+            4
+          ],
+          "family": [
+            29,
+            32
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                1,
+                4
+              ],
+              "totalError": [
+                1,
+                4
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                3,
+                8
+              ],
+              "risk": [
+                1,
+                4
+              ],
+              "totalError": [
+                3,
+                32
+              ]
+            }
+          },
+          "target": [
+            1,
+            4
+          ],
+          "weight": 256
+        }
+      ],
+      "reask": [
+        {
+          "ambiguousFamily": [
+            1,
+            1
+          ],
+          "bestHalf": [
+            1,
+            4
+          ],
+          "family": [
+            29,
+            32
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                1,
+                4
+              ],
+              "totalError": [
+                1,
+                4
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                1,
+                4
+              ],
+              "totalError": [
+                1,
+                4
+              ]
+            }
+          },
+          "target": [
+            1,
+            4
+          ],
+          "weight": 256
+        },
+        {
+          "ambiguousFamily": [
+            1,
+            1
+          ],
+          "bestHalf": [
+            1,
+            4
+          ],
+          "family": [
+            29,
+            32
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                1,
+                4
+              ],
+              "totalError": [
+                1,
+                4
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                1,
+                4
+              ],
+              "totalError": [
+                1,
+                4
+              ]
+            }
+          },
+          "target": [
+            1,
+            4
+          ],
+          "weight": 256
+        },
+        {
+          "ambiguousFamily": [
+            1,
+            1
+          ],
+          "bestHalf": [
+            1,
+            4
+          ],
+          "family": [
+            29,
+            32
+          ],
+          "guaranteed": [
+            0,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                1,
+                4
+              ],
+              "totalError": [
+                1,
+                4
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                1,
+                4
+              ],
+              "totalError": [
+                1,
+                4
+              ]
+            }
+          },
+          "target": [
+            1,
+            4
+          ],
+          "weight": 256
+        }
+      ],
+      "replay": {
+        "mask": 3072,
+        "native": 3072,
+        "off": 3072,
+        "scoped": 3072,
+        "total": 12288
+      }
+    },
+    "unique": {
+      "distinct": [
+        {
+          "ambiguousFamily": [
+            0,
+            1
+          ],
+          "bestHalf": [
+            0,
+            1
+          ],
+          "family": [
+            1,
+            1
+          ],
+          "guaranteed": [
+            1,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            }
+          },
+          "target": [
+            1,
+            3
+          ],
+          "weight": 24
+        },
+        {
+          "ambiguousFamily": [
+            0,
+            1
+          ],
+          "bestHalf": [
+            0,
+            1
+          ],
+          "family": [
+            1,
+            1
+          ],
+          "guaranteed": [
+            1,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            }
+          },
+          "target": [
+            1,
+            2
+          ],
+          "weight": 24
+        },
+        {
+          "ambiguousFamily": [
+            0,
+            1
+          ],
+          "bestHalf": [
+            0,
+            1
+          ],
+          "family": [
+            1,
+            1
+          ],
+          "guaranteed": [
+            1,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            }
+          },
+          "target": [
+            1,
+            1
+          ],
+          "weight": 24
+        }
+      ],
+      "reask": [
+        {
+          "ambiguousFamily": [
+            0,
+            1
+          ],
+          "bestHalf": [
+            0,
+            1
+          ],
+          "family": [
+            1,
+            1
+          ],
+          "guaranteed": [
+            1,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            }
+          },
+          "target": [
+            1,
+            3
+          ],
+          "weight": 24
+        },
+        {
+          "ambiguousFamily": [
+            0,
+            1
+          ],
+          "bestHalf": [
+            0,
+            1
+          ],
+          "family": [
+            1,
+            1
+          ],
+          "guaranteed": [
+            1,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            }
+          },
+          "target": [
+            1,
+            3
+          ],
+          "weight": 24
+        },
+        {
+          "ambiguousFamily": [
+            0,
+            1
+          ],
+          "bestHalf": [
+            0,
+            1
+          ],
+          "family": [
+            1,
+            1
+          ],
+          "guaranteed": [
+            1,
+            1
+          ],
+          "policies": {
+            "always": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "never": {
+              "coverage": [
+                0,
+                1
+              ],
+              "risk": null,
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "risk05": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            },
+            "untilRepeat": {
+              "coverage": [
+                1,
+                1
+              ],
+              "risk": [
+                0,
+                1
+              ],
+              "totalError": [
+                0,
+                1
+              ]
+            }
+          },
+          "target": [
+            1,
+            3
+          ],
+          "weight": 24
+        }
+      ],
+      "replay": {
+        "mask": 0,
+        "native": 284,
+        "off": 288,
+        "scoped": 384,
+        "total": 1152
+      }
+    }
+  }
+}
