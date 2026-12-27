@@ -1,0 +1,13 @@
+{
+  "research/learned_1258/PLAN.md": "48422b561285a6b10ba556cb26c5ff09e6d92ce3636e0f6b5fe21599ab183b3f",
+  "research/learned_1258/audit.py": "dade4ed275dd5224db36ef2215b50d1fb2122a778dab0e77640b3afa65edae5a",
+  "research/learned_1258/readout.py": "d53adfe1994979a01dc1b94de90dad1bed6ed979efb1e216c6523edf30059374",
+  "research/learned_1258/score.py": "a459cb4c9742290eb0fe2d51a210c894656b8c9b1b89d8ce7d2a09aef419713d",
+  "research/stream_1248/results/282000-c34-clear.json.gz": "80761981c729353ccde4867fc5233e641c2c450377ab845b1c53631bc754b4f1",
+  "research/stream_1248/results/282000-c35-clear.json.gz": "3d632f303cb214b0bff6d9abbd854e1c8936f938773525117a4fa308e6eca029",
+  "research/stream_1248/results/283000-c34-clear.json.gz": "6632df8eecc9fa04b0242e2fae02ad21e88dac35db23de333c6ba2d29a3ca3a1",
+  "research/stream_1248/results/283000-c35-clear.json.gz": "f3f38b4ce6ba518853411e219674acdb015cf9dc1804b38b8121ef53a84cd4bd",
+  "research/stream_1248/results/records.json": "c38537d4e8bed9403f727d8de576c98fa40363688e8aa7681c4594cdf9024447",
+  "research/trigger_1257/results/decisions.json.gz": "2275bacad20b51f8b6b401edcf2db1c5db3eaca2e1c81b19f65ce64ce77d050d",
+  "research/trigger_1257/results/records.json": "5cd465037a6957c602a20e7a51981144f6bfd5682d3c112cb173d05288749373"
+}
