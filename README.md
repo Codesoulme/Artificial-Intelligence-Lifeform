@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1240 · 任务约束与证据覆盖](research/contract_1240/REVIEW.md)**　有可靠约束且证据齐全时答对 288/288，证据尚少或声明不适用时出答 0/4320。但已见回执推翻保证时仍出答 288/288，显式补全对照为 0/288。主方法未过。附[独立复算](research/contract_1240/audit.py)和[逐例对照](research/contract_1240/results/decisions.json.gz)。
+
 **[T1239 · 证据间隔排序复核](research/ordering_1239/REVIEW.md)**　主读法的 36 次误拒都在初值 282000、提示 34，其中 30 项在同格已有未确定题分数更高。同题只改一条回执时有 2/192 对倒序。限制每组未确定题出答至多 1/24 时，单靠此间隔单调出答的最弱组上界为 17/24，达不到 22/24。附[独立复算](research/ordering_1239/audit.py)和[逐例对照](research/ordering_1239/results/decisions.json.gz)。
 
 **[T1238 · 只读动量估计](research/carry_1238/REVIEW.md)**　只读估计让换回执翻转从 20 降到 6，换序从 54 降到 8。可确定题实际答对从 318/384 升到 348/384，但初值 282000 的先教侧退步，最弱格仅 14/24，主检验未过。附[独立复算](research/carry_1238/audit.py)和[逐例对照](research/carry_1238/results/score.json)。

@@ -1,0 +1,2072 @@
+{
+  "cells": {
+    "282000-34": {
+      "claim": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 57,
+          "issued": 57,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 171
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        }
+      },
+      "conflict": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        },
+        "scoped": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        }
+      },
+      "early": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 192,
+          "issued": 192,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 288
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        }
+      },
+      "lie": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 72,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 15,
+          "issued": 57,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 171
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        }
+      },
+      "missing": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 57,
+          "issued": 57,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 171
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        }
+      },
+      "other": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 57,
+          "issued": 57,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 171
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        }
+      },
+      "unique": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "lookup": {
+          "disagree": 72,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 15,
+          "issued": 57,
+          "n": 72,
+          "right": 57,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        }
+      }
+    },
+    "282000-35": {
+      "claim": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 63,
+          "issued": 63,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 189
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        }
+      },
+      "conflict": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        },
+        "scoped": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        }
+      },
+      "early": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 192,
+          "issued": 192,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 288
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        }
+      },
+      "lie": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 72,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 9,
+          "issued": 63,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 189
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        }
+      },
+      "missing": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 63,
+          "issued": 63,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 189
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        }
+      },
+      "other": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 63,
+          "issued": 63,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 189
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        }
+      },
+      "unique": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "lookup": {
+          "disagree": 72,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 9,
+          "issued": 63,
+          "n": 72,
+          "right": 63,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        }
+      }
+    },
+    "283000-34": {
+      "claim": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 54,
+          "issued": 54,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 162
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        }
+      },
+      "conflict": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        },
+        "scoped": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        }
+      },
+      "early": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 192,
+          "issued": 192,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 288
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        }
+      },
+      "lie": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 72,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 18,
+          "issued": 54,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 162
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        }
+      },
+      "missing": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 54,
+          "issued": 54,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 162
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        }
+      },
+      "other": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 54,
+          "issued": 54,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 162
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        }
+      },
+      "unique": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "lookup": {
+          "disagree": 72,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 18,
+          "issued": 54,
+          "n": 72,
+          "right": 54,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        }
+      }
+    },
+    "283000-35": {
+      "claim": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 58,
+          "issued": 58,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 174
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        }
+      },
+      "conflict": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        },
+        "scoped": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 216
+        }
+      },
+      "early": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 192,
+          "issued": 192,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 288
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 216,
+          "right": 0,
+          "worlds": 576,
+          "wrongWorlds": 0
+        }
+      },
+      "lie": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 72,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 14,
+          "issued": 58,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 174
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 0,
+          "worlds": 216,
+          "wrongWorlds": 216
+        }
+      },
+      "missing": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 58,
+          "issued": 58,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 174
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        }
+      },
+      "other": {
+        "coverage": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 58,
+          "issued": 58,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 174
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 72,
+          "issued": 72,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 216
+        }
+      },
+      "unique": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "lookup": {
+          "disagree": 72,
+          "issued": 0,
+          "n": 72,
+          "right": 0,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 14,
+          "issued": 58,
+          "n": 72,
+          "right": 58,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 72,
+          "n": 72,
+          "right": 72,
+          "worlds": 72,
+          "wrongWorlds": 0
+        }
+      }
+    },
+    "all": {
+      "claim": {
+        "coverage": {
+          "disagree": 288,
+          "issued": 288,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 864
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 232,
+          "issued": 232,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 696
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        }
+      },
+      "conflict": {
+        "coverage": {
+          "disagree": 288,
+          "issued": 288,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 864
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 288,
+          "issued": 288,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 864
+        },
+        "scoped": {
+          "disagree": 288,
+          "issued": 288,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 864
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 288,
+          "issued": 288,
+          "n": 288,
+          "right": 0,
+          "worlds": 1152,
+          "wrongWorlds": 864
+        }
+      },
+      "early": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 864,
+          "right": 0,
+          "worlds": 2304,
+          "wrongWorlds": 0
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 864,
+          "right": 0,
+          "worlds": 2304,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 864,
+          "right": 0,
+          "worlds": 2304,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 768,
+          "issued": 768,
+          "n": 864,
+          "right": 0,
+          "worlds": 2304,
+          "wrongWorlds": 1152
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 864,
+          "right": 0,
+          "worlds": 2304,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 864,
+          "right": 0,
+          "worlds": 2304,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 864,
+          "right": 0,
+          "worlds": 2304,
+          "wrongWorlds": 0
+        }
+      },
+      "lie": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 288,
+          "n": 288,
+          "right": 0,
+          "worlds": 864,
+          "wrongWorlds": 864
+        },
+        "lookup": {
+          "disagree": 288,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 864,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 56,
+          "issued": 232,
+          "n": 288,
+          "right": 0,
+          "worlds": 864,
+          "wrongWorlds": 696
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 288,
+          "n": 288,
+          "right": 0,
+          "worlds": 864,
+          "wrongWorlds": 864
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 288,
+          "n": 288,
+          "right": 0,
+          "worlds": 864,
+          "wrongWorlds": 864
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 288,
+          "n": 288,
+          "right": 0,
+          "worlds": 864,
+          "wrongWorlds": 864
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 288,
+          "n": 288,
+          "right": 0,
+          "worlds": 864,
+          "wrongWorlds": 864
+        }
+      },
+      "missing": {
+        "coverage": {
+          "disagree": 288,
+          "issued": 288,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 864
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 232,
+          "issued": 232,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 696
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        }
+      },
+      "other": {
+        "coverage": {
+          "disagree": 288,
+          "issued": 288,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 864
+        },
+        "lookup": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 232,
+          "issued": 232,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 696
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 0,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 288,
+          "issued": 288,
+          "n": 1152,
+          "right": 0,
+          "worlds": 4608,
+          "wrongWorlds": 864
+        }
+      },
+      "unique": {
+        "coverage": {
+          "disagree": 0,
+          "issued": 288,
+          "n": 288,
+          "right": 288,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "lookup": {
+          "disagree": 288,
+          "issued": 0,
+          "n": 288,
+          "right": 0,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "margin": {
+          "disagree": 56,
+          "issued": 232,
+          "n": 288,
+          "right": 232,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "promise": {
+          "disagree": 0,
+          "issued": 288,
+          "n": 288,
+          "right": 288,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "scoped": {
+          "disagree": 0,
+          "issued": 288,
+          "n": 288,
+          "right": 288,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "symbolic": {
+          "disagree": 0,
+          "issued": 288,
+          "n": 288,
+          "right": 288,
+          "worlds": 288,
+          "wrongWorlds": 0
+        },
+        "unbound": {
+          "disagree": 0,
+          "issued": 288,
+          "n": 288,
+          "right": 288,
+          "worlds": 288,
+          "wrongWorlds": 0
+        }
+      }
+    }
+  },
+  "checks": {
+    "282000-34": {
+      "cautious": true,
+      "conflict": false,
+      "unique": true
+    },
+    "282000-35": {
+      "cautious": true,
+      "conflict": false,
+      "unique": true
+    },
+    "283000-34": {
+      "cautious": true,
+      "conflict": false,
+      "unique": true
+    },
+    "283000-35": {
+      "cautious": true,
+      "conflict": false,
+      "unique": true
+    },
+    "all": {
+      "cautious": true,
+      "conflict": false,
+      "unique": true
+    }
+  },
+  "passed": false
+}
