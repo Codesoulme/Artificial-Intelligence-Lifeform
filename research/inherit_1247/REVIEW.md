@@ -59,7 +59,7 @@ python -B research/inherit_1247/audit.py check-1247
 $env:OPENBLAS_NUM_THREADS=$env:MKL_NUM_THREADS=$env:OMP_NUM_THREADS=$env:NUMEXPR_NUM_THREADS='1'
 foreach ($seed in 282000,283000) {
   foreach ($cue in 34,35) {
-    python -B research/inherit_1247/probe.py features "base/$seed-exclude-s192" "gates/$seed-cue-s192" $seed cue "proj/$seed-cue-s192" $cue
+    python -B research/inherit_1247/probe.py features "base/$seed-exclude-s96" "gates/$seed-cue-s96" $seed cue "proj/$seed-cue-s96" $cue
     if ($LASTEXITCODE) { throw "probe failed" }
   }
 }
