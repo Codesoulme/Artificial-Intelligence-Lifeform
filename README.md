@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1253 · 保护其余五个输入](research/shield_1253/REVIEW.md)**　主组更正阶段的新损伤从 11 次降至 0，九步全对由 78/96 提到 93/96。保护判据通过，整段仍未全过。附[独立复算](research/shield_1253/audit.py)和[逐例对照](research/shield_1253/results/decisions.json.gz)。
+
 **[T1252 · 分开测量移除与写入](research/stages_1252/REVIEW.md)**　更正阶段主组 11 次先前回执从对变错，全部发生在移除之后的写入环节。直接写入重现其中 6 次，新值正确数却从 288 降到 201。附[独立复算](research/stages_1252/audit.py)和[逐例对照](research/stages_1252/results/decisions.json.gz)。
 
 **[T1251 · 回读损伤与自行恢复](research/damage_1251/REVIEW.md)**　18 次先前回执错读拆为 13 次从对变错和 5 次持续错读。13 次中 8 次发生在另一任务写入后。另有 8 道未教题在三项均读对时仍答错。附[独立复算](research/damage_1251/audit.py)和[逐例对照](research/damage_1251/results/decisions.json.gz)。
