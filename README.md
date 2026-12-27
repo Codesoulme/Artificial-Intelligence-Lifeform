@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1249 · 个人回读与任务占比](research/routing_1249/REVIEW.md)**　只用列空间覆盖判断个人回读后，三组共消除 27 次漏开和 24 次错读，没有新增错误。只有清动量组在这批存档上全对。附[独立复算](research/routing_1249/audit.py)和[逐例对照](research/routing_1249/results/decisions.json.gz)。
+
 **[T1248 · 连续写入与非交替教学](research/stream_1248/REVIEW.md)**　清动量让可确定的未教题从 380/384 提至 384/384，但刚教的回执错读从 8 次增至 9 次。三组均未通过。附[独立复算](research/stream_1248/audit.py)和[逐例对照](research/stream_1248/results/decisions.json.gz)。
 
 **[T1247 · 末步动量与历史读数](research/inherit_1247/REVIEW.md)**　在相同前五步后，只清第六步继承动量修复了唯一错读，末条两层分歧从 5 次降到 4 次。单独移除待写输入原有读数也修复错读，分歧为零。附[独立复算](research/inherit_1247/audit.py)和[逐例对照](research/inherit_1247/results/decisions.json.gz)。
