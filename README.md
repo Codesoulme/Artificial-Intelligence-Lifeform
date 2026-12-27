@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1231 · 换配对与重复反馈](research/variation_1231/REVIEW.md)**　换坐标和配对后，一一对应组两题同时正确 96/96。三组已教项共答对 1512/1536，最弱一项 19/24。未确定答案的 576 项平均最高概率 43.81%，Brier 0.8624，超过 0.76 上限。两初值均未通过。附[独立复算](research/variation_1231/audit.py)和[逐例对照](research/variation_1231/results/score.json)。
+
 **[T1230 · 从列空间识别已教问题](research/span_1230/REVIEW.md)**　按第一快矩阵的列空间识别已教问题，六个漏读全部修复，回读由 1142/1152 升至 1148/1152，四个原始差量错误仍在。两道新题同时正确 192/192。附[独立复算](research/span_1230/audit.py)和[逐例对照](research/span_1230/results/score.json)。
 
 **[T1229 · 按问题分离证据](research/binding_1229/REVIEW.md)**　需要不同答案时，两题同时答对从 0/96 升至 96/96，交换类别证据后回到 0/96。已教内容回读 1142/1152，最弱一项 19/24，低于预设 22/24。全版未通过。附[独立复算](research/binding_1229/audit.py)和[逐例对照](research/binding_1229/results/score.json)。
