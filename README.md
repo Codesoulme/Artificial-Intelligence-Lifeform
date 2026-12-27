@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1257 · 只在读数变化时保护](research/trigger_1257/REVIEW.md)**　条件保护在 1152 次更正中调用 24 次。AA、AB、BA、BB 新损伤依次为 0 / 0 / 0 / 0，九步全对为 88 / 94 / 86 / 96 段（各 96 段）。未达到预设标准。相对普通组新增 0 项失分，阻止自身候选恢复 0/3 次。附[独立复算](research/trigger_1257/audit.py)和[逐例对照](research/trigger_1257/results/decisions.json.gz)。
+
 **[T1256 · 更正前能否找出易损记忆](research/warning_1256/REVIEW.md)**　写前联合分差在 AA、BA 分别找到 7/11、8/11，未过预设标准。写后回读发现全部 22 次损伤，另有 6 次变化全部是恢复。附[独立复算](research/warning_1256/audit.py)和[逐例对照](research/warning_1256/results/decisions.json.gz)。
 
 **[T1255 · 教学经历和输入位置交叉检查](research/cross_1255/REVIEW.md)**　AA、AB、BA、BB 的更正后新损伤依次为 11 / 0 / 11 / 0 次，九步全对依次为 78 / 94 / 77 / 96 段（各 96 段）。优先检查 A 坐标。附[独立复算](research/cross_1255/audit.py)和[逐例对照](research/cross_1255/results/decisions.json.gz)。
