@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1237 · 末步动量干预](research/momentum_1237/REVIEW.md)**　清除末步继承动量改变了 69/384 次决定。后教侧误拒从 56 降至 41，先教侧却从 10 增至 50。原投影实际答对从 318 降到 293，未通过。附[独立复算](research/momentum_1237/audit.py)和[逐例对照](research/momentum_1237/results/score.json)。
+
 **[T1236 · 校正与任务分离](research/separation_1236/REVIEW.md)**　读出校正使可确定题实际答对从 318/384 升至 332/384。另一任务回执和先后顺序造成的翻转分别从 20 降到 14、54 降到 42，均未减半。主检验未通过。附[独立复算](research/separation_1236/audit.py)和[逐例对照](research/separation_1236/results/score.json)。
 
 **[T1235 · 区分另一任务反馈和教学先后](research/order_1235/REVIEW.md)**　保持本侧可确定时，只换另一任务的一条回执，20/192 对改变是否作答。只交换教学先后，54/192 对改变。两种对照中的原首选都没变。附[独立复算](research/order_1235/audit.py)和[逐例对照](research/order_1235/results/decisions.json.gz)。
