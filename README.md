@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1232 · 第二快矩阵回读](research/residual_1232/REVIEW.md)**　直接读取救回 21/24 个旧错，新增 1/1512 个错误，最弱位置 21/24，主检验未过。隐向量校正对照答对 1536/1536。附[独立复算](research/residual_1232/audit.py)和[逐例对照](research/residual_1232/results/score.json)。
+
 **[T1231 · 换配对与重复反馈](research/variation_1231/REVIEW.md)**　换坐标和配对后，一一对应组两题同时正确 96/96。三组已教项共答对 1512/1536，最弱一项 19/24。未确定答案的 576 项平均最高概率 43.81%，Brier 0.8624，超过 0.76 上限。两初值均未通过。附[独立复算](research/variation_1231/audit.py)和[逐例对照](research/variation_1231/results/score.json)。
 
 **[T1230 · 从列空间识别已教问题](research/span_1230/REVIEW.md)**　按第一快矩阵的列空间识别已教问题，六个漏读全部修复，回读由 1142/1152 升至 1148/1152，四个原始差量错误仍在。两道新题同时正确 192/192。附[独立复算](research/span_1230/audit.py)和[逐例对照](research/span_1230/results/score.json)。
