@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1223 · 从个人更新识别任务范围和排除类别](research/scope_1223/REVIEW.md)**　单次教学后，主组从快矩阵读对 256/256 个回执类别，留出题按相关采用、无关排除通过 192/192 对，关闭排除时 144/192。第一批提示 35 的固定门也通过 48/48，未达到预设领先要求。附[独立复算](research/scope_1223/verify.py)和[逐例对照](research/scope_1223/results/score.json)。
+
 **[T1222 · 快矩阵改动与证据适用范围](research/energy_1222/REVIEW.md)**　用当前问题读取快矩阵的改动，强制四选一从 34/192 提高到 144/192。允许无依据时暂缓则通过 192/192。第一批提示 35 与固定门同为 36/48，没有达到领先 5 对的要求。附[独立复算](research/energy_1222/verify.py)和[逐例对照](research/energy_1222/results/score.json)。
 
 **[T1221 · 第四层无写入偏好校准](research/prior_1221/REVIEW.md)**　保护组把留出配对从 34/192 提高到 54/192。第一批 34→32，第二批 0→22，四条件均低于 24/48。自由组通过 48/192。附[独立复算](research/prior_1221/verify.py)和[逐例对照](research/prior_1221/results/score.json)。
