@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1312 · 从下一次反馈学习个人记忆，区分持续变化和短暂反转](research/subsequent_1312/REVIEW.md)**　十二个随机对象时，前两轮相同证据中暂缓 126 / 122/128 项。出现区分证据后，持续变化和短暂反转分别答对 154 / 157/160 和 137 / 155/160 项。未通过全部条件。附[独立复算](research/subsequent_1312/audit.py)和[逐例对照](research/subsequent_1312/results/decisions.json.gz)。
+
 **[T1311 · 连续错误反馈下的误答来源与核实代价](research/verification_1311/REVIEW.md)**　从头允许两次反馈错误，十二问主方案在七种指定干预中，原表组最低答对 372/2928，暗换组 1527/2928。未通过全部条件。附[独立复算](research/verification_1311/audit.py)和[逐例对照](research/verification_1311/results/decisions.json.gz)。
 
 **[T1310 · 固定循环筛选器，按剩余轮数和容错余量选择问题](research/balance_1310/REVIEW.md)**　在新增档案的原表组，可信反馈及指定一次反转共十三种情形，每种有 2928 个有效旧项。最低答对数按人数平分为 790，禁止重复为 2087，按容错余量为 2722。达到全部条件。附[独立复算](research/balance_1310/audit.py)和[逐例对照](research/balance_1310/results/decisions.json.gz)。
