@@ -1,0 +1,279 @@
+{
+  "checks": {
+    "282000/active/coverage": true,
+    "282000/active/exact": true,
+    "282000/active/sound": true,
+    "282000/random3/coverage": false,
+    "282000/random3/exact": true,
+    "282000/random3/sound": true,
+    "282000/random5/coverage": false,
+    "282000/random5/exact": true,
+    "282000/random5/sound": true,
+    "283000/active/coverage": false,
+    "283000/active/exact": true,
+    "283000/active/sound": true,
+    "283000/random3/coverage": false,
+    "283000/random3/exact": true,
+    "283000/random3/sound": true,
+    "283000/random5/coverage": false,
+    "283000/random5/exact": true,
+    "283000/random5/sound": true,
+    "3/gain": true,
+    "5/gain": true
+  },
+  "groups": {
+    "282000/active": {
+      "candidates": 256,
+      "known": 420,
+      "merged": 160,
+      "methods": {
+        "all": {
+          "miss": 11,
+          "right": 409,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "first": {
+          "miss": 95,
+          "right": 325,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "firstBound": {
+          "miss": 55,
+          "right": 365,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guided": {
+          "miss": 105,
+          "right": 315,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guidedBound": {
+          "miss": 52,
+          "right": 368,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "joined": {
+          "miss": 0,
+          "right": 420,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "peak": 3,
+      "regress": 0,
+      "splits": 196
+    },
+    "282000/random3": {
+      "candidates": 460,
+      "known": 370,
+      "merged": 288,
+      "methods": {
+        "all": {
+          "miss": 70,
+          "right": 300,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "first": {
+          "miss": 138,
+          "right": 232,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "firstBound": {
+          "miss": 120,
+          "right": 250,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guided": {
+          "miss": 179,
+          "right": 191,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guidedBound": {
+          "miss": 152,
+          "right": 218,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "joined": {
+          "miss": 0,
+          "right": 370,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "peak": 12,
+      "regress": 0,
+      "splits": 270
+    },
+    "282000/random5": {
+      "candidates": 1554,
+      "known": 194,
+      "merged": 683,
+      "methods": {
+        "all": {
+          "miss": 35,
+          "right": 159,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "first": {
+          "miss": 84,
+          "right": 110,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "firstBound": {
+          "miss": 68,
+          "right": 126,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "joined": {
+          "miss": 0,
+          "right": 194,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "peak": 44,
+      "regress": 0,
+      "splits": 480
+    },
+    "283000/active": {
+      "candidates": 256,
+      "known": 449,
+      "merged": 176,
+      "methods": {
+        "all": {
+          "miss": 38,
+          "right": 411,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "first": {
+          "miss": 166,
+          "right": 283,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "firstBound": {
+          "miss": 133,
+          "right": 316,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guided": {
+          "miss": 108,
+          "right": 341,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guidedBound": {
+          "miss": 90,
+          "right": 359,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "joined": {
+          "miss": 0,
+          "right": 449,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "peak": 4,
+      "regress": 0,
+      "splits": 248
+    },
+    "283000/random3": {
+      "candidates": 498,
+      "known": 295,
+      "merged": 308,
+      "methods": {
+        "all": {
+          "miss": 47,
+          "right": 248,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "first": {
+          "miss": 129,
+          "right": 166,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "firstBound": {
+          "miss": 97,
+          "right": 198,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guided": {
+          "miss": 130,
+          "right": 165,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guidedBound": {
+          "miss": 107,
+          "right": 188,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "joined": {
+          "miss": 0,
+          "right": 295,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "peak": 13,
+      "regress": 0,
+      "splits": 277
+    },
+    "283000/random5": {
+      "candidates": 1823,
+      "known": 201,
+      "merged": 875,
+      "methods": {
+        "all": {
+          "miss": 52,
+          "right": 149,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "first": {
+          "miss": 105,
+          "right": 96,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "firstBound": {
+          "miss": 89,
+          "right": 112,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "joined": {
+          "miss": 0,
+          "right": 201,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "peak": 85,
+      "regress": 0,
+      "splits": 502
+    }
+  },
+  "keep": false
+}

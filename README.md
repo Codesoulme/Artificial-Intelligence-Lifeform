@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1355 · 把顺序遗漏拆成重复访问、选位和教学关联](research/pathjoins_1355/REVIEW.md)**　尝试各个分支位置后，三标记主动教学的可判题答对 409/420、411/449，三标记随机教学 300/370、248/295，五标记随机教学 159/194、149/201。未通过全部条件。附[独立复算](research/pathjoins_1355/audit.py)和[逐例对照](research/pathjoins_1355/results/decisions.json.gz)。
+
 **[T1354 · 用教学路径核对网络推断并定位可判的写入](research/pathcheck_1354/REVIEW.md)**　六问后，未见约定各 384 题中，网络选位再核对答对 384 / 384，首位法 384 / 384，不分支 336 / 384。未通过全部条件。附[独立复算](research/pathcheck_1354/audit.py)和[逐例对照](research/pathcheck_1354/results/decisions.json.gz)。
 
 **[T1353 · 六次反馈能否教会小网络推断未见转移组合](research/inversion_1353/REVIEW.md)**　未见的 24 套约定中，小网络完整推断出 4 / 6 套，384 条长指令答对 290 / 308 条。未通过全部条件。附[独立复算](research/inversion_1353/audit.py)和[逐例对照](research/inversion_1353/results/decisions.json.gz)。
