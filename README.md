@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1272 · 三组任务与错开目标位置](research/offset_1272/REVIEW.md)**　三组任务中 16/32 段逐步通过。两套冻结读出在 6912 道目标上分别错 860、580 道，已教回读错 0 次。未达到保留条件。附[独立复算](research/offset_1272/audit.py)和[逐例对照](research/offset_1272/results/decisions.json.gz)。
+
 **[T1271 · 分开学习暂缓与类别](research/split_1271/REVIEW.md)**　单独训练是否作答后，离散读法两组均正确 2560/2560，连续读法各为 2432/2560，仍误答全部 128 道冲突题。附[独立复算](research/split_1271/audit.py)和[逐例对照](research/split_1271/results/decisions.json.gz)。
 
 **[T1270 · 冲突时为什么仍然作答](research/factor_1270/REVIEW.md)**　两组原读出各误答全部 128 道测试冲突题。可答时类别首选全对，但原最高分无法用单阈值分隔冲突和可答题。附[独立复算](research/factor_1270/audit.py)和[逐例对照](research/factor_1270/results/decisions.json.gz)。
