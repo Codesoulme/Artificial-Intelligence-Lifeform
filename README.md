@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1357 · 交叉复验追问网络在不同经历上的差距](research/policycross_1357/REVIEW.md)**　相同的八批新题，每档 6144 条。两个冻结网络在三标记上答对 2588 / 2418 条，在五标记上答对 1727 / 1560 条。未通过全部条件。附[独立复算](research/policycross_1357/audit.py)和[逐例对照](research/policycross_1357/results/decisions.json.gz)。
+
 **[T1356 · 从历史反馈学习追问并迁移到更多标记](research/questionvalue_1356/REVIEW.md)**　每批 3072 条长请求，学习追问在未见三标记约定下答对 1110 / 1331，直接迁移到五标记后答对 985 / 695。未通过全部条件。附[独立复算](research/questionvalue_1356/audit.py)和[逐例对照](research/questionvalue_1356/results/decisions.json.gz)。
 
 **[T1355 · 把顺序遗漏拆成重复访问、选位和教学关联](research/pathjoins_1355/REVIEW.md)**　尝试各个分支位置后，三标记主动教学的可判题答对 409/420、411/449，三标记随机教学 300/370、248/295，五标记随机教学 159/194、149/201。未通过全部条件。附[独立复算](research/pathjoins_1355/audit.py)和[逐例对照](research/pathjoins_1355/results/decisions.json.gz)。

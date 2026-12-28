@@ -1,0 +1,23 @@
+{
+  "research/inversion_1353/train.py": "f20a9ea696eb74e7fae57653f4998d3015d959c6dfcf40ac62485c7d52f74cb4",
+  "research/ordered_1352/train.py": "1bf49bd16033f8c57b926ffe202c4b5a707076c1311300a2be00d534f97d4f9a",
+  "research/pathcheck_1354/train.py": "9b50a1f4a4f54659848f1e2103f6db9e33df81b579a4d59db34145ff4f40b9f7",
+  "research/pathjoins_1355/PLAN.md": "db03d4606c1f936369ebfdb53e9bdad7ac74d23d7196e2756446f5f10ba347db",
+  "research/pathjoins_1355/audit.py": "b8da30072558f0d2435a495cd9269ca15498a052e65169a7ee5fd046e7f5a97c",
+  "research/pathjoins_1355/results/records.json": "7543f4287775fce1e64879763d3df24b34ecbb1f4183efaa122be2eb5631ed77",
+  "research/pathjoins_1355/train.py": "23c9dfb6ee19895875e48a9f1d93a1f1740c40a05756e92ab35b9a1388d3f43c",
+  "research/policycross_1357/PLAN.md": "064e3b46308e9862d9e79563d5fa32fc136b2aa944352e617108d7fc09b6234c",
+  "research/policycross_1357/audit.py": "224ecf0661c610c9a0fff273cd737a58430fef1605fbfc8b95245f9cf1a5d0ae",
+  "research/policycross_1357/probe.py": "6be60a8abb5dfb5fac687b894815ff00e71497d0e2db46c756fb79a41f65edff",
+  "research/policycross_1357/score.py": "ff56eaa992c59d13b584ad8b1bd2771c6508f3824da96d5a8e2a379b4219cbcd",
+  "research/policycross_1357/train.py": "3661379271e48548d917aa2a6b5089a4f6e25ee29bd6c63759c9e7bf2f5abfa8",
+  "research/questionvalue_1356/PLAN.md": "4f224630affff5c8ab4ce90c0fda4a9949c8e525c18639452be7848c29b27d9d",
+  "research/questionvalue_1356/audit.py": "3a019e3e8b142aec745805c4272776c73994e65739199cc7d061c93764a1567d",
+  "research/questionvalue_1356/probe.py": "0d922d9700b10c17823584c69330292924742b939699d211d326f194ac1a3346",
+  "research/questionvalue_1356/results/282000.json.gz": "f496487f54fa82fb4d9d59f3839935f00f39a2095e00744b51229ea5a335df8c",
+  "research/questionvalue_1356/results/283000.json.gz": "35f170c696a1904c8f7febf3d89ab277f60b89592f6f1c27a0e85795295473d5",
+  "research/questionvalue_1356/results/fit.json": "8c2165a38cd4bd5aec6787c611797e3ad9245b06a5fe3b001e254ef3073b3e52",
+  "research/questionvalue_1356/results/records.json": "b250cd268a9b696a225eef129bac3053bcb32d3a1f43d6cd78d31d0c7a7d5ee3",
+  "research/questionvalue_1356/train.py": "daa82a839c54427340670f3a3eebfc2cc3e28815de82a9dd91627319d980f6df",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078"
+}
