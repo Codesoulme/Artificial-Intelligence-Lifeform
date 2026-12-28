@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1275 · 沉默、明确否定与单次错误反馈](research/verdict_1275/REVIEW.md)**　四条件组每次最多两次是非提问就能解决本批测试。一次错误反馈最多引出 250 次具体误答。每轮改用三个题位核对后，全部单错路径通过。附[独立复算](research/verdict_1275/audit.py)和[逐例对照](research/verdict_1275/results/decisions.json.gz)。
+
 **[T1274 · 隐藏答题约定后只问一次](research/query_1274/REVIEW.md)**　每种提示从 216 题中主动问一次，获得明确反馈后，两套读出各自正确 6048/6048，其中 1300 道需给出具体答案。附[独立复算](research/query_1274/audit.py)和[逐例对照](research/query_1274/results/decisions.json.gz)。
 
 **[T1273 · 同一条新证据何时有用](research/condition_1273/REVIEW.md)**　同一批 6912 个问题按两种示范分别判断，两套读出均逐题正确。未见关系在原约定下干扰 2180 题，在交叉约定下有 1232 题必须用到。附[独立复算](research/condition_1273/audit.py)和[逐例对照](research/condition_1273/results/decisions.json.gz)。
