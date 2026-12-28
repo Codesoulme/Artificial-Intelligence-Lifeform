@@ -1,0 +1,619 @@
+{
+  "checks": {
+    "282000/0/gain": true,
+    "282000/0/state": true,
+    "282000/1/fixed": true,
+    "282000/1/state": true,
+    "282000/2/gain": true,
+    "282000/2/state": true,
+    "282000/3/fixed": true,
+    "282000/3/state": true,
+    "282000/4/gain": true,
+    "282000/4/state": true,
+    "282000/5/fixed": true,
+    "282000/5/state": true,
+    "282000/6/gain": true,
+    "282000/6/state": true,
+    "282000/7/fixed": true,
+    "282000/7/state": true,
+    "282000/cover": false,
+    "282000/effect": true,
+    "283000/0/gain": true,
+    "283000/0/state": true,
+    "283000/1/fixed": true,
+    "283000/1/state": true,
+    "283000/2/gain": true,
+    "283000/2/state": true,
+    "283000/3/fixed": true,
+    "283000/3/state": true,
+    "283000/4/gain": true,
+    "283000/4/state": true,
+    "283000/5/fixed": true,
+    "283000/5/state": true,
+    "283000/6/gain": true,
+    "283000/6/state": true,
+    "283000/7/fixed": true,
+    "283000/7/state": true,
+    "283000/cover": false,
+    "283000/effect": true
+  },
+  "groups": {
+    "282000/0": {
+      "asked": 6,
+      "extra": 3,
+      "issues": 0,
+      "match": true,
+      "newPath": true,
+      "same": false,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 95,
+          "skip": 181,
+          "wrong": 88
+        },
+        "corrected": {
+          "correct": 40,
+          "skip": 324,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 98,
+          "skip": 181,
+          "wrong": 85
+        }
+      }
+    },
+    "282000/1": {
+      "asked": 7,
+      "extra": 0,
+      "issues": 0,
+      "match": true,
+      "newPath": false,
+      "same": true,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "corrected": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        }
+      }
+    },
+    "282000/2": {
+      "asked": 6,
+      "extra": 1,
+      "issues": 0,
+      "match": true,
+      "newPath": true,
+      "same": false,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 109,
+          "skip": 181,
+          "wrong": 74
+        },
+        "corrected": {
+          "correct": 77,
+          "skip": 287,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 93,
+          "skip": 181,
+          "wrong": 90
+        }
+      }
+    },
+    "282000/3": {
+      "asked": 7,
+      "extra": 0,
+      "issues": 0,
+      "match": true,
+      "newPath": false,
+      "same": true,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "corrected": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        }
+      }
+    },
+    "282000/4": {
+      "asked": 6,
+      "extra": 4,
+      "issues": 0,
+      "match": true,
+      "newPath": true,
+      "same": false,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 98,
+          "skip": 266,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 109,
+          "skip": 181,
+          "wrong": 74
+        },
+        "corrected": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 69,
+          "skip": 253,
+          "wrong": 42
+        }
+      }
+    },
+    "282000/5": {
+      "asked": 7,
+      "extra": 0,
+      "issues": 0,
+      "match": true,
+      "newPath": false,
+      "same": true,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "corrected": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        }
+      }
+    },
+    "282000/6": {
+      "asked": 7,
+      "extra": 1,
+      "issues": 0,
+      "match": true,
+      "newPath": true,
+      "same": false,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 112,
+          "skip": 181,
+          "wrong": 71
+        },
+        "corrected": {
+          "correct": 118,
+          "skip": 246,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 116,
+          "skip": 181,
+          "wrong": 67
+        }
+      }
+    },
+    "282000/7": {
+      "asked": 6,
+      "extra": 0,
+      "issues": 0,
+      "match": true,
+      "newPath": false,
+      "same": true,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "corrected": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        }
+      }
+    },
+    "283000/0": {
+      "asked": 6,
+      "extra": 3,
+      "issues": 0,
+      "match": true,
+      "newPath": true,
+      "same": false,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 95,
+          "skip": 181,
+          "wrong": 88
+        },
+        "corrected": {
+          "correct": 40,
+          "skip": 324,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 98,
+          "skip": 181,
+          "wrong": 85
+        }
+      }
+    },
+    "283000/1": {
+      "asked": 7,
+      "extra": 0,
+      "issues": 0,
+      "match": true,
+      "newPath": false,
+      "same": true,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "corrected": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        }
+      }
+    },
+    "283000/2": {
+      "asked": 6,
+      "extra": 1,
+      "issues": 0,
+      "match": true,
+      "newPath": true,
+      "same": false,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 109,
+          "skip": 181,
+          "wrong": 74
+        },
+        "corrected": {
+          "correct": 77,
+          "skip": 287,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 93,
+          "skip": 181,
+          "wrong": 90
+        }
+      }
+    },
+    "283000/3": {
+      "asked": 7,
+      "extra": 0,
+      "issues": 0,
+      "match": true,
+      "newPath": false,
+      "same": true,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "corrected": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        }
+      }
+    },
+    "283000/4": {
+      "asked": 6,
+      "extra": 4,
+      "issues": 0,
+      "match": true,
+      "newPath": true,
+      "same": false,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 98,
+          "skip": 266,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 109,
+          "skip": 181,
+          "wrong": 74
+        },
+        "corrected": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 69,
+          "skip": 253,
+          "wrong": 42
+        }
+      }
+    },
+    "283000/5": {
+      "asked": 7,
+      "extra": 0,
+      "issues": 0,
+      "match": true,
+      "newPath": false,
+      "same": true,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "corrected": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        }
+      }
+    },
+    "283000/6": {
+      "asked": 7,
+      "extra": 1,
+      "issues": 0,
+      "match": true,
+      "newPath": true,
+      "same": false,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 112,
+          "skip": 181,
+          "wrong": 71
+        },
+        "corrected": {
+          "correct": 118,
+          "skip": 246,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 116,
+          "skip": 181,
+          "wrong": 67
+        }
+      }
+    },
+    "283000/7": {
+      "asked": 6,
+      "extra": 0,
+      "issues": 0,
+      "match": true,
+      "newPath": false,
+      "same": true,
+      "valid": 183,
+      "variants": {
+        "after": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "before": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "corrected": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        },
+        "first": {
+          "correct": 0,
+          "skip": 364,
+          "wrong": 0
+        },
+        "rewrite": {
+          "correct": 183,
+          "skip": 181,
+          "wrong": 0
+        }
+      }
+    }
+  },
+  "keep": false
+}

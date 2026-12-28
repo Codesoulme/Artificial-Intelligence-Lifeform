@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1308 · 在四层快状态中更正早期反馈，保留实际问过的问题](research/retraction_1308/REVIEW.md)**　每套底座有四人收到首条错误反馈，四人作对照。更正前误答 307 项，改正首答后误答 0 项，再补问后答对 647 项。未通过全部条件。附[独立复算](research/retraction_1308/audit.py)和[逐例对照](research/retraction_1308/results/decisions.json.gz)。
+
 **[T1307 · 比较单项提问、关系提问和全部已知答复的上限](research/comparisons_1307/REVIEW.md)**　十四位新档案的原表组，最多八次反馈时单问答对 251 项，允许比较后答对 2928 项。同样限制八次对象判断时答对 237 项。全池共识可答 2928 项。达到预设条件。附[独立复算](research/comparisons_1307/audit.py)和[逐例对照](research/comparisons_1307/results/decisions.json.gz)。
 
 **[T1306 · 两列暗中互换后，用个人答复主动校准](research/calibration_1306/REVIEW.md)**　十二位暗换组共有 1776 项有效旧记录。每人最多问八次时，主动校准答对 1652 项，误答 0 项，随机询问答对 665 项。未通过全部条件。附[独立复算](research/calibration_1306/audit.py)和[逐例对照](research/calibration_1306/results/decisions.json.gz)。
