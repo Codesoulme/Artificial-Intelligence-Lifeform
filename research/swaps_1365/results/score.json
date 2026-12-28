@@ -1,0 +1,957 @@
+{
+  "checks": {
+    "282000/read": true,
+    "283000/read": true,
+    "unique": true
+  },
+  "groups": {
+    "282000": {
+      "F1": {
+        "enough": true,
+        "peak": 2.9868567332523577e-05,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.3961379326781218e-05,
+            "other": 0,
+            "unseen": 1.3379472760477462e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.4334592747921047e-05,
+            "other": 0,
+            "unseen": 2.6460061173128047e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.9765102716988734e-05,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.943552154735518e-05,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.9868567332523577e-05,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 32768
+      },
+      "F2": {
+        "enough": true,
+        "peak": 0.0,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 32768
+      },
+      "U1": {
+        "enough": true,
+        "peak": 2.9868567332523577e-05,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.3961379326781218e-05,
+            "other": 0,
+            "unseen": 1.3379472760477462e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.4334592747921047e-05,
+            "other": 0,
+            "unseen": 2.6460061173128047e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.9765102716988734e-05,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.943552154735518e-05,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.9868567332523577e-05,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 32768
+      },
+      "U2": {
+        "enough": true,
+        "peak": 2.9868567332523577e-05,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.3961379326781218e-05,
+            "other": 0,
+            "unseen": 1.3379472760477462e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.4334592747921047e-05,
+            "other": 0,
+            "unseen": 2.6460061173128047e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.9765102716988734e-05,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.943552154735518e-05,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.9868567332523577e-05,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 32768
+      },
+      "all": {
+        "enough": true,
+        "peak": 0.0,
+        "phases": [
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 131072
+      },
+      "exceptF1": {
+        "enough": true,
+        "peak": 0.0,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 98304
+      },
+      "exceptF2": {
+        "enough": true,
+        "peak": 2.9868567332523577e-05,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.3961379326781218e-05,
+            "other": 0,
+            "unseen": 1.3379472760477462e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.4334592747921047e-05,
+            "other": 0,
+            "unseen": 2.6460061173128047e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.9765102716988734e-05,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.943552154735518e-05,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.9868567332523577e-05,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 98304
+      },
+      "exceptU1": {
+        "enough": true,
+        "peak": 0.0,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 98304
+      },
+      "exceptU2": {
+        "enough": true,
+        "peak": 0.0,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 98304
+      },
+      "none": {
+        "enough": true,
+        "peak": 2.9868567332523577e-05,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.3961379326781218e-05,
+            "other": 0,
+            "unseen": 1.3379472760477462e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.4334592747921047e-05,
+            "other": 0,
+            "unseen": 2.6460061173128047e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.9765102716988734e-05,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.943552154735518e-05,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 2.9868567332523577e-05,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 0
+      }
+    },
+    "283000": {
+      "F1": {
+        "enough": false,
+        "peak": 0.0001522355300892387,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00012345998605661074,
+            "other": 0,
+            "unseen": 0.00017940801624957703
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0001522355300892387,
+            "other": 0,
+            "unseen": 9.910519073842022e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00012639457528857909,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00013119003526086692,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0001323511624845286,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 32768
+      },
+      "F2": {
+        "enough": true,
+        "peak": 0.0,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 32768
+      },
+      "U1": {
+        "enough": false,
+        "peak": 0.0001522355300892387,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00012345998605661074,
+            "other": 0,
+            "unseen": 0.00017940801624957703
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0001522355300892387,
+            "other": 0,
+            "unseen": 9.910519073842022e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00012639457528857909,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00013119003526086692,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0001323511624845286,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 32768
+      },
+      "U2": {
+        "enough": false,
+        "peak": 0.0001522355300892387,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00012345998605661074,
+            "other": 0,
+            "unseen": 0.00017940801624957703
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0001522355300892387,
+            "other": 0,
+            "unseen": 9.910519073842022e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00012639457528857909,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00013119003526086692,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0001323511624845286,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 32768
+      },
+      "all": {
+        "enough": true,
+        "peak": 0.0,
+        "phases": [
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 131072
+      },
+      "exceptF1": {
+        "enough": true,
+        "peak": 0.0,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 98304
+      },
+      "exceptF2": {
+        "enough": false,
+        "peak": 0.0001522355300892387,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00012345998605661074,
+            "other": 0,
+            "unseen": 0.00017940801624957703
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0001522355300892387,
+            "other": 0,
+            "unseen": 9.910519073842022e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00012639457528857909,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00013119003526086692,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0001323511624845286,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 98304
+      },
+      "exceptU1": {
+        "enough": true,
+        "peak": 0.0,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 98304
+      },
+      "exceptU2": {
+        "enough": true,
+        "peak": 0.0,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 8,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 98304
+      },
+      "none": {
+        "enough": false,
+        "peak": 0.0001522355300892387,
+        "phases": [
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00012345998605661074,
+            "other": 0,
+            "unseen": 0.00017940801624957703
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0001522355300892387,
+            "other": 0,
+            "unseen": 9.910519073842022e-05
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00012639457528857909,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.00013119003526086692,
+            "other": 0,
+            "unseen": 0.0
+          },
+          {
+            "equal": 0,
+            "faults": 0,
+            "flips": 0,
+            "known": 0.0001323511624845286,
+            "other": 0,
+            "unseen": 0.0
+          }
+        ],
+        "saved": 0
+      }
+    }
+  },
+  "keep": true,
+  "main": [
+    "F2"
+  ]
+}
