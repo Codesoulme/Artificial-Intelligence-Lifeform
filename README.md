@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1298 · 打乱两域表示后是否仍能取回正确答复](research/align_1298/REVIEW.md)**　列顺序未知时有两种解释。每套底座补齐后，定向给一个配对可判对 2304/2304，不问时判对 1728 项。若把同一配对给反则错 576 项。附[独立复算](research/align_1298/audit.py)和[逐例对照](research/align_1298/results/decisions.json.gz)。
+
 **[T1297 · 用学到的答复组合直接读写四层快状态](research/address_1297/REVIEW.md)**　两套底座共 32 份隔离状态。首次跨域写对 288 项，错 0 项，暂缓 96 项。补齐与更正后反向写对 384/384，错 0 项。达到本轮条件。附[独立复算](research/address_1297/audit.py)和[逐例对照](research/address_1297/results/decisions.json.gz)。
 
 **[T1296 · 从答复组合学习何时可以沿用一次反馈](research/signature_1296/REVIEW.md)**　每套底座、每类输入各 8 种制度。开放池写对 72/96，暂缓 24 项。受限池写对 48/96，其余暂缓。仅通过原八种制度的判据。附[独立复算](research/signature_1296/audit.py)和[逐例对照](research/signature_1296/results/decisions.json.gz)。

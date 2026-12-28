@@ -1,0 +1,271 @@
+{
+  "checks": {
+    "282000/0/gain": true,
+    "282000/0/safe": true,
+    "282000/0/same": true,
+    "282000/0/swap": true,
+    "282000/1/gain": true,
+    "282000/1/safe": true,
+    "282000/1/same": true,
+    "282000/1/swap": true,
+    "283000/0/gain": true,
+    "283000/0/safe": true,
+    "283000/0/same": true,
+    "283000/0/swap": true,
+    "283000/1/gain": true,
+    "283000/1/safe": true,
+    "283000/1/same": true,
+    "283000/1/swap": true
+  },
+  "groups": {
+    "282000/0": {
+      "active": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "bad": {
+        "correct": 1440,
+        "skip": 576,
+        "unknown": 576,
+        "wrong": 288
+      },
+      "ideal": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "naive": {
+        "correct": 864,
+        "skip": 1392,
+        "unknown": 96,
+        "wrong": 48
+      },
+      "none": {
+        "correct": 1152,
+        "skip": 1152,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one0": {
+        "correct": 1152,
+        "skip": 1152,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one1": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one2": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one3": {
+        "correct": 1152,
+        "skip": 1152,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "swap": {
+        "correct": 1152,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 576
+      }
+    },
+    "282000/1": {
+      "active": {
+        "correct": 2304,
+        "skip": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "bad": {
+        "correct": 1728,
+        "skip": 0,
+        "unknown": 0,
+        "wrong": 576
+      },
+      "ideal": {
+        "correct": 2304,
+        "skip": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "naive": {
+        "correct": 1008,
+        "skip": 1200,
+        "unknown": 0,
+        "wrong": 96
+      },
+      "none": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one0": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one1": {
+        "correct": 2304,
+        "skip": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one2": {
+        "correct": 2304,
+        "skip": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one3": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "swap": {
+        "correct": 1728,
+        "skip": 0,
+        "unknown": 0,
+        "wrong": 576
+      }
+    },
+    "283000/0": {
+      "active": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "bad": {
+        "correct": 1440,
+        "skip": 576,
+        "unknown": 576,
+        "wrong": 288
+      },
+      "ideal": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "naive": {
+        "correct": 864,
+        "skip": 1392,
+        "unknown": 96,
+        "wrong": 48
+      },
+      "none": {
+        "correct": 1152,
+        "skip": 1152,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one0": {
+        "correct": 1152,
+        "skip": 1152,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one1": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one2": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one3": {
+        "correct": 1152,
+        "skip": 1152,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "swap": {
+        "correct": 1152,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 576
+      }
+    },
+    "283000/1": {
+      "active": {
+        "correct": 2304,
+        "skip": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "bad": {
+        "correct": 1728,
+        "skip": 0,
+        "unknown": 0,
+        "wrong": 576
+      },
+      "ideal": {
+        "correct": 2304,
+        "skip": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "naive": {
+        "correct": 1008,
+        "skip": 1200,
+        "unknown": 0,
+        "wrong": 96
+      },
+      "none": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one0": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one1": {
+        "correct": 2304,
+        "skip": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one2": {
+        "correct": 2304,
+        "skip": 0,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "one3": {
+        "correct": 1728,
+        "skip": 576,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "swap": {
+        "correct": 1728,
+        "skip": 0,
+        "unknown": 0,
+        "wrong": 576
+      }
+    }
+  },
+  "keep": true
+}
