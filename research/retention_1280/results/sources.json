@@ -1,0 +1,12 @@
+{
+  "research/attention_1279/results/decisions.json.gz": "68f37ed0532a4c68abee372c956ad92cd207e4c862334bdb41e8c2f921d32b29",
+  "research/attention_1279/results/fit.json": "16cc433126517d9796a20ff798784be8b509913e0547417e19335202fd54b549",
+  "research/attention_1279/results/records.json": "4be494aef92296235f73f4f948b36dfe393534a33162ae6aed718a2e15ab8381",
+  "research/attention_1279/train.py": "4a66adc815d79652aab512f59174a8e4318826670b6602dbfd385e8ef22c84bb",
+  "research/mandarin_1278/support.json.gz": "8dc3717c4d17a4b4710796ce56b1889888c4990a41328eb148c51ed249d69963",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/retention_1280/PLAN.md": "e8db8c021a958eaeac000b3e5c957f8d645dd194f350c97d615952b17d398fde",
+  "research/retention_1280/audit.py": "6602dd6223506609e58745bcc3b3d2f6c42cdd45131b140d3280002a974ad92c",
+  "research/retention_1280/score.py": "fa8ed7d69f8e04e165f85306ec299108f719f151c0747644069c83c2590b58f7",
+  "research/retention_1280/train.py": "afefcdc3e9ad7d5d7c29e48efa267131bb0cc505f6adbb7c217e29b1faf13603"
+}

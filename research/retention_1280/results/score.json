@@ -1,0 +1,4611 @@
+{
+  "checks": {
+    "normal/AB": true,
+    "normal/BA": true,
+    "reverse/AB": true,
+    "reverse/BA": true
+  },
+  "groups": {
+    "normal/AB/direct/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "normal/AB/direct/1": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "BTail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      }
+    },
+    "normal/AB/direct/2": {
+      "A": {
+        "errors": 748,
+        "flips": 0,
+        "forced": 254,
+        "n": 972,
+        "quartets": 0,
+        "refused": 280,
+        "ties": 0,
+        "wrongSide": 736
+      },
+      "ATail": {
+        "errors": 30,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 228,
+        "refused": 10,
+        "ties": 0,
+        "wrongSide": 40
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "synB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      }
+    },
+    "normal/AB/project/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "normal/AB/project/1": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "BTail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      }
+    },
+    "normal/AB/project/2": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      }
+    },
+    "normal/AB/replay/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "normal/AB/replay/1": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "BTail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      }
+    },
+    "normal/AB/replay/2": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 458,
+        "flips": 0,
+        "forced": 92,
+        "n": 972,
+        "quartets": 14,
+        "refused": 208,
+        "ties": 0,
+        "wrongSide": 466
+      },
+      "synB": {
+        "errors": 512,
+        "flips": 0,
+        "forced": 114,
+        "n": 972,
+        "quartets": 0,
+        "refused": 224,
+        "ties": 0,
+        "wrongSide": 494
+      }
+    },
+    "normal/AB/single/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "normal/AB/single/1": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "BTail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "mixA": {
+        "errors": 482,
+        "flips": 0,
+        "forced": 170,
+        "n": 972,
+        "quartets": 3,
+        "refused": 152,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "mixB": {
+        "errors": 490,
+        "flips": 0,
+        "forced": 172,
+        "n": 972,
+        "quartets": 1,
+        "refused": 154,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      }
+    },
+    "normal/AB/single/2": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 112,
+        "n": 972,
+        "quartets": 0,
+        "refused": 212,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 112,
+        "n": 972,
+        "quartets": 0,
+        "refused": 212,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 260,
+        "n": 972,
+        "quartets": 0,
+        "refused": 64,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 260,
+        "n": 972,
+        "quartets": 0,
+        "refused": 64,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "mixA": {
+        "errors": 482,
+        "flips": 0,
+        "forced": 194,
+        "n": 972,
+        "quartets": 5,
+        "refused": 122,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "mixB": {
+        "errors": 490,
+        "flips": 0,
+        "forced": 202,
+        "n": 972,
+        "quartets": 3,
+        "refused": 130,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 260,
+        "n": 972,
+        "quartets": 0,
+        "refused": 64,
+        "ties": 0,
+        "wrongSide": 486
+      }
+    },
+    "normal/BA/direct/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "normal/BA/direct/1": {
+      "A": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "ATail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "synB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      }
+    },
+    "normal/BA/direct/2": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 698,
+        "flips": 0,
+        "forced": 256,
+        "n": 972,
+        "quartets": 0,
+        "refused": 274,
+        "ties": 0,
+        "wrongSide": 672
+      },
+      "BTail": {
+        "errors": 168,
+        "flips": 0,
+        "forced": 12,
+        "n": 972,
+        "quartets": 159,
+        "refused": 26,
+        "ties": 0,
+        "wrongSide": 198
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      }
+    },
+    "normal/BA/project/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "normal/BA/project/1": {
+      "A": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "ATail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "synB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      }
+    },
+    "normal/BA/project/2": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "synB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      }
+    },
+    "normal/BA/replay/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "normal/BA/replay/1": {
+      "A": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "ATail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "synB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      }
+    },
+    "normal/BA/replay/2": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 456,
+        "flips": 0,
+        "forced": 90,
+        "n": 972,
+        "quartets": 15,
+        "refused": 212,
+        "ties": 0,
+        "wrongSide": 468
+      },
+      "synB": {
+        "errors": 510,
+        "flips": 0,
+        "forced": 104,
+        "n": 972,
+        "quartets": 0,
+        "refused": 234,
+        "ties": 0,
+        "wrongSide": 492
+      }
+    },
+    "normal/BA/single/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "normal/BA/single/1": {
+      "A": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "ATail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 484,
+        "flips": 0,
+        "forced": 72,
+        "n": 972,
+        "quartets": 1,
+        "refused": 250,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "mixB": {
+        "errors": 488,
+        "flips": 0,
+        "forced": 74,
+        "n": 972,
+        "quartets": 0,
+        "refused": 252,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "synB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      }
+    },
+    "normal/BA/single/2": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 112,
+        "n": 972,
+        "quartets": 0,
+        "refused": 212,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 112,
+        "n": 972,
+        "quartets": 0,
+        "refused": 212,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 260,
+        "n": 972,
+        "quartets": 0,
+        "refused": 64,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 260,
+        "n": 972,
+        "quartets": 0,
+        "refused": 64,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "mixA": {
+        "errors": 482,
+        "flips": 0,
+        "forced": 194,
+        "n": 972,
+        "quartets": 5,
+        "refused": 122,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "mixB": {
+        "errors": 490,
+        "flips": 0,
+        "forced": 202,
+        "n": 972,
+        "quartets": 3,
+        "refused": 130,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 260,
+        "n": 972,
+        "quartets": 0,
+        "refused": 64,
+        "ties": 0,
+        "wrongSide": 486
+      }
+    },
+    "normal/first": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "reverse/AB/direct/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "reverse/AB/direct/1": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "BTail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      }
+    },
+    "reverse/AB/direct/2": {
+      "A": {
+        "errors": 748,
+        "flips": 0,
+        "forced": 254,
+        "n": 972,
+        "quartets": 0,
+        "refused": 280,
+        "ties": 0,
+        "wrongSide": 736
+      },
+      "ATail": {
+        "errors": 30,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 228,
+        "refused": 10,
+        "ties": 0,
+        "wrongSide": 40
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "synB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      }
+    },
+    "reverse/AB/project/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "reverse/AB/project/1": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "BTail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      }
+    },
+    "reverse/AB/project/2": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      }
+    },
+    "reverse/AB/replay/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "reverse/AB/replay/1": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "BTail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      }
+    },
+    "reverse/AB/replay/2": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 458,
+        "flips": 0,
+        "forced": 92,
+        "n": 972,
+        "quartets": 14,
+        "refused": 208,
+        "ties": 0,
+        "wrongSide": 466
+      },
+      "synB": {
+        "errors": 512,
+        "flips": 0,
+        "forced": 114,
+        "n": 972,
+        "quartets": 0,
+        "refused": 224,
+        "ties": 0,
+        "wrongSide": 494
+      }
+    },
+    "reverse/AB/single/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "reverse/AB/single/1": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "BTail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "mixA": {
+        "errors": 490,
+        "flips": 0,
+        "forced": 172,
+        "n": 972,
+        "quartets": 1,
+        "refused": 154,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "mixB": {
+        "errors": 482,
+        "flips": 0,
+        "forced": 170,
+        "n": 972,
+        "quartets": 3,
+        "refused": 152,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      }
+    },
+    "reverse/AB/single/2": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 112,
+        "n": 972,
+        "quartets": 0,
+        "refused": 212,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 112,
+        "n": 972,
+        "quartets": 0,
+        "refused": 212,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 260,
+        "n": 972,
+        "quartets": 0,
+        "refused": 64,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 260,
+        "n": 972,
+        "quartets": 0,
+        "refused": 64,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "mixA": {
+        "errors": 490,
+        "flips": 0,
+        "forced": 202,
+        "n": 972,
+        "quartets": 3,
+        "refused": 130,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "mixB": {
+        "errors": 482,
+        "flips": 0,
+        "forced": 194,
+        "n": 972,
+        "quartets": 5,
+        "refused": 122,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 260,
+        "n": 972,
+        "quartets": 0,
+        "refused": 64,
+        "ties": 0,
+        "wrongSide": 486
+      }
+    },
+    "reverse/BA/direct/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "reverse/BA/direct/1": {
+      "A": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "ATail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "synB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      }
+    },
+    "reverse/BA/direct/2": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 698,
+        "flips": 0,
+        "forced": 256,
+        "n": 972,
+        "quartets": 0,
+        "refused": 274,
+        "ties": 0,
+        "wrongSide": 672
+      },
+      "BTail": {
+        "errors": 168,
+        "flips": 0,
+        "forced": 12,
+        "n": 972,
+        "quartets": 159,
+        "refused": 26,
+        "ties": 0,
+        "wrongSide": 198
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      }
+    },
+    "reverse/BA/project/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "reverse/BA/project/1": {
+      "A": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "ATail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "synB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      }
+    },
+    "reverse/BA/project/2": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "synB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      }
+    },
+    "reverse/BA/replay/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "reverse/BA/replay/1": {
+      "A": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "ATail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "synB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      }
+    },
+    "reverse/BA/replay/2": {
+      "A": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 456,
+        "flips": 0,
+        "forced": 90,
+        "n": 972,
+        "quartets": 15,
+        "refused": 212,
+        "ties": 0,
+        "wrongSide": 468
+      },
+      "synB": {
+        "errors": 510,
+        "flips": 0,
+        "forced": 104,
+        "n": 972,
+        "quartets": 0,
+        "refused": 234,
+        "ties": 0,
+        "wrongSide": 492
+      }
+    },
+    "reverse/BA/single/0": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    },
+    "reverse/BA/single/1": {
+      "A": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "ATail": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "B": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 488,
+        "flips": 0,
+        "forced": 74,
+        "n": 972,
+        "quartets": 0,
+        "refused": 252,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "mixB": {
+        "errors": 484,
+        "flips": 0,
+        "forced": 72,
+        "n": 972,
+        "quartets": 1,
+        "refused": 250,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 972,
+        "flips": 0,
+        "forced": 324,
+        "n": 972,
+        "quartets": 0,
+        "refused": 324,
+        "ties": 0,
+        "wrongSide": 972
+      },
+      "synB": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 972,
+        "quartets": 243,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      }
+    },
+    "reverse/BA/single/2": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 112,
+        "n": 972,
+        "quartets": 0,
+        "refused": 212,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 112,
+        "n": 972,
+        "quartets": 0,
+        "refused": 212,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 260,
+        "n": 972,
+        "quartets": 0,
+        "refused": 64,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 260,
+        "n": 972,
+        "quartets": 0,
+        "refused": 64,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "mixA": {
+        "errors": 490,
+        "flips": 0,
+        "forced": 202,
+        "n": 972,
+        "quartets": 3,
+        "refused": 130,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "mixB": {
+        "errors": 482,
+        "flips": 0,
+        "forced": 194,
+        "n": 972,
+        "quartets": 5,
+        "refused": 122,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 0,
+        "wrongSide": 486
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 260,
+        "n": 972,
+        "quartets": 0,
+        "refused": 64,
+        "ties": 0,
+        "wrongSide": 486
+      }
+    },
+    "reverse/first": {
+      "A": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "ATail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 188,
+        "n": 972,
+        "quartets": 0,
+        "refused": 136,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "B": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "BTail": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "mixB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 224,
+        "n": 972,
+        "quartets": 0,
+        "refused": 100,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "old": {
+        "errors": 0,
+        "flips": 0,
+        "forced": 0,
+        "n": 1140,
+        "quartets": 285,
+        "refused": 0,
+        "ties": 0,
+        "wrongSide": 0
+      },
+      "synA": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 226,
+        "n": 972,
+        "quartets": 0,
+        "refused": 98,
+        "ties": 972,
+        "wrongSide": 0
+      },
+      "synB": {
+        "errors": 486,
+        "flips": 0,
+        "forced": 248,
+        "n": 972,
+        "quartets": 0,
+        "refused": 76,
+        "ties": 972,
+        "wrongSide": 0
+      }
+    }
+  },
+  "keep": true
+}

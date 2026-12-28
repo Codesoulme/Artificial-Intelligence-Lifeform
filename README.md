@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1280 · 相反用法的分阶段学习与旧判断保持](research/retention_1280/REVIEW.md)**　先后学习“要讲”和“要略过”，投影保护和全量重放在旧题、两种已教用法及混用上各自 6972 句全对。直接更新在先学用法上分别错 778 和 866 句。附[独立复算](research/retention_1280/audit.py)和[逐例对照](research/retention_1280/results/decisions.json.gz)。
+
 **[T1279 · 从方向答案训练分句选择与内容分类](research/attention_1279/REVIEW.md)**　从 28 条完整答复训练时，每种约定在旧题强答 24 次、新组合强答 36 次。增教 108 句后，旧题 168 句和新组合 972 句各自全对。附[独立复算](research/attention_1279/audit.py)和[逐例对照](research/attention_1279/results/decisions.json.gz)。
 
 **[T1278 · 从方向反馈学习中文请求的取舍](research/mandarin_1278/REVIEW.md)**　中文请求换序和改词测试未通过。八问以内，三套旧主干各测 336 句次，分别错 88、24、104 次，固定顺序错 116、184、124 次。附[独立复算](research/mandarin_1278/audit.py)和[逐例对照](research/mandarin_1278/results/decisions.json.gz)。
