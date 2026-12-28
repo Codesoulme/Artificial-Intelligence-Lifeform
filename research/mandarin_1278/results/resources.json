@@ -1,0 +1,86 @@
+[
+  {
+    "attempt": "a",
+    "cpu": 3.9375,
+    "error": null,
+    "flags": 14277,
+    "gap_ms": 14.882400049827993,
+    "job_peak_bytes": 15183872,
+    "name": "audit-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 6.089587299968116,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 1.96875,
+    "error": null,
+    "flags": 14277,
+    "gap_ms": 22.52340002451092,
+    "job_peak_bytes": 27893760,
+    "name": "exportmain-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 3.093247600016184,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 1.8125,
+    "error": null,
+    "flags": 14277,
+    "gap_ms": 14.984500012360513,
+    "job_peak_bytes": 27435008,
+    "name": "exportrepeat-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 3.123937699943781,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 1.453125,
+    "error": null,
+    "flags": 14277,
+    "gap_ms": 33.07140001561493,
+    "job_peak_bytes": 27693056,
+    "name": "fitmain-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 2.529866199940443,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 1.59375,
+    "error": null,
+    "flags": 14277,
+    "gap_ms": 17.529500066302717,
+    "job_peak_bytes": 28348416,
+    "name": "fitrepeat-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 2.555878800107166,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 0.59375,
+    "error": null,
+    "flags": 14277,
+    "gap_ms": 33.391700009815395,
+    "job_peak_bytes": 28622848,
+    "name": "main-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 1.1056291999993846,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 0.5625,
+    "error": null,
+    "flags": 14277,
+    "gap_ms": 14.356500003486872,
+    "job_peak_bytes": 28049408,
+    "name": "repeat-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 1.0708336000097916,
+    "watcher_offset": 1
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "research/compose_1277/learner.py": "993b0f7828c2d82af76f97e748fe46bb3856f266cc24d9c1b4a09e89c86f2436",
+  "research/mandarin_1278/PLAN.md": "38d798918b11c87ffc76f035f9d67d72e7f97f603c29d11d9dd1d5a281e8f988",
+  "research/mandarin_1278/audit.py": "11a13bf308efa674db2c95c7bcb4825c234d6242d19657ee0a0c5700adede737",
+  "research/mandarin_1278/prepare.py": "99f1e2cd3dab2c39483f94de02ac0a9dd1a6b405eddeecfd1c842d6331c17332",
+  "research/mandarin_1278/score.py": "161eb8408c4663fb1234d1dfd809eeec7344fe65bbe6a11f8d7a5420dde53211",
+  "research/mandarin_1278/support.json.gz": "8dc3717c4d17a4b4710796ce56b1889888c4990a41328eb148c51ed249d69963",
+  "research/mandarin_1278/train.py": "e8f1b6ec663c7687b8b447e7fa3ee66226fe13f8fabc2d5d1a3e0a1d119fcdf0",
+  "research/mandarin_1278/transfer.json.gz": "773a65f1f7d3f9937e88756b2d5e33b530e76a8eb6a8e860863cc832f0b941ed",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078"
+}

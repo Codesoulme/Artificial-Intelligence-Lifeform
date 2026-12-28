@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1278 · 从方向反馈学习中文请求的取舍](research/mandarin_1278/REVIEW.md)**　中文请求换序和改词测试未通过。八问以内，三套旧主干各测 336 句次，分别错 88、24、104 次，固定顺序错 116、184、124 次。附[独立复算](research/mandarin_1278/audit.py)和[逐例对照](research/mandarin_1278/results/decisions.json.gz)。
+
 **[T1277 · 从已见输入组合区分性问题](research/compose_1277/REVIEW.md)**　把已见符号组合成新问题并加入原池后，原来 5 对和 10 对会在测试时分歧的解释均可分开。三个旧约定在原池和混合池均逐题正确。附[独立复算](research/compose_1277/audit.py)和[逐例对照](research/compose_1277/results/decisions.json.gz)。
 
 **[T1276 · 题池能否分开相容的解释](research/coverage_1276/REVIEW.md)**　从 27 个条件出发，错位题池即使给出全部答案仍有 215 道漏答。允许混用两种布局后，每次主动问 4 至 5 题，两套读出各自正确 6048/6048。附[独立复算](research/coverage_1276/audit.py)和[逐例对照](research/coverage_1276/results/decisions.json.gz)。
