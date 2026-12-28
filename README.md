@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1317 · 从首次偏离初值开始更新，检验来源身份与稳定时长](research/relative_1317/REVIEW.md)**　主模型在独立来源下代价为 6002 和 5882，延后八步为 6002 和 5882。未通过全部条件。附[独立复算](research/relative_1317/audit.py)和[逐例对照](research/relative_1317/results/decisions.json.gz)。
+
 **[T1316 · 双路联合记忆与第三路标签的误报校正](research/fusion_1316/REVIEW.md)**　独立来源的最低代价为 3630，仅保留每步两路之和时为 4362。联合校正模型原时段代价为 5139 和 4983，推迟八步后为 6014 和 9693。未通过全部条件。附[独立复算](research/fusion_1316/audit.py)和[逐例对照](research/fusion_1316/results/decisions.json.gz)。
 
 **[T1315 · 从另一来源学习当前值，检验共同误报与时间外推](research/peer_1315/REVIEW.md)**　在 20280 个计分位置上，必须当场给出二元答案时，重复读同一来源至少错 2080 项，读独立来源至少错 1252 项。未通过全部条件。附[独立复算](research/peer_1315/audit.py)和[逐例对照](research/peer_1315/results/decisions.json.gz)。

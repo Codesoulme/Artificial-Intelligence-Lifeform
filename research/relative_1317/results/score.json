@@ -1,0 +1,1835 @@
+{
+  "checks": {
+    "282000/0/better": false,
+    "282000/0/copy": true,
+    "282000/0/gap": false,
+    "282000/0/stable/independent": true,
+    "282000/0/stable/shared": true,
+    "282000/8/better": true,
+    "282000/8/copy": true,
+    "282000/8/gap": false,
+    "282000/8/stable/independent": true,
+    "282000/8/stable/shared": true,
+    "283000/0/better": false,
+    "283000/0/copy": true,
+    "283000/0/gap": false,
+    "283000/0/stable/independent": true,
+    "283000/0/stable/shared": true,
+    "283000/8/better": true,
+    "283000/8/copy": true,
+    "283000/8/gap": false,
+    "283000/8/stable/independent": true,
+    "283000/8/stable/shared": true
+  },
+  "groups": {
+    "282000/0/independent": {
+      "bounds": {
+        "pool": 5686,
+        "pool_clock": 4362,
+        "track": 5162,
+        "track_clock": 3630
+      },
+      "methods": {
+        "agree": {
+          "all": {
+            "correct": 15264,
+            "cost": 6816,
+            "defer": 4416,
+            "total": 20280,
+            "wrong": 600
+          },
+          "first": {
+            "correct": 1400,
+            "cost": 1344,
+            "defer": 840,
+            "total": 2366,
+            "wrong": 126
+          },
+          "other": {
+            "correct": 12464,
+            "cost": 4128,
+            "defer": 2736,
+            "total": 15548,
+            "wrong": 348
+          },
+          "second": {
+            "correct": 1400,
+            "cost": 1344,
+            "defer": 840,
+            "total": 2366,
+            "wrong": 126
+          }
+        },
+        "fusion": {
+          "all": {
+            "correct": 17472,
+            "cost": 5139,
+            "defer": 2031,
+            "total": 20280,
+            "wrong": 777
+          },
+          "first": {
+            "correct": 1402,
+            "cost": 2086,
+            "defer": 590,
+            "total": 2366,
+            "wrong": 374
+          },
+          "other": {
+            "correct": 14248,
+            "cost": 2233,
+            "defer": 989,
+            "total": 15548,
+            "wrong": 311
+          },
+          "second": {
+            "correct": 1822,
+            "cost": 820,
+            "defer": 452,
+            "total": 2366,
+            "wrong": 92
+          }
+        },
+        "last": {
+          "all": {
+            "correct": 17472,
+            "cost": 11232,
+            "defer": 0,
+            "total": 20280,
+            "wrong": 2808
+          },
+          "first": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          },
+          "other": {
+            "correct": 13832,
+            "cost": 6864,
+            "defer": 0,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          }
+        },
+        "pool": {
+          "all": {
+            "correct": 17138,
+            "cost": 6028,
+            "defer": 2180,
+            "total": 20280,
+            "wrong": 962
+          },
+          "first": {
+            "correct": 1400,
+            "cost": 2250,
+            "defer": 538,
+            "total": 2366,
+            "wrong": 428
+          },
+          "other": {
+            "correct": 14046,
+            "cost": 2570,
+            "defer": 1146,
+            "total": 15548,
+            "wrong": 356
+          },
+          "second": {
+            "correct": 1692,
+            "cost": 1208,
+            "defer": 496,
+            "total": 2366,
+            "wrong": 178
+          }
+        },
+        "pool_clock": {
+          "all": {
+            "correct": 17334,
+            "cost": 5052,
+            "defer": 2244,
+            "total": 20280,
+            "wrong": 702
+          },
+          "first": {
+            "correct": 1274,
+            "cost": 2148,
+            "defer": 740,
+            "total": 2366,
+            "wrong": 352
+          },
+          "other": {
+            "correct": 14258,
+            "cost": 2034,
+            "defer": 1042,
+            "total": 15548,
+            "wrong": 248
+          },
+          "second": {
+            "correct": 1802,
+            "cost": 870,
+            "defer": 462,
+            "total": 2366,
+            "wrong": 102
+          }
+        },
+        "track": {
+          "all": {
+            "correct": 17356,
+            "cost": 6002,
+            "defer": 1898,
+            "total": 20280,
+            "wrong": 1026
+          },
+          "first": {
+            "correct": 1426,
+            "cost": 2320,
+            "defer": 480,
+            "total": 2366,
+            "wrong": 460
+          },
+          "other": {
+            "correct": 14106,
+            "cost": 2630,
+            "defer": 1046,
+            "total": 15548,
+            "wrong": 396
+          },
+          "second": {
+            "correct": 1824,
+            "cost": 1052,
+            "defer": 372,
+            "total": 2366,
+            "wrong": 170
+          }
+        },
+        "track_clock": {
+          "all": {
+            "correct": 17664,
+            "cost": 4908,
+            "defer": 1852,
+            "total": 20280,
+            "wrong": 764
+          },
+          "first": {
+            "correct": 1468,
+            "cost": 1906,
+            "defer": 562,
+            "total": 2366,
+            "wrong": 336
+          },
+          "other": {
+            "correct": 14314,
+            "cost": 2194,
+            "defer": 914,
+            "total": 15548,
+            "wrong": 320
+          },
+          "second": {
+            "correct": 1882,
+            "cost": 808,
+            "defer": 376,
+            "total": 2366,
+            "wrong": 108
+          }
+        }
+      },
+      "shift": {
+        "pool": 0.0,
+        "pool_clock": 0.0,
+        "track": 0.0,
+        "track_clock": 0.0
+      }
+    },
+    "282000/0/shared": {
+      "bounds": {
+        "pool": 8450,
+        "pool_clock": 6682,
+        "track": 8450,
+        "track_clock": 6682
+      },
+      "methods": {
+        "agree": {
+          "all": {
+            "correct": 17472,
+            "cost": 11232,
+            "defer": 0,
+            "total": 20280,
+            "wrong": 2808
+          },
+          "first": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          },
+          "other": {
+            "correct": 13832,
+            "cost": 6864,
+            "defer": 0,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          }
+        },
+        "fusion": {
+          "all": {
+            "correct": 17186,
+            "cost": 8047,
+            "defer": 1443,
+            "total": 20280,
+            "wrong": 1651
+          },
+          "first": {
+            "correct": 1638,
+            "cost": 2132,
+            "defer": 260,
+            "total": 2366,
+            "wrong": 468
+          },
+          "other": {
+            "correct": 13780,
+            "cost": 4771,
+            "defer": 767,
+            "total": 15548,
+            "wrong": 1001
+          },
+          "second": {
+            "correct": 1768,
+            "cost": 1144,
+            "defer": 416,
+            "total": 2366,
+            "wrong": 182
+          }
+        },
+        "last": {
+          "all": {
+            "correct": 17472,
+            "cost": 11232,
+            "defer": 0,
+            "total": 20280,
+            "wrong": 2808
+          },
+          "first": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          },
+          "other": {
+            "correct": 13832,
+            "cost": 6864,
+            "defer": 0,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          }
+        },
+        "pool": {
+          "all": {
+            "correct": 16874,
+            "cost": 10036,
+            "defer": 1196,
+            "total": 20280,
+            "wrong": 2210
+          },
+          "first": {
+            "correct": 1664,
+            "cost": 1950,
+            "defer": 286,
+            "total": 2366,
+            "wrong": 416
+          },
+          "other": {
+            "correct": 13442,
+            "cost": 6630,
+            "defer": 598,
+            "total": 15548,
+            "wrong": 1508
+          },
+          "second": {
+            "correct": 1768,
+            "cost": 1456,
+            "defer": 312,
+            "total": 2366,
+            "wrong": 286
+          }
+        },
+        "pool_clock": {
+          "all": {
+            "correct": 17134,
+            "cost": 8060,
+            "defer": 1508,
+            "total": 20280,
+            "wrong": 1638
+          },
+          "first": {
+            "correct": 1690,
+            "cost": 2080,
+            "defer": 208,
+            "total": 2366,
+            "wrong": 468
+          },
+          "other": {
+            "correct": 13702,
+            "cost": 4810,
+            "defer": 858,
+            "total": 15548,
+            "wrong": 988
+          },
+          "second": {
+            "correct": 1742,
+            "cost": 1170,
+            "defer": 442,
+            "total": 2366,
+            "wrong": 182
+          }
+        },
+        "track": {
+          "all": {
+            "correct": 16900,
+            "cost": 10010,
+            "defer": 1170,
+            "total": 20280,
+            "wrong": 2210
+          },
+          "first": {
+            "correct": 1690,
+            "cost": 1924,
+            "defer": 260,
+            "total": 2366,
+            "wrong": 416
+          },
+          "other": {
+            "correct": 13442,
+            "cost": 6630,
+            "defer": 598,
+            "total": 15548,
+            "wrong": 1508
+          },
+          "second": {
+            "correct": 1768,
+            "cost": 1456,
+            "defer": 312,
+            "total": 2366,
+            "wrong": 286
+          }
+        },
+        "track_clock": {
+          "all": {
+            "correct": 17316,
+            "cost": 8424,
+            "defer": 1144,
+            "total": 20280,
+            "wrong": 1820
+          },
+          "first": {
+            "correct": 1716,
+            "cost": 2054,
+            "defer": 182,
+            "total": 2366,
+            "wrong": 468
+          },
+          "other": {
+            "correct": 13858,
+            "cost": 4966,
+            "defer": 598,
+            "total": 15548,
+            "wrong": 1092
+          },
+          "second": {
+            "correct": 1742,
+            "cost": 1404,
+            "defer": 364,
+            "total": 2366,
+            "wrong": 260
+          }
+        }
+      },
+      "shift": {
+        "pool": 0.0,
+        "pool_clock": 0.0,
+        "track": 0.0,
+        "track_clock": 0.0
+      }
+    },
+    "282000/8/independent": {
+      "bounds": {
+        "pool": 5686,
+        "pool_clock": 4362,
+        "track": 5162,
+        "track_clock": 3630
+      },
+      "methods": {
+        "agree": {
+          "all": {
+            "correct": 15264,
+            "cost": 6816,
+            "defer": 4416,
+            "total": 20280,
+            "wrong": 600
+          },
+          "first": {
+            "correct": 1400,
+            "cost": 1344,
+            "defer": 840,
+            "total": 2366,
+            "wrong": 126
+          },
+          "other": {
+            "correct": 12464,
+            "cost": 4128,
+            "defer": 2736,
+            "total": 15548,
+            "wrong": 348
+          },
+          "second": {
+            "correct": 1400,
+            "cost": 1344,
+            "defer": 840,
+            "total": 2366,
+            "wrong": 126
+          }
+        },
+        "fusion": {
+          "all": {
+            "correct": 16981,
+            "cost": 6014,
+            "defer": 2394,
+            "total": 20280,
+            "wrong": 905
+          },
+          "first": {
+            "correct": 1430,
+            "cost": 1722,
+            "defer": 674,
+            "total": 2366,
+            "wrong": 262
+          },
+          "other": {
+            "correct": 13859,
+            "cost": 2922,
+            "defer": 1278,
+            "total": 15548,
+            "wrong": 411
+          },
+          "second": {
+            "correct": 1692,
+            "cost": 1370,
+            "defer": 442,
+            "total": 2366,
+            "wrong": 232
+          }
+        },
+        "last": {
+          "all": {
+            "correct": 17472,
+            "cost": 11232,
+            "defer": 0,
+            "total": 20280,
+            "wrong": 2808
+          },
+          "first": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          },
+          "other": {
+            "correct": 13832,
+            "cost": 6864,
+            "defer": 0,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          }
+        },
+        "pool": {
+          "all": {
+            "correct": 17138,
+            "cost": 6028,
+            "defer": 2180,
+            "total": 20280,
+            "wrong": 962
+          },
+          "first": {
+            "correct": 1400,
+            "cost": 2250,
+            "defer": 538,
+            "total": 2366,
+            "wrong": 428
+          },
+          "other": {
+            "correct": 14046,
+            "cost": 2570,
+            "defer": 1146,
+            "total": 15548,
+            "wrong": 356
+          },
+          "second": {
+            "correct": 1692,
+            "cost": 1208,
+            "defer": 496,
+            "total": 2366,
+            "wrong": 178
+          }
+        },
+        "pool_clock": {
+          "all": {
+            "correct": 16258,
+            "cost": 7754,
+            "defer": 2778,
+            "total": 20280,
+            "wrong": 1244
+          },
+          "first": {
+            "correct": 1236,
+            "cost": 2558,
+            "defer": 654,
+            "total": 2366,
+            "wrong": 476
+          },
+          "other": {
+            "correct": 13548,
+            "cost": 3104,
+            "defer": 1632,
+            "total": 15548,
+            "wrong": 368
+          },
+          "second": {
+            "correct": 1474,
+            "cost": 2092,
+            "defer": 492,
+            "total": 2366,
+            "wrong": 400
+          }
+        },
+        "track": {
+          "all": {
+            "correct": 17356,
+            "cost": 6002,
+            "defer": 1898,
+            "total": 20280,
+            "wrong": 1026
+          },
+          "first": {
+            "correct": 1426,
+            "cost": 2320,
+            "defer": 480,
+            "total": 2366,
+            "wrong": 460
+          },
+          "other": {
+            "correct": 14106,
+            "cost": 2630,
+            "defer": 1046,
+            "total": 15548,
+            "wrong": 396
+          },
+          "second": {
+            "correct": 1824,
+            "cost": 1052,
+            "defer": 372,
+            "total": 2366,
+            "wrong": 170
+          }
+        },
+        "track_clock": {
+          "all": {
+            "correct": 16934,
+            "cost": 6850,
+            "defer": 2178,
+            "total": 20280,
+            "wrong": 1168
+          },
+          "first": {
+            "correct": 1360,
+            "cost": 2170,
+            "defer": 618,
+            "total": 2366,
+            "wrong": 388
+          },
+          "other": {
+            "correct": 13946,
+            "cost": 2988,
+            "defer": 1140,
+            "total": 15548,
+            "wrong": 462
+          },
+          "second": {
+            "correct": 1628,
+            "cost": 1692,
+            "defer": 420,
+            "total": 2366,
+            "wrong": 318
+          }
+        }
+      },
+      "shift": {
+        "pool": 0.0,
+        "pool_clock": 0.87967814000891,
+        "track": 0.0,
+        "track_clock": 0.9152641110748654
+      }
+    },
+    "282000/8/shared": {
+      "bounds": {
+        "pool": 8450,
+        "pool_clock": 6682,
+        "track": 8450,
+        "track_clock": 6682
+      },
+      "methods": {
+        "agree": {
+          "all": {
+            "correct": 17472,
+            "cost": 11232,
+            "defer": 0,
+            "total": 20280,
+            "wrong": 2808
+          },
+          "first": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          },
+          "other": {
+            "correct": 13832,
+            "cost": 6864,
+            "defer": 0,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          }
+        },
+        "fusion": {
+          "all": {
+            "correct": 16705,
+            "cost": 9854,
+            "defer": 1482,
+            "total": 20280,
+            "wrong": 2093
+          },
+          "first": {
+            "correct": 1690,
+            "cost": 2002,
+            "defer": 234,
+            "total": 2366,
+            "wrong": 442
+          },
+          "other": {
+            "correct": 13325,
+            "cost": 6318,
+            "defer": 858,
+            "total": 15548,
+            "wrong": 1365
+          },
+          "second": {
+            "correct": 1690,
+            "cost": 1534,
+            "defer": 390,
+            "total": 2366,
+            "wrong": 286
+          }
+        },
+        "last": {
+          "all": {
+            "correct": 17472,
+            "cost": 11232,
+            "defer": 0,
+            "total": 20280,
+            "wrong": 2808
+          },
+          "first": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          },
+          "other": {
+            "correct": 13832,
+            "cost": 6864,
+            "defer": 0,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          }
+        },
+        "pool": {
+          "all": {
+            "correct": 16874,
+            "cost": 10036,
+            "defer": 1196,
+            "total": 20280,
+            "wrong": 2210
+          },
+          "first": {
+            "correct": 1664,
+            "cost": 1950,
+            "defer": 286,
+            "total": 2366,
+            "wrong": 416
+          },
+          "other": {
+            "correct": 13442,
+            "cost": 6630,
+            "defer": 598,
+            "total": 15548,
+            "wrong": 1508
+          },
+          "second": {
+            "correct": 1768,
+            "cost": 1456,
+            "defer": 312,
+            "total": 2366,
+            "wrong": 286
+          }
+        },
+        "pool_clock": {
+          "all": {
+            "correct": 16458,
+            "cost": 10998,
+            "defer": 1430,
+            "total": 20280,
+            "wrong": 2392
+          },
+          "first": {
+            "correct": 1456,
+            "cost": 2626,
+            "defer": 338,
+            "total": 2366,
+            "wrong": 572
+          },
+          "other": {
+            "correct": 13416,
+            "cost": 6032,
+            "defer": 832,
+            "total": 15548,
+            "wrong": 1300
+          },
+          "second": {
+            "correct": 1586,
+            "cost": 2340,
+            "defer": 260,
+            "total": 2366,
+            "wrong": 520
+          }
+        },
+        "track": {
+          "all": {
+            "correct": 16900,
+            "cost": 10010,
+            "defer": 1170,
+            "total": 20280,
+            "wrong": 2210
+          },
+          "first": {
+            "correct": 1690,
+            "cost": 1924,
+            "defer": 260,
+            "total": 2366,
+            "wrong": 416
+          },
+          "other": {
+            "correct": 13442,
+            "cost": 6630,
+            "defer": 598,
+            "total": 15548,
+            "wrong": 1508
+          },
+          "second": {
+            "correct": 1768,
+            "cost": 1456,
+            "defer": 312,
+            "total": 2366,
+            "wrong": 286
+          }
+        },
+        "track_clock": {
+          "all": {
+            "correct": 16406,
+            "cost": 11050,
+            "defer": 1482,
+            "total": 20280,
+            "wrong": 2392
+          },
+          "first": {
+            "correct": 1456,
+            "cost": 2626,
+            "defer": 338,
+            "total": 2366,
+            "wrong": 572
+          },
+          "other": {
+            "correct": 13390,
+            "cost": 6136,
+            "defer": 832,
+            "total": 15548,
+            "wrong": 1326
+          },
+          "second": {
+            "correct": 1560,
+            "cost": 2288,
+            "defer": 312,
+            "total": 2366,
+            "wrong": 494
+          }
+        }
+      },
+      "shift": {
+        "pool": 0.0,
+        "pool_clock": 0.8349111714720131,
+        "track": 0.0,
+        "track_clock": 0.829692672575185
+      }
+    },
+    "283000/0/independent": {
+      "bounds": {
+        "pool": 5686,
+        "pool_clock": 4362,
+        "track": 5162,
+        "track_clock": 3630
+      },
+      "methods": {
+        "agree": {
+          "all": {
+            "correct": 15264,
+            "cost": 6816,
+            "defer": 4416,
+            "total": 20280,
+            "wrong": 600
+          },
+          "first": {
+            "correct": 1400,
+            "cost": 1344,
+            "defer": 840,
+            "total": 2366,
+            "wrong": 126
+          },
+          "other": {
+            "correct": 12464,
+            "cost": 4128,
+            "defer": 2736,
+            "total": 15548,
+            "wrong": 348
+          },
+          "second": {
+            "correct": 1400,
+            "cost": 1344,
+            "defer": 840,
+            "total": 2366,
+            "wrong": 126
+          }
+        },
+        "fusion": {
+          "all": {
+            "correct": 17256,
+            "cost": 4983,
+            "defer": 2371,
+            "total": 20280,
+            "wrong": 653
+          },
+          "first": {
+            "correct": 1351,
+            "cost": 1819,
+            "defer": 747,
+            "total": 2366,
+            "wrong": 268
+          },
+          "other": {
+            "correct": 14049,
+            "cost": 2270,
+            "defer": 1242,
+            "total": 15548,
+            "wrong": 257
+          },
+          "second": {
+            "correct": 1856,
+            "cost": 894,
+            "defer": 382,
+            "total": 2366,
+            "wrong": 128
+          }
+        },
+        "last": {
+          "all": {
+            "correct": 17472,
+            "cost": 11232,
+            "defer": 0,
+            "total": 20280,
+            "wrong": 2808
+          },
+          "first": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          },
+          "other": {
+            "correct": 13832,
+            "cost": 6864,
+            "defer": 0,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          }
+        },
+        "pool": {
+          "all": {
+            "correct": 17168,
+            "cost": 6058,
+            "defer": 2130,
+            "total": 20280,
+            "wrong": 982
+          },
+          "first": {
+            "correct": 1414,
+            "cost": 2296,
+            "defer": 504,
+            "total": 2366,
+            "wrong": 448
+          },
+          "other": {
+            "correct": 14082,
+            "cost": 2630,
+            "defer": 1078,
+            "total": 15548,
+            "wrong": 388
+          },
+          "second": {
+            "correct": 1672,
+            "cost": 1132,
+            "defer": 548,
+            "total": 2366,
+            "wrong": 146
+          }
+        },
+        "pool_clock": {
+          "all": {
+            "correct": 17200,
+            "cost": 5036,
+            "defer": 2428,
+            "total": 20280,
+            "wrong": 652
+          },
+          "first": {
+            "correct": 1408,
+            "cost": 1750,
+            "defer": 694,
+            "total": 2366,
+            "wrong": 264
+          },
+          "other": {
+            "correct": 14008,
+            "cost": 2434,
+            "defer": 1242,
+            "total": 15548,
+            "wrong": 298
+          },
+          "second": {
+            "correct": 1784,
+            "cost": 852,
+            "defer": 492,
+            "total": 2366,
+            "wrong": 90
+          }
+        },
+        "track": {
+          "all": {
+            "correct": 17452,
+            "cost": 5882,
+            "defer": 1810,
+            "total": 20280,
+            "wrong": 1018
+          },
+          "first": {
+            "correct": 1428,
+            "cost": 2330,
+            "defer": 474,
+            "total": 2366,
+            "wrong": 464
+          },
+          "other": {
+            "correct": 14256,
+            "cost": 2444,
+            "defer": 908,
+            "total": 15548,
+            "wrong": 384
+          },
+          "second": {
+            "correct": 1768,
+            "cost": 1108,
+            "defer": 428,
+            "total": 2366,
+            "wrong": 170
+          }
+        },
+        "track_clock": {
+          "all": {
+            "correct": 17510,
+            "cost": 4876,
+            "defer": 2068,
+            "total": 20280,
+            "wrong": 702
+          },
+          "first": {
+            "correct": 1426,
+            "cost": 1816,
+            "defer": 648,
+            "total": 2366,
+            "wrong": 292
+          },
+          "other": {
+            "correct": 14244,
+            "cost": 2204,
+            "defer": 1004,
+            "total": 15548,
+            "wrong": 300
+          },
+          "second": {
+            "correct": 1840,
+            "cost": 856,
+            "defer": 416,
+            "total": 2366,
+            "wrong": 110
+          }
+        }
+      },
+      "shift": {
+        "pool": 0.0,
+        "pool_clock": 0.0,
+        "track": 0.0,
+        "track_clock": 0.0
+      }
+    },
+    "283000/0/shared": {
+      "bounds": {
+        "pool": 8450,
+        "pool_clock": 6682,
+        "track": 8450,
+        "track_clock": 6682
+      },
+      "methods": {
+        "agree": {
+          "all": {
+            "correct": 17472,
+            "cost": 11232,
+            "defer": 0,
+            "total": 20280,
+            "wrong": 2808
+          },
+          "first": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          },
+          "other": {
+            "correct": 13832,
+            "cost": 6864,
+            "defer": 0,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          }
+        },
+        "fusion": {
+          "all": {
+            "correct": 17316,
+            "cost": 7839,
+            "defer": 1339,
+            "total": 20280,
+            "wrong": 1625
+          },
+          "first": {
+            "correct": 1651,
+            "cost": 2119,
+            "defer": 247,
+            "total": 2366,
+            "wrong": 468
+          },
+          "other": {
+            "correct": 13923,
+            "cost": 4472,
+            "defer": 676,
+            "total": 15548,
+            "wrong": 949
+          },
+          "second": {
+            "correct": 1742,
+            "cost": 1248,
+            "defer": 416,
+            "total": 2366,
+            "wrong": 208
+          }
+        },
+        "last": {
+          "all": {
+            "correct": 17472,
+            "cost": 11232,
+            "defer": 0,
+            "total": 20280,
+            "wrong": 2808
+          },
+          "first": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          },
+          "other": {
+            "correct": 13832,
+            "cost": 6864,
+            "defer": 0,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          }
+        },
+        "pool": {
+          "all": {
+            "correct": 17004,
+            "cost": 10218,
+            "defer": 962,
+            "total": 20280,
+            "wrong": 2314
+          },
+          "first": {
+            "correct": 1742,
+            "cost": 1872,
+            "defer": 208,
+            "total": 2366,
+            "wrong": 416
+          },
+          "other": {
+            "correct": 13442,
+            "cost": 6942,
+            "defer": 494,
+            "total": 15548,
+            "wrong": 1612
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 1404,
+            "defer": 260,
+            "total": 2366,
+            "wrong": 286
+          }
+        },
+        "pool_clock": {
+          "all": {
+            "correct": 17472,
+            "cost": 8580,
+            "defer": 884,
+            "total": 20280,
+            "wrong": 1924
+          },
+          "first": {
+            "correct": 1768,
+            "cost": 2002,
+            "defer": 130,
+            "total": 2366,
+            "wrong": 468
+          },
+          "other": {
+            "correct": 13884,
+            "cost": 5330,
+            "defer": 442,
+            "total": 15548,
+            "wrong": 1222
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 1248,
+            "defer": 312,
+            "total": 2366,
+            "wrong": 234
+          }
+        },
+        "track": {
+          "all": {
+            "correct": 17160,
+            "cost": 10374,
+            "defer": 702,
+            "total": 20280,
+            "wrong": 2418
+          },
+          "first": {
+            "correct": 1768,
+            "cost": 1846,
+            "defer": 182,
+            "total": 2366,
+            "wrong": 416
+          },
+          "other": {
+            "correct": 13572,
+            "cost": 7124,
+            "defer": 260,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 1404,
+            "defer": 260,
+            "total": 2366,
+            "wrong": 286
+          }
+        },
+        "track_clock": {
+          "all": {
+            "correct": 17290,
+            "cost": 8216,
+            "defer": 1248,
+            "total": 20280,
+            "wrong": 1742
+          },
+          "first": {
+            "correct": 1742,
+            "cost": 2028,
+            "defer": 156,
+            "total": 2366,
+            "wrong": 468
+          },
+          "other": {
+            "correct": 13780,
+            "cost": 4888,
+            "defer": 728,
+            "total": 15548,
+            "wrong": 1040
+          },
+          "second": {
+            "correct": 1768,
+            "cost": 1300,
+            "defer": 364,
+            "total": 2366,
+            "wrong": 234
+          }
+        }
+      },
+      "shift": {
+        "pool": 0.0,
+        "pool_clock": 0.0,
+        "track": 0.0,
+        "track_clock": 0.0
+      }
+    },
+    "283000/8/independent": {
+      "bounds": {
+        "pool": 5686,
+        "pool_clock": 4362,
+        "track": 5162,
+        "track_clock": 3630
+      },
+      "methods": {
+        "agree": {
+          "all": {
+            "correct": 15264,
+            "cost": 6816,
+            "defer": 4416,
+            "total": 20280,
+            "wrong": 600
+          },
+          "first": {
+            "correct": 1400,
+            "cost": 1344,
+            "defer": 840,
+            "total": 2366,
+            "wrong": 126
+          },
+          "other": {
+            "correct": 12464,
+            "cost": 4128,
+            "defer": 2736,
+            "total": 15548,
+            "wrong": 348
+          },
+          "second": {
+            "correct": 1400,
+            "cost": 1344,
+            "defer": 840,
+            "total": 2366,
+            "wrong": 126
+          }
+        },
+        "fusion": {
+          "all": {
+            "correct": 15747,
+            "cost": 9693,
+            "defer": 2813,
+            "total": 20280,
+            "wrong": 1720
+          },
+          "first": {
+            "correct": 992,
+            "cost": 3987,
+            "defer": 503,
+            "total": 2366,
+            "wrong": 871
+          },
+          "other": {
+            "correct": 13522,
+            "cost": 3148,
+            "defer": 1652,
+            "total": 15548,
+            "wrong": 374
+          },
+          "second": {
+            "correct": 1233,
+            "cost": 2558,
+            "defer": 658,
+            "total": 2366,
+            "wrong": 475
+          }
+        },
+        "last": {
+          "all": {
+            "correct": 17472,
+            "cost": 11232,
+            "defer": 0,
+            "total": 20280,
+            "wrong": 2808
+          },
+          "first": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          },
+          "other": {
+            "correct": 13832,
+            "cost": 6864,
+            "defer": 0,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          }
+        },
+        "pool": {
+          "all": {
+            "correct": 17168,
+            "cost": 6058,
+            "defer": 2130,
+            "total": 20280,
+            "wrong": 982
+          },
+          "first": {
+            "correct": 1414,
+            "cost": 2296,
+            "defer": 504,
+            "total": 2366,
+            "wrong": 448
+          },
+          "other": {
+            "correct": 14082,
+            "cost": 2630,
+            "defer": 1078,
+            "total": 15548,
+            "wrong": 388
+          },
+          "second": {
+            "correct": 1672,
+            "cost": 1132,
+            "defer": 548,
+            "total": 2366,
+            "wrong": 146
+          }
+        },
+        "pool_clock": {
+          "all": {
+            "correct": 17350,
+            "cost": 5138,
+            "defer": 2194,
+            "total": 20280,
+            "wrong": 736
+          },
+          "first": {
+            "correct": 1408,
+            "cost": 2014,
+            "defer": 606,
+            "total": 2366,
+            "wrong": 352
+          },
+          "other": {
+            "correct": 14166,
+            "cost": 2288,
+            "defer": 1080,
+            "total": 15548,
+            "wrong": 302
+          },
+          "second": {
+            "correct": 1776,
+            "cost": 836,
+            "defer": 508,
+            "total": 2366,
+            "wrong": 82
+          }
+        },
+        "track": {
+          "all": {
+            "correct": 17452,
+            "cost": 5882,
+            "defer": 1810,
+            "total": 20280,
+            "wrong": 1018
+          },
+          "first": {
+            "correct": 1428,
+            "cost": 2330,
+            "defer": 474,
+            "total": 2366,
+            "wrong": 464
+          },
+          "other": {
+            "correct": 14256,
+            "cost": 2444,
+            "defer": 908,
+            "total": 15548,
+            "wrong": 384
+          },
+          "second": {
+            "correct": 1768,
+            "cost": 1108,
+            "defer": 428,
+            "total": 2366,
+            "wrong": 170
+          }
+        },
+        "track_clock": {
+          "all": {
+            "correct": 16294,
+            "cost": 7544,
+            "defer": 2800,
+            "total": 20280,
+            "wrong": 1186
+          },
+          "first": {
+            "correct": 1280,
+            "cost": 2478,
+            "defer": 622,
+            "total": 2366,
+            "wrong": 464
+          },
+          "other": {
+            "correct": 13420,
+            "cost": 3178,
+            "defer": 1778,
+            "total": 15548,
+            "wrong": 350
+          },
+          "second": {
+            "correct": 1594,
+            "cost": 1888,
+            "defer": 400,
+            "total": 2366,
+            "wrong": 372
+          }
+        }
+      },
+      "shift": {
+        "pool": 0.0,
+        "pool_clock": 0.1813834213046241,
+        "track": 0.0,
+        "track_clock": 0.9090540172848066
+      }
+    },
+    "283000/8/shared": {
+      "bounds": {
+        "pool": 8450,
+        "pool_clock": 6682,
+        "track": 8450,
+        "track_clock": 6682
+      },
+      "methods": {
+        "agree": {
+          "all": {
+            "correct": 17472,
+            "cost": 11232,
+            "defer": 0,
+            "total": 20280,
+            "wrong": 2808
+          },
+          "first": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          },
+          "other": {
+            "correct": 13832,
+            "cost": 6864,
+            "defer": 0,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          }
+        },
+        "fusion": {
+          "all": {
+            "correct": 16055,
+            "cost": 12961,
+            "defer": 1313,
+            "total": 20280,
+            "wrong": 2912
+          },
+          "first": {
+            "correct": 1222,
+            "cost": 3757,
+            "defer": 273,
+            "total": 2366,
+            "wrong": 871
+          },
+          "other": {
+            "correct": 13442,
+            "cost": 6396,
+            "defer": 676,
+            "total": 15548,
+            "wrong": 1430
+          },
+          "second": {
+            "correct": 1391,
+            "cost": 2808,
+            "defer": 364,
+            "total": 2366,
+            "wrong": 611
+          }
+        },
+        "last": {
+          "all": {
+            "correct": 17472,
+            "cost": 11232,
+            "defer": 0,
+            "total": 20280,
+            "wrong": 2808
+          },
+          "first": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          },
+          "other": {
+            "correct": 13832,
+            "cost": 6864,
+            "defer": 0,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 2184,
+            "defer": 0,
+            "total": 2366,
+            "wrong": 546
+          }
+        },
+        "pool": {
+          "all": {
+            "correct": 17004,
+            "cost": 10218,
+            "defer": 962,
+            "total": 20280,
+            "wrong": 2314
+          },
+          "first": {
+            "correct": 1742,
+            "cost": 1872,
+            "defer": 208,
+            "total": 2366,
+            "wrong": 416
+          },
+          "other": {
+            "correct": 13442,
+            "cost": 6942,
+            "defer": 494,
+            "total": 15548,
+            "wrong": 1612
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 1404,
+            "defer": 260,
+            "total": 2366,
+            "wrong": 286
+          }
+        },
+        "pool_clock": {
+          "all": {
+            "correct": 17394,
+            "cost": 8502,
+            "defer": 1014,
+            "total": 20280,
+            "wrong": 1872
+          },
+          "first": {
+            "correct": 1768,
+            "cost": 2002,
+            "defer": 130,
+            "total": 2366,
+            "wrong": 468
+          },
+          "other": {
+            "correct": 13806,
+            "cost": 5408,
+            "defer": 520,
+            "total": 15548,
+            "wrong": 1222
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 1092,
+            "defer": 364,
+            "total": 2366,
+            "wrong": 182
+          }
+        },
+        "track": {
+          "all": {
+            "correct": 17160,
+            "cost": 10374,
+            "defer": 702,
+            "total": 20280,
+            "wrong": 2418
+          },
+          "first": {
+            "correct": 1768,
+            "cost": 1846,
+            "defer": 182,
+            "total": 2366,
+            "wrong": 416
+          },
+          "other": {
+            "correct": 13572,
+            "cost": 7124,
+            "defer": 260,
+            "total": 15548,
+            "wrong": 1716
+          },
+          "second": {
+            "correct": 1820,
+            "cost": 1404,
+            "defer": 260,
+            "total": 2366,
+            "wrong": 286
+          }
+        },
+        "track_clock": {
+          "all": {
+            "correct": 16406,
+            "cost": 10972,
+            "defer": 1508,
+            "total": 20280,
+            "wrong": 2366
+          },
+          "first": {
+            "correct": 1456,
+            "cost": 2626,
+            "defer": 338,
+            "total": 2366,
+            "wrong": 572
+          },
+          "other": {
+            "correct": 13416,
+            "cost": 5954,
+            "defer": 858,
+            "total": 15548,
+            "wrong": 1274
+          },
+          "second": {
+            "correct": 1534,
+            "cost": 2392,
+            "defer": 312,
+            "total": 2366,
+            "wrong": 520
+          }
+        }
+      },
+      "shift": {
+        "pool": 0.0,
+        "pool_clock": 0.17180011631724723,
+        "track": 0.0,
+        "track_clock": 0.7767262414110656
+      }
+    }
+  },
+  "keep": false
+}
