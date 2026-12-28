@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1383 · 回访时从问答判断旧约定是否仍然适用](research/revisit_1383/REVIEW.md)**　撤去环境编号后，旧表加权与全部等权均正确识别 24 次回访和 24 次交换，四状态联合均为 4608/4608。附[独立复算](research/revisit_1383/audit.py)和[逐例对照](research/revisit_1383/results/decisions.json.gz)。
+
 **[T1382 · 用同一选择器主动询问并记住连续到来的新布局](research/asklayout_1382/REVIEW.md)**　24 份新布局各用四至六个答案就能确定。按环境编号回访时，全部原题和三次改写均答对。附[独立复算](research/asklayout_1382/audit.py)和[逐例对照](research/asklayout_1382/results/decisions.json.gz)。
 
 **[T1381 · 换训练样本、符号和记忆布局后复核教学顺序](research/worlds_1381/REVIEW.md)**　十六次更换材料和布局后，先单后双与交替训练并列满分，预设的严格优势条件失败。附[独立复算](research/worlds_1381/audit.py)和[逐例对照](research/worlds_1381/results/decisions.json.gz)。

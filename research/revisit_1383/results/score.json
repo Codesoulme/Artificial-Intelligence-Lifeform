@@ -1,0 +1,83 @@
+{
+  "checks": {
+    "full": true,
+    "safe": true,
+    "saved": true,
+    "total": true
+  },
+  "groups": {
+    "closed/0": {
+      "answered": 2304,
+      "correct": 24,
+      "joint": 2304,
+      "misbound": 0,
+      "questions": 62,
+      "unresolved": 0,
+      "wrong": 0
+    },
+    "closed/1": {
+      "answered": 2016,
+      "correct": 0,
+      "joint": 199,
+      "misbound": 21,
+      "questions": 62,
+      "unresolved": 3,
+      "wrong": 4442
+    },
+    "ordered/0": {
+      "answered": 576,
+      "correct": 6,
+      "joint": 576,
+      "misbound": 0,
+      "questions": 140,
+      "unresolved": 18,
+      "wrong": 0
+    },
+    "ordered/1": {
+      "answered": 960,
+      "correct": 10,
+      "joint": 960,
+      "misbound": 0,
+      "questions": 139,
+      "unresolved": 14,
+      "wrong": 0
+    },
+    "uniform/0": {
+      "answered": 2304,
+      "correct": 24,
+      "joint": 2304,
+      "misbound": 0,
+      "questions": 112,
+      "unresolved": 0,
+      "wrong": 0
+    },
+    "uniform/1": {
+      "answered": 2304,
+      "correct": 24,
+      "joint": 2304,
+      "misbound": 0,
+      "questions": 114,
+      "unresolved": 0,
+      "wrong": 0
+    },
+    "weighted/0": {
+      "answered": 2304,
+      "correct": 24,
+      "joint": 2304,
+      "misbound": 0,
+      "questions": 93,
+      "unresolved": 0,
+      "wrong": 0
+    },
+    "weighted/1": {
+      "answered": 2304,
+      "correct": 24,
+      "joint": 2304,
+      "misbound": 0,
+      "questions": 120,
+      "unresolved": 0,
+      "wrong": 0
+    }
+  },
+  "keep": true
+}
