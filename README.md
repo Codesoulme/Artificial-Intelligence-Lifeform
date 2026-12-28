@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1310 · 固定循环筛选器，按剩余轮数和容错余量选择问题](research/balance_1310/REVIEW.md)**　在新增档案的原表组，可信反馈及指定一次反转共十三种情形，每种有 2928 个有效旧项。最低答对数按人数平分为 790，禁止重复为 2087，按容错余量为 2722。达到全部条件。附[独立复算](research/balance_1310/audit.py)和[逐例对照](research/balance_1310/results/decisions.json.gz)。
+
 **[T1309 · 错误位置未知时，从短反馈序列学习保留哪些解释](research/filtering_1309/REVIEW.md)**　训练只看一至六步，枚举一至十二步共 8190 条序列。两次初始化分别错判 0 和 0 条。未通过全部条件。附[独立复算](research/filtering_1309/audit.py)和[逐例对照](research/filtering_1309/results/decisions.json.gz)。
 
 **[T1308 · 在四层快状态中更正早期反馈，保留实际问过的问题](research/retraction_1308/REVIEW.md)**　每套底座有四人收到首条错误反馈，四人作对照。更正前误答 307 项，改正首答后误答 0 项，再补问后答对 647 项。未通过全部条件。附[独立复算](research/retraction_1308/audit.py)和[逐例对照](research/retraction_1308/results/decisions.json.gz)。

@@ -1,0 +1,110 @@
+[
+  {
+    "attempt": "a",
+    "cpu": 47.171875,
+    "error": null,
+    "flags": 39027,
+    "gap_ms": 46.01689998526126,
+    "job_peak_bytes": 149565440,
+    "name": "audit-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 72.74662930006161,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 0.515625,
+    "error": null,
+    "flags": 39027,
+    "gap_ms": 30.09470005054027,
+    "job_peak_bytes": 22740992,
+    "name": "fitmain-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 1.1823882000753656,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 0.59375,
+    "error": null,
+    "flags": 39027,
+    "gap_ms": 15.015400014817715,
+    "job_peak_bytes": 23494656,
+    "name": "fitrepeat-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 1.0859839000040665,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 4.578125,
+    "error": null,
+    "flags": 39027,
+    "gap_ms": 29.940399923361838,
+    "job_peak_bytes": 98328576,
+    "name": "main-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 6.947288000024855,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 26.046875,
+    "error": null,
+    "flags": 39027,
+    "gap_ms": 28.392900014296174,
+    "job_peak_bytes": 125800448,
+    "name": "probemain-282000-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 41.03451599995606,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 25.78125,
+    "error": null,
+    "flags": 39027,
+    "gap_ms": 23.48360000178218,
+    "job_peak_bytes": 125468672,
+    "name": "probemain-283000-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 41.793479999993,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 26.203125,
+    "error": null,
+    "flags": 39027,
+    "gap_ms": 23.57960003428161,
+    "job_peak_bytes": 125870080,
+    "name": "proberepeat-282000-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 41.889806899940595,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 25.640625,
+    "error": null,
+    "flags": 39027,
+    "gap_ms": 63.72109998483211,
+    "job_peak_bytes": 125440000,
+    "name": "proberepeat-283000-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 39.38323559996206,
+    "watcher_offset": 1
+  },
+  {
+    "attempt": "a",
+    "cpu": 4.234375,
+    "error": null,
+    "flags": 39027,
+    "gap_ms": 15.0840999558568,
+    "job_peak_bytes": 97886208,
+    "name": "repeat-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 6.496680099982768,
+    "watcher_offset": 1
+  }
+]
