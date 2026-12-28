@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1342 · 有限核实预算下保留独立证据](research/budgeted_1342/REVIEW.md)**　转述率 50% 时，核实 1387 道同值题，综合排序使独立乙报告的误隔离数从 735 降至 266。通过本轮预设条件。附[独立复算](research/budgeted_1342/audit.py)和[逐例对照](research/budgeted_1342/results/decisions.json.gz)。
+
 **[T1341 · 同值报告的独立性与撤回范围](research/provenance_1341/REVIEW.md)**　一半转述组撤回甲后，按群体比例隔离乙，残留副本 0 份，同时隔离了 2049/6145 份独立报告。未通过全部条件。附[独立复算](research/provenance_1341/audit.py)和[逐例对照](research/provenance_1341/results/decisions.json.gz)。
 
 **[T1340 · 从历史反馈估计来源可靠性并局部撤回](research/sources_1340/REVIEW.md)**　变化后的 4608 题中，逐来源过滤答对 3127 和 3096 题，误答 228 和 218 题，暂缓 1253 和 1294 题。撤回指定来源后，未涉及该来源的题目有 0 处变化。通过本轮条件。附[独立复算](research/sources_1340/audit.py)和[逐例对照](research/sources_1340/results/decisions.json.gz)。
