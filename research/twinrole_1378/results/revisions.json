@@ -1,0 +1,11 @@
+{
+  "a": {
+    "design.lock": {
+      "PLAN.md": "c64bf60c569d73520fd27e4128d6f4913bb0644c650ed23d08ca86ddfae290e1",
+      "audit.py": "d5afca9dfc19eaab4b750ca2ab4905a3c4e71a0cf9e8d9fc5b23cfefb0026b36",
+      "probe.py": "0752f033d833975bc98625da04e1fa2bf722b0a32e847185a5fe9bf2717ee2c5",
+      "score.py": "df1293079bad6c061ae4b71c8958af69ed886a5e5d184c7e49c058f90de70c5b",
+      "train.py": "7797593cfafa774075b3b41beb1d0c885d34ff7028a630710860f328a4be6477"
+    }
+  }
+}

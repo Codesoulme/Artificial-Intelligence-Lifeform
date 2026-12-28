@@ -1,0 +1,177 @@
+{
+  "checks": {
+    "282000/branch": true,
+    "282000/gain": true,
+    "282000/read": true,
+    "282000/roles": true,
+    "282000/twins": true,
+    "283000/branch": true,
+    "283000/gain": true,
+    "283000/read": true,
+    "283000/roles": true,
+    "283000/twins": true
+  },
+  "groups": {
+    "282000": {
+      "faults": 0,
+      "flips": {
+        "affected": 1296,
+        "correct": 1296,
+        "intact": 1728,
+        "stable": 1728
+      },
+      "metrics": {
+        "active": {
+          "nested": 864,
+          "roles": 24,
+          "single": 144
+        },
+        "current": {
+          "nested": 672,
+          "roles": 20,
+          "single": 120
+        },
+        "first": {
+          "nested": 360,
+          "roles": 12,
+          "single": 72
+        },
+        "pooled": {
+          "nested": 0,
+          "roles": 0,
+          "single": 0
+        },
+        "second": {
+          "nested": 360,
+          "roles": 12,
+          "single": 72
+        },
+        "table": {
+          "nested": 864,
+          "roles": 24,
+          "single": 144
+        }
+      },
+      "pairs": {
+        "active": {
+          "affected": 216,
+          "correct": 216,
+          "intact": 288,
+          "stable": 288
+        },
+        "current": {
+          "affected": 216,
+          "correct": 0,
+          "intact": 288,
+          "stable": 288
+        },
+        "first": {
+          "affected": 216,
+          "correct": 0,
+          "intact": 132,
+          "stable": 288
+        },
+        "pooled": {
+          "affected": 216,
+          "correct": 0,
+          "intact": 0,
+          "stable": 288
+        },
+        "second": {
+          "affected": 216,
+          "correct": 0,
+          "intact": 132,
+          "stable": 288
+        },
+        "table": {
+          "affected": 216,
+          "correct": 216,
+          "intact": 288,
+          "stable": 288
+        }
+      },
+      "reads": 456
+    },
+    "283000": {
+      "faults": 0,
+      "flips": {
+        "affected": 1296,
+        "correct": 1296,
+        "intact": 1728,
+        "stable": 1728
+      },
+      "metrics": {
+        "active": {
+          "nested": 864,
+          "roles": 24,
+          "single": 144
+        },
+        "current": {
+          "nested": 672,
+          "roles": 20,
+          "single": 120
+        },
+        "first": {
+          "nested": 360,
+          "roles": 12,
+          "single": 72
+        },
+        "pooled": {
+          "nested": 0,
+          "roles": 0,
+          "single": 0
+        },
+        "second": {
+          "nested": 360,
+          "roles": 12,
+          "single": 72
+        },
+        "table": {
+          "nested": 864,
+          "roles": 24,
+          "single": 144
+        }
+      },
+      "pairs": {
+        "active": {
+          "affected": 216,
+          "correct": 216,
+          "intact": 288,
+          "stable": 288
+        },
+        "current": {
+          "affected": 216,
+          "correct": 0,
+          "intact": 288,
+          "stable": 288
+        },
+        "first": {
+          "affected": 216,
+          "correct": 0,
+          "intact": 132,
+          "stable": 288
+        },
+        "pooled": {
+          "affected": 216,
+          "correct": 0,
+          "intact": 0,
+          "stable": 288
+        },
+        "second": {
+          "affected": 216,
+          "correct": 0,
+          "intact": 132,
+          "stable": 288
+        },
+        "table": {
+          "affected": 216,
+          "correct": 216,
+          "intact": 288,
+          "stable": 288
+        }
+      },
+      "reads": 456
+    }
+  },
+  "keep": true
+}
