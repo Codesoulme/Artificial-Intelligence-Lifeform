@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1330 · 主动选择补充示例并检验撤回后的恢复](research/acquisition_1330/REVIEW.md)**　每个起点共 3456 道测试题，无补充答题代价为 2831。每个任务补充四条，按分歧选题、预测熵与随机的答题代价依次为 2382、2683、2447。分歧法计入请求后为 2958。未通过全部条件。附[独立复算](research/acquisition_1330/audit.py)和[逐例对照](research/acquisition_1330/results/decisions.json.gz)。
+
 **[T1329 · 联合评估字段组合并从查询反馈学习权重](research/joint_1329/REVIEW.md)**　修正后每个起点共 5760 题，学习权重、固定六代号、零参数和最短函数约束的总代价依次为 4243、4412、5696、4613。未通过全部条件。附[独立复算](research/joint_1329/audit.py)和[逐例对照](research/joint_1329/results/decisions.json.gz)。
 
 **[T1328 · 多对一映射、条件例外与失效的重复线索](research/collisions_1328/REVIEW.md)**　合并组每次 1152 题，正确代号出现过 1067 题，完整依据出现过 493 题。混合训练在后者中答对 52 和 56 题，函数约束答对 320 题。未通过全部条件。附[独立复算](research/collisions_1328/audit.py)和[逐例对照](research/collisions_1328/results/decisions.json.gz)。
