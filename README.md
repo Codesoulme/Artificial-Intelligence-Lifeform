@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1287 · 把确认写入四层快状态后能否迁移和纠错](research/transfer_1287/REVIEW.md)**　两次确认后，两套底座首轮跨动作各 6 句选对全部位置。遇到“等车停止后立即停止”，均选错一次，累计留下 3 个方向偏差，未过总判据。附[独立复算](research/transfer_1287/audit.py)和[逐例对照](research/transfer_1287/results/decisions.json.gz)。
+
 **[T1286 · 迟到的确认能否安全更正四层快状态](research/confirm_1286/REVIEW.md)**　两套底座各 33 步，逐位置记录修订次数后，每套 11 次提问，执行 13 次写入，拦下 4 次过期答复，按预定生效时间逐步核对无误。附[独立复算](research/confirm_1286/audit.py)和[逐例对照](research/confirm_1286/results/decisions.json.gz)。
 
 **[T1285 · 由中文判断选择四层快状态的更正位置](research/livewrite_1285/REVIEW.md)**　中文选段首次在本组实验直接驱动四层隔离副本的更正。两套底座各 12 步，主方案每套漏写 2 次，留下 3 个方向错误。拒绝时矩阵保持，未过入口判据。附[独立复算](research/livewrite_1285/audit.py)和[逐例对照](research/livewrite_1285/results/decisions.json.gz)。
