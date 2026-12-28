@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1289 · 从其他词组学会选择影响动作的修饰片段](research/selector_1289/REVIEW.md)**　在四组其他词上训练后，两套底座各选对 18/20 个位置，包含原错例的修饰片段。新增十项各错两项，未过零错判据。附[独立复算](research/selector_1289/audit.py)和[逐例对照](research/selector_1289/results/decisions.json.gz)。
+
 **[T1288 · 更正教学反馈后沿写入历史修复关联内容](research/repair_1288/REVIEW.md)**　两套四层底座共四种出错条件，每次倒查 12 条中的 6 条，只写 1 次就恢复了两处内容的正确值。全量重放需 14 次写入。后续三步两者均正确。附[独立复算](research/repair_1288/audit.py)和[逐例对照](research/repair_1288/results/decisions.json.gz)。
 
 **[T1287 · 把确认写入四层快状态后能否迁移和纠错](research/transfer_1287/REVIEW.md)**　两次确认后，两套底座首轮跨动作各 6 句选对全部位置。遇到“等车停止后立即停止”，均选错一次，累计留下 3 个方向偏差，未过总判据。附[独立复算](research/transfer_1287/audit.py)和[逐例对照](research/transfer_1287/results/decisions.json.gz)。
