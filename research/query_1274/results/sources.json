@@ -1,0 +1,20 @@
+{
+  "research/condition_1273/audit.py": "1f6f967cbc6ae785a2d93b1a6feb9407770b11ea968b8f23e25e11963277ea5f",
+  "research/condition_1273/results/fit.json": "297fdcbd5cdcf65d2cb6e71cc711a98bc0b30ef48bd2e7f3eb07fdaf85a4e1ba",
+  "research/condition_1273/results/records.json": "7e9d655130524c665d6b75e2b8f5601b4af3dd239caf405c40b1adb4c2c1e3c1",
+  "research/condition_1273/train.py": "0a313f078753927f0e0f1582a9e23d7ef52520e46c7c3bcd67b5e62a73c7be5c",
+  "research/offset_1272/results/282000-c35.json.gz": "a3b42db3e712381afcbca050b46f41f6e3553867831b3201b49871b455169755",
+  "research/offset_1272/results/283000-c34.json.gz": "1e10a709cc9d39d404886371e21b2733b5752f1dc00d1f5ab6ef18547530827d",
+  "research/offset_1272/results/283000-c35.json.gz": "9735237914a5507c0351cf257e8aa2ff302caa33fcadc09ab38b1d48c9c8e04a",
+  "research/offset_1272/results/records.json": "34c47d20d3fbaacf126d47bf6e0ddd0e086dc5460a79e86c6486f00ee6e603fe",
+  "research/query_1274/PLAN.md": "00385fa0552a4fdb7f44fc81adedb011c525731458b598eaa9c9edf722b38190",
+  "research/query_1274/audit.py": "e226641d0cd9ca7c3ffcb5d9d321dd9b11149b14c2b2d74a5723e538b0ca7c58",
+  "research/query_1274/learner.py": "5221b6d3789365908b96543cae06f4ec34313df7b31158e4a3d5e71568ead30b",
+  "research/query_1274/score.py": "fd1bb68567976c3ef0f553e7c92c2f5ef71949c2c16554231193e0e36e610f4e",
+  "research/query_1274/train.py": "28db4598cbacb90c61f7e88bbff1088669e904963261e44f89b82d3cdee072c0",
+  "research/reader_1269/results/fit.json": "a624a48998e779280aec8c9004d73d4bb0f7b62ef2e53e0343eef7c0c2f1225d",
+  "research/reader_1269/results/records.json": "27d90e2609297804157a6e3be254d1cc6ffd12bd8d3110087689b5b1026811b0",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/split_1271/results/fit.json": "8aaa84e36a553a171e48d944b66d8d55b5512c517b1099c8721218286a5b936a",
+  "research/split_1271/results/records.json": "59657b3c62bba74fbcfe898de0ddb75ccf86941713eb330200418287c67168a6"
+}
