@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1300 · 只用答复监督学习迁移和暂缓，四位训练六位复测](research/setnet_1300/REVIEW.md)**　零错配对首轮，四位训练范围内的 288 个旧项答对 288 / 288 个，六位的 720 个旧项答对 0 / 0 个（两次初始化分别计数）。未通过本轮条件。附[独立复算](research/setnet_1300/audit.py)和[逐例对照](research/setnet_1300/results/decisions.json.gz)。
+
 **[T1299 · 逐条对齐时区分冲突、陌生对象与约定变化](research/online_1299/REVIEW.md)**　每套底座，单条配对出错时共 28800 次选择，允许一错的方法答对 23808 次，错 576 次，暂缓 4416 次。末两段未答对 0 次。达到限定条件。附[独立复算](research/online_1299/audit.py)和[逐例对照](research/online_1299/results/decisions.json.gz)。
 
 **[T1298 · 打乱两域表示后是否仍能取回正确答复](research/align_1298/REVIEW.md)**　列顺序未知时有两种解释。每套底座补齐后，定向给一个配对可判对 2304/2304，不问时判对 1728 项。若把同一配对给反则错 576 项。附[独立复算](research/align_1298/audit.py)和[逐例对照](research/align_1298/results/decisions.json.gz)。
