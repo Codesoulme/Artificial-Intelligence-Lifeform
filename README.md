@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1325 · 旧经历更正与撤回后，跨对象判断能否恢复](research/revision_1325/REVIEW.md)**　两套参数共 144 份八对象经历，七个阶段的 32256 项概率均与独立顺序重算相差低于 1e−10，动作逐项一致。通过本轮预设条件。附[独立复算](research/revision_1325/audit.py)和[逐例对照](research/revision_1325/results/decisions.json.gz)。
+
 **[T1324 · 八对象在线记忆、来源分组与跨进程恢复](research/population_1324/REVIEW.md)**　八对象交错写入，六种条件下每套参数共 44544 次判断。群体分布的条件期望代价为 16857.75 和 16858.52，二选一为 16856.87 和 16852.05，各自估计为 17065.95 和 17065.16。通过本轮预设条件。附[独立复算](research/population_1324/audit.py)和[逐例对照](research/population_1324/results/decisions.json.gz)。
 
 **[T1323 · 四对象交错读写与来源关系的选择性共享](research/interleaved_1323/REVIEW.md)**　五种条件共 49920 次写入，选择共享的条件期望代价为 18816.64 和 18816.10，逐对象运行 T1322 为 19022.54 和 19036.22，忽略地址为 23159.81 和 23173.81。通过本轮预设条件。附[独立复算](research/interleaved_1323/audit.py)和[逐例对照](research/interleaved_1323/results/decisions.json.gz)。

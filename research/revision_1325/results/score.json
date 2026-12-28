@@ -1,0 +1,595 @@
+{
+  "checks": {
+    "282000/512/isolation": true,
+    "282000/512/work": true,
+    "282000/64/isolation": true,
+    "282000/64/work": true,
+    "282000/8/isolation": true,
+    "282000/8/work": true,
+    "283000/512/isolation": true,
+    "283000/512/work": true,
+    "283000/64/isolation": true,
+    "283000/64/work": true,
+    "283000/8/isolation": true,
+    "283000/8/work": true
+  },
+  "groups": {
+    "282000/512": {
+      "append": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 5,
+          "maximum": 0.1028710189,
+          "prob": 63
+        },
+        "target": {
+          "action": 11,
+          "maximum": 0.9427280808,
+          "prob": 24
+        }
+      },
+      "cases": 24,
+      "correction": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 5,
+          "maximum": 0.1028710189,
+          "prob": 63
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.2192241326,
+          "prob": 24
+        }
+      },
+      "first": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 1.822e-07,
+          "prob": 7
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.0047099757,
+          "prob": 24
+        }
+      },
+      "last": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 4.28e-08,
+          "prob": 7
+        },
+        "target": {
+          "action": 4,
+          "maximum": 0.9009842768,
+          "prob": 24
+        }
+      },
+      "matrix": 6285312,
+      "middle": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 4.71e-08,
+          "prob": 7
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.0027866544,
+          "prob": 24
+        }
+      },
+      "storage": 4780,
+      "work": [
+        9,
+        9,
+        9,
+        10
+      ]
+    },
+    "282000/64": {
+      "append": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 5,
+          "maximum": 0.088478615,
+          "prob": 168
+        },
+        "target": {
+          "action": 8,
+          "maximum": 0.8673241687,
+          "prob": 24
+        }
+      },
+      "cases": 24,
+      "correction": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 5,
+          "maximum": 0.0884619859,
+          "prob": 168
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.1680172169,
+          "prob": 24
+        }
+      },
+      "first": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 0.0091855151,
+          "prob": 168
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.036413067,
+          "prob": 24
+        }
+      },
+      "last": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 0.0032390675,
+          "prob": 168
+        },
+        "target": {
+          "action": 8,
+          "maximum": 0.8536184954,
+          "prob": 24
+        }
+      },
+      "matrix": 780288,
+      "middle": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 0.0051199139,
+          "prob": 168
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.0093649834,
+          "prob": 24
+        }
+      },
+      "storage": 1196,
+      "work": [
+        6,
+        6,
+        6,
+        7
+      ]
+    },
+    "282000/8": {
+      "append": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 7,
+          "maximum": 0.0939135813,
+          "prob": 168
+        },
+        "target": {
+          "action": 8,
+          "maximum": 0.7368164518,
+          "prob": 24
+        }
+      },
+      "cases": 24,
+      "correction": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 7,
+          "maximum": 0.093274545,
+          "prob": 168
+        },
+        "target": {
+          "action": 1,
+          "maximum": 0.1969698795,
+          "prob": 24
+        }
+      },
+      "first": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 0.0033308341,
+          "prob": 168
+        },
+        "target": {
+          "action": 1,
+          "maximum": 0.0490247917,
+          "prob": 24
+        }
+      },
+      "last": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 0.0203966001,
+          "prob": 168
+        },
+        "target": {
+          "action": 4,
+          "maximum": 0.5502451275,
+          "prob": 24
+        }
+      },
+      "matrix": 92160,
+      "middle": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 0.042697341,
+          "prob": 168
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.0695353815,
+          "prob": 24
+        }
+      },
+      "storage": 747,
+      "work": [
+        3,
+        3,
+        3,
+        4
+      ]
+    },
+    "283000/512": {
+      "append": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 5,
+          "maximum": 0.102767531,
+          "prob": 63
+        },
+        "target": {
+          "action": 11,
+          "maximum": 0.9435806229,
+          "prob": 24
+        }
+      },
+      "cases": 24,
+      "correction": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 5,
+          "maximum": 0.102767531,
+          "prob": 63
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.2185005187,
+          "prob": 24
+        }
+      },
+      "first": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 2.163e-07,
+          "prob": 7
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.0046880245,
+          "prob": 24
+        }
+      },
+      "last": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 5.14e-08,
+          "prob": 7
+        },
+        "target": {
+          "action": 4,
+          "maximum": 0.8951325792,
+          "prob": 24
+        }
+      },
+      "matrix": 6285312,
+      "middle": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 5.67e-08,
+          "prob": 7
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.0027510474,
+          "prob": 24
+        }
+      },
+      "storage": 4781,
+      "work": [
+        9,
+        9,
+        9,
+        10
+      ]
+    },
+    "283000/64": {
+      "append": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 5,
+          "maximum": 0.0885341372,
+          "prob": 168
+        },
+        "target": {
+          "action": 8,
+          "maximum": 0.8682989458,
+          "prob": 24
+        }
+      },
+      "cases": 24,
+      "correction": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 5,
+          "maximum": 0.0885173211,
+          "prob": 168
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.1682462155,
+          "prob": 24
+        }
+      },
+      "first": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 0.0090801319,
+          "prob": 168
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.0387178284,
+          "prob": 24
+        }
+      },
+      "last": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 0.0032601635,
+          "prob": 168
+        },
+        "target": {
+          "action": 8,
+          "maximum": 0.8549481625,
+          "prob": 24
+        }
+      },
+      "matrix": 780288,
+      "middle": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 0.0051056091,
+          "prob": 168
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.0091947337,
+          "prob": 24
+        }
+      },
+      "storage": 1197,
+      "work": [
+        6,
+        6,
+        6,
+        7
+      ]
+    },
+    "283000/8": {
+      "append": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 8,
+          "maximum": 0.093817347,
+          "prob": 168
+        },
+        "target": {
+          "action": 8,
+          "maximum": 0.7375989679,
+          "prob": 24
+        }
+      },
+      "cases": 24,
+      "correction": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 8,
+          "maximum": 0.0931846884,
+          "prob": 168
+        },
+        "target": {
+          "action": 1,
+          "maximum": 0.1966006051,
+          "prob": 24
+        }
+      },
+      "first": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 1,
+          "maximum": 0.0033548403,
+          "prob": 168
+        },
+        "target": {
+          "action": 1,
+          "maximum": 0.0487785692,
+          "prob": 24
+        }
+      },
+      "last": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 1,
+          "maximum": 0.0203812304,
+          "prob": 168
+        },
+        "target": {
+          "action": 4,
+          "maximum": 0.5505864597,
+          "prob": 24
+        }
+      },
+      "matrix": 92160,
+      "middle": {
+        "isolated": {
+          "action": 0,
+          "maximum": 0.0,
+          "prob": 0
+        },
+        "other": {
+          "action": 0,
+          "maximum": 0.0425942196,
+          "prob": 168
+        },
+        "target": {
+          "action": 0,
+          "maximum": 0.0690755852,
+          "prob": 24
+        }
+      },
+      "storage": 748,
+      "work": [
+        3,
+        3,
+        3,
+        4
+      ]
+    }
+  },
+  "keep": true
+}
