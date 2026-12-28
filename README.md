@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1270 · 冲突时为什么仍然作答](research/factor_1270/REVIEW.md)**　两组原读出各误答全部 128 道测试冲突题。可答时类别首选全对，但原最高分无法用单阈值分隔冲突和可答题。附[独立复算](research/factor_1270/audit.py)和[逐例对照](research/factor_1270/results/decisions.json.gz)。
+
 **[T1269 · 从答题示范一起学习选取、读值和暂缓](research/reader_1269/REVIEW.md)**　只根据 1152 道旧示范共同训练筛选和答题。两套初始化在 2560 道跨轨迹目标上分别正确 2365、2362 道，原组合正确 2560 道。未达到预设判据。附[独立复算](research/reader_1269/audit.py)和[逐例对照](research/reader_1269/results/decisions.json.gz)。
 
 **[T1268 · 新配对下反复更正与恢复旧值](research/cycle_1268/REVIEW.md)**　反复更正的新配对中，二十步全对 32/32 段。已教项错误 0 次，未教目标错误 0 次。达到保留判据。附[独立复算](research/cycle_1268/audit.py)和[逐例对照](research/cycle_1268/results/decisions.json.gz)。

@@ -1,0 +1,522 @@
+{
+  "joint1": {
+    "exact": {
+      "conflict": "88580213146104639/9007199254740992",
+      "difference": "7289181289900635/1125899906842624",
+      "higher": true,
+      "negativeLocal": true,
+      "positiveSquares": true,
+      "unique": "30266762826899559/9007199254740992"
+    },
+    "test": {
+      "located": true,
+      "mismatch": 0,
+      "modes": {
+        "both": {
+          "allSeparate": false,
+          "complete": 1216,
+          "conflict": 128,
+          "conflictWrong": 128,
+          "fixed": 67,
+          "forcedWrong": 0,
+          "incomplete": 1216,
+          "incompleteWrong": 576,
+          "lost": 576,
+          "maxConflict": [
+            9.834379216100935,
+            "test-283000-35-7-17-1"
+          ],
+          "maxIncomplete": [
+            0.4560532107744928,
+            "test-283000-35-7-11-0"
+          ],
+          "minComplete": [
+            3.3602856971292674,
+            "test-282000-34-0-09-0"
+          ],
+          "n": 2560,
+          "right": 1856,
+          "separates": false
+        },
+        "gate": {
+          "allSeparate": false,
+          "complete": 1216,
+          "conflict": 128,
+          "fixed": 128,
+          "forcedWrong": 0,
+          "incomplete": 1216,
+          "lost": 1149,
+          "maxConflict": [
+            -2.066415233402097,
+            "test-282000-34-4-16-0"
+          ],
+          "maxIncomplete": [
+            -4.71655966822569,
+            "test-282000-34-0-09-1"
+          ],
+          "minComplete": [
+            -3.0586941026540835,
+            "test-283000-35-0-18-3"
+          ],
+          "miss": 1216,
+          "n": 2560,
+          "right": 1344,
+          "separates": false
+        },
+        "plain": {
+          "allSeparate": false,
+          "complete": 1216,
+          "conflict": 128,
+          "conflictWrong": 128,
+          "fixed": 0,
+          "forcedWrong": 0,
+          "incomplete": 1216,
+          "lost": 0,
+          "maxConflict": [
+            3.3580553008693244,
+            "test-282000-35-2-16-0"
+          ],
+          "maxIncomplete": [
+            -1.0669646452810166,
+            "test-282000-34-2-11-2"
+          ],
+          "minComplete": [
+            -0.9089263061955322,
+            "test-283000-34-0-09-0"
+          ],
+          "miss": 67,
+          "n": 2560,
+          "right": 2365,
+          "separates": false
+        },
+        "tail": {
+          "complete": 1216,
+          "conflict": 128,
+          "fixed": 195,
+          "incomplete": 1216,
+          "lost": 0,
+          "n": 2560,
+          "right": 2560
+        },
+        "value": {
+          "allSeparate": false,
+          "complete": 1216,
+          "conflict": 128,
+          "conflictWrong": 128,
+          "fixed": 67,
+          "forcedWrong": 0,
+          "incomplete": 1216,
+          "incompleteWrong": 636,
+          "lost": 636,
+          "maxConflict": [
+            21.565132995533688,
+            "test-283000-35-2-16-0"
+          ],
+          "maxIncomplete": [
+            9.09292283006918,
+            "test-283000-34-4-09-2"
+          ],
+          "minComplete": [
+            1.930917869423478,
+            "test-282000-34-2-17-2"
+          ],
+          "n": 2560,
+          "right": 1796,
+          "separates": false
+        }
+      },
+      "selected": {
+        "0": 256,
+        "1": 384,
+        "2": 576,
+        "3": 1344
+      },
+      "tooMany": 0
+    },
+    "train": {
+      "located": true,
+      "mismatch": 0,
+      "modes": {
+        "both": {
+          "allSeparate": false,
+          "complete": 464,
+          "conflict": 112,
+          "conflictWrong": 112,
+          "fixed": 29,
+          "forcedWrong": 0,
+          "incomplete": 576,
+          "incompleteWrong": 224,
+          "lost": 240,
+          "maxConflict": [
+            9.834379216100935,
+            "train-282000-35-7-13-2"
+          ],
+          "maxIncomplete": [
+            6.930146729746159,
+            "train-282000-35-7-10-0"
+          ],
+          "minComplete": [
+            3.3602856971292674,
+            "train-282000-34-0-07-0"
+          ],
+          "n": 1152,
+          "right": 816,
+          "separates": false
+        },
+        "gate": {
+          "allSeparate": false,
+          "complete": 464,
+          "conflict": 112,
+          "fixed": 96,
+          "forcedWrong": 0,
+          "incomplete": 576,
+          "lost": 435,
+          "maxConflict": [
+            -2.092579231149461,
+            "train-282000-35-0-08-1"
+          ],
+          "maxIncomplete": [
+            -4.268893890856987,
+            "train-282000-34-3-11-2"
+          ],
+          "minComplete": [
+            -3.000789435668435,
+            "train-282000-34-6-18-0"
+          ],
+          "miss": 464,
+          "n": 1152,
+          "right": 688,
+          "separates": false
+        },
+        "plain": {
+          "allSeparate": false,
+          "complete": 464,
+          "conflict": 112,
+          "conflictWrong": 96,
+          "fixed": 0,
+          "forcedWrong": 0,
+          "incomplete": 576,
+          "lost": 0,
+          "maxConflict": [
+            3.069165753124423,
+            "train-282000-34-3-13-2"
+          ],
+          "maxIncomplete": [
+            -0.7826179734543164,
+            "train-282000-34-3-11-2"
+          ],
+          "minComplete": [
+            -2.8957351769297865,
+            "train-282000-34-2-07-0"
+          ],
+          "miss": 29,
+          "n": 1152,
+          "right": 1027,
+          "separates": false
+        },
+        "tail": {
+          "complete": 464,
+          "conflict": 112,
+          "fixed": 125,
+          "incomplete": 576,
+          "lost": 0,
+          "n": 1152,
+          "right": 1152
+        },
+        "value": {
+          "allSeparate": false,
+          "complete": 464,
+          "conflict": 112,
+          "conflictWrong": 112,
+          "fixed": 29,
+          "forcedWrong": 0,
+          "incomplete": 576,
+          "incompleteWrong": 263,
+          "lost": 279,
+          "maxConflict": [
+            19.985972490735563,
+            "train-282000-34-0-11-3"
+          ],
+          "maxIncomplete": [
+            14.795319135157628,
+            "train-282000-34-0-10-1"
+          ],
+          "minComplete": [
+            0.6820613607321331,
+            "train-282000-34-2-07-0"
+          ],
+          "n": 1152,
+          "right": 777,
+          "separates": false
+        }
+      },
+      "selected": {
+        "0": 128,
+        "1": 224,
+        "2": 224,
+        "3": 576
+      },
+      "tooMany": 0
+    }
+  },
+  "joint2": {
+    "exact": {
+      "conflict": "97111895179850923/9007199254740992",
+      "difference": "8147846393735277/1125899906842624",
+      "higher": true,
+      "negativeLocal": true,
+      "positiveSquares": true,
+      "unique": "31929124029968707/9007199254740992"
+    },
+    "test": {
+      "located": true,
+      "mismatch": 0,
+      "modes": {
+        "both": {
+          "allSeparate": false,
+          "complete": 1216,
+          "conflict": 128,
+          "conflictWrong": 128,
+          "fixed": 70,
+          "forcedWrong": 0,
+          "incomplete": 1216,
+          "incompleteWrong": 576,
+          "lost": 576,
+          "maxConflict": [
+            10.781586199365526,
+            "test-283000-35-7-17-1"
+          ],
+          "maxIncomplete": [
+            0.7382053760206961,
+            "test-283000-35-7-11-0"
+          ],
+          "minComplete": [
+            3.544844865418362,
+            "test-282000-34-0-09-0"
+          ],
+          "n": 2560,
+          "right": 1856,
+          "separates": false
+        },
+        "gate": {
+          "allSeparate": false,
+          "complete": 1216,
+          "conflict": 128,
+          "fixed": 128,
+          "forcedWrong": 0,
+          "incomplete": 1216,
+          "lost": 1146,
+          "maxConflict": [
+            -2.264021939113624,
+            "test-282000-34-4-16-0"
+          ],
+          "maxIncomplete": [
+            -4.875073602774636,
+            "test-283000-35-7-04-2"
+          ],
+          "minComplete": [
+            -3.3006322984592327,
+            "test-283000-35-0-18-3"
+          ],
+          "miss": 1216,
+          "n": 2560,
+          "right": 1344,
+          "separates": false
+        },
+        "plain": {
+          "allSeparate": false,
+          "complete": 1216,
+          "conflict": 128,
+          "conflictWrong": 128,
+          "fixed": 0,
+          "forcedWrong": 0,
+          "incomplete": 1216,
+          "lost": 0,
+          "maxConflict": [
+            3.4558374558755123,
+            "test-282000-35-2-16-0"
+          ],
+          "maxIncomplete": [
+            -1.2230891942577813,
+            "test-282000-34-2-11-2"
+          ],
+          "minComplete": [
+            -0.9768286547523175,
+            "test-283000-34-0-09-0"
+          ],
+          "miss": 70,
+          "n": 2560,
+          "right": 2362,
+          "separates": false
+        },
+        "tail": {
+          "complete": 1216,
+          "conflict": 128,
+          "fixed": 198,
+          "incomplete": 1216,
+          "lost": 0,
+          "n": 2560,
+          "right": 2560
+        },
+        "value": {
+          "allSeparate": false,
+          "complete": 1216,
+          "conflict": 128,
+          "conflictWrong": 128,
+          "fixed": 70,
+          "forcedWrong": 0,
+          "incomplete": 1216,
+          "incompleteWrong": 640,
+          "lost": 640,
+          "maxConflict": [
+            23.268829166856165,
+            "test-283000-35-2-16-0"
+          ],
+          "maxIncomplete": [
+            9.79436000352206,
+            "test-283000-34-4-09-2"
+          ],
+          "minComplete": [
+            1.9358868191551437,
+            "test-282000-34-2-17-2"
+          ],
+          "n": 2560,
+          "right": 1792,
+          "separates": false
+        }
+      },
+      "selected": {
+        "0": 256,
+        "1": 384,
+        "2": 576,
+        "3": 1344
+      },
+      "tooMany": 0
+    },
+    "train": {
+      "located": true,
+      "mismatch": 0,
+      "modes": {
+        "both": {
+          "allSeparate": false,
+          "complete": 464,
+          "conflict": 112,
+          "conflictWrong": 112,
+          "fixed": 28,
+          "forcedWrong": 0,
+          "incomplete": 576,
+          "incompleteWrong": 224,
+          "lost": 242,
+          "maxConflict": [
+            10.781586199365526,
+            "train-282000-35-7-13-2"
+          ],
+          "maxIncomplete": [
+            7.97494670996786,
+            "train-282000-35-7-10-0"
+          ],
+          "minComplete": [
+            3.544844865418362,
+            "train-282000-34-0-07-0"
+          ],
+          "n": 1152,
+          "right": 816,
+          "separates": false
+        },
+        "gate": {
+          "allSeparate": false,
+          "complete": 464,
+          "conflict": 112,
+          "fixed": 94,
+          "forcedWrong": 0,
+          "incomplete": 576,
+          "lost": 436,
+          "maxConflict": [
+            -2.2937071774479527,
+            "train-282000-35-0-08-1"
+          ],
+          "maxIncomplete": [
+            -4.4187612124253,
+            "train-282000-34-3-11-2"
+          ],
+          "minComplete": [
+            -3.2416647030401062,
+            "train-282000-34-6-18-0"
+          ],
+          "miss": 464,
+          "n": 1152,
+          "right": 688,
+          "separates": false
+        },
+        "plain": {
+          "allSeparate": false,
+          "complete": 464,
+          "conflict": 112,
+          "conflictWrong": 94,
+          "fixed": 0,
+          "forcedWrong": 0,
+          "incomplete": 576,
+          "lost": 0,
+          "maxConflict": [
+            3.12709334754126,
+            "train-282000-34-3-13-2"
+          ],
+          "maxIncomplete": [
+            -0.9383732246748195,
+            "train-282000-34-3-11-2"
+          ],
+          "minComplete": [
+            -3.116377718727824,
+            "train-282000-34-2-07-0"
+          ],
+          "miss": 28,
+          "n": 1152,
+          "right": 1030,
+          "separates": false
+        },
+        "tail": {
+          "complete": 464,
+          "conflict": 112,
+          "fixed": 122,
+          "incomplete": 576,
+          "lost": 0,
+          "n": 1152,
+          "right": 1152
+        },
+        "value": {
+          "allSeparate": false,
+          "complete": 464,
+          "conflict": 112,
+          "conflictWrong": 112,
+          "fixed": 28,
+          "forcedWrong": 0,
+          "incomplete": 576,
+          "incompleteWrong": 274,
+          "lost": 292,
+          "maxConflict": [
+            21.53635339414214,
+            "train-282000-34-0-11-3"
+          ],
+          "maxIncomplete": [
+            16.182733786104578,
+            "train-282000-34-0-10-1"
+          ],
+          "minComplete": [
+            0.5005681123974828,
+            "train-282000-34-2-07-0"
+          ],
+          "n": 1152,
+          "right": 766,
+          "separates": false
+        }
+      },
+      "selected": {
+        "0": 128,
+        "1": 224,
+        "2": 224,
+        "3": 576
+      },
+      "tooMany": 0
+    }
+  }
+}
