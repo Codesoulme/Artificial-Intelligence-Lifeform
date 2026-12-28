@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1366 · 交错更正后只撤销一处并保留另一处](research/keepedit_1366/REVIEW.md)**　撤销 A 后，局部重放保住 B 共 64/64 次，直接回填为 0/64 次。通过本轮预设条件。附[独立复算](research/keepedit_1366/audit.py)和[逐例对照](research/keepedit_1366/results/decisions.json.gz)。
+
 **[T1365 · 恢复后逐组替换快状态并复测后续写入](research/swaps_1365/REVIEW.md)**　按预设条件，读数差异的主要来源为 F2。通过本轮预设条件。附[独立复算](research/swaps_1365/audit.py)和[逐例对照](research/swaps_1365/results/decisions.json.gz)。
 
 **[T1364 · 换位修订后对照未更正分支的后续学习](research/retest_1364/REVIEW.md)**　两起点在恢复与后续写入时，已教位置分数相对未更正分支最大相差 2.98686e-05 / 0.000152236。未通过全部条件。附[独立复算](research/retest_1364/audit.py)和[逐例对照](research/retest_1364/results/decisions.json.gz)。

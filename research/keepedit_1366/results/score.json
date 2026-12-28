@@ -1,0 +1,215 @@
+{
+  "checks": {
+    "282000/full": true,
+    "282000/pre": true,
+    "282000/replay": true,
+    "282000/retention": true,
+    "283000/full": true,
+    "283000/pre": true,
+    "283000/replay": true,
+    "283000/retention": true
+  },
+  "groups": {
+    "282000": {
+      "methods": {
+        "full": {
+          "a": 0,
+          "b": 0,
+          "equal": 32,
+          "errors": 0,
+          "faults": 0,
+          "flips": 0,
+          "known": 0.0,
+          "old": 0,
+          "slots": 232,
+          "unseen": 0.0
+        },
+        "local": {
+          "a": 0,
+          "b": 0,
+          "equal": 0,
+          "errors": 0,
+          "faults": 0,
+          "flips": 0,
+          "known": 4.216313741764455e-05,
+          "old": 0,
+          "slots": 232,
+          "unseen": 2.2226885039722255e-05
+        },
+        "noop": {
+          "a": 32,
+          "b": 0,
+          "equal": 0,
+          "errors": 32,
+          "faults": 0,
+          "flips": 6,
+          "known": 1.1954589774911204,
+          "old": 0,
+          "slots": 232,
+          "unseen": 0.8618888030843145
+        },
+        "ref": {
+          "a": 0,
+          "b": 0,
+          "equal": 32,
+          "errors": 0,
+          "faults": 0,
+          "flips": 0,
+          "known": 0.0,
+          "old": 0,
+          "slots": 232,
+          "unseen": 0.0
+        },
+        "replay": {
+          "a": 0,
+          "b": 0,
+          "equal": 0,
+          "errors": 0,
+          "faults": 0,
+          "flips": 0,
+          "known": 0.0,
+          "old": 0,
+          "slots": 232,
+          "unseen": 0.0
+        },
+        "restore": {
+          "a": 0,
+          "b": 32,
+          "equal": 0,
+          "errors": 32,
+          "faults": 0,
+          "flips": 7,
+          "known": 1.3697140867260789,
+          "old": 32,
+          "slots": 232,
+          "unseen": 1.4138132775234293
+        },
+        "subtract": {
+          "a": 0,
+          "b": 0,
+          "equal": 0,
+          "errors": 0,
+          "faults": 0,
+          "flips": 0,
+          "known": 3.522895744187404e-05,
+          "old": 0,
+          "slots": 232,
+          "unseen": 1.539997999117082e-05
+        }
+      },
+      "pre": {
+        "a": 0,
+        "b": 0,
+        "equal": 64,
+        "errors": 0,
+        "faults": 0,
+        "flips": 0,
+        "known": 0.0,
+        "old": 34,
+        "slots": 264,
+        "unseen": 0.0
+      }
+    },
+    "283000": {
+      "methods": {
+        "full": {
+          "a": 0,
+          "b": 0,
+          "equal": 32,
+          "errors": 0,
+          "faults": 0,
+          "flips": 0,
+          "known": 0.0,
+          "old": 0,
+          "slots": 232,
+          "unseen": 0.0
+        },
+        "local": {
+          "a": 0,
+          "b": 0,
+          "equal": 0,
+          "errors": 0,
+          "faults": 0,
+          "flips": 0,
+          "known": 0.00010233470611454437,
+          "old": 0,
+          "slots": 232,
+          "unseen": 7.253171310714346e-05
+        },
+        "noop": {
+          "a": 32,
+          "b": 0,
+          "equal": 0,
+          "errors": 32,
+          "faults": 0,
+          "flips": 6,
+          "known": 1.4022138809288662,
+          "old": 0,
+          "slots": 232,
+          "unseen": 1.5557546488294056
+        },
+        "ref": {
+          "a": 0,
+          "b": 0,
+          "equal": 32,
+          "errors": 0,
+          "faults": 0,
+          "flips": 0,
+          "known": 0.0,
+          "old": 0,
+          "slots": 232,
+          "unseen": 0.0
+        },
+        "replay": {
+          "a": 0,
+          "b": 0,
+          "equal": 0,
+          "errors": 0,
+          "faults": 0,
+          "flips": 0,
+          "known": 0.0,
+          "old": 0,
+          "slots": 232,
+          "unseen": 0.0
+        },
+        "restore": {
+          "a": 0,
+          "b": 32,
+          "equal": 0,
+          "errors": 32,
+          "faults": 0,
+          "flips": 11,
+          "known": 1.4022073611801782,
+          "old": 32,
+          "slots": 232,
+          "unseen": 1.4312984766447312
+        },
+        "subtract": {
+          "a": 0,
+          "b": 0,
+          "equal": 0,
+          "errors": 0,
+          "faults": 0,
+          "flips": 0,
+          "known": 6.767815358424412e-05,
+          "old": 0,
+          "slots": 232,
+          "unseen": 7.330587332210481e-05
+        }
+      },
+      "pre": {
+        "a": 0,
+        "b": 0,
+        "equal": 64,
+        "errors": 0,
+        "faults": 0,
+        "flips": 0,
+        "known": 0.0,
+        "old": 42,
+        "slots": 264,
+        "unseen": 0.0
+      }
+    }
+  },
+  "keep": true
+}
