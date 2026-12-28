@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1332 · 在相同追问记录上比较局部例外与整列分割](research/exceptions_1332/REVIEW.md)**　相同反馈下，例外组每个起点 1152 题。局部模型答对 256，误答 56，原读出答对 330，误答 79。未通过全部条件。附[独立复算](research/exceptions_1332/audit.py)和[逐例对照](research/exceptions_1332/results/decisions.json.gz)。
+
 **[T1331 · 按剩余分歧停止追问的跨样本检验](research/stopping_1331/REVIEW.md)**　每个起点 192 个任务共 4608 题。独立校准得到停止阈值 0.2。自适应共问 173 和 175 次，总成本 3319 和 3327，固定两次为 3548 和 3549，不问为 3734。未通过全部条件。附[独立复算](research/stopping_1331/audit.py)和[逐例对照](research/stopping_1331/results/decisions.json.gz)。
 
 **[T1330 · 主动选择补充示例并检验撤回后的恢复](research/acquisition_1330/REVIEW.md)**　每个起点共 3456 道测试题，无补充答题代价为 2831。每个任务补充四条，按分歧选题、预测熵与随机的答题代价依次为 2382、2683、2447。分歧法计入请求后为 2958。未通过全部条件。附[独立复算](research/acquisition_1330/audit.py)和[逐例对照](research/acquisition_1330/results/decisions.json.gz)。

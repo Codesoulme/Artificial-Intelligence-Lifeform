@@ -1,0 +1,21 @@
+{
+  "research/acquisition_1330/PLAN.md": "63751549f5e215333f9d46664a0487b3cc6f2757f7b2a8d25a2c48d2fd94fa29",
+  "research/acquisition_1330/results/records.json": "56097aedae84b789d33439a0c2496637e607175d93bf8d8f7806cbc806252ac0",
+  "research/acquisition_1330/train.py": "e511d054dfb00b40cccdd15c009d9cd6ba0a95acef3ee36777f076ec4d2a88ce",
+  "research/collisions_1328/PLAN.md": "9b9604a4d6e4c36a5fa4bffba463ae3ee9ff5824e10085577383f8d5e70043ca",
+  "research/collisions_1328/results/records.json": "cb78f0035751dc7eae606c609680b6a9de87d0b3b15fda2d6e22dee6a4ec2d2b",
+  "research/collisions_1328/score.py": "f0eb4c0f7ad5a76ac144b96e1fd5cc8a262aee9780e7bc20385f0f6c34b3ac4b",
+  "research/collisions_1328/train.py": "af2f7259c7ea7e1ffe6e9289e704a524fdf5aa7731ddc538225a0bd012d42c0b",
+  "research/exceptions_1332/PLAN.md": "c844ecb060b6f9524aec623dcf89009d00bde79ccf5cc4dbf414cc55b3604360",
+  "research/exceptions_1332/audit.py": "58ecda6de9b818fea973ea849f504472749c81717ab62ff122a44772efc4066e",
+  "research/exceptions_1332/probe.py": "94343b5af2a11c3583bb44e46c2ba39657167b4047fd5847e992055f24e967ce",
+  "research/exceptions_1332/score.py": "17f12524cd14c68731a43de1761a7baa109bf3b05884da71595e050a34666719",
+  "research/exceptions_1332/train.py": "63ed89db07b33a2a37fdc9ee08b1d1d3032eb072712424a9143edb4713b3a4ab",
+  "research/joint_1329/PLAN.md": "4b651da8944cccf0579e3e5950a792f9b361910d79f31acb24520ad10f022665",
+  "research/joint_1329/results/records.json": "45d9dad3e94bb5cc98ccc17744b1551e2848348d6f1ce5334dd967c77ef0482b",
+  "research/joint_1329/train.py": "777a70c44963626eaa17bc93bc661a57e7a8263825de3bed1aad20a911d50eb1",
+  "research/stopping_1331/PLAN.md": "7fe51afeab91140d2e119038d6897a3a2ab2c1b88c41d15e5730b0aa3edd55bc",
+  "research/stopping_1331/results/fit.json": "f0dd819c4c987c2bf20b7dc94ba5c67e32463f84e844f8da2cfc21a7ee491ed8",
+  "research/stopping_1331/results/records.json": "745562a84be8ae54edd4ecc699e9d6fca9f9955885e26ee7ce5d223b087fb76c",
+  "research/stopping_1331/train.py": "a300addadfd745a64ec125573e4410bf7e159819a6960b2de738b521a4cc424b"
+}
