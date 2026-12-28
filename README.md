@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1304 · 错配与缺证并存时，用配对次数学习来源可靠性](research/multiplicity_1304/REVIEW.md)**　一处配对错误且部分记录缺失或冲突时，十二位新档案每套共 1072 项。两次初始化都答对 411 项，暂缓 661 项，没有误答。达到限定条件。附[独立复算](research/multiplicity_1304/audit.py)和[逐例对照](research/multiplicity_1304/results/decisions.json.gz)。
+
 **[T1303 · 分别学习正反证据，重测缺失、冲突与错误配对](research/evidence_1303/REVIEW.md)**　两次初始化各测同一批 8192 份快照，证据状态和动作判断均正确。八位测试有一处错配时，每次直接读取 1392 项，均答对 442 项、错 9 项、暂缓 941 项。未通过全部判据。附[独立复算](research/evidence_1303/audit.py)和[逐例对照](research/evidence_1303/results/decisions.json.gz)。
 
 **[T1302 · 冻结读取网络，检验缺失证据、冲突和新组合](research/absence_1302/REVIEW.md)**　八位新档案中，原来两位活跃且来源完整时答对 256 / 256 项（每组 256 项）。移除真实来源后四种活跃位数合计强答 86 / 58 项（每组 1024 项）。未通过。附[独立复算](research/absence_1302/audit.py)和[逐例对照](research/absence_1302/results/decisions.json.gz)。

@@ -1,0 +1,2777 @@
+{
+  "checks": {
+    "282000/12/mem/0": true,
+    "282000/12/mem/1": true,
+    "282000/12/mixed/0": true,
+    "282000/12/mixed/1": true,
+    "282000/4/mem/0": true,
+    "282000/4/mem/1": true,
+    "282000/4/mixed/0": true,
+    "282000/4/mixed/1": true,
+    "282000/6/mem/0": true,
+    "282000/6/mem/1": true,
+    "282000/6/mixed/0": true,
+    "282000/6/mixed/1": true,
+    "282000/8/mem/0": true,
+    "282000/8/mem/1": true,
+    "282000/8/mem/1/gain": true,
+    "282000/8/mixed/0": true,
+    "282000/8/mixed/1": true,
+    "283000/12/mem/0": true,
+    "283000/12/mem/1": true,
+    "283000/12/mixed/0": true,
+    "283000/12/mixed/1": true,
+    "283000/4/mem/0": true,
+    "283000/4/mem/1": true,
+    "283000/4/mixed/0": true,
+    "283000/4/mixed/1": true,
+    "283000/6/mem/0": true,
+    "283000/6/mem/1": true,
+    "283000/6/mixed/0": true,
+    "283000/6/mixed/1": true,
+    "283000/8/mem/0": true,
+    "283000/8/mem/1": true,
+    "283000/8/mem/1/gain": true,
+    "283000/8/mixed/0": true,
+    "283000/8/mixed/1": true
+  },
+  "groups": {
+    "282000/12/mem/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 1056,
+        "covered": 1056,
+        "defer": 16,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 1056,
+        "covered": 1056,
+        "defer": 16,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1072,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 1056,
+        "covered": 1056,
+        "defer": 16,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 1056,
+        "covered": 1056,
+        "defer": 16,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/12/mem/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 886,
+        "covered": 886,
+        "defer": 186,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 886,
+        "covered": 886,
+        "defer": 186,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1072,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1072,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 886,
+        "covered": 886,
+        "defer": 186,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/12/mem/2": {
+      "degree": {
+        "conflict": 0,
+        "correct": 539,
+        "covered": 187,
+        "defer": 498,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 35,
+        "over": 352,
+        "wrong": 35
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 187,
+        "covered": 187,
+        "defer": 850,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 35,
+        "over": 0,
+        "wrong": 35
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1072,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1072,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 187,
+        "covered": 187,
+        "defer": 850,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 35,
+        "over": 0,
+        "wrong": 35
+      }
+    },
+    "282000/12/mixed/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 544,
+        "covered": 544,
+        "defer": 528,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 544,
+        "covered": 544,
+        "defer": 528,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1072,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 544,
+        "covered": 544,
+        "defer": 528,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 544,
+        "covered": 544,
+        "defer": 528,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/12/mixed/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 411,
+        "covered": 411,
+        "defer": 661,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 411,
+        "covered": 411,
+        "defer": 661,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1072,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 15,
+        "correct": 110,
+        "covered": 66,
+        "defer": 918,
+        "missing": 29,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 88,
+        "wrong": 44
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 411,
+        "covered": 411,
+        "defer": 661,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/12/mixed/2": {
+      "degree": {
+        "conflict": 6,
+        "correct": 252,
+        "covered": 78,
+        "defer": 800,
+        "missing": 8,
+        "new": 0,
+        "oldWrong": 6,
+        "over": 174,
+        "wrong": 20
+      },
+      "enum": {
+        "conflict": 6,
+        "correct": 78,
+        "covered": 78,
+        "defer": 974,
+        "missing": 8,
+        "new": 0,
+        "oldWrong": 6,
+        "over": 0,
+        "wrong": 20
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1072,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 11,
+        "correct": 53,
+        "covered": 12,
+        "defer": 982,
+        "missing": 20,
+        "new": 0,
+        "oldWrong": 6,
+        "over": 73,
+        "wrong": 37
+      },
+      "table": {
+        "conflict": 6,
+        "correct": 78,
+        "covered": 78,
+        "defer": 974,
+        "missing": 8,
+        "new": 0,
+        "oldWrong": 6,
+        "over": 0,
+        "wrong": 20
+      }
+    },
+    "282000/4/mem/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 288,
+        "covered": 288,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 288,
+        "covered": 288,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 288,
+        "covered": 288,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 288,
+        "covered": 288,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/4/mem/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 190,
+        "covered": 190,
+        "defer": 146,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 190,
+        "covered": 190,
+        "defer": 146,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 190,
+        "covered": 190,
+        "defer": 146,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/4/mem/2": {
+      "degree": {
+        "conflict": 0,
+        "correct": 73,
+        "covered": 73,
+        "defer": 218,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 45,
+        "over": 0,
+        "wrong": 45
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 73,
+        "covered": 73,
+        "defer": 218,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 45,
+        "over": 0,
+        "wrong": 45
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 8,
+        "covered": 0,
+        "defer": 328,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 8,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 16,
+        "covered": 16,
+        "defer": 300,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 20,
+        "over": 0,
+        "wrong": 20
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 73,
+        "covered": 73,
+        "defer": 218,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 45,
+        "over": 0,
+        "wrong": 45
+      }
+    },
+    "282000/4/mixed/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 192,
+        "covered": 192,
+        "defer": 144,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 192,
+        "covered": 192,
+        "defer": 144,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 192,
+        "covered": 192,
+        "defer": 144,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 192,
+        "covered": 192,
+        "defer": 144,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/4/mixed/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 101,
+        "covered": 101,
+        "defer": 235,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 101,
+        "covered": 101,
+        "defer": 235,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 4,
+        "covered": 4,
+        "defer": 332,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 101,
+        "covered": 101,
+        "defer": 235,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/4/mixed/2": {
+      "degree": {
+        "conflict": 13,
+        "correct": 31,
+        "covered": 31,
+        "defer": 260,
+        "missing": 11,
+        "new": 0,
+        "oldWrong": 21,
+        "over": 0,
+        "wrong": 45
+      },
+      "enum": {
+        "conflict": 13,
+        "correct": 31,
+        "covered": 31,
+        "defer": 260,
+        "missing": 11,
+        "new": 0,
+        "oldWrong": 21,
+        "over": 0,
+        "wrong": 45
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 2,
+        "covered": 0,
+        "defer": 334,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 2,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 5,
+        "correct": 15,
+        "covered": 9,
+        "defer": 301,
+        "missing": 5,
+        "new": 0,
+        "oldWrong": 10,
+        "over": 10,
+        "wrong": 20
+      },
+      "table": {
+        "conflict": 13,
+        "correct": 31,
+        "covered": 31,
+        "defer": 260,
+        "missing": 11,
+        "new": 0,
+        "oldWrong": 21,
+        "over": 0,
+        "wrong": 45
+      }
+    },
+    "282000/6/mem/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 720,
+        "covered": 720,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 720,
+        "covered": 720,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 768,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 720,
+        "covered": 720,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 720,
+        "covered": 720,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/6/mem/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 558,
+        "covered": 558,
+        "defer": 210,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 558,
+        "covered": 558,
+        "defer": 210,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 77,
+        "covered": 77,
+        "defer": 691,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 768,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 558,
+        "covered": 558,
+        "defer": 210,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/6/mem/2": {
+      "degree": {
+        "conflict": 0,
+        "correct": 199,
+        "covered": 150,
+        "defer": 524,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 45,
+        "over": 49,
+        "wrong": 45
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 150,
+        "covered": 150,
+        "defer": 573,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 45,
+        "over": 0,
+        "wrong": 45
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 36,
+        "covered": 30,
+        "defer": 732,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 6,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 39,
+        "covered": 13,
+        "defer": 723,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 6,
+        "over": 30,
+        "wrong": 6
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 150,
+        "covered": 150,
+        "defer": 573,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 45,
+        "over": 0,
+        "wrong": 45
+      }
+    },
+    "282000/6/mixed/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 432,
+        "covered": 432,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 432,
+        "covered": 432,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 768,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 432,
+        "covered": 432,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 432,
+        "covered": 432,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/6/mixed/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 276,
+        "covered": 276,
+        "defer": 492,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 276,
+        "covered": 276,
+        "defer": 492,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 15,
+        "covered": 15,
+        "defer": 753,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 46,
+        "correct": 85,
+        "covered": 35,
+        "defer": 605,
+        "missing": 32,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 128,
+        "wrong": 78
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 276,
+        "covered": 276,
+        "defer": 492,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/6/mixed/2": {
+      "degree": {
+        "conflict": 12,
+        "correct": 87,
+        "covered": 65,
+        "defer": 643,
+        "missing": 14,
+        "new": 0,
+        "oldWrong": 12,
+        "over": 22,
+        "wrong": 38
+      },
+      "enum": {
+        "conflict": 12,
+        "correct": 65,
+        "covered": 65,
+        "defer": 665,
+        "missing": 14,
+        "new": 0,
+        "oldWrong": 12,
+        "over": 0,
+        "wrong": 38
+      },
+      "local": {
+        "conflict": 2,
+        "correct": 10,
+        "covered": 6,
+        "defer": 754,
+        "missing": 1,
+        "new": 1,
+        "oldWrong": 0,
+        "over": 7,
+        "wrong": 4
+      },
+      "size": {
+        "conflict": 34,
+        "correct": 55,
+        "covered": 11,
+        "defer": 647,
+        "missing": 27,
+        "new": 0,
+        "oldWrong": 5,
+        "over": 100,
+        "wrong": 66
+      },
+      "table": {
+        "conflict": 12,
+        "correct": 65,
+        "covered": 65,
+        "defer": 665,
+        "missing": 14,
+        "new": 0,
+        "oldWrong": 12,
+        "over": 0,
+        "wrong": 38
+      }
+    },
+    "282000/8/mem/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 1344,
+        "covered": 1344,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 1344,
+        "covered": 1344,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1392,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 1344,
+        "covered": 1344,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 1344,
+        "covered": 1344,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/8/mem/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 1046,
+        "covered": 1046,
+        "defer": 346,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 1046,
+        "covered": 1046,
+        "defer": 346,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1392,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1392,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 1046,
+        "covered": 1046,
+        "defer": 346,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/8/mem/2": {
+      "degree": {
+        "conflict": 0,
+        "correct": 425,
+        "covered": 181,
+        "defer": 912,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 55,
+        "over": 244,
+        "wrong": 55
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 181,
+        "covered": 181,
+        "defer": 1156,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 55,
+        "over": 0,
+        "wrong": 55
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1392,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 80,
+        "covered": 80,
+        "defer": 1280,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 32,
+        "over": 0,
+        "wrong": 32
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 181,
+        "covered": 181,
+        "defer": 1156,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 55,
+        "over": 0,
+        "wrong": 55
+      }
+    },
+    "282000/8/mixed/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 672,
+        "covered": 672,
+        "defer": 720,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 672,
+        "covered": 672,
+        "defer": 720,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 14,
+        "covered": 14,
+        "defer": 1376,
+        "missing": 0,
+        "new": 2,
+        "oldWrong": 0,
+        "over": 2,
+        "wrong": 2
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 672,
+        "covered": 672,
+        "defer": 720,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 672,
+        "covered": 672,
+        "defer": 720,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/8/mixed/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 426,
+        "covered": 426,
+        "defer": 966,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 426,
+        "covered": 426,
+        "defer": 966,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 3,
+        "correct": 9,
+        "covered": 9,
+        "defer": 1375,
+        "missing": 3,
+        "new": 2,
+        "oldWrong": 0,
+        "over": 8,
+        "wrong": 8
+      },
+      "size": {
+        "conflict": 51,
+        "correct": 205,
+        "covered": 112,
+        "defer": 1093,
+        "missing": 43,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 187,
+        "wrong": 94
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 426,
+        "covered": 426,
+        "defer": 966,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "282000/8/mixed/2": {
+      "degree": {
+        "conflict": 16,
+        "correct": 183,
+        "covered": 67,
+        "defer": 1169,
+        "missing": 12,
+        "new": 0,
+        "oldWrong": 12,
+        "over": 116,
+        "wrong": 40
+      },
+      "enum": {
+        "conflict": 16,
+        "correct": 67,
+        "covered": 67,
+        "defer": 1285,
+        "missing": 12,
+        "new": 0,
+        "oldWrong": 12,
+        "over": 0,
+        "wrong": 40
+      },
+      "local": {
+        "conflict": 7,
+        "correct": 9,
+        "covered": 2,
+        "defer": 1367,
+        "missing": 8,
+        "new": 1,
+        "oldWrong": 0,
+        "over": 22,
+        "wrong": 16
+      },
+      "size": {
+        "conflict": 37,
+        "correct": 99,
+        "covered": 38,
+        "defer": 1213,
+        "missing": 31,
+        "new": 0,
+        "oldWrong": 12,
+        "over": 113,
+        "wrong": 80
+      },
+      "table": {
+        "conflict": 16,
+        "correct": 67,
+        "covered": 67,
+        "defer": 1285,
+        "missing": 12,
+        "new": 0,
+        "oldWrong": 12,
+        "over": 0,
+        "wrong": 40
+      }
+    },
+    "283000/12/mem/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 1056,
+        "covered": 1056,
+        "defer": 16,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 1056,
+        "covered": 1056,
+        "defer": 16,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1072,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 1056,
+        "covered": 1056,
+        "defer": 16,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 1056,
+        "covered": 1056,
+        "defer": 16,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/12/mem/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 886,
+        "covered": 886,
+        "defer": 186,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 886,
+        "covered": 886,
+        "defer": 186,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1072,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 720,
+        "covered": 720,
+        "defer": 352,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 886,
+        "covered": 886,
+        "defer": 186,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/12/mem/2": {
+      "degree": {
+        "conflict": 0,
+        "correct": 539,
+        "covered": 187,
+        "defer": 498,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 35,
+        "over": 352,
+        "wrong": 35
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 187,
+        "covered": 187,
+        "defer": 850,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 35,
+        "over": 0,
+        "wrong": 35
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1072,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 511,
+        "covered": 162,
+        "defer": 543,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 18,
+        "over": 349,
+        "wrong": 18
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 187,
+        "covered": 187,
+        "defer": 850,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 35,
+        "over": 0,
+        "wrong": 35
+      }
+    },
+    "283000/12/mixed/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 544,
+        "covered": 544,
+        "defer": 528,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 544,
+        "covered": 544,
+        "defer": 528,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 1,
+        "covered": 1,
+        "defer": 1071,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 544,
+        "covered": 544,
+        "defer": 528,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 544,
+        "covered": 544,
+        "defer": 528,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/12/mixed/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 411,
+        "covered": 411,
+        "defer": 661,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 411,
+        "covered": 411,
+        "defer": 661,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1072,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 358,
+        "covered": 358,
+        "defer": 714,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 411,
+        "covered": 411,
+        "defer": 661,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/12/mixed/2": {
+      "degree": {
+        "conflict": 6,
+        "correct": 252,
+        "covered": 78,
+        "defer": 800,
+        "missing": 8,
+        "new": 0,
+        "oldWrong": 6,
+        "over": 174,
+        "wrong": 20
+      },
+      "enum": {
+        "conflict": 6,
+        "correct": 78,
+        "covered": 78,
+        "defer": 974,
+        "missing": 8,
+        "new": 0,
+        "oldWrong": 6,
+        "over": 0,
+        "wrong": 20
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1072,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 2,
+        "correct": 248,
+        "covered": 74,
+        "defer": 811,
+        "missing": 6,
+        "new": 0,
+        "oldWrong": 5,
+        "over": 174,
+        "wrong": 13
+      },
+      "table": {
+        "conflict": 6,
+        "correct": 78,
+        "covered": 78,
+        "defer": 974,
+        "missing": 8,
+        "new": 0,
+        "oldWrong": 6,
+        "over": 0,
+        "wrong": 20
+      }
+    },
+    "283000/4/mem/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 288,
+        "covered": 288,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 288,
+        "covered": 288,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 288,
+        "covered": 288,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 288,
+        "covered": 288,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/4/mem/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 190,
+        "covered": 190,
+        "defer": 146,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 190,
+        "covered": 190,
+        "defer": 146,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 190,
+        "covered": 190,
+        "defer": 146,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/4/mem/2": {
+      "degree": {
+        "conflict": 0,
+        "correct": 73,
+        "covered": 73,
+        "defer": 218,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 45,
+        "over": 0,
+        "wrong": 45
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 73,
+        "covered": 73,
+        "defer": 218,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 45,
+        "over": 0,
+        "wrong": 45
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 8,
+        "covered": 0,
+        "defer": 328,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 8,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 40,
+        "covered": 16,
+        "defer": 273,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 23,
+        "over": 27,
+        "wrong": 23
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 73,
+        "covered": 73,
+        "defer": 218,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 45,
+        "over": 0,
+        "wrong": 45
+      }
+    },
+    "283000/4/mixed/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 192,
+        "covered": 192,
+        "defer": 144,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 192,
+        "covered": 192,
+        "defer": 144,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 192,
+        "covered": 192,
+        "defer": 144,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 192,
+        "covered": 192,
+        "defer": 144,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/4/mixed/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 101,
+        "covered": 101,
+        "defer": 235,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 101,
+        "covered": 101,
+        "defer": 235,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 4,
+        "covered": 4,
+        "defer": 332,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 101,
+        "covered": 101,
+        "defer": 235,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/4/mixed/2": {
+      "degree": {
+        "conflict": 13,
+        "correct": 31,
+        "covered": 31,
+        "defer": 260,
+        "missing": 11,
+        "new": 0,
+        "oldWrong": 21,
+        "over": 0,
+        "wrong": 45
+      },
+      "enum": {
+        "conflict": 13,
+        "correct": 31,
+        "covered": 31,
+        "defer": 260,
+        "missing": 11,
+        "new": 0,
+        "oldWrong": 21,
+        "over": 0,
+        "wrong": 45
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 2,
+        "covered": 0,
+        "defer": 334,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 2,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 4,
+        "correct": 20,
+        "covered": 9,
+        "defer": 299,
+        "missing": 3,
+        "new": 0,
+        "oldWrong": 10,
+        "over": 12,
+        "wrong": 17
+      },
+      "table": {
+        "conflict": 13,
+        "correct": 31,
+        "covered": 31,
+        "defer": 260,
+        "missing": 11,
+        "new": 0,
+        "oldWrong": 21,
+        "over": 0,
+        "wrong": 45
+      }
+    },
+    "283000/6/mem/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 720,
+        "covered": 720,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 720,
+        "covered": 720,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 768,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 720,
+        "covered": 720,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 720,
+        "covered": 720,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/6/mem/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 558,
+        "covered": 558,
+        "defer": 210,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 558,
+        "covered": 558,
+        "defer": 210,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 71,
+        "covered": 71,
+        "defer": 692,
+        "missing": 0,
+        "new": 5,
+        "oldWrong": 0,
+        "over": 5,
+        "wrong": 5
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 356,
+        "covered": 356,
+        "defer": 412,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 558,
+        "covered": 558,
+        "defer": 210,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/6/mem/2": {
+      "degree": {
+        "conflict": 0,
+        "correct": 193,
+        "covered": 150,
+        "defer": 530,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 45,
+        "over": 43,
+        "wrong": 45
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 150,
+        "covered": 150,
+        "defer": 573,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 45,
+        "over": 0,
+        "wrong": 45
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 26,
+        "covered": 26,
+        "defer": 741,
+        "missing": 0,
+        "new": 1,
+        "oldWrong": 0,
+        "over": 1,
+        "wrong": 1
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 96,
+        "covered": 96,
+        "defer": 649,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 23,
+        "over": 0,
+        "wrong": 23
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 150,
+        "covered": 150,
+        "defer": 573,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 45,
+        "over": 0,
+        "wrong": 45
+      }
+    },
+    "283000/6/mixed/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 432,
+        "covered": 432,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 432,
+        "covered": 432,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 768,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 432,
+        "covered": 432,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 432,
+        "covered": 432,
+        "defer": 336,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/6/mixed/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 276,
+        "covered": 276,
+        "defer": 492,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 276,
+        "covered": 276,
+        "defer": 492,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 12,
+        "covered": 12,
+        "defer": 756,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 226,
+        "covered": 226,
+        "defer": 542,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 276,
+        "covered": 276,
+        "defer": 492,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/6/mixed/2": {
+      "degree": {
+        "conflict": 13,
+        "correct": 97,
+        "covered": 65,
+        "defer": 631,
+        "missing": 15,
+        "new": 0,
+        "oldWrong": 12,
+        "over": 34,
+        "wrong": 40
+      },
+      "enum": {
+        "conflict": 12,
+        "correct": 65,
+        "covered": 65,
+        "defer": 665,
+        "missing": 14,
+        "new": 0,
+        "oldWrong": 12,
+        "over": 0,
+        "wrong": 38
+      },
+      "local": {
+        "conflict": 2,
+        "correct": 8,
+        "covered": 5,
+        "defer": 757,
+        "missing": 1,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 5,
+        "wrong": 3
+      },
+      "size": {
+        "conflict": 10,
+        "correct": 83,
+        "covered": 54,
+        "defer": 649,
+        "missing": 13,
+        "new": 0,
+        "oldWrong": 13,
+        "over": 35,
+        "wrong": 36
+      },
+      "table": {
+        "conflict": 12,
+        "correct": 65,
+        "covered": 65,
+        "defer": 665,
+        "missing": 14,
+        "new": 0,
+        "oldWrong": 12,
+        "over": 0,
+        "wrong": 38
+      }
+    },
+    "283000/8/mem/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 1344,
+        "covered": 1344,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 1344,
+        "covered": 1344,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1392,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 1344,
+        "covered": 1344,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 1344,
+        "covered": 1344,
+        "defer": 48,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/8/mem/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 1046,
+        "covered": 1046,
+        "defer": 346,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 1046,
+        "covered": 1046,
+        "defer": 346,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1392,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 720,
+        "covered": 720,
+        "defer": 672,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 1046,
+        "covered": 1046,
+        "defer": 346,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/8/mem/2": {
+      "degree": {
+        "conflict": 0,
+        "correct": 425,
+        "covered": 181,
+        "defer": 912,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 55,
+        "over": 244,
+        "wrong": 55
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 181,
+        "covered": 181,
+        "defer": 1156,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 55,
+        "over": 0,
+        "wrong": 55
+      },
+      "local": {
+        "conflict": 0,
+        "correct": 0,
+        "covered": 0,
+        "defer": 1392,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 359,
+        "covered": 155,
+        "defer": 904,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 129,
+        "over": 286,
+        "wrong": 129
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 181,
+        "covered": 181,
+        "defer": 1156,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 55,
+        "over": 0,
+        "wrong": 55
+      }
+    },
+    "283000/8/mixed/0": {
+      "degree": {
+        "conflict": 0,
+        "correct": 672,
+        "covered": 672,
+        "defer": 720,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 672,
+        "covered": 672,
+        "defer": 720,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 1,
+        "correct": 14,
+        "covered": 14,
+        "defer": 1373,
+        "missing": 2,
+        "new": 2,
+        "oldWrong": 0,
+        "over": 5,
+        "wrong": 5
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 672,
+        "covered": 672,
+        "defer": 720,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 672,
+        "covered": 672,
+        "defer": 720,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/8/mixed/1": {
+      "degree": {
+        "conflict": 0,
+        "correct": 426,
+        "covered": 426,
+        "defer": 966,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "enum": {
+        "conflict": 0,
+        "correct": 426,
+        "covered": 426,
+        "defer": 966,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "local": {
+        "conflict": 1,
+        "correct": 5,
+        "covered": 5,
+        "defer": 1382,
+        "missing": 1,
+        "new": 3,
+        "oldWrong": 0,
+        "over": 5,
+        "wrong": 5
+      },
+      "size": {
+        "conflict": 0,
+        "correct": 351,
+        "covered": 351,
+        "defer": 1041,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      },
+      "table": {
+        "conflict": 0,
+        "correct": 426,
+        "covered": 426,
+        "defer": 966,
+        "missing": 0,
+        "new": 0,
+        "oldWrong": 0,
+        "over": 0,
+        "wrong": 0
+      }
+    },
+    "283000/8/mixed/2": {
+      "degree": {
+        "conflict": 16,
+        "correct": 183,
+        "covered": 67,
+        "defer": 1169,
+        "missing": 12,
+        "new": 0,
+        "oldWrong": 12,
+        "over": 116,
+        "wrong": 40
+      },
+      "enum": {
+        "conflict": 16,
+        "correct": 67,
+        "covered": 67,
+        "defer": 1285,
+        "missing": 12,
+        "new": 0,
+        "oldWrong": 12,
+        "over": 0,
+        "wrong": 40
+      },
+      "local": {
+        "conflict": 1,
+        "correct": 3,
+        "covered": 3,
+        "defer": 1383,
+        "missing": 4,
+        "new": 1,
+        "oldWrong": 0,
+        "over": 4,
+        "wrong": 6
+      },
+      "size": {
+        "conflict": 27,
+        "correct": 166,
+        "covered": 64,
+        "defer": 1159,
+        "missing": 17,
+        "new": 0,
+        "oldWrong": 23,
+        "over": 133,
+        "wrong": 67
+      },
+      "table": {
+        "conflict": 16,
+        "correct": 67,
+        "covered": 67,
+        "defer": 1285,
+        "missing": 12,
+        "new": 0,
+        "oldWrong": 12,
+        "over": 0,
+        "wrong": 40
+      }
+    }
+  },
+  "keep": true
+}
