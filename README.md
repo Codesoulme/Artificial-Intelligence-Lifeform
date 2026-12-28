@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1290 · 两次补问能否减少错误写入并保留旧用法](research/inquiry_1290/REVIEW.md)**　两套底座分别在 44 项中从误写 11 次降至 4 次，未询问的 12 个新组合从错 5 项降到 2 项。整批可见、两次正确答复条件下通过本轮判据。附[独立复算](research/inquiry_1290/audit.py)和[逐例对照](research/inquiry_1290/results/decisions.json.gz)。
+
 **[T1289 · 从其他词组学会选择影响动作的修饰片段](research/selector_1289/REVIEW.md)**　在四组其他词上训练后，两套底座各选对 18/20 个位置，包含原错例的修饰片段。新增十项各错两项，未过零错判据。附[独立复算](research/selector_1289/audit.py)和[逐例对照](research/selector_1289/results/decisions.json.gz)。
 
 **[T1288 · 更正教学反馈后沿写入历史修复关联内容](research/repair_1288/REVIEW.md)**　两套四层底座共四种出错条件，每次倒查 12 条中的 6 条，只写 1 次就恢复了两处内容的正确值。全量重放需 14 次写入。后续三步两者均正确。附[独立复算](research/repair_1288/audit.py)和[逐例对照](research/repair_1288/results/decisions.json.gz)。
