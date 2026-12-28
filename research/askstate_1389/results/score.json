@@ -1,0 +1,83 @@
+{
+  "checks": {
+    "282000": {
+      "correct": true,
+      "gain": true,
+      "memory": true
+    },
+    "283000": {
+      "correct": true,
+      "gain": true,
+      "memory": true
+    }
+  },
+  "groups": {
+    "282000": {
+      "changed": 6,
+      "direct": {
+        "abstain": 2,
+        "asked": 21,
+        "exact": 6,
+        "joint": 192,
+        "wrong": 0
+      },
+      "faults": 0,
+      "live": {
+        "abstain": 2,
+        "asked": 21,
+        "exact": 6,
+        "joint": 192,
+        "wrong": 0
+      },
+      "match": 8,
+      "random": {
+        "abstain": 8,
+        "asked": 36,
+        "exact": 0,
+        "joint": 0,
+        "wrong": 0
+      },
+      "single": {
+        "abstain": 8,
+        "asked": 6,
+        "exact": 0,
+        "joint": 0,
+        "wrong": 0
+      }
+    },
+    "283000": {
+      "changed": 6,
+      "direct": {
+        "abstain": 2,
+        "asked": 21,
+        "exact": 6,
+        "joint": 192,
+        "wrong": 0
+      },
+      "faults": 0,
+      "live": {
+        "abstain": 2,
+        "asked": 21,
+        "exact": 6,
+        "joint": 192,
+        "wrong": 0
+      },
+      "match": 8,
+      "random": {
+        "abstain": 8,
+        "asked": 36,
+        "exact": 0,
+        "joint": 0,
+        "wrong": 0
+      },
+      "single": {
+        "abstain": 8,
+        "asked": 6,
+        "exact": 0,
+        "joint": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "keep": true
+}

@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1389 · 在四层临时状态里保存追加答案并据此继续提问](research/askstate_1389/REVIEW.md)**　两套四层起点各用 21 次提问恢复 6 条相容流，另 2 条无解时弃答。附[独立复算](research/askstate_1389/audit.py)和[逐例对照](research/askstate_1389/results/decisions.json.gz)。
+
 **[T1388 · 从反馈补出两张表都缺少的操作解释](research/opmatch_1388/REVIEW.md)**　补出相容操作表后，追加 44 问，变化侧联合正确 3928/4608，旧二选一为 3771。附[独立复算](research/opmatch_1388/audit.py)和[逐例对照](research/opmatch_1388/results/decisions.json.gz)。
 
 **[T1387 · 用一次追加反馈区分冲突的地址表](research/onequery_1387/REVIEW.md)**　主动法在 96 个场景追加 19 问，变化侧联合正确 4553/4608，随机一问与不提问均为 4398，均匀随机期望 4414.28。附[独立复算](research/onequery_1387/audit.py)和[逐例对照](research/onequery_1387/results/decisions.json.gz)。
