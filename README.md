@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1364 · 换位修订后对照未更正分支的后续学习](research/retest_1364/REVIEW.md)**　两起点在恢复与后续写入时，已教位置分数相对未更正分支最大相差 2.98686e-05 / 0.000152236。未通过全部条件。附[独立复算](research/retest_1364/audit.py)和[逐例对照](research/retest_1364/results/decisions.json.gz)。
+
 **[T1363 · 四层快状态中的单条更正、撤回与复教](research/relesson_1363/REVIEW.md)**　两起点实测快状态驱动的长请求判断分别有 640 / 640 项与显式表一致，每组 640 项。通过本轮预设条件。附[独立复算](research/relesson_1363/audit.py)和[逐例对照](research/relesson_1363/results/decisions.json.gz)。
 
 **[T1362 · 保留被截断解释的允许范围](research/omitted_1362/REVIEW.md)**　每步概括被丢弃的解释，五标记可判题答对 230 道，共 328 道。六标记答对 226 道，共 352 道。未通过全部条件。附[独立复算](research/omitted_1362/audit.py)和[逐例对照](research/omitted_1362/results/decisions.json.gz)。
