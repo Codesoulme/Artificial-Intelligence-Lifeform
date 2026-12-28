@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1380 · 先学单层选择能否减少反向寻址和长链错误](research/depthorder_1380/REVIEW.md)**　先单后双的 12/12 次训练在所有深度均答对原题和三次改写。附[独立复算](research/depthorder_1380/audit.py)和[逐例对照](research/depthorder_1380/results/decisions.json.gz)。
+
 **[T1379 · 只看最终答案能否学会寻址并沿长链读取约定](research/chainread_1379/REVIEW.md)**　仅给二层题的最终答案后，2/3 次训练得到的离散选择器通过全部链长的四状态联合检验。附[独立复算](research/chainread_1379/audit.py)和[逐例对照](research/chainread_1379/results/decisions.json.gz)。
 
 **[T1378 · 只改一条核实事实后，四层记忆能否保留新约定并用于组合题](research/twinrole_1378/REVIEW.md)**　两套起点分别读对 24 / 24 个方向（各 24 个），组合题各答对 864 / 864 道（各 864 道）。附[独立复算](research/twinrole_1378/audit.py)和[逐例对照](research/twinrole_1378/results/decisions.json.gz)。
