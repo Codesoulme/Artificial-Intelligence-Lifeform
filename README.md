@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1375 · 从未标注回执提取个人标记并检验确认的作用](research/recurring_1375/REVIEW.md)**　三问后，普通分歧题答对 2304/2304 次，含原列名的干扰题答对 384/768 次。跳过正确确认的对照分别答对 1808 和 384 次。未通过全部条件。附[独立复算](research/recurring_1375/audit.py)和[逐例对照](research/recurring_1375/results/decisions.json.gz)。
+
 **[T1374 · 三次自主选题能否学会个人约定并保持旧判断](research/convention_1374/REVIEW.md)**　三问后，主法在 3072 次分歧判断中答对 2944 次，冻结答对 1536 次，顺序三问答对 2464 次。主法损伤旧判断 0 次。未通过全部条件。附[独立复算](research/convention_1374/audit.py)和[逐例对照](research/convention_1374/results/decisions.json.gz)。
 
 **[T1373 · 一次纠正能否迁移到未见的时间表达](research/timecue_1373/REVIEW.md)**　96 句新题中，段间比较从 92 句正确变为 84 句，整句重拟合答对 81 句。近改且一人虚报的 192 份教学中，完整恢复从 119 份变为 61 份。未通过全部条件。附[独立复算](research/timecue_1373/audit.py)和[逐例对照](research/timecue_1373/results/decisions.json.gz)。
