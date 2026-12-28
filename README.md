@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1338 · 相同近期反馈下检验较早经历和顺序的作用](research/suffix_1338/REVIEW.md)**　近期八条反馈相同的 256 对题中，切换训练网络在单段题正确区分 66 和 119 对，正反总数也相同的顺序题区分 66 和 119 对。未通过全部主条件。未满足全部延长条件。附[独立复算](research/suffix_1338/audit.py)和[逐例对照](research/suffix_1338/results/decisions.json.gz)。
+
 **[T1337 · 从跨期观察学习何时信任同伴并在关系改变后恢复](research/truststream_1337/REVIEW.md)**　稳定及两种切换条件每档共 13824 项判断。循环网络在六、八代号上的代价为 9736 和 9947、9758 和 10042，已知结构过滤为 9736、9758。未通过全部主条件。附[独立复算](research/truststream_1337/audit.py)和[逐例对照](research/truststream_1337/results/decisions.json.gz)。
 
 **[T1336 · 分别校准旧值保持与跨对象更新](research/separate_1336/REVIEW.md)**　按保持和迁移分别设阈值后，六代号 5760 题答对 1044 和 491，单阈值答对 783 和 395。八代号 7680 题答对 641 和 309，单阈值答对 379 和 187。未通过全部条件。附[独立复算](research/separate_1336/audit.py)和[逐例对照](research/separate_1336/results/decisions.json.gz)。
