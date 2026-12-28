@@ -1,0 +1,2465 @@
+{
+  "checks": {
+    "282000/clean/0/cover": false,
+    "282000/clean/0/match": true,
+    "282000/clean/1/cover": true,
+    "282000/clean/1/match": true,
+    "282000/clean/10/cover": false,
+    "282000/clean/10/match": true,
+    "282000/clean/11/cover": false,
+    "282000/clean/11/match": true,
+    "282000/clean/12/cover": false,
+    "282000/clean/12/match": true,
+    "282000/clean/2/cover": true,
+    "282000/clean/2/match": true,
+    "282000/clean/3/cover": true,
+    "282000/clean/3/match": true,
+    "282000/clean/4/cover": true,
+    "282000/clean/4/match": true,
+    "282000/clean/5/cover": true,
+    "282000/clean/5/match": true,
+    "282000/clean/6/cover": true,
+    "282000/clean/6/match": true,
+    "282000/clean/7/cover": false,
+    "282000/clean/7/match": true,
+    "282000/clean/8/cover": false,
+    "282000/clean/8/match": true,
+    "282000/clean/9/cover": false,
+    "282000/clean/9/match": true,
+    "282000/rule": true,
+    "282000/swap/0/cover": false,
+    "282000/swap/0/match": true,
+    "282000/swap/1/cover": true,
+    "282000/swap/1/match": true,
+    "282000/swap/10/cover": false,
+    "282000/swap/10/match": true,
+    "282000/swap/11/cover": false,
+    "282000/swap/11/match": true,
+    "282000/swap/12/cover": false,
+    "282000/swap/12/match": true,
+    "282000/swap/2/cover": true,
+    "282000/swap/2/match": true,
+    "282000/swap/3/cover": true,
+    "282000/swap/3/match": true,
+    "282000/swap/4/cover": true,
+    "282000/swap/4/match": true,
+    "282000/swap/5/cover": true,
+    "282000/swap/5/match": true,
+    "282000/swap/6/cover": true,
+    "282000/swap/6/match": true,
+    "282000/swap/7/cover": true,
+    "282000/swap/7/match": true,
+    "282000/swap/8/cover": true,
+    "282000/swap/8/match": true,
+    "282000/swap/9/cover": false,
+    "282000/swap/9/match": true,
+    "283000/clean/0/cover": false,
+    "283000/clean/0/match": true,
+    "283000/clean/1/cover": true,
+    "283000/clean/1/match": true,
+    "283000/clean/10/cover": false,
+    "283000/clean/10/match": true,
+    "283000/clean/11/cover": false,
+    "283000/clean/11/match": true,
+    "283000/clean/12/cover": false,
+    "283000/clean/12/match": true,
+    "283000/clean/2/cover": true,
+    "283000/clean/2/match": true,
+    "283000/clean/3/cover": true,
+    "283000/clean/3/match": true,
+    "283000/clean/4/cover": true,
+    "283000/clean/4/match": true,
+    "283000/clean/5/cover": true,
+    "283000/clean/5/match": true,
+    "283000/clean/6/cover": true,
+    "283000/clean/6/match": true,
+    "283000/clean/7/cover": false,
+    "283000/clean/7/match": true,
+    "283000/clean/8/cover": false,
+    "283000/clean/8/match": true,
+    "283000/clean/9/cover": false,
+    "283000/clean/9/match": true,
+    "283000/rule": true,
+    "283000/swap/0/cover": false,
+    "283000/swap/0/match": true,
+    "283000/swap/1/cover": true,
+    "283000/swap/1/match": true,
+    "283000/swap/10/cover": false,
+    "283000/swap/10/match": true,
+    "283000/swap/11/cover": false,
+    "283000/swap/11/match": true,
+    "283000/swap/12/cover": false,
+    "283000/swap/12/match": true,
+    "283000/swap/2/cover": true,
+    "283000/swap/2/match": true,
+    "283000/swap/3/cover": true,
+    "283000/swap/3/match": true,
+    "283000/swap/4/cover": true,
+    "283000/swap/4/match": true,
+    "283000/swap/5/cover": true,
+    "283000/swap/5/match": true,
+    "283000/swap/6/cover": true,
+    "283000/swap/6/match": true,
+    "283000/swap/7/cover": true,
+    "283000/swap/7/match": true,
+    "283000/swap/8/cover": true,
+    "283000/swap/8/match": true,
+    "283000/swap/9/cover": false,
+    "283000/swap/9/match": true
+  },
+  "groups": {
+    "282000/clean/0": {
+      "one": {
+        "actual": 0,
+        "asks": 192,
+        "correct": 1749,
+        "defer": 4075,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 0,
+        "asks": 192,
+        "correct": 1749,
+        "defer": 4075,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 1749,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 122,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 1179,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "282000/clean/1": {
+      "one": {
+        "actual": 16,
+        "asks": 154,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 154,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 101,
+        "correct": 2128,
+        "defer": 2896,
+        "diff": 1370,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 800
+      }
+    },
+    "282000/clean/10": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1749,
+        "defer": 4075,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1749,
+        "defer": 4075,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 1749,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 122,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 1179,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "282000/clean/11": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 912,
+        "defer": 4912,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 912,
+        "defer": 4912,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 912,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 122,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 2016,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "282000/clean/12": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 912,
+        "defer": 4912,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 912,
+        "defer": 4912,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 912,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 122,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 2016,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "282000/clean/13": {
+      "one": {
+        "actual": 32,
+        "asks": 192,
+        "correct": 1961,
+        "defer": 3276,
+        "diff": 0,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 587
+      },
+      "rnn": {
+        "actual": 32,
+        "asks": 192,
+        "correct": 1961,
+        "defer": 3276,
+        "diff": 0,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 587
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2548,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 32,
+        "asks": 98,
+        "correct": 2118,
+        "defer": 2896,
+        "diff": 2160,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 810
+      }
+    },
+    "282000/clean/2": {
+      "one": {
+        "actual": 16,
+        "asks": 154,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 154,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 110,
+        "correct": 2170,
+        "defer": 2896,
+        "diff": 1282,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 758
+      }
+    },
+    "282000/clean/3": {
+      "one": {
+        "actual": 16,
+        "asks": 170,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 170,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 114,
+        "correct": 2158,
+        "defer": 2896,
+        "diff": 1292,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 770
+      }
+    },
+    "282000/clean/4": {
+      "one": {
+        "actual": 16,
+        "asks": 170,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 170,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 116,
+        "correct": 2135,
+        "defer": 2896,
+        "diff": 1318,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 793
+      }
+    },
+    "282000/clean/5": {
+      "one": {
+        "actual": 16,
+        "asks": 186,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 186,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 116,
+        "correct": 2140,
+        "defer": 2896,
+        "diff": 1310,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 788
+      }
+    },
+    "282000/clean/6": {
+      "one": {
+        "actual": 16,
+        "asks": 186,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 186,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 113,
+        "correct": 2190,
+        "defer": 2896,
+        "diff": 1258,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 738
+      }
+    },
+    "282000/clean/7": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2405,
+        "defer": 3419,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2405,
+        "defer": 3419,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2405,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 112,
+        "correct": 2135,
+        "defer": 2896,
+        "diff": 1608,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 793
+      }
+    },
+    "282000/clean/8": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2405,
+        "defer": 3419,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2405,
+        "defer": 3419,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2405,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 10,
+        "asks": 122,
+        "correct": 2405,
+        "defer": 2896,
+        "diff": 523,
+        "lost": 10,
+        "valid": 2928,
+        "wrong": 523
+      }
+    },
+    "282000/clean/9": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1749,
+        "defer": 4075,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1749,
+        "defer": 4075,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 1749,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 122,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 1179,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "282000/swap/0": {
+      "one": {
+        "actual": 0,
+        "asks": 192,
+        "correct": 2368,
+        "defer": 3456,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 0,
+        "asks": 192,
+        "correct": 2368,
+        "defer": 3456,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2368,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 104,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 560,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "282000/swap/1": {
+      "one": {
+        "actual": 16,
+        "asks": 136,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 136,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 108,
+        "correct": 1746,
+        "defer": 2896,
+        "diff": 1964,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1182
+      }
+    },
+    "282000/swap/10": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2368,
+        "defer": 3456,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2368,
+        "defer": 3456,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2368,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 104,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 560,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "282000/swap/11": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1336,
+        "defer": 4488,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1336,
+        "defer": 4488,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 1336,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 104,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 1592,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "282000/swap/12": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1336,
+        "defer": 4488,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1336,
+        "defer": 4488,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 1336,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 104,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 1592,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "282000/swap/13": {
+      "one": {
+        "actual": 32,
+        "asks": 192,
+        "correct": 1387,
+        "defer": 3683,
+        "diff": 0,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 754
+      },
+      "rnn": {
+        "actual": 32,
+        "asks": 192,
+        "correct": 1387,
+        "defer": 3683,
+        "diff": 0,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 754
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2141,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 32,
+        "asks": 104,
+        "correct": 1583,
+        "defer": 2896,
+        "diff": 2120,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1345
+      }
+    },
+    "282000/swap/2": {
+      "one": {
+        "actual": 16,
+        "asks": 136,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 136,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 104,
+        "correct": 1585,
+        "defer": 2896,
+        "diff": 2211,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1343
+      }
+    },
+    "282000/swap/3": {
+      "one": {
+        "actual": 16,
+        "asks": 152,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 152,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 107,
+        "correct": 1666,
+        "defer": 2896,
+        "diff": 2097,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1262
+      }
+    },
+    "282000/swap/4": {
+      "one": {
+        "actual": 16,
+        "asks": 152,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 152,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 104,
+        "correct": 1640,
+        "defer": 2896,
+        "diff": 2144,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1288
+      }
+    },
+    "282000/swap/5": {
+      "one": {
+        "actual": 16,
+        "asks": 168,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 168,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 104,
+        "correct": 1684,
+        "defer": 2896,
+        "diff": 2061,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1244
+      }
+    },
+    "282000/swap/6": {
+      "one": {
+        "actual": 16,
+        "asks": 168,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 168,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 104,
+        "correct": 1701,
+        "defer": 2896,
+        "diff": 2029,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1227
+      }
+    },
+    "282000/swap/7": {
+      "one": {
+        "actual": 16,
+        "asks": 183,
+        "correct": 2876,
+        "defer": 2948,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 183,
+        "correct": 2876,
+        "defer": 2948,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2876,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 7,
+        "asks": 103,
+        "correct": 2374,
+        "defer": 2896,
+        "diff": 888,
+        "lost": 7,
+        "valid": 2928,
+        "wrong": 554
+      }
+    },
+    "282000/swap/8": {
+      "one": {
+        "actual": 16,
+        "asks": 183,
+        "correct": 2876,
+        "defer": 2948,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 183,
+        "correct": 2876,
+        "defer": 2948,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2876,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 1,
+        "asks": 104,
+        "correct": 2876,
+        "defer": 2896,
+        "diff": 52,
+        "lost": 1,
+        "valid": 2928,
+        "wrong": 52
+      }
+    },
+    "282000/swap/9": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2368,
+        "defer": 3456,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2368,
+        "defer": 3456,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2368,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 104,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 560,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "283000/clean/0": {
+      "one": {
+        "actual": 0,
+        "asks": 192,
+        "correct": 1749,
+        "defer": 4075,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 0,
+        "asks": 192,
+        "correct": 1749,
+        "defer": 4075,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 1749,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 122,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 1179,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "283000/clean/1": {
+      "one": {
+        "actual": 16,
+        "asks": 154,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 154,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 101,
+        "correct": 2128,
+        "defer": 2896,
+        "diff": 1370,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 800
+      }
+    },
+    "283000/clean/10": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1749,
+        "defer": 4075,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1749,
+        "defer": 4075,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 1749,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 122,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 1179,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "283000/clean/11": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 912,
+        "defer": 4912,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 912,
+        "defer": 4912,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 912,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 122,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 2016,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "283000/clean/12": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 912,
+        "defer": 4912,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 912,
+        "defer": 4912,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 912,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 122,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 2016,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "283000/clean/13": {
+      "one": {
+        "actual": 32,
+        "asks": 192,
+        "correct": 1961,
+        "defer": 3276,
+        "diff": 0,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 587
+      },
+      "rnn": {
+        "actual": 32,
+        "asks": 192,
+        "correct": 1961,
+        "defer": 3276,
+        "diff": 0,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 587
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2548,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 32,
+        "asks": 98,
+        "correct": 2118,
+        "defer": 2896,
+        "diff": 2160,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 810
+      }
+    },
+    "283000/clean/2": {
+      "one": {
+        "actual": 16,
+        "asks": 154,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 154,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 110,
+        "correct": 2170,
+        "defer": 2896,
+        "diff": 1282,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 758
+      }
+    },
+    "283000/clean/3": {
+      "one": {
+        "actual": 16,
+        "asks": 170,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 170,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 114,
+        "correct": 2158,
+        "defer": 2896,
+        "diff": 1292,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 770
+      }
+    },
+    "283000/clean/4": {
+      "one": {
+        "actual": 16,
+        "asks": 170,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 170,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 116,
+        "correct": 2135,
+        "defer": 2896,
+        "diff": 1318,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 793
+      }
+    },
+    "283000/clean/5": {
+      "one": {
+        "actual": 16,
+        "asks": 186,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 186,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 116,
+        "correct": 2140,
+        "defer": 2896,
+        "diff": 1310,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 788
+      }
+    },
+    "283000/clean/6": {
+      "one": {
+        "actual": 16,
+        "asks": 186,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 186,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 113,
+        "correct": 2190,
+        "defer": 2896,
+        "diff": 1258,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 738
+      }
+    },
+    "283000/clean/7": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2405,
+        "defer": 3419,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2405,
+        "defer": 3419,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2405,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 112,
+        "correct": 2135,
+        "defer": 2896,
+        "diff": 1608,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 793
+      }
+    },
+    "283000/clean/8": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2405,
+        "defer": 3419,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2405,
+        "defer": 3419,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2405,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 10,
+        "asks": 122,
+        "correct": 2405,
+        "defer": 2896,
+        "diff": 523,
+        "lost": 10,
+        "valid": 2928,
+        "wrong": 523
+      }
+    },
+    "283000/clean/9": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1749,
+        "defer": 4075,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1749,
+        "defer": 4075,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 1749,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 122,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 1179,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "283000/swap/0": {
+      "one": {
+        "actual": 0,
+        "asks": 192,
+        "correct": 2368,
+        "defer": 3456,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 0,
+        "asks": 192,
+        "correct": 2368,
+        "defer": 3456,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2368,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 104,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 560,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "283000/swap/1": {
+      "one": {
+        "actual": 16,
+        "asks": 136,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 136,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 108,
+        "correct": 1746,
+        "defer": 2896,
+        "diff": 1964,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1182
+      }
+    },
+    "283000/swap/10": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2368,
+        "defer": 3456,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2368,
+        "defer": 3456,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2368,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 104,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 560,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "283000/swap/11": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1336,
+        "defer": 4488,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1336,
+        "defer": 4488,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 1336,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 104,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 1592,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "283000/swap/12": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1336,
+        "defer": 4488,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 1336,
+        "defer": 4488,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 1336,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 104,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 1592,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    },
+    "283000/swap/13": {
+      "one": {
+        "actual": 32,
+        "asks": 192,
+        "correct": 1387,
+        "defer": 3683,
+        "diff": 0,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 754
+      },
+      "rnn": {
+        "actual": 32,
+        "asks": 192,
+        "correct": 1387,
+        "defer": 3683,
+        "diff": 0,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 754
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2141,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 32,
+        "asks": 104,
+        "correct": 1583,
+        "defer": 2896,
+        "diff": 2120,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1345
+      }
+    },
+    "283000/swap/2": {
+      "one": {
+        "actual": 16,
+        "asks": 136,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 136,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 104,
+        "correct": 1585,
+        "defer": 2896,
+        "diff": 2211,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1343
+      }
+    },
+    "283000/swap/3": {
+      "one": {
+        "actual": 16,
+        "asks": 152,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 152,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 107,
+        "correct": 1666,
+        "defer": 2896,
+        "diff": 2097,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1262
+      }
+    },
+    "283000/swap/4": {
+      "one": {
+        "actual": 16,
+        "asks": 152,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 152,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 104,
+        "correct": 1640,
+        "defer": 2896,
+        "diff": 2144,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1288
+      }
+    },
+    "283000/swap/5": {
+      "one": {
+        "actual": 16,
+        "asks": 168,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 168,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 104,
+        "correct": 1684,
+        "defer": 2896,
+        "diff": 2061,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1244
+      }
+    },
+    "283000/swap/6": {
+      "one": {
+        "actual": 16,
+        "asks": 168,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 168,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2928,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 16,
+        "asks": 104,
+        "correct": 1701,
+        "defer": 2896,
+        "diff": 2029,
+        "lost": 16,
+        "valid": 2928,
+        "wrong": 1227
+      }
+    },
+    "283000/swap/7": {
+      "one": {
+        "actual": 16,
+        "asks": 183,
+        "correct": 2876,
+        "defer": 2948,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 183,
+        "correct": 2876,
+        "defer": 2948,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2876,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 7,
+        "asks": 103,
+        "correct": 2374,
+        "defer": 2896,
+        "diff": 888,
+        "lost": 7,
+        "valid": 2928,
+        "wrong": 554
+      }
+    },
+    "283000/swap/8": {
+      "one": {
+        "actual": 16,
+        "asks": 183,
+        "correct": 2876,
+        "defer": 2948,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 183,
+        "correct": 2876,
+        "defer": 2948,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2876,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 1,
+        "asks": 104,
+        "correct": 2876,
+        "defer": 2896,
+        "diff": 52,
+        "lost": 1,
+        "valid": 2928,
+        "wrong": 52
+      }
+    },
+    "283000/swap/9": {
+      "one": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2368,
+        "defer": 3456,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "rnn": {
+        "actual": 16,
+        "asks": 192,
+        "correct": 2368,
+        "defer": 3456,
+        "diff": 0,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "silent": {
+        "actual": 0,
+        "asks": 0,
+        "correct": 0,
+        "defer": 5824,
+        "diff": 2368,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      },
+      "trust": {
+        "actual": 0,
+        "asks": 104,
+        "correct": 2928,
+        "defer": 2896,
+        "diff": 560,
+        "lost": 0,
+        "valid": 2928,
+        "wrong": 0
+      }
+    }
+  },
+  "keep": false
+}
