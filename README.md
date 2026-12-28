@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1314 · 用延迟观测替代隐藏标签，检查多次变化与相同经历](research/delayed_1314/REVIEW.md)**　单次事件下，延迟两步构造的标签与隐藏真值完全一致。双事件下，1458 个训练位置中有 186 个多数标签错误。即使读完整段观测，确定二元标签至少会错 84 个。未通过全部条件。附[独立复算](research/delayed_1314/audit.py)和[逐例对照](research/delayed_1314/results/decisions.json.gz)。
+
 **[T1313 · 分开训练时点与监督内容，检查不变经历中的暂缓](research/timing_1313/REVIEW.md)**　把训练中可能发生变化的时段延后两步，在恒定输入上预测下一条反馈时，两套初值的暂缓重心分别从第 5.00 步移到第 6.71 步和从第 4.71 步移到第 7.00 步。未通过全部条件。附[独立复算](research/timing_1313/audit.py)和[逐例对照](research/timing_1313/results/decisions.json.gz)。
 
 **[T1312 · 从下一次反馈学习个人记忆，区分持续变化和短暂反转](research/subsequent_1312/REVIEW.md)**　十二个随机对象时，两套初值在 128 个歧义项中分别暂缓 126 和 122 项。出现区分证据后，持续变化组分别答对 154 和 157 项，短暂反转组分别答对 137 和 155 项，两组各 160 项。未通过全部条件。附[独立复算](research/subsequent_1312/audit.py)和[逐例对照](research/subsequent_1312/results/decisions.json.gz)。
