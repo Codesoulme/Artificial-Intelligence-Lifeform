@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1379 · 只看最终答案能否学会寻址并沿长链读取约定](research/chainread_1379/REVIEW.md)**　仅给二层题的最终答案后，2/3 次训练得到的离散选择器通过全部链长的四状态联合检验。附[独立复算](research/chainread_1379/audit.py)和[逐例对照](research/chainread_1379/results/decisions.json.gz)。
+
 **[T1378 · 只改一条核实事实后，四层记忆能否保留新约定并用于组合题](research/twinrole_1378/REVIEW.md)**　两套起点分别读对 24 / 24 个方向（各 24 个），组合题各答对 864 / 864 道（各 864 道）。附[独立复算](research/twinrole_1378/audit.py)和[逐例对照](research/twinrole_1378/results/decisions.json.gz)。
 
 **[T1377 · 用独立核实的记忆纠正名称误读并跨人迁移](research/groundrole_1377/REVIEW.md)**　由独立事实推断出 8/8 种表达的当前名称位置，错 0 种。另 16 种新表达中答对 13 种，冻结答对 10 种。未通过全部条件。附[独立复算](research/groundrole_1377/audit.py)和[逐例对照](research/groundrole_1377/results/decisions.json.gz)。
