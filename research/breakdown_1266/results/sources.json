@@ -1,0 +1,17 @@
+{
+  "research/breakdown_1266/PLAN.md": "c5b7baa6290e8cb175d41608a5994fc316763ed4ca24ce824ef925a0a6b41fca",
+  "research/breakdown_1266/audit.py": "9a90719665d24d1f4ee623aca6c6712f1569ca701d0dd51b6ef3ea12fceaae60",
+  "research/breakdown_1266/score.py": "392fccc1c549aed7d7739bbaede2336419bfbb0f2cc3484911d35fa920124bf1",
+  "research/interleave_1265/results/282000-c34.json.gz": "264f6a37419bec07583fdd85901222135402f76bca7611137d9f4b8bcd65df6c",
+  "research/interleave_1265/results/282000-c35.json.gz": "bf6ee477a844358cf0a8191357d811f46fe7ddb57c410e9ea82bb7f11ca4a54d",
+  "research/interleave_1265/results/283000-c34.json.gz": "c8a59a2572c6d7e405b38ca0633d5d6faa904743b2b1f0daa77c6d51e6ef03ec",
+  "research/interleave_1265/results/283000-c35.json.gz": "e9b88c3334b9addeec5ef6d06929fa866a981030a5ac4e5ce5b3c65406035e06",
+  "research/interleave_1265/results/decisions.json.gz": "b341f67275661ebfb6fc368527f439ed8fbe7fbbfef0213fced4bcfe09b4cac4",
+  "research/interleave_1265/results/records.json": "b35e09782dff6d45987c11db07f986fc77611a25b04e9fd3f887bab93d5069dd",
+  "research/pool_1264/results/fit.json": "28ab6258f205dc4a6759f2e77ac727639f26914cd911da0a3a7e2564c04759a9",
+  "research/pool_1264/results/records.json": "3fd1dbefe711a3e78fa156454b473cb7d81c4133bd2b916db087eb96e6f8c6fd",
+  "research/pool_1264/train.py": "f92e5a14558a764ac7aacc9d60093d0dcef51b4a4db0ac63d183c926237bd131",
+  "research/ties_1260/readout.py": "272fda83f96a28d996d5ad474ec8a1709eb9d42e480bfd83f57eccd3dfbf0d77",
+  "research/ties_1260/results/records.json": "9a718fc800da0d7a9e875bbdd2e5df91c370c96798ef76f8aaebbac63fcb48a6",
+  "research/ties_1260/results/weights.json": "b04f04087225d670cd20162b543bfb8c3bc07e55e4bec1ac4fb384e7fc40f962"
+}

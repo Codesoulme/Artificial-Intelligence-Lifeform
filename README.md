@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1266 · 哪些错误能由通道或读出解释](research/breakdown_1266/REVIEW.md)**　加入历史输入核对后，1544 次误开全部消失，未教题仍错 307 次。逐项用答案选两层权重仍有 215 项无解。附[独立复算](research/breakdown_1266/audit.py)和[逐例对照](research/breakdown_1266/results/decisions.json.gz)。
+
 **[T1265 · 同一快状态交替学习两个环境](research/interleave_1265/REVIEW.md)**　两个环境交替写入同一个体后，十八步全对 0/32 段，独立存储为 32/32。已教项错 464 次，未教题错 307 次。未达到保留标准。附[独立复算](research/interleave_1265/audit.py)和[逐例对照](research/interleave_1265/results/decisions.json.gz)。
 
 **[T1264 · 用答题反馈筛选经历](research/pool_1264/REVIEW.md)**　从 864 道旧示范学习筛选。混合三个环境后，主组正确 1728/1728，原分组正确 1728，逐题差异 0 处。达到保留标准。附[独立复算](research/pool_1264/audit.py)和[逐例对照](research/pool_1264/results/decisions.json.gz)。

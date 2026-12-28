@@ -1,0 +1,436 @@
+{
+  "blocked": {
+    "282000-34-3-17": {
+      "actual": 2,
+      "blocked": 1,
+      "candidateDamage": 1,
+      "candidateRecovery": 1,
+      "proposal": 1,
+      "saved": 0
+    },
+    "282000-34-4-09": {
+      "actual": 1,
+      "blocked": 1,
+      "candidateDamage": 1,
+      "candidateRecovery": 1,
+      "proposal": 1,
+      "saved": 1
+    },
+    "282000-34-4-14": {
+      "actual": 2,
+      "blocked": 1,
+      "candidateDamage": 1,
+      "candidateRecovery": 1,
+      "proposal": 2,
+      "saved": 1
+    },
+    "282000-34-5-13": {
+      "actual": 3,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 2,
+      "saved": 0
+    },
+    "282000-35-0-12": {
+      "actual": 1,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 0,
+      "saved": 0
+    },
+    "282000-35-4-15": {
+      "actual": 3,
+      "blocked": 1,
+      "candidateDamage": 1,
+      "candidateRecovery": 1,
+      "proposal": 3,
+      "saved": 1
+    },
+    "282000-35-4-16": {
+      "actual": 3,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 2,
+      "saved": 0
+    },
+    "283000-34-4-05": {
+      "actual": 1,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 0,
+      "saved": 0
+    },
+    "283000-34-4-13": {
+      "actual": 6,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 5,
+      "saved": 0
+    },
+    "283000-34-4-14": {
+      "actual": 6,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 5,
+      "saved": 0
+    },
+    "283000-34-5-18": {
+      "actual": 3,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 2,
+      "saved": 0
+    },
+    "283000-34-6-10": {
+      "actual": 3,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 2,
+      "saved": 0
+    },
+    "283000-34-6-15": {
+      "actual": 3,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 2,
+      "saved": 0
+    },
+    "283000-34-6-16": {
+      "actual": 3,
+      "blocked": 1,
+      "candidateDamage": 1,
+      "candidateRecovery": 1,
+      "proposal": 2,
+      "saved": 0
+    },
+    "283000-34-6-17": {
+      "actual": 3,
+      "blocked": 1,
+      "candidateDamage": 1,
+      "candidateRecovery": 1,
+      "proposal": 2,
+      "saved": 0
+    },
+    "283000-34-6-18": {
+      "actual": 2,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 1,
+      "saved": 0
+    },
+    "283000-34-7-09": {
+      "actual": 2,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 1,
+      "saved": 0
+    },
+    "283000-34-7-11": {
+      "actual": 2,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 1,
+      "saved": 0
+    },
+    "283000-34-7-14": {
+      "actual": 2,
+      "blocked": 1,
+      "candidateDamage": 2,
+      "candidateRecovery": 1,
+      "proposal": 3,
+      "saved": 2
+    },
+    "283000-35-0-15": {
+      "actual": 4,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 3,
+      "saved": 0
+    },
+    "283000-35-5-11": {
+      "actual": 1,
+      "blocked": 1,
+      "candidateDamage": 0,
+      "candidateRecovery": 1,
+      "proposal": 0,
+      "saved": 0
+    },
+    "283000-35-6-16": {
+      "actual": 3,
+      "blocked": 1,
+      "candidateDamage": 1,
+      "candidateRecovery": 2,
+      "proposal": 2,
+      "saved": 0
+    }
+  },
+  "fixedPossible": {
+    "282000": false,
+    "283000": false,
+    "all": false,
+    "current": false,
+    "previous": false,
+    "revise": false,
+    "revise-current": true,
+    "revise-previous": false,
+    "teach": false,
+    "teach-current": false,
+    "teach-previous": false
+  },
+  "keepGate": true,
+  "layers": {
+    "282000": {
+      "equal": 148,
+      "fourth": 187,
+      "fourthFixed": 51,
+      "fourthLost": 90,
+      "impossible": 68,
+      "n": 2400,
+      "neither": 73,
+      "second": 297,
+      "secondFixed": 29,
+      "secondLost": 178
+    },
+    "283000": {
+      "equal": 316,
+      "fourth": 346,
+      "fourthFixed": 110,
+      "fourthLost": 140,
+      "impossible": 147,
+      "n": 2400,
+      "neither": 175,
+      "second": 406,
+      "secondFixed": 50,
+      "secondLost": 140
+    },
+    "all": {
+      "equal": 464,
+      "fourth": 533,
+      "fourthFixed": 161,
+      "fourthLost": 230,
+      "impossible": 215,
+      "n": 4800,
+      "neither": 248,
+      "second": 703,
+      "secondFixed": 79,
+      "secondLost": 318
+    },
+    "current": {
+      "equal": 43,
+      "fourth": 38,
+      "fourthFixed": 18,
+      "fourthLost": 13,
+      "impossible": 21,
+      "n": 576,
+      "neither": 24,
+      "second": 73,
+      "secondFixed": 3,
+      "secondLost": 33
+    },
+    "previous": {
+      "equal": 421,
+      "fourth": 495,
+      "fourthFixed": 143,
+      "fourthLost": 217,
+      "impossible": 194,
+      "n": 4224,
+      "neither": 224,
+      "second": 630,
+      "secondFixed": 76,
+      "secondLost": 285
+    },
+    "revise": {
+      "equal": 262,
+      "fourth": 327,
+      "fourthFixed": 65,
+      "fourthLost": 130,
+      "impossible": 125,
+      "n": 2304,
+      "neither": 144,
+      "second": 376,
+      "secondFixed": 67,
+      "secondLost": 181
+    },
+    "revise-current": {
+      "equal": 0,
+      "fourth": 0,
+      "fourthFixed": 0,
+      "fourthLost": 0,
+      "impossible": 0,
+      "n": 192,
+      "neither": 0,
+      "second": 1,
+      "secondFixed": 0,
+      "secondLost": 1
+    },
+    "revise-previous": {
+      "equal": 262,
+      "fourth": 327,
+      "fourthFixed": 65,
+      "fourthLost": 130,
+      "impossible": 125,
+      "n": 2112,
+      "neither": 144,
+      "second": 375,
+      "secondFixed": 67,
+      "secondLost": 180
+    },
+    "teach": {
+      "equal": 202,
+      "fourth": 206,
+      "fourthFixed": 96,
+      "fourthLost": 100,
+      "impossible": 90,
+      "n": 2496,
+      "neither": 104,
+      "second": 327,
+      "secondFixed": 12,
+      "secondLost": 137
+    },
+    "teach-current": {
+      "equal": 43,
+      "fourth": 38,
+      "fourthFixed": 18,
+      "fourthLost": 13,
+      "impossible": 21,
+      "n": 384,
+      "neither": 24,
+      "second": 72,
+      "secondFixed": 3,
+      "secondLost": 32
+    },
+    "teach-previous": {
+      "equal": 159,
+      "fourth": 168,
+      "fourthFixed": 78,
+      "fourthLost": 87,
+      "impossible": 69,
+      "n": 2112,
+      "neither": 80,
+      "second": 255,
+      "secondFixed": 9,
+      "secondLost": 105
+    }
+  },
+  "maxUnseen": 0.9999999999997784,
+  "minSeen": 0.9999999999894139,
+  "routing": {
+    "actualPrior": 421,
+    "afterDiff": 0,
+    "afterWrong": 307,
+    "answers": 2304,
+    "baseWrong": 307,
+    "beforeDiff": 34,
+    "bestPrior": 401,
+    "candidatePrior": 550,
+    "changed": 0,
+    "future": 2112,
+    "futureAfter": 0,
+    "futureBad": 312,
+    "groupChange": 34,
+    "old": 9216,
+    "oldAfter": 0,
+    "oldBad": 0,
+    "seen": 4800,
+    "seenAfter": 0,
+    "seenBad": 0,
+    "target": 2304,
+    "targetAfter": 0,
+    "targetBad": 1232
+  },
+  "thresholdPossible": false,
+  "tradeoff": 4,
+  "triples": {
+    "all": {
+      "000": 348,
+      "001": 3,
+      "010": 22,
+      "011": 14,
+      "100": 46,
+      "101": 153,
+      "110": 5,
+      "111": 3633
+    },
+    "other": {
+      "000": 185,
+      "001": 2,
+      "010": 14,
+      "011": 8,
+      "100": 39,
+      "101": 126,
+      "110": 4,
+      "111": 1926
+    },
+    "revise": {
+      "000": 196,
+      "001": 3,
+      "010": 15,
+      "011": 14,
+      "100": 46,
+      "101": 76,
+      "110": 5,
+      "111": 1757
+    },
+    "revise-other": {
+      "000": 98,
+      "001": 2,
+      "010": 10,
+      "011": 8,
+      "100": 39,
+      "101": 56,
+      "110": 4,
+      "111": 935
+    },
+    "revise-same": {
+      "000": 98,
+      "001": 1,
+      "010": 5,
+      "011": 6,
+      "100": 7,
+      "101": 20,
+      "110": 1,
+      "111": 822
+    },
+    "same": {
+      "000": 163,
+      "001": 1,
+      "010": 8,
+      "011": 6,
+      "100": 7,
+      "101": 27,
+      "110": 1,
+      "111": 1707
+    },
+    "teach": {
+      "000": 152,
+      "010": 7,
+      "101": 77,
+      "111": 1876
+    },
+    "teach-other": {
+      "000": 87,
+      "010": 4,
+      "101": 70,
+      "111": 991
+    },
+    "teach-same": {
+      "000": 65,
+      "010": 3,
+      "101": 7,
+      "111": 885
+    }
+  }
+}
