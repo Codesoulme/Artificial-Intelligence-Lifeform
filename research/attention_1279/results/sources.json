@@ -1,0 +1,9 @@
+{
+  "research/attention_1279/PLAN.md": "3c527b8ea87f15f9fe76d5b6f6e6aa47e82e23a74cd1a04b4d6b4c5f6d422227",
+  "research/attention_1279/audit.py": "e66daf2d2af3df916bc795834182cfd589dbff616a471871d1e39e8c8b0cb3b7",
+  "research/attention_1279/score.py": "1be80ebf9e7e1a81396ca9e37cc533d5aa531ce71e4662ccadb820cb4103c58a",
+  "research/attention_1279/train.py": "4a66adc815d79652aab512f59174a8e4318826670b6602dbfd385e8ef22c84bb",
+  "research/mandarin_1278/support.json.gz": "8dc3717c4d17a4b4710796ce56b1889888c4990a41328eb148c51ed249d69963",
+  "research/mandarin_1278/transfer.json.gz": "773a65f1f7d3f9937e88756b2d5e33b530e76a8eb6a8e860863cc832f0b941ed",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078"
+}

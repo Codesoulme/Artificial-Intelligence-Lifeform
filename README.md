@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1279 · 从方向答案训练分句选择与内容分类](research/attention_1279/REVIEW.md)**　从 28 条完整答复训练时，每种约定在旧题强答 24 次、新组合强答 36 次。增教 108 句后，旧题 168 句和新组合 972 句各自全对。附[独立复算](research/attention_1279/audit.py)和[逐例对照](research/attention_1279/results/decisions.json.gz)。
+
 **[T1278 · 从方向反馈学习中文请求的取舍](research/mandarin_1278/REVIEW.md)**　中文请求换序和改词测试未通过。八问以内，三套旧主干各测 336 句次，分别错 88、24、104 次，固定顺序错 116、184、124 次。附[独立复算](research/mandarin_1278/audit.py)和[逐例对照](research/mandarin_1278/results/decisions.json.gz)。
 
 **[T1277 · 从已见输入组合区分性问题](research/compose_1277/REVIEW.md)**　把已见符号组合成新问题并加入原池后，原来 5 对和 10 对会在测试时分歧的解释均可分开。三个旧约定在原池和混合池均逐题正确。附[独立复算](research/compose_1277/audit.py)和[逐例对照](research/compose_1277/results/decisions.json.gz)。
