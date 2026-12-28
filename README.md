@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1319 · 混合训练与从可见历史估计来源分歧和变化速度](research/adaptive_1319/REVIEW.md)**　四种环境后 96 步合计条件期望代价，混合加统计为 11903.44 和 11784.85，混合无统计为 11818.74 和 11737.18，固定训练为 11866.75 和 11852.22。未通过全部条件。附[独立复算](research/adaptive_1319/audit.py)和[逐例对照](research/adaptive_1319/results/decisions.json.gz)。
+
 **[T1318 · 无可靠起点的连续更新与已知生成过程的在线参照](research/continuous_1318/REVIEW.md)**　改变概率为 8% 时，每组 16384 项的条件期望总代价，主模型为 3579.87 和 3669.09，同值才答为 5126.20，精确参照为 3487.48。未通过全部条件。附[独立复算](research/continuous_1318/audit.py)和[逐例对照](research/continuous_1318/results/decisions.json.gz)。
 
 **[T1317 · 从首次偏离初值开始更新，检验来源身份与稳定时长](research/relative_1317/REVIEW.md)**　主模型在独立来源下代价为 6002 和 5882，延后八步为 6002 和 5882。未通过全部条件。附[独立复算](research/relative_1317/audit.py)和[逐例对照](research/relative_1317/results/decisions.json.gz)。
