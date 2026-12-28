@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1369 · 主动追问能否减少仍未修复的记忆](research/askrepair_1369/REVIEW.md)**　共同的 384 份新教学中，学习选题完整恢复 325 / 329 份，不问 230 份，随机 265 份。未通过全部条件。附[独立复算](research/askrepair_1369/audit.py)和[逐例对照](research/askrepair_1369/results/decisions.json.gz)。
+
 **[T1368 · 未知错误数量下的多处撤销与证据保留](research/multiedit_1368/REVIEW.md)**　两起点在共同的 768 份新教学中分别恢复 1129 / 1129 个有充分依据的位置，误撤销 0 / 0 次。通过本轮预设条件。附[独立复算](research/multiedit_1368/audit.py)和[逐例对照](research/multiedit_1368/results/decisions.json.gz)。
 
 **[T1367 · 从成对反馈学习撤销位置并在四层副本上重放](research/pairloc_1367/REVIEW.md)**　两个起点在六位、八位测试分别找回 201 / 201 和 207 / 207 个可定位项。通过本轮单错条件。附[独立复算](research/pairloc_1367/audit.py)和[逐例对照](research/pairloc_1367/results/decisions.json.gz)。

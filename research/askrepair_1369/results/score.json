@@ -1,0 +1,1927 @@
+{
+  "checks": {
+    "282000/eight/balance": true,
+    "282000/eight/conflict": true,
+    "282000/eight/independent": true,
+    "282000/eight/none": true,
+    "282000/eight/random": true,
+    "282000/eight/wrong": true,
+    "282000/live/live": true,
+    "282000/live/wrong": true,
+    "282000/six/balance": true,
+    "282000/six/conflict": true,
+    "282000/six/independent": true,
+    "282000/six/none": true,
+    "282000/six/random": false,
+    "282000/six/wrong": true,
+    "282000/twelve/balance": true,
+    "282000/twelve/conflict": true,
+    "282000/twelve/independent": true,
+    "282000/twelve/none": true,
+    "282000/twelve/random": true,
+    "282000/twelve/wrong": true,
+    "283000/eight/balance": true,
+    "283000/eight/conflict": true,
+    "283000/eight/independent": true,
+    "283000/eight/none": true,
+    "283000/eight/random": true,
+    "283000/eight/wrong": true,
+    "283000/live/live": true,
+    "283000/live/wrong": true,
+    "283000/six/balance": true,
+    "283000/six/conflict": true,
+    "283000/six/independent": true,
+    "283000/six/none": true,
+    "283000/six/random": false,
+    "283000/six/wrong": true,
+    "283000/twelve/balance": true,
+    "283000/twelve/conflict": true,
+    "283000/twelve/independent": true,
+    "283000/twelve/none": true,
+    "283000/twelve/random": true,
+    "283000/twelve/wrong": true
+  },
+  "groups": {
+    "282000/eight": {
+      "all": {
+        "count": 128,
+        "methods": {
+          "balance": {
+            "added": 5,
+            "asked": 234,
+            "complete": 115,
+            "conflict": 9,
+            "empty": 38,
+            "gain": 80,
+            "missing": 21,
+            "possible": 164,
+            "prior": 4,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 5,
+            "asked": 301,
+            "complete": 90,
+            "conflict": 10,
+            "empty": 212,
+            "gain": 32,
+            "missing": 69,
+            "possible": 342,
+            "prior": 8,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 8,
+            "asked": 235,
+            "complete": 110,
+            "conflict": 14,
+            "empty": 58,
+            "gain": 68,
+            "missing": 33,
+            "possible": 204,
+            "prior": 8,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 8,
+            "asked": 226,
+            "complete": 111,
+            "conflict": 11,
+            "empty": 46,
+            "gain": 70,
+            "missing": 31,
+            "possible": 185,
+            "prior": 6,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 78,
+            "conflict": 24,
+            "empty": 0,
+            "gain": 0,
+            "missing": 101,
+            "possible": 552,
+            "prior": 24,
+            "wrong": 0
+          },
+          "random": {
+            "added": 4,
+            "asked": 303,
+            "complete": 84,
+            "conflict": 16,
+            "empty": 217,
+            "gain": 24,
+            "missing": 77,
+            "possible": 351,
+            "prior": 14,
+            "wrong": 0
+          }
+        }
+      },
+      "faults": 0,
+      "initial": {
+        "count": 24,
+        "methods": {
+          "balance": {
+            "added": 0,
+            "asked": 66,
+            "complete": 18,
+            "conflict": 4,
+            "empty": 9,
+            "gain": 47,
+            "missing": 12,
+            "possible": 33,
+            "prior": 4,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 3,
+            "asked": 69,
+            "complete": 9,
+            "conflict": 8,
+            "empty": 38,
+            "gain": 25,
+            "missing": 34,
+            "possible": 76,
+            "prior": 8,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 3,
+            "asked": 67,
+            "complete": 13,
+            "conflict": 9,
+            "empty": 21,
+            "gain": 35,
+            "missing": 24,
+            "possible": 56,
+            "prior": 8,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 3,
+            "asked": 65,
+            "complete": 15,
+            "conflict": 6,
+            "empty": 15,
+            "gain": 38,
+            "missing": 21,
+            "possible": 51,
+            "prior": 6,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 0,
+            "conflict": 24,
+            "empty": 0,
+            "gain": 0,
+            "missing": 59,
+            "possible": 157,
+            "prior": 24,
+            "wrong": 0
+          },
+          "random": {
+            "added": 2,
+            "asked": 71,
+            "complete": 3,
+            "conflict": 14,
+            "empty": 44,
+            "gain": 17,
+            "missing": 42,
+            "possible": 87,
+            "prior": 14,
+            "wrong": 0
+          }
+        }
+      },
+      "quiet": {
+        "count": 104,
+        "methods": {
+          "balance": {
+            "added": 5,
+            "asked": 168,
+            "complete": 97,
+            "conflict": 5,
+            "empty": 29,
+            "gain": 33,
+            "missing": 9,
+            "possible": 131,
+            "prior": 0,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 2,
+            "asked": 232,
+            "complete": 81,
+            "conflict": 2,
+            "empty": 174,
+            "gain": 7,
+            "missing": 35,
+            "possible": 266,
+            "prior": 0,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 5,
+            "asked": 168,
+            "complete": 97,
+            "conflict": 5,
+            "empty": 37,
+            "gain": 33,
+            "missing": 9,
+            "possible": 148,
+            "prior": 0,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 5,
+            "asked": 161,
+            "complete": 96,
+            "conflict": 5,
+            "empty": 31,
+            "gain": 32,
+            "missing": 10,
+            "possible": 134,
+            "prior": 0,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 78,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 0,
+            "missing": 42,
+            "possible": 395,
+            "prior": 0,
+            "wrong": 0
+          },
+          "random": {
+            "added": 2,
+            "asked": 232,
+            "complete": 81,
+            "conflict": 2,
+            "empty": 173,
+            "gain": 7,
+            "missing": 35,
+            "possible": 264,
+            "prior": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "reads": 0
+    },
+    "282000/live": {
+      "all": {
+        "count": 8,
+        "methods": {
+          "balance": {
+            "added": 0,
+            "asked": 11,
+            "complete": 8,
+            "conflict": 0,
+            "empty": 1,
+            "gain": 6,
+            "missing": 0,
+            "possible": 9,
+            "prior": 0,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 0,
+            "asked": 16,
+            "complete": 8,
+            "conflict": 0,
+            "empty": 8,
+            "gain": 6,
+            "missing": 0,
+            "possible": 10,
+            "prior": 0,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 1,
+            "asked": 11,
+            "complete": 7,
+            "conflict": 1,
+            "empty": 1,
+            "gain": 5,
+            "missing": 1,
+            "possible": 11,
+            "prior": 0,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 0,
+            "asked": 11,
+            "complete": 8,
+            "conflict": 0,
+            "empty": 1,
+            "gain": 6,
+            "missing": 0,
+            "possible": 9,
+            "prior": 0,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 3,
+            "conflict": 1,
+            "empty": 0,
+            "gain": 0,
+            "missing": 6,
+            "possible": 27,
+            "prior": 1,
+            "wrong": 0
+          },
+          "random": {
+            "added": 0,
+            "asked": 16,
+            "complete": 7,
+            "conflict": 1,
+            "empty": 8,
+            "gain": 5,
+            "missing": 1,
+            "possible": 11,
+            "prior": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "faults": 0,
+      "initial": {
+        "count": 1,
+        "methods": {
+          "balance": {
+            "added": 0,
+            "asked": 2,
+            "complete": 1,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 1,
+            "missing": 0,
+            "possible": 1,
+            "prior": 0,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 0,
+            "asked": 3,
+            "complete": 1,
+            "conflict": 0,
+            "empty": 2,
+            "gain": 1,
+            "missing": 0,
+            "possible": 1,
+            "prior": 0,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 0,
+            "asked": 2,
+            "complete": 1,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 1,
+            "missing": 0,
+            "possible": 1,
+            "prior": 0,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 0,
+            "asked": 2,
+            "complete": 1,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 1,
+            "missing": 0,
+            "possible": 1,
+            "prior": 0,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 0,
+            "conflict": 1,
+            "empty": 0,
+            "gain": 0,
+            "missing": 1,
+            "possible": 4,
+            "prior": 1,
+            "wrong": 0
+          },
+          "random": {
+            "added": 0,
+            "asked": 3,
+            "complete": 0,
+            "conflict": 1,
+            "empty": 2,
+            "gain": 0,
+            "missing": 1,
+            "possible": 2,
+            "prior": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "quiet": {
+        "count": 7,
+        "methods": {
+          "balance": {
+            "added": 0,
+            "asked": 9,
+            "complete": 7,
+            "conflict": 0,
+            "empty": 1,
+            "gain": 5,
+            "missing": 0,
+            "possible": 8,
+            "prior": 0,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 0,
+            "asked": 13,
+            "complete": 7,
+            "conflict": 0,
+            "empty": 6,
+            "gain": 5,
+            "missing": 0,
+            "possible": 9,
+            "prior": 0,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 1,
+            "asked": 9,
+            "complete": 6,
+            "conflict": 1,
+            "empty": 1,
+            "gain": 4,
+            "missing": 1,
+            "possible": 10,
+            "prior": 0,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 0,
+            "asked": 9,
+            "complete": 7,
+            "conflict": 0,
+            "empty": 1,
+            "gain": 5,
+            "missing": 0,
+            "possible": 8,
+            "prior": 0,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 3,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 0,
+            "missing": 5,
+            "possible": 23,
+            "prior": 0,
+            "wrong": 0
+          },
+          "random": {
+            "added": 0,
+            "asked": 13,
+            "complete": 7,
+            "conflict": 0,
+            "empty": 6,
+            "gain": 5,
+            "missing": 0,
+            "possible": 9,
+            "prior": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "reads": 744
+    },
+    "282000/six": {
+      "all": {
+        "count": 128,
+        "methods": {
+          "balance": {
+            "added": 5,
+            "asked": 226,
+            "complete": 103,
+            "conflict": 11,
+            "empty": 118,
+            "gain": 45,
+            "missing": 35,
+            "possible": 195,
+            "prior": 10,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 5,
+            "asked": 277,
+            "complete": 96,
+            "conflict": 11,
+            "empty": 200,
+            "gain": 34,
+            "missing": 46,
+            "possible": 242,
+            "prior": 11,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 5,
+            "asked": 229,
+            "complete": 103,
+            "conflict": 11,
+            "empty": 122,
+            "gain": 45,
+            "missing": 35,
+            "possible": 201,
+            "prior": 10,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 6,
+            "asked": 221,
+            "complete": 103,
+            "conflict": 12,
+            "empty": 117,
+            "gain": 43,
+            "missing": 37,
+            "possible": 201,
+            "prior": 11,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 78,
+            "conflict": 19,
+            "empty": 0,
+            "gain": 0,
+            "missing": 80,
+            "possible": 396,
+            "prior": 19,
+            "wrong": 0
+          },
+          "random": {
+            "added": 5,
+            "asked": 277,
+            "complete": 95,
+            "conflict": 12,
+            "empty": 197,
+            "gain": 33,
+            "missing": 47,
+            "possible": 238,
+            "prior": 12,
+            "wrong": 0
+          }
+        }
+      },
+      "faults": 0,
+      "initial": {
+        "count": 19,
+        "methods": {
+          "balance": {
+            "added": 4,
+            "asked": 49,
+            "complete": 7,
+            "conflict": 10,
+            "empty": 25,
+            "gain": 13,
+            "missing": 16,
+            "possible": 35,
+            "prior": 10,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 5,
+            "asked": 50,
+            "complete": 7,
+            "conflict": 11,
+            "empty": 34,
+            "gain": 11,
+            "missing": 18,
+            "possible": 46,
+            "prior": 11,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 4,
+            "asked": 50,
+            "complete": 7,
+            "conflict": 10,
+            "empty": 28,
+            "gain": 13,
+            "missing": 16,
+            "possible": 39,
+            "prior": 10,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 5,
+            "asked": 47,
+            "complete": 7,
+            "conflict": 11,
+            "empty": 27,
+            "gain": 11,
+            "missing": 18,
+            "possible": 38,
+            "prior": 11,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 0,
+            "conflict": 19,
+            "empty": 0,
+            "gain": 0,
+            "missing": 29,
+            "possible": 88,
+            "prior": 19,
+            "wrong": 0
+          },
+          "random": {
+            "added": 5,
+            "asked": 50,
+            "complete": 6,
+            "conflict": 12,
+            "empty": 31,
+            "gain": 10,
+            "missing": 19,
+            "possible": 42,
+            "prior": 12,
+            "wrong": 0
+          }
+        }
+      },
+      "quiet": {
+        "count": 109,
+        "methods": {
+          "balance": {
+            "added": 1,
+            "asked": 177,
+            "complete": 96,
+            "conflict": 1,
+            "empty": 93,
+            "gain": 32,
+            "missing": 19,
+            "possible": 160,
+            "prior": 0,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 0,
+            "asked": 227,
+            "complete": 89,
+            "conflict": 0,
+            "empty": 166,
+            "gain": 23,
+            "missing": 28,
+            "possible": 196,
+            "prior": 0,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 1,
+            "asked": 179,
+            "complete": 96,
+            "conflict": 1,
+            "empty": 94,
+            "gain": 32,
+            "missing": 19,
+            "possible": 162,
+            "prior": 0,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 1,
+            "asked": 174,
+            "complete": 96,
+            "conflict": 1,
+            "empty": 90,
+            "gain": 32,
+            "missing": 19,
+            "possible": 163,
+            "prior": 0,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 78,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 0,
+            "missing": 51,
+            "possible": 308,
+            "prior": 0,
+            "wrong": 0
+          },
+          "random": {
+            "added": 0,
+            "asked": 227,
+            "complete": 89,
+            "conflict": 0,
+            "empty": 166,
+            "gain": 23,
+            "missing": 28,
+            "possible": 196,
+            "prior": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "reads": 0
+    },
+    "282000/twelve": {
+      "all": {
+        "count": 128,
+        "methods": {
+          "balance": {
+            "added": 5,
+            "asked": 303,
+            "complete": 107,
+            "conflict": 14,
+            "empty": 6,
+            "gain": 84,
+            "missing": 29,
+            "possible": 236,
+            "prior": 11,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 7,
+            "asked": 374,
+            "complete": 85,
+            "conflict": 15,
+            "empty": 258,
+            "gain": 40,
+            "missing": 73,
+            "possible": 766,
+            "prior": 14,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 2,
+            "asked": 303,
+            "complete": 110,
+            "conflict": 7,
+            "empty": 13,
+            "gain": 84,
+            "missing": 29,
+            "possible": 258,
+            "prior": 6,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 6,
+            "asked": 288,
+            "complete": 111,
+            "conflict": 7,
+            "empty": 11,
+            "gain": 80,
+            "missing": 33,
+            "possible": 231,
+            "prior": 4,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 74,
+            "conflict": 25,
+            "empty": 0,
+            "gain": 0,
+            "missing": 113,
+            "possible": 1526,
+            "prior": 25,
+            "wrong": 0
+          },
+          "random": {
+            "added": 2,
+            "asked": 372,
+            "complete": 86,
+            "conflict": 15,
+            "empty": 258,
+            "gain": 40,
+            "missing": 73,
+            "possible": 772,
+            "prior": 14,
+            "wrong": 0
+          }
+        }
+      },
+      "faults": 0,
+      "initial": {
+        "count": 25,
+        "methods": {
+          "balance": {
+            "added": 3,
+            "asked": 69,
+            "complete": 12,
+            "conflict": 12,
+            "empty": 4,
+            "gain": 40,
+            "missing": 19,
+            "possible": 58,
+            "prior": 11,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 7,
+            "asked": 75,
+            "complete": 6,
+            "conflict": 15,
+            "empty": 43,
+            "gain": 22,
+            "missing": 37,
+            "possible": 172,
+            "prior": 14,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 1,
+            "asked": 68,
+            "complete": 15,
+            "conflict": 6,
+            "empty": 6,
+            "gain": 40,
+            "missing": 19,
+            "possible": 72,
+            "prior": 6,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 4,
+            "asked": 66,
+            "complete": 17,
+            "conflict": 5,
+            "empty": 7,
+            "gain": 39,
+            "missing": 20,
+            "possible": 64,
+            "prior": 4,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 0,
+            "conflict": 25,
+            "empty": 0,
+            "gain": 0,
+            "missing": 59,
+            "possible": 396,
+            "prior": 25,
+            "wrong": 0
+          },
+          "random": {
+            "added": 2,
+            "asked": 73,
+            "complete": 7,
+            "conflict": 15,
+            "empty": 43,
+            "gain": 22,
+            "missing": 37,
+            "possible": 178,
+            "prior": 14,
+            "wrong": 0
+          }
+        }
+      },
+      "quiet": {
+        "count": 103,
+        "methods": {
+          "balance": {
+            "added": 2,
+            "asked": 234,
+            "complete": 95,
+            "conflict": 2,
+            "empty": 2,
+            "gain": 44,
+            "missing": 10,
+            "possible": 178,
+            "prior": 0,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 0,
+            "asked": 299,
+            "complete": 79,
+            "conflict": 0,
+            "empty": 215,
+            "gain": 18,
+            "missing": 36,
+            "possible": 594,
+            "prior": 0,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 1,
+            "asked": 235,
+            "complete": 95,
+            "conflict": 1,
+            "empty": 7,
+            "gain": 44,
+            "missing": 10,
+            "possible": 186,
+            "prior": 0,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 2,
+            "asked": 222,
+            "complete": 94,
+            "conflict": 2,
+            "empty": 4,
+            "gain": 41,
+            "missing": 13,
+            "possible": 167,
+            "prior": 0,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 74,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 0,
+            "missing": 54,
+            "possible": 1130,
+            "prior": 0,
+            "wrong": 0
+          },
+          "random": {
+            "added": 0,
+            "asked": 299,
+            "complete": 79,
+            "conflict": 0,
+            "empty": 215,
+            "gain": 18,
+            "missing": 36,
+            "possible": 594,
+            "prior": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "reads": 0
+    },
+    "283000/eight": {
+      "all": {
+        "count": 128,
+        "methods": {
+          "balance": {
+            "added": 5,
+            "asked": 234,
+            "complete": 115,
+            "conflict": 9,
+            "empty": 38,
+            "gain": 80,
+            "missing": 21,
+            "possible": 164,
+            "prior": 4,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 5,
+            "asked": 301,
+            "complete": 90,
+            "conflict": 10,
+            "empty": 212,
+            "gain": 32,
+            "missing": 69,
+            "possible": 342,
+            "prior": 8,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 8,
+            "asked": 235,
+            "complete": 110,
+            "conflict": 14,
+            "empty": 58,
+            "gain": 68,
+            "missing": 33,
+            "possible": 204,
+            "prior": 8,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 5,
+            "asked": 222,
+            "complete": 115,
+            "conflict": 9,
+            "empty": 44,
+            "gain": 76,
+            "missing": 25,
+            "possible": 179,
+            "prior": 5,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 78,
+            "conflict": 24,
+            "empty": 0,
+            "gain": 0,
+            "missing": 101,
+            "possible": 552,
+            "prior": 24,
+            "wrong": 0
+          },
+          "random": {
+            "added": 4,
+            "asked": 303,
+            "complete": 84,
+            "conflict": 16,
+            "empty": 217,
+            "gain": 24,
+            "missing": 77,
+            "possible": 351,
+            "prior": 14,
+            "wrong": 0
+          }
+        }
+      },
+      "faults": 0,
+      "initial": {
+        "count": 24,
+        "methods": {
+          "balance": {
+            "added": 0,
+            "asked": 66,
+            "complete": 18,
+            "conflict": 4,
+            "empty": 9,
+            "gain": 47,
+            "missing": 12,
+            "possible": 33,
+            "prior": 4,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 3,
+            "asked": 69,
+            "complete": 9,
+            "conflict": 8,
+            "empty": 38,
+            "gain": 25,
+            "missing": 34,
+            "possible": 76,
+            "prior": 8,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 3,
+            "asked": 67,
+            "complete": 13,
+            "conflict": 9,
+            "empty": 21,
+            "gain": 35,
+            "missing": 24,
+            "possible": 56,
+            "prior": 8,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 1,
+            "asked": 61,
+            "complete": 17,
+            "conflict": 5,
+            "empty": 14,
+            "gain": 42,
+            "missing": 17,
+            "possible": 48,
+            "prior": 5,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 0,
+            "conflict": 24,
+            "empty": 0,
+            "gain": 0,
+            "missing": 59,
+            "possible": 157,
+            "prior": 24,
+            "wrong": 0
+          },
+          "random": {
+            "added": 2,
+            "asked": 71,
+            "complete": 3,
+            "conflict": 14,
+            "empty": 44,
+            "gain": 17,
+            "missing": 42,
+            "possible": 87,
+            "prior": 14,
+            "wrong": 0
+          }
+        }
+      },
+      "quiet": {
+        "count": 104,
+        "methods": {
+          "balance": {
+            "added": 5,
+            "asked": 168,
+            "complete": 97,
+            "conflict": 5,
+            "empty": 29,
+            "gain": 33,
+            "missing": 9,
+            "possible": 131,
+            "prior": 0,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 2,
+            "asked": 232,
+            "complete": 81,
+            "conflict": 2,
+            "empty": 174,
+            "gain": 7,
+            "missing": 35,
+            "possible": 266,
+            "prior": 0,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 5,
+            "asked": 168,
+            "complete": 97,
+            "conflict": 5,
+            "empty": 37,
+            "gain": 33,
+            "missing": 9,
+            "possible": 148,
+            "prior": 0,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 4,
+            "asked": 161,
+            "complete": 98,
+            "conflict": 4,
+            "empty": 30,
+            "gain": 34,
+            "missing": 8,
+            "possible": 131,
+            "prior": 0,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 78,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 0,
+            "missing": 42,
+            "possible": 395,
+            "prior": 0,
+            "wrong": 0
+          },
+          "random": {
+            "added": 2,
+            "asked": 232,
+            "complete": 81,
+            "conflict": 2,
+            "empty": 173,
+            "gain": 7,
+            "missing": 35,
+            "possible": 264,
+            "prior": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "reads": 0
+    },
+    "283000/live": {
+      "all": {
+        "count": 8,
+        "methods": {
+          "balance": {
+            "added": 0,
+            "asked": 11,
+            "complete": 8,
+            "conflict": 0,
+            "empty": 1,
+            "gain": 6,
+            "missing": 0,
+            "possible": 9,
+            "prior": 0,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 0,
+            "asked": 16,
+            "complete": 8,
+            "conflict": 0,
+            "empty": 8,
+            "gain": 6,
+            "missing": 0,
+            "possible": 10,
+            "prior": 0,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 1,
+            "asked": 11,
+            "complete": 7,
+            "conflict": 1,
+            "empty": 1,
+            "gain": 5,
+            "missing": 1,
+            "possible": 11,
+            "prior": 0,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 0,
+            "asked": 10,
+            "complete": 8,
+            "conflict": 0,
+            "empty": 1,
+            "gain": 6,
+            "missing": 0,
+            "possible": 10,
+            "prior": 0,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 3,
+            "conflict": 1,
+            "empty": 0,
+            "gain": 0,
+            "missing": 6,
+            "possible": 27,
+            "prior": 1,
+            "wrong": 0
+          },
+          "random": {
+            "added": 0,
+            "asked": 16,
+            "complete": 7,
+            "conflict": 1,
+            "empty": 8,
+            "gain": 5,
+            "missing": 1,
+            "possible": 11,
+            "prior": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "faults": 0,
+      "initial": {
+        "count": 1,
+        "methods": {
+          "balance": {
+            "added": 0,
+            "asked": 2,
+            "complete": 1,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 1,
+            "missing": 0,
+            "possible": 1,
+            "prior": 0,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 0,
+            "asked": 3,
+            "complete": 1,
+            "conflict": 0,
+            "empty": 2,
+            "gain": 1,
+            "missing": 0,
+            "possible": 1,
+            "prior": 0,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 0,
+            "asked": 2,
+            "complete": 1,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 1,
+            "missing": 0,
+            "possible": 1,
+            "prior": 0,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 0,
+            "asked": 1,
+            "complete": 1,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 1,
+            "missing": 0,
+            "possible": 1,
+            "prior": 0,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 0,
+            "conflict": 1,
+            "empty": 0,
+            "gain": 0,
+            "missing": 1,
+            "possible": 4,
+            "prior": 1,
+            "wrong": 0
+          },
+          "random": {
+            "added": 0,
+            "asked": 3,
+            "complete": 0,
+            "conflict": 1,
+            "empty": 2,
+            "gain": 0,
+            "missing": 1,
+            "possible": 2,
+            "prior": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "quiet": {
+        "count": 7,
+        "methods": {
+          "balance": {
+            "added": 0,
+            "asked": 9,
+            "complete": 7,
+            "conflict": 0,
+            "empty": 1,
+            "gain": 5,
+            "missing": 0,
+            "possible": 8,
+            "prior": 0,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 0,
+            "asked": 13,
+            "complete": 7,
+            "conflict": 0,
+            "empty": 6,
+            "gain": 5,
+            "missing": 0,
+            "possible": 9,
+            "prior": 0,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 1,
+            "asked": 9,
+            "complete": 6,
+            "conflict": 1,
+            "empty": 1,
+            "gain": 4,
+            "missing": 1,
+            "possible": 10,
+            "prior": 0,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 0,
+            "asked": 9,
+            "complete": 7,
+            "conflict": 0,
+            "empty": 1,
+            "gain": 5,
+            "missing": 0,
+            "possible": 9,
+            "prior": 0,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 3,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 0,
+            "missing": 5,
+            "possible": 23,
+            "prior": 0,
+            "wrong": 0
+          },
+          "random": {
+            "added": 0,
+            "asked": 13,
+            "complete": 7,
+            "conflict": 0,
+            "empty": 6,
+            "gain": 5,
+            "missing": 0,
+            "possible": 9,
+            "prior": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "reads": 744
+    },
+    "283000/six": {
+      "all": {
+        "count": 128,
+        "methods": {
+          "balance": {
+            "added": 5,
+            "asked": 226,
+            "complete": 103,
+            "conflict": 11,
+            "empty": 118,
+            "gain": 45,
+            "missing": 35,
+            "possible": 195,
+            "prior": 10,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 5,
+            "asked": 277,
+            "complete": 96,
+            "conflict": 11,
+            "empty": 200,
+            "gain": 34,
+            "missing": 46,
+            "possible": 242,
+            "prior": 11,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 5,
+            "asked": 229,
+            "complete": 103,
+            "conflict": 11,
+            "empty": 122,
+            "gain": 45,
+            "missing": 35,
+            "possible": 201,
+            "prior": 10,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 6,
+            "asked": 223,
+            "complete": 103,
+            "conflict": 12,
+            "empty": 116,
+            "gain": 43,
+            "missing": 37,
+            "possible": 201,
+            "prior": 11,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 78,
+            "conflict": 19,
+            "empty": 0,
+            "gain": 0,
+            "missing": 80,
+            "possible": 396,
+            "prior": 19,
+            "wrong": 0
+          },
+          "random": {
+            "added": 5,
+            "asked": 277,
+            "complete": 95,
+            "conflict": 12,
+            "empty": 197,
+            "gain": 33,
+            "missing": 47,
+            "possible": 238,
+            "prior": 12,
+            "wrong": 0
+          }
+        }
+      },
+      "faults": 0,
+      "initial": {
+        "count": 19,
+        "methods": {
+          "balance": {
+            "added": 4,
+            "asked": 49,
+            "complete": 7,
+            "conflict": 10,
+            "empty": 25,
+            "gain": 13,
+            "missing": 16,
+            "possible": 35,
+            "prior": 10,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 5,
+            "asked": 50,
+            "complete": 7,
+            "conflict": 11,
+            "empty": 34,
+            "gain": 11,
+            "missing": 18,
+            "possible": 46,
+            "prior": 11,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 4,
+            "asked": 50,
+            "complete": 7,
+            "conflict": 10,
+            "empty": 28,
+            "gain": 13,
+            "missing": 16,
+            "possible": 39,
+            "prior": 10,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 5,
+            "asked": 48,
+            "complete": 7,
+            "conflict": 11,
+            "empty": 26,
+            "gain": 11,
+            "missing": 18,
+            "possible": 38,
+            "prior": 11,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 0,
+            "conflict": 19,
+            "empty": 0,
+            "gain": 0,
+            "missing": 29,
+            "possible": 88,
+            "prior": 19,
+            "wrong": 0
+          },
+          "random": {
+            "added": 5,
+            "asked": 50,
+            "complete": 6,
+            "conflict": 12,
+            "empty": 31,
+            "gain": 10,
+            "missing": 19,
+            "possible": 42,
+            "prior": 12,
+            "wrong": 0
+          }
+        }
+      },
+      "quiet": {
+        "count": 109,
+        "methods": {
+          "balance": {
+            "added": 1,
+            "asked": 177,
+            "complete": 96,
+            "conflict": 1,
+            "empty": 93,
+            "gain": 32,
+            "missing": 19,
+            "possible": 160,
+            "prior": 0,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 0,
+            "asked": 227,
+            "complete": 89,
+            "conflict": 0,
+            "empty": 166,
+            "gain": 23,
+            "missing": 28,
+            "possible": 196,
+            "prior": 0,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 1,
+            "asked": 179,
+            "complete": 96,
+            "conflict": 1,
+            "empty": 94,
+            "gain": 32,
+            "missing": 19,
+            "possible": 162,
+            "prior": 0,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 1,
+            "asked": 175,
+            "complete": 96,
+            "conflict": 1,
+            "empty": 90,
+            "gain": 32,
+            "missing": 19,
+            "possible": 163,
+            "prior": 0,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 78,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 0,
+            "missing": 51,
+            "possible": 308,
+            "prior": 0,
+            "wrong": 0
+          },
+          "random": {
+            "added": 0,
+            "asked": 227,
+            "complete": 89,
+            "conflict": 0,
+            "empty": 166,
+            "gain": 23,
+            "missing": 28,
+            "possible": 196,
+            "prior": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "reads": 0
+    },
+    "283000/twelve": {
+      "all": {
+        "count": 128,
+        "methods": {
+          "balance": {
+            "added": 5,
+            "asked": 303,
+            "complete": 107,
+            "conflict": 14,
+            "empty": 6,
+            "gain": 84,
+            "missing": 29,
+            "possible": 236,
+            "prior": 11,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 7,
+            "asked": 374,
+            "complete": 85,
+            "conflict": 15,
+            "empty": 258,
+            "gain": 40,
+            "missing": 73,
+            "possible": 766,
+            "prior": 14,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 2,
+            "asked": 303,
+            "complete": 110,
+            "conflict": 7,
+            "empty": 13,
+            "gain": 84,
+            "missing": 29,
+            "possible": 258,
+            "prior": 6,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 7,
+            "asked": 287,
+            "complete": 111,
+            "conflict": 10,
+            "empty": 10,
+            "gain": 85,
+            "missing": 28,
+            "possible": 240,
+            "prior": 5,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 74,
+            "conflict": 25,
+            "empty": 0,
+            "gain": 0,
+            "missing": 113,
+            "possible": 1526,
+            "prior": 25,
+            "wrong": 0
+          },
+          "random": {
+            "added": 2,
+            "asked": 372,
+            "complete": 86,
+            "conflict": 15,
+            "empty": 258,
+            "gain": 40,
+            "missing": 73,
+            "possible": 772,
+            "prior": 14,
+            "wrong": 0
+          }
+        }
+      },
+      "faults": 0,
+      "initial": {
+        "count": 25,
+        "methods": {
+          "balance": {
+            "added": 3,
+            "asked": 69,
+            "complete": 12,
+            "conflict": 12,
+            "empty": 4,
+            "gain": 40,
+            "missing": 19,
+            "possible": 58,
+            "prior": 11,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 7,
+            "asked": 75,
+            "complete": 6,
+            "conflict": 15,
+            "empty": 43,
+            "gain": 22,
+            "missing": 37,
+            "possible": 172,
+            "prior": 14,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 1,
+            "asked": 68,
+            "complete": 15,
+            "conflict": 6,
+            "empty": 6,
+            "gain": 40,
+            "missing": 19,
+            "possible": 72,
+            "prior": 6,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 4,
+            "asked": 66,
+            "complete": 16,
+            "conflict": 7,
+            "empty": 8,
+            "gain": 44,
+            "missing": 15,
+            "possible": 77,
+            "prior": 5,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 0,
+            "conflict": 25,
+            "empty": 0,
+            "gain": 0,
+            "missing": 59,
+            "possible": 396,
+            "prior": 25,
+            "wrong": 0
+          },
+          "random": {
+            "added": 2,
+            "asked": 73,
+            "complete": 7,
+            "conflict": 15,
+            "empty": 43,
+            "gain": 22,
+            "missing": 37,
+            "possible": 178,
+            "prior": 14,
+            "wrong": 0
+          }
+        }
+      },
+      "quiet": {
+        "count": 103,
+        "methods": {
+          "balance": {
+            "added": 2,
+            "asked": 234,
+            "complete": 95,
+            "conflict": 2,
+            "empty": 2,
+            "gain": 44,
+            "missing": 10,
+            "possible": 178,
+            "prior": 0,
+            "wrong": 0
+          },
+          "conflict": {
+            "added": 0,
+            "asked": 299,
+            "complete": 79,
+            "conflict": 0,
+            "empty": 215,
+            "gain": 18,
+            "missing": 36,
+            "possible": 594,
+            "prior": 0,
+            "wrong": 0
+          },
+          "independent": {
+            "added": 1,
+            "asked": 235,
+            "complete": 95,
+            "conflict": 1,
+            "empty": 7,
+            "gain": 44,
+            "missing": 10,
+            "possible": 186,
+            "prior": 0,
+            "wrong": 0
+          },
+          "learn": {
+            "added": 3,
+            "asked": 221,
+            "complete": 95,
+            "conflict": 3,
+            "empty": 2,
+            "gain": 41,
+            "missing": 13,
+            "possible": 163,
+            "prior": 0,
+            "wrong": 0
+          },
+          "none": {
+            "added": 0,
+            "asked": 0,
+            "complete": 74,
+            "conflict": 0,
+            "empty": 0,
+            "gain": 0,
+            "missing": 54,
+            "possible": 1130,
+            "prior": 0,
+            "wrong": 0
+          },
+          "random": {
+            "added": 0,
+            "asked": 299,
+            "complete": 79,
+            "conflict": 0,
+            "empty": 215,
+            "gain": 18,
+            "missing": 36,
+            "possible": 594,
+            "prior": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "reads": 0
+    }
+  },
+  "keep": false
+}
