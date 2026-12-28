@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1360 · 局部确定的转移能否防止长指令高置信误答](research/clamped_1360/REVIEW.md)**　轮内固定后，按随机和固定四轮两种教学，三标记代价为 1003 / 991、812 / 796，五标记为 1064 / 1051、896 / 899。未通过全部条件。附[独立复算](research/clamped_1360/audit.py)和[逐例对照](research/clamped_1360/results/decisions.json.gz)。
+
 **[T1359 · 固定教学后用转移概率预测更长的指令](research/longread_1359/REVIEW.md)**　按随机和固定四轮两种教学，学习系数预测长指令的代价在三标记为 957 / 947、787 / 791，五标记为 966 / 975、811 / 826。未通过全部条件。附[独立复算](research/longread_1359/audit.py)和[逐例对照](research/longread_1359/results/decisions.json.gz)。
 
 **[T1358 · 从实际答复学习跨指令的证据传递](research/factorlearn_1358/REVIEW.md)**　每档 3072 条请求，学习传递在三标记上答对 1413 / 1414，五标记上答对 1125 / 1111。固定四轮对照分别为 1462 和 1152。未通过全部条件。附[独立复算](research/factorlearn_1358/audit.py)和[逐例对照](research/factorlearn_1358/results/decisions.json.gz)。
