@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1299 · 逐条对齐时区分冲突、陌生对象与约定变化](research/online_1299/REVIEW.md)**　每套底座，单条配对出错时共 28800 次选择，允许一错的方法答对 23808 次，错 576 次，暂缓 4416 次。末两段未答对 0 次。达到限定条件。附[独立复算](research/online_1299/audit.py)和[逐例对照](research/online_1299/results/decisions.json.gz)。
+
 **[T1298 · 打乱两域表示后是否仍能取回正确答复](research/align_1298/REVIEW.md)**　列顺序未知时有两种解释。每套底座补齐后，定向给一个配对可判对 2304/2304，不问时判对 1728 项。若把同一配对给反则错 576 项。附[独立复算](research/align_1298/audit.py)和[逐例对照](research/align_1298/results/decisions.json.gz)。
 
 **[T1297 · 用学到的答复组合直接读写四层快状态](research/address_1297/REVIEW.md)**　两套底座共 32 份隔离状态。首次跨域写对 288 项，错 0 项，暂缓 96 项。补齐与更正后反向写对 384/384，错 0 项。达到本轮条件。附[独立复算](research/address_1297/audit.py)和[逐例对照](research/address_1297/results/decisions.json.gz)。
