@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1295 · 从历史答复学习候选行为并测试未见制度](research/induction_1295/REVIEW.md)**　每套底座，开放池已见制度的点阵写错 9/48，波形写错 0/48。换成四个新制度后，波形错 12/48，即使给定两项条件仍错 12/48。未通过。附[独立复算](research/induction_1295/audit.py)和[逐例对照](research/induction_1295/results/decisions.json.gz)。
+
 **[T1294 · 一条例子能否确定迁移边界](research/contrasts_1294/REVIEW.md)**　每套底座、每类输入各四个制度。开放池两问后写对 48/48，随机两问平均写对 37 项。受限池只问一次，写对 30 项，其余 18 项暂缓，无误写。附[独立复算](research/contrasts_1294/audit.py)和[逐例对照](research/contrasts_1294/results/decisions.json.gz)。
 
 **[T1293 · 学习两条输入能否共用反馈并跨任务复测](research/locality_1293/REVIEW.md)**　每套底座四种答复下，前 32 条中文请求合计错 14 次，全局重拟合错 10 次。符号分流错 20 次，多于不补问的 12 次。两任务都未能限定反馈的适用范围。附[独立复算](research/locality_1293/audit.py)和[逐例对照](research/locality_1293/results/decisions.json.gz)。

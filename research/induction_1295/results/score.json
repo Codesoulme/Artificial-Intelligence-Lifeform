@@ -1,0 +1,3439 @@
+{
+  "checks": {
+    "282000/0/familiar": false,
+    "282000/0/new": false,
+    "282000/0/storage": true,
+    "282000/1/familiar": false,
+    "282000/1/new": false,
+    "282000/1/storage": true,
+    "282000/2/familiar": true,
+    "282000/2/new": false,
+    "282000/2/storage": true,
+    "282000/3/familiar": true,
+    "282000/3/new": false,
+    "282000/3/storage": true,
+    "283000/0/familiar": false,
+    "283000/0/new": false,
+    "283000/0/storage": true,
+    "283000/1/familiar": false,
+    "283000/1/new": false,
+    "283000/1/storage": true,
+    "283000/2/familiar": true,
+    "283000/2/new": false,
+    "283000/2/storage": true,
+    "283000/3/familiar": true,
+    "283000/3/new": false,
+    "283000/3/storage": true
+  },
+  "groups": {
+    "282000/0/0": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/0/1": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 0,
+          "miss": 0,
+          "spread": 6,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 6,
+          "defer": 0,
+          "miss": 0,
+          "spread": 6,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/0/2": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/0/3": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/0/4": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/0/5": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 6,
+          "defer": 0,
+          "miss": 3,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 6,
+          "defer": 0,
+          "miss": 3,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/0/6": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/0/7": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/1/0": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/1/1": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/1/2": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/1/3": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/1/4": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/1/5": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/1/6": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/1/7": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/2/0": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/2/1": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/2/2": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/2/3": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/2/4": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/2/5": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/2/6": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/2/7": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/3/0": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/3/1": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/3/2": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/3/3": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/3/4": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/3/5": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/3/6": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "282000/3/7": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/0/0": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/0/1": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 0,
+          "miss": 0,
+          "spread": 6,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 6,
+          "defer": 0,
+          "miss": 0,
+          "spread": 6,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/0/2": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/0/3": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/0/4": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/0/5": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 6,
+          "defer": 0,
+          "miss": 3,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 6,
+          "defer": 0,
+          "miss": 3,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/0/6": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/0/7": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 6
+        }
+      },
+      "qs": [
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/1/0": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/1/1": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/1/2": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/1/3": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/1/4": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/1/5": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/1/6": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/1/7": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 3,
+          "defer": 9,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 3,
+          "defer": 6,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/2/0": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/2/1": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/2/2": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/2/3": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 12,
+          "defer": 0,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/2/4": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 0,
+          "spread": 3,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/2/5": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/2/6": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/2/7": {
+      "given": [
+        1,
+        2
+      ],
+      "methods": {
+        "all8": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 9,
+          "defer": 0,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1,
+        2
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/3/0": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/3/1": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 9,
+          "defer": 3,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/3/2": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/3/3": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/3/4": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/3/5": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/3/6": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "live": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "table": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 0,
+      "storage": 0,
+      "table": 0
+    },
+    "283000/3/7": {
+      "given": [
+        1
+      ],
+      "methods": {
+        "all8": {
+          "correct": 6,
+          "defer": 6,
+          "miss": 0,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 0
+        },
+        "given": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "ideal4": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "live": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        },
+        "table": {
+          "correct": 6,
+          "defer": 3,
+          "miss": 3,
+          "spread": 0,
+          "unneeded": 0,
+          "unsafe": 3
+        }
+      },
+      "qs": [
+        1
+      ],
+      "sameError": 3,
+      "storage": 0,
+      "table": 0
+    }
+  },
+  "keep": false
+}
