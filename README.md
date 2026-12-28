@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1293 · 学习两条输入能否共用反馈并跨任务复测](research/locality_1293/REVIEW.md)**　每套底座四种答复下，前 32 条中文请求合计错 14 次，全局重拟合错 10 次。符号分流错 20 次，多于不补问的 12 次。两任务都未能限定反馈的适用范围。附[独立复算](research/locality_1293/audit.py)和[逐例对照](research/locality_1293/results/decisions.json.gz)。
+
 **[T1292 · 固定问题后交叉检验反馈与初值](research/crossover_1292/REVIEW.md)**　两套底座各 16 种组合，改初值不改变选择。每套关联题 96 次全对，仅用初值错 48 次。翻转 B 同时改变了无关的第 17 项，未过局部性和保持判据。附[独立复算](research/crossover_1292/audit.py)和[逐例对照](research/crossover_1292/results/decisions.json.gz)。
 
 **[T1291 · 逐句决策时两次反馈能否跨词族迁移](research/causal_1291/REVIEW.md)**　两套底座各 46 次内容写入。逐句筛选两问后，误写各由 14 次降到 5 次，12 个新词族请求各由错 6 项降到 2 项。达到本轮合成判据。附[独立复算](research/causal_1291/audit.py)和[逐例对照](research/causal_1291/results/decisions.json.gz)。
