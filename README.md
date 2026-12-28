@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1291 · 逐句决策时两次反馈能否跨词族迁移](research/causal_1291/REVIEW.md)**　两套底座各 46 次内容写入。逐句筛选两问后，误写各由 14 次降到 5 次，12 个新词族请求各由错 6 项降到 2 项。达到本轮合成判据。附[独立复算](research/causal_1291/audit.py)和[逐例对照](research/causal_1291/results/decisions.json.gz)。
+
 **[T1290 · 两次补问能否减少错误写入并保留旧用法](research/inquiry_1290/REVIEW.md)**　两套底座分别在 44 项中从误写 11 次降至 4 次，未询问的 12 个新组合从错 5 项降到 2 项。整批可见、两次正确答复条件下通过本轮判据。附[独立复算](research/inquiry_1290/audit.py)和[逐例对照](research/inquiry_1290/results/decisions.json.gz)。
 
 **[T1289 · 从其他词组学会选择影响动作的修饰片段](research/selector_1289/REVIEW.md)**　在四组其他词上训练后，两套底座各选对 18/20 个位置，包含原错例的修饰片段。新增十项各错两项，未过零错判据。附[独立复算](research/selector_1289/audit.py)和[逐例对照](research/selector_1289/results/decisions.json.gz)。
