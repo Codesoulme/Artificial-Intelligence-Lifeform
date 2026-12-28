@@ -1,0 +1,625 @@
+{
+  "checks": {
+    "282000": {
+      "archives": true,
+      "clean": false,
+      "faults": false,
+      "gain": true,
+      "safe": true
+    },
+    "283000": {
+      "archives": true,
+      "clean": false,
+      "faults": false,
+      "gain": true,
+      "safe": true
+    }
+  },
+  "groups": {
+    "282000": {
+      "clean": {
+        "early": {
+          "abstain": 7,
+          "correct": 64,
+          "questions": 117,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "joint": {
+          "abstain": 7,
+          "correct": 64,
+          "questions": 117,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "late": {
+          "abstain": 0,
+          "correct": 71,
+          "questions": 89,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "abstain": 0,
+          "correct": 71,
+          "questions": 0,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 64,
+          "correct": 7,
+          "questions": 207,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "silent": {
+          "abstain": 71,
+          "correct": 0,
+          "questions": 0,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        }
+      },
+      "edited": {
+        "early": {
+          "abstain": 6,
+          "correct": 0,
+          "questions": 3,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 2
+        },
+        "joint": {
+          "abstain": 2,
+          "correct": 6,
+          "questions": 9,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "late": {
+          "abstain": 2,
+          "correct": 6,
+          "questions": 8,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "abstain": 4,
+          "correct": 0,
+          "questions": 0,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 4
+        },
+        "random": {
+          "abstain": 6,
+          "correct": 2,
+          "questions": 16,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "silent": {
+          "abstain": 8,
+          "correct": 0,
+          "questions": 0,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        }
+      },
+      "feedback": {
+        "early": {
+          "abstain": 232,
+          "correct": 593,
+          "questions": 2022,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        },
+        "joint": {
+          "abstain": 252,
+          "correct": 573,
+          "questions": 2104,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        },
+        "late": {
+          "abstain": 234,
+          "correct": 287,
+          "questions": 867,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 304
+        },
+        "legacy": {
+          "abstain": 550,
+          "correct": 0,
+          "questions": 0,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 275
+        },
+        "random": {
+          "abstain": 735,
+          "correct": 90,
+          "questions": 2413,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        },
+        "silent": {
+          "abstain": 825,
+          "correct": 0,
+          "questions": 0,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        }
+      },
+      "original": {
+        "early": {
+          "abstain": 2,
+          "correct": 6,
+          "questions": 9,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "joint": {
+          "abstain": 2,
+          "correct": 6,
+          "questions": 9,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "late": {
+          "abstain": 2,
+          "correct": 6,
+          "questions": 8,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "abstain": 2,
+          "correct": 6,
+          "questions": 0,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 7,
+          "correct": 1,
+          "questions": 18,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "silent": {
+          "abstain": 8,
+          "correct": 0,
+          "questions": 0,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        }
+      },
+      "review": {
+        "early": {
+          "abstain": 19,
+          "correct": 620,
+          "questions": 1063,
+          "total": 639,
+          "triggered": 351,
+          "wrong": 0
+        },
+        "joint": {
+          "abstain": 24,
+          "correct": 615,
+          "questions": 1070,
+          "total": 639,
+          "triggered": 351,
+          "wrong": 0
+        },
+        "late": {
+          "abstain": 0,
+          "correct": 639,
+          "questions": 870,
+          "total": 639,
+          "triggered": 267,
+          "wrong": 0
+        },
+        "legacy": {
+          "abstain": 0,
+          "correct": 639,
+          "questions": 0,
+          "total": 639,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 76,
+          "correct": 563,
+          "questions": 1321,
+          "total": 639,
+          "triggered": 621,
+          "wrong": 0
+        },
+        "silent": {
+          "abstain": 639,
+          "correct": 0,
+          "questions": 0,
+          "total": 639,
+          "triggered": 0,
+          "wrong": 0
+        }
+      },
+      "storage": {
+        "early": {
+          "abstain": 933,
+          "correct": 258,
+          "questions": 702,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 87
+        },
+        "joint": {
+          "abstain": 49,
+          "correct": 1229,
+          "questions": 1080,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "late": {
+          "abstain": 0,
+          "correct": 1278,
+          "questions": 944,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "legacy": {
+          "abstain": 649,
+          "correct": 453,
+          "questions": 0,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 176
+        },
+        "random": {
+          "abstain": 407,
+          "correct": 871,
+          "questions": 1613,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "silent": {
+          "abstain": 595,
+          "correct": 683,
+          "questions": 0,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        }
+      }
+    },
+    "283000": {
+      "clean": {
+        "early": {
+          "abstain": 6,
+          "correct": 65,
+          "questions": 118,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "joint": {
+          "abstain": 6,
+          "correct": 65,
+          "questions": 118,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "late": {
+          "abstain": 0,
+          "correct": 71,
+          "questions": 89,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "abstain": 0,
+          "correct": 71,
+          "questions": 0,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 70,
+          "correct": 1,
+          "questions": 212,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "silent": {
+          "abstain": 71,
+          "correct": 0,
+          "questions": 0,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        }
+      },
+      "edited": {
+        "early": {
+          "abstain": 6,
+          "correct": 0,
+          "questions": 4,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 2
+        },
+        "joint": {
+          "abstain": 2,
+          "correct": 6,
+          "questions": 9,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "late": {
+          "abstain": 2,
+          "correct": 6,
+          "questions": 8,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "abstain": 4,
+          "correct": 0,
+          "questions": 0,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 4
+        },
+        "random": {
+          "abstain": 8,
+          "correct": 0,
+          "questions": 18,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "silent": {
+          "abstain": 8,
+          "correct": 0,
+          "questions": 0,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        }
+      },
+      "feedback": {
+        "early": {
+          "abstain": 227,
+          "correct": 598,
+          "questions": 2022,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        },
+        "joint": {
+          "abstain": 246,
+          "correct": 579,
+          "questions": 2106,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        },
+        "late": {
+          "abstain": 236,
+          "correct": 286,
+          "questions": 849,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 303
+        },
+        "legacy": {
+          "abstain": 550,
+          "correct": 0,
+          "questions": 0,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 275
+        },
+        "random": {
+          "abstain": 819,
+          "correct": 6,
+          "questions": 2469,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        },
+        "silent": {
+          "abstain": 825,
+          "correct": 0,
+          "questions": 0,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        }
+      },
+      "original": {
+        "early": {
+          "abstain": 2,
+          "correct": 6,
+          "questions": 9,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "joint": {
+          "abstain": 2,
+          "correct": 6,
+          "questions": 9,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "late": {
+          "abstain": 2,
+          "correct": 6,
+          "questions": 8,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "legacy": {
+          "abstain": 2,
+          "correct": 6,
+          "questions": 0,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 8,
+          "correct": 0,
+          "questions": 18,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "silent": {
+          "abstain": 8,
+          "correct": 0,
+          "questions": 0,
+          "total": 8,
+          "triggered": 0,
+          "wrong": 0
+        }
+      },
+      "review": {
+        "early": {
+          "abstain": 22,
+          "correct": 617,
+          "questions": 1073,
+          "total": 639,
+          "triggered": 354,
+          "wrong": 0
+        },
+        "joint": {
+          "abstain": 28,
+          "correct": 611,
+          "questions": 1080,
+          "total": 639,
+          "triggered": 354,
+          "wrong": 0
+        },
+        "late": {
+          "abstain": 1,
+          "correct": 638,
+          "questions": 871,
+          "total": 639,
+          "triggered": 267,
+          "wrong": 0
+        },
+        "legacy": {
+          "abstain": 0,
+          "correct": 639,
+          "questions": 0,
+          "total": 639,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 4,
+          "correct": 635,
+          "questions": 1279,
+          "total": 639,
+          "triggered": 636,
+          "wrong": 0
+        },
+        "silent": {
+          "abstain": 639,
+          "correct": 0,
+          "questions": 0,
+          "total": 639,
+          "triggered": 0,
+          "wrong": 0
+        }
+      },
+      "storage": {
+        "early": {
+          "abstain": 925,
+          "correct": 265,
+          "questions": 694,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 88
+        },
+        "joint": {
+          "abstain": 41,
+          "correct": 1237,
+          "questions": 1084,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "late": {
+          "abstain": 1,
+          "correct": 1277,
+          "questions": 942,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "legacy": {
+          "abstain": 649,
+          "correct": 453,
+          "questions": 0,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 176
+        },
+        "random": {
+          "abstain": 585,
+          "correct": 693,
+          "questions": 1775,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "silent": {
+          "abstain": 595,
+          "correct": 683,
+          "questions": 0,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        }
+      }
+    }
+  },
+  "keep": false
+}
