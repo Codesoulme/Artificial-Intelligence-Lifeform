@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1340 · 从历史反馈估计来源可靠性并局部撤回](research/sources_1340/REVIEW.md)**　变化后的 4608 题中，逐来源过滤答对 3127 和 3096 题，误答 228 和 218 题，暂缓 1253 和 1294 题。撤回指定来源后，未涉及该来源的题目有 0 处变化。通过本轮条件。附[独立复算](research/sources_1340/audit.py)和[逐例对照](research/sources_1340/results/decisions.json.gz)。
+
 **[T1339 · 稳定保持与及时改判能否同时实现](research/reversals_1339/REVIEW.md)**　512 对样本在八条正负相抵的反馈后，混合训练保留了 275 和 390 对正确区分。规律反转八条后判对 408 和 381 对，十六条后为 465 和 482 对。未通过全部条件。附[独立复算](research/reversals_1339/audit.py)和[逐例对照](research/reversals_1339/results/decisions.json.gz)。
 
 **[T1338 · 相同近期反馈下检验较早经历和顺序的作用](research/suffix_1338/REVIEW.md)**　近期八条反馈相同的 256 对题中，切换训练网络在单段题正确区分 66 和 119 对，正反总数也相同的顺序题区分 66 和 119 对。未通过全部主条件。未满足全部延长条件。附[独立复算](research/suffix_1338/audit.py)和[逐例对照](research/suffix_1338/results/decisions.json.gz)。
