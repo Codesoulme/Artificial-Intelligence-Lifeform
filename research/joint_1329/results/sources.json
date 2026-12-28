@@ -1,0 +1,11 @@
+{
+  "research/collisions_1328/PLAN.md": "9b9604a4d6e4c36a5fa4bffba463ae3ee9ff5824e10085577383f8d5e70043ca",
+  "research/collisions_1328/results/records.json": "cb78f0035751dc7eae606c609680b6a9de87d0b3b15fda2d6e22dee6a4ec2d2b",
+  "research/collisions_1328/score.py": "f0eb4c0f7ad5a76ac144b96e1fd5cc8a262aee9780e7bc20385f0f6c34b3ac4b",
+  "research/collisions_1328/train.py": "af2f7259c7ea7e1ffe6e9289e704a524fdf5aa7731ddc538225a0bd012d42c0b",
+  "research/joint_1329/PLAN.md": "4b651da8944cccf0579e3e5950a792f9b361910d79f31acb24520ad10f022665",
+  "research/joint_1329/audit.py": "00c087a4ce8c9f80cf592e83ccff2425696f6ec9a5c61057fc2424dc0351658f",
+  "research/joint_1329/probe.py": "5ad86eeaa2566ad499f6e727a2eaca2ae109e6e05a1ea4f2b6638f10b1fc67e6",
+  "research/joint_1329/score.py": "1410a12772fc879d1a80f93d8e2b26c29b96914f0ea088760935de8065788044",
+  "research/joint_1329/train.py": "777a70c44963626eaa17bc93bc661a57e7a8263825de3bed1aad20a911d50eb1"
+}
