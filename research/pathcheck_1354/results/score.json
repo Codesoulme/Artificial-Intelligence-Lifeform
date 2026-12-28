@@ -1,0 +1,467 @@
+{
+  "checks": {
+    "282000/4/new/coverage": false,
+    "282000/4/new/sound": true,
+    "282000/4/seen/coverage": false,
+    "282000/4/seen/sound": true,
+    "282000/6/new/coverage": true,
+    "282000/6/new/direct": true,
+    "282000/6/new/sound": true,
+    "282000/6/seen/coverage": true,
+    "282000/6/seen/sound": true,
+    "282000/benefit": false,
+    "283000/4/new/coverage": false,
+    "283000/4/new/sound": true,
+    "283000/4/seen/coverage": false,
+    "283000/4/seen/sound": true,
+    "283000/6/new/coverage": true,
+    "283000/6/new/direct": true,
+    "283000/6/new/sound": true,
+    "283000/6/seen/coverage": true,
+    "283000/6/seen/sound": true,
+    "283000/benefit": false
+  },
+  "groups": {
+    "282000/4/new": {
+      "known": 143,
+      "methods": {
+        "direct": {
+          "empty": 0,
+          "excluded": 24,
+          "lost": 21,
+          "miss": 0,
+          "right": 253,
+          "single": 24,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 241,
+          "wrong": 131
+        },
+        "first": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 46,
+          "right": 97,
+          "single": 0,
+          "skip": 287,
+          "split": 24,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guided": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 78,
+          "right": 65,
+          "single": 0,
+          "skip": 319,
+          "split": 24,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 94,
+          "right": 49,
+          "single": 0,
+          "skip": 335,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "n": 24,
+      "unique": 0
+    },
+    "282000/4/seen": {
+      "known": 249,
+      "methods": {
+        "direct": {
+          "empty": 0,
+          "excluded": 40,
+          "lost": 33,
+          "miss": 0,
+          "right": 453,
+          "single": 40,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 391,
+          "wrong": 187
+        },
+        "first": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 106,
+          "right": 143,
+          "single": 0,
+          "skip": 497,
+          "split": 40,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guided": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 118,
+          "right": 131,
+          "single": 0,
+          "skip": 509,
+          "split": 40,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 190,
+          "right": 59,
+          "single": 0,
+          "skip": 581,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "n": 40,
+      "unique": 0
+    },
+    "282000/6/new": {
+      "known": 384,
+      "methods": {
+        "direct": {
+          "empty": 0,
+          "excluded": 20,
+          "lost": 20,
+          "miss": 0,
+          "right": 290,
+          "single": 24,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 94
+        },
+        "first": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 0,
+          "right": 384,
+          "single": 24,
+          "skip": 0,
+          "split": 3,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guided": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 0,
+          "right": 384,
+          "single": 24,
+          "skip": 0,
+          "split": 3,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 48,
+          "right": 336,
+          "single": 21,
+          "skip": 48,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "n": 24,
+      "unique": 24
+    },
+    "282000/6/seen": {
+      "known": 640,
+      "methods": {
+        "direct": {
+          "empty": 0,
+          "excluded": 24,
+          "lost": 23,
+          "miss": 0,
+          "right": 524,
+          "single": 40,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 116
+        },
+        "first": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 0,
+          "right": 640,
+          "single": 38,
+          "skip": 0,
+          "split": 3,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guided": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 0,
+          "right": 640,
+          "single": 38,
+          "skip": 0,
+          "split": 3,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 16,
+          "right": 624,
+          "single": 37,
+          "skip": 16,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "n": 40,
+      "unique": 38
+    },
+    "283000/4/new": {
+      "known": 147,
+      "methods": {
+        "direct": {
+          "empty": 0,
+          "excluded": 24,
+          "lost": 21,
+          "miss": 0,
+          "right": 277,
+          "single": 24,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 237,
+          "wrong": 107
+        },
+        "first": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 45,
+          "right": 102,
+          "single": 0,
+          "skip": 282,
+          "split": 24,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guided": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 45,
+          "right": 102,
+          "single": 0,
+          "skip": 282,
+          "split": 24,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 75,
+          "right": 72,
+          "single": 0,
+          "skip": 312,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "n": 24,
+      "unique": 0
+    },
+    "283000/4/seen": {
+      "known": 301,
+      "methods": {
+        "direct": {
+          "empty": 0,
+          "excluded": 40,
+          "lost": 31,
+          "miss": 0,
+          "right": 521,
+          "single": 40,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 339,
+          "wrong": 119
+        },
+        "first": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 107,
+          "right": 194,
+          "single": 0,
+          "skip": 446,
+          "split": 40,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guided": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 83,
+          "right": 218,
+          "single": 0,
+          "skip": 422,
+          "split": 40,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 145,
+          "right": 156,
+          "single": 0,
+          "skip": 484,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "n": 40,
+      "unique": 0
+    },
+    "283000/6/new": {
+      "known": 384,
+      "methods": {
+        "direct": {
+          "empty": 0,
+          "excluded": 18,
+          "lost": 18,
+          "miss": 0,
+          "right": 308,
+          "single": 24,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 76
+        },
+        "first": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 0,
+          "right": 384,
+          "single": 24,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guided": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 0,
+          "right": 384,
+          "single": 24,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 0,
+          "right": 384,
+          "single": 24,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "n": 24,
+      "unique": 24
+    },
+    "283000/6/seen": {
+      "known": 640,
+      "methods": {
+        "direct": {
+          "empty": 0,
+          "excluded": 17,
+          "lost": 17,
+          "miss": 0,
+          "right": 562,
+          "single": 40,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 78
+        },
+        "first": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 0,
+          "right": 640,
+          "single": 40,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "guided": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 0,
+          "right": 640,
+          "single": 40,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "empty": 0,
+          "excluded": 0,
+          "lost": 0,
+          "miss": 0,
+          "right": 640,
+          "single": 40,
+          "skip": 0,
+          "split": 0,
+          "unsafe": 0,
+          "wrong": 0
+        }
+      },
+      "n": 40,
+      "unique": 40
+    }
+  },
+  "keep": false
+}
