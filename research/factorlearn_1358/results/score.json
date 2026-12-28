@@ -1,0 +1,339 @@
+{
+  "checks": {
+    "282000/3/actual": true,
+    "282000/3/balance": true,
+    "282000/3/estimate/local": true,
+    "282000/3/estimate/one": true,
+    "282000/3/estimate/prior": true,
+    "282000/3/policy/legacy": true,
+    "282000/3/policy/local": true,
+    "282000/3/policy/one": true,
+    "282000/3/policy/random": true,
+    "282000/3/safety": true,
+    "282000/5/actual": true,
+    "282000/5/balance": true,
+    "282000/5/estimate/local": true,
+    "282000/5/estimate/one": true,
+    "282000/5/estimate/prior": true,
+    "282000/5/policy/legacy": true,
+    "282000/5/policy/local": true,
+    "282000/5/policy/one": true,
+    "282000/5/policy/random": true,
+    "282000/5/safety": true,
+    "283000/3/actual": true,
+    "283000/3/balance": true,
+    "283000/3/estimate/local": true,
+    "283000/3/estimate/one": true,
+    "283000/3/estimate/prior": true,
+    "283000/3/policy/legacy": true,
+    "283000/3/policy/local": true,
+    "283000/3/policy/one": true,
+    "283000/3/policy/random": true,
+    "283000/3/safety": true,
+    "283000/5/actual": true,
+    "283000/5/balance": true,
+    "283000/5/estimate/local": true,
+    "283000/5/estimate/one": true,
+    "283000/5/estimate/prior": true,
+    "283000/5/policy/legacy": true,
+    "283000/5/policy/local": true,
+    "283000/5/policy/one": true,
+    "283000/5/policy/random": true,
+    "283000/5/safety": true,
+    "3/fixedEstimate": true,
+    "3/fixedPolicy": false,
+    "5/fixedEstimate": true,
+    "5/fixedPolicy": false
+  },
+  "effects": {
+    "3": 0,
+    "5": 0
+  },
+  "groups": {
+    "282000/3": {
+      "cal": {
+        "fixed": {
+          "actual": 441099540551669,
+          "regret": 3673020,
+          "uniform": 10217771371261
+        },
+        "local": {
+          "actual": 521203125000000,
+          "regret": 36245035,
+          "uniform": 88684793597750
+        },
+        "one": {
+          "actual": 452842635027112,
+          "regret": 5817863,
+          "uniform": 16639521032400
+        },
+        "prior": {
+          "actual": 565437500000000,
+          "regret": 45045182,
+          "uniform": 129758751597750
+        },
+        "trained": {
+          "actual": 440098237577059,
+          "regret": 4479913,
+          "uniform": 9732912452181
+        }
+      },
+      "methods": {
+        "balance": {
+          "empty": 0,
+          "full": 1403,
+          "local": 767
+        },
+        "fixed": {
+          "empty": 0,
+          "full": 1462,
+          "local": 886
+        },
+        "legacy": {
+          "empty": 8,
+          "full": 1315,
+          "local": 719
+        },
+        "local": {
+          "empty": 7,
+          "full": 1108,
+          "local": 591
+        },
+        "one": {
+          "empty": 3,
+          "full": 1393,
+          "local": 824
+        },
+        "prior": {
+          "empty": 20,
+          "full": 980,
+          "local": 385
+        },
+        "random": {
+          "empty": 31,
+          "full": 925,
+          "local": 421
+        },
+        "trained": {
+          "empty": 0,
+          "full": 1413,
+          "local": 813
+        }
+      }
+    },
+    "282000/5": {
+      "cal": {
+        "fixed": {
+          "actual": 915713913089544,
+          "regret": 4599012,
+          "uniform": 18421798478392
+        },
+        "local": {
+          "actual": 1073921875000000,
+          "regret": 70982494,
+          "uniform": 181766808817160
+        },
+        "one": {
+          "actual": 952790211801464,
+          "regret": 17322354,
+          "uniform": 53307093569900
+        },
+        "prior": {
+          "actual": 1144000000000000,
+          "regret": 81465731,
+          "uniform": 246959378817160
+        },
+        "trained": {
+          "actual": 915062362397898,
+          "regret": 5879944,
+          "uniform": 17366261694052
+        }
+      },
+      "methods": {
+        "balance": {
+          "empty": 0,
+          "full": 1153,
+          "local": 575
+        },
+        "fixed": {
+          "empty": 0,
+          "full": 1152,
+          "local": 647
+        },
+        "legacy": {
+          "empty": 18,
+          "full": 891,
+          "local": 434
+        },
+        "local": {
+          "empty": 7,
+          "full": 872,
+          "local": 410
+        },
+        "one": {
+          "empty": 10,
+          "full": 997,
+          "local": 487
+        },
+        "prior": {
+          "empty": 21,
+          "full": 776,
+          "local": 303
+        },
+        "random": {
+          "empty": 25,
+          "full": 802,
+          "local": 349
+        },
+        "trained": {
+          "empty": 0,
+          "full": 1125,
+          "local": 636
+        }
+      }
+    },
+    "283000/3": {
+      "cal": {
+        "fixed": {
+          "actual": 441099540551669,
+          "regret": 3673020,
+          "uniform": 10217771371261
+        },
+        "local": {
+          "actual": 521203125000000,
+          "regret": 36245035,
+          "uniform": 88684793597750
+        },
+        "one": {
+          "actual": 452842635027112,
+          "regret": 5817863,
+          "uniform": 16639521032400
+        },
+        "prior": {
+          "actual": 565437500000000,
+          "regret": 45045182,
+          "uniform": 129758751597750
+        },
+        "trained": {
+          "actual": 439702787814456,
+          "regret": 4757544,
+          "uniform": 9612864090516
+        }
+      },
+      "methods": {
+        "balance": {
+          "empty": 0,
+          "full": 1403,
+          "local": 767
+        },
+        "fixed": {
+          "empty": 0,
+          "full": 1462,
+          "local": 886
+        },
+        "legacy": {
+          "empty": 15,
+          "full": 1247,
+          "local": 591
+        },
+        "local": {
+          "empty": 7,
+          "full": 1108,
+          "local": 591
+        },
+        "one": {
+          "empty": 3,
+          "full": 1393,
+          "local": 824
+        },
+        "prior": {
+          "empty": 20,
+          "full": 980,
+          "local": 385
+        },
+        "random": {
+          "empty": 31,
+          "full": 925,
+          "local": 421
+        },
+        "trained": {
+          "empty": 0,
+          "full": 1414,
+          "local": 825
+        }
+      }
+    },
+    "283000/5": {
+      "cal": {
+        "fixed": {
+          "actual": 915713913089544,
+          "regret": 4599012,
+          "uniform": 18421798478392
+        },
+        "local": {
+          "actual": 1073921875000000,
+          "regret": 70982494,
+          "uniform": 181766808817160
+        },
+        "one": {
+          "actual": 952790211801464,
+          "regret": 17322354,
+          "uniform": 53307093569900
+        },
+        "prior": {
+          "actual": 1144000000000000,
+          "regret": 81465731,
+          "uniform": 246959378817160
+        },
+        "trained": {
+          "actual": 914955366449366,
+          "regret": 5569301,
+          "uniform": 16828441604434
+        }
+      },
+      "methods": {
+        "balance": {
+          "empty": 0,
+          "full": 1153,
+          "local": 575
+        },
+        "fixed": {
+          "empty": 0,
+          "full": 1152,
+          "local": 647
+        },
+        "legacy": {
+          "empty": 19,
+          "full": 842,
+          "local": 199
+        },
+        "local": {
+          "empty": 7,
+          "full": 872,
+          "local": 410
+        },
+        "one": {
+          "empty": 10,
+          "full": 997,
+          "local": 487
+        },
+        "prior": {
+          "empty": 21,
+          "full": 776,
+          "local": 303
+        },
+        "random": {
+          "empty": 25,
+          "full": 802,
+          "local": 349
+        },
+        "trained": {
+          "empty": 1,
+          "full": 1111,
+          "local": 618
+        }
+      }
+    }
+  },
+  "keep": false
+}
