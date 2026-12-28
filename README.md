@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1281 · 从未标注的句对找新搭配并用二值答复校正](research/acquire_1281/REVIEW.md)**　从 72 条未标注整句找到两组新搭配。每组各问一次正误，16 种设置中每次都答对 3888 句并保持 6972 句旧判断。附[独立复算](research/acquire_1281/audit.py)和[逐例对照](research/acquire_1281/results/decisions.json.gz)。
+
 **[T1280 · 相反用法的分阶段学习与旧判断保持](research/retention_1280/REVIEW.md)**　先后学习“要讲”和“要略过”，投影保护和全量重放在旧题、两种已教用法及混用上各自 6972 句全对。直接更新在先学用法上分别错 778 和 866 句。附[独立复算](research/retention_1280/audit.py)和[逐例对照](research/retention_1280/results/decisions.json.gz)。
 
 **[T1279 · 从方向答案训练分句选择与内容分类](research/attention_1279/REVIEW.md)**　从 28 条完整答复训练时，每种约定在旧题强答 24 次、新组合强答 36 次。增教 108 句后，旧题 168 句和新组合 972 句各自全对。附[独立复算](research/attention_1279/audit.py)和[逐例对照](research/attention_1279/results/decisions.json.gz)。

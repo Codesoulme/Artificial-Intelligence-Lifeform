@@ -1,0 +1,15 @@
+{
+  "research/acquire_1281/PLAN.md": "070e6776a2547501882631bf5e8d261045a0470fa76fc4bfa8f24a54859ba2e1",
+  "research/acquire_1281/audit.py": "a54c895d9970ae9903fc8ddee92382166a9e5f0078afe40ce6a2a54a4ed44995",
+  "research/acquire_1281/score.py": "2d4d0644d3570765e5bd92c23a10761dc4e9504b444d3b8a6ca5ccef76e5bbe9",
+  "research/acquire_1281/train.py": "3c590b137bebba4f35ac36ecf639c4ab463f916f9aeeaea01f95d9736f90246f",
+  "research/attention_1279/results/fit.json": "16cc433126517d9796a20ff798784be8b509913e0547417e19335202fd54b549",
+  "research/attention_1279/results/records.json": "4be494aef92296235f73f4f948b36dfe393534a33162ae6aed718a2e15ab8381",
+  "research/attention_1279/train.py": "4a66adc815d79652aab512f59174a8e4318826670b6602dbfd385e8ef22c84bb",
+  "research/mandarin_1278/support.json.gz": "8dc3717c4d17a4b4710796ce56b1889888c4990a41328eb148c51ed249d69963",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/retention_1280/results/decisions.json.gz": "5626729b2757c3412d17dd8d60936db0fd3fdbd2273f62358377060556f12b7c",
+  "research/retention_1280/results/fit.json": "12a1d1b47a2fefebb607b45749fe51b31afa40d52e3e89658f9ffdf3f4e45479",
+  "research/retention_1280/results/records.json": "5ea51398104f6ec5f56a442b2e28d6778e4bdeeac6c0423b2959c69ca13b2c81",
+  "research/retention_1280/train.py": "afefcdc3e9ad7d5d7c29e48efa267131bb0cc505f6adbb7c217e29b1faf13603"
+}

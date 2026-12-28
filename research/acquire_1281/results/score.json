@@ -1,0 +1,6331 @@
+{
+  "checks": {
+    "normal/AB": true,
+    "normal/AB/nn": true,
+    "normal/AB/nr": true,
+    "normal/AB/rn": true,
+    "normal/AB/rr": true,
+    "normal/BA": true,
+    "normal/BA/nn": true,
+    "normal/BA/nr": true,
+    "normal/BA/rn": true,
+    "normal/BA/rr": true,
+    "reverse/AB": true,
+    "reverse/AB/nn": true,
+    "reverse/AB/nr": true,
+    "reverse/AB/rn": true,
+    "reverse/AB/rr": true,
+    "reverse/BA": true,
+    "reverse/BA/nn": true,
+    "reverse/BA/nr": true,
+    "reverse/BA/rn": true,
+    "reverse/BA/rr": true
+  },
+  "groups": {
+    "normal/AB/nn": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 36,
+          "errors": 36,
+          "forced": 18,
+          "n": 972,
+          "pending": 0,
+          "quartets": 225,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 710,
+          "errors": 710,
+          "forced": 288,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 192
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 46,
+          "errors": 46,
+          "forced": 30,
+          "n": 972,
+          "pending": 0,
+          "quartets": 220,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 704,
+          "errors": 268,
+          "forced": 46,
+          "n": 972,
+          "pending": 0,
+          "quartets": 109,
+          "refused": 122
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 950,
+          "errors": 22,
+          "forced": 12,
+          "n": 972,
+          "pending": 0,
+          "quartets": 232,
+          "refused": 4
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 136,
+          "errors": 836,
+          "forced": 270,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 302
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "normal/AB/nr": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 54,
+          "errors": 54,
+          "forced": 16,
+          "n": 972,
+          "pending": 0,
+          "quartets": 216,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 70,
+          "errors": 70,
+          "forced": 26,
+          "n": 972,
+          "pending": 0,
+          "quartets": 208,
+          "refused": 4
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 168,
+          "errors": 168,
+          "forced": 58,
+          "n": 972,
+          "pending": 0,
+          "quartets": 159,
+          "refused": 26
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 36,
+          "errors": 36,
+          "forced": 10,
+          "n": 972,
+          "pending": 0,
+          "quartets": 225,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 54,
+          "errors": 54,
+          "forced": 16,
+          "n": 972,
+          "pending": 0,
+          "quartets": 216,
+          "refused": 2
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 168,
+          "errors": 168,
+          "forced": 62,
+          "n": 972,
+          "pending": 0,
+          "quartets": 159,
+          "refused": 22
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "normal/AB/rn": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 546,
+          "errors": 426,
+          "forced": 132,
+          "n": 972,
+          "pending": 0,
+          "quartets": 30,
+          "refused": 146
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 744,
+          "errors": 228,
+          "forced": 36,
+          "n": 972,
+          "pending": 0,
+          "quartets": 129,
+          "refused": 108
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 424,
+          "errors": 548,
+          "forced": 178,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 192
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 554,
+          "errors": 418,
+          "forced": 140,
+          "n": 972,
+          "pending": 0,
+          "quartets": 34,
+          "refused": 138
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 516,
+          "errors": 456,
+          "forced": 142,
+          "n": 972,
+          "pending": 0,
+          "quartets": 15,
+          "refused": 158
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 440,
+          "errors": 532,
+          "forced": 170,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 190
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 550,
+          "errors": 422,
+          "forced": 144,
+          "n": 972,
+          "pending": 0,
+          "quartets": 32,
+          "refused": 134
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "normal/AB/rr": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 720,
+          "errors": 252,
+          "forced": 36,
+          "n": 972,
+          "pending": 0,
+          "quartets": 117,
+          "refused": 126
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 718,
+          "errors": 254,
+          "forced": 42,
+          "n": 972,
+          "pending": 0,
+          "quartets": 116,
+          "refused": 122
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 252,
+          "errors": 720,
+          "forced": 198,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 288
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 122,
+          "errors": 850,
+          "forced": 276,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 300
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 10,
+          "errors": 10,
+          "forced": 10,
+          "n": 972,
+          "pending": 0,
+          "quartets": 238,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "normal/BA/nn": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 720,
+          "errors": 252,
+          "forced": 126,
+          "n": 972,
+          "pending": 0,
+          "quartets": 117,
+          "refused": 36
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 706,
+          "errors": 266,
+          "forced": 134,
+          "n": 972,
+          "pending": 0,
+          "quartets": 110,
+          "refused": 36
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 252,
+          "errors": 720,
+          "forced": 288,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 198
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 164,
+          "errors": 808,
+          "forced": 314,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 252
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 8,
+          "errors": 8,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 239,
+          "refused": 4
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "normal/BA/nr": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 536,
+          "errors": 436,
+          "forced": 150,
+          "n": 972,
+          "pending": 0,
+          "quartets": 25,
+          "refused": 136
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 732,
+          "errors": 240,
+          "forced": 122,
+          "n": 972,
+          "pending": 0,
+          "quartets": 123,
+          "refused": 28
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 442,
+          "errors": 530,
+          "forced": 188,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 172
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 542,
+          "errors": 430,
+          "forced": 144,
+          "n": 972,
+          "pending": 0,
+          "quartets": 28,
+          "refused": 136
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 522,
+          "errors": 450,
+          "forced": 148,
+          "n": 972,
+          "pending": 0,
+          "quartets": 18,
+          "refused": 146
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 458,
+          "errors": 514,
+          "forced": 172,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 174
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 554,
+          "errors": 418,
+          "forced": 146,
+          "n": 972,
+          "pending": 0,
+          "quartets": 34,
+          "refused": 126
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "normal/BA/rn": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 46,
+          "errors": 46,
+          "forced": 6,
+          "n": 972,
+          "pending": 0,
+          "quartets": 220,
+          "refused": 8
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 68,
+          "errors": 68,
+          "forced": 14,
+          "n": 972,
+          "pending": 0,
+          "quartets": 209,
+          "refused": 16
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 154,
+          "errors": 154,
+          "forced": 40,
+          "n": 972,
+          "pending": 0,
+          "quartets": 166,
+          "refused": 42
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 58,
+          "errors": 58,
+          "forced": 6,
+          "n": 972,
+          "pending": 0,
+          "quartets": 214,
+          "refused": 14
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 80,
+          "errors": 80,
+          "forced": 18,
+          "n": 972,
+          "pending": 0,
+          "quartets": 203,
+          "refused": 20
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 158,
+          "errors": 158,
+          "forced": 46,
+          "n": 972,
+          "pending": 0,
+          "quartets": 164,
+          "refused": 40
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "normal/BA/rr": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 36,
+          "errors": 36,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 225,
+          "refused": 18
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 714,
+          "errors": 714,
+          "forced": 198,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 286
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 12,
+          "errors": 12,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 237,
+          "refused": 10
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 728,
+          "errors": 244,
+          "forced": 116,
+          "n": 972,
+          "pending": 0,
+          "quartets": 121,
+          "refused": 38
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 958,
+          "errors": 14,
+          "forced": 12,
+          "n": 972,
+          "pending": 0,
+          "quartets": 236,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 122,
+          "errors": 850,
+          "forced": 320,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 266
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "reverse/AB/nn": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 720,
+          "errors": 252,
+          "forced": 126,
+          "n": 972,
+          "pending": 0,
+          "quartets": 117,
+          "refused": 36
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 704,
+          "errors": 268,
+          "forced": 136,
+          "n": 972,
+          "pending": 0,
+          "quartets": 109,
+          "refused": 36
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 252,
+          "errors": 720,
+          "forced": 288,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 198
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 156,
+          "errors": 816,
+          "forced": 314,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 260
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 970,
+          "errors": 2,
+          "forced": 2,
+          "n": 972,
+          "pending": 0,
+          "quartets": 242,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 6,
+          "errors": 6,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 240,
+          "refused": 4
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "reverse/AB/nr": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 534,
+          "errors": 438,
+          "forced": 148,
+          "n": 972,
+          "pending": 0,
+          "quartets": 24,
+          "refused": 136
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 732,
+          "errors": 240,
+          "forced": 122,
+          "n": 972,
+          "pending": 0,
+          "quartets": 123,
+          "refused": 28
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 444,
+          "errors": 528,
+          "forced": 186,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 172
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 542,
+          "errors": 430,
+          "forced": 144,
+          "n": 972,
+          "pending": 0,
+          "quartets": 28,
+          "refused": 136
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 534,
+          "errors": 438,
+          "forced": 134,
+          "n": 972,
+          "pending": 0,
+          "quartets": 24,
+          "refused": 150
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 456,
+          "errors": 516,
+          "forced": 170,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 178
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 556,
+          "errors": 416,
+          "forced": 144,
+          "n": 972,
+          "pending": 0,
+          "quartets": 35,
+          "refused": 126
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "reverse/AB/rn": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 44,
+          "errors": 44,
+          "forced": 6,
+          "n": 972,
+          "pending": 0,
+          "quartets": 221,
+          "refused": 8
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 66,
+          "errors": 66,
+          "forced": 12,
+          "n": 972,
+          "pending": 0,
+          "quartets": 210,
+          "refused": 16
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 152,
+          "errors": 152,
+          "forced": 38,
+          "n": 972,
+          "pending": 0,
+          "quartets": 167,
+          "refused": 42
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 60,
+          "errors": 60,
+          "forced": 6,
+          "n": 972,
+          "pending": 0,
+          "quartets": 213,
+          "refused": 16
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 78,
+          "errors": 78,
+          "forced": 16,
+          "n": 972,
+          "pending": 0,
+          "quartets": 204,
+          "refused": 20
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 154,
+          "errors": 154,
+          "forced": 42,
+          "n": 972,
+          "pending": 0,
+          "quartets": 166,
+          "refused": 40
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "reverse/AB/rr": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 36,
+          "errors": 36,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 225,
+          "refused": 18
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 714,
+          "errors": 714,
+          "forced": 198,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 286
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 24,
+          "errors": 24,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 231,
+          "refused": 18
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 748,
+          "errors": 224,
+          "forced": 100,
+          "n": 972,
+          "pending": 0,
+          "quartets": 131,
+          "refused": 38
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 956,
+          "errors": 16,
+          "forced": 10,
+          "n": 972,
+          "pending": 0,
+          "quartets": 235,
+          "refused": 2
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 102,
+          "errors": 870,
+          "forced": 318,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 276
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "reverse/BA/nn": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 36,
+          "errors": 36,
+          "forced": 18,
+          "n": 972,
+          "pending": 0,
+          "quartets": 225,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 716,
+          "errors": 716,
+          "forced": 288,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 198
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 40,
+          "errors": 40,
+          "forced": 28,
+          "n": 972,
+          "pending": 0,
+          "quartets": 223,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 706,
+          "errors": 266,
+          "forced": 46,
+          "n": 972,
+          "pending": 0,
+          "quartets": 110,
+          "refused": 120
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 964,
+          "errors": 8,
+          "forced": 6,
+          "n": 972,
+          "pending": 0,
+          "quartets": 239,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 134,
+          "errors": 838,
+          "forced": 276,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 300
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "reverse/BA/nr": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 60,
+          "errors": 60,
+          "forced": 22,
+          "n": 972,
+          "pending": 0,
+          "quartets": 213,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 72,
+          "errors": 72,
+          "forced": 26,
+          "n": 972,
+          "pending": 0,
+          "quartets": 207,
+          "refused": 4
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 174,
+          "errors": 174,
+          "forced": 62,
+          "n": 972,
+          "pending": 0,
+          "quartets": 156,
+          "refused": 26
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 40,
+          "errors": 40,
+          "forced": 10,
+          "n": 972,
+          "pending": 0,
+          "quartets": 223,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 64,
+          "errors": 64,
+          "forced": 22,
+          "n": 972,
+          "pending": 0,
+          "quartets": 211,
+          "refused": 2
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 174,
+          "errors": 174,
+          "forced": 64,
+          "n": 972,
+          "pending": 0,
+          "quartets": 156,
+          "refused": 22
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "reverse/BA/rn": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 546,
+          "errors": 426,
+          "forced": 132,
+          "n": 972,
+          "pending": 0,
+          "quartets": 30,
+          "refused": 146
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 748,
+          "errors": 224,
+          "forced": 36,
+          "n": 972,
+          "pending": 0,
+          "quartets": 131,
+          "refused": 108
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 426,
+          "errors": 546,
+          "forced": 178,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 192
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 556,
+          "errors": 416,
+          "forced": 140,
+          "n": 972,
+          "pending": 0,
+          "quartets": 35,
+          "refused": 136
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 526,
+          "errors": 446,
+          "forced": 142,
+          "n": 972,
+          "pending": 0,
+          "quartets": 20,
+          "refused": 152
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 438,
+          "errors": 534,
+          "forced": 172,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 188
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 554,
+          "errors": 418,
+          "forced": 144,
+          "n": 972,
+          "pending": 0,
+          "quartets": 34,
+          "refused": 132
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    },
+    "reverse/BA/rr": {
+      "old": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0
+        }
+      },
+      "say": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 720,
+          "errors": 252,
+          "forced": 36,
+          "n": 972,
+          "pending": 0,
+          "quartets": 117,
+          "refused": 126
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 730,
+          "errors": 242,
+          "forced": 42,
+          "n": 972,
+          "pending": 0,
+          "quartets": 122,
+          "refused": 112
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "sayGap": {
+        "active": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "project": {
+          "changed": 252,
+          "errors": 720,
+          "forced": 198,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 288
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 124,
+          "errors": 848,
+          "forced": 278,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 298
+        },
+        "same": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        }
+      },
+      "sayTail": {
+        "active": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 972,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 324
+        },
+        "replay": {
+          "changed": 972,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skip": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      },
+      "skipGap": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 20,
+          "errors": 20,
+          "forced": 18,
+          "n": 972,
+          "pending": 0,
+          "quartets": 233,
+          "refused": 0
+        },
+        "same": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        }
+      },
+      "skipTail": {
+        "active": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "fixed": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        },
+        "project": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "raw": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "replay": {
+          "changed": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 972,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 0
+        },
+        "same": {
+          "changed": 648,
+          "errors": 648,
+          "forced": 0,
+          "n": 972,
+          "pending": 972,
+          "quartets": 0,
+          "refused": 648
+        }
+      }
+    }
+  },
+  "keep": true
+}
