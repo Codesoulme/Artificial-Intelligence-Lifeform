@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1285 · 由中文判断选择四层快状态的更正位置](research/livewrite_1285/REVIEW.md)**　中文选段首次在本组实验直接驱动四层隔离副本的更正。两套底座各 12 步，主方案每套漏写 2 次，留下 3 个方向错误。拒绝时矩阵保持，未过入口判据。附[独立复算](research/livewrite_1285/audit.py)和[逐例对照](research/livewrite_1285/results/decisions.json.gz)。
+
 **[T1284 · 陌生修饰语的主动核实与更正后的方向回读](research/grounding_1284/REVIEW.md)**　四次是非答复纠正了“防止、忘记”和共享字符的误读，32 路各答对 3888 句。固定顺序首轮也全部正确，未通过主动选题须更优的判据。附[独立复算](research/grounding_1284/audit.py)和[逐例对照](research/grounding_1284/results/decisions.json.gz)。
 
 **[T1283 · 只教一种动作后迁移修饰语的作用](research/modifier_1283/REVIEW.md)**　仅在一种动作上追加四次是非答复，32 路均消除“避免、忘了”旧反例。每路在另一动作上的 972 句反转题全对，保持 20580 句已有正确判断。附[独立复算](research/modifier_1283/audit.py)和[逐例对照](research/modifier_1283/results/decisions.json.gz)。
