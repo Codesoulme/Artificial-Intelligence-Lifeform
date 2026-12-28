@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1288 · 更正教学反馈后沿写入历史修复关联内容](research/repair_1288/REVIEW.md)**　两套四层底座共四种出错条件，每次倒查 12 条中的 6 条，只写 1 次就恢复了两处内容的正确值。全量重放需 14 次写入。后续三步两者均正确。附[独立复算](research/repair_1288/audit.py)和[逐例对照](research/repair_1288/results/decisions.json.gz)。
+
 **[T1287 · 把确认写入四层快状态后能否迁移和纠错](research/transfer_1287/REVIEW.md)**　两次确认后，两套底座首轮跨动作各 6 句选对全部位置。遇到“等车停止后立即停止”，均选错一次，累计留下 3 个方向偏差，未过总判据。附[独立复算](research/transfer_1287/audit.py)和[逐例对照](research/transfer_1287/results/decisions.json.gz)。
 
 **[T1286 · 迟到的确认能否安全更正四层快状态](research/confirm_1286/REVIEW.md)**　两套底座各 33 步，逐位置记录修订次数后，每套 11 次提问，执行 13 次写入，拦下 4 次过期答复，按预定生效时间逐步核对无误。附[独立复算](research/confirm_1286/audit.py)和[逐例对照](research/confirm_1286/results/decisions.json.gz)。

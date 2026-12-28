@@ -1,0 +1,456 @@
+{
+  "282000": {
+    "initial": [
+      2,
+      3
+    ],
+    "phrases": [
+      {
+        "frozen": 2,
+        "options": [
+          0,
+          1
+        ],
+        "similarity": [
+          1.0,
+          0.5773502691896257
+        ],
+        "slot": 0,
+        "span": "\u7b49\u8f66\u505c\u6b62\u540e",
+        "text": "\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002"
+      },
+      {
+        "frozen": 2,
+        "options": [
+          0,
+          1
+        ],
+        "similarity": [
+          0.5773502691896257,
+          1.0
+        ],
+        "slot": 1,
+        "span": "\u505c\u6b62",
+        "text": "\u8fd9\u9879\u8981\u505c\u6b62\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u505c\u6b62\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002"
+      },
+      {
+        "frozen": 2,
+        "options": [
+          1,
+          0
+        ],
+        "similarity": [
+          1.0,
+          0.5773502691896257
+        ],
+        "slot": 0,
+        "span": "\u7b49\u8f66\u505c\u6b62\u540e",
+        "text": "\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8df3\u8fc7\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8df3\u8fc7\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002"
+      },
+      {
+        "frozen": 2,
+        "options": [
+          1,
+          0
+        ],
+        "similarity": [
+          0.5773502691896257,
+          1.0
+        ],
+        "slot": 1,
+        "span": "\u505c\u6b62",
+        "text": "\u8fd9\u9879\u522b\u505c\u6b62\u8df3\u8fc7\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u505c\u6b62\u8df3\u8fc7\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002"
+      },
+      {
+        "frozen": 2,
+        "options": [
+          0,
+          1
+        ],
+        "similarity": [
+          0.6666666666666666,
+          0.5773502691896257
+        ],
+        "slot": 0,
+        "span": "\u7b49\u96e8\u505c\u6b62\u540e",
+        "text": "\u8fd9\u9879\u522b\u7b49\u96e8\u505c\u6b62\u540e\u8df3\u8fc7\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u8981\u7b49\u96e8\u505c\u6b62\u540e\u8df3\u8fc7\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002"
+      },
+      {
+        "frozen": 2,
+        "options": [
+          0,
+          1
+        ],
+        "similarity": [
+          0.3779644730092272,
+          0.6546536707079772
+        ],
+        "slot": 1,
+        "span": "\u7acb\u5373\u505c\u6b62",
+        "text": "\u8fd9\u9879\u8981\u7acb\u5373\u505c\u6b62\u8df3\u8fc7\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u522b\u7acb\u5373\u505c\u6b62\u8df3\u8fc7\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002"
+      },
+      {
+        "frozen": 1,
+        "options": [
+          1,
+          0
+        ],
+        "similarity": [
+          0.6666666666666666,
+          0.19245008972987526
+        ],
+        "slot": 0,
+        "span": "\u7b49\u8f66\u505c\u7a33\u540e",
+        "text": "\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u7a33\u540e\u8df3\u8fc7\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u7a33\u540e\u8df3\u8fc7\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002"
+      },
+      {
+        "frozen": 2,
+        "options": [
+          1,
+          0
+        ],
+        "similarity": [
+          0.3779644730092272,
+          0.6546536707079772
+        ],
+        "slot": 1,
+        "span": "\u6682\u65f6\u505c\u6b62",
+        "text": "\u8fd9\u9879\u522b\u6682\u65f6\u505c\u6b62\u8df3\u8fc7\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u6682\u65f6\u505c\u6b62\u8df3\u8fc7\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002"
+      }
+    ],
+    "stream": [
+      {
+        "base": 1,
+        "method": "set",
+        "n": 1,
+        "q": 0,
+        "slot": 0
+      },
+      {
+        "base": 1,
+        "method": "set",
+        "n": 3,
+        "q": 1,
+        "slot": 1
+      },
+      {
+        "base": 0,
+        "method": "set",
+        "n": 2,
+        "q": 2,
+        "slot": 0
+      },
+      {
+        "base": 0,
+        "method": "set",
+        "n": 0,
+        "q": 3,
+        "slot": 1
+      },
+      {
+        "base": 1,
+        "method": "set",
+        "n": 3,
+        "q": 4,
+        "slot": 0
+      },
+      {
+        "base": 1,
+        "method": "set",
+        "n": 1,
+        "q": 5,
+        "slot": 1
+      },
+      {
+        "base": 0,
+        "method": "set",
+        "n": 2,
+        "q": 2,
+        "slot": 0
+      },
+      {
+        "base": 0,
+        "method": "other",
+        "n": 1,
+        "q": 3,
+        "slot": 1
+      },
+      {
+        "base": 1,
+        "method": "self",
+        "n": 2,
+        "q": 0,
+        "slot": 0
+      },
+      {
+        "base": 1,
+        "method": "other",
+        "n": 1,
+        "q": 5,
+        "slot": 1
+      },
+      {
+        "base": 1,
+        "method": "self",
+        "n": 1,
+        "q": 1,
+        "slot": 1
+      },
+      {
+        "base": 1,
+        "method": "set",
+        "n": 0,
+        "q": null,
+        "slot": null
+      },
+      {
+        "base": 1,
+        "method": "other",
+        "n": 2,
+        "q": 4,
+        "slot": 0
+      },
+      {
+        "base": 1,
+        "method": "self",
+        "n": 1,
+        "q": 1,
+        "slot": 1
+      },
+      {
+        "base": 0,
+        "method": "other",
+        "n": 3,
+        "q": 3,
+        "slot": 1
+      }
+    ]
+  },
+  "283000": {
+    "initial": [
+      3,
+      0
+    ],
+    "phrases": [
+      {
+        "frozen": 2,
+        "options": [
+          0,
+          1
+        ],
+        "similarity": [
+          1.0,
+          0.5773502691896257
+        ],
+        "slot": 0,
+        "span": "\u505c\u6b62",
+        "text": "\u8fd9\u9879\u522b\u505c\u6b62\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u505c\u6b62\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002"
+      },
+      {
+        "frozen": 2,
+        "options": [
+          0,
+          1
+        ],
+        "similarity": [
+          0.5773502691896257,
+          1.0
+        ],
+        "slot": 1,
+        "span": "\u7b49\u8f66\u505c\u6b62\u540e",
+        "text": "\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002"
+      },
+      {
+        "frozen": 2,
+        "options": [
+          0,
+          1
+        ],
+        "similarity": [
+          0.5773502691896257,
+          1.0
+        ],
+        "slot": 1,
+        "span": "\u7b49\u8f66\u505c\u6b62\u540e",
+        "text": "\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8df3\u8fc7\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8df3\u8fc7\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002"
+      },
+      {
+        "frozen": 2,
+        "options": [
+          0,
+          1
+        ],
+        "similarity": [
+          1.0,
+          0.5773502691896257
+        ],
+        "slot": 0,
+        "span": "\u505c\u6b62",
+        "text": "\u8fd9\u9879\u8981\u505c\u6b62\u8df3\u8fc7\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u522b\u505c\u6b62\u8df3\u8fc7\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002"
+      },
+      {
+        "frozen": 2,
+        "options": [
+          1,
+          0
+        ],
+        "similarity": [
+          0.5773502691896257,
+          0.6666666666666666
+        ],
+        "slot": 1,
+        "span": "\u7b49\u96e8\u505c\u6b62\u540e",
+        "text": "\u8fd9\u9879\u8981\u7b49\u96e8\u505c\u6b62\u540e\u8df3\u8fc7\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u7b49\u96e8\u505c\u6b62\u540e\u8df3\u8fc7\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002"
+      },
+      {
+        "frozen": 2,
+        "options": [
+          1,
+          0
+        ],
+        "similarity": [
+          0.6546536707079772,
+          0.3779644730092272
+        ],
+        "slot": 0,
+        "span": "\u7acb\u5373\u505c\u6b62",
+        "text": "\u8fd9\u9879\u522b\u7acb\u5373\u505c\u6b62\u8df3\u8fc7\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u7acb\u5373\u505c\u6b62\u8df3\u8fc7\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002"
+      },
+      {
+        "frozen": 0,
+        "options": [
+          0,
+          1
+        ],
+        "similarity": [
+          0.19245008972987526,
+          0.6666666666666666
+        ],
+        "slot": 1,
+        "span": "\u7b49\u8f66\u505c\u7a33\u540e",
+        "text": "\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u7a33\u540e\u8df3\u8fc7\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u7a33\u540e\u8df3\u8fc7\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002"
+      },
+      {
+        "frozen": 2,
+        "options": [
+          0,
+          1
+        ],
+        "similarity": [
+          0.6546536707079772,
+          0.3779644730092272
+        ],
+        "slot": 0,
+        "span": "\u6682\u65f6\u505c\u6b62",
+        "text": "\u8fd9\u9879\u8981\u6682\u65f6\u505c\u6b62\u8df3\u8fc7\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u522b\u6682\u65f6\u505c\u6b62\u8df3\u8fc7\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002"
+      }
+    ],
+    "stream": [
+      {
+        "base": 0,
+        "method": "set",
+        "n": 2,
+        "q": 0,
+        "slot": 1
+      },
+      {
+        "base": 0,
+        "method": "set",
+        "n": 0,
+        "q": 1,
+        "slot": 0
+      },
+      {
+        "base": 1,
+        "method": "set",
+        "n": 3,
+        "q": 2,
+        "slot": 1
+      },
+      {
+        "base": 1,
+        "method": "set",
+        "n": 1,
+        "q": 3,
+        "slot": 0
+      },
+      {
+        "base": 0,
+        "method": "set",
+        "n": 0,
+        "q": 4,
+        "slot": 1
+      },
+      {
+        "base": 0,
+        "method": "set",
+        "n": 2,
+        "q": 5,
+        "slot": 0
+      },
+      {
+        "base": 1,
+        "method": "set",
+        "n": 3,
+        "q": 2,
+        "slot": 1
+      },
+      {
+        "base": 1,
+        "method": "other",
+        "n": 1,
+        "q": 3,
+        "slot": 0
+      },
+      {
+        "base": 0,
+        "method": "self",
+        "n": 2,
+        "q": 0,
+        "slot": 1
+      },
+      {
+        "base": 0,
+        "method": "other",
+        "n": 1,
+        "q": 5,
+        "slot": 0
+      },
+      {
+        "base": 0,
+        "method": "self",
+        "n": 1,
+        "q": 1,
+        "slot": 0
+      },
+      {
+        "base": 0,
+        "method": "set",
+        "n": 1,
+        "q": null,
+        "slot": null
+      },
+      {
+        "base": 0,
+        "method": "other",
+        "n": 2,
+        "q": 4,
+        "slot": 1
+      },
+      {
+        "base": 0,
+        "method": "self",
+        "n": 1,
+        "q": 1,
+        "slot": 0
+      },
+      {
+        "base": 1,
+        "method": "other",
+        "n": 3,
+        "q": 3,
+        "slot": 0
+      }
+    ]
+  }
+}
