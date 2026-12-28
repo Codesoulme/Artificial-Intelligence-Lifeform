@@ -1,0 +1,16 @@
+{
+  "cases": [
+    "independent",
+    "copy",
+    "up",
+    "down",
+    "many_up",
+    "many_down"
+  ],
+  "seed": 761322,
+  "shape": [
+    4,
+    192,
+    48
+  ]
+}
