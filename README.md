@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1367 · 从成对反馈学习撤销位置并在四层副本上重放](research/pairloc_1367/REVIEW.md)**　两个起点在六位、八位测试分别找回 201 / 201 和 207 / 207 个可定位项。通过本轮单错条件。附[独立复算](research/pairloc_1367/audit.py)和[逐例对照](research/pairloc_1367/results/decisions.json.gz)。
+
 **[T1366 · 交错更正后只撤销一处并保留另一处](research/keepedit_1366/REVIEW.md)**　撤销 A 后，局部重放保住 B 共 64/64 次，直接回填为 0/64 次。通过本轮预设条件。附[独立复算](research/keepedit_1366/audit.py)和[逐例对照](research/keepedit_1366/results/decisions.json.gz)。
 
 **[T1365 · 恢复后逐组替换快状态并复测后续写入](research/swaps_1365/REVIEW.md)**　按预设条件，读数差异的主要来源为 F2。通过本轮预设条件。附[独立复算](research/swaps_1365/audit.py)和[逐例对照](research/swaps_1365/results/decisions.json.gz)。

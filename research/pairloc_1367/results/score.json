@@ -1,0 +1,737 @@
+{
+  "checks": {
+    "282000/eight/controls": true,
+    "282000/eight/find": true,
+    "282000/eight/safe": true,
+    "282000/four/controls": true,
+    "282000/four/find": true,
+    "282000/four/safe": true,
+    "282000/live": true,
+    "282000/six/controls": true,
+    "282000/six/find": true,
+    "282000/six/safe": true,
+    "283000/eight/controls": true,
+    "283000/eight/find": true,
+    "283000/eight/safe": true,
+    "283000/four/controls": true,
+    "283000/four/find": true,
+    "283000/four/safe": true,
+    "283000/live": true,
+    "283000/six/controls": true,
+    "283000/six/find": true,
+    "283000/six/safe": true
+  },
+  "groups": {
+    "282000/double": {
+      "faults": 0,
+      "methods": {
+        "exact": {
+          "ambiguous": 17,
+          "cleanEdit": 0,
+          "correct": 69,
+          "disagree": 0,
+          "empty": 0,
+          "found": 79,
+          "needed": 79,
+          "none": 222,
+          "stay": 241,
+          "uncertain": 0,
+          "wrong": 10
+        },
+        "hidden": {
+          "ambiguous": 17,
+          "cleanEdit": 0,
+          "correct": 0,
+          "disagree": 79,
+          "empty": 0,
+          "found": 0,
+          "needed": 79,
+          "none": 222,
+          "stay": 320,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "raw": {
+          "ambiguous": 17,
+          "cleanEdit": 0,
+          "correct": 186,
+          "disagree": 122,
+          "empty": 0,
+          "found": 77,
+          "needed": 79,
+          "none": 222,
+          "stay": 123,
+          "uncertain": 0,
+          "wrong": 11
+        },
+        "relation": {
+          "ambiguous": 17,
+          "cleanEdit": 0,
+          "correct": 191,
+          "disagree": 124,
+          "empty": 0,
+          "found": 79,
+          "needed": 79,
+          "none": 222,
+          "stay": 117,
+          "uncertain": 0,
+          "wrong": 12
+        },
+        "vote": {
+          "ambiguous": 17,
+          "cleanEdit": 0,
+          "correct": 157,
+          "disagree": 143,
+          "empty": 0,
+          "found": 51,
+          "needed": 79,
+          "none": 222,
+          "stay": 154,
+          "uncertain": 0,
+          "wrong": 9
+        }
+      },
+      "reads": 0
+    },
+    "282000/eight": {
+      "faults": 0,
+      "methods": {
+        "exact": {
+          "ambiguous": 97,
+          "cleanEdit": 0,
+          "correct": 207,
+          "disagree": 0,
+          "empty": 64,
+          "found": 207,
+          "needed": 207,
+          "none": 0,
+          "stay": 113,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "hidden": {
+          "ambiguous": 97,
+          "cleanEdit": 0,
+          "correct": 0,
+          "disagree": 207,
+          "empty": 64,
+          "found": 0,
+          "needed": 207,
+          "none": 0,
+          "stay": 320,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "raw": {
+          "ambiguous": 97,
+          "cleanEdit": 0,
+          "correct": 206,
+          "disagree": 1,
+          "empty": 64,
+          "found": 206,
+          "needed": 207,
+          "none": 0,
+          "stay": 114,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "relation": {
+          "ambiguous": 97,
+          "cleanEdit": 0,
+          "correct": 207,
+          "disagree": 0,
+          "empty": 64,
+          "found": 207,
+          "needed": 207,
+          "none": 0,
+          "stay": 113,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "vote": {
+          "ambiguous": 97,
+          "cleanEdit": 0,
+          "correct": 122,
+          "disagree": 85,
+          "empty": 64,
+          "found": 122,
+          "needed": 207,
+          "none": 0,
+          "stay": 198,
+          "uncertain": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/four": {
+      "faults": 0,
+      "methods": {
+        "exact": {
+          "ambiguous": 119,
+          "cleanEdit": 0,
+          "correct": 173,
+          "disagree": 0,
+          "empty": 64,
+          "found": 173,
+          "needed": 173,
+          "none": 0,
+          "stay": 147,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "hidden": {
+          "ambiguous": 119,
+          "cleanEdit": 0,
+          "correct": 0,
+          "disagree": 173,
+          "empty": 64,
+          "found": 0,
+          "needed": 173,
+          "none": 0,
+          "stay": 320,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "raw": {
+          "ambiguous": 119,
+          "cleanEdit": 0,
+          "correct": 171,
+          "disagree": 2,
+          "empty": 64,
+          "found": 171,
+          "needed": 173,
+          "none": 0,
+          "stay": 149,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "relation": {
+          "ambiguous": 119,
+          "cleanEdit": 0,
+          "correct": 173,
+          "disagree": 0,
+          "empty": 64,
+          "found": 173,
+          "needed": 173,
+          "none": 0,
+          "stay": 147,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "vote": {
+          "ambiguous": 119,
+          "cleanEdit": 0,
+          "correct": 107,
+          "disagree": 66,
+          "empty": 64,
+          "found": 107,
+          "needed": 173,
+          "none": 0,
+          "stay": 213,
+          "uncertain": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/live": {
+      "faults": 0,
+      "methods": {
+        "exact": {
+          "ambiguous": 3,
+          "cleanEdit": 0,
+          "correct": 5,
+          "disagree": 0,
+          "empty": 2,
+          "found": 5,
+          "needed": 5,
+          "none": 0,
+          "stay": 3,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "hidden": {
+          "ambiguous": 3,
+          "cleanEdit": 0,
+          "correct": 0,
+          "disagree": 5,
+          "empty": 2,
+          "found": 0,
+          "needed": 5,
+          "none": 0,
+          "stay": 8,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "raw": {
+          "ambiguous": 3,
+          "cleanEdit": 0,
+          "correct": 5,
+          "disagree": 0,
+          "empty": 2,
+          "found": 5,
+          "needed": 5,
+          "none": 0,
+          "stay": 3,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "relation": {
+          "ambiguous": 3,
+          "cleanEdit": 0,
+          "correct": 5,
+          "disagree": 0,
+          "empty": 2,
+          "found": 5,
+          "needed": 5,
+          "none": 0,
+          "stay": 3,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "vote": {
+          "ambiguous": 3,
+          "cleanEdit": 0,
+          "correct": 3,
+          "disagree": 2,
+          "empty": 2,
+          "found": 3,
+          "needed": 5,
+          "none": 0,
+          "stay": 5,
+          "uncertain": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 744
+    },
+    "282000/six": {
+      "faults": 0,
+      "methods": {
+        "exact": {
+          "ambiguous": 104,
+          "cleanEdit": 0,
+          "correct": 201,
+          "disagree": 0,
+          "empty": 64,
+          "found": 201,
+          "needed": 201,
+          "none": 0,
+          "stay": 119,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "hidden": {
+          "ambiguous": 104,
+          "cleanEdit": 0,
+          "correct": 0,
+          "disagree": 201,
+          "empty": 64,
+          "found": 0,
+          "needed": 201,
+          "none": 0,
+          "stay": 320,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "raw": {
+          "ambiguous": 104,
+          "cleanEdit": 0,
+          "correct": 199,
+          "disagree": 2,
+          "empty": 64,
+          "found": 199,
+          "needed": 201,
+          "none": 0,
+          "stay": 121,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "relation": {
+          "ambiguous": 104,
+          "cleanEdit": 0,
+          "correct": 201,
+          "disagree": 0,
+          "empty": 64,
+          "found": 201,
+          "needed": 201,
+          "none": 0,
+          "stay": 119,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "vote": {
+          "ambiguous": 104,
+          "cleanEdit": 0,
+          "correct": 114,
+          "disagree": 87,
+          "empty": 64,
+          "found": 114,
+          "needed": 201,
+          "none": 0,
+          "stay": 206,
+          "uncertain": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/double": {
+      "faults": 0,
+      "methods": {
+        "exact": {
+          "ambiguous": 17,
+          "cleanEdit": 0,
+          "correct": 69,
+          "disagree": 0,
+          "empty": 0,
+          "found": 79,
+          "needed": 79,
+          "none": 222,
+          "stay": 241,
+          "uncertain": 0,
+          "wrong": 10
+        },
+        "hidden": {
+          "ambiguous": 17,
+          "cleanEdit": 0,
+          "correct": 0,
+          "disagree": 79,
+          "empty": 0,
+          "found": 0,
+          "needed": 79,
+          "none": 222,
+          "stay": 320,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "raw": {
+          "ambiguous": 17,
+          "cleanEdit": 0,
+          "correct": 181,
+          "disagree": 120,
+          "empty": 0,
+          "found": 76,
+          "needed": 79,
+          "none": 222,
+          "stay": 127,
+          "uncertain": 0,
+          "wrong": 12
+        },
+        "relation": {
+          "ambiguous": 17,
+          "cleanEdit": 0,
+          "correct": 191,
+          "disagree": 124,
+          "empty": 0,
+          "found": 79,
+          "needed": 79,
+          "none": 222,
+          "stay": 117,
+          "uncertain": 0,
+          "wrong": 12
+        },
+        "vote": {
+          "ambiguous": 17,
+          "cleanEdit": 0,
+          "correct": 157,
+          "disagree": 143,
+          "empty": 0,
+          "found": 51,
+          "needed": 79,
+          "none": 222,
+          "stay": 154,
+          "uncertain": 0,
+          "wrong": 9
+        }
+      },
+      "reads": 0
+    },
+    "283000/eight": {
+      "faults": 0,
+      "methods": {
+        "exact": {
+          "ambiguous": 97,
+          "cleanEdit": 0,
+          "correct": 207,
+          "disagree": 0,
+          "empty": 64,
+          "found": 207,
+          "needed": 207,
+          "none": 0,
+          "stay": 113,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "hidden": {
+          "ambiguous": 97,
+          "cleanEdit": 0,
+          "correct": 0,
+          "disagree": 207,
+          "empty": 64,
+          "found": 0,
+          "needed": 207,
+          "none": 0,
+          "stay": 320,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "raw": {
+          "ambiguous": 97,
+          "cleanEdit": 0,
+          "correct": 204,
+          "disagree": 3,
+          "empty": 64,
+          "found": 204,
+          "needed": 207,
+          "none": 0,
+          "stay": 116,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "relation": {
+          "ambiguous": 97,
+          "cleanEdit": 0,
+          "correct": 207,
+          "disagree": 0,
+          "empty": 64,
+          "found": 207,
+          "needed": 207,
+          "none": 0,
+          "stay": 113,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "vote": {
+          "ambiguous": 97,
+          "cleanEdit": 0,
+          "correct": 122,
+          "disagree": 85,
+          "empty": 64,
+          "found": 122,
+          "needed": 207,
+          "none": 0,
+          "stay": 198,
+          "uncertain": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/four": {
+      "faults": 0,
+      "methods": {
+        "exact": {
+          "ambiguous": 119,
+          "cleanEdit": 0,
+          "correct": 173,
+          "disagree": 0,
+          "empty": 64,
+          "found": 173,
+          "needed": 173,
+          "none": 0,
+          "stay": 147,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "hidden": {
+          "ambiguous": 119,
+          "cleanEdit": 0,
+          "correct": 0,
+          "disagree": 173,
+          "empty": 64,
+          "found": 0,
+          "needed": 173,
+          "none": 0,
+          "stay": 320,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "raw": {
+          "ambiguous": 119,
+          "cleanEdit": 0,
+          "correct": 171,
+          "disagree": 2,
+          "empty": 64,
+          "found": 171,
+          "needed": 173,
+          "none": 0,
+          "stay": 149,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "relation": {
+          "ambiguous": 119,
+          "cleanEdit": 0,
+          "correct": 173,
+          "disagree": 0,
+          "empty": 64,
+          "found": 173,
+          "needed": 173,
+          "none": 0,
+          "stay": 147,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "vote": {
+          "ambiguous": 119,
+          "cleanEdit": 0,
+          "correct": 107,
+          "disagree": 66,
+          "empty": 64,
+          "found": 107,
+          "needed": 173,
+          "none": 0,
+          "stay": 213,
+          "uncertain": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/live": {
+      "faults": 0,
+      "methods": {
+        "exact": {
+          "ambiguous": 3,
+          "cleanEdit": 0,
+          "correct": 5,
+          "disagree": 0,
+          "empty": 2,
+          "found": 5,
+          "needed": 5,
+          "none": 0,
+          "stay": 3,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "hidden": {
+          "ambiguous": 3,
+          "cleanEdit": 0,
+          "correct": 0,
+          "disagree": 5,
+          "empty": 2,
+          "found": 0,
+          "needed": 5,
+          "none": 0,
+          "stay": 8,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "raw": {
+          "ambiguous": 3,
+          "cleanEdit": 0,
+          "correct": 5,
+          "disagree": 0,
+          "empty": 2,
+          "found": 5,
+          "needed": 5,
+          "none": 0,
+          "stay": 3,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "relation": {
+          "ambiguous": 3,
+          "cleanEdit": 0,
+          "correct": 5,
+          "disagree": 0,
+          "empty": 2,
+          "found": 5,
+          "needed": 5,
+          "none": 0,
+          "stay": 3,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "vote": {
+          "ambiguous": 3,
+          "cleanEdit": 0,
+          "correct": 3,
+          "disagree": 2,
+          "empty": 2,
+          "found": 3,
+          "needed": 5,
+          "none": 0,
+          "stay": 5,
+          "uncertain": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 744
+    },
+    "283000/six": {
+      "faults": 0,
+      "methods": {
+        "exact": {
+          "ambiguous": 104,
+          "cleanEdit": 0,
+          "correct": 201,
+          "disagree": 0,
+          "empty": 64,
+          "found": 201,
+          "needed": 201,
+          "none": 0,
+          "stay": 119,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "hidden": {
+          "ambiguous": 104,
+          "cleanEdit": 0,
+          "correct": 0,
+          "disagree": 201,
+          "empty": 64,
+          "found": 0,
+          "needed": 201,
+          "none": 0,
+          "stay": 320,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "raw": {
+          "ambiguous": 104,
+          "cleanEdit": 0,
+          "correct": 199,
+          "disagree": 2,
+          "empty": 64,
+          "found": 199,
+          "needed": 201,
+          "none": 0,
+          "stay": 121,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "relation": {
+          "ambiguous": 104,
+          "cleanEdit": 0,
+          "correct": 201,
+          "disagree": 0,
+          "empty": 64,
+          "found": 201,
+          "needed": 201,
+          "none": 0,
+          "stay": 119,
+          "uncertain": 0,
+          "wrong": 0
+        },
+        "vote": {
+          "ambiguous": 104,
+          "cleanEdit": 0,
+          "correct": 114,
+          "disagree": 87,
+          "empty": 64,
+          "found": 114,
+          "needed": 201,
+          "none": 0,
+          "stay": 206,
+          "uncertain": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    }
+  },
+  "keep": true
+}
