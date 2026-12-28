@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1344 · 未知转述关系下的纠错与恢复](research/dependence_1344/REVIEW.md)**　六选一只给新十二期时净修复 43 和 45 项，加上过时的十二期后为 36 和 41 项。八选一分别为 27 和 13 和 16 项。未通过全部条件。附[独立复算](research/dependence_1344/audit.py)和[逐例对照](research/dependence_1344/results/decisions.json.gz)。
+
 **[T1343 · 从纠错经历学习有限复核顺序](research/recheck_1343/REVIEW.md)**　学习排序在六选一独立复核中直接修复 89 项、误改 9 项，在未参与训练的八选一中修复 94 和 95 项、误改 1 项。通过本轮预设条件。附[独立复算](research/recheck_1343/audit.py)和[逐例对照](research/recheck_1343/results/decisions.json.gz)。
 
 **[T1342 · 有限核实预算下保留独立证据](research/budgeted_1342/REVIEW.md)**　转述率 50% 时，核实 1387 道同值题，综合排序使独立乙报告的误隔离数从 735 降至 266。通过本轮预设条件。附[独立复算](research/budgeted_1342/audit.py)和[逐例对照](research/budgeted_1342/results/decisions.json.gz)。
