@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1351 · 冻结分组模型后的多环境配对复验](research/pairedrep_1351/REVIEW.md)**　每档十六个新环境合计，在分组选出的相同名单上，更新回答的代价降幅为六选一 43 / 50，八选一 74 / 49。未通过全部条件。附[独立复算](research/pairedrep_1351/audit.py)和[逐例对照](research/pairedrep_1351/results/decisions.json.gz)。
+
 **[T1350 · 部分对象变化与旧规律恢复时的分组记忆](research/regimes_1350/REVIEW.md)**　分组推断在六选一的全程代价为 5198 / 5178，逐档更新为 5257 / 5219。八选一相应代价为 4888 / 4868 与 4926 / 4952。未通过全部条件。附[独立复算](research/regimes_1350/audit.py)和[逐例对照](research/regimes_1350/results/decisions.json.gz)。
 
 **[T1349 · 只用可见线索和延迟核实校准复核来源](research/cuefit_1349/REVIEW.md)**　线索反转后，六选一在线修正的后半程代价为 2514 / 2518，冻结表为 2618 / 2559。八选一在线修正为 2544 / 2559，冻结表为 2663 / 2666。通过本轮预设条件。附[独立复算](research/cuefit_1349/audit.py)和[逐例对照](research/cuefit_1349/results/decisions.json.gz)。
