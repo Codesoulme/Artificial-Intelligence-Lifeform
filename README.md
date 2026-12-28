@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1386 · 用行列归一化保护未变位置](research/softassign_1386/REVIEW.md)**　三项轮换后，行列归一化让稳定位置的误改从 33 降到 3，联合正确从 756 升至 2212/2304，仍低于交换搜索的 2304。附[独立复算](research/softassign_1386/audit.py)和[逐例对照](research/softassign_1386/results/decisions.json.gz)。
+
 **[T1385 · 匿名回访时用局部反馈修正旧地址](research/retrieved_1385/REVIEW.md)**　24 位置匿名回访中，外部交换搜索在 36 次变化后联合正确 2304/2304，连续更新为 788，直接复用为 674，从零训练为 16。附[独立复算](research/retrieved_1385/audit.py)和[逐例对照](research/retrieved_1385/results/decisions.json.gz)。
 
 **[T1384 · 从最终答案学习可扩展的地址权重](research/softbind_1384/REVIEW.md)**　不枚举排列时，6、12、24 个位置共 36 组全部学对地址，七层树联合正确 2304/2304。附[独立复算](research/softbind_1384/audit.py)和[逐例对照](research/softbind_1384/results/decisions.json.gz)。
