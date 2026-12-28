@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "benefit": true,
+    "budget": true,
+    "complete": true,
+    "retention": true
+  },
+  "groups": {
+    "active": {
+      "answered": 2304,
+      "bound": 24,
+      "errors": 0,
+      "joint": 2304,
+      "questions": 117,
+      "wrong": 0
+    },
+    "frozen": {
+      "answered": 2304,
+      "joint": 69,
+      "wrong": 6304
+    },
+    "latest": {
+      "answered": 2304,
+      "joint": 168,
+      "wrong": 6083
+    },
+    "ordered": {
+      "answered": 1248,
+      "bound": 13,
+      "errors": 0,
+      "joint": 1248,
+      "questions": 173,
+      "wrong": 0
+    }
+  },
+  "keep": true
+}
