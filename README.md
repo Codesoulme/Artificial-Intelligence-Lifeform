@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1334 · 在新旧记录间学习选择并迁移到未更新的对象](research/epochs_1334/REVIEW.md)**　只看没有新记录的对象，共享变化时六代号组 432 道失效旧答案直接改对 363 道，八代号组 576 道直接改对 459 道。未通过全部条件。附[独立复算](research/epochs_1334/audit.py)和[逐例对照](research/epochs_1334/results/decisions.json.gz)。
+
 **[T1333 · 从其他对象的经历学习条件变化与选择性共享](research/donors_1333/REVIEW.md)**　循环与合并两组各有 864 道实际变化题。选择性共享答对 831 和 831 道。相对原学习器，直接把误答改对 0 和 0 道。未通过全部条件。附[独立复算](research/donors_1333/audit.py)和[逐例对照](research/donors_1333/results/decisions.json.gz)。
 
 **[T1332 · 在相同追问记录上比较局部例外与整列分割](research/exceptions_1332/REVIEW.md)**　相同反馈下，例外组每个起点 1152 题。局部模型答对 256，误答 56，原读出答对 330，误答 79。未通过全部条件。附[独立复算](research/exceptions_1332/audit.py)和[逐例对照](research/exceptions_1332/results/decisions.json.gz)。
