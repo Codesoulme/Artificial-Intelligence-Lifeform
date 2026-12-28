@@ -1,0 +1,1400 @@
+{
+  "checks": {
+    "282000/0/future/16": true,
+    "282000/0/future/30": true,
+    "282000/0/future/6": true,
+    "282000/0/future/9": false,
+    "282000/0/future/stable": false,
+    "282000/2/future/16": false,
+    "282000/2/future/30": false,
+    "282000/2/future/6": false,
+    "282000/2/future/9": false,
+    "282000/2/future/stable": false,
+    "282000/delay": true,
+    "282000/reference": true,
+    "283000/0/future/16": true,
+    "283000/0/future/30": false,
+    "283000/0/future/6": true,
+    "283000/0/future/9": false,
+    "283000/0/future/stable": false,
+    "283000/2/future/16": false,
+    "283000/2/future/30": false,
+    "283000/2/future/6": false,
+    "283000/2/future/9": false,
+    "283000/2/future/stable": false,
+    "283000/delay": true,
+    "283000/reference": true
+  },
+  "groups": {
+    "282000/0/future": {
+      "center": 4.5,
+      "outside": {
+        "correct": 41,
+        "cost": 13,
+        "defer": 13,
+        "wrong": 0
+      },
+      "runs": {
+        "16": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "30": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "6": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "9": {
+          "amb": {
+            "correct": 2,
+            "cost": 12,
+            "defer": 4,
+            "wrong": 2
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 9,
+            "cost": 1,
+            "defer": 1,
+            "wrong": 0
+          },
+          "cost": 13
+        }
+      },
+      "stable": {
+        "correct": 51,
+        "cost": 21,
+        "defer": 21,
+        "wrong": 0
+      },
+      "theory": [
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ],
+      "when": [
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ]
+    },
+    "282000/0/latent": {
+      "center": null,
+      "outside": {
+        "correct": 54,
+        "cost": 0,
+        "defer": 0,
+        "wrong": 0
+      },
+      "runs": {
+        "16": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "30": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "6": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "9": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        }
+      },
+      "stable": {
+        "correct": 72,
+        "cost": 0,
+        "defer": 0,
+        "wrong": 0
+      },
+      "theory": [],
+      "when": []
+    },
+    "282000/0/next": {
+      "center": 5.0,
+      "outside": {
+        "correct": 34,
+        "cost": 20,
+        "defer": 20,
+        "wrong": 0
+      },
+      "runs": {
+        "16": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 8,
+            "cost": 2,
+            "defer": 2,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 8,
+            "cost": 2,
+            "defer": 2,
+            "wrong": 0
+          },
+          "cost": 12
+        },
+        "30": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 8,
+            "cost": 2,
+            "defer": 2,
+            "wrong": 0
+          },
+          "cost": 10
+        },
+        "6": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 8,
+            "cost": 2,
+            "defer": 2,
+            "wrong": 0
+          },
+          "cost": 10
+        },
+        "9": {
+          "amb": {
+            "correct": 2,
+            "cost": 12,
+            "defer": 4,
+            "wrong": 2
+          },
+          "burst": {
+            "correct": 8,
+            "cost": 2,
+            "defer": 2,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "cost": 18
+        }
+      },
+      "stable": {
+        "correct": 46,
+        "cost": 26,
+        "defer": 26,
+        "wrong": 0
+      },
+      "theory": [
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ],
+      "when": [
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ]
+    },
+    "282000/2/future": {
+      "center": 6.5,
+      "outside": {
+        "correct": 30,
+        "cost": 24,
+        "defer": 24,
+        "wrong": 0
+      },
+      "runs": {
+        "16": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "cost": 12
+        },
+        "30": {
+          "amb": {
+            "correct": 4,
+            "cost": 16,
+            "defer": 0,
+            "wrong": 4
+          },
+          "burst": {
+            "correct": 7,
+            "cost": 3,
+            "defer": 3,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "cost": 23
+        },
+        "6": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "cost": 12
+        },
+        "9": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "cost": 12
+        }
+      },
+      "stable": {
+        "correct": 40,
+        "cost": 32,
+        "defer": 32,
+        "wrong": 0
+      },
+      "theory": [
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ],
+      "when": [
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ]
+    },
+    "282000/2/latent": {
+      "center": null,
+      "outside": {
+        "correct": 54,
+        "cost": 0,
+        "defer": 0,
+        "wrong": 0
+      },
+      "runs": {
+        "16": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "30": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "6": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "9": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        }
+      },
+      "stable": {
+        "correct": 72,
+        "cost": 0,
+        "defer": 0,
+        "wrong": 0
+      },
+      "theory": [],
+      "when": []
+    },
+    "282000/2/next": {
+      "center": 6.714285714285714,
+      "outside": {
+        "correct": 36,
+        "cost": 18,
+        "defer": 18,
+        "wrong": 0
+      },
+      "runs": {
+        "16": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 8,
+            "cost": 2,
+            "defer": 2,
+            "wrong": 0
+          },
+          "cost": 10
+        },
+        "30": {
+          "amb": {
+            "correct": 2,
+            "cost": 12,
+            "defer": 4,
+            "wrong": 2
+          },
+          "burst": {
+            "correct": 8,
+            "cost": 2,
+            "defer": 2,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "cost": 18
+        },
+        "6": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 8,
+            "cost": 2,
+            "defer": 2,
+            "wrong": 0
+          },
+          "cost": 10
+        },
+        "9": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "cost": 12
+        }
+      },
+      "stable": {
+        "correct": 47,
+        "cost": 25,
+        "defer": 25,
+        "wrong": 0
+      },
+      "theory": [
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ],
+      "when": [
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ]
+    },
+    "283000/0/future": {
+      "center": 4.0,
+      "outside": {
+        "correct": 35,
+        "cost": 19,
+        "defer": 19,
+        "wrong": 0
+      },
+      "runs": {
+        "16": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "30": {
+          "amb": {
+            "correct": 4,
+            "cost": 16,
+            "defer": 0,
+            "wrong": 4
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "cost": 20
+        },
+        "6": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "9": {
+          "amb": {
+            "correct": 4,
+            "cost": 16,
+            "defer": 0,
+            "wrong": 4
+          },
+          "burst": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 1,
+            "cost": 9,
+            "defer": 9,
+            "wrong": 0
+          },
+          "cost": 29
+        }
+      },
+      "stable": {
+        "correct": 43,
+        "cost": 29,
+        "defer": 29,
+        "wrong": 0
+      },
+      "theory": [
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ],
+      "when": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ]
+    },
+    "283000/0/latent": {
+      "center": null,
+      "outside": {
+        "correct": 54,
+        "cost": 0,
+        "defer": 0,
+        "wrong": 0
+      },
+      "runs": {
+        "16": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "30": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "6": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "9": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        }
+      },
+      "stable": {
+        "correct": 72,
+        "cost": 0,
+        "defer": 0,
+        "wrong": 0
+      },
+      "theory": [],
+      "when": []
+    },
+    "283000/0/next": {
+      "center": 4.714285714285714,
+      "outside": {
+        "correct": 36,
+        "cost": 18,
+        "defer": 18,
+        "wrong": 0
+      },
+      "runs": {
+        "16": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "30": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 9,
+            "cost": 1,
+            "defer": 1,
+            "wrong": 0
+          },
+          "cost": 9
+        },
+        "6": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "9": {
+          "amb": {
+            "correct": 4,
+            "cost": 16,
+            "defer": 0,
+            "wrong": 4
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 8,
+            "cost": 2,
+            "defer": 2,
+            "wrong": 0
+          },
+          "cost": 18
+        }
+      },
+      "stable": {
+        "correct": 47,
+        "cost": 25,
+        "defer": 25,
+        "wrong": 0
+      },
+      "theory": [
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ],
+      "when": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6
+      ]
+    },
+    "283000/2/future": {
+      "center": 6.222222222222222,
+      "outside": {
+        "correct": 30,
+        "cost": 24,
+        "defer": 24,
+        "wrong": 0
+      },
+      "runs": {
+        "16": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "cost": 12
+        },
+        "30": {
+          "amb": {
+            "correct": 2,
+            "cost": 12,
+            "defer": 4,
+            "wrong": 2
+          },
+          "burst": {
+            "correct": 4,
+            "cost": 6,
+            "defer": 6,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "cost": 22
+        },
+        "6": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "cost": 12
+        },
+        "9": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "cost": 12
+        }
+      },
+      "stable": {
+        "correct": 39,
+        "cost": 33,
+        "defer": 33,
+        "wrong": 0
+      },
+      "theory": [
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ],
+      "when": [
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ]
+    },
+    "283000/2/latent": {
+      "center": null,
+      "outside": {
+        "correct": 54,
+        "cost": 0,
+        "defer": 0,
+        "wrong": 0
+      },
+      "runs": {
+        "16": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "30": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "6": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        },
+        "9": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "cost": 8
+        }
+      },
+      "stable": {
+        "correct": 72,
+        "cost": 0,
+        "defer": 0,
+        "wrong": 0
+      },
+      "theory": [],
+      "when": []
+    },
+    "283000/2/next": {
+      "center": 7.0,
+      "outside": {
+        "correct": 36,
+        "cost": 18,
+        "defer": 18,
+        "wrong": 0
+      },
+      "runs": {
+        "16": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 8,
+            "cost": 2,
+            "defer": 2,
+            "wrong": 0
+          },
+          "cost": 10
+        },
+        "30": {
+          "amb": {
+            "correct": 2,
+            "cost": 12,
+            "defer": 4,
+            "wrong": 2
+          },
+          "burst": {
+            "correct": 8,
+            "cost": 2,
+            "defer": 2,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 8,
+            "cost": 2,
+            "defer": 2,
+            "wrong": 0
+          },
+          "cost": 16
+        },
+        "6": {
+          "amb": {
+            "correct": 0,
+            "cost": 8,
+            "defer": 8,
+            "wrong": 0
+          },
+          "burst": {
+            "correct": 10,
+            "cost": 0,
+            "defer": 0,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 9,
+            "cost": 1,
+            "defer": 1,
+            "wrong": 0
+          },
+          "cost": 9
+        },
+        "9": {
+          "amb": {
+            "correct": 2,
+            "cost": 12,
+            "defer": 4,
+            "wrong": 2
+          },
+          "burst": {
+            "correct": 6,
+            "cost": 4,
+            "defer": 4,
+            "wrong": 0
+          },
+          "change": {
+            "correct": 7,
+            "cost": 3,
+            "defer": 3,
+            "wrong": 0
+          },
+          "cost": 19
+        }
+      },
+      "stable": {
+        "correct": 48,
+        "cost": 24,
+        "defer": 24,
+        "wrong": 0
+      },
+      "theory": [
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ],
+      "when": [
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ]
+    }
+  },
+  "keep": false
+}

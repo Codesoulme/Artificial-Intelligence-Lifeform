@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1313 · 分开训练时点与监督内容，检查不变经历中的暂缓](research/timing_1313/REVIEW.md)**　把训练中可能发生变化的时段延后两步，在恒定输入上预测下一条反馈时，两套初值的暂缓重心分别从第 5.00 步移到第 6.71 步和从第 4.71 步移到第 7.00 步。未通过全部条件。附[独立复算](research/timing_1313/audit.py)和[逐例对照](research/timing_1313/results/decisions.json.gz)。
+
 **[T1312 · 从下一次反馈学习个人记忆，区分持续变化和短暂反转](research/subsequent_1312/REVIEW.md)**　十二个随机对象时，两套初值在 128 个歧义项中分别暂缓 126 和 122 项。出现区分证据后，持续变化组分别答对 154 和 157 项，短暂反转组分别答对 137 和 155 项，两组各 160 项。未通过全部条件。附[独立复算](research/subsequent_1312/audit.py)和[逐例对照](research/subsequent_1312/results/decisions.json.gz)。
 
 **[T1311 · 连续错误反馈下的误答来源与核实代价](research/verification_1311/REVIEW.md)**　从头允许两次反馈错误，十二问主方案在七种指定干预中，原表组最低答对 372/2928，暗换组 1527/2928。未通过全部条件。附[独立复算](research/verification_1311/audit.py)和[逐例对照](research/verification_1311/results/decisions.json.gz)。
