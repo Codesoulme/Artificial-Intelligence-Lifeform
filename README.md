@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1370 · 用三次追问区分关系线索与单项核实](research/verifyone_1370/REVIEW.md)**　384 份新样本中，混合网络完整恢复 361 / 367 份，只问关系 328 / 330 份，只核实单项 357 / 366 份。未通过全部条件。附[独立复算](research/verifyone_1370/audit.py)和[逐例对照](research/verifyone_1370/results/decisions.json.gz)。
+
 **[T1369 · 主动追问能否减少仍未修复的记忆](research/askrepair_1369/REVIEW.md)**　共同的 384 份新教学中，学习选题完整恢复 325 / 329 份，不问 230 份，随机 265 份。未通过全部条件。附[独立复算](research/askrepair_1369/audit.py)和[逐例对照](research/askrepair_1369/results/decisions.json.gz)。
 
 **[T1368 · 未知错误数量下的多处撤销与证据保留](research/multiedit_1368/REVIEW.md)**　两起点在共同的 768 份新教学中分别恢复 1129 / 1129 个有充分依据的位置，误撤销 0 / 0 次。通过本轮预设条件。附[独立复算](research/multiedit_1368/audit.py)和[逐例对照](research/multiedit_1368/results/decisions.json.gz)。
