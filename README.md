@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1297 · 用学到的答复组合直接读写四层快状态](research/address_1297/REVIEW.md)**　两套底座共 32 份隔离状态。首次跨域写对 288 项，错 0 项，暂缓 96 项。补齐与更正后反向写对 384/384，错 0 项。达到本轮条件。附[独立复算](research/address_1297/audit.py)和[逐例对照](research/address_1297/results/decisions.json.gz)。
+
 **[T1296 · 从答复组合学习何时可以沿用一次反馈](research/signature_1296/REVIEW.md)**　每套底座、每类输入各 8 种制度。开放池写对 72/96，暂缓 24 项。受限池写对 48/96，其余暂缓。仅通过原八种制度的判据。附[独立复算](research/signature_1296/audit.py)和[逐例对照](research/signature_1296/results/decisions.json.gz)。
 
 **[T1295 · 从历史答复学习候选行为并测试未见制度](research/induction_1295/REVIEW.md)**　每套底座，开放池已见制度的点阵写错 9/48，波形写错 0/48。换成四个新制度后，波形错 12/48，即使给定两项条件仍错 12/48。未通过。附[独立复算](research/induction_1295/audit.py)和[逐例对照](research/induction_1295/results/decisions.json.gz)。
