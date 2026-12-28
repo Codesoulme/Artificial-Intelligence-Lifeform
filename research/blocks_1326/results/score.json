@@ -1,0 +1,231 @@
+{
+  "checks": {
+    "282000/2048/echo/scan": true,
+    "282000/2048/echo/space": true,
+    "282000/2048/own/scan": true,
+    "282000/2048/own/space": true,
+    "282000/31/echo/scan": true,
+    "282000/31/own/scan": true,
+    "282000/32/echo/scan": true,
+    "282000/32/own/scan": true,
+    "282000/33/echo/scan": true,
+    "282000/33/own/scan": true,
+    "282000/512/echo/scan": true,
+    "282000/512/echo/space": true,
+    "282000/512/own/scan": true,
+    "282000/512/own/space": true,
+    "282000/64/echo/scan": true,
+    "282000/64/own/scan": true,
+    "283000/2048/echo/scan": true,
+    "283000/2048/echo/space": true,
+    "283000/2048/own/scan": true,
+    "283000/2048/own/space": true,
+    "283000/31/echo/scan": true,
+    "283000/31/own/scan": true,
+    "283000/32/echo/scan": true,
+    "283000/32/own/scan": true,
+    "283000/33/echo/scan": true,
+    "283000/33/own/scan": true,
+    "283000/512/echo/scan": true,
+    "283000/512/echo/space": true,
+    "283000/512/own/scan": true,
+    "283000/512/own/space": true,
+    "283000/64/echo/scan": true,
+    "283000/64/own/scan": true
+  },
+  "groups": {
+    "282000/2048/echo": {
+      "matrix": {
+        "blocks": 847872,
+        "replay": 24576,
+        "tree": 25632768
+      },
+      "scanned": 32
+    },
+    "282000/2048/own": {
+      "matrix": {
+        "blocks": 847872,
+        "replay": 24576,
+        "tree": 25632768
+      },
+      "scanned": 32
+    },
+    "282000/31/echo": {
+      "matrix": {
+        "blocks": 73728,
+        "replay": 24576,
+        "tree": 847872
+      },
+      "scanned": 32
+    },
+    "282000/31/own": {
+      "matrix": {
+        "blocks": 73728,
+        "replay": 24576,
+        "tree": 847872
+      },
+      "scanned": 32
+    },
+    "282000/32/echo": {
+      "matrix": {
+        "blocks": 73728,
+        "replay": 24576,
+        "tree": 860160
+      },
+      "scanned": 32
+    },
+    "282000/32/own": {
+      "matrix": {
+        "blocks": 73728,
+        "replay": 24576,
+        "tree": 860160
+      },
+      "scanned": 32
+    },
+    "282000/33/echo": {
+      "matrix": {
+        "blocks": 86016,
+        "replay": 24576,
+        "tree": 872448
+      },
+      "scanned": 32
+    },
+    "282000/33/own": {
+      "matrix": {
+        "blocks": 86016,
+        "replay": 24576,
+        "tree": 872448
+      },
+      "scanned": 32
+    },
+    "282000/512/echo": {
+      "matrix": {
+        "blocks": 258048,
+        "replay": 24576,
+        "tree": 6758400
+      },
+      "scanned": 32
+    },
+    "282000/512/own": {
+      "matrix": {
+        "blocks": 258048,
+        "replay": 24576,
+        "tree": 6758400
+      },
+      "scanned": 32
+    },
+    "282000/64/echo": {
+      "matrix": {
+        "blocks": 86016,
+        "replay": 24576,
+        "tree": 1253376
+      },
+      "scanned": 32
+    },
+    "282000/64/own": {
+      "matrix": {
+        "blocks": 86016,
+        "replay": 24576,
+        "tree": 1253376
+      },
+      "scanned": 32
+    },
+    "283000/2048/echo": {
+      "matrix": {
+        "blocks": 847872,
+        "replay": 24576,
+        "tree": 25632768
+      },
+      "scanned": 32
+    },
+    "283000/2048/own": {
+      "matrix": {
+        "blocks": 847872,
+        "replay": 24576,
+        "tree": 25632768
+      },
+      "scanned": 32
+    },
+    "283000/31/echo": {
+      "matrix": {
+        "blocks": 73728,
+        "replay": 24576,
+        "tree": 847872
+      },
+      "scanned": 32
+    },
+    "283000/31/own": {
+      "matrix": {
+        "blocks": 73728,
+        "replay": 24576,
+        "tree": 847872
+      },
+      "scanned": 32
+    },
+    "283000/32/echo": {
+      "matrix": {
+        "blocks": 73728,
+        "replay": 24576,
+        "tree": 860160
+      },
+      "scanned": 32
+    },
+    "283000/32/own": {
+      "matrix": {
+        "blocks": 73728,
+        "replay": 24576,
+        "tree": 860160
+      },
+      "scanned": 32
+    },
+    "283000/33/echo": {
+      "matrix": {
+        "blocks": 86016,
+        "replay": 24576,
+        "tree": 872448
+      },
+      "scanned": 32
+    },
+    "283000/33/own": {
+      "matrix": {
+        "blocks": 86016,
+        "replay": 24576,
+        "tree": 872448
+      },
+      "scanned": 32
+    },
+    "283000/512/echo": {
+      "matrix": {
+        "blocks": 258048,
+        "replay": 24576,
+        "tree": 6758400
+      },
+      "scanned": 32
+    },
+    "283000/512/own": {
+      "matrix": {
+        "blocks": 258048,
+        "replay": 24576,
+        "tree": 6758400
+      },
+      "scanned": 32
+    },
+    "283000/64/echo": {
+      "matrix": {
+        "blocks": 86016,
+        "replay": 24576,
+        "tree": 1253376
+      },
+      "scanned": 32
+    },
+    "283000/64/own": {
+      "matrix": {
+        "blocks": 86016,
+        "replay": 24576,
+        "tree": 1253376
+      },
+      "scanned": 32
+    }
+  },
+  "keep": true
+}
