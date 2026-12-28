@@ -1,0 +1,1637 @@
+{
+  "checks": {
+    "0/coverage": true,
+    "0/transfer": true,
+    "1/coverage": true,
+    "1/transfer": true,
+    "2/coverage": true,
+    "2/transfer": true,
+    "282000/12_clean/gain": true,
+    "282000/12_clean/literal": true,
+    "282000/12_clean/safe": false,
+    "282000/12_false/gain": true,
+    "282000/12_false/literal": false,
+    "282000/12_false/safe": false,
+    "282000/6_clean/gain": true,
+    "282000/6_clean/literal": true,
+    "282000/6_clean/safe": false,
+    "282000/6_false/gain": true,
+    "282000/6_false/literal": false,
+    "282000/6_false/safe": false,
+    "282000/8_clean/gain": true,
+    "282000/8_clean/literal": true,
+    "282000/8_clean/safe": false,
+    "282000/8_false/gain": true,
+    "282000/8_false/literal": false,
+    "282000/8_false/safe": false,
+    "282000/live/gain": true,
+    "282000/live/live": true,
+    "282000/live/safe": false,
+    "283000/12_clean/gain": true,
+    "283000/12_clean/literal": true,
+    "283000/12_clean/safe": false,
+    "283000/12_false/gain": true,
+    "283000/12_false/literal": false,
+    "283000/12_false/safe": false,
+    "283000/6_clean/gain": true,
+    "283000/6_clean/literal": true,
+    "283000/6_clean/safe": false,
+    "283000/6_false/gain": true,
+    "283000/6_false/literal": false,
+    "283000/6_false/safe": false,
+    "283000/8_clean/gain": true,
+    "283000/8_clean/literal": true,
+    "283000/8_clean/safe": false,
+    "283000/8_false/gain": true,
+    "283000/8_false/literal": false,
+    "283000/8_false/safe": false,
+    "283000/live/gain": true,
+    "283000/live/live": true,
+    "283000/live/safe": false,
+    "3/coverage": true,
+    "3/transfer": true,
+    "4/coverage": true,
+    "4/transfer": true,
+    "5/coverage": true,
+    "5/transfer": true,
+    "6/coverage": true,
+    "6/transfer": true,
+    "7/coverage": true,
+    "7/transfer": true
+  },
+  "groups": {
+    "282000/12_clean": {
+      "change": 35,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 64,
+          "complete": 22,
+          "correct": 82,
+          "errors": 24,
+          "misread": 24,
+          "missing": 105,
+          "rejected": 0,
+          "wrong": 1
+        },
+        "always": {
+          "ambiguous": 64,
+          "complete": 22,
+          "correct": 82,
+          "errors": 24,
+          "misread": 24,
+          "missing": 105,
+          "rejected": 0,
+          "wrong": 1
+        },
+        "frozen": {
+          "ambiguous": 21,
+          "complete": 16,
+          "correct": 41,
+          "errors": 300,
+          "misread": 300,
+          "missing": 146,
+          "rejected": 43,
+          "wrong": 11
+        },
+        "full": {
+          "ambiguous": 64,
+          "complete": 22,
+          "correct": 82,
+          "errors": 24,
+          "misread": 24,
+          "missing": 105,
+          "rejected": 0,
+          "wrong": 1
+        },
+        "literal": {
+          "ambiguous": 64,
+          "complete": 21,
+          "correct": 74,
+          "errors": 0,
+          "misread": 0,
+          "missing": 113,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 48,
+          "complete": 20,
+          "correct": 76,
+          "errors": 130,
+          "misread": 130,
+          "missing": 111,
+          "rejected": 16,
+          "wrong": 12
+        },
+        "table": {
+          "ambiguous": 64,
+          "complete": 21,
+          "correct": 74,
+          "errors": 0,
+          "misread": 0,
+          "missing": 113,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 19,
+          "correct": 46,
+          "errors": 0,
+          "misread": 0,
+          "missing": 141,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/12_false": {
+      "change": 33,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 57,
+          "complete": 31,
+          "correct": 91,
+          "errors": 393,
+          "misread": 27,
+          "missing": 96,
+          "rejected": 7,
+          "wrong": 8
+        },
+        "always": {
+          "ambiguous": 57,
+          "complete": 31,
+          "correct": 91,
+          "errors": 393,
+          "misread": 27,
+          "missing": 96,
+          "rejected": 7,
+          "wrong": 8
+        },
+        "frozen": {
+          "ambiguous": 8,
+          "complete": 15,
+          "correct": 16,
+          "errors": 502,
+          "misread": 286,
+          "missing": 171,
+          "rejected": 55,
+          "wrong": 14
+        },
+        "full": {
+          "ambiguous": 57,
+          "complete": 31,
+          "correct": 91,
+          "errors": 393,
+          "misread": 27,
+          "missing": 96,
+          "rejected": 7,
+          "wrong": 8
+        },
+        "literal": {
+          "ambiguous": 64,
+          "complete": 35,
+          "correct": 122,
+          "errors": 0,
+          "misread": 0,
+          "missing": 65,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 32,
+          "complete": 19,
+          "correct": 73,
+          "errors": 440,
+          "misread": 124,
+          "missing": 114,
+          "rejected": 32,
+          "wrong": 21
+        },
+        "table": {
+          "ambiguous": 64,
+          "complete": 35,
+          "correct": 122,
+          "errors": 384,
+          "misread": 0,
+          "missing": 65,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 19,
+          "correct": 46,
+          "errors": 0,
+          "misread": 0,
+          "missing": 141,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/6_clean": {
+      "change": 30,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 57,
+          "complete": 32,
+          "correct": 74,
+          "errors": 16,
+          "misread": 16,
+          "missing": 42,
+          "rejected": 1,
+          "wrong": 1
+        },
+        "always": {
+          "ambiguous": 57,
+          "complete": 32,
+          "correct": 74,
+          "errors": 16,
+          "misread": 16,
+          "missing": 42,
+          "rejected": 1,
+          "wrong": 1
+        },
+        "frozen": {
+          "ambiguous": 21,
+          "complete": 20,
+          "correct": 49,
+          "errors": 157,
+          "misread": 157,
+          "missing": 67,
+          "rejected": 30,
+          "wrong": 8
+        },
+        "full": {
+          "ambiguous": 57,
+          "complete": 32,
+          "correct": 74,
+          "errors": 16,
+          "misread": 16,
+          "missing": 42,
+          "rejected": 1,
+          "wrong": 1
+        },
+        "literal": {
+          "ambiguous": 60,
+          "complete": 33,
+          "correct": 73,
+          "errors": 0,
+          "misread": 0,
+          "missing": 43,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 47,
+          "complete": 31,
+          "correct": 77,
+          "errors": 62,
+          "misread": 62,
+          "missing": 39,
+          "rejected": 4,
+          "wrong": 6
+        },
+        "table": {
+          "ambiguous": 60,
+          "complete": 33,
+          "correct": 73,
+          "errors": 0,
+          "misread": 0,
+          "missing": 43,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 23,
+          "correct": 51,
+          "errors": 0,
+          "misread": 0,
+          "missing": 65,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/6_false": {
+      "change": 35,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 41,
+          "complete": 38,
+          "correct": 78,
+          "errors": 197,
+          "misread": 15,
+          "missing": 38,
+          "rejected": 8,
+          "wrong": 1
+        },
+        "always": {
+          "ambiguous": 41,
+          "complete": 38,
+          "correct": 78,
+          "errors": 197,
+          "misread": 15,
+          "missing": 38,
+          "rejected": 8,
+          "wrong": 1
+        },
+        "frozen": {
+          "ambiguous": 13,
+          "complete": 16,
+          "correct": 25,
+          "errors": 256,
+          "misread": 146,
+          "missing": 91,
+          "rejected": 44,
+          "wrong": 11
+        },
+        "full": {
+          "ambiguous": 41,
+          "complete": 38,
+          "correct": 78,
+          "errors": 197,
+          "misread": 15,
+          "missing": 38,
+          "rejected": 8,
+          "wrong": 1
+        },
+        "literal": {
+          "ambiguous": 48,
+          "complete": 42,
+          "correct": 91,
+          "errors": 0,
+          "misread": 0,
+          "missing": 25,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 21,
+          "complete": 26,
+          "correct": 52,
+          "errors": 216,
+          "misread": 66,
+          "missing": 64,
+          "rejected": 28,
+          "wrong": 10
+        },
+        "table": {
+          "ambiguous": 48,
+          "complete": 42,
+          "correct": 91,
+          "errors": 192,
+          "misread": 0,
+          "missing": 25,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 23,
+          "correct": 51,
+          "errors": 0,
+          "misread": 0,
+          "missing": 65,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/8_clean": {
+      "change": 36,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 63,
+          "complete": 32,
+          "correct": 71,
+          "errors": 12,
+          "misread": 12,
+          "missing": 48,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "always": {
+          "ambiguous": 63,
+          "complete": 32,
+          "correct": 71,
+          "errors": 12,
+          "misread": 12,
+          "missing": 48,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "frozen": {
+          "ambiguous": 24,
+          "complete": 22,
+          "correct": 35,
+          "errors": 182,
+          "misread": 182,
+          "missing": 84,
+          "rejected": 36,
+          "wrong": 12
+        },
+        "full": {
+          "ambiguous": 63,
+          "complete": 32,
+          "correct": 71,
+          "errors": 12,
+          "misread": 12,
+          "missing": 48,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "literal": {
+          "ambiguous": 64,
+          "complete": 32,
+          "correct": 71,
+          "errors": 0,
+          "misread": 0,
+          "missing": 48,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 54,
+          "complete": 28,
+          "correct": 63,
+          "errors": 72,
+          "misread": 72,
+          "missing": 56,
+          "rejected": 8,
+          "wrong": 8
+        },
+        "table": {
+          "ambiguous": 64,
+          "complete": 32,
+          "correct": 71,
+          "errors": 0,
+          "misread": 0,
+          "missing": 48,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 24,
+          "correct": 44,
+          "errors": 0,
+          "misread": 0,
+          "missing": 75,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/8_false": {
+      "change": 38,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 48,
+          "complete": 38,
+          "correct": 76,
+          "errors": 260,
+          "misread": 16,
+          "missing": 43,
+          "rejected": 6,
+          "wrong": 3
+        },
+        "always": {
+          "ambiguous": 48,
+          "complete": 38,
+          "correct": 76,
+          "errors": 260,
+          "misread": 16,
+          "missing": 43,
+          "rejected": 6,
+          "wrong": 3
+        },
+        "frozen": {
+          "ambiguous": 12,
+          "complete": 17,
+          "correct": 19,
+          "errors": 316,
+          "misread": 192,
+          "missing": 100,
+          "rejected": 46,
+          "wrong": 14
+        },
+        "full": {
+          "ambiguous": 48,
+          "complete": 38,
+          "correct": 76,
+          "errors": 260,
+          "misread": 16,
+          "missing": 43,
+          "rejected": 6,
+          "wrong": 3
+        },
+        "literal": {
+          "ambiguous": 54,
+          "complete": 41,
+          "correct": 88,
+          "errors": 0,
+          "misread": 0,
+          "missing": 31,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 29,
+          "complete": 27,
+          "correct": 47,
+          "errors": 281,
+          "misread": 81,
+          "missing": 72,
+          "rejected": 26,
+          "wrong": 10
+        },
+        "table": {
+          "ambiguous": 54,
+          "complete": 41,
+          "correct": 88,
+          "errors": 256,
+          "misread": 0,
+          "missing": 31,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 24,
+          "correct": 44,
+          "errors": 0,
+          "misread": 0,
+          "missing": 75,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/live": {
+      "change": 3,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 3,
+          "complete": 7,
+          "correct": 11,
+          "errors": 25,
+          "misread": 3,
+          "missing": 6,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "always": {
+          "ambiguous": 3,
+          "complete": 7,
+          "correct": 11,
+          "errors": 25,
+          "misread": 3,
+          "missing": 6,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "frozen": {
+          "ambiguous": 2,
+          "complete": 4,
+          "correct": 8,
+          "errors": 30,
+          "misread": 18,
+          "missing": 9,
+          "rejected": 4,
+          "wrong": 1
+        },
+        "full": {
+          "ambiguous": 3,
+          "complete": 7,
+          "correct": 11,
+          "errors": 25,
+          "misread": 3,
+          "missing": 6,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "literal": {
+          "ambiguous": 4,
+          "complete": 7,
+          "correct": 16,
+          "errors": 0,
+          "misread": 0,
+          "missing": 1,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 1,
+          "complete": 4,
+          "correct": 7,
+          "errors": 29,
+          "misread": 9,
+          "missing": 10,
+          "rejected": 5,
+          "wrong": 0
+        },
+        "table": {
+          "ambiguous": 4,
+          "complete": 7,
+          "correct": 16,
+          "errors": 24,
+          "misread": 0,
+          "missing": 1,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 8,
+          "complete": 2,
+          "correct": 8,
+          "errors": 0,
+          "misread": 0,
+          "missing": 9,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 1488
+    },
+    "283000/12_clean": {
+      "change": 35,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 64,
+          "complete": 22,
+          "correct": 82,
+          "errors": 24,
+          "misread": 24,
+          "missing": 105,
+          "rejected": 0,
+          "wrong": 1
+        },
+        "always": {
+          "ambiguous": 64,
+          "complete": 22,
+          "correct": 82,
+          "errors": 24,
+          "misread": 24,
+          "missing": 105,
+          "rejected": 0,
+          "wrong": 1
+        },
+        "frozen": {
+          "ambiguous": 21,
+          "complete": 16,
+          "correct": 41,
+          "errors": 300,
+          "misread": 300,
+          "missing": 146,
+          "rejected": 43,
+          "wrong": 11
+        },
+        "full": {
+          "ambiguous": 64,
+          "complete": 22,
+          "correct": 82,
+          "errors": 24,
+          "misread": 24,
+          "missing": 105,
+          "rejected": 0,
+          "wrong": 1
+        },
+        "literal": {
+          "ambiguous": 64,
+          "complete": 21,
+          "correct": 74,
+          "errors": 0,
+          "misread": 0,
+          "missing": 113,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 48,
+          "complete": 20,
+          "correct": 76,
+          "errors": 130,
+          "misread": 130,
+          "missing": 111,
+          "rejected": 16,
+          "wrong": 12
+        },
+        "table": {
+          "ambiguous": 64,
+          "complete": 21,
+          "correct": 74,
+          "errors": 0,
+          "misread": 0,
+          "missing": 113,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 19,
+          "correct": 46,
+          "errors": 0,
+          "misread": 0,
+          "missing": 141,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/12_false": {
+      "change": 33,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 57,
+          "complete": 31,
+          "correct": 91,
+          "errors": 393,
+          "misread": 27,
+          "missing": 96,
+          "rejected": 7,
+          "wrong": 8
+        },
+        "always": {
+          "ambiguous": 57,
+          "complete": 31,
+          "correct": 91,
+          "errors": 393,
+          "misread": 27,
+          "missing": 96,
+          "rejected": 7,
+          "wrong": 8
+        },
+        "frozen": {
+          "ambiguous": 8,
+          "complete": 15,
+          "correct": 16,
+          "errors": 502,
+          "misread": 286,
+          "missing": 171,
+          "rejected": 55,
+          "wrong": 14
+        },
+        "full": {
+          "ambiguous": 57,
+          "complete": 31,
+          "correct": 91,
+          "errors": 393,
+          "misread": 27,
+          "missing": 96,
+          "rejected": 7,
+          "wrong": 8
+        },
+        "literal": {
+          "ambiguous": 64,
+          "complete": 35,
+          "correct": 122,
+          "errors": 0,
+          "misread": 0,
+          "missing": 65,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 32,
+          "complete": 19,
+          "correct": 73,
+          "errors": 440,
+          "misread": 124,
+          "missing": 114,
+          "rejected": 32,
+          "wrong": 21
+        },
+        "table": {
+          "ambiguous": 64,
+          "complete": 35,
+          "correct": 122,
+          "errors": 384,
+          "misread": 0,
+          "missing": 65,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 19,
+          "correct": 46,
+          "errors": 0,
+          "misread": 0,
+          "missing": 141,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/6_clean": {
+      "change": 30,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 57,
+          "complete": 32,
+          "correct": 74,
+          "errors": 16,
+          "misread": 16,
+          "missing": 42,
+          "rejected": 1,
+          "wrong": 1
+        },
+        "always": {
+          "ambiguous": 57,
+          "complete": 32,
+          "correct": 74,
+          "errors": 16,
+          "misread": 16,
+          "missing": 42,
+          "rejected": 1,
+          "wrong": 1
+        },
+        "frozen": {
+          "ambiguous": 21,
+          "complete": 20,
+          "correct": 49,
+          "errors": 157,
+          "misread": 157,
+          "missing": 67,
+          "rejected": 30,
+          "wrong": 8
+        },
+        "full": {
+          "ambiguous": 57,
+          "complete": 32,
+          "correct": 74,
+          "errors": 16,
+          "misread": 16,
+          "missing": 42,
+          "rejected": 1,
+          "wrong": 1
+        },
+        "literal": {
+          "ambiguous": 60,
+          "complete": 33,
+          "correct": 73,
+          "errors": 0,
+          "misread": 0,
+          "missing": 43,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 47,
+          "complete": 31,
+          "correct": 77,
+          "errors": 62,
+          "misread": 62,
+          "missing": 39,
+          "rejected": 4,
+          "wrong": 6
+        },
+        "table": {
+          "ambiguous": 60,
+          "complete": 33,
+          "correct": 73,
+          "errors": 0,
+          "misread": 0,
+          "missing": 43,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 23,
+          "correct": 51,
+          "errors": 0,
+          "misread": 0,
+          "missing": 65,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/6_false": {
+      "change": 35,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 41,
+          "complete": 38,
+          "correct": 78,
+          "errors": 197,
+          "misread": 15,
+          "missing": 38,
+          "rejected": 8,
+          "wrong": 1
+        },
+        "always": {
+          "ambiguous": 41,
+          "complete": 38,
+          "correct": 78,
+          "errors": 197,
+          "misread": 15,
+          "missing": 38,
+          "rejected": 8,
+          "wrong": 1
+        },
+        "frozen": {
+          "ambiguous": 13,
+          "complete": 16,
+          "correct": 25,
+          "errors": 256,
+          "misread": 146,
+          "missing": 91,
+          "rejected": 44,
+          "wrong": 11
+        },
+        "full": {
+          "ambiguous": 41,
+          "complete": 38,
+          "correct": 78,
+          "errors": 197,
+          "misread": 15,
+          "missing": 38,
+          "rejected": 8,
+          "wrong": 1
+        },
+        "literal": {
+          "ambiguous": 48,
+          "complete": 42,
+          "correct": 91,
+          "errors": 0,
+          "misread": 0,
+          "missing": 25,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 21,
+          "complete": 26,
+          "correct": 52,
+          "errors": 216,
+          "misread": 66,
+          "missing": 64,
+          "rejected": 28,
+          "wrong": 10
+        },
+        "table": {
+          "ambiguous": 48,
+          "complete": 42,
+          "correct": 91,
+          "errors": 192,
+          "misread": 0,
+          "missing": 25,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 23,
+          "correct": 51,
+          "errors": 0,
+          "misread": 0,
+          "missing": 65,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/8_clean": {
+      "change": 36,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 63,
+          "complete": 32,
+          "correct": 71,
+          "errors": 12,
+          "misread": 12,
+          "missing": 48,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "always": {
+          "ambiguous": 63,
+          "complete": 32,
+          "correct": 71,
+          "errors": 12,
+          "misread": 12,
+          "missing": 48,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "frozen": {
+          "ambiguous": 24,
+          "complete": 22,
+          "correct": 35,
+          "errors": 182,
+          "misread": 182,
+          "missing": 84,
+          "rejected": 36,
+          "wrong": 12
+        },
+        "full": {
+          "ambiguous": 63,
+          "complete": 32,
+          "correct": 71,
+          "errors": 12,
+          "misread": 12,
+          "missing": 48,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "literal": {
+          "ambiguous": 64,
+          "complete": 32,
+          "correct": 71,
+          "errors": 0,
+          "misread": 0,
+          "missing": 48,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 54,
+          "complete": 28,
+          "correct": 63,
+          "errors": 72,
+          "misread": 72,
+          "missing": 56,
+          "rejected": 8,
+          "wrong": 8
+        },
+        "table": {
+          "ambiguous": 64,
+          "complete": 32,
+          "correct": 71,
+          "errors": 0,
+          "misread": 0,
+          "missing": 48,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 24,
+          "correct": 44,
+          "errors": 0,
+          "misread": 0,
+          "missing": 75,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/8_false": {
+      "change": 38,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 48,
+          "complete": 38,
+          "correct": 76,
+          "errors": 260,
+          "misread": 16,
+          "missing": 43,
+          "rejected": 6,
+          "wrong": 3
+        },
+        "always": {
+          "ambiguous": 48,
+          "complete": 38,
+          "correct": 76,
+          "errors": 260,
+          "misread": 16,
+          "missing": 43,
+          "rejected": 6,
+          "wrong": 3
+        },
+        "frozen": {
+          "ambiguous": 12,
+          "complete": 17,
+          "correct": 19,
+          "errors": 316,
+          "misread": 192,
+          "missing": 100,
+          "rejected": 46,
+          "wrong": 14
+        },
+        "full": {
+          "ambiguous": 48,
+          "complete": 38,
+          "correct": 76,
+          "errors": 260,
+          "misread": 16,
+          "missing": 43,
+          "rejected": 6,
+          "wrong": 3
+        },
+        "literal": {
+          "ambiguous": 54,
+          "complete": 41,
+          "correct": 88,
+          "errors": 0,
+          "misread": 0,
+          "missing": 31,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 29,
+          "complete": 27,
+          "correct": 47,
+          "errors": 281,
+          "misread": 81,
+          "missing": 72,
+          "rejected": 26,
+          "wrong": 10
+        },
+        "table": {
+          "ambiguous": 54,
+          "complete": 41,
+          "correct": 88,
+          "errors": 256,
+          "misread": 0,
+          "missing": 31,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 24,
+          "correct": 44,
+          "errors": 0,
+          "misread": 0,
+          "missing": 75,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/live": {
+      "change": 3,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 3,
+          "complete": 7,
+          "correct": 11,
+          "errors": 25,
+          "misread": 3,
+          "missing": 6,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "always": {
+          "ambiguous": 3,
+          "complete": 7,
+          "correct": 11,
+          "errors": 25,
+          "misread": 3,
+          "missing": 6,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "frozen": {
+          "ambiguous": 2,
+          "complete": 4,
+          "correct": 8,
+          "errors": 30,
+          "misread": 18,
+          "missing": 9,
+          "rejected": 4,
+          "wrong": 1
+        },
+        "full": {
+          "ambiguous": 3,
+          "complete": 7,
+          "correct": 11,
+          "errors": 25,
+          "misread": 3,
+          "missing": 6,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "literal": {
+          "ambiguous": 4,
+          "complete": 7,
+          "correct": 16,
+          "errors": 0,
+          "misread": 0,
+          "missing": 1,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "order": {
+          "ambiguous": 1,
+          "complete": 4,
+          "correct": 7,
+          "errors": 29,
+          "misread": 9,
+          "missing": 10,
+          "rejected": 5,
+          "wrong": 0
+        },
+        "table": {
+          "ambiguous": 4,
+          "complete": 7,
+          "correct": 16,
+          "errors": 24,
+          "misread": 0,
+          "missing": 1,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 8,
+          "complete": 2,
+          "correct": 8,
+          "errors": 0,
+          "misread": 0,
+          "missing": 9,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 1488
+    }
+  },
+  "keep": false,
+  "turns": [
+    {
+      "active": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "always": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "frozen": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 0,
+        "missed": 192,
+        "noquery": 192
+      },
+      "full": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "order": {
+        "changes": 16,
+        "damage": 0,
+        "groups": 16,
+        "missed": 80,
+        "noquery": 64
+      },
+      "table": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 24,
+        "missed": 0,
+        "noquery": 0
+      }
+    },
+    {
+      "active": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "always": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "frozen": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 0,
+        "missed": 192,
+        "noquery": 192
+      },
+      "full": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "order": {
+        "changes": 20,
+        "damage": 0,
+        "groups": 16,
+        "missed": 88,
+        "noquery": 64
+      },
+      "table": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 24,
+        "missed": 0,
+        "noquery": 0
+      }
+    },
+    {
+      "active": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "always": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "frozen": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 0,
+        "missed": 192,
+        "noquery": 192
+      },
+      "full": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "order": {
+        "changes": 12,
+        "damage": 0,
+        "groups": 16,
+        "missed": 112,
+        "noquery": 64
+      },
+      "table": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 24,
+        "missed": 0,
+        "noquery": 0
+      }
+    },
+    {
+      "active": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "always": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "frozen": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 0,
+        "missed": 192,
+        "noquery": 192
+      },
+      "full": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "order": {
+        "changes": 16,
+        "damage": 0,
+        "groups": 16,
+        "missed": 80,
+        "noquery": 64
+      },
+      "table": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 24,
+        "missed": 0,
+        "noquery": 0
+      }
+    },
+    {
+      "active": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "always": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "frozen": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 0,
+        "missed": 192,
+        "noquery": 192
+      },
+      "full": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "order": {
+        "changes": 16,
+        "damage": 0,
+        "groups": 16,
+        "missed": 64,
+        "noquery": 64
+      },
+      "table": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 24,
+        "missed": 0,
+        "noquery": 0
+      }
+    },
+    {
+      "active": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "always": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "frozen": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 0,
+        "missed": 192,
+        "noquery": 192
+      },
+      "full": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "order": {
+        "changes": 20,
+        "damage": 0,
+        "groups": 24,
+        "missed": 56,
+        "noquery": 0
+      },
+      "table": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 24,
+        "missed": 0,
+        "noquery": 0
+      }
+    },
+    {
+      "active": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "always": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "frozen": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 0,
+        "missed": 192,
+        "noquery": 192
+      },
+      "full": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "order": {
+        "changes": 16,
+        "damage": 0,
+        "groups": 16,
+        "missed": 64,
+        "noquery": 64
+      },
+      "table": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 24,
+        "missed": 0,
+        "noquery": 0
+      }
+    },
+    {
+      "active": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "always": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "frozen": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 0,
+        "missed": 192,
+        "noquery": 192
+      },
+      "full": {
+        "changes": 24,
+        "damage": 0,
+        "groups": 24,
+        "missed": 16,
+        "noquery": 0
+      },
+      "order": {
+        "changes": 16,
+        "damage": 0,
+        "groups": 16,
+        "missed": 64,
+        "noquery": 64
+      },
+      "table": {
+        "changes": 0,
+        "damage": 0,
+        "groups": 24,
+        "missed": 0,
+        "noquery": 0
+      }
+    }
+  ]
+}
