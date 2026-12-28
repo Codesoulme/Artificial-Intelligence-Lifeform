@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1384 · 从最终答案学习可扩展的地址权重](research/softbind_1384/REVIEW.md)**　不枚举排列时，6、12、24 个位置共 36 组全部学对地址，七层树联合正确 2304/2304。附[独立复算](research/softbind_1384/audit.py)和[逐例对照](research/softbind_1384/results/decisions.json.gz)。
+
 **[T1383 · 回访时从问答判断旧约定是否仍然适用](research/revisit_1383/REVIEW.md)**　撤去环境编号后，旧表加权与全部等权均正确识别 24 次回访和 24 次交换，四状态联合均为 4608/4608。附[独立复算](research/revisit_1383/audit.py)和[逐例对照](research/revisit_1383/results/decisions.json.gz)。
 
 **[T1382 · 用同一选择器主动询问并记住连续到来的新布局](research/asklayout_1382/REVIEW.md)**　24 份新布局各用四至六个答案就能确定。按环境编号回访时，全部原题和三次改写均答对。附[独立复算](research/asklayout_1382/audit.py)和[逐例对照](research/asklayout_1382/results/decisions.json.gz)。
