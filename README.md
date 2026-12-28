@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1268 · 新配对下反复更正与恢复旧值](research/cycle_1268/REVIEW.md)**　反复更正的新配对中，二十步全对 32/32 段。已教项错误 0 次，未教目标错误 0 次。达到保留判据。附[独立复算](research/cycle_1268/audit.py)和[逐例对照](research/cycle_1268/results/decisions.json.gz)。
+
 **[T1267 · 当前回执与先前响应的共同约束](research/response_1267/REVIEW.md)**　在 32 段已知交替经历上，十八步全对 32 段。已教项错误由 464 变为 0，未教题错误由 307 变为 0。达到保留判据。附[独立复算](research/response_1267/audit.py)和[逐例对照](research/response_1267/results/decisions.json.gz)。
 
 **[T1266 · 哪些错误能由通道或读出解释](research/breakdown_1266/REVIEW.md)**　加入历史输入核对后，1544 次误开全部消失，未教题仍错 307 次。逐项用答案选两层权重仍有 215 项无解。附[独立复算](research/breakdown_1266/audit.py)和[逐例对照](research/breakdown_1266/results/decisions.json.gz)。
