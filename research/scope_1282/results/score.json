@@ -1,0 +1,8647 @@
+{
+  "checks": {
+    "normal/AB/nn": {
+      "core": true,
+      "counter": false
+    },
+    "normal/AB/nr": {
+      "core": true,
+      "counter": false
+    },
+    "normal/AB/rn": {
+      "core": true,
+      "counter": false
+    },
+    "normal/AB/rr": {
+      "core": true,
+      "counter": false
+    },
+    "normal/BA/nn": {
+      "core": true,
+      "counter": false
+    },
+    "normal/BA/nr": {
+      "core": true,
+      "counter": false
+    },
+    "normal/BA/rn": {
+      "core": true,
+      "counter": false
+    },
+    "normal/BA/rr": {
+      "core": true,
+      "counter": false
+    },
+    "reverse/AB/nn": {
+      "core": true,
+      "counter": false
+    },
+    "reverse/AB/nr": {
+      "core": true,
+      "counter": false
+    },
+    "reverse/AB/rn": {
+      "core": true,
+      "counter": false
+    },
+    "reverse/AB/rr": {
+      "core": true,
+      "counter": false
+    },
+    "reverse/BA/nn": {
+      "core": true,
+      "counter": false
+    },
+    "reverse/BA/nr": {
+      "core": true,
+      "counter": false
+    },
+    "reverse/BA/rn": {
+      "core": true,
+      "counter": false
+    },
+    "reverse/BA/rr": {
+      "core": true,
+      "counter": false
+    }
+  },
+  "groups": {
+    "normal/AB/nn": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 36,
+          "forced": 18,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 468,
+          "refused": 0,
+          "wrongSide": 36
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 36,
+          "forced": 18,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 954,
+          "refused": 0,
+          "wrongSide": 36
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 980,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 936
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 972,
+          "forced": 612,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 36,
+          "wrongSide": 1080
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1452,
+          "forced": 1452,
+          "n": 1944,
+          "pending": 60,
+          "quartets": 123,
+          "refused": 0,
+          "wrongSide": 1884
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1452,
+          "forced": 1452,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 123,
+          "refused": 0,
+          "wrongSide": 1944
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "project": {
+          "errors": 748,
+          "forced": 296,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 224,
+          "refused": 210,
+          "wrongSide": 864
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 732,
+          "forced": 300,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 232,
+          "refused": 196,
+          "wrongSide": 864
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "unchanged": 1944,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1212,
+          "forced": 452,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 112,
+          "refused": 348,
+          "unchanged": 1944,
+          "wrongSide": 1080
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "normal/AB/nr": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 36
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 928,
+          "forced": 594,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 22,
+          "refused": 0,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1452,
+          "forced": 1452,
+          "n": 1944,
+          "pending": 60,
+          "quartets": 123,
+          "refused": 0,
+          "wrongSide": 1884
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1452,
+          "forced": 1452,
+          "n": 1944,
+          "pending": 6,
+          "quartets": 123,
+          "refused": 0,
+          "wrongSide": 1938
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "normal/AB/rn": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 982,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 1908
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 952,
+          "forced": 594,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 10,
+          "refused": 36,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1452,
+          "forced": 1452,
+          "n": 1944,
+          "pending": 60,
+          "quartets": 123,
+          "refused": 0,
+          "wrongSide": 1884
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1272,
+          "forced": 1272,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 168,
+          "refused": 0,
+          "wrongSide": 1944
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 228,
+          "forced": 36,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 372,
+          "refused": 108,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 228,
+          "forced": 36,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 372,
+          "refused": 108,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1716,
+          "forced": 540,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 612,
+          "unchanged": 1944,
+          "wrongSide": 1692
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "normal/AB/rr": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 252,
+          "forced": 36,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 360,
+          "refused": 126,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 252,
+          "forced": 36,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 846,
+          "refused": 126,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 974,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 1008
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 980,
+          "forced": 594,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 54,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1452,
+          "forced": 1452,
+          "n": 1944,
+          "pending": 60,
+          "quartets": 123,
+          "refused": 0,
+          "wrongSide": 1884
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1272,
+          "forced": 1272,
+          "n": 1944,
+          "pending": 22,
+          "quartets": 168,
+          "refused": 0,
+          "wrongSide": 1922
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "project": {
+          "errors": 720,
+          "forced": 198,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 288,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 720,
+          "forced": 198,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 288,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "unchanged": 1944,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1224,
+          "forced": 360,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 117,
+          "refused": 450,
+          "unchanged": 1944,
+          "wrongSide": 1224
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "normal/BA/nn": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 252,
+          "forced": 126,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 360,
+          "refused": 36,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 252,
+          "forced": 126,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 846,
+          "refused": 36,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 974,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 980,
+          "forced": 612,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 36,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1484,
+          "forced": 1484,
+          "n": 1944,
+          "pending": 34,
+          "quartets": 115,
+          "refused": 0,
+          "wrongSide": 1910
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1488,
+          "forced": 1488,
+          "n": 1944,
+          "pending": 28,
+          "quartets": 114,
+          "refused": 0,
+          "wrongSide": 1916
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "project": {
+          "errors": 720,
+          "forced": 288,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 198,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 720,
+          "forced": 288,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 198,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "unchanged": 1944,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1224,
+          "forced": 450,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 117,
+          "refused": 360,
+          "unchanged": 1944,
+          "wrongSide": 1224
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "normal/BA/nr": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 982,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 972,
+          "forced": 612,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 36,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1484,
+          "forced": 1484,
+          "n": 1944,
+          "pending": 34,
+          "quartets": 115,
+          "refused": 0,
+          "wrongSide": 1910
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1488,
+          "forced": 1488,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 114,
+          "refused": 0,
+          "wrongSide": 1944
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 240,
+          "forced": 122,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 366,
+          "refused": 28,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 240,
+          "forced": 122,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 366,
+          "refused": 28,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1704,
+          "forced": 620,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 526,
+          "unchanged": 1944,
+          "wrongSide": 1692
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "normal/BA/rn": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 876,
+          "forced": 596,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 48,
+          "refused": 0,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1484,
+          "forced": 1484,
+          "n": 1944,
+          "pending": 34,
+          "quartets": 115,
+          "refused": 0,
+          "wrongSide": 1910
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1308,
+          "forced": 1308,
+          "n": 1944,
+          "pending": 12,
+          "quartets": 159,
+          "refused": 0,
+          "wrongSide": 1932
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "normal/BA/rr": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 36,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 468,
+          "refused": 18,
+          "wrongSide": 36
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 36,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 954,
+          "refused": 18,
+          "wrongSide": 36
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 980,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 978,
+          "forced": 612,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 42,
+          "wrongSide": 1080
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1484,
+          "forced": 1484,
+          "n": 1944,
+          "pending": 34,
+          "quartets": 115,
+          "refused": 0,
+          "wrongSide": 1910
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1308,
+          "forced": 1308,
+          "n": 1944,
+          "pending": 4,
+          "quartets": 159,
+          "refused": 0,
+          "wrongSide": 1940
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "project": {
+          "errors": 726,
+          "forced": 204,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 237,
+          "refused": 290,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 728,
+          "forced": 210,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 236,
+          "refused": 286,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "unchanged": 1944,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1216,
+          "forced": 362,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 114,
+          "refused": 438,
+          "unchanged": 1944,
+          "wrongSide": 1224
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "reverse/AB/nn": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 252,
+          "forced": 126,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 360,
+          "refused": 36,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 252,
+          "forced": 126,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 846,
+          "refused": 36,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 974,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 1008
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 980,
+          "forced": 612,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 36,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1452,
+          "forced": 1452,
+          "n": 1944,
+          "pending": 40,
+          "quartets": 123,
+          "refused": 0,
+          "wrongSide": 1904
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1452,
+          "forced": 1452,
+          "n": 1944,
+          "pending": 22,
+          "quartets": 123,
+          "refused": 0,
+          "wrongSide": 1922
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "project": {
+          "errors": 720,
+          "forced": 288,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 198,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 720,
+          "forced": 288,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 198,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "unchanged": 1944,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1224,
+          "forced": 450,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 117,
+          "refused": 360,
+          "unchanged": 1944,
+          "wrongSide": 1224
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "reverse/AB/nr": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 982,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 1908
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 972,
+          "forced": 612,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 36,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1452,
+          "forced": 1452,
+          "n": 1944,
+          "pending": 40,
+          "quartets": 123,
+          "refused": 0,
+          "wrongSide": 1904
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1452,
+          "forced": 1452,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 123,
+          "refused": 0,
+          "wrongSide": 1944
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 240,
+          "forced": 122,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 366,
+          "refused": 28,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 240,
+          "forced": 122,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 366,
+          "refused": 28,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1704,
+          "forced": 620,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 526,
+          "unchanged": 1944,
+          "wrongSide": 1692
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "reverse/AB/rn": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 36
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 876,
+          "forced": 596,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 48,
+          "refused": 0,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1452,
+          "forced": 1452,
+          "n": 1944,
+          "pending": 40,
+          "quartets": 123,
+          "refused": 0,
+          "wrongSide": 1904
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1272,
+          "forced": 1272,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 168,
+          "refused": 0,
+          "wrongSide": 1944
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "reverse/AB/rr": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 36,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 468,
+          "refused": 18,
+          "wrongSide": 36
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 36,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 954,
+          "refused": 18,
+          "wrongSide": 36
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 980,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 936
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 978,
+          "forced": 612,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 42,
+          "wrongSide": 1080
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1452,
+          "forced": 1452,
+          "n": 1944,
+          "pending": 40,
+          "quartets": 123,
+          "refused": 0,
+          "wrongSide": 1904
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1272,
+          "forced": 1272,
+          "n": 1944,
+          "pending": 4,
+          "quartets": 168,
+          "refused": 0,
+          "wrongSide": 1940
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "project": {
+          "errors": 738,
+          "forced": 202,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 231,
+          "refused": 300,
+          "wrongSide": 756
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 730,
+          "forced": 208,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 235,
+          "refused": 288,
+          "wrongSide": 756
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "unchanged": 1944,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1214,
+          "forced": 360,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 114,
+          "refused": 440,
+          "unchanged": 1944,
+          "wrongSide": 1188
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "reverse/BA/nn": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 36,
+          "forced": 18,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 468,
+          "refused": 0,
+          "wrongSide": 36
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 36,
+          "forced": 18,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 954,
+          "refused": 0,
+          "wrongSide": 36
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 980,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 972,
+          "forced": 612,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 36,
+          "wrongSide": 1080
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1484,
+          "forced": 1484,
+          "n": 1944,
+          "pending": 52,
+          "quartets": 115,
+          "refused": 0,
+          "wrongSide": 1892
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1488,
+          "forced": 1488,
+          "n": 1944,
+          "pending": 8,
+          "quartets": 114,
+          "refused": 0,
+          "wrongSide": 1936
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "project": {
+          "errors": 722,
+          "forced": 292,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 240,
+          "refused": 198,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 724,
+          "forced": 294,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 239,
+          "refused": 198,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "unchanged": 1944,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1220,
+          "forced": 450,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 115,
+          "refused": 354,
+          "unchanged": 1944,
+          "wrongSide": 1224
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "reverse/BA/nr": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 932,
+          "forced": 596,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 20,
+          "refused": 0,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1484,
+          "forced": 1484,
+          "n": 1944,
+          "pending": 52,
+          "quartets": 115,
+          "refused": 0,
+          "wrongSide": 1892
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1488,
+          "forced": 1488,
+          "n": 1944,
+          "pending": 8,
+          "quartets": 114,
+          "refused": 0,
+          "wrongSide": 1936
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "reverse/BA/rn": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 982,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 950,
+          "forced": 594,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 11,
+          "refused": 36,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1484,
+          "forced": 1484,
+          "n": 1944,
+          "pending": 52,
+          "quartets": 115,
+          "refused": 0,
+          "wrongSide": 1892
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1308,
+          "forced": 1308,
+          "n": 1944,
+          "pending": 4,
+          "quartets": 159,
+          "refused": 0,
+          "wrongSide": 1940
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 224,
+          "forced": 36,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 374,
+          "refused": 108,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 224,
+          "forced": 36,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 374,
+          "refused": 108,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1720,
+          "forced": 540,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 612,
+          "unchanged": 1944,
+          "wrongSide": 1692
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    },
+    "reverse/BA/rr": {
+      "back": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 252,
+          "forced": 36,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 360,
+          "refused": 126,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "base": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 972,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 252,
+          "forced": 36,
+          "n": 3888,
+          "pending": 0,
+          "quartets": 846,
+          "refused": 126,
+          "wrongSide": 252
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 3888,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "combined": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 974,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 0,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 980,
+          "forced": 594,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 54,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "conflict": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 1484,
+          "forced": 1484,
+          "n": 1944,
+          "pending": 52,
+          "quartets": 115,
+          "refused": 0,
+          "wrongSide": 1892
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 1308,
+          "forced": 1308,
+          "n": 1944,
+          "pending": 34,
+          "quartets": 159,
+          "refused": 0,
+          "wrongSide": 1910
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      },
+      "front": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "wrongSide": 1944
+        },
+        "project": {
+          "errors": 720,
+          "forced": 198,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 288,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "gap": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 720,
+          "forced": 198,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 288,
+          "wrongSide": 720
+        },
+        "zero": {
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "wrongSide": 0
+        }
+      },
+      "inverse": {
+        "active": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "adjacent": {
+          "both": 0,
+          "errors": 972,
+          "forced": 324,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 243,
+          "refused": 324,
+          "unchanged": 1944,
+          "wrongSide": 972
+        },
+        "fixed": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        },
+        "known": {
+          "both": 1944,
+          "errors": 0,
+          "forced": 0,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 486,
+          "refused": 0,
+          "unchanged": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "both": 0,
+          "errors": 1944,
+          "forced": 648,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 0,
+          "refused": 648,
+          "unchanged": 1944,
+          "wrongSide": 1944
+        },
+        "project": {
+          "both": 0,
+          "errors": 1224,
+          "forced": 360,
+          "n": 1944,
+          "pending": 0,
+          "quartets": 117,
+          "refused": 450,
+          "unchanged": 1944,
+          "wrongSide": 1224
+        },
+        "zero": {
+          "both": 0,
+          "errors": 1296,
+          "forced": 0,
+          "n": 1944,
+          "pending": 1944,
+          "quartets": 0,
+          "refused": 1296,
+          "unchanged": 1944,
+          "wrongSide": 0
+        }
+      },
+      "old": {
+        "active": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "adjacent": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "fixed": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "known": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "near": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "project": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        },
+        "zero": {
+          "errors": 0,
+          "forced": 0,
+          "n": 6972,
+          "pending": 0,
+          "quartets": 1743,
+          "refused": 0,
+          "wrongSide": 0
+        }
+      }
+    }
+  },
+  "keep": false
+}

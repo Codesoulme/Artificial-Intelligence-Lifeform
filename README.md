@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1282 · 跨词选段能否识别否定和干扰动作](research/scope_1282/REVIEW.md)**　增加三到四次是非答复，跨词选择在受控的插词、组合否定、引文干扰题上每次 7776 句全对，保持 6972 句旧判断。附[独立复算](research/scope_1282/audit.py)和[逐例对照](research/scope_1282/results/decisions.json.gz)。
+
 **[T1281 · 从未标注的句对找新搭配并用二值答复校正](research/acquire_1281/REVIEW.md)**　从 72 条未标注整句找到两组新搭配。每组各问一次正误，16 种设置中每次都答对 3888 句并保持 6972 句旧判断。附[独立复算](research/acquire_1281/audit.py)和[逐例对照](research/acquire_1281/results/decisions.json.gz)。
 
 **[T1280 · 相反用法的分阶段学习与旧判断保持](research/retention_1280/REVIEW.md)**　先后学习“要讲”和“要略过”，投影保护和全量重放在旧题、两种已教用法及混用上各自 6972 句全对。直接更新在先学用法上分别错 778 和 866 句。附[独立复算](research/retention_1280/audit.py)和[逐例对照](research/retention_1280/results/decisions.json.gz)。
