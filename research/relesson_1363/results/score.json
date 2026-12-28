@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "282000/change": true,
+    "282000/controls": true,
+    "282000/match": true,
+    "282000/state": true,
+    "283000/change": true,
+    "283000/controls": true,
+    "283000/match": true,
+    "283000/state": true
+  },
+  "groups": {
+    "282000": {
+      "delay": 488,
+      "errors": 0,
+      "flips": 38,
+      "frozen": 526,
+      "invalid": 0,
+      "live": 640,
+      "low": 0,
+      "relearn": 38,
+      "restored": 8,
+      "reverse": 0,
+      "sameStamp": 0,
+      "slots": 360,
+      "spill": 0,
+      "table": 640,
+      "unsupported": 0,
+      "withdraw": 38
+    },
+    "283000": {
+      "delay": 468,
+      "errors": 0,
+      "flips": 43,
+      "frozen": 511,
+      "invalid": 0,
+      "live": 640,
+      "low": 0,
+      "relearn": 43,
+      "restored": 8,
+      "reverse": 0,
+      "sameStamp": 0,
+      "slots": 360,
+      "spill": 0,
+      "table": 640,
+      "unsupported": 0,
+      "withdraw": 43
+    }
+  },
+  "keep": true
+}

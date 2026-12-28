@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1363 · 四层快状态中的单条更正、撤回与复教](research/relesson_1363/REVIEW.md)**　两起点实测快状态驱动的长请求判断分别有 640 / 640 项与显式表一致，每组 640 项。通过本轮预设条件。附[独立复算](research/relesson_1363/audit.py)和[逐例对照](research/relesson_1363/results/decisions.json.gz)。
+
 **[T1362 · 保留被截断解释的允许范围](research/omitted_1362/REVIEW.md)**　每步概括被丢弃的解释，五标记可判题答对 230 道，共 328 道。六标记答对 226 道，共 352 道。未通过全部条件。附[独立复算](research/omitted_1362/audit.py)和[逐例对照](research/omitted_1362/results/decisions.json.gz)。
 
 **[T1361 · 用有限的教学路径核对长指令预测](research/pathrank_1361/REVIEW.md)**　学习排序在五、六标记中分别保留真实规则 49 / 48 和 46 / 47 次，每档 96 次。未通过全部条件。附[独立复算](research/pathrank_1361/audit.py)和[逐例对照](research/pathrank_1361/results/decisions.json.gz)。
