@@ -1,0 +1,2495 @@
+{
+  "checks": {
+    "282000/10/clean": true,
+    "282000/10/clean/gain": true,
+    "282000/10/swap": true,
+    "282000/12/clean": true,
+    "282000/12/clean/gain": true,
+    "282000/12/swap": true,
+    "282000/14/clean": true,
+    "282000/14/clean/gain": true,
+    "282000/14/swap": true,
+    "282000/8/clean": true,
+    "282000/8/clean/gain": true,
+    "282000/8/swap": true,
+    "283000/10/clean": true,
+    "283000/10/clean/gain": true,
+    "283000/10/swap": true,
+    "283000/12/clean": true,
+    "283000/12/clean/gain": true,
+    "283000/12/swap": true,
+    "283000/14/clean": true,
+    "283000/14/clean/gain": true,
+    "283000/14/swap": true,
+    "283000/8/clean": true,
+    "283000/8/clean/gain": true,
+    "283000/8/swap": true
+  },
+  "groups": {
+    "282000/10/clean": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 75,
+          "correct": 515,
+          "cost": 127,
+          "empty": 0,
+          "many": 16,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 720,
+          "correct": 893,
+          "cost": 720,
+          "empty": 0,
+          "many": 3,
+          "maxAsk": 45,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 92,
+          "correct": 893,
+          "cost": 145,
+          "empty": 0,
+          "many": 3,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 134,
+          "correct": 893,
+          "cost": 134,
+          "empty": 0,
+          "many": 3,
+          "maxAsk": 9,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 126,
+          "correct": 728,
+          "cost": 126,
+          "empty": 0,
+          "many": 10,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 92,
+          "correct": 893,
+          "cost": 145,
+          "empty": 0,
+          "many": 3,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        }
+      }
+    },
+    "282000/10/double": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 86,
+          "correct": 445,
+          "cost": 117,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 6,
+          "over": 893,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 448
+        },
+        "full": {
+          "bits": 720,
+          "correct": 0,
+          "cost": 720,
+          "empty": 16,
+          "many": 0,
+          "maxAsk": 45,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 88,
+          "correct": 464,
+          "cost": 119,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 6,
+          "over": 960,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 496
+        },
+        "long": {
+          "bits": 85,
+          "correct": 497,
+          "cost": 85,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 960,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 463
+        },
+        "single": {
+          "bits": 85,
+          "correct": 497,
+          "cost": 85,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 960,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 463
+        },
+        "table": {
+          "bits": 88,
+          "correct": 464,
+          "cost": 119,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 6,
+          "over": 960,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 496
+        }
+      }
+    },
+    "282000/10/flip": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 80,
+          "correct": 375,
+          "cost": 120,
+          "empty": 0,
+          "many": 9,
+          "maxAsk": 6,
+          "over": 343,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 343
+        },
+        "full": {
+          "bits": 720,
+          "correct": 960,
+          "cost": 720,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 45,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 88,
+          "correct": 463,
+          "cost": 128,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 6,
+          "over": 448,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 448
+        },
+        "long": {
+          "bits": 91,
+          "correct": 449,
+          "cost": 91,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 8,
+          "over": 485,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 485
+        },
+        "single": {
+          "bits": 91,
+          "correct": 449,
+          "cost": 91,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 8,
+          "over": 485,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 485
+        },
+        "table": {
+          "bits": 88,
+          "correct": 463,
+          "cost": 128,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 6,
+          "over": 448,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 448
+        }
+      }
+    },
+    "282000/10/swap": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 85,
+          "correct": 827,
+          "cost": 118,
+          "empty": 0,
+          "many": 4,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 720,
+          "correct": 960,
+          "cost": 720,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 45,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 89,
+          "correct": 960,
+          "cost": 122,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 95,
+          "correct": 960,
+          "cost": 95,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 95,
+          "correct": 960,
+          "cost": 95,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 89,
+          "correct": 960,
+          "cost": 122,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        }
+      }
+    },
+    "282000/12/clean": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 66,
+          "correct": 417,
+          "cost": 128,
+          "empty": 0,
+          "many": 16,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 1056,
+          "correct": 1745,
+          "cost": 1056,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 66,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 110,
+          "correct": 1745,
+          "cost": 176,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 161,
+          "correct": 1745,
+          "cost": 161,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 12,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 128,
+          "correct": 684,
+          "cost": 128,
+          "empty": 0,
+          "many": 16,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 110,
+          "correct": 1745,
+          "cost": 176,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        }
+      }
+    },
+    "282000/12/double": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 82,
+          "correct": 592,
+          "cost": 126,
+          "empty": 0,
+          "many": 10,
+          "maxAsk": 6,
+          "over": 1066,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 474
+        },
+        "full": {
+          "bits": 1056,
+          "correct": 0,
+          "cost": 1056,
+          "empty": 16,
+          "many": 0,
+          "maxAsk": 66,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 99,
+          "correct": 991,
+          "cost": 143,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 1776,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 785
+        },
+        "long": {
+          "bits": 108,
+          "correct": 1094,
+          "cost": 108,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 10,
+          "over": 1776,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 682
+        },
+        "single": {
+          "bits": 104,
+          "correct": 1032,
+          "cost": 104,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 8,
+          "over": 1644,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 612
+        },
+        "table": {
+          "bits": 99,
+          "correct": 991,
+          "cost": 143,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 1776,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 785
+        }
+      }
+    },
+    "282000/12/flip": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 81,
+          "correct": 645,
+          "cost": 125,
+          "empty": 0,
+          "many": 10,
+          "maxAsk": 6,
+          "over": 455,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 455
+        },
+        "full": {
+          "bits": 1056,
+          "correct": 1776,
+          "cost": 1056,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 66,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 100,
+          "correct": 1012,
+          "cost": 144,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 764,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 764
+        },
+        "long": {
+          "bits": 99,
+          "correct": 923,
+          "cost": 99,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 10,
+          "over": 822,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 822
+        },
+        "single": {
+          "bits": 94,
+          "correct": 803,
+          "cost": 94,
+          "empty": 0,
+          "many": 3,
+          "maxAsk": 8,
+          "over": 747,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 747
+        },
+        "table": {
+          "bits": 100,
+          "correct": 1012,
+          "cost": 144,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 764,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 764
+        }
+      }
+    },
+    "282000/12/swap": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 84,
+          "correct": 1121,
+          "cost": 125,
+          "empty": 0,
+          "many": 9,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 1056,
+          "correct": 1776,
+          "cost": 1056,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 66,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 100,
+          "correct": 1776,
+          "cost": 142,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 110,
+          "correct": 1776,
+          "cost": 110,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 10,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 106,
+          "correct": 1652,
+          "cost": 106,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 100,
+          "correct": 1776,
+          "cost": 142,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        }
+      }
+    },
+    "282000/14/clean": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 64,
+          "correct": 237,
+          "cost": 128,
+          "empty": 0,
+          "many": 16,
+          "maxAsk": 4,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 1456,
+          "correct": 2928,
+          "cost": 1456,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 91,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 122,
+          "correct": 2928,
+          "cost": 204,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 198,
+          "correct": 2928,
+          "cost": 198,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 13,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 128,
+          "correct": 251,
+          "cost": 128,
+          "empty": 0,
+          "many": 16,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 122,
+          "correct": 2928,
+          "cost": 204,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        }
+      }
+    },
+    "282000/14/double": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 79,
+          "correct": 913,
+          "cost": 127,
+          "empty": 0,
+          "many": 13,
+          "maxAsk": 6,
+          "over": 1346,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 433
+        },
+        "full": {
+          "bits": 1456,
+          "correct": 0,
+          "cost": 1456,
+          "empty": 16,
+          "many": 0,
+          "maxAsk": 91,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 105,
+          "correct": 1844,
+          "cost": 153,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 2928,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1084
+        },
+        "long": {
+          "bits": 115,
+          "correct": 1767,
+          "cost": 115,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 9,
+          "over": 2928,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1161
+        },
+        "single": {
+          "bits": 114,
+          "correct": 1718,
+          "cost": 114,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 8,
+          "over": 2819,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1101
+        },
+        "table": {
+          "bits": 105,
+          "correct": 1844,
+          "cost": 153,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 2928,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1084
+        }
+      }
+    },
+    "282000/14/flip": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 79,
+          "correct": 815,
+          "cost": 126,
+          "empty": 0,
+          "many": 13,
+          "maxAsk": 6,
+          "over": 455,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 455
+        },
+        "full": {
+          "bits": 1456,
+          "correct": 2928,
+          "cost": 1456,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 91,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 108,
+          "correct": 1746,
+          "cost": 158,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 1182,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1182
+        },
+        "long": {
+          "bits": 100,
+          "correct": 1635,
+          "cost": 100,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 11,
+          "over": 1293,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1293
+        },
+        "single": {
+          "bits": 96,
+          "correct": 1497,
+          "cost": 96,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 8,
+          "over": 1161,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1161
+        },
+        "table": {
+          "bits": 108,
+          "correct": 1746,
+          "cost": 158,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 1182,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1182
+        }
+      }
+    },
+    "282000/14/swap": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 82,
+          "correct": 1578,
+          "cost": 127,
+          "empty": 0,
+          "many": 12,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 1456,
+          "correct": 2928,
+          "cost": 1456,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 91,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 104,
+          "correct": 2928,
+          "cost": 151,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 116,
+          "correct": 2928,
+          "cost": 116,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 13,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 108,
+          "correct": 2590,
+          "cost": 108,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 104,
+          "correct": 2928,
+          "cost": 151,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        }
+      }
+    },
+    "282000/8/clean": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 74,
+          "correct": 376,
+          "cost": 113,
+          "empty": 0,
+          "many": 6,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 448,
+          "correct": 388,
+          "cost": 448,
+          "empty": 0,
+          "many": 5,
+          "maxAsk": 28,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 75,
+          "correct": 388,
+          "cost": 114,
+          "empty": 0,
+          "many": 5,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 99,
+          "correct": 388,
+          "cost": 99,
+          "empty": 0,
+          "many": 5,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 99,
+          "correct": 388,
+          "cost": 99,
+          "empty": 0,
+          "many": 5,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 75,
+          "correct": 388,
+          "cost": 114,
+          "empty": 0,
+          "many": 5,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        }
+      }
+    },
+    "282000/8/double": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 75,
+          "correct": 194,
+          "cost": 100,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 5,
+          "over": 436,
+          "total": 896,
+          "valid": 448,
+          "wrong": 242
+        },
+        "full": {
+          "bits": 448,
+          "correct": 0,
+          "cost": 448,
+          "empty": 16,
+          "many": 0,
+          "maxAsk": 28,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 75,
+          "correct": 194,
+          "cost": 100,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 5,
+          "over": 436,
+          "total": 896,
+          "valid": 448,
+          "wrong": 242
+        },
+        "long": {
+          "bits": 72,
+          "correct": 193,
+          "cost": 72,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 6,
+          "over": 436,
+          "total": 896,
+          "valid": 448,
+          "wrong": 243
+        },
+        "single": {
+          "bits": 72,
+          "correct": 193,
+          "cost": 72,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 6,
+          "over": 436,
+          "total": 896,
+          "valid": 448,
+          "wrong": 243
+        },
+        "table": {
+          "bits": 75,
+          "correct": 194,
+          "cost": 100,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 5,
+          "over": 436,
+          "total": 896,
+          "valid": 448,
+          "wrong": 242
+        }
+      }
+    },
+    "282000/8/flip": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 78,
+          "correct": 189,
+          "cost": 107,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 5,
+          "over": 259,
+          "total": 896,
+          "valid": 448,
+          "wrong": 259
+        },
+        "full": {
+          "bits": 448,
+          "correct": 448,
+          "cost": 448,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 28,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 78,
+          "correct": 189,
+          "cost": 107,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 5,
+          "over": 259,
+          "total": 896,
+          "valid": 448,
+          "wrong": 259
+        },
+        "long": {
+          "bits": 80,
+          "correct": 171,
+          "cost": 80,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 6,
+          "over": 277,
+          "total": 896,
+          "valid": 448,
+          "wrong": 277
+        },
+        "single": {
+          "bits": 80,
+          "correct": 171,
+          "cost": 80,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 6,
+          "over": 277,
+          "total": 896,
+          "valid": 448,
+          "wrong": 277
+        },
+        "table": {
+          "bits": 78,
+          "correct": 189,
+          "cost": 107,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 5,
+          "over": 259,
+          "total": 896,
+          "valid": 448,
+          "wrong": 259
+        }
+      }
+    },
+    "282000/8/swap": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 80,
+          "correct": 448,
+          "cost": 109,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 448,
+          "correct": 448,
+          "cost": 448,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 28,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 80,
+          "correct": 448,
+          "cost": 109,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 81,
+          "correct": 448,
+          "cost": 81,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 81,
+          "correct": 448,
+          "cost": 81,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 80,
+          "correct": 448,
+          "cost": 109,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        }
+      }
+    },
+    "283000/10/clean": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 75,
+          "correct": 515,
+          "cost": 127,
+          "empty": 0,
+          "many": 16,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 720,
+          "correct": 893,
+          "cost": 720,
+          "empty": 0,
+          "many": 3,
+          "maxAsk": 45,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 92,
+          "correct": 893,
+          "cost": 145,
+          "empty": 0,
+          "many": 3,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 134,
+          "correct": 893,
+          "cost": 134,
+          "empty": 0,
+          "many": 3,
+          "maxAsk": 9,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 126,
+          "correct": 728,
+          "cost": 126,
+          "empty": 0,
+          "many": 10,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 92,
+          "correct": 893,
+          "cost": 145,
+          "empty": 0,
+          "many": 3,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        }
+      }
+    },
+    "283000/10/double": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 86,
+          "correct": 445,
+          "cost": 117,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 6,
+          "over": 893,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 448
+        },
+        "full": {
+          "bits": 720,
+          "correct": 0,
+          "cost": 720,
+          "empty": 16,
+          "many": 0,
+          "maxAsk": 45,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 88,
+          "correct": 464,
+          "cost": 119,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 6,
+          "over": 960,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 496
+        },
+        "long": {
+          "bits": 85,
+          "correct": 497,
+          "cost": 85,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 960,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 463
+        },
+        "single": {
+          "bits": 85,
+          "correct": 497,
+          "cost": 85,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 960,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 463
+        },
+        "table": {
+          "bits": 88,
+          "correct": 464,
+          "cost": 119,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 6,
+          "over": 960,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 496
+        }
+      }
+    },
+    "283000/10/flip": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 80,
+          "correct": 375,
+          "cost": 120,
+          "empty": 0,
+          "many": 9,
+          "maxAsk": 6,
+          "over": 343,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 343
+        },
+        "full": {
+          "bits": 720,
+          "correct": 960,
+          "cost": 720,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 45,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 88,
+          "correct": 463,
+          "cost": 128,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 6,
+          "over": 448,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 448
+        },
+        "long": {
+          "bits": 91,
+          "correct": 449,
+          "cost": 91,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 8,
+          "over": 485,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 485
+        },
+        "single": {
+          "bits": 91,
+          "correct": 449,
+          "cost": 91,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 8,
+          "over": 485,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 485
+        },
+        "table": {
+          "bits": 88,
+          "correct": 463,
+          "cost": 128,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 6,
+          "over": 448,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 448
+        }
+      }
+    },
+    "283000/10/swap": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 85,
+          "correct": 827,
+          "cost": 118,
+          "empty": 0,
+          "many": 4,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 720,
+          "correct": 960,
+          "cost": 720,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 45,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 89,
+          "correct": 960,
+          "cost": 122,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 95,
+          "correct": 960,
+          "cost": 95,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 95,
+          "correct": 960,
+          "cost": 95,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 89,
+          "correct": 960,
+          "cost": 122,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 1920,
+          "valid": 960,
+          "wrong": 0
+        }
+      }
+    },
+    "283000/12/clean": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 66,
+          "correct": 417,
+          "cost": 128,
+          "empty": 0,
+          "many": 16,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 1056,
+          "correct": 1745,
+          "cost": 1056,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 66,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 110,
+          "correct": 1745,
+          "cost": 176,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 161,
+          "correct": 1745,
+          "cost": 161,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 12,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 128,
+          "correct": 684,
+          "cost": 128,
+          "empty": 0,
+          "many": 16,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 110,
+          "correct": 1745,
+          "cost": 176,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        }
+      }
+    },
+    "283000/12/double": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 82,
+          "correct": 592,
+          "cost": 126,
+          "empty": 0,
+          "many": 10,
+          "maxAsk": 6,
+          "over": 1066,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 474
+        },
+        "full": {
+          "bits": 1056,
+          "correct": 0,
+          "cost": 1056,
+          "empty": 16,
+          "many": 0,
+          "maxAsk": 66,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 99,
+          "correct": 991,
+          "cost": 143,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 1776,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 785
+        },
+        "long": {
+          "bits": 108,
+          "correct": 1094,
+          "cost": 108,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 10,
+          "over": 1776,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 682
+        },
+        "single": {
+          "bits": 104,
+          "correct": 1032,
+          "cost": 104,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 8,
+          "over": 1644,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 612
+        },
+        "table": {
+          "bits": 99,
+          "correct": 991,
+          "cost": 143,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 1776,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 785
+        }
+      }
+    },
+    "283000/12/flip": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 81,
+          "correct": 645,
+          "cost": 125,
+          "empty": 0,
+          "many": 10,
+          "maxAsk": 6,
+          "over": 455,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 455
+        },
+        "full": {
+          "bits": 1056,
+          "correct": 1776,
+          "cost": 1056,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 66,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 100,
+          "correct": 1012,
+          "cost": 144,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 764,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 764
+        },
+        "long": {
+          "bits": 99,
+          "correct": 923,
+          "cost": 99,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 10,
+          "over": 822,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 822
+        },
+        "single": {
+          "bits": 94,
+          "correct": 803,
+          "cost": 94,
+          "empty": 0,
+          "many": 3,
+          "maxAsk": 8,
+          "over": 747,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 747
+        },
+        "table": {
+          "bits": 100,
+          "correct": 1012,
+          "cost": 144,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 764,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 764
+        }
+      }
+    },
+    "283000/12/swap": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 84,
+          "correct": 1121,
+          "cost": 125,
+          "empty": 0,
+          "many": 9,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 1056,
+          "correct": 1776,
+          "cost": 1056,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 66,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 100,
+          "correct": 1776,
+          "cost": 142,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 110,
+          "correct": 1776,
+          "cost": 110,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 10,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 106,
+          "correct": 1652,
+          "cost": 106,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 100,
+          "correct": 1776,
+          "cost": 142,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 3520,
+          "valid": 1776,
+          "wrong": 0
+        }
+      }
+    },
+    "283000/14/clean": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 64,
+          "correct": 237,
+          "cost": 128,
+          "empty": 0,
+          "many": 16,
+          "maxAsk": 4,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 1456,
+          "correct": 2928,
+          "cost": 1456,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 91,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 122,
+          "correct": 2928,
+          "cost": 204,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 198,
+          "correct": 2928,
+          "cost": 198,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 13,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 128,
+          "correct": 251,
+          "cost": 128,
+          "empty": 0,
+          "many": 16,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 122,
+          "correct": 2928,
+          "cost": 204,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        }
+      }
+    },
+    "283000/14/double": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 79,
+          "correct": 913,
+          "cost": 127,
+          "empty": 0,
+          "many": 13,
+          "maxAsk": 6,
+          "over": 1346,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 433
+        },
+        "full": {
+          "bits": 1456,
+          "correct": 0,
+          "cost": 1456,
+          "empty": 16,
+          "many": 0,
+          "maxAsk": 91,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 105,
+          "correct": 1844,
+          "cost": 153,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 2928,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1084
+        },
+        "long": {
+          "bits": 115,
+          "correct": 1767,
+          "cost": 115,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 9,
+          "over": 2928,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1161
+        },
+        "single": {
+          "bits": 114,
+          "correct": 1718,
+          "cost": 114,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 8,
+          "over": 2819,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1101
+        },
+        "table": {
+          "bits": 105,
+          "correct": 1844,
+          "cost": 153,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 2928,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1084
+        }
+      }
+    },
+    "283000/14/flip": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 79,
+          "correct": 815,
+          "cost": 126,
+          "empty": 0,
+          "many": 13,
+          "maxAsk": 6,
+          "over": 455,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 455
+        },
+        "full": {
+          "bits": 1456,
+          "correct": 2928,
+          "cost": 1456,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 91,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 108,
+          "correct": 1746,
+          "cost": 158,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 1182,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1182
+        },
+        "long": {
+          "bits": 100,
+          "correct": 1635,
+          "cost": 100,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 11,
+          "over": 1293,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1293
+        },
+        "single": {
+          "bits": 96,
+          "correct": 1497,
+          "cost": 96,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 8,
+          "over": 1161,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1161
+        },
+        "table": {
+          "bits": 108,
+          "correct": 1746,
+          "cost": 158,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 1182,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 1182
+        }
+      }
+    },
+    "283000/14/swap": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 82,
+          "correct": 1578,
+          "cost": 127,
+          "empty": 0,
+          "many": 12,
+          "maxAsk": 6,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 1456,
+          "correct": 2928,
+          "cost": 1456,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 91,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 104,
+          "correct": 2928,
+          "cost": 151,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 116,
+          "correct": 2928,
+          "cost": 116,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 13,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 108,
+          "correct": 2590,
+          "cost": 108,
+          "empty": 0,
+          "many": 2,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 104,
+          "correct": 2928,
+          "cost": 151,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 8,
+          "over": 0,
+          "total": 5824,
+          "valid": 2928,
+          "wrong": 0
+        }
+      }
+    },
+    "283000/8/clean": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 74,
+          "correct": 376,
+          "cost": 113,
+          "empty": 0,
+          "many": 6,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 448,
+          "correct": 388,
+          "cost": 448,
+          "empty": 0,
+          "many": 5,
+          "maxAsk": 28,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 75,
+          "correct": 388,
+          "cost": 114,
+          "empty": 0,
+          "many": 5,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 99,
+          "correct": 388,
+          "cost": 99,
+          "empty": 0,
+          "many": 5,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 99,
+          "correct": 388,
+          "cost": 99,
+          "empty": 0,
+          "many": 5,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 75,
+          "correct": 388,
+          "cost": 114,
+          "empty": 0,
+          "many": 5,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        }
+      }
+    },
+    "283000/8/double": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 75,
+          "correct": 194,
+          "cost": 100,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 5,
+          "over": 436,
+          "total": 896,
+          "valid": 448,
+          "wrong": 242
+        },
+        "full": {
+          "bits": 448,
+          "correct": 0,
+          "cost": 448,
+          "empty": 16,
+          "many": 0,
+          "maxAsk": 28,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 75,
+          "correct": 194,
+          "cost": 100,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 5,
+          "over": 436,
+          "total": 896,
+          "valid": 448,
+          "wrong": 242
+        },
+        "long": {
+          "bits": 72,
+          "correct": 193,
+          "cost": 72,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 6,
+          "over": 436,
+          "total": 896,
+          "valid": 448,
+          "wrong": 243
+        },
+        "single": {
+          "bits": 72,
+          "correct": 193,
+          "cost": 72,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 6,
+          "over": 436,
+          "total": 896,
+          "valid": 448,
+          "wrong": 243
+        },
+        "table": {
+          "bits": 75,
+          "correct": 194,
+          "cost": 100,
+          "empty": 0,
+          "many": 1,
+          "maxAsk": 5,
+          "over": 436,
+          "total": 896,
+          "valid": 448,
+          "wrong": 242
+        }
+      }
+    },
+    "283000/8/flip": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 78,
+          "correct": 189,
+          "cost": 107,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 5,
+          "over": 259,
+          "total": 896,
+          "valid": 448,
+          "wrong": 259
+        },
+        "full": {
+          "bits": 448,
+          "correct": 448,
+          "cost": 448,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 28,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 78,
+          "correct": 189,
+          "cost": 107,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 5,
+          "over": 259,
+          "total": 896,
+          "valid": 448,
+          "wrong": 259
+        },
+        "long": {
+          "bits": 80,
+          "correct": 171,
+          "cost": 80,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 6,
+          "over": 277,
+          "total": 896,
+          "valid": 448,
+          "wrong": 277
+        },
+        "single": {
+          "bits": 80,
+          "correct": 171,
+          "cost": 80,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 6,
+          "over": 277,
+          "total": 896,
+          "valid": 448,
+          "wrong": 277
+        },
+        "table": {
+          "bits": 78,
+          "correct": 189,
+          "cost": 107,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 5,
+          "over": 259,
+          "total": 896,
+          "valid": 448,
+          "wrong": 259
+        }
+      }
+    },
+    "283000/8/swap": {
+      "diff": 0,
+      "variants": {
+        "effort": {
+          "bits": 80,
+          "correct": 448,
+          "cost": 109,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "full": {
+          "bits": 448,
+          "correct": 448,
+          "cost": 448,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 28,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "joint": {
+          "bits": 80,
+          "correct": 448,
+          "cost": 109,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "long": {
+          "bits": 81,
+          "correct": 448,
+          "cost": 81,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "single": {
+          "bits": 81,
+          "correct": 448,
+          "cost": 81,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 7,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        },
+        "table": {
+          "bits": 80,
+          "correct": 448,
+          "cost": 109,
+          "empty": 0,
+          "many": 0,
+          "maxAsk": 5,
+          "over": 0,
+          "total": 896,
+          "valid": 448,
+          "wrong": 0
+        }
+      }
+    }
+  },
+  "keep": true
+}
