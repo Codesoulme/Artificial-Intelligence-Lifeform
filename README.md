@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1368 · 未知错误数量下的多处撤销与证据保留](research/multiedit_1368/REVIEW.md)**　两起点在共同的 768 份新教学中分别恢复 1129 / 1129 个有充分依据的位置，误撤销 0 / 0 次。通过本轮预设条件。附[独立复算](research/multiedit_1368/audit.py)和[逐例对照](research/multiedit_1368/results/decisions.json.gz)。
+
 **[T1367 · 从成对反馈学习撤销位置并在四层副本上重放](research/pairloc_1367/REVIEW.md)**　两个起点在六位、八位测试分别找回 201 / 201 和 207 / 207 个可定位项。通过本轮单错条件。附[独立复算](research/pairloc_1367/audit.py)和[逐例对照](research/pairloc_1367/results/decisions.json.gz)。
 
 **[T1366 · 交错更正后只撤销一处并保留另一处](research/keepedit_1366/REVIEW.md)**　撤销 A 后，局部重放保住 B 共 64/64 次，直接回填为 0/64 次。通过本轮预设条件。附[独立复算](research/keepedit_1366/audit.py)和[逐例对照](research/keepedit_1366/results/decisions.json.gz)。
