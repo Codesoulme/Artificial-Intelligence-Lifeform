@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1388 · 从反馈补出两张表都缺少的操作解释](research/opmatch_1388/REVIEW.md)**　补出相容操作表后，追加 44 问，变化侧联合正确 3928/4608，旧二选一为 3771。附[独立复算](research/opmatch_1388/audit.py)和[逐例对照](research/opmatch_1388/results/decisions.json.gz)。
+
 **[T1387 · 用一次追加反馈区分冲突的地址表](research/onequery_1387/REVIEW.md)**　主动法在 96 个场景追加 19 问，变化侧联合正确 4553/4608，随机一问与不提问均为 4398，均匀随机期望 4414.28。附[独立复算](research/onequery_1387/audit.py)和[逐例对照](research/onequery_1387/results/decisions.json.gz)。
 
 **[T1386 · 用行列归一化保护未变位置](research/softassign_1386/REVIEW.md)**　三项轮换后，行列归一化让稳定位置的误改从 33 降到 3，联合正确从 756 升至 2212/2304，仍低于交换搜索的 2304。附[独立复算](research/softassign_1386/audit.py)和[逐例对照](research/softassign_1386/results/decisions.json.gz)。
