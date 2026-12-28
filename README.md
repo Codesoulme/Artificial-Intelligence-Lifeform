@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1350 · 部分对象变化与旧规律恢复时的分组记忆](research/regimes_1350/REVIEW.md)**　分组推断在六选一的全程代价为 5198 / 5178，逐档更新为 5257 / 5219。八选一相应代价为 4888 / 4868 与 4926 / 4952。未通过全部条件。附[独立复算](research/regimes_1350/audit.py)和[逐例对照](research/regimes_1350/results/decisions.json.gz)。
+
 **[T1349 · 只用可见线索和延迟核实校准复核来源](research/cuefit_1349/REVIEW.md)**　线索反转后，六选一在线修正的后半程代价为 2514 / 2518，冻结表为 2618 / 2559。八选一在线修正为 2544 / 2559，冻结表为 2663 / 2666。通过本轮预设条件。附[独立复算](research/cuefit_1349/audit.py)和[逐例对照](research/cuefit_1349/results/decisions.json.gz)。
 
 **[T1348 · 按预期代价选题能否改善连续复核](research/utility_1348/REVIEW.md)**　每档 8192 题，代价选题在六选一的总代价为 4909 / 4907，八选一为 5096 / 5090。无记忆代价选题分别为 4964 / 4958 和 5113 / 5110。通过本轮预设条件。附[独立复算](research/utility_1348/audit.py)和[逐例对照](research/utility_1348/results/decisions.json.gz)。
