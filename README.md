@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1341 · 同值报告的独立性与撤回范围](research/provenance_1341/REVIEW.md)**　一半转述组撤回甲后，按群体比例隔离乙，残留副本 0 份，同时隔离了 2049/6145 份独立报告。未通过全部条件。附[独立复算](research/provenance_1341/audit.py)和[逐例对照](research/provenance_1341/results/decisions.json.gz)。
+
 **[T1340 · 从历史反馈估计来源可靠性并局部撤回](research/sources_1340/REVIEW.md)**　变化后的 4608 题中，逐来源过滤答对 3127 和 3096 题，误答 228 和 218 题，暂缓 1253 和 1294 题。撤回指定来源后，未涉及该来源的题目有 0 处变化。通过本轮条件。附[独立复算](research/sources_1340/audit.py)和[逐例对照](research/sources_1340/results/decisions.json.gz)。
 
 **[T1339 · 稳定保持与及时改判能否同时实现](research/reversals_1339/REVIEW.md)**　512 对样本在八条正负相抵的反馈后，混合训练保留了 275 和 390 对正确区分。规律反转八条后判对 408 和 381 对，十六条后为 465 和 482 对。未通过全部条件。附[独立复算](research/reversals_1339/audit.py)和[逐例对照](research/reversals_1339/results/decisions.json.gz)。
