@@ -1,0 +1,109 @@
+{
+  "checks": {
+    "282000/live": true,
+    "282000/pop": true,
+    "282000/single": true,
+    "282000/storage": true,
+    "283000/live": true,
+    "283000/pop": true,
+    "283000/single": true,
+    "283000/storage": true
+  },
+  "groups": {
+    "282000": {
+      "both": 22,
+      "damage": 0,
+      "diff": 0,
+      "faults": 0,
+      "metrics": {
+        "frozen": [
+          0,
+          0,
+          128
+        ],
+        "live": [
+          128,
+          0,
+          0
+        ],
+        "shift": [
+          31,
+          11,
+          86
+        ],
+        "table": [
+          128,
+          0,
+          0
+        ]
+      },
+      "pairs": 22,
+      "sums": {
+        "active": [
+          1024,
+          0
+        ],
+        "fixed": [
+          687,
+          0
+        ],
+        "random": [
+          21767,
+          0
+        ],
+        "single": [
+          1024,
+          0
+        ]
+      }
+    },
+    "283000": {
+      "both": 15,
+      "damage": 0,
+      "diff": 0,
+      "faults": 0,
+      "metrics": {
+        "frozen": [
+          0,
+          0,
+          128
+        ],
+        "live": [
+          128,
+          0,
+          0
+        ],
+        "shift": [
+          18,
+          14,
+          96
+        ],
+        "table": [
+          128,
+          0,
+          0
+        ]
+      },
+      "pairs": 15,
+      "sums": {
+        "active": [
+          1024,
+          0
+        ],
+        "fixed": [
+          707,
+          0
+        ],
+        "random": [
+          20853,
+          0
+        ],
+        "single": [
+          1024,
+          0
+        ]
+      }
+    }
+  },
+  "keep": true
+}
