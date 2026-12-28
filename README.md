@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1376 · 从名称上下文学习区分现用列和引文](research/mention_1376/REVIEW.md)**　三类新题中，学习选择器在新名称上选对 22/24 次，结合个人参数答对 8448/9216 次。手写法分别为 18/24 和 6912/9216。未通过全部条件。附[独立复算](research/mention_1376/audit.py)和[逐例对照](research/mention_1376/results/decisions.json.gz)。
+
 **[T1375 · 从未标注回执提取个人标记并检验确认的作用](research/recurring_1375/REVIEW.md)**　三问后，普通分歧题答对 2304/2304 次，含原列名的干扰题答对 384/768 次。跳过正确确认的对照分别答对 1808 和 384 次。未通过全部条件。附[独立复算](research/recurring_1375/audit.py)和[逐例对照](research/recurring_1375/results/decisions.json.gz)。
 
 **[T1374 · 三次自主选题能否学会个人约定并保持旧判断](research/convention_1374/REVIEW.md)**　三问后，主法在 3072 次分歧判断中答对 2944 次，冻结答对 1536 次，顺序三问答对 2464 次。主法损伤旧判断 0 次。未通过全部条件。附[独立复算](research/convention_1374/audit.py)和[逐例对照](research/convention_1374/results/decisions.json.gz)。

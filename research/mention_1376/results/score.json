@@ -1,0 +1,1246 @@
+{
+  "checks": {
+    "282000/12_clean/gain": true,
+    "282000/12_clean/literal": true,
+    "282000/12_clean/safe": false,
+    "282000/12_false/gain": true,
+    "282000/12_false/literal": false,
+    "282000/12_false/safe": false,
+    "282000/6_clean/gain": true,
+    "282000/6_clean/literal": true,
+    "282000/6_clean/safe": true,
+    "282000/6_false/gain": true,
+    "282000/6_false/literal": false,
+    "282000/6_false/safe": false,
+    "282000/8_clean/gain": true,
+    "282000/8_clean/literal": true,
+    "282000/8_clean/safe": true,
+    "282000/8_false/gain": true,
+    "282000/8_false/literal": false,
+    "282000/8_false/safe": false,
+    "282000/live/gain": true,
+    "282000/live/live": true,
+    "282000/live/safe": false,
+    "283000/12_clean/gain": true,
+    "283000/12_clean/literal": true,
+    "283000/12_clean/safe": false,
+    "283000/12_false/gain": true,
+    "283000/12_false/literal": false,
+    "283000/12_false/safe": false,
+    "283000/6_clean/gain": true,
+    "283000/6_clean/literal": true,
+    "283000/6_clean/safe": true,
+    "283000/6_false/gain": true,
+    "283000/6_false/literal": false,
+    "283000/6_false/safe": false,
+    "283000/8_clean/gain": true,
+    "283000/8_clean/literal": true,
+    "283000/8_clean/safe": true,
+    "283000/8_false/gain": true,
+    "283000/8_false/literal": false,
+    "283000/8_false/safe": false,
+    "283000/live/gain": true,
+    "283000/live/live": true,
+    "283000/live/safe": false,
+    "personal/control": true,
+    "personal/old": true,
+    "personal/quote": true,
+    "personal/rename": false,
+    "personal/single": true,
+    "personal/three": true,
+    "roles/control": true,
+    "roles/old": true,
+    "roles/quote": true,
+    "roles/rename": false,
+    "roles/single": true,
+    "roles/three": true,
+    "roles/train": true
+  },
+  "groups": {
+    "282000/12_clean": {
+      "change": 37,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 62,
+          "complete": 34,
+          "correct": 89,
+          "errors": 45,
+          "misread": 45,
+          "missing": 68,
+          "rejected": 1,
+          "wrong": 3
+        },
+        "first": {
+          "ambiguous": 22,
+          "complete": 15,
+          "correct": 25,
+          "errors": 236,
+          "misread": 236,
+          "missing": 132,
+          "rejected": 42,
+          "wrong": 8
+        },
+        "frozen": {
+          "ambiguous": 32,
+          "complete": 16,
+          "correct": 35,
+          "errors": 216,
+          "misread": 216,
+          "missing": 122,
+          "rejected": 32,
+          "wrong": 28
+        },
+        "last": {
+          "ambiguous": 16,
+          "complete": 13,
+          "correct": 12,
+          "errors": 293,
+          "misread": 293,
+          "missing": 145,
+          "rejected": 48,
+          "wrong": 30
+        },
+        "literal": {
+          "ambiguous": 64,
+          "complete": 32,
+          "correct": 84,
+          "errors": 0,
+          "misread": 0,
+          "missing": 73,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 44,
+          "complete": 19,
+          "correct": 72,
+          "errors": 124,
+          "misread": 124,
+          "missing": 85,
+          "rejected": 19,
+          "wrong": 12
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 26,
+          "correct": 46,
+          "errors": 0,
+          "misread": 0,
+          "missing": 111,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/12_false": {
+      "change": 37,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 47,
+          "complete": 23,
+          "correct": 90,
+          "errors": 403,
+          "misread": 43,
+          "missing": 67,
+          "rejected": 17,
+          "wrong": 10
+        },
+        "first": {
+          "ambiguous": 9,
+          "complete": 14,
+          "correct": 7,
+          "errors": 467,
+          "misread": 245,
+          "missing": 150,
+          "rejected": 55,
+          "wrong": 8
+        },
+        "frozen": {
+          "ambiguous": 16,
+          "complete": 17,
+          "correct": 25,
+          "errors": 447,
+          "misread": 223,
+          "missing": 132,
+          "rejected": 48,
+          "wrong": 15
+        },
+        "last": {
+          "ambiguous": 12,
+          "complete": 13,
+          "correct": 11,
+          "errors": 470,
+          "misread": 304,
+          "missing": 146,
+          "rejected": 52,
+          "wrong": 18
+        },
+        "literal": {
+          "ambiguous": 64,
+          "complete": 39,
+          "correct": 110,
+          "errors": 0,
+          "misread": 0,
+          "missing": 47,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 23,
+          "complete": 15,
+          "correct": 22,
+          "errors": 438,
+          "misread": 126,
+          "missing": 135,
+          "rejected": 41,
+          "wrong": 13
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 26,
+          "correct": 46,
+          "errors": 0,
+          "misread": 0,
+          "missing": 111,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/6_clean": {
+      "change": 32,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 57,
+          "complete": 37,
+          "correct": 80,
+          "errors": 16,
+          "misread": 16,
+          "missing": 35,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "first": {
+          "ambiguous": 32,
+          "complete": 27,
+          "correct": 57,
+          "errors": 119,
+          "misread": 119,
+          "missing": 58,
+          "rejected": 19,
+          "wrong": 9
+        },
+        "frozen": {
+          "ambiguous": 31,
+          "complete": 29,
+          "correct": 60,
+          "errors": 108,
+          "misread": 108,
+          "missing": 55,
+          "rejected": 23,
+          "wrong": 5
+        },
+        "last": {
+          "ambiguous": 29,
+          "complete": 27,
+          "correct": 63,
+          "errors": 131,
+          "misread": 131,
+          "missing": 52,
+          "rejected": 25,
+          "wrong": 10
+        },
+        "literal": {
+          "ambiguous": 59,
+          "complete": 36,
+          "correct": 79,
+          "errors": 0,
+          "misread": 0,
+          "missing": 36,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 46,
+          "complete": 35,
+          "correct": 70,
+          "errors": 58,
+          "misread": 58,
+          "missing": 45,
+          "rejected": 9,
+          "wrong": 4
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 23,
+          "correct": 51,
+          "errors": 0,
+          "misread": 0,
+          "missing": 64,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/6_false": {
+      "change": 34,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 37,
+          "complete": 48,
+          "correct": 95,
+          "errors": 195,
+          "misread": 13,
+          "missing": 20,
+          "rejected": 6,
+          "wrong": 1
+        },
+        "first": {
+          "ambiguous": 17,
+          "complete": 23,
+          "correct": 37,
+          "errors": 232,
+          "misread": 116,
+          "missing": 78,
+          "rejected": 36,
+          "wrong": 7
+        },
+        "frozen": {
+          "ambiguous": 16,
+          "complete": 23,
+          "correct": 40,
+          "errors": 226,
+          "misread": 110,
+          "missing": 75,
+          "rejected": 36,
+          "wrong": 6
+        },
+        "last": {
+          "ambiguous": 14,
+          "complete": 19,
+          "correct": 27,
+          "errors": 241,
+          "misread": 131,
+          "missing": 88,
+          "rejected": 44,
+          "wrong": 9
+        },
+        "literal": {
+          "ambiguous": 42,
+          "complete": 53,
+          "correct": 103,
+          "errors": 0,
+          "misread": 0,
+          "missing": 12,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 29,
+          "complete": 30,
+          "correct": 62,
+          "errors": 209,
+          "misread": 51,
+          "missing": 53,
+          "rejected": 18,
+          "wrong": 14
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 23,
+          "correct": 51,
+          "errors": 0,
+          "misread": 0,
+          "missing": 64,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/8_clean": {
+      "change": 34,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 61,
+          "complete": 37,
+          "correct": 84,
+          "errors": 20,
+          "misread": 20,
+          "missing": 65,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "first": {
+          "ambiguous": 33,
+          "complete": 19,
+          "correct": 54,
+          "errors": 145,
+          "misread": 145,
+          "missing": 95,
+          "rejected": 28,
+          "wrong": 13
+        },
+        "frozen": {
+          "ambiguous": 35,
+          "complete": 22,
+          "correct": 70,
+          "errors": 157,
+          "misread": 157,
+          "missing": 79,
+          "rejected": 22,
+          "wrong": 13
+        },
+        "last": {
+          "ambiguous": 28,
+          "complete": 19,
+          "correct": 38,
+          "errors": 187,
+          "misread": 187,
+          "missing": 111,
+          "rejected": 33,
+          "wrong": 9
+        },
+        "literal": {
+          "ambiguous": 64,
+          "complete": 36,
+          "correct": 85,
+          "errors": 0,
+          "misread": 0,
+          "missing": 64,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 52,
+          "complete": 34,
+          "correct": 86,
+          "errors": 69,
+          "misread": 69,
+          "missing": 63,
+          "rejected": 8,
+          "wrong": 6
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 26,
+          "correct": 59,
+          "errors": 0,
+          "misread": 0,
+          "missing": 90,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/8_false": {
+      "change": 36,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 48,
+          "complete": 38,
+          "correct": 99,
+          "errors": 263,
+          "misread": 23,
+          "missing": 50,
+          "rejected": 8,
+          "wrong": 4
+        },
+        "first": {
+          "ambiguous": 19,
+          "complete": 18,
+          "correct": 48,
+          "errors": 296,
+          "misread": 150,
+          "missing": 101,
+          "rejected": 40,
+          "wrong": 12
+        },
+        "frozen": {
+          "ambiguous": 16,
+          "complete": 17,
+          "correct": 39,
+          "errors": 317,
+          "misread": 157,
+          "missing": 110,
+          "rejected": 43,
+          "wrong": 14
+        },
+        "last": {
+          "ambiguous": 13,
+          "complete": 18,
+          "correct": 33,
+          "errors": 313,
+          "misread": 201,
+          "missing": 116,
+          "rejected": 47,
+          "wrong": 10
+        },
+        "literal": {
+          "ambiguous": 55,
+          "complete": 42,
+          "correct": 106,
+          "errors": 0,
+          "misread": 0,
+          "missing": 43,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 33,
+          "complete": 29,
+          "correct": 70,
+          "errors": 277,
+          "misread": 67,
+          "missing": 79,
+          "rejected": 23,
+          "wrong": 9
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 26,
+          "correct": 59,
+          "errors": 0,
+          "misread": 0,
+          "missing": 90,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "282000/live": {
+      "change": 2,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 6,
+          "complete": 6,
+          "correct": 9,
+          "errors": 23,
+          "misread": 3,
+          "missing": 5,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "first": {
+          "ambiguous": 5,
+          "complete": 4,
+          "correct": 7,
+          "errors": 25,
+          "misread": 15,
+          "missing": 7,
+          "rejected": 3,
+          "wrong": 3
+        },
+        "frozen": {
+          "ambiguous": 3,
+          "complete": 4,
+          "correct": 4,
+          "errors": 26,
+          "misread": 12,
+          "missing": 10,
+          "rejected": 4,
+          "wrong": 1
+        },
+        "last": {
+          "ambiguous": 1,
+          "complete": 2,
+          "correct": 1,
+          "errors": 30,
+          "misread": 18,
+          "missing": 13,
+          "rejected": 6,
+          "wrong": 1
+        },
+        "literal": {
+          "ambiguous": 7,
+          "complete": 7,
+          "correct": 12,
+          "errors": 0,
+          "misread": 0,
+          "missing": 2,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 5,
+          "complete": 7,
+          "correct": 12,
+          "errors": 23,
+          "misread": 5,
+          "missing": 2,
+          "rejected": 2,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 8,
+          "complete": 3,
+          "correct": 6,
+          "errors": 0,
+          "misread": 0,
+          "missing": 8,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 1488
+    },
+    "283000/12_clean": {
+      "change": 37,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 62,
+          "complete": 34,
+          "correct": 89,
+          "errors": 45,
+          "misread": 45,
+          "missing": 68,
+          "rejected": 1,
+          "wrong": 3
+        },
+        "first": {
+          "ambiguous": 22,
+          "complete": 15,
+          "correct": 25,
+          "errors": 236,
+          "misread": 236,
+          "missing": 132,
+          "rejected": 42,
+          "wrong": 8
+        },
+        "frozen": {
+          "ambiguous": 32,
+          "complete": 16,
+          "correct": 35,
+          "errors": 216,
+          "misread": 216,
+          "missing": 122,
+          "rejected": 32,
+          "wrong": 28
+        },
+        "last": {
+          "ambiguous": 16,
+          "complete": 13,
+          "correct": 12,
+          "errors": 293,
+          "misread": 293,
+          "missing": 145,
+          "rejected": 48,
+          "wrong": 30
+        },
+        "literal": {
+          "ambiguous": 64,
+          "complete": 32,
+          "correct": 84,
+          "errors": 0,
+          "misread": 0,
+          "missing": 73,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 44,
+          "complete": 19,
+          "correct": 72,
+          "errors": 124,
+          "misread": 124,
+          "missing": 85,
+          "rejected": 19,
+          "wrong": 12
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 26,
+          "correct": 46,
+          "errors": 0,
+          "misread": 0,
+          "missing": 111,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/12_false": {
+      "change": 37,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 47,
+          "complete": 23,
+          "correct": 90,
+          "errors": 403,
+          "misread": 43,
+          "missing": 67,
+          "rejected": 17,
+          "wrong": 10
+        },
+        "first": {
+          "ambiguous": 9,
+          "complete": 14,
+          "correct": 7,
+          "errors": 467,
+          "misread": 245,
+          "missing": 150,
+          "rejected": 55,
+          "wrong": 8
+        },
+        "frozen": {
+          "ambiguous": 16,
+          "complete": 17,
+          "correct": 25,
+          "errors": 447,
+          "misread": 223,
+          "missing": 132,
+          "rejected": 48,
+          "wrong": 15
+        },
+        "last": {
+          "ambiguous": 12,
+          "complete": 13,
+          "correct": 11,
+          "errors": 470,
+          "misread": 304,
+          "missing": 146,
+          "rejected": 52,
+          "wrong": 18
+        },
+        "literal": {
+          "ambiguous": 64,
+          "complete": 39,
+          "correct": 110,
+          "errors": 0,
+          "misread": 0,
+          "missing": 47,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 23,
+          "complete": 15,
+          "correct": 22,
+          "errors": 438,
+          "misread": 126,
+          "missing": 135,
+          "rejected": 41,
+          "wrong": 13
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 26,
+          "correct": 46,
+          "errors": 0,
+          "misread": 0,
+          "missing": 111,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/6_clean": {
+      "change": 32,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 57,
+          "complete": 37,
+          "correct": 80,
+          "errors": 16,
+          "misread": 16,
+          "missing": 35,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "first": {
+          "ambiguous": 32,
+          "complete": 27,
+          "correct": 57,
+          "errors": 119,
+          "misread": 119,
+          "missing": 58,
+          "rejected": 19,
+          "wrong": 9
+        },
+        "frozen": {
+          "ambiguous": 31,
+          "complete": 29,
+          "correct": 60,
+          "errors": 108,
+          "misread": 108,
+          "missing": 55,
+          "rejected": 23,
+          "wrong": 5
+        },
+        "last": {
+          "ambiguous": 29,
+          "complete": 27,
+          "correct": 63,
+          "errors": 131,
+          "misread": 131,
+          "missing": 52,
+          "rejected": 25,
+          "wrong": 10
+        },
+        "literal": {
+          "ambiguous": 59,
+          "complete": 36,
+          "correct": 79,
+          "errors": 0,
+          "misread": 0,
+          "missing": 36,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 46,
+          "complete": 35,
+          "correct": 70,
+          "errors": 58,
+          "misread": 58,
+          "missing": 45,
+          "rejected": 9,
+          "wrong": 4
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 23,
+          "correct": 51,
+          "errors": 0,
+          "misread": 0,
+          "missing": 64,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/6_false": {
+      "change": 34,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 37,
+          "complete": 48,
+          "correct": 95,
+          "errors": 195,
+          "misread": 13,
+          "missing": 20,
+          "rejected": 6,
+          "wrong": 1
+        },
+        "first": {
+          "ambiguous": 17,
+          "complete": 23,
+          "correct": 37,
+          "errors": 232,
+          "misread": 116,
+          "missing": 78,
+          "rejected": 36,
+          "wrong": 7
+        },
+        "frozen": {
+          "ambiguous": 16,
+          "complete": 23,
+          "correct": 40,
+          "errors": 226,
+          "misread": 110,
+          "missing": 75,
+          "rejected": 36,
+          "wrong": 6
+        },
+        "last": {
+          "ambiguous": 14,
+          "complete": 19,
+          "correct": 27,
+          "errors": 241,
+          "misread": 131,
+          "missing": 88,
+          "rejected": 44,
+          "wrong": 9
+        },
+        "literal": {
+          "ambiguous": 42,
+          "complete": 53,
+          "correct": 103,
+          "errors": 0,
+          "misread": 0,
+          "missing": 12,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 29,
+          "complete": 30,
+          "correct": 62,
+          "errors": 209,
+          "misread": 51,
+          "missing": 53,
+          "rejected": 18,
+          "wrong": 14
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 23,
+          "correct": 51,
+          "errors": 0,
+          "misread": 0,
+          "missing": 64,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/8_clean": {
+      "change": 34,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 61,
+          "complete": 37,
+          "correct": 84,
+          "errors": 20,
+          "misread": 20,
+          "missing": 65,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "first": {
+          "ambiguous": 33,
+          "complete": 19,
+          "correct": 54,
+          "errors": 145,
+          "misread": 145,
+          "missing": 95,
+          "rejected": 28,
+          "wrong": 13
+        },
+        "frozen": {
+          "ambiguous": 35,
+          "complete": 22,
+          "correct": 70,
+          "errors": 157,
+          "misread": 157,
+          "missing": 79,
+          "rejected": 22,
+          "wrong": 13
+        },
+        "last": {
+          "ambiguous": 28,
+          "complete": 19,
+          "correct": 38,
+          "errors": 187,
+          "misread": 187,
+          "missing": 111,
+          "rejected": 33,
+          "wrong": 9
+        },
+        "literal": {
+          "ambiguous": 64,
+          "complete": 36,
+          "correct": 85,
+          "errors": 0,
+          "misread": 0,
+          "missing": 64,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 52,
+          "complete": 34,
+          "correct": 86,
+          "errors": 69,
+          "misread": 69,
+          "missing": 63,
+          "rejected": 8,
+          "wrong": 6
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 26,
+          "correct": 59,
+          "errors": 0,
+          "misread": 0,
+          "missing": 90,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/8_false": {
+      "change": 36,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 48,
+          "complete": 38,
+          "correct": 99,
+          "errors": 263,
+          "misread": 23,
+          "missing": 50,
+          "rejected": 8,
+          "wrong": 4
+        },
+        "first": {
+          "ambiguous": 19,
+          "complete": 18,
+          "correct": 48,
+          "errors": 296,
+          "misread": 150,
+          "missing": 101,
+          "rejected": 40,
+          "wrong": 12
+        },
+        "frozen": {
+          "ambiguous": 16,
+          "complete": 17,
+          "correct": 39,
+          "errors": 317,
+          "misread": 157,
+          "missing": 110,
+          "rejected": 43,
+          "wrong": 14
+        },
+        "last": {
+          "ambiguous": 13,
+          "complete": 18,
+          "correct": 33,
+          "errors": 313,
+          "misread": 201,
+          "missing": 116,
+          "rejected": 47,
+          "wrong": 10
+        },
+        "literal": {
+          "ambiguous": 55,
+          "complete": 42,
+          "correct": 106,
+          "errors": 0,
+          "misread": 0,
+          "missing": 43,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 33,
+          "complete": 29,
+          "correct": 70,
+          "errors": 277,
+          "misread": 67,
+          "missing": 79,
+          "rejected": 23,
+          "wrong": 9
+        },
+        "trusted": {
+          "ambiguous": 64,
+          "complete": 26,
+          "correct": 59,
+          "errors": 0,
+          "misread": 0,
+          "missing": 90,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 0
+    },
+    "283000/live": {
+      "change": 2,
+      "faults": 0,
+      "methods": {
+        "active": {
+          "ambiguous": 6,
+          "complete": 6,
+          "correct": 9,
+          "errors": 23,
+          "misread": 3,
+          "missing": 5,
+          "rejected": 1,
+          "wrong": 0
+        },
+        "first": {
+          "ambiguous": 5,
+          "complete": 4,
+          "correct": 7,
+          "errors": 25,
+          "misread": 15,
+          "missing": 7,
+          "rejected": 3,
+          "wrong": 3
+        },
+        "frozen": {
+          "ambiguous": 3,
+          "complete": 4,
+          "correct": 4,
+          "errors": 26,
+          "misread": 12,
+          "missing": 10,
+          "rejected": 4,
+          "wrong": 1
+        },
+        "last": {
+          "ambiguous": 1,
+          "complete": 2,
+          "correct": 1,
+          "errors": 30,
+          "misread": 18,
+          "missing": 13,
+          "rejected": 6,
+          "wrong": 1
+        },
+        "literal": {
+          "ambiguous": 7,
+          "complete": 7,
+          "correct": 12,
+          "errors": 0,
+          "misread": 0,
+          "missing": 2,
+          "rejected": 0,
+          "wrong": 0
+        },
+        "rule": {
+          "ambiguous": 5,
+          "complete": 7,
+          "correct": 12,
+          "errors": 23,
+          "misread": 5,
+          "missing": 2,
+          "rejected": 2,
+          "wrong": 0
+        },
+        "trusted": {
+          "ambiguous": 8,
+          "complete": 3,
+          "correct": 6,
+          "errors": 0,
+          "misread": 0,
+          "missing": 8,
+          "rejected": 0,
+          "wrong": 0
+        }
+      },
+      "reads": 1488
+    }
+  },
+  "keep": false,
+  "metrics": {
+    "personal/old": {
+      "correct": {
+        "active": 1536,
+        "first": 1536,
+        "frozen": 768,
+        "last": 0,
+        "rule": 1536
+      },
+      "n": 1536
+    },
+    "personal/quote": {
+      "correct": {
+        "active": 3072,
+        "first": 1536,
+        "frozen": 1536,
+        "last": 1536,
+        "rule": 1536
+      },
+      "n": 3072
+    },
+    "personal/rename": {
+      "correct": {
+        "active": 2304,
+        "first": 1536,
+        "frozen": 1536,
+        "last": 1536,
+        "rule": 2304
+      },
+      "n": 3072
+    },
+    "personal/single": {
+      "correct": {
+        "active": 1536,
+        "first": 1536,
+        "frozen": 1536,
+        "last": 1536,
+        "rule": 1536
+      },
+      "n": 1536
+    },
+    "personal/three": {
+      "correct": {
+        "active": 3072,
+        "first": 1152,
+        "frozen": 1536,
+        "last": 1536,
+        "rule": 3072
+      },
+      "n": 3072
+    },
+    "roles/old": {
+      "correct": {
+        "active": 4,
+        "first": 4,
+        "last": 0,
+        "rule": 4
+      },
+      "n": 4
+    },
+    "roles/quote": {
+      "correct": {
+        "active": 8,
+        "first": 4,
+        "last": 4,
+        "rule": 4
+      },
+      "n": 8
+    },
+    "roles/rename": {
+      "correct": {
+        "active": 6,
+        "first": 4,
+        "last": 4,
+        "rule": 6
+      },
+      "n": 8
+    },
+    "roles/single": {
+      "correct": {
+        "active": 4,
+        "first": 4,
+        "last": 4,
+        "rule": 4
+      },
+      "n": 4
+    },
+    "roles/three": {
+      "correct": {
+        "active": 8,
+        "first": 2,
+        "last": 2,
+        "rule": 8
+      },
+      "n": 8
+    },
+    "roles/train": {
+      "correct": {
+        "active": 16,
+        "first": 8,
+        "last": 8,
+        "rule": 13
+      },
+      "n": 16
+    }
+  }
+}
