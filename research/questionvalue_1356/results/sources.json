@@ -1,0 +1,15 @@
+{
+  "research/inversion_1353/train.py": "f20a9ea696eb74e7fae57653f4998d3015d959c6dfcf40ac62485c7d52f74cb4",
+  "research/ordered_1352/train.py": "1bf49bd16033f8c57b926ffe202c4b5a707076c1311300a2be00d534f97d4f9a",
+  "research/pathcheck_1354/train.py": "9b50a1f4a4f54659848f1e2103f6db9e33df81b579a4d59db34145ff4f40b9f7",
+  "research/pathjoins_1355/PLAN.md": "db03d4606c1f936369ebfdb53e9bdad7ac74d23d7196e2756446f5f10ba347db",
+  "research/pathjoins_1355/audit.py": "b8da30072558f0d2435a495cd9269ca15498a052e65169a7ee5fd046e7f5a97c",
+  "research/pathjoins_1355/results/records.json": "7543f4287775fce1e64879763d3df24b34ecbb1f4183efaa122be2eb5631ed77",
+  "research/pathjoins_1355/train.py": "23c9dfb6ee19895875e48a9f1d93a1f1740c40a05756e92ab35b9a1388d3f43c",
+  "research/questionvalue_1356/PLAN.md": "4f224630affff5c8ab4ce90c0fda4a9949c8e525c18639452be7848c29b27d9d",
+  "research/questionvalue_1356/audit.py": "3a019e3e8b142aec745805c4272776c73994e65739199cc7d061c93764a1567d",
+  "research/questionvalue_1356/probe.py": "0d922d9700b10c17823584c69330292924742b939699d211d326f194ac1a3346",
+  "research/questionvalue_1356/score.py": "1e98e896fd8073e244fec6d448616ff6167de548e1d202dc9df776d2ad81031a",
+  "research/questionvalue_1356/train.py": "daa82a839c54427340670f3a3eebfc2cc3e28815de82a9dd91627319d980f6df",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078"
+}

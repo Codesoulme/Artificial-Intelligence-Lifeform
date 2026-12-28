@@ -1,0 +1,675 @@
+{
+  "checks": {
+    "282000/3/balance": false,
+    "282000/3/blind": true,
+    "282000/3/exclude": false,
+    "282000/3/random": true,
+    "282000/3/rare": false,
+    "282000/3/safety": true,
+    "282000/5/balance": true,
+    "282000/5/blind": true,
+    "282000/5/exclude": true,
+    "282000/5/random": true,
+    "282000/5/rare": true,
+    "282000/5/safety": true,
+    "283000/3/balance": true,
+    "283000/3/blind": true,
+    "283000/3/exclude": true,
+    "283000/3/random": true,
+    "283000/3/rare": true,
+    "283000/3/safety": true,
+    "283000/5/balance": false,
+    "283000/5/blind": false,
+    "283000/5/exclude": false,
+    "283000/5/random": false,
+    "283000/5/rare": false,
+    "283000/5/safety": true
+  },
+  "groups": {
+    "282000/3": {
+      "balance": {
+        "curve": [
+          36,
+          112,
+          538,
+          1413
+        ],
+        "empty": 0,
+        "final": 400,
+        "full": {
+          "correct": 1413,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 871,
+          "miss": 542,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 59,
+        "unique": 0,
+        "wins": 29
+      },
+      "blind": {
+        "curve": [
+          36,
+          118,
+          552,
+          1100
+        ],
+        "empty": 21,
+        "final": 582,
+        "full": {
+          "correct": 1100,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 429,
+          "miss": 671,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 36,
+        "unique": 4,
+        "wins": 45
+      },
+      "exclude": {
+        "curve": [
+          36,
+          183,
+          545,
+          1158
+        ],
+        "empty": 15,
+        "final": 634,
+        "full": {
+          "correct": 1158,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 697,
+          "miss": 461,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 43,
+        "unique": 6,
+        "wins": 49
+      },
+      "learn": {
+        "curve": [
+          36,
+          110,
+          486,
+          1110
+        ],
+        "empty": 13,
+        "final": 563,
+        "full": {
+          "correct": 1110,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 533,
+          "miss": 577,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 0,
+        "unique": 2,
+        "wins": 0
+      },
+      "random": {
+        "curve": [
+          36,
+          129,
+          494,
+          1054
+        ],
+        "empty": 22,
+        "final": 682,
+        "full": {
+          "correct": 1054,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 599,
+          "miss": 455,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 39,
+        "unique": 3,
+        "wins": 53
+      },
+      "rare": {
+        "curve": [
+          36,
+          183,
+          541,
+          1116
+        ],
+        "empty": 21,
+        "final": 642,
+        "full": {
+          "correct": 1116,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 659,
+          "miss": 457,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 42,
+        "unique": 5,
+        "wins": 48
+      }
+    },
+    "282000/5": {
+      "balance": {
+        "curve": [
+          1,
+          15,
+          28,
+          84,
+          215,
+          552,
+          1062
+        ],
+        "empty": 0,
+        "final": 910,
+        "full": {
+          "correct": 1062,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 527,
+          "miss": 535,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 56,
+        "unique": 0,
+        "wins": 33
+      },
+      "blind": {
+        "curve": [
+          1,
+          9,
+          29,
+          63,
+          171,
+          400,
+          809
+        ],
+        "empty": 15,
+        "final": 1528,
+        "full": {
+          "correct": 809,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 166,
+          "miss": 643,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 37,
+        "unique": 1,
+        "wins": 54
+      },
+      "exclude": {
+        "curve": [
+          1,
+          17,
+          20,
+          76,
+          163,
+          305,
+          618
+        ],
+        "empty": 23,
+        "final": 2138,
+        "full": {
+          "correct": 618,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 215,
+          "miss": 403,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 29,
+        "unique": 0,
+        "wins": 61
+      },
+      "learn": {
+        "curve": [
+          1,
+          12,
+          33,
+          75,
+          200,
+          520,
+          985
+        ],
+        "empty": 11,
+        "final": 1527,
+        "full": {
+          "correct": 985,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 462,
+          "miss": 523,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 0,
+        "unique": 2,
+        "wins": 0
+      },
+      "random": {
+        "curve": [
+          1,
+          25,
+          47,
+          100,
+          206,
+          455,
+          691
+        ],
+        "empty": 38,
+        "final": 2297,
+        "full": {
+          "correct": 691,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 277,
+          "miss": 414,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 33,
+        "unique": 0,
+        "wins": 55
+      },
+      "rare": {
+        "curve": [
+          1,
+          17,
+          20,
+          76,
+          163,
+          302,
+          598
+        ],
+        "empty": 28,
+        "final": 2178,
+        "full": {
+          "correct": 598,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 202,
+          "miss": 396,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 28,
+        "unique": 0,
+        "wins": 62
+      }
+    },
+    "283000/3": {
+      "balance": {
+        "curve": [
+          32,
+          124,
+          676,
+          1350
+        ],
+        "empty": 0,
+        "final": 400,
+        "full": {
+          "correct": 1350,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 734,
+          "miss": 616,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 47,
+        "unique": 0,
+        "wins": 41
+      },
+      "blind": {
+        "curve": [
+          32,
+          176,
+          682,
+          1117
+        ],
+        "empty": 27,
+        "final": 612,
+        "full": {
+          "correct": 1117,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 452,
+          "miss": 665,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 27,
+        "unique": 3,
+        "wins": 44
+      },
+      "exclude": {
+        "curve": [
+          32,
+          186,
+          625,
+          1182
+        ],
+        "empty": 16,
+        "final": 599,
+        "full": {
+          "correct": 1182,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 756,
+          "miss": 426,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 38,
+        "unique": 5,
+        "wins": 56
+      },
+      "learn": {
+        "curve": [
+          32,
+          196,
+          675,
+          1331
+        ],
+        "empty": 15,
+        "final": 506,
+        "full": {
+          "correct": 1331,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 817,
+          "miss": 514,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 0,
+        "unique": 6,
+        "wins": 0
+      },
+      "random": {
+        "curve": [
+          32,
+          148,
+          484,
+          993
+        ],
+        "empty": 29,
+        "final": 676,
+        "full": {
+          "correct": 993,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 527,
+          "miss": 466,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 34,
+        "unique": 2,
+        "wins": 58
+      },
+      "rare": {
+        "curve": [
+          32,
+          186,
+          620,
+          1113
+        ],
+        "empty": 26,
+        "final": 614,
+        "full": {
+          "correct": 1113,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 683,
+          "miss": 430,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 36,
+        "unique": 3,
+        "wins": 58
+      }
+    },
+    "283000/5": {
+      "balance": {
+        "curve": [
+          5,
+          10,
+          19,
+          48,
+          177,
+          521,
+          1078
+        ],
+        "empty": 0,
+        "final": 859,
+        "full": {
+          "correct": 1078,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 510,
+          "miss": 568,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 63,
+        "unique": 0,
+        "wins": 28
+      },
+      "blind": {
+        "curve": [
+          5,
+          12,
+          28,
+          51,
+          128,
+          386,
+          778
+        ],
+        "empty": 15,
+        "final": 1564,
+        "full": {
+          "correct": 778,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 267,
+          "miss": 511,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 45,
+        "unique": 1,
+        "wins": 43
+      },
+      "exclude": {
+        "curve": [
+          5,
+          7,
+          36,
+          65,
+          227,
+          487,
+          892
+        ],
+        "empty": 16,
+        "final": 1764,
+        "full": {
+          "correct": 892,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 483,
+          "miss": 409,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 48,
+        "unique": 4,
+        "wins": 41
+      },
+      "learn": {
+        "curve": [
+          5,
+          12,
+          22,
+          55,
+          135,
+          325,
+          695
+        ],
+        "empty": 11,
+        "final": 1745,
+        "full": {
+          "correct": 695,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 179,
+          "miss": 516,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 0,
+        "unique": 1,
+        "wins": 0
+      },
+      "random": {
+        "curve": [
+          5,
+          27,
+          58,
+          107,
+          221,
+          418,
+          731
+        ],
+        "empty": 33,
+        "final": 2576,
+        "full": {
+          "correct": 731,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 312,
+          "miss": 419,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 46,
+        "unique": 2,
+        "wins": 44
+      },
+      "rare": {
+        "curve": [
+          5,
+          7,
+          36,
+          65,
+          227,
+          477,
+          827
+        ],
+        "empty": 27,
+        "final": 1821,
+        "full": {
+          "correct": 827,
+          "miss": 0,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "local": {
+          "correct": 408,
+          "miss": 419,
+          "unsafe": 0,
+          "wrong": 0
+        },
+        "losses": 47,
+        "unique": 3,
+        "wins": 44
+      }
+    }
+  },
+  "keep": false
+}
