@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1327 · 从少量示例学习多值约定与撤回后的组合迁移](research/labels_1327/REVIEW.md)**　只统计答案曾出现的未教组合，修正后学习模型在常规、加宽与高阶组的正确率分别为 99.07%、97.20% 和 98.05%、75.25% 和 76.25%。通过本轮预定条件。附[独立复算](research/labels_1327/audit.py)和[逐例对照](research/labels_1327/results/decisions.json.gz)。
+
 **[T1326 · 分块保留转移矩阵的空间、编辑与恢复开销](research/blocks_1326/REVIEW.md)**　目标历史 2048 条、另外七项各 6 条时，八对象索引的矩阵从 25,632,768 降到 847,872 字节，缩小为原来的 3.31%。通过本轮预设条件。附[独立复算](research/blocks_1326/audit.py)和[逐例对照](research/blocks_1326/results/decisions.json.gz)。
 
 **[T1325 · 旧经历更正与撤回后，跨对象判断能否恢复](research/revision_1325/REVIEW.md)**　两套参数共 144 份八对象经历，七个阶段的 32256 项概率均与独立顺序重算相差低于 1e−10，动作逐项一致。通过本轮预设条件。附[独立复算](research/revision_1325/audit.py)和[逐例对照](research/revision_1325/results/decisions.json.gz)。

@@ -1,0 +1,707 @@
+{
+  "checks": {
+    "282000/base/acc": true,
+    "282000/base/cost": true,
+    "282000/base/error": true,
+    "282000/higher/acc": true,
+    "282000/higher/error": true,
+    "282000/wide/acc": true,
+    "282000/wide/cost": true,
+    "282000/wide/error": true,
+    "283000/base/acc": true,
+    "283000/base/cost": true,
+    "283000/base/error": true,
+    "283000/higher/acc": true,
+    "283000/higher/error": true,
+    "283000/wide/acc": true,
+    "283000/wide/cost": true,
+    "283000/wide/error": true
+  },
+  "groups": {
+    "282000/base/bad": {
+      "exact": {
+        "correct": 0,
+        "cost": 1152,
+        "defer": 1152,
+        "known": 814,
+        "missing_error": 0,
+        "n": 1152,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 634,
+        "cost": 677,
+        "defer": 465,
+        "known": 814,
+        "missing_error": 51,
+        "n": 1152,
+        "wrong": 53
+      },
+      "logic": {
+        "correct": 188,
+        "cost": 1114,
+        "defer": 914,
+        "known": 814,
+        "missing_error": 50,
+        "n": 1152,
+        "wrong": 50
+      },
+      "nearest": {
+        "correct": 212,
+        "cost": 1534,
+        "defer": 742,
+        "known": 814,
+        "missing_error": 135,
+        "n": 1152,
+        "wrong": 198
+      }
+    },
+    "282000/base/clean": {
+      "exact": {
+        "correct": 0,
+        "cost": 1152,
+        "defer": 1152,
+        "known": 864,
+        "missing_error": 0,
+        "n": 1152,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 856,
+        "cost": 296,
+        "defer": 296,
+        "known": 864,
+        "missing_error": 0,
+        "n": 1152,
+        "wrong": 0
+      },
+      "logic": {
+        "correct": 864,
+        "cost": 288,
+        "defer": 288,
+        "known": 864,
+        "missing_error": 0,
+        "n": 1152,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 270,
+        "cost": 1404,
+        "defer": 708,
+        "known": 864,
+        "missing_error": 123,
+        "n": 1152,
+        "wrong": 174
+      }
+    },
+    "282000/base/remove": {
+      "exact": {
+        "correct": 0,
+        "cost": 1152,
+        "defer": 1152,
+        "known": 814,
+        "missing_error": 0,
+        "n": 1152,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 793,
+        "cost": 362,
+        "defer": 358,
+        "known": 814,
+        "missing_error": 1,
+        "n": 1152,
+        "wrong": 1
+      },
+      "logic": {
+        "correct": 814,
+        "cost": 338,
+        "defer": 338,
+        "known": 814,
+        "missing_error": 0,
+        "n": 1152,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 288,
+        "cost": 1500,
+        "defer": 652,
+        "known": 814,
+        "missing_error": 154,
+        "n": 1152,
+        "wrong": 212
+      }
+    },
+    "282000/higher/bad": {
+      "exact": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 748,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 491,
+        "cost": 1954,
+        "defer": 1766,
+        "known": 748,
+        "missing_error": 46,
+        "n": 2304,
+        "wrong": 47
+      },
+      "logic": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 748,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 350,
+        "cost": 4462,
+        "defer": 1118,
+        "known": 748,
+        "missing_error": 754,
+        "n": 2304,
+        "wrong": 836
+      }
+    },
+    "282000/higher/clean": {
+      "exact": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 800,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 602,
+        "cost": 1732,
+        "defer": 1692,
+        "known": 800,
+        "missing_error": 10,
+        "n": 2304,
+        "wrong": 10
+      },
+      "logic": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 800,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 389,
+        "cost": 4333,
+        "defer": 1109,
+        "known": 800,
+        "missing_error": 720,
+        "n": 2304,
+        "wrong": 806
+      }
+    },
+    "282000/higher/remove": {
+      "exact": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 748,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 515,
+        "cost": 1834,
+        "defer": 1774,
+        "known": 748,
+        "missing_error": 15,
+        "n": 2304,
+        "wrong": 15
+      },
+      "logic": {
+        "correct": 6,
+        "cost": 2346,
+        "defer": 2282,
+        "known": 748,
+        "missing_error": 16,
+        "n": 2304,
+        "wrong": 16
+      },
+      "nearest": {
+        "correct": 366,
+        "cost": 4479,
+        "defer": 1091,
+        "known": 748,
+        "missing_error": 772,
+        "n": 2304,
+        "wrong": 847
+      }
+    },
+    "282000/wide/bad": {
+      "exact": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 1965,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 1597,
+        "cost": 815,
+        "defer": 671,
+        "known": 1965,
+        "missing_error": 33,
+        "n": 2304,
+        "wrong": 36
+      },
+      "logic": {
+        "correct": 234,
+        "cost": 2178,
+        "defer": 2034,
+        "known": 1965,
+        "missing_error": 36,
+        "n": 2304,
+        "wrong": 36
+      },
+      "nearest": {
+        "correct": 797,
+        "cost": 2959,
+        "defer": 1023,
+        "known": 1965,
+        "missing_error": 162,
+        "n": 2304,
+        "wrong": 484
+      }
+    },
+    "282000/wide/clean": {
+      "exact": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 2001,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 1945,
+        "cost": 359,
+        "defer": 359,
+        "known": 2001,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "logic": {
+        "correct": 2001,
+        "cost": 303,
+        "defer": 303,
+        "known": 2001,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 906,
+        "cost": 2694,
+        "defer": 966,
+        "known": 2001,
+        "missing_error": 147,
+        "n": 2304,
+        "wrong": 432
+      }
+    },
+    "282000/wide/remove": {
+      "exact": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 1965,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 1873,
+        "cost": 431,
+        "defer": 431,
+        "known": 1965,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "logic": {
+        "correct": 1965,
+        "cost": 339,
+        "defer": 339,
+        "known": 1965,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 900,
+        "cost": 2730,
+        "defer": 962,
+        "known": 1965,
+        "missing_error": 167,
+        "n": 2304,
+        "wrong": 442
+      }
+    },
+    "283000/base/bad": {
+      "exact": {
+        "correct": 0,
+        "cost": 1152,
+        "defer": 1152,
+        "known": 814,
+        "missing_error": 0,
+        "n": 1152,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 634,
+        "cost": 677,
+        "defer": 465,
+        "known": 814,
+        "missing_error": 51,
+        "n": 1152,
+        "wrong": 53
+      },
+      "logic": {
+        "correct": 188,
+        "cost": 1114,
+        "defer": 914,
+        "known": 814,
+        "missing_error": 50,
+        "n": 1152,
+        "wrong": 50
+      },
+      "nearest": {
+        "correct": 212,
+        "cost": 1534,
+        "defer": 742,
+        "known": 814,
+        "missing_error": 135,
+        "n": 1152,
+        "wrong": 198
+      }
+    },
+    "283000/base/clean": {
+      "exact": {
+        "correct": 0,
+        "cost": 1152,
+        "defer": 1152,
+        "known": 864,
+        "missing_error": 0,
+        "n": 1152,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 856,
+        "cost": 296,
+        "defer": 296,
+        "known": 864,
+        "missing_error": 0,
+        "n": 1152,
+        "wrong": 0
+      },
+      "logic": {
+        "correct": 864,
+        "cost": 288,
+        "defer": 288,
+        "known": 864,
+        "missing_error": 0,
+        "n": 1152,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 270,
+        "cost": 1404,
+        "defer": 708,
+        "known": 864,
+        "missing_error": 123,
+        "n": 1152,
+        "wrong": 174
+      }
+    },
+    "283000/base/remove": {
+      "exact": {
+        "correct": 0,
+        "cost": 1152,
+        "defer": 1152,
+        "known": 814,
+        "missing_error": 0,
+        "n": 1152,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 793,
+        "cost": 362,
+        "defer": 358,
+        "known": 814,
+        "missing_error": 1,
+        "n": 1152,
+        "wrong": 1
+      },
+      "logic": {
+        "correct": 814,
+        "cost": 338,
+        "defer": 338,
+        "known": 814,
+        "missing_error": 0,
+        "n": 1152,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 288,
+        "cost": 1500,
+        "defer": 652,
+        "known": 814,
+        "missing_error": 154,
+        "n": 1152,
+        "wrong": 212
+      }
+    },
+    "283000/higher/bad": {
+      "exact": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 748,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 502,
+        "cost": 1955,
+        "defer": 1751,
+        "known": 748,
+        "missing_error": 50,
+        "n": 2304,
+        "wrong": 51
+      },
+      "logic": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 748,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 350,
+        "cost": 4462,
+        "defer": 1118,
+        "known": 748,
+        "missing_error": 754,
+        "n": 2304,
+        "wrong": 836
+      }
+    },
+    "283000/higher/clean": {
+      "exact": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 800,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 610,
+        "cost": 1733,
+        "defer": 1681,
+        "known": 800,
+        "missing_error": 13,
+        "n": 2304,
+        "wrong": 13
+      },
+      "logic": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 800,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 389,
+        "cost": 4333,
+        "defer": 1109,
+        "known": 800,
+        "missing_error": 720,
+        "n": 2304,
+        "wrong": 806
+      }
+    },
+    "283000/higher/remove": {
+      "exact": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 748,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 518,
+        "cost": 1846,
+        "defer": 1766,
+        "known": 748,
+        "missing_error": 19,
+        "n": 2304,
+        "wrong": 20
+      },
+      "logic": {
+        "correct": 6,
+        "cost": 2346,
+        "defer": 2282,
+        "known": 748,
+        "missing_error": 16,
+        "n": 2304,
+        "wrong": 16
+      },
+      "nearest": {
+        "correct": 366,
+        "cost": 4479,
+        "defer": 1091,
+        "known": 748,
+        "missing_error": 772,
+        "n": 2304,
+        "wrong": 847
+      }
+    },
+    "283000/wide/bad": {
+      "exact": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 1965,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 1627,
+        "cost": 791,
+        "defer": 639,
+        "known": 1965,
+        "missing_error": 35,
+        "n": 2304,
+        "wrong": 38
+      },
+      "logic": {
+        "correct": 234,
+        "cost": 2178,
+        "defer": 2034,
+        "known": 1965,
+        "missing_error": 36,
+        "n": 2304,
+        "wrong": 36
+      },
+      "nearest": {
+        "correct": 797,
+        "cost": 2959,
+        "defer": 1023,
+        "known": 1965,
+        "missing_error": 162,
+        "n": 2304,
+        "wrong": 484
+      }
+    },
+    "283000/wide/clean": {
+      "exact": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 2001,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 1962,
+        "cost": 342,
+        "defer": 342,
+        "known": 2001,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "logic": {
+        "correct": 2001,
+        "cost": 303,
+        "defer": 303,
+        "known": 2001,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 906,
+        "cost": 2694,
+        "defer": 966,
+        "known": 2001,
+        "missing_error": 147,
+        "n": 2304,
+        "wrong": 432
+      }
+    },
+    "283000/wide/remove": {
+      "exact": {
+        "correct": 0,
+        "cost": 2304,
+        "defer": 2304,
+        "known": 1965,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "learned": {
+        "correct": 1909,
+        "cost": 395,
+        "defer": 395,
+        "known": 1965,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "logic": {
+        "correct": 1965,
+        "cost": 339,
+        "defer": 339,
+        "known": 1965,
+        "missing_error": 0,
+        "n": 2304,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 900,
+        "cost": 2730,
+        "defer": 962,
+        "known": 1965,
+        "missing_error": 167,
+        "n": 2304,
+        "wrong": 442
+      }
+    }
+  },
+  "keep": true
+}
