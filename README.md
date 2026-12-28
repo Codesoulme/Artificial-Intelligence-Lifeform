@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1323 · 四对象交错读写与来源关系的选择性共享](research/interleaved_1323/REVIEW.md)**　五种条件共 49920 次写入，选择共享的条件期望代价为 18816.64 和 18816.10，逐对象运行 T1322 为 19022.54 和 19036.22，忽略地址为 23159.81 和 23173.81。通过本轮预设条件。附[独立复算](research/interleaved_1323/audit.py)和[逐例对照](research/interleaved_1323/results/decisions.json.gz)。
+
 **[T1322 · 按观测证据选择来源关系变化速度](research/speed_1322/REVIEW.md)**　四组有变化的经历从第 65 步起合计条件期望代价，按证据加权为 8956.24 和 8955.49，固定 1/32 为 8963.00 和 8957.00，从不重抽为 9450.87 和 9453.52。通过本轮预设条件。附[独立复算](research/speed_1322/audit.py)和[逐例对照](research/speed_1322/results/decisions.json.gz)。
 
 **[T1321 · 转述关系中途改变时的更新与稳定期代价](research/switching_1321/REVIEW.md)**　两个切换方向后 96 步合计条件期望代价，部分重抽为 6574.57 和 6579.54，固定模型为 7267.28 和 7276.64，每步重抽为 6924.05 和 6927.60。未通过全部条件。附[独立复算](research/switching_1321/audit.py)和[逐例对照](research/switching_1321/results/decisions.json.gz)。
