@@ -1,0 +1,210 @@
+{
+  "checks": {
+    "advantage": true,
+    "both": true,
+    "fact": true,
+    "op": true,
+    "same": true
+  },
+  "groups": {
+    "both/cold": {
+      "changes": 3369,
+      "damaged": 96,
+      "exact": 0,
+      "hidden": 0,
+      "joint": 4,
+      "kept": 1193,
+      "missed": 24,
+      "moved": 427,
+      "retrieved": 12,
+      "stable": 6615
+    },
+    "both/direct": {
+      "changes": 3369,
+      "damaged": 0,
+      "exact": 0,
+      "hidden": 0,
+      "joint": 103,
+      "kept": 6615,
+      "missed": 48,
+      "moved": 0,
+      "retrieved": 12,
+      "stable": 6615
+    },
+    "both/repair": {
+      "changes": 3369,
+      "damaged": 0,
+      "exact": 12,
+      "hidden": 0,
+      "joint": 768,
+      "kept": 6615,
+      "missed": 0,
+      "moved": 3369,
+      "retrieved": 12,
+      "stable": 6615
+    },
+    "both/warm": {
+      "changes": 3369,
+      "damaged": 17,
+      "exact": 0,
+      "hidden": 0,
+      "joint": 121,
+      "kept": 4769,
+      "missed": 16,
+      "moved": 1988,
+      "retrieved": 12,
+      "stable": 6615
+    },
+    "fact/cold": {
+      "changes": 1262,
+      "damaged": 106,
+      "exact": 0,
+      "hidden": 0,
+      "joint": 4,
+      "kept": 1707,
+      "missed": 8,
+      "moved": 141,
+      "retrieved": 12,
+      "stable": 8722
+    },
+    "fact/direct": {
+      "changes": 1262,
+      "damaged": 0,
+      "exact": 0,
+      "hidden": 0,
+      "joint": 349,
+      "kept": 8722,
+      "missed": 24,
+      "moved": 0,
+      "retrieved": 12,
+      "stable": 8722
+    },
+    "fact/repair": {
+      "changes": 1262,
+      "damaged": 0,
+      "exact": 12,
+      "hidden": 0,
+      "joint": 768,
+      "kept": 8722,
+      "missed": 0,
+      "moved": 1262,
+      "retrieved": 12,
+      "stable": 8722
+    },
+    "fact/warm": {
+      "changes": 1262,
+      "damaged": 16,
+      "exact": 2,
+      "hidden": 0,
+      "joint": 298,
+      "kept": 7024,
+      "missed": 4,
+      "moved": 893,
+      "retrieved": 12,
+      "stable": 8722
+    },
+    "op/cold": {
+      "changes": 2557,
+      "damaged": 123,
+      "exact": 0,
+      "hidden": 0,
+      "joint": 8,
+      "kept": 1511,
+      "missed": 17,
+      "moved": 240,
+      "retrieved": 12,
+      "stable": 7427
+    },
+    "op/direct": {
+      "changes": 2557,
+      "damaged": 0,
+      "exact": 0,
+      "hidden": 0,
+      "joint": 222,
+      "kept": 7427,
+      "missed": 24,
+      "moved": 0,
+      "retrieved": 12,
+      "stable": 7427
+    },
+    "op/repair": {
+      "changes": 2557,
+      "damaged": 0,
+      "exact": 12,
+      "hidden": 0,
+      "joint": 768,
+      "kept": 7427,
+      "missed": 0,
+      "moved": 2557,
+      "retrieved": 12,
+      "stable": 7427
+    },
+    "op/warm": {
+      "changes": 2557,
+      "damaged": 2,
+      "exact": 2,
+      "hidden": 0,
+      "joint": 369,
+      "kept": 6700,
+      "missed": 10,
+      "moved": 1955,
+      "retrieved": 12,
+      "stable": 7427
+    },
+    "same/cold": {
+      "changes": 0,
+      "damaged": 136,
+      "exact": 0,
+      "hidden": 0,
+      "joint": 1,
+      "kept": 3534,
+      "missed": 0,
+      "moved": 0,
+      "retrieved": 12,
+      "stable": 9984
+    },
+    "same/direct": {
+      "changes": 0,
+      "damaged": 0,
+      "exact": 12,
+      "hidden": 0,
+      "joint": 768,
+      "kept": 9984,
+      "missed": 0,
+      "moved": 0,
+      "retrieved": 12,
+      "stable": 9984
+    },
+    "same/repair": {
+      "changes": 0,
+      "damaged": 0,
+      "exact": 12,
+      "hidden": 0,
+      "joint": 768,
+      "kept": 9984,
+      "missed": 0,
+      "moved": 0,
+      "retrieved": 12,
+      "stable": 9984
+    },
+    "same/warm": {
+      "changes": 0,
+      "damaged": 0,
+      "exact": 12,
+      "hidden": 0,
+      "joint": 768,
+      "kept": 9984,
+      "missed": 0,
+      "moved": 0,
+      "retrieved": 12,
+      "stable": 9984
+    }
+  },
+  "keep": true,
+  "sums": {
+    "cold": 16,
+    "direct": 674,
+    "repair": 2304,
+    "warm": 788
+  }
+}
