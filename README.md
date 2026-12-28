@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1372 · 中文回执误读会沿着哪条线索重复](research/wordfault_1372/REVIEW.md)**　重组答对 12/12 句，六种新表达答对 22/24 句。每组 288 份教学，只换一种句式时主法误撤 0 处，换两种时误撤 0 处。未通过全部条件。附[独立复算](research/wordfault_1372/audit.py)和[逐例对照](research/wordfault_1372/results/decisions.json.gz)。
+
 **[T1371 · 追问与初始反馈含错时的记忆保护](research/faultask_1371/REVIEW.md)**　每个起点在 288 份教学的三种约定内条件中共测试 864 次，主法完整恢复 573 / 564 次，误撤 0 处，漏撤 562 / 576 处。连续两次答错的条件下误撤 227 / 205 处。未通过全部条件。附[独立复算](research/faultask_1371/audit.py)和[逐例对照](research/faultask_1371/results/decisions.json.gz)。
 
 **[T1370 · 用三次追问区分关系线索与单项核实](research/verifyone_1370/REVIEW.md)**　384 份新样本中，混合网络完整恢复 361 / 367 份，只问关系 328 / 330 份，只核实单项 357 / 366 份。未通过全部条件。附[独立复算](research/verifyone_1370/audit.py)和[逐例对照](research/verifyone_1370/results/decisions.json.gz)。

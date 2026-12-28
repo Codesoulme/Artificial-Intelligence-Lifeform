@@ -1,0 +1,20 @@
+{
+  "a": {
+    "design.lock": {
+      "PLAN.md": "f9965022c3afd1fa123d51d8e4018aa7b5f5175f5ae33b5dbf3094bd537e6942",
+      "audit.py": "e164a194ce2748b22e292176567baed6be671e822ba300e467568866b6bd44f5",
+      "probe.py": "b1901e6eb898ce8ca3073b10dc28206e11abc6ff99a42006e6c4f22659af49af",
+      "score.py": "dd51c9c1b21ab4a18594354a992408b6eb56f2264e6142b1907e31aaa2e039e7",
+      "train.py": "34197becf873b310d85b37533d7108788985ce25905f6e0754a81c2cd736d209"
+    }
+  },
+  "b": {
+    "design.lock": {
+      "PLAN.md": "f9965022c3afd1fa123d51d8e4018aa7b5f5175f5ae33b5dbf3094bd537e6942",
+      "audit.py": "e164a194ce2748b22e292176567baed6be671e822ba300e467568866b6bd44f5",
+      "probe.py": "b1901e6eb898ce8ca3073b10dc28206e11abc6ff99a42006e6c4f22659af49af",
+      "score.py": "eaa73d422aafa38785b9afefc49a0d0c98b960538b7f498ae3eae8c0377dc778",
+      "train.py": "34197becf873b310d85b37533d7108788985ce25905f6e0754a81c2cd736d209"
+    }
+  }
+}
