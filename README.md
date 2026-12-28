@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1335 · 不同变化率与共享程度下的受限误答和知识保持](research/riskcap_1335/REVIEW.md)**　六代号测试共 5760 题，新训练校准后答对 728 和 1246 题，最差组误答率 1.56% 和 3.47%。八代号测试共 7680 题，答对 337 和 914 题，最差组误答率 0.26% 和 0.52%。未通过全部条件。附[独立复算](research/riskcap_1335/audit.py)和[逐例对照](research/riskcap_1335/results/decisions.json.gz)。
+
 **[T1334 · 在新旧记录间学习选择并迁移到未更新的对象](research/epochs_1334/REVIEW.md)**　只看没有新记录的对象，共享变化时六代号组 432 道失效旧答案直接改对 363 道，八代号组 576 道直接改对 459 道。未通过全部条件。附[独立复算](research/epochs_1334/audit.py)和[逐例对照](research/epochs_1334/results/decisions.json.gz)。
 
 **[T1333 · 从其他对象的经历学习条件变化与选择性共享](research/donors_1333/REVIEW.md)**　循环与合并两组各有 864 道实际变化题。选择性共享答对 831 和 831 道。相对原学习器，直接把误答改对 0 和 0 道。未通过全部条件。附[独立复算](research/donors_1333/audit.py)和[逐例对照](research/donors_1333/results/decisions.json.gz)。
