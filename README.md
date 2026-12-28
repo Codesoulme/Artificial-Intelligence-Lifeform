@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1346 · 从交错经历推断每对来源的稳定程度](research/pairmemory_1346/REVIEW.md)**　为每对来源单独估计稳定度后，六选一净修复 50 / 51 项，八选一净修复 59 / 54 项。通过本轮预设条件。附[独立复算](research/pairmemory_1346/audit.py)和[逐例对照](research/pairmemory_1346/results/decisions.json.gz)。
+
 **[T1345 · 从共同记录学习来源关系改变速率](research/dynamics_1345/REVIEW.md)**　多次切换后，六选一学习转移净修复 31 项，固定关系净修复 18 和 19 项。八选一学习转移净修复 26 项，固定关系净修复 20 和 19 项。未通过全部条件。附[独立复算](research/dynamics_1345/audit.py)和[逐例对照](research/dynamics_1345/results/decisions.json.gz)。
 
 **[T1344 · 未知转述关系下的纠错与恢复](research/dependence_1344/REVIEW.md)**　六选一只给新十二期时净修复 43 和 45 项，加上过时的十二期后为 36 和 41 项。八选一分别为 27 和 13 和 16 项。未通过全部条件。附[独立复算](research/dependence_1344/audit.py)和[逐例对照](research/dependence_1344/results/decisions.json.gz)。
