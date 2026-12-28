@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1348 · 按预期代价选题能否改善连续复核](research/utility_1348/REVIEW.md)**　每档 8192 题，代价选题在六选一的总代价为 4909 / 4907，八选一为 5096 / 5090。无记忆代价选题分别为 4964 / 4958 和 5113 / 5110。通过本轮预设条件。附[独立复算](research/utility_1348/audit.py)和[逐例对照](research/utility_1348/results/decisions.json.gz)。
+
 **[T1347 · 连续复核中的选择偏差与延迟反馈](research/pending_1347/REVIEW.md)**　连续六十四期，主动核实在六选一时有 0 个对象从未入选，八选一时有 0 个。后半程净修复分别为 34 / 41 项和 43 / 37 项。通过本轮预设条件。附[独立复算](research/pending_1347/audit.py)和[逐例对照](research/pending_1347/results/decisions.json.gz)。
 
 **[T1346 · 从交错经历推断每对来源的稳定程度](research/pairmemory_1346/REVIEW.md)**　为每对来源单独估计稳定度后，六选一净修复 50 / 51 项，八选一净修复 59 / 54 项。通过本轮预设条件。附[独立复算](research/pairmemory_1346/audit.py)和[逐例对照](research/pairmemory_1346/results/decisions.json.gz)。
