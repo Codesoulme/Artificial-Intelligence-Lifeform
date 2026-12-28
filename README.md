@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1387 · 用一次追加反馈区分冲突的地址表](research/onequery_1387/REVIEW.md)**　主动法在 96 个场景追加 19 问，变化侧联合正确 4553/4608，随机一问与不提问均为 4398，均匀随机期望 4414.28。附[独立复算](research/onequery_1387/audit.py)和[逐例对照](research/onequery_1387/results/decisions.json.gz)。
+
 **[T1386 · 用行列归一化保护未变位置](research/softassign_1386/REVIEW.md)**　三项轮换后，行列归一化让稳定位置的误改从 33 降到 3，联合正确从 756 升至 2212/2304，仍低于交换搜索的 2304。附[独立复算](research/softassign_1386/audit.py)和[逐例对照](research/softassign_1386/results/decisions.json.gz)。
 
 **[T1385 · 匿名回访时用局部反馈修正旧地址](research/retrieved_1385/REVIEW.md)**　24 位置匿名回访中，外部交换搜索在 36 次变化后联合正确 2304/2304，连续更新为 788，直接复用为 674，从零训练为 16。附[独立复算](research/retrieved_1385/audit.py)和[逐例对照](research/retrieved_1385/results/decisions.json.gz)。
