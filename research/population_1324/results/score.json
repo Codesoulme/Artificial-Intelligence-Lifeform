@@ -1,0 +1,2085 @@
+{
+  "checks": {
+    "282000/all": true,
+    "282000/binary": true,
+    "282000/echo": true,
+    "282000/exception": true,
+    "282000/own": true,
+    "282000/resume": true,
+    "282000/shared": true,
+    "283000/all": true,
+    "283000/binary": true,
+    "283000/echo": true,
+    "283000/exception": true,
+    "283000/own": true,
+    "283000/resume": true,
+    "283000/shared": true
+  },
+  "groups": {
+    "282000/alternating": {
+      "binary": {
+        "all": {
+          "correct": 5978,
+          "cost": 2934,
+          "defer": 950,
+          "risk": 2732.008872,
+          "total": 7424,
+          "wrong": 496
+        },
+        "early": {
+          "correct": 1598,
+          "cost": 978,
+          "defer": 274,
+          "risk": 857.430583,
+          "total": 2048,
+          "wrong": 176
+        },
+        "late": {
+          "correct": 4380,
+          "cost": 1956,
+          "defer": 676,
+          "risk": 1874.578289,
+          "total": 5376,
+          "wrong": 320
+        },
+        "rare": {
+          "correct": 201,
+          "cost": 169,
+          "defer": 17,
+          "risk": 132.195229,
+          "total": 256,
+          "wrong": 38
+        }
+      },
+      "exact": {
+        "all": {
+          "correct": 5940,
+          "cost": 2666,
+          "defer": 1090,
+          "risk": 2529.133208,
+          "total": 7424,
+          "wrong": 394
+        },
+        "early": {
+          "correct": 1569,
+          "cost": 884,
+          "defer": 344,
+          "risk": 806.012926,
+          "total": 2048,
+          "wrong": 135
+        },
+        "late": {
+          "correct": 4371,
+          "cost": 1782,
+          "defer": 746,
+          "risk": 1723.120282,
+          "total": 5376,
+          "wrong": 259
+        },
+        "rare": {
+          "correct": 190,
+          "cost": 144,
+          "defer": 40,
+          "risk": 126.443276,
+          "total": 256,
+          "wrong": 26
+        }
+      },
+      "population": {
+        "all": {
+          "correct": 5985,
+          "cost": 2915,
+          "defer": 947,
+          "risk": 2720.63294,
+          "total": 7424,
+          "wrong": 492
+        },
+        "early": {
+          "correct": 1599,
+          "cost": 974,
+          "defer": 274,
+          "risk": 855.291789,
+          "total": 2048,
+          "wrong": 175
+        },
+        "late": {
+          "correct": 4386,
+          "cost": 1941,
+          "defer": 673,
+          "risk": 1865.341151,
+          "total": 5376,
+          "wrong": 317
+        },
+        "rare": {
+          "correct": 201,
+          "cost": 169,
+          "defer": 17,
+          "risk": 132.195229,
+          "total": 256,
+          "wrong": 38
+        }
+      },
+      "separate": {
+        "all": {
+          "correct": 5970,
+          "cost": 2894,
+          "defer": 974,
+          "risk": 2707.266723,
+          "total": 7424,
+          "wrong": 480
+        },
+        "early": {
+          "correct": 1606,
+          "cost": 955,
+          "defer": 271,
+          "risk": 845.72814,
+          "total": 2048,
+          "wrong": 171
+        },
+        "late": {
+          "correct": 4364,
+          "cost": 1939,
+          "defer": 703,
+          "risk": 1861.538583,
+          "total": 5376,
+          "wrong": 309
+        },
+        "rare": {
+          "correct": 203,
+          "cost": 167,
+          "defer": 15,
+          "risk": 133.01213,
+          "total": 256,
+          "wrong": 38
+        }
+      },
+      "shared": {
+        "all": {
+          "correct": 6133,
+          "cost": 3061,
+          "defer": 701,
+          "risk": 2853.870138,
+          "total": 7424,
+          "wrong": 590
+        },
+        "early": {
+          "correct": 1622,
+          "cost": 1005,
+          "defer": 233,
+          "risk": 873.847639,
+          "total": 2048,
+          "wrong": 193
+        },
+        "late": {
+          "correct": 4511,
+          "cost": 2056,
+          "defer": 468,
+          "risk": 1980.022499,
+          "total": 5376,
+          "wrong": 397
+        },
+        "rare": {
+          "correct": 206,
+          "cost": 182,
+          "defer": 6,
+          "risk": 139.371238,
+          "total": 256,
+          "wrong": 44
+        }
+      }
+    },
+    "282000/continuous": {
+      "binary": {
+        "all": {
+          "correct": 5942,
+          "cost": 3081,
+          "defer": 949,
+          "risk": 2869.708492,
+          "total": 7424,
+          "wrong": 533
+        },
+        "early": {
+          "correct": 1609,
+          "cost": 955,
+          "defer": 267,
+          "risk": 872.454324,
+          "total": 2048,
+          "wrong": 172
+        },
+        "late": {
+          "correct": 4333,
+          "cost": 2126,
+          "defer": 682,
+          "risk": 1997.254168,
+          "total": 5376,
+          "wrong": 361
+        },
+        "rare": {
+          "correct": 190,
+          "cost": 126,
+          "defer": 46,
+          "risk": 112.535499,
+          "total": 256,
+          "wrong": 20
+        }
+      },
+      "exact": {
+        "all": {
+          "correct": 5828,
+          "cost": 2853,
+          "defer": 1177,
+          "risk": 2718.155374,
+          "total": 7424,
+          "wrong": 419
+        },
+        "early": {
+          "correct": 1557,
+          "cost": 911,
+          "defer": 351,
+          "risk": 838.797152,
+          "total": 2048,
+          "wrong": 140
+        },
+        "late": {
+          "correct": 4271,
+          "cost": 1942,
+          "defer": 826,
+          "risk": 1879.358221,
+          "total": 5376,
+          "wrong": 279
+        },
+        "rare": {
+          "correct": 180,
+          "cost": 118,
+          "defer": 62,
+          "risk": 111.248391,
+          "total": 256,
+          "wrong": 14
+        }
+      },
+      "population": {
+        "all": {
+          "correct": 5952,
+          "cost": 3077,
+          "defer": 937,
+          "risk": 2872.460563,
+          "total": 7424,
+          "wrong": 535
+        },
+        "early": {
+          "correct": 1611,
+          "cost": 956,
+          "defer": 264,
+          "risk": 872.507953,
+          "total": 2048,
+          "wrong": 173
+        },
+        "late": {
+          "correct": 4341,
+          "cost": 2121,
+          "defer": 673,
+          "risk": 1999.95261,
+          "total": 5376,
+          "wrong": 362
+        },
+        "rare": {
+          "correct": 191,
+          "cost": 131,
+          "defer": 43,
+          "risk": 113.228847,
+          "total": 256,
+          "wrong": 22
+        }
+      },
+      "separate": {
+        "all": {
+          "correct": 5942,
+          "cost": 3036,
+          "defer": 964,
+          "risk": 2858.895476,
+          "total": 7424,
+          "wrong": 518
+        },
+        "early": {
+          "correct": 1619,
+          "cost": 921,
+          "defer": 265,
+          "risk": 864.679652,
+          "total": 2048,
+          "wrong": 164
+        },
+        "late": {
+          "correct": 4323,
+          "cost": 2115,
+          "defer": 699,
+          "risk": 1994.215824,
+          "total": 5376,
+          "wrong": 354
+        },
+        "rare": {
+          "correct": 194,
+          "cost": 122,
+          "defer": 42,
+          "risk": 112.888777,
+          "total": 256,
+          "wrong": 20
+        }
+      },
+      "shared": {
+        "all": {
+          "correct": 6013,
+          "cost": 3118,
+          "defer": 842,
+          "risk": 2912.962654,
+          "total": 7424,
+          "wrong": 569
+        },
+        "early": {
+          "correct": 1625,
+          "cost": 978,
+          "defer": 238,
+          "risk": 882.417975,
+          "total": 2048,
+          "wrong": 185
+        },
+        "late": {
+          "correct": 4388,
+          "cost": 2140,
+          "defer": 604,
+          "risk": 2030.544679,
+          "total": 5376,
+          "wrong": 384
+        },
+        "rare": {
+          "correct": 189,
+          "cost": 127,
+          "defer": 47,
+          "risk": 113.023998,
+          "total": 256,
+          "wrong": 20
+        }
+      }
+    },
+    "282000/echo": {
+      "binary": {
+        "all": {
+          "correct": 5544,
+          "cost": 3803,
+          "defer": 1239,
+          "risk": 3530.44715,
+          "total": 7424,
+          "wrong": 641
+        },
+        "early": {
+          "correct": 1590,
+          "cost": 1130,
+          "defer": 234,
+          "risk": 1011.787881,
+          "total": 2048,
+          "wrong": 224
+        },
+        "late": {
+          "correct": 3954,
+          "cost": 2673,
+          "defer": 1005,
+          "risk": 2518.659269,
+          "total": 5376,
+          "wrong": 417
+        },
+        "rare": {
+          "correct": 197,
+          "cost": 152,
+          "defer": 28,
+          "risk": 127.702271,
+          "total": 256,
+          "wrong": 31
+        }
+      },
+      "exact": {
+        "all": {
+          "correct": 5400,
+          "cost": 3668,
+          "defer": 1476,
+          "risk": 3462.963788,
+          "total": 7424,
+          "wrong": 548
+        },
+        "early": {
+          "correct": 1534,
+          "cost": 1102,
+          "defer": 318,
+          "risk": 1004.36284,
+          "total": 2048,
+          "wrong": 196
+        },
+        "late": {
+          "correct": 3866,
+          "cost": 2566,
+          "defer": 1158,
+          "risk": 2458.600948,
+          "total": 5376,
+          "wrong": 352
+        },
+        "rare": {
+          "correct": 190,
+          "cost": 144,
+          "defer": 40,
+          "risk": 126.443276,
+          "total": 256,
+          "wrong": 26
+        }
+      },
+      "population": {
+        "all": {
+          "correct": 5560,
+          "cost": 3805,
+          "defer": 1217,
+          "risk": 3535.621221,
+          "total": 7424,
+          "wrong": 647
+        },
+        "early": {
+          "correct": 1590,
+          "cost": 1130,
+          "defer": 234,
+          "risk": 1011.787881,
+          "total": 2048,
+          "wrong": 224
+        },
+        "late": {
+          "correct": 3970,
+          "cost": 2675,
+          "defer": 983,
+          "risk": 2523.83334,
+          "total": 5376,
+          "wrong": 423
+        },
+        "rare": {
+          "correct": 197,
+          "cost": 152,
+          "defer": 28,
+          "risk": 127.702271,
+          "total": 256,
+          "wrong": 31
+        }
+      },
+      "separate": {
+        "all": {
+          "correct": 5817,
+          "cost": 3884,
+          "defer": 848,
+          "risk": 3618.558618,
+          "total": 7424,
+          "wrong": 759
+        },
+        "early": {
+          "correct": 1654,
+          "cost": 1168,
+          "defer": 136,
+          "risk": 1051.81605,
+          "total": 2048,
+          "wrong": 258
+        },
+        "late": {
+          "correct": 4163,
+          "cost": 2716,
+          "defer": 712,
+          "risk": 2566.742568,
+          "total": 5376,
+          "wrong": 501
+        },
+        "rare": {
+          "correct": 203,
+          "cost": 167,
+          "defer": 15,
+          "risk": 133.01213,
+          "total": 256,
+          "wrong": 38
+        }
+      },
+      "shared": {
+        "all": {
+          "correct": 5540,
+          "cost": 3801,
+          "defer": 1245,
+          "risk": 3528.84211,
+          "total": 7424,
+          "wrong": 639
+        },
+        "early": {
+          "correct": 1590,
+          "cost": 1130,
+          "defer": 234,
+          "risk": 1011.787881,
+          "total": 2048,
+          "wrong": 224
+        },
+        "late": {
+          "correct": 3950,
+          "cost": 2671,
+          "defer": 1011,
+          "risk": 2517.054229,
+          "total": 5376,
+          "wrong": 415
+        },
+        "rare": {
+          "correct": 197,
+          "cost": 152,
+          "defer": 28,
+          "risk": 127.702271,
+          "total": 256,
+          "wrong": 31
+        }
+      }
+    },
+    "282000/exception": {
+      "binary": {
+        "all": {
+          "correct": 5653,
+          "cost": 3766,
+          "defer": 1106,
+          "risk": 3531.4243,
+          "total": 7424,
+          "wrong": 665
+        },
+        "early": {
+          "correct": 1605,
+          "cost": 1061,
+          "defer": 237,
+          "risk": 985.488328,
+          "total": 2048,
+          "wrong": 206
+        },
+        "late": {
+          "correct": 4048,
+          "cost": 2705,
+          "defer": 869,
+          "risk": 2545.935972,
+          "total": 5376,
+          "wrong": 459
+        },
+        "rare": {
+          "correct": 195,
+          "cost": 64,
+          "defer": 60,
+          "risk": 89.372061,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "exact": {
+        "all": {
+          "correct": 5418,
+          "cost": 3575,
+          "defer": 1483,
+          "risk": 3417.865558,
+          "total": 7424,
+          "wrong": 523
+        },
+        "early": {
+          "correct": 1552,
+          "cost": 1009,
+          "defer": 325,
+          "risk": 959.26461,
+          "total": 2048,
+          "wrong": 171
+        },
+        "late": {
+          "correct": 3866,
+          "cost": 2566,
+          "defer": 1158,
+          "risk": 2458.600948,
+          "total": 5376,
+          "wrong": 352
+        },
+        "rare": {
+          "correct": 208,
+          "cost": 51,
+          "defer": 47,
+          "risk": 81.345045,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "population": {
+        "all": {
+          "correct": 5636,
+          "cost": 3744,
+          "defer": 1136,
+          "risk": 3520.387812,
+          "total": 7424,
+          "wrong": 652
+        },
+        "early": {
+          "correct": 1603,
+          "cost": 1063,
+          "defer": 239,
+          "risk": 985.338322,
+          "total": 2048,
+          "wrong": 206
+        },
+        "late": {
+          "correct": 4033,
+          "cost": 2681,
+          "defer": 897,
+          "risk": 2535.04949,
+          "total": 5376,
+          "wrong": 446
+        },
+        "rare": {
+          "correct": 194,
+          "cost": 65,
+          "defer": 61,
+          "risk": 89.816092,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "separate": {
+        "all": {
+          "correct": 5814,
+          "cost": 3776,
+          "defer": 888,
+          "risk": 3572.056149,
+          "total": 7424,
+          "wrong": 722
+        },
+        "early": {
+          "correct": 1651,
+          "cost": 1060,
+          "defer": 176,
+          "risk": 1005.313581,
+          "total": 2048,
+          "wrong": 221
+        },
+        "late": {
+          "correct": 4163,
+          "cost": 2716,
+          "defer": 712,
+          "risk": 2566.742568,
+          "total": 5376,
+          "wrong": 501
+        },
+        "rare": {
+          "correct": 200,
+          "cost": 59,
+          "defer": 55,
+          "risk": 86.509661,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "shared": {
+        "all": {
+          "correct": 5734,
+          "cost": 3847,
+          "defer": 971,
+          "risk": 3601.571158,
+          "total": 7424,
+          "wrong": 719
+        },
+        "early": {
+          "correct": 1610,
+          "cost": 1089,
+          "defer": 221,
+          "risk": 1008.719267,
+          "total": 2048,
+          "wrong": 217
+        },
+        "late": {
+          "correct": 4124,
+          "cost": 2758,
+          "defer": 750,
+          "risk": 2592.851891,
+          "total": 5376,
+          "wrong": 502
+        },
+        "rare": {
+          "correct": 184,
+          "cost": 75,
+          "defer": 71,
+          "risk": 96.050727,
+          "total": 256,
+          "wrong": 1
+        }
+      }
+    },
+    "282000/half": {
+      "binary": {
+        "all": {
+          "correct": 6098,
+          "cost": 2484,
+          "defer": 940,
+          "risk": 2372.532638,
+          "total": 7424,
+          "wrong": 386
+        },
+        "early": {
+          "correct": 1595,
+          "cost": 846,
+          "defer": 322,
+          "risk": 759.398926,
+          "total": 2048,
+          "wrong": 131
+        },
+        "late": {
+          "correct": 4503,
+          "cost": 1638,
+          "defer": 618,
+          "risk": 1613.133712,
+          "total": 5376,
+          "wrong": 255
+        },
+        "rare": {
+          "correct": 195,
+          "cost": 136,
+          "defer": 36,
+          "risk": 123.914681,
+          "total": 256,
+          "wrong": 25
+        }
+      },
+      "exact": {
+        "all": {
+          "correct": 6065,
+          "cost": 2286,
+          "defer": 1050,
+          "risk": 2202.649117,
+          "total": 7424,
+          "wrong": 309
+        },
+        "early": {
+          "correct": 1557,
+          "cost": 785,
+          "defer": 393,
+          "risk": 727.007406,
+          "total": 2048,
+          "wrong": 98
+        },
+        "late": {
+          "correct": 4508,
+          "cost": 1501,
+          "defer": 657,
+          "risk": 1475.641711,
+          "total": 5376,
+          "wrong": 211
+        },
+        "rare": {
+          "correct": 179,
+          "cost": 122,
+          "defer": 62,
+          "risk": 118.03833,
+          "total": 256,
+          "wrong": 15
+        }
+      },
+      "population": {
+        "all": {
+          "correct": 6089,
+          "cost": 2484,
+          "defer": 952,
+          "risk": 2365.044595,
+          "total": 7424,
+          "wrong": 383
+        },
+        "early": {
+          "correct": 1600,
+          "cost": 847,
+          "defer": 315,
+          "risk": 760.530918,
+          "total": 2048,
+          "wrong": 133
+        },
+        "late": {
+          "correct": 4489,
+          "cost": 1637,
+          "defer": 637,
+          "risk": 1604.513676,
+          "total": 5376,
+          "wrong": 250
+        },
+        "rare": {
+          "correct": 197,
+          "cost": 137,
+          "defer": 33,
+          "risk": 124.854789,
+          "total": 256,
+          "wrong": 26
+        }
+      },
+      "separate": {
+        "all": {
+          "correct": 6025,
+          "cost": 2461,
+          "defer": 1045,
+          "risk": 2372.450056,
+          "total": 7424,
+          "wrong": 354
+        },
+        "early": {
+          "correct": 1597,
+          "cost": 811,
+          "defer": 331,
+          "risk": 754.564146,
+          "total": 2048,
+          "wrong": 120
+        },
+        "late": {
+          "correct": 4428,
+          "cost": 1650,
+          "defer": 714,
+          "risk": 1617.88591,
+          "total": 5376,
+          "wrong": 234
+        },
+        "rare": {
+          "correct": 195,
+          "cost": 127,
+          "defer": 39,
+          "risk": 122.050027,
+          "total": 256,
+          "wrong": 22
+        }
+      },
+      "shared": {
+        "all": {
+          "correct": 6169,
+          "cost": 2488,
+          "defer": 844,
+          "risk": 2374.621418,
+          "total": 7424,
+          "wrong": 411
+        },
+        "early": {
+          "correct": 1610,
+          "cost": 849,
+          "defer": 301,
+          "risk": 760.489815,
+          "total": 2048,
+          "wrong": 137
+        },
+        "late": {
+          "correct": 4559,
+          "cost": 1639,
+          "defer": 543,
+          "risk": 1614.131604,
+          "total": 5376,
+          "wrong": 274
+        },
+        "rare": {
+          "correct": 198,
+          "cost": 139,
+          "defer": 31,
+          "risk": 125.709024,
+          "total": 256,
+          "wrong": 27
+        }
+      }
+    },
+    "282000/own": {
+      "binary": {
+        "all": {
+          "correct": 6269,
+          "cost": 1866,
+          "defer": 918,
+          "risk": 1820.745973,
+          "total": 7424,
+          "wrong": 237
+        },
+        "early": {
+          "correct": 1614,
+          "cost": 623,
+          "defer": 371,
+          "risk": 609.054315,
+          "total": 2048,
+          "wrong": 63
+        },
+        "late": {
+          "correct": 4655,
+          "cost": 1243,
+          "defer": 547,
+          "risk": 1211.691659,
+          "total": 5376,
+          "wrong": 174
+        },
+        "rare": {
+          "correct": 204,
+          "cost": 55,
+          "defer": 51,
+          "risk": 83.252061,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "exact": {
+        "all": {
+          "correct": 6385,
+          "cost": 1744,
+          "defer": 804,
+          "risk": 1750.150362,
+          "total": 7424,
+          "wrong": 235
+        },
+        "early": {
+          "correct": 1640,
+          "cost": 600,
+          "defer": 344,
+          "risk": 593.826511,
+          "total": 2048,
+          "wrong": 64
+        },
+        "late": {
+          "correct": 4745,
+          "cost": 1144,
+          "defer": 460,
+          "risk": 1156.323851,
+          "total": 5376,
+          "wrong": 171
+        },
+        "rare": {
+          "correct": 208,
+          "cost": 51,
+          "defer": 47,
+          "risk": 81.345045,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "population": {
+        "all": {
+          "correct": 6235,
+          "cost": 1897,
+          "defer": 953,
+          "risk": 1843.601333,
+          "total": 7424,
+          "wrong": 236
+        },
+        "early": {
+          "correct": 1617,
+          "cost": 620,
+          "defer": 368,
+          "risk": 608.089515,
+          "total": 2048,
+          "wrong": 63
+        },
+        "late": {
+          "correct": 4618,
+          "cost": 1277,
+          "defer": 585,
+          "risk": 1235.511818,
+          "total": 5376,
+          "wrong": 173
+        },
+        "rare": {
+          "correct": 205,
+          "cost": 54,
+          "defer": 50,
+          "risk": 82.840861,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "separate": {
+        "all": {
+          "correct": 6103,
+          "cost": 1987,
+          "defer": 1099,
+          "risk": 1936.7192,
+          "total": 7424,
+          "wrong": 222
+        },
+        "early": {
+          "correct": 1597,
+          "cost": 637,
+          "defer": 389,
+          "risk": 623.982315,
+          "total": 2048,
+          "wrong": 62
+        },
+        "late": {
+          "correct": 4506,
+          "cost": 1350,
+          "defer": 710,
+          "risk": 1312.736885,
+          "total": 5376,
+          "wrong": 160
+        },
+        "rare": {
+          "correct": 200,
+          "cost": 59,
+          "defer": 55,
+          "risk": 86.509661,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "shared": {
+        "all": {
+          "correct": 6307,
+          "cost": 1825,
+          "defer": 881,
+          "risk": 1802.429705,
+          "total": 7424,
+          "wrong": 236
+        },
+        "early": {
+          "correct": 1622,
+          "cost": 615,
+          "defer": 363,
+          "risk": 605.259247,
+          "total": 2048,
+          "wrong": 63
+        },
+        "late": {
+          "correct": 4685,
+          "cost": 1210,
+          "defer": 518,
+          "risk": 1197.170458,
+          "total": 5376,
+          "wrong": 173
+        },
+        "rare": {
+          "correct": 205,
+          "cost": 54,
+          "defer": 50,
+          "risk": 82.847445,
+          "total": 256,
+          "wrong": 1
+        }
+      }
+    },
+    "283000/alternating": {
+      "binary": {
+        "all": {
+          "correct": 5979,
+          "cost": 2933,
+          "defer": 949,
+          "risk": 2730.947204,
+          "total": 7424,
+          "wrong": 496
+        },
+        "early": {
+          "correct": 1598,
+          "cost": 978,
+          "defer": 274,
+          "risk": 857.430583,
+          "total": 2048,
+          "wrong": 176
+        },
+        "late": {
+          "correct": 4381,
+          "cost": 1955,
+          "defer": 675,
+          "risk": 1873.516621,
+          "total": 5376,
+          "wrong": 320
+        },
+        "rare": {
+          "correct": 201,
+          "cost": 169,
+          "defer": 17,
+          "risk": 132.195229,
+          "total": 256,
+          "wrong": 38
+        }
+      },
+      "exact": {
+        "all": {
+          "correct": 5940,
+          "cost": 2666,
+          "defer": 1090,
+          "risk": 2529.133208,
+          "total": 7424,
+          "wrong": 394
+        },
+        "early": {
+          "correct": 1569,
+          "cost": 884,
+          "defer": 344,
+          "risk": 806.012926,
+          "total": 2048,
+          "wrong": 135
+        },
+        "late": {
+          "correct": 4371,
+          "cost": 1782,
+          "defer": 746,
+          "risk": 1723.120282,
+          "total": 5376,
+          "wrong": 259
+        },
+        "rare": {
+          "correct": 190,
+          "cost": 144,
+          "defer": 40,
+          "risk": 126.443276,
+          "total": 256,
+          "wrong": 26
+        }
+      },
+      "population": {
+        "all": {
+          "correct": 5984,
+          "cost": 2919,
+          "defer": 947,
+          "risk": 2722.004754,
+          "total": 7424,
+          "wrong": 493
+        },
+        "early": {
+          "correct": 1599,
+          "cost": 974,
+          "defer": 274,
+          "risk": 855.291789,
+          "total": 2048,
+          "wrong": 175
+        },
+        "late": {
+          "correct": 4385,
+          "cost": 1945,
+          "defer": 673,
+          "risk": 1866.712965,
+          "total": 5376,
+          "wrong": 318
+        },
+        "rare": {
+          "correct": 201,
+          "cost": 169,
+          "defer": 17,
+          "risk": 132.195229,
+          "total": 256,
+          "wrong": 38
+        }
+      },
+      "separate": {
+        "all": {
+          "correct": 5968,
+          "cost": 2896,
+          "defer": 976,
+          "risk": 2706.284714,
+          "total": 7424,
+          "wrong": 480
+        },
+        "early": {
+          "correct": 1606,
+          "cost": 955,
+          "defer": 271,
+          "risk": 845.72814,
+          "total": 2048,
+          "wrong": 171
+        },
+        "late": {
+          "correct": 4362,
+          "cost": 1941,
+          "defer": 705,
+          "risk": 1860.556574,
+          "total": 5376,
+          "wrong": 309
+        },
+        "rare": {
+          "correct": 203,
+          "cost": 167,
+          "defer": 15,
+          "risk": 133.01213,
+          "total": 256,
+          "wrong": 38
+        }
+      },
+      "shared": {
+        "all": {
+          "correct": 6135,
+          "cost": 3062,
+          "defer": 698,
+          "risk": 2853.422952,
+          "total": 7424,
+          "wrong": 591
+        },
+        "early": {
+          "correct": 1622,
+          "cost": 1005,
+          "defer": 233,
+          "risk": 873.847639,
+          "total": 2048,
+          "wrong": 193
+        },
+        "late": {
+          "correct": 4513,
+          "cost": 2057,
+          "defer": 465,
+          "risk": 1979.575313,
+          "total": 5376,
+          "wrong": 398
+        },
+        "rare": {
+          "correct": 206,
+          "cost": 182,
+          "defer": 6,
+          "risk": 139.371238,
+          "total": 256,
+          "wrong": 44
+        }
+      }
+    },
+    "283000/continuous": {
+      "binary": {
+        "all": {
+          "correct": 5945,
+          "cost": 3078,
+          "defer": 946,
+          "risk": 2870.934762,
+          "total": 7424,
+          "wrong": 533
+        },
+        "early": {
+          "correct": 1609,
+          "cost": 955,
+          "defer": 267,
+          "risk": 872.454324,
+          "total": 2048,
+          "wrong": 172
+        },
+        "late": {
+          "correct": 4336,
+          "cost": 2123,
+          "defer": 679,
+          "risk": 1998.480438,
+          "total": 5376,
+          "wrong": 361
+        },
+        "rare": {
+          "correct": 190,
+          "cost": 126,
+          "defer": 46,
+          "risk": 112.535499,
+          "total": 256,
+          "wrong": 20
+        }
+      },
+      "exact": {
+        "all": {
+          "correct": 5828,
+          "cost": 2853,
+          "defer": 1177,
+          "risk": 2718.155374,
+          "total": 7424,
+          "wrong": 419
+        },
+        "early": {
+          "correct": 1557,
+          "cost": 911,
+          "defer": 351,
+          "risk": 838.797152,
+          "total": 2048,
+          "wrong": 140
+        },
+        "late": {
+          "correct": 4271,
+          "cost": 1942,
+          "defer": 826,
+          "risk": 1879.358221,
+          "total": 5376,
+          "wrong": 279
+        },
+        "rare": {
+          "correct": 180,
+          "cost": 118,
+          "defer": 62,
+          "risk": 111.248391,
+          "total": 256,
+          "wrong": 14
+        }
+      },
+      "population": {
+        "all": {
+          "correct": 5953,
+          "cost": 3070,
+          "defer": 938,
+          "risk": 2872.695894,
+          "total": 7424,
+          "wrong": 533
+        },
+        "early": {
+          "correct": 1611,
+          "cost": 956,
+          "defer": 264,
+          "risk": 872.507953,
+          "total": 2048,
+          "wrong": 173
+        },
+        "late": {
+          "correct": 4342,
+          "cost": 2114,
+          "defer": 674,
+          "risk": 2000.187941,
+          "total": 5376,
+          "wrong": 360
+        },
+        "rare": {
+          "correct": 191,
+          "cost": 131,
+          "defer": 43,
+          "risk": 113.228847,
+          "total": 256,
+          "wrong": 22
+        }
+      },
+      "separate": {
+        "all": {
+          "correct": 5942,
+          "cost": 3039,
+          "defer": 963,
+          "risk": 2857.23086,
+          "total": 7424,
+          "wrong": 519
+        },
+        "early": {
+          "correct": 1619,
+          "cost": 921,
+          "defer": 265,
+          "risk": 864.679652,
+          "total": 2048,
+          "wrong": 164
+        },
+        "late": {
+          "correct": 4323,
+          "cost": 2118,
+          "defer": 698,
+          "risk": 1992.551208,
+          "total": 5376,
+          "wrong": 355
+        },
+        "rare": {
+          "correct": 194,
+          "cost": 122,
+          "defer": 42,
+          "risk": 112.888777,
+          "total": 256,
+          "wrong": 20
+        }
+      },
+      "shared": {
+        "all": {
+          "correct": 6014,
+          "cost": 3120,
+          "defer": 840,
+          "risk": 2912.70436,
+          "total": 7424,
+          "wrong": 570
+        },
+        "early": {
+          "correct": 1625,
+          "cost": 978,
+          "defer": 238,
+          "risk": 882.417975,
+          "total": 2048,
+          "wrong": 185
+        },
+        "late": {
+          "correct": 4389,
+          "cost": 2142,
+          "defer": 602,
+          "risk": 2030.286385,
+          "total": 5376,
+          "wrong": 385
+        },
+        "rare": {
+          "correct": 189,
+          "cost": 127,
+          "defer": 47,
+          "risk": 113.023998,
+          "total": 256,
+          "wrong": 20
+        }
+      }
+    },
+    "283000/echo": {
+      "binary": {
+        "all": {
+          "correct": 5541,
+          "cost": 3806,
+          "defer": 1242,
+          "risk": 3529.5193,
+          "total": 7424,
+          "wrong": 641
+        },
+        "early": {
+          "correct": 1590,
+          "cost": 1130,
+          "defer": 234,
+          "risk": 1011.787881,
+          "total": 2048,
+          "wrong": 224
+        },
+        "late": {
+          "correct": 3951,
+          "cost": 2676,
+          "defer": 1008,
+          "risk": 2517.731419,
+          "total": 5376,
+          "wrong": 417
+        },
+        "rare": {
+          "correct": 197,
+          "cost": 152,
+          "defer": 28,
+          "risk": 127.702271,
+          "total": 256,
+          "wrong": 31
+        }
+      },
+      "exact": {
+        "all": {
+          "correct": 5400,
+          "cost": 3668,
+          "defer": 1476,
+          "risk": 3462.963788,
+          "total": 7424,
+          "wrong": 548
+        },
+        "early": {
+          "correct": 1534,
+          "cost": 1102,
+          "defer": 318,
+          "risk": 1004.36284,
+          "total": 2048,
+          "wrong": 196
+        },
+        "late": {
+          "correct": 3866,
+          "cost": 2566,
+          "defer": 1158,
+          "risk": 2458.600948,
+          "total": 5376,
+          "wrong": 352
+        },
+        "rare": {
+          "correct": 190,
+          "cost": 144,
+          "defer": 40,
+          "risk": 126.443276,
+          "total": 256,
+          "wrong": 26
+        }
+      },
+      "population": {
+        "all": {
+          "correct": 5561,
+          "cost": 3798,
+          "defer": 1218,
+          "risk": 3535.253956,
+          "total": 7424,
+          "wrong": 645
+        },
+        "early": {
+          "correct": 1590,
+          "cost": 1130,
+          "defer": 234,
+          "risk": 1011.787881,
+          "total": 2048,
+          "wrong": 224
+        },
+        "late": {
+          "correct": 3971,
+          "cost": 2668,
+          "defer": 984,
+          "risk": 2523.466075,
+          "total": 5376,
+          "wrong": 421
+        },
+        "rare": {
+          "correct": 197,
+          "cost": 152,
+          "defer": 28,
+          "risk": 127.702271,
+          "total": 256,
+          "wrong": 31
+        }
+      },
+      "separate": {
+        "all": {
+          "correct": 5817,
+          "cost": 3896,
+          "defer": 844,
+          "risk": 3619.488511,
+          "total": 7424,
+          "wrong": 763
+        },
+        "early": {
+          "correct": 1654,
+          "cost": 1168,
+          "defer": 136,
+          "risk": 1051.81605,
+          "total": 2048,
+          "wrong": 258
+        },
+        "late": {
+          "correct": 4163,
+          "cost": 2728,
+          "defer": 708,
+          "risk": 2567.672461,
+          "total": 5376,
+          "wrong": 505
+        },
+        "rare": {
+          "correct": 203,
+          "cost": 167,
+          "defer": 15,
+          "risk": 133.01213,
+          "total": 256,
+          "wrong": 38
+        }
+      },
+      "shared": {
+        "all": {
+          "correct": 5538,
+          "cost": 3797,
+          "defer": 1249,
+          "risk": 3527.690406,
+          "total": 7424,
+          "wrong": 637
+        },
+        "early": {
+          "correct": 1590,
+          "cost": 1127,
+          "defer": 235,
+          "risk": 1011.628195,
+          "total": 2048,
+          "wrong": 223
+        },
+        "late": {
+          "correct": 3948,
+          "cost": 2670,
+          "defer": 1014,
+          "risk": 2516.06221,
+          "total": 5376,
+          "wrong": 414
+        },
+        "rare": {
+          "correct": 197,
+          "cost": 152,
+          "defer": 28,
+          "risk": 127.702271,
+          "total": 256,
+          "wrong": 31
+        }
+      }
+    },
+    "283000/exception": {
+      "binary": {
+        "all": {
+          "correct": 5651,
+          "cost": 3768,
+          "defer": 1108,
+          "risk": 3529.868336,
+          "total": 7424,
+          "wrong": 665
+        },
+        "early": {
+          "correct": 1605,
+          "cost": 1061,
+          "defer": 237,
+          "risk": 985.488328,
+          "total": 2048,
+          "wrong": 206
+        },
+        "late": {
+          "correct": 4046,
+          "cost": 2707,
+          "defer": 871,
+          "risk": 2544.380009,
+          "total": 5376,
+          "wrong": 459
+        },
+        "rare": {
+          "correct": 195,
+          "cost": 64,
+          "defer": 60,
+          "risk": 89.372061,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "exact": {
+        "all": {
+          "correct": 5418,
+          "cost": 3575,
+          "defer": 1483,
+          "risk": 3417.865558,
+          "total": 7424,
+          "wrong": 523
+        },
+        "early": {
+          "correct": 1552,
+          "cost": 1009,
+          "defer": 325,
+          "risk": 959.26461,
+          "total": 2048,
+          "wrong": 171
+        },
+        "late": {
+          "correct": 3866,
+          "cost": 2566,
+          "defer": 1158,
+          "risk": 2458.600948,
+          "total": 5376,
+          "wrong": 352
+        },
+        "rare": {
+          "correct": 208,
+          "cost": 51,
+          "defer": 47,
+          "risk": 81.345045,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "population": {
+        "all": {
+          "correct": 5636,
+          "cost": 3741,
+          "defer": 1137,
+          "risk": 3520.034468,
+          "total": 7424,
+          "wrong": 651
+        },
+        "early": {
+          "correct": 1603,
+          "cost": 1063,
+          "defer": 239,
+          "risk": 985.338322,
+          "total": 2048,
+          "wrong": 206
+        },
+        "late": {
+          "correct": 4033,
+          "cost": 2678,
+          "defer": 898,
+          "risk": 2534.696146,
+          "total": 5376,
+          "wrong": 445
+        },
+        "rare": {
+          "correct": 194,
+          "cost": 65,
+          "defer": 61,
+          "risk": 89.816092,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "separate": {
+        "all": {
+          "correct": 5814,
+          "cost": 3788,
+          "defer": 884,
+          "risk": 3572.986042,
+          "total": 7424,
+          "wrong": 726
+        },
+        "early": {
+          "correct": 1651,
+          "cost": 1060,
+          "defer": 176,
+          "risk": 1005.313581,
+          "total": 2048,
+          "wrong": 221
+        },
+        "late": {
+          "correct": 4163,
+          "cost": 2728,
+          "defer": 708,
+          "risk": 2567.672461,
+          "total": 5376,
+          "wrong": 505
+        },
+        "rare": {
+          "correct": 200,
+          "cost": 59,
+          "defer": 55,
+          "risk": 86.509661,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "shared": {
+        "all": {
+          "correct": 5732,
+          "cost": 3846,
+          "defer": 974,
+          "risk": 3601.196633,
+          "total": 7424,
+          "wrong": 718
+        },
+        "early": {
+          "correct": 1610,
+          "cost": 1086,
+          "defer": 222,
+          "risk": 1008.559581,
+          "total": 2048,
+          "wrong": 216
+        },
+        "late": {
+          "correct": 4122,
+          "cost": 2760,
+          "defer": 752,
+          "risk": 2592.637052,
+          "total": 5376,
+          "wrong": 502
+        },
+        "rare": {
+          "correct": 184,
+          "cost": 75,
+          "defer": 71,
+          "risk": 96.050727,
+          "total": 256,
+          "wrong": 1
+        }
+      }
+    },
+    "283000/half": {
+      "binary": {
+        "all": {
+          "correct": 6101,
+          "cost": 2481,
+          "defer": 937,
+          "risk": 2371.236128,
+          "total": 7424,
+          "wrong": 386
+        },
+        "early": {
+          "correct": 1595,
+          "cost": 846,
+          "defer": 322,
+          "risk": 759.398926,
+          "total": 2048,
+          "wrong": 131
+        },
+        "late": {
+          "correct": 4506,
+          "cost": 1635,
+          "defer": 615,
+          "risk": 1611.837202,
+          "total": 5376,
+          "wrong": 255
+        },
+        "rare": {
+          "correct": 195,
+          "cost": 136,
+          "defer": 36,
+          "risk": 123.914681,
+          "total": 256,
+          "wrong": 25
+        }
+      },
+      "exact": {
+        "all": {
+          "correct": 6065,
+          "cost": 2286,
+          "defer": 1050,
+          "risk": 2202.649117,
+          "total": 7424,
+          "wrong": 309
+        },
+        "early": {
+          "correct": 1557,
+          "cost": 785,
+          "defer": 393,
+          "risk": 727.007406,
+          "total": 2048,
+          "wrong": 98
+        },
+        "late": {
+          "correct": 4508,
+          "cost": 1501,
+          "defer": 657,
+          "risk": 1475.641711,
+          "total": 5376,
+          "wrong": 211
+        },
+        "rare": {
+          "correct": 179,
+          "cost": 122,
+          "defer": 62,
+          "risk": 118.03833,
+          "total": 256,
+          "wrong": 15
+        }
+      },
+      "population": {
+        "all": {
+          "correct": 6090,
+          "cost": 2483,
+          "defer": 951,
+          "risk": 2364.029157,
+          "total": 7424,
+          "wrong": 383
+        },
+        "early": {
+          "correct": 1600,
+          "cost": 847,
+          "defer": 315,
+          "risk": 760.530918,
+          "total": 2048,
+          "wrong": 133
+        },
+        "late": {
+          "correct": 4490,
+          "cost": 1636,
+          "defer": 636,
+          "risk": 1603.498239,
+          "total": 5376,
+          "wrong": 250
+        },
+        "rare": {
+          "correct": 197,
+          "cost": 137,
+          "defer": 33,
+          "risk": 124.854789,
+          "total": 256,
+          "wrong": 26
+        }
+      },
+      "separate": {
+        "all": {
+          "correct": 6025,
+          "cost": 2461,
+          "defer": 1045,
+          "risk": 2372.450056,
+          "total": 7424,
+          "wrong": 354
+        },
+        "early": {
+          "correct": 1597,
+          "cost": 811,
+          "defer": 331,
+          "risk": 754.564146,
+          "total": 2048,
+          "wrong": 120
+        },
+        "late": {
+          "correct": 4428,
+          "cost": 1650,
+          "defer": 714,
+          "risk": 1617.88591,
+          "total": 5376,
+          "wrong": 234
+        },
+        "rare": {
+          "correct": 195,
+          "cost": 127,
+          "defer": 39,
+          "risk": 122.050027,
+          "total": 256,
+          "wrong": 22
+        }
+      },
+      "shared": {
+        "all": {
+          "correct": 6173,
+          "cost": 2484,
+          "defer": 840,
+          "risk": 2373.96876,
+          "total": 7424,
+          "wrong": 411
+        },
+        "early": {
+          "correct": 1611,
+          "cost": 848,
+          "defer": 300,
+          "risk": 760.374208,
+          "total": 2048,
+          "wrong": 137
+        },
+        "late": {
+          "correct": 4562,
+          "cost": 1636,
+          "defer": 540,
+          "risk": 1613.594551,
+          "total": 5376,
+          "wrong": 274
+        },
+        "rare": {
+          "correct": 199,
+          "cost": 138,
+          "defer": 30,
+          "risk": 125.593417,
+          "total": 256,
+          "wrong": 27
+        }
+      }
+    },
+    "283000/own": {
+      "binary": {
+        "all": {
+          "correct": 6274,
+          "cost": 1861,
+          "defer": 913,
+          "risk": 1819.539721,
+          "total": 7424,
+          "wrong": 237
+        },
+        "early": {
+          "correct": 1615,
+          "cost": 622,
+          "defer": 370,
+          "risk": 608.649699,
+          "total": 2048,
+          "wrong": 63
+        },
+        "late": {
+          "correct": 4659,
+          "cost": 1239,
+          "defer": 543,
+          "risk": 1210.890023,
+          "total": 5376,
+          "wrong": 174
+        },
+        "rare": {
+          "correct": 205,
+          "cost": 54,
+          "defer": 50,
+          "risk": 82.847445,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "exact": {
+        "all": {
+          "correct": 6385,
+          "cost": 1744,
+          "defer": 804,
+          "risk": 1750.150362,
+          "total": 7424,
+          "wrong": 235
+        },
+        "early": {
+          "correct": 1640,
+          "cost": 600,
+          "defer": 344,
+          "risk": 593.826511,
+          "total": 2048,
+          "wrong": 64
+        },
+        "late": {
+          "correct": 4745,
+          "cost": 1144,
+          "defer": 460,
+          "risk": 1156.323851,
+          "total": 5376,
+          "wrong": 171
+        },
+        "rare": {
+          "correct": 208,
+          "cost": 51,
+          "defer": 47,
+          "risk": 81.345045,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "population": {
+        "all": {
+          "correct": 6235,
+          "cost": 1897,
+          "defer": 953,
+          "risk": 1844.50276,
+          "total": 7424,
+          "wrong": 236
+        },
+        "early": {
+          "correct": 1617,
+          "cost": 620,
+          "defer": 368,
+          "risk": 608.089515,
+          "total": 2048,
+          "wrong": 63
+        },
+        "late": {
+          "correct": 4618,
+          "cost": 1277,
+          "defer": 585,
+          "risk": 1236.413245,
+          "total": 5376,
+          "wrong": 173
+        },
+        "rare": {
+          "correct": 205,
+          "cost": 54,
+          "defer": 50,
+          "risk": 82.840861,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "separate": {
+        "all": {
+          "correct": 6103,
+          "cost": 1987,
+          "defer": 1099,
+          "risk": 1936.7192,
+          "total": 7424,
+          "wrong": 222
+        },
+        "early": {
+          "correct": 1597,
+          "cost": 637,
+          "defer": 389,
+          "risk": 623.982315,
+          "total": 2048,
+          "wrong": 62
+        },
+        "late": {
+          "correct": 4506,
+          "cost": 1350,
+          "defer": 710,
+          "risk": 1312.736885,
+          "total": 5376,
+          "wrong": 160
+        },
+        "rare": {
+          "correct": 200,
+          "cost": 59,
+          "defer": 55,
+          "risk": 86.509661,
+          "total": 256,
+          "wrong": 1
+        }
+      },
+      "shared": {
+        "all": {
+          "correct": 6309,
+          "cost": 1823,
+          "defer": 879,
+          "risk": 1803.513685,
+          "total": 7424,
+          "wrong": 236
+        },
+        "early": {
+          "correct": 1622,
+          "cost": 615,
+          "defer": 363,
+          "risk": 605.259247,
+          "total": 2048,
+          "wrong": 63
+        },
+        "late": {
+          "correct": 4687,
+          "cost": 1208,
+          "defer": 516,
+          "risk": 1198.254438,
+          "total": 5376,
+          "wrong": 173
+        },
+        "rare": {
+          "correct": 205,
+          "cost": 54,
+          "defer": 50,
+          "risk": 82.847445,
+          "total": 256,
+          "wrong": 1
+        }
+      }
+    }
+  },
+  "keep": true
+}
