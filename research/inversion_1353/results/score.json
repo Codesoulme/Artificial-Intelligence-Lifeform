@@ -1,0 +1,141 @@
+{
+  "checks": {
+    "282000/new/advantage": true,
+    "282000/new/archive": true,
+    "282000/new/bits": false,
+    "282000/new/long": false,
+    "282000/new/whole": false,
+    "282000/seen/archive": true,
+    "282000/seen/known": false,
+    "283000/new/advantage": true,
+    "283000/new/archive": true,
+    "283000/new/bits": false,
+    "283000/new/long": false,
+    "283000/new/whole": false,
+    "283000/seen/archive": true,
+    "283000/seen/known": false
+  },
+  "groups": {
+    "282000/new": {
+      "bound": 371,
+      "exact": 384,
+      "lists": 21,
+      "mismatch": 0,
+      "n": 24,
+      "rates": {
+        "answers": {
+          "bits": 76,
+          "right": 221,
+          "whole": 0
+        },
+        "full": {
+          "bits": 111,
+          "right": 290,
+          "whole": 4
+        },
+        "list": {
+          "bits": 71,
+          "right": 186,
+          "whole": 0
+        },
+        "shift": {
+          "bits": 61,
+          "right": 198,
+          "whole": 0
+        }
+      },
+      "replay": 4
+    },
+    "282000/seen": {
+      "bound": 576,
+      "exact": 640,
+      "lists": 26,
+      "mismatch": 0,
+      "n": 40,
+      "rates": {
+        "answers": {
+          "bits": 164,
+          "right": 447,
+          "whole": 2
+        },
+        "full": {
+          "bits": 209,
+          "right": 524,
+          "whole": 17
+        },
+        "list": {
+          "bits": 148,
+          "right": 395,
+          "whole": 3
+        },
+        "shift": {
+          "bits": 133,
+          "right": 403,
+          "whole": 2
+        }
+      },
+      "replay": 4
+    },
+    "283000/new": {
+      "bound": 352,
+      "exact": 384,
+      "lists": 16,
+      "mismatch": 0,
+      "n": 24,
+      "rates": {
+        "answers": {
+          "bits": 79,
+          "right": 219,
+          "whole": 0
+        },
+        "full": {
+          "bits": 113,
+          "right": 308,
+          "whole": 6
+        },
+        "list": {
+          "bits": 77,
+          "right": 187,
+          "whole": 1
+        },
+        "shift": {
+          "bits": 54,
+          "right": 172,
+          "whole": 1
+        }
+      },
+      "replay": 4
+    },
+    "283000/seen": {
+      "bound": 571,
+      "exact": 640,
+      "lists": 24,
+      "mismatch": 0,
+      "n": 40,
+      "rates": {
+        "answers": {
+          "bits": 164,
+          "right": 475,
+          "whole": 2
+        },
+        "full": {
+          "bits": 215,
+          "right": 562,
+          "whole": 23
+        },
+        "list": {
+          "bits": 155,
+          "right": 411,
+          "whole": 2
+        },
+        "shift": {
+          "bits": 134,
+          "right": 411,
+          "whole": 3
+        }
+      },
+      "replay": 4
+    }
+  },
+  "keep": false
+}

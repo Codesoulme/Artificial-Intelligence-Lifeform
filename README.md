@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1353 · 六次反馈能否教会小网络推断未见转移组合](research/inversion_1353/REVIEW.md)**　未见的 24 套约定中，小网络完整推断出 4 / 6 套，384 条长指令答对 290 / 308 条。未通过全部条件。附[独立复算](research/inversion_1353/audit.py)和[逐例对照](research/inversion_1353/results/decisions.json.gz)。
+
 **[T1352 · 从短指令的六次反馈推断长指令的写入位置](research/ordered_1352/REVIEW.md)**　每套底座在六次教学后各收到 128 条长指令，写对 128 / 128，错写 0 / 0，暂缓 0 / 0。通过本轮预设条件。附[独立复算](research/ordered_1352/audit.py)和[逐例对照](research/ordered_1352/results/decisions.json.gz)。
 
 **[T1351 · 冻结分组模型后的多环境配对复验](research/pairedrep_1351/REVIEW.md)**　每档十六个新环境合计，在分组选出的相同名单上，更新回答的代价降幅为六选一 43 / 50，八选一 74 / 49。未通过全部条件。附[独立复算](research/pairedrep_1351/audit.py)和[逐例对照](research/pairedrep_1351/results/decisions.json.gz)。
