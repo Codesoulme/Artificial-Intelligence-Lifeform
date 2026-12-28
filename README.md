@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1333 · 从其他对象的经历学习条件变化与选择性共享](research/donors_1333/REVIEW.md)**　循环与合并两组各有 864 道实际变化题。选择性共享答对 831 和 831 道。相对原学习器，直接把误答改对 0 和 0 道。未通过全部条件。附[独立复算](research/donors_1333/audit.py)和[逐例对照](research/donors_1333/results/decisions.json.gz)。
+
 **[T1332 · 在相同追问记录上比较局部例外与整列分割](research/exceptions_1332/REVIEW.md)**　相同反馈下，例外组每个起点 1152 题。局部模型答对 256，误答 56，原读出答对 330，误答 79。未通过全部条件。附[独立复算](research/exceptions_1332/audit.py)和[逐例对照](research/exceptions_1332/results/decisions.json.gz)。
 
 **[T1331 · 按剩余分歧停止追问的跨样本检验](research/stopping_1331/REVIEW.md)**　每个起点 192 个任务共 4608 题。独立校准得到停止阈值 0.2。自适应共问 173 和 175 次，总成本 3319 和 3327，固定两次为 3548 和 3549，不问为 3734。未通过全部条件。附[独立复算](research/stopping_1331/audit.py)和[逐例对照](research/stopping_1331/results/decisions.json.gz)。
