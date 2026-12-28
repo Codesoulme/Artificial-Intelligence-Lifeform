@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1301 · 固定训练样本，分离输入尺度与候选读取的影响](research/pooling_1301/REVIEW.md)**　首轮无错配时，八位的 1344 个旧项中，固定计数加学习权重答对 1344 / 1344 个，原频率加平均答对 0 / 0 个（按两次初始化列出）。达到本轮条件。附[独立复算](research/pooling_1301/audit.py)和[逐例对照](research/pooling_1301/results/decisions.json.gz)。
+
 **[T1300 · 只用答复监督学习迁移和暂缓，四位训练六位复测](research/setnet_1300/REVIEW.md)**　零错配对首轮，四位训练范围内的 288 个旧项答对 288 / 288 个，六位的 720 个旧项答对 0 / 0 个（两次初始化分别计数）。未通过本轮条件。附[独立复算](research/setnet_1300/audit.py)和[逐例对照](research/setnet_1300/results/decisions.json.gz)。
 
 **[T1299 · 逐条对齐时区分冲突、陌生对象与约定变化](research/online_1299/REVIEW.md)**　每套底座，单条配对出错时共 28800 次选择，允许一错的方法答对 23808 次，错 576 次，暂缓 4416 次。末两段未答对 0 次。达到限定条件。附[独立复算](research/online_1299/audit.py)和[逐例对照](research/online_1299/results/decisions.json.gz)。
