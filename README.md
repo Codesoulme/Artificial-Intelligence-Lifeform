@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1359 · 固定教学后用转移概率预测更长的指令](research/longread_1359/REVIEW.md)**　按随机和固定四轮两种教学，学习系数预测长指令的代价在三标记为 957 / 947、787 / 791，五标记为 966 / 975、811 / 826。未通过全部条件。附[独立复算](research/longread_1359/audit.py)和[逐例对照](research/longread_1359/results/decisions.json.gz)。
+
 **[T1358 · 从实际答复学习跨指令的证据传递](research/factorlearn_1358/REVIEW.md)**　每档 3072 条请求，学习传递在三标记上答对 1413 / 1414，五标记上答对 1125 / 1111。固定四轮对照分别为 1462 和 1152。未通过全部条件。附[独立复算](research/factorlearn_1358/audit.py)和[逐例对照](research/factorlearn_1358/results/decisions.json.gz)。
 
 **[T1357 · 交叉复验追问网络在不同经历上的差距](research/policycross_1357/REVIEW.md)**　相同的八批新题，每档 6144 条。两个冻结网络在三标记上答对 2588 / 2418 条，在五标记上答对 1727 / 1560 条。未通过全部条件。附[独立复算](research/policycross_1357/audit.py)和[逐例对照](research/policycross_1357/results/decisions.json.gz)。
