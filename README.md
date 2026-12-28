@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1328 · 多对一映射、条件例外与失效的重复线索](research/collisions_1328/REVIEW.md)**　合并组每次 1152 题，正确代号出现过 1067 题，完整依据出现过 493 题。混合训练在后者中答对 52 和 56 题，函数约束答对 320 题。未通过全部条件。附[独立复算](research/collisions_1328/audit.py)和[逐例对照](research/collisions_1328/results/decisions.json.gz)。
+
 **[T1327 · 从少量示例学习多值约定与撤回后的组合迁移](research/labels_1327/REVIEW.md)**　只统计答案曾出现的未教组合，修正后学习模型在常规、加宽与高阶组的正确率分别为 99.07%、97.20% 和 98.05%、75.25% 和 76.25%。通过本轮预定条件。附[独立复算](research/labels_1327/audit.py)和[逐例对照](research/labels_1327/results/decisions.json.gz)。
 
 **[T1326 · 分块保留转移矩阵的空间、编辑与恢复开销](research/blocks_1326/REVIEW.md)**　目标历史 2048 条、另外七项各 6 条时，八对象索引的矩阵从 25,632,768 降到 847,872 字节，缩小为原来的 3.31%。通过本轮预设条件。附[独立复算](research/blocks_1326/audit.py)和[逐例对照](research/blocks_1326/results/decisions.json.gz)。
