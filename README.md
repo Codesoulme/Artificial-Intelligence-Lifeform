@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1337 · 从跨期观察学习何时信任同伴并在关系改变后恢复](research/truststream_1337/REVIEW.md)**　稳定及两种切换条件每档共 13824 项判断。循环网络在六、八代号上的代价为 9736 和 9947、9758 和 10042，已知结构过滤为 9736、9758。未通过全部主条件。附[独立复算](research/truststream_1337/audit.py)和[逐例对照](research/truststream_1337/results/decisions.json.gz)。
+
 **[T1336 · 分别校准旧值保持与跨对象更新](research/separate_1336/REVIEW.md)**　按保持和迁移分别设阈值后，六代号 5760 题答对 1044 和 491，单阈值答对 783 和 395。八代号 7680 题答对 641 和 309，单阈值答对 379 和 187。未通过全部条件。附[独立复算](research/separate_1336/audit.py)和[逐例对照](research/separate_1336/results/decisions.json.gz)。
 
 **[T1335 · 不同变化率与共享程度下的受限误答和知识保持](research/riskcap_1335/REVIEW.md)**　六代号测试共 5760 题，新训练校准后答对 728 和 1246 题，最差组误答率 1.56% 和 3.47%。八代号测试共 7680 题，答对 337 和 914 题，最差组误答率 0.26% 和 0.52%。未通过全部条件。附[独立复算](research/riskcap_1335/audit.py)和[逐例对照](research/riskcap_1335/results/decisions.json.gz)。
