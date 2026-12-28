@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1336 · 分别校准旧值保持与跨对象更新](research/separate_1336/REVIEW.md)**　按保持和迁移分别设阈值后，六代号 5760 题答对 1044 和 491，单阈值答对 783 和 395。八代号 7680 题答对 641 和 309，单阈值答对 379 和 187。未通过全部条件。附[独立复算](research/separate_1336/audit.py)和[逐例对照](research/separate_1336/results/decisions.json.gz)。
+
 **[T1335 · 不同变化率与共享程度下的受限误答和知识保持](research/riskcap_1335/REVIEW.md)**　六代号测试共 5760 题，新训练校准后答对 728 和 1246 题，最差组误答率 1.56% 和 3.47%。八代号测试共 7680 题，答对 337 和 914 题，最差组误答率 0.26% 和 0.52%。未通过全部条件。附[独立复算](research/riskcap_1335/audit.py)和[逐例对照](research/riskcap_1335/results/decisions.json.gz)。
 
 **[T1334 · 在新旧记录间学习选择并迁移到未更新的对象](research/epochs_1334/REVIEW.md)**　只看没有新记录的对象，共享变化时六代号组 432 道失效旧答案直接改对 363 道，八代号组 576 道直接改对 459 道。未通过全部条件。附[独立复算](research/epochs_1334/audit.py)和[逐例对照](research/epochs_1334/results/decisions.json.gz)。
