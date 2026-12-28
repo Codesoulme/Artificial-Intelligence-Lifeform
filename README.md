@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1269 · 从答题示范一起学习选取、读值和暂缓](research/reader_1269/REVIEW.md)**　只根据 1152 道旧示范共同训练筛选和答题。两套初始化在 2560 道跨轨迹目标上分别正确 2365、2362 道，原组合正确 2560 道。未达到预设判据。附[独立复算](research/reader_1269/audit.py)和[逐例对照](research/reader_1269/results/decisions.json.gz)。
+
 **[T1268 · 新配对下反复更正与恢复旧值](research/cycle_1268/REVIEW.md)**　反复更正的新配对中，二十步全对 32/32 段。已教项错误 0 次，未教目标错误 0 次。达到保留判据。附[独立复算](research/cycle_1268/audit.py)和[逐例对照](research/cycle_1268/results/decisions.json.gz)。
 
 **[T1267 · 当前回执与先前响应的共同约束](research/response_1267/REVIEW.md)**　在 32 段已知交替经历上，十八步全对 32 段。已教项错误由 464 变为 0，未教题错误由 307 变为 0。达到保留判据。附[独立复算](research/response_1267/audit.py)和[逐例对照](research/response_1267/results/decisions.json.gz)。

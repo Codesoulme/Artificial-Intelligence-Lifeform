@@ -1,0 +1,2386 @@
+{
+  "checks": {
+    "joint1-282000": false,
+    "joint1-283000": false,
+    "joint2-282000": false,
+    "joint2-283000": false
+  },
+  "errors": {
+    "282000-34-0-09-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-0-10-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-0-10-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-0-15-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-0-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-0-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-0-17-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-1-10-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-1-15-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-1-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-1-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-1-17-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-2-09-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-2-10-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-2-15-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-2-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-2-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-2-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-2-17-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-2-17-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-3-09-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-3-15-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-3-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-3-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-3-17-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-4-10-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-4-11-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-4-15-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-4-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-4-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-4-17-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-5-09-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-5-15-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-5-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-5-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-5-17-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-6-09-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-6-15-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-6-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-6-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-6-17-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-7-09-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-7-10-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-7-11-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-7-15-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-7-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-7-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-34-7-17-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-0-09-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-0-10-2": [
+      "joint2"
+    ],
+    "282000-35-0-15-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-0-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-0-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-0-17-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-1-10-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-1-11-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-1-15-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-1-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-1-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-1-17-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-2-10-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-2-11-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-2-15-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-2-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-2-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-2-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-2-17-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-2-17-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-3-09-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-3-15-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-3-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-3-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-3-17-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-4-09-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-4-10-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-4-15-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-4-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-4-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-4-17-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-5-10-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-5-15-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-5-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-5-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-5-17-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-6-09-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-6-10-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-6-15-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-6-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-6-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-6-17-0": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-7-15-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-7-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-7-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "282000-35-7-17-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-0-09-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-0-10-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-0-10-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-0-11-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-0-15-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-0-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-0-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-0-17-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-1-10-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-1-15-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-1-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-1-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-1-17-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-2-09-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-2-10-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-2-15-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-2-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-2-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-2-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-2-17-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-2-17-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-3-09-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-3-10-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-3-15-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-3-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-3-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-3-17-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-4-10-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-4-11-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-4-15-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-4-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-4-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-4-17-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-5-09-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-5-10-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-5-11-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-5-15-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-5-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-5-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-5-17-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-6-09-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-6-10-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-6-15-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-6-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-6-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-6-17-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-7-09-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-7-10-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-7-11-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-7-15-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-7-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-7-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-34-7-17-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-0-09-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-0-10-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-0-11-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-0-15-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-0-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-0-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-0-17-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-1-09-1": [
+      "joint2"
+    ],
+    "283000-35-1-10-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-1-11-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-1-15-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-1-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-1-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-1-17-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-2-09-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-2-10-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-2-11-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-2-15-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-2-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-2-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-2-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-2-17-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-2-17-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-3-09-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-3-15-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-3-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-3-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-3-17-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-4-09-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-4-10-1": [
+      "joint2"
+    ],
+    "283000-35-4-10-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-4-15-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-4-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-4-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-4-17-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-5-10-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-5-15-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-5-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-5-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-5-17-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-6-09-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-6-10-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-6-11-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-6-15-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-6-16-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-6-16-3": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-6-17-0": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-7-15-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-7-16-1": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-7-16-2": [
+      "joint1",
+      "joint2"
+    ],
+    "283000-35-7-17-1": [
+      "joint1",
+      "joint2"
+    ]
+  },
+  "groups": {
+    "282000": {
+      "abstain": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1": {
+        "answer": 643,
+        "diff": 93,
+        "miss": 29,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1187,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint1Flat": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Reverse": {
+        "answer": 643,
+        "diff": 93,
+        "miss": 29,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1187,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint1Rotate": {
+        "answer": 643,
+        "diff": 93,
+        "miss": 29,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1187,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2": {
+        "answer": 642,
+        "diff": 94,
+        "miss": 30,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1186,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2Flat": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Reverse": {
+        "answer": 642,
+        "diff": 94,
+        "miss": 30,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1186,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2Rotate": {
+        "answer": 642,
+        "diff": 94,
+        "miss": 30,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1186,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "noCue": {
+        "answer": 596,
+        "diff": 156,
+        "miss": 76,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1124,
+        "rotate": 0,
+        "wrong": 80
+      },
+      "oneGate": {
+        "answer": 588,
+        "diff": 411,
+        "miss": 87,
+        "n": 1280,
+        "reverse": 0,
+        "right": 869,
+        "rotate": 0,
+        "wrong": 324
+      },
+      "reference": {
+        "answer": 608,
+        "diff": 0,
+        "miss": 0,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1280,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "shuffle": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      }
+    },
+    "283000": {
+      "abstain": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1": {
+        "answer": 634,
+        "diff": 102,
+        "miss": 38,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1178,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint1Flat": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Reverse": {
+        "answer": 634,
+        "diff": 102,
+        "miss": 38,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1178,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint1Rotate": {
+        "answer": 634,
+        "diff": 102,
+        "miss": 38,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1178,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2": {
+        "answer": 632,
+        "diff": 104,
+        "miss": 40,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1176,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2Flat": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Reverse": {
+        "answer": 632,
+        "diff": 104,
+        "miss": 40,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1176,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2Rotate": {
+        "answer": 632,
+        "diff": 104,
+        "miss": 40,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1176,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "noCue": {
+        "answer": 580,
+        "diff": 166,
+        "miss": 92,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1114,
+        "rotate": 0,
+        "wrong": 74
+      },
+      "oneGate": {
+        "answer": 576,
+        "diff": 416,
+        "miss": 96,
+        "n": 1280,
+        "reverse": 0,
+        "right": 864,
+        "rotate": 0,
+        "wrong": 320
+      },
+      "reference": {
+        "answer": 608,
+        "diff": 0,
+        "miss": 0,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1280,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "shuffle": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      }
+    },
+    "all": {
+      "abstain": {
+        "answer": 0,
+        "diff": 1216,
+        "miss": 1216,
+        "n": 2560,
+        "reverse": 0,
+        "right": 1344,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1": {
+        "answer": 1277,
+        "diff": 195,
+        "miss": 67,
+        "n": 2560,
+        "reverse": 0,
+        "right": 2365,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint1Flat": {
+        "answer": 0,
+        "diff": 1216,
+        "miss": 1216,
+        "n": 2560,
+        "reverse": 0,
+        "right": 1344,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Reverse": {
+        "answer": 1277,
+        "diff": 195,
+        "miss": 67,
+        "n": 2560,
+        "reverse": 0,
+        "right": 2365,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint1Rotate": {
+        "answer": 1277,
+        "diff": 195,
+        "miss": 67,
+        "n": 2560,
+        "reverse": 0,
+        "right": 2365,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint2": {
+        "answer": 1274,
+        "diff": 198,
+        "miss": 70,
+        "n": 2560,
+        "reverse": 0,
+        "right": 2362,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint2Flat": {
+        "answer": 0,
+        "diff": 1216,
+        "miss": 1216,
+        "n": 2560,
+        "reverse": 0,
+        "right": 1344,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Reverse": {
+        "answer": 1274,
+        "diff": 198,
+        "miss": 70,
+        "n": 2560,
+        "reverse": 0,
+        "right": 2362,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint2Rotate": {
+        "answer": 1274,
+        "diff": 198,
+        "miss": 70,
+        "n": 2560,
+        "reverse": 0,
+        "right": 2362,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "noCue": {
+        "answer": 1176,
+        "diff": 322,
+        "miss": 168,
+        "n": 2560,
+        "reverse": 0,
+        "right": 2238,
+        "rotate": 0,
+        "wrong": 154
+      },
+      "oneGate": {
+        "answer": 1164,
+        "diff": 827,
+        "miss": 183,
+        "n": 2560,
+        "reverse": 0,
+        "right": 1733,
+        "rotate": 0,
+        "wrong": 644
+      },
+      "reference": {
+        "answer": 1216,
+        "diff": 0,
+        "miss": 0,
+        "n": 2560,
+        "reverse": 0,
+        "right": 2560,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "shuffle": {
+        "answer": 0,
+        "diff": 1216,
+        "miss": 1216,
+        "n": 2560,
+        "reverse": 0,
+        "right": 1344,
+        "rotate": 0,
+        "wrong": 0
+      }
+    },
+    "complete": {
+      "abstain": {
+        "answer": 0,
+        "diff": 1216,
+        "miss": 1216,
+        "n": 1216,
+        "reverse": 0,
+        "right": 0,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1": {
+        "answer": 1149,
+        "diff": 67,
+        "miss": 67,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1149,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Flat": {
+        "answer": 0,
+        "diff": 1216,
+        "miss": 1216,
+        "n": 1216,
+        "reverse": 0,
+        "right": 0,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Reverse": {
+        "answer": 1149,
+        "diff": 67,
+        "miss": 67,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1149,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Rotate": {
+        "answer": 1149,
+        "diff": 67,
+        "miss": 67,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1149,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2": {
+        "answer": 1146,
+        "diff": 70,
+        "miss": 70,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1146,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Flat": {
+        "answer": 0,
+        "diff": 1216,
+        "miss": 1216,
+        "n": 1216,
+        "reverse": 0,
+        "right": 0,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Reverse": {
+        "answer": 1146,
+        "diff": 70,
+        "miss": 70,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1146,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Rotate": {
+        "answer": 1146,
+        "diff": 70,
+        "miss": 70,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1146,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "noCue": {
+        "answer": 1048,
+        "diff": 194,
+        "miss": 168,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1022,
+        "rotate": 0,
+        "wrong": 26
+      },
+      "oneGate": {
+        "answer": 1033,
+        "diff": 696,
+        "miss": 183,
+        "n": 1216,
+        "reverse": 0,
+        "right": 520,
+        "rotate": 0,
+        "wrong": 513
+      },
+      "reference": {
+        "answer": 1216,
+        "diff": 0,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "shuffle": {
+        "answer": 0,
+        "diff": 1216,
+        "miss": 1216,
+        "n": 1216,
+        "reverse": 0,
+        "right": 0,
+        "rotate": 0,
+        "wrong": 0
+      }
+    },
+    "conflict": {
+      "abstain": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 128,
+        "reverse": 0,
+        "right": 128,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1": {
+        "answer": 128,
+        "diff": 128,
+        "miss": 0,
+        "n": 128,
+        "reverse": 0,
+        "right": 0,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint1Flat": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 128,
+        "reverse": 0,
+        "right": 128,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Reverse": {
+        "answer": 128,
+        "diff": 128,
+        "miss": 0,
+        "n": 128,
+        "reverse": 0,
+        "right": 0,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint1Rotate": {
+        "answer": 128,
+        "diff": 128,
+        "miss": 0,
+        "n": 128,
+        "reverse": 0,
+        "right": 0,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint2": {
+        "answer": 128,
+        "diff": 128,
+        "miss": 0,
+        "n": 128,
+        "reverse": 0,
+        "right": 0,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint2Flat": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 128,
+        "reverse": 0,
+        "right": 128,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Reverse": {
+        "answer": 128,
+        "diff": 128,
+        "miss": 0,
+        "n": 128,
+        "reverse": 0,
+        "right": 0,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint2Rotate": {
+        "answer": 128,
+        "diff": 128,
+        "miss": 0,
+        "n": 128,
+        "reverse": 0,
+        "right": 0,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "noCue": {
+        "answer": 128,
+        "diff": 128,
+        "miss": 0,
+        "n": 128,
+        "reverse": 0,
+        "right": 0,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "oneGate": {
+        "answer": 128,
+        "diff": 128,
+        "miss": 0,
+        "n": 128,
+        "reverse": 0,
+        "right": 0,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "reference": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 128,
+        "reverse": 0,
+        "right": 128,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "shuffle": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 128,
+        "reverse": 0,
+        "right": 128,
+        "rotate": 0,
+        "wrong": 0
+      }
+    },
+    "first34": {
+      "abstain": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1": {
+        "answer": 635,
+        "diff": 101,
+        "miss": 37,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1179,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint1Flat": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Reverse": {
+        "answer": 635,
+        "diff": 101,
+        "miss": 37,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1179,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint1Rotate": {
+        "answer": 635,
+        "diff": 101,
+        "miss": 37,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1179,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2": {
+        "answer": 635,
+        "diff": 101,
+        "miss": 37,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1179,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2Flat": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Reverse": {
+        "answer": 635,
+        "diff": 101,
+        "miss": 37,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1179,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2Rotate": {
+        "answer": 635,
+        "diff": 101,
+        "miss": 37,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1179,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "noCue": {
+        "answer": 582,
+        "diff": 167,
+        "miss": 90,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1113,
+        "rotate": 0,
+        "wrong": 77
+      },
+      "oneGate": {
+        "answer": 584,
+        "diff": 413,
+        "miss": 90,
+        "n": 1280,
+        "reverse": 0,
+        "right": 867,
+        "rotate": 0,
+        "wrong": 323
+      },
+      "reference": {
+        "answer": 608,
+        "diff": 0,
+        "miss": 0,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1280,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "shuffle": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      }
+    },
+    "first35": {
+      "abstain": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1": {
+        "answer": 642,
+        "diff": 94,
+        "miss": 30,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1186,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint1Flat": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Reverse": {
+        "answer": 642,
+        "diff": 94,
+        "miss": 30,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1186,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint1Rotate": {
+        "answer": 642,
+        "diff": 94,
+        "miss": 30,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1186,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2": {
+        "answer": 639,
+        "diff": 97,
+        "miss": 33,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1183,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2Flat": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Reverse": {
+        "answer": 639,
+        "diff": 97,
+        "miss": 33,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1183,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2Rotate": {
+        "answer": 639,
+        "diff": 97,
+        "miss": 33,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1183,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "noCue": {
+        "answer": 594,
+        "diff": 155,
+        "miss": 78,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1125,
+        "rotate": 0,
+        "wrong": 77
+      },
+      "oneGate": {
+        "answer": 580,
+        "diff": 414,
+        "miss": 93,
+        "n": 1280,
+        "reverse": 0,
+        "right": 866,
+        "rotate": 0,
+        "wrong": 321
+      },
+      "reference": {
+        "answer": 608,
+        "diff": 0,
+        "miss": 0,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1280,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "shuffle": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      }
+    },
+    "incomplete": {
+      "abstain": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Flat": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Reverse": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Rotate": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Flat": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Reverse": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Rotate": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "noCue": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "oneGate": {
+        "answer": 3,
+        "diff": 3,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1213,
+        "rotate": 0,
+        "wrong": 3
+      },
+      "reference": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "shuffle": {
+        "answer": 0,
+        "diff": 0,
+        "miss": 0,
+        "n": 1216,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      }
+    },
+    "revise": {
+      "abstain": {
+        "answer": 0,
+        "diff": 896,
+        "miss": 896,
+        "n": 1024,
+        "reverse": 0,
+        "right": 128,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1": {
+        "answer": 1016,
+        "diff": 136,
+        "miss": 8,
+        "n": 1024,
+        "reverse": 0,
+        "right": 888,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint1Flat": {
+        "answer": 0,
+        "diff": 896,
+        "miss": 896,
+        "n": 1024,
+        "reverse": 0,
+        "right": 128,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Reverse": {
+        "answer": 1016,
+        "diff": 136,
+        "miss": 8,
+        "n": 1024,
+        "reverse": 0,
+        "right": 888,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint1Rotate": {
+        "answer": 1016,
+        "diff": 136,
+        "miss": 8,
+        "n": 1024,
+        "reverse": 0,
+        "right": 888,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint2": {
+        "answer": 1016,
+        "diff": 136,
+        "miss": 8,
+        "n": 1024,
+        "reverse": 0,
+        "right": 888,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint2Flat": {
+        "answer": 0,
+        "diff": 896,
+        "miss": 896,
+        "n": 1024,
+        "reverse": 0,
+        "right": 128,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Reverse": {
+        "answer": 1016,
+        "diff": 136,
+        "miss": 8,
+        "n": 1024,
+        "reverse": 0,
+        "right": 888,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "joint2Rotate": {
+        "answer": 1016,
+        "diff": 136,
+        "miss": 8,
+        "n": 1024,
+        "reverse": 0,
+        "right": 888,
+        "rotate": 0,
+        "wrong": 128
+      },
+      "noCue": {
+        "answer": 910,
+        "diff": 268,
+        "miss": 114,
+        "n": 1024,
+        "reverse": 0,
+        "right": 756,
+        "rotate": 0,
+        "wrong": 154
+      },
+      "oneGate": {
+        "answer": 1024,
+        "diff": 578,
+        "miss": 0,
+        "n": 1024,
+        "reverse": 0,
+        "right": 446,
+        "rotate": 0,
+        "wrong": 578
+      },
+      "reference": {
+        "answer": 896,
+        "diff": 0,
+        "miss": 0,
+        "n": 1024,
+        "reverse": 0,
+        "right": 1024,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "shuffle": {
+        "answer": 0,
+        "diff": 896,
+        "miss": 896,
+        "n": 1024,
+        "reverse": 0,
+        "right": 128,
+        "rotate": 0,
+        "wrong": 0
+      }
+    },
+    "task34": {
+      "abstain": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1": {
+        "answer": 625,
+        "diff": 111,
+        "miss": 47,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1169,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint1Flat": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Reverse": {
+        "answer": 625,
+        "diff": 111,
+        "miss": 47,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1169,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint1Rotate": {
+        "answer": 625,
+        "diff": 111,
+        "miss": 47,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1169,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2": {
+        "answer": 624,
+        "diff": 112,
+        "miss": 48,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1168,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2Flat": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Reverse": {
+        "answer": 624,
+        "diff": 112,
+        "miss": 48,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1168,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2Rotate": {
+        "answer": 624,
+        "diff": 112,
+        "miss": 48,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1168,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "noCue": {
+        "answer": 548,
+        "diff": 198,
+        "miss": 124,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1082,
+        "rotate": 0,
+        "wrong": 74
+      },
+      "oneGate": {
+        "answer": 582,
+        "diff": 403,
+        "miss": 92,
+        "n": 1280,
+        "reverse": 0,
+        "right": 877,
+        "rotate": 0,
+        "wrong": 311
+      },
+      "reference": {
+        "answer": 608,
+        "diff": 0,
+        "miss": 0,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1280,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "shuffle": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      }
+    },
+    "task35": {
+      "abstain": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1": {
+        "answer": 652,
+        "diff": 84,
+        "miss": 20,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1196,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint1Flat": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Reverse": {
+        "answer": 652,
+        "diff": 84,
+        "miss": 20,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1196,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint1Rotate": {
+        "answer": 652,
+        "diff": 84,
+        "miss": 20,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1196,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2": {
+        "answer": 650,
+        "diff": 86,
+        "miss": 22,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1194,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2Flat": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Reverse": {
+        "answer": 650,
+        "diff": 86,
+        "miss": 22,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1194,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "joint2Rotate": {
+        "answer": 650,
+        "diff": 86,
+        "miss": 22,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1194,
+        "rotate": 0,
+        "wrong": 64
+      },
+      "noCue": {
+        "answer": 628,
+        "diff": 124,
+        "miss": 44,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1156,
+        "rotate": 0,
+        "wrong": 80
+      },
+      "oneGate": {
+        "answer": 582,
+        "diff": 424,
+        "miss": 91,
+        "n": 1280,
+        "reverse": 0,
+        "right": 856,
+        "rotate": 0,
+        "wrong": 333
+      },
+      "reference": {
+        "answer": 608,
+        "diff": 0,
+        "miss": 0,
+        "n": 1280,
+        "reverse": 0,
+        "right": 1280,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "shuffle": {
+        "answer": 0,
+        "diff": 608,
+        "miss": 608,
+        "n": 1280,
+        "reverse": 0,
+        "right": 672,
+        "rotate": 0,
+        "wrong": 0
+      }
+    },
+    "teach": {
+      "abstain": {
+        "answer": 0,
+        "diff": 320,
+        "miss": 320,
+        "n": 1536,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1": {
+        "answer": 261,
+        "diff": 59,
+        "miss": 59,
+        "n": 1536,
+        "reverse": 0,
+        "right": 1477,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Flat": {
+        "answer": 0,
+        "diff": 320,
+        "miss": 320,
+        "n": 1536,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Reverse": {
+        "answer": 261,
+        "diff": 59,
+        "miss": 59,
+        "n": 1536,
+        "reverse": 0,
+        "right": 1477,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint1Rotate": {
+        "answer": 261,
+        "diff": 59,
+        "miss": 59,
+        "n": 1536,
+        "reverse": 0,
+        "right": 1477,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2": {
+        "answer": 258,
+        "diff": 62,
+        "miss": 62,
+        "n": 1536,
+        "reverse": 0,
+        "right": 1474,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Flat": {
+        "answer": 0,
+        "diff": 320,
+        "miss": 320,
+        "n": 1536,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Reverse": {
+        "answer": 258,
+        "diff": 62,
+        "miss": 62,
+        "n": 1536,
+        "reverse": 0,
+        "right": 1474,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "joint2Rotate": {
+        "answer": 258,
+        "diff": 62,
+        "miss": 62,
+        "n": 1536,
+        "reverse": 0,
+        "right": 1474,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "noCue": {
+        "answer": 266,
+        "diff": 54,
+        "miss": 54,
+        "n": 1536,
+        "reverse": 0,
+        "right": 1482,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "oneGate": {
+        "answer": 140,
+        "diff": 249,
+        "miss": 183,
+        "n": 1536,
+        "reverse": 0,
+        "right": 1287,
+        "rotate": 0,
+        "wrong": 66
+      },
+      "reference": {
+        "answer": 320,
+        "diff": 0,
+        "miss": 0,
+        "n": 1536,
+        "reverse": 0,
+        "right": 1536,
+        "rotate": 0,
+        "wrong": 0
+      },
+      "shuffle": {
+        "answer": 0,
+        "diff": 320,
+        "miss": 320,
+        "n": 1536,
+        "reverse": 0,
+        "right": 1216,
+        "rotate": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "keep": false
+}

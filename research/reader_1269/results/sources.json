@@ -1,0 +1,16 @@
+{
+  "research/cycle_1268/results/282000-c34.json.gz": "e6244ac8b3e2544460956925a70aa94c4f3d87639d8a513b25d8f3fea91573d4",
+  "research/cycle_1268/results/282000-c35.json.gz": "29cc306d8620cd44c4988c1987e2fc8f60ae9207f70c9be08f2fafcc439925f8",
+  "research/cycle_1268/results/283000-c34.json.gz": "9839c02289bf06ff6c2956ae9425bd25d3e008dfcb037a7b5ad09fbbfaa3c83b",
+  "research/cycle_1268/results/283000-c35.json.gz": "ab6d73fbd0ecb1893422e8b0b81d7defc7e7627f14984c61768fb9b457ba989f",
+  "research/cycle_1268/results/decisions.json.gz": "b2d499862bacd425efa30a9db495f422a70a27ac3d86bb8932f7c325e64538d3",
+  "research/cycle_1268/results/records.json": "9248008d91add02bb49012bc0e965902f760de9d25775ba79575c993b57ebb4e",
+  "research/reader_1269/PLAN.md": "d4eb82cec498972f857a6f75c097a8266f83d906081499d89af8f476acbd4c3a",
+  "research/reader_1269/audit.py": "e6af0155fa29b1cddca90168a7f139d17768664e6644ad348cd4be13e326bc69",
+  "research/reader_1269/score.py": "4a70a0b79013a5770d31c279b1e8296b04a37f30706ceadcc2c8c1e6362a70b1",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/response_1267/results/282000-c34.json.gz": "6ca648a4692e28cd042ce321ac82066b024a48b0f3b8e79666dbf58fb63f0213",
+  "research/response_1267/results/282000-c35.json.gz": "bc3c632620dfe3bf2d552283ff82c27178289caec5844853cfd9ac56d5e567ef",
+  "research/response_1267/results/decisions.json.gz": "3c1af165e4ab62eefc3a8e83d786155682aecc413f01555b48b7de331ea38598",
+  "research/response_1267/results/records.json": "468c2548b55e18dcc96a9a7058dcff6f11364b74e72b91ecb4a71b31e33560c1"
+}
