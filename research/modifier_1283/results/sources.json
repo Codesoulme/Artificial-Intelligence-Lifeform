@@ -1,0 +1,22 @@
+{
+  "research/acquire_1281/results/fit.json": "19656a4a281fe3a8e428adb20fd3b19317fcf0d0e8389906416f69bdf9c95687",
+  "research/acquire_1281/results/records.json": "264c679a27c01aa5d80480b22af9e9292b8ad89ce4b660ec4f24aa3d396e7910",
+  "research/acquire_1281/train.py": "3c590b137bebba4f35ac36ecf639c4ab463f916f9aeeaea01f95d9736f90246f",
+  "research/attention_1279/results/fit.json": "16cc433126517d9796a20ff798784be8b509913e0547417e19335202fd54b549",
+  "research/attention_1279/results/records.json": "4be494aef92296235f73f4f948b36dfe393534a33162ae6aed718a2e15ab8381",
+  "research/attention_1279/train.py": "4a66adc815d79652aab512f59174a8e4318826670b6602dbfd385e8ef22c84bb",
+  "research/compose_1277/learner.py": "993b0f7828c2d82af76f97e748fe46bb3856f266cc24d9c1b4a09e89c86f2436",
+  "research/mandarin_1278/support.json.gz": "8dc3717c4d17a4b4710796ce56b1889888c4990a41328eb148c51ed249d69963",
+  "research/modifier_1283/PLAN.md": "30f20c3cd9b3b763523ff925070d5d9c3052ac4f2691d899cb628e9124cef7cd",
+  "research/modifier_1283/audit.py": "39550c172a653aac9661edb50e98eae9326e2db58621f452ff687a07052406b1",
+  "research/modifier_1283/score.py": "f5e38fd93c43aa7ab5e675bc5bcba404262d088565f0aeb656b49d6ba13676fa",
+  "research/modifier_1283/train.py": "9d0d4155494a7c32a127b2fd992673b55c1b7004453d29087deeae4c7e38c4aa",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/retention_1280/results/fit.json": "12a1d1b47a2fefebb607b45749fe51b31afa40d52e3e89658f9ffdf3f4e45479",
+  "research/retention_1280/results/records.json": "5ea51398104f6ec5f56a442b2e28d6778e4bdeeac6c0423b2959c69ca13b2c81",
+  "research/retention_1280/train.py": "afefcdc3e9ad7d5d7c29e48efa267131bb0cc505f6adbb7c217e29b1faf13603",
+  "research/scope_1282/results/decisions.json.gz": "3249499647f70224c52143c000fadb63aa4c556a3679cd8721bfe3020eb64a1d",
+  "research/scope_1282/results/fit.json": "525f832beb005458db46a29d47f1c472359484f00399a8d71c5cb69dba54ed76",
+  "research/scope_1282/results/records.json": "bf614df2c0027d316fb7c8153284d0f46524d00d87d9f7fd6c8b7160a068d217",
+  "research/scope_1282/train.py": "a768bedeb7015e482d9beefb27b0c74ad1b1cb395acc4ef127d3d68381ad3a48"
+}
