@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1316 · 双路联合记忆与第三路标签的误报校正](research/fusion_1316/REVIEW.md)**　独立来源的最低代价为 3630，仅保留每步两路之和时为 4362。联合校正模型原时段代价为 5139 和 4983，推迟八步后为 6014 和 9693。未通过全部条件。附[独立复算](research/fusion_1316/audit.py)和[逐例对照](research/fusion_1316/results/decisions.json.gz)。
+
 **[T1315 · 从另一来源学习当前值，检验共同误报与时间外推](research/peer_1315/REVIEW.md)**　在 20280 个计分位置上，必须当场给出二元答案时，重复读同一来源至少错 2080 项，读独立来源至少错 1252 项。未通过全部条件。附[独立复算](research/peer_1315/audit.py)和[逐例对照](research/peer_1315/results/decisions.json.gz)。
 
 **[T1314 · 用延迟观测替代隐藏标签，检查多次变化与相同经历](research/delayed_1314/REVIEW.md)**　单次事件下，延迟两步构造的标签与隐藏真值完全一致。双事件下，1458 个训练位置中有 186 个多数标签错误。即使读完整段观测，确定二元标签至少会错 84 个。未通过全部条件。附[独立复算](research/delayed_1314/audit.py)和[逐例对照](research/delayed_1314/results/decisions.json.gz)。
