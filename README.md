@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1321 · 转述关系中途改变时的更新与稳定期代价](research/switching_1321/REVIEW.md)**　两个切换方向后 96 步合计条件期望代价，部分重抽为 6574.57 和 6579.54，固定模型为 7267.28 和 7276.64，每步重抽为 6924.05 和 6927.60。未通过全部条件。附[独立复算](research/switching_1321/audit.py)和[逐例对照](research/switching_1321/results/decisions.json.gz)。
+
 **[T1320 · 从成对观测估计转移规律，再在线推断重复来源](research/latent_1320/REVIEW.md)**　五种环境后段共 46080 项，估计参数的条件期望总代价为 13411.18 和 13425.09，混合循环网络为 14822.95 和 14585.41，已知测试参数的参照为 12991.31。通过本轮预设条件。附[独立复算](research/latent_1320/audit.py)和[逐例对照](research/latent_1320/results/decisions.json.gz)。
 
 **[T1319 · 混合训练与从可见历史估计来源分歧和变化速度](research/adaptive_1319/REVIEW.md)**　四种环境后 96 步合计条件期望代价，混合加统计为 11903.44 和 11784.85，混合无统计为 11818.74 和 11737.18，固定训练为 11866.75 和 11852.22。未通过全部条件。附[独立复算](research/adaptive_1319/audit.py)和[逐例对照](research/adaptive_1319/results/decisions.json.gz)。
