@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1373 · 一次纠正能否迁移到未见的时间表达](research/timecue_1373/REVIEW.md)**　96 句新题中，段间比较从 92 句正确变为 84 句，整句重拟合答对 81 句。近改且一人虚报的 192 份教学中，完整恢复从 119 份变为 61 份。未通过全部条件。附[独立复算](research/timecue_1373/audit.py)和[逐例对照](research/timecue_1373/results/decisions.json.gz)。
+
 **[T1372 · 中文回执误读会沿着哪条线索重复](research/wordfault_1372/REVIEW.md)**　重组答对 12/12 句，六种新表达答对 22/24 句。每组 288 份教学，只换一种句式时主法误撤 0 处，换两种时误撤 0 处。未通过全部条件。附[独立复算](research/wordfault_1372/audit.py)和[逐例对照](research/wordfault_1372/results/decisions.json.gz)。
 
 **[T1371 · 追问与初始反馈含错时的记忆保护](research/faultask_1371/REVIEW.md)**　每个起点在 288 份教学的三种约定内条件中共测试 864 次，主法完整恢复 573 / 564 次，误撤 0 处，漏撤 562 / 576 处。连续两次答错的条件下误撤 227 / 205 处。未通过全部条件。附[独立复算](research/faultask_1371/audit.py)和[逐例对照](research/faultask_1371/results/decisions.json.gz)。
