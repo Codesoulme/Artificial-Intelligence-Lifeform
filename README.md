@@ -4,7 +4,7 @@
 
 ## Core 持续学习研究
 
-**[T1303 · 分别学习正反证据，重测缺失、冲突与错误配对](research/evidence_1303/REVIEW.md)**　两套初始化在 8192 份快照中，动作符合要求 8192 / 8192 次，证据状态完全正确 8192 / 8192 次。八位一处错配时直接读取答错 9 / 9 项。未通过全部判据。附[独立复算](research/evidence_1303/audit.py)和[逐例对照](research/evidence_1303/results/decisions.json.gz)。
+**[T1303 · 分别学习正反证据，重测缺失、冲突与错误配对](research/evidence_1303/REVIEW.md)**　两次初始化各测同一批 8192 份快照，证据状态和动作判断均正确。八位测试有一处错配时，每次直接读取 1392 项，均答对 442 项、错 9 项、暂缓 941 项。未通过全部判据。附[独立复算](research/evidence_1303/audit.py)和[逐例对照](research/evidence_1303/results/decisions.json.gz)。
 
 **[T1302 · 冻结读取网络，检验缺失证据、冲突和新组合](research/absence_1302/REVIEW.md)**　八位新档案中，原来两位活跃且来源完整时答对 256 / 256 项（每组 256 项）。移除真实来源后四种活跃位数合计强答 86 / 58 项（每组 1024 项）。未通过。附[独立复算](research/absence_1302/audit.py)和[逐例对照](research/absence_1302/results/decisions.json.gz)。
 
