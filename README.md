@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1306 · 两列暗中互换后，用个人答复主动校准](research/calibration_1306/REVIEW.md)**　十二位暗换组共有 1776 项有效旧记录。每人最多问八次时，主动校准答对 1652 项，误答 0 项，随机询问答对 665 项。未通过全部条件。附[独立复算](research/calibration_1306/audit.py)和[逐例对照](research/calibration_1306/results/decisions.json.gz)。
+
 **[T1305 · 从配对图学习跨位读取，检验未见对象组合](research/messages_1305/REVIEW.md)**　十位新档案在一处错配和部分记录不可用时，每套 800 项。两次初始化分别答对 194 和 194 项，答错 0 和 0 项。达到本轮条件。附[独立复算](research/messages_1305/audit.py)和[逐例对照](research/messages_1305/results/decisions.json.gz)。
 
 **[T1304 · 错配与缺证并存时，用配对次数学习来源可靠性](research/multiplicity_1304/REVIEW.md)**　一处配对错误且部分记录缺失或冲突时，十二位新档案每套共 1072 项。两次初始化都答对 411 项，暂缓 661 项，没有误答。达到限定条件。附[独立复算](research/multiplicity_1304/audit.py)和[逐例对照](research/multiplicity_1304/results/decisions.json.gz)。
