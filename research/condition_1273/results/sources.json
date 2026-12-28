@@ -1,0 +1,20 @@
+{
+  "research/condition_1273/PLAN.md": "227996568a8cbd42188534ccd593f96e610fc7fa7a56512eb25d75039621b1fa",
+  "research/condition_1273/audit.py": "1f6f967cbc6ae785a2d93b1a6feb9407770b11ea968b8f23e25e11963277ea5f",
+  "research/condition_1273/score.py": "b396e6c89227b7b1b43f45be28cf035f25e2f2c9f0051266d6732e749d95239e",
+  "research/condition_1273/train.py": "0a313f078753927f0e0f1582a9e23d7ef52520e46c7c3bcd67b5e62a73c7be5c",
+  "research/offset_1272/results/282000-c34.json.gz": "ce7b92df068c5b59291febbec60f51125d878857aec792d95946d6ff88587dea",
+  "research/offset_1272/results/282000-c35.json.gz": "a3b42db3e712381afcbca050b46f41f6e3553867831b3201b49871b455169755",
+  "research/offset_1272/results/283000-c34.json.gz": "1e10a709cc9d39d404886371e21b2733b5752f1dc00d1f5ab6ef18547530827d",
+  "research/offset_1272/results/283000-c35.json.gz": "9735237914a5507c0351cf257e8aa2ff302caa33fcadc09ab38b1d48c9c8e04a",
+  "research/offset_1272/results/records.json": "34c47d20d3fbaacf126d47bf6e0ddd0e086dc5460a79e86c6486f00ee6e603fe",
+  "research/reader_1269/results/fit.json": "a624a48998e779280aec8c9004d73d4bb0f7b62ef2e53e0343eef7c0c2f1225d",
+  "research/reader_1269/results/records.json": "27d90e2609297804157a6e3be254d1cc6ffd12bd8d3110087689b5b1026811b0",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/response_1267/results/282000-c34.json.gz": "6ca648a4692e28cd042ce321ac82066b024a48b0f3b8e79666dbf58fb63f0213",
+  "research/response_1267/results/282000-c35.json.gz": "bc3c632620dfe3bf2d552283ff82c27178289caec5844853cfd9ac56d5e567ef",
+  "research/response_1267/results/decisions.json.gz": "3c1af165e4ab62eefc3a8e83d786155682aecc413f01555b48b7de331ea38598",
+  "research/response_1267/results/records.json": "468c2548b55e18dcc96a9a7058dcff6f11364b74e72b91ecb4a71b31e33560c1",
+  "research/split_1271/results/fit.json": "8aaa84e36a553a171e48d944b66d8d55b5512c517b1099c8721218286a5b936a",
+  "research/split_1271/results/records.json": "59657b3c62bba74fbcfe898de0ddb75ccf86941713eb330200418287c67168a6"
+}

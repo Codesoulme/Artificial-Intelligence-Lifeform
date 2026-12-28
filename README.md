@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1273 · 同一条新证据何时有用](research/condition_1273/REVIEW.md)**　同一批 6912 个问题按两种示范分别判断，两套读出均逐题正确。未见关系在原约定下干扰 2180 题，在交叉约定下有 1232 题必须用到。附[独立复算](research/condition_1273/audit.py)和[逐例对照](research/condition_1273/results/decisions.json.gz)。
+
 **[T1272 · 三组任务与错开目标位置](research/offset_1272/REVIEW.md)**　三组任务中 16/32 段逐步通过。两套冻结读出在 6912 道目标上分别错 860、580 道，已教回读错 0 次。未达到保留条件。附[独立复算](research/offset_1272/audit.py)和[逐例对照](research/offset_1272/results/decisions.json.gz)。
 
 **[T1271 · 分开学习暂缓与类别](research/split_1271/REVIEW.md)**　单独训练是否作答后，离散读法两组均正确 2560/2560，连续读法各为 2432/2560，仍误答全部 128 道冲突题。附[独立复算](research/split_1271/audit.py)和[逐例对照](research/split_1271/results/decisions.json.gz)。
