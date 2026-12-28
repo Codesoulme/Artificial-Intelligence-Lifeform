@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1339 · 稳定保持与及时改判能否同时实现](research/reversals_1339/REVIEW.md)**　512 对样本在八条正负相抵的反馈后，混合训练保留了 275 和 390 对正确区分。规律反转八条后判对 408 和 381 对，十六条后为 465 和 482 对。未通过全部条件。附[独立复算](research/reversals_1339/audit.py)和[逐例对照](research/reversals_1339/results/decisions.json.gz)。
+
 **[T1338 · 相同近期反馈下检验较早经历和顺序的作用](research/suffix_1338/REVIEW.md)**　近期八条反馈相同的 256 对题中，切换训练网络在单段题正确区分 66 和 119 对，正反总数也相同的顺序题区分 66 和 119 对。未通过全部主条件。未满足全部延长条件。附[独立复算](research/suffix_1338/audit.py)和[逐例对照](research/suffix_1338/results/decisions.json.gz)。
 
 **[T1337 · 从跨期观察学习何时信任同伴并在关系改变后恢复](research/truststream_1337/REVIEW.md)**　稳定及两种切换条件每档共 13824 项判断。循环网络在六、八代号上的代价为 9736 和 9947、9758 和 10042，已知结构过滤为 9736、9758。未通过全部主条件。附[独立复算](research/truststream_1337/audit.py)和[逐例对照](research/truststream_1337/results/decisions.json.gz)。
