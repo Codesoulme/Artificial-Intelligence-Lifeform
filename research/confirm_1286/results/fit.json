@@ -1,0 +1,390 @@
+{
+  "282000": [
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 2
+    },
+    {
+      "reply": 1,
+      "value": 2
+    },
+    {
+      "contains": 2,
+      "prompt": 11,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u505c\u6b62\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u5fd8\u8bb0\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 3
+    },
+    {
+      "contains": 0,
+      "prompt": 10,
+      "shared": 0,
+      "text": "\u8fd9\u9879\u8981\u76f4\u63a5\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u76f4\u63a5\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 0
+    },
+    {
+      "reply": 3,
+      "value": 3
+    },
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 1
+    },
+    {
+      "contains": 0,
+      "prompt": 10,
+      "shared": 0,
+      "text": "\u8fd9\u9879\u8981\u76f4\u63a5\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u76f4\u63a5\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 2
+    },
+    {
+      "reply": 6,
+      "value": 1
+    },
+    {
+      "contains": 2,
+      "prompt": 11,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u505c\u6b62\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u5fd8\u8bb0\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 0
+    },
+    {
+      "contains": 1,
+      "prompt": 12,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u522b\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 1
+    },
+    {
+      "contains": 1,
+      "prompt": 12,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u522b\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 3
+    },
+    {
+      "reply": 9,
+      "value": 0
+    },
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 0
+    },
+    {
+      "contains": 0,
+      "prompt": 10,
+      "shared": 0,
+      "text": "\u8fd9\u9879\u8981\u76f4\u63a5\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u76f4\u63a5\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 2
+    },
+    {
+      "reply": 13,
+      "value": 0
+    },
+    {
+      "contains": 1,
+      "prompt": 12,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u522b\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 2
+    },
+    {
+      "contains": 2,
+      "prompt": 11,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u505c\u6b62\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u5fd8\u8bb0\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 1
+    },
+    {
+      "reply": 17,
+      "value": 1
+    },
+    {
+      "contains": 0,
+      "prompt": 10,
+      "shared": 0,
+      "text": "\u8fd9\u9879\u8981\u76f4\u63a5\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u76f4\u63a5\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 0
+    },
+    {
+      "contains": 1,
+      "prompt": 12,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u522b\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 3
+    },
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 1
+    },
+    {
+      "reply": 21,
+      "value": 1
+    },
+    {
+      "reply": 1,
+      "value": 2
+    },
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 2
+    },
+    {
+      "contains": 2,
+      "prompt": 11,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u505c\u6b62\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u5fd8\u8bb0\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 1
+    },
+    {
+      "reply": 25,
+      "value": 1
+    },
+    {
+      "reply": 24,
+      "value": 2
+    },
+    {
+      "reply": 25,
+      "value": 1
+    },
+    {
+      "contains": 2,
+      "prompt": 3,
+      "shared": 2,
+      "text": "\u8fd9\u9879\u8981\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u8981\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 0
+    },
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 0
+    },
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 3
+    },
+    {
+      "reply": 31,
+      "value": 3
+    },
+    {
+      "reply": 30,
+      "value": 0
+    }
+  ],
+  "283000": [
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 3
+    },
+    {
+      "reply": 1,
+      "value": 3
+    },
+    {
+      "contains": 2,
+      "prompt": 11,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u5fd8\u8bb0\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u505c\u6b62\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 0
+    },
+    {
+      "contains": 0,
+      "prompt": 10,
+      "shared": 0,
+      "text": "\u8fd9\u9879\u522b\u76f4\u63a5\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u76f4\u63a5\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 1
+    },
+    {
+      "reply": 3,
+      "value": 0
+    },
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 2
+    },
+    {
+      "contains": 0,
+      "prompt": 10,
+      "shared": 0,
+      "text": "\u8fd9\u9879\u522b\u76f4\u63a5\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u76f4\u63a5\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 3
+    },
+    {
+      "reply": 6,
+      "value": 2
+    },
+    {
+      "contains": 2,
+      "prompt": 11,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u5fd8\u8bb0\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u505c\u6b62\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 1
+    },
+    {
+      "contains": 1,
+      "prompt": 12,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u8981\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 2
+    },
+    {
+      "contains": 1,
+      "prompt": 12,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u8981\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 0
+    },
+    {
+      "reply": 9,
+      "value": 1
+    },
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 1
+    },
+    {
+      "contains": 0,
+      "prompt": 10,
+      "shared": 0,
+      "text": "\u8fd9\u9879\u522b\u76f4\u63a5\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u76f4\u63a5\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 3
+    },
+    {
+      "reply": 13,
+      "value": 1
+    },
+    {
+      "contains": 1,
+      "prompt": 12,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u8981\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 3
+    },
+    {
+      "contains": 2,
+      "prompt": 11,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u5fd8\u8bb0\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u505c\u6b62\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 2
+    },
+    {
+      "reply": 17,
+      "value": 2
+    },
+    {
+      "contains": 0,
+      "prompt": 10,
+      "shared": 0,
+      "text": "\u8fd9\u9879\u522b\u76f4\u63a5\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u76f4\u63a5\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 1
+    },
+    {
+      "contains": 1,
+      "prompt": 12,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\uff0c\u8fd9\u9879\u8981\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\u3002",
+      "value": 0
+    },
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 2
+    },
+    {
+      "reply": 21,
+      "value": 2
+    },
+    {
+      "reply": 1,
+      "value": 3
+    },
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 3
+    },
+    {
+      "contains": 2,
+      "prompt": 11,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u5fd8\u8bb0\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u505c\u6b62\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 2
+    },
+    {
+      "reply": 25,
+      "value": 2
+    },
+    {
+      "reply": 24,
+      "value": 3
+    },
+    {
+      "reply": 25,
+      "value": 2
+    },
+    {
+      "contains": 2,
+      "prompt": 3,
+      "shared": 2,
+      "text": "\u8fd9\u9879\u8981\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 1
+    },
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 1
+    },
+    {
+      "contains": 0,
+      "prompt": 8,
+      "shared": 1,
+      "text": "\u8fd9\u9879\u522b\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u73b0\u5728\u63a8\u65ad\u7684\u65b9\u5411\uff0c\u8fd9\u9879\u8981\u7b49\u8f66\u505c\u6b62\u540e\u8bf4\u4e0a\u56de\u67e5\u5b9e\u7684\u65b9\u4f4d\u3002",
+      "value": 0
+    },
+    {
+      "reply": 31,
+      "value": 0
+    },
+    {
+      "reply": 30,
+      "value": 1
+    }
+  ]
+}

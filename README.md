@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1286 · 迟到的确认能否安全更正四层快状态](research/confirm_1286/REVIEW.md)**　两套底座各 33 步，逐位置记录修订次数后，每套 11 次提问，执行 13 次写入，拦下 4 次过期答复，按预定生效时间逐步核对无误。附[独立复算](research/confirm_1286/audit.py)和[逐例对照](research/confirm_1286/results/decisions.json.gz)。
+
 **[T1285 · 由中文判断选择四层快状态的更正位置](research/livewrite_1285/REVIEW.md)**　中文选段首次在本组实验直接驱动四层隔离副本的更正。两套底座各 12 步，主方案每套漏写 2 次，留下 3 个方向错误。拒绝时矩阵保持，未过入口判据。附[独立复算](research/livewrite_1285/audit.py)和[逐例对照](research/livewrite_1285/results/decisions.json.gz)。
 
 **[T1284 · 陌生修饰语的主动核实与更正后的方向回读](research/grounding_1284/REVIEW.md)**　四次是非答复纠正了“防止、忘记”和共享字符的误读，32 路各答对 3888 句。固定顺序首轮也全部正确，未通过主动选题须更优的判据。附[独立复算](research/grounding_1284/audit.py)和[逐例对照](research/grounding_1284/results/decisions.json.gz)。
