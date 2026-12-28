@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1349 · 只用可见线索和延迟核实校准复核来源](research/cuefit_1349/REVIEW.md)**　线索反转后，六选一在线修正的后半程代价为 2514 / 2518，冻结表为 2618 / 2559。八选一在线修正为 2544 / 2559，冻结表为 2663 / 2666。通过本轮预设条件。附[独立复算](research/cuefit_1349/audit.py)和[逐例对照](research/cuefit_1349/results/decisions.json.gz)。
+
 **[T1348 · 按预期代价选题能否改善连续复核](research/utility_1348/REVIEW.md)**　每档 8192 题，代价选题在六选一的总代价为 4909 / 4907，八选一为 5096 / 5090。无记忆代价选题分别为 4964 / 4958 和 5113 / 5110。通过本轮预设条件。附[独立复算](research/utility_1348/audit.py)和[逐例对照](research/utility_1348/results/decisions.json.gz)。
 
 **[T1347 · 连续复核中的选择偏差与延迟反馈](research/pending_1347/REVIEW.md)**　连续六十四期，主动核实在六选一时有 0 个对象从未入选，八选一时有 0 个。后半程净修复分别为 34 / 41 项和 43 / 37 项。通过本轮预设条件。附[独立复算](research/pending_1347/audit.py)和[逐例对照](research/pending_1347/results/decisions.json.gz)。
