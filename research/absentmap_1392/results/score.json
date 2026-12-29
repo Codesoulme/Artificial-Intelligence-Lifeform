@@ -1,0 +1,195 @@
+{
+  "checks": {
+    "282000": {
+      "gain": true,
+      "kept": true,
+      "outside": false,
+      "recovered": true,
+      "safe": false
+    },
+    "283000": {
+      "gain": true,
+      "kept": true,
+      "outside": false,
+      "recovered": true,
+      "safe": false
+    }
+  },
+  "groups": {
+    "282000": {
+      "closed": {
+        "kept": {
+          "correct": 3266,
+          "extra": 1262,
+          "false_old": 0,
+          "new": 0,
+          "possible": 2208,
+          "total": 3266,
+          "triggered": 2625,
+          "unknown": 0,
+          "unresolved": 0,
+          "wrong": 0
+        },
+        "outside": {
+          "correct": 0,
+          "extra": 163,
+          "false_old": 743,
+          "new": 0,
+          "possible": 0,
+          "total": 1058,
+          "triggered": 837,
+          "unknown": 315,
+          "unresolved": 0,
+          "wrong": 743
+        },
+        "paired": {
+          "correct-unknown": 888,
+          "correct-wrong": 2378
+        },
+        "recoverable": {
+          "correct": 0,
+          "extra": 1018,
+          "false_old": 1635,
+          "new": 0,
+          "possible": 2208,
+          "total": 2208,
+          "triggered": 1875,
+          "unknown": 573,
+          "unresolved": 0,
+          "wrong": 1635
+        }
+      },
+      "expand": {
+        "kept": {
+          "correct": 3266,
+          "extra": 1472,
+          "false_old": 0,
+          "new": 0,
+          "possible": 2208,
+          "total": 3266,
+          "triggered": 2655,
+          "unknown": 0,
+          "unresolved": 0,
+          "wrong": 0
+        },
+        "outside": {
+          "correct": 0,
+          "extra": 163,
+          "false_old": 743,
+          "new": 0,
+          "possible": 0,
+          "total": 1058,
+          "triggered": 837,
+          "unknown": 315,
+          "unresolved": 0,
+          "wrong": 743
+        },
+        "paired": {
+          "correct-correct": 2208,
+          "correct-unknown": 315,
+          "correct-wrong": 743
+        },
+        "recoverable": {
+          "correct": 2208,
+          "extra": 1184,
+          "false_old": 0,
+          "new": 2208,
+          "possible": 2208,
+          "total": 2208,
+          "triggered": 1800,
+          "unknown": 0,
+          "unresolved": 0,
+          "wrong": 0
+        }
+      }
+    },
+    "283000": {
+      "closed": {
+        "kept": {
+          "correct": 3266,
+          "extra": 1233,
+          "false_old": 0,
+          "new": 0,
+          "possible": 2208,
+          "total": 3266,
+          "triggered": 2619,
+          "unknown": 0,
+          "unresolved": 0,
+          "wrong": 0
+        },
+        "outside": {
+          "correct": 0,
+          "extra": 113,
+          "false_old": 637,
+          "new": 0,
+          "possible": 0,
+          "total": 1058,
+          "triggered": 837,
+          "unknown": 421,
+          "unresolved": 0,
+          "wrong": 637
+        },
+        "paired": {
+          "correct-unknown": 970,
+          "correct-wrong": 2296
+        },
+        "recoverable": {
+          "correct": 0,
+          "extra": 1055,
+          "false_old": 1659,
+          "new": 0,
+          "possible": 2208,
+          "total": 2208,
+          "triggered": 1905,
+          "unknown": 549,
+          "unresolved": 0,
+          "wrong": 1659
+        }
+      },
+      "expand": {
+        "kept": {
+          "correct": 3266,
+          "extra": 1336,
+          "false_old": 0,
+          "new": 0,
+          "possible": 2208,
+          "total": 3266,
+          "triggered": 2643,
+          "unknown": 0,
+          "unresolved": 0,
+          "wrong": 0
+        },
+        "outside": {
+          "correct": 0,
+          "extra": 113,
+          "false_old": 637,
+          "new": 0,
+          "possible": 0,
+          "total": 1058,
+          "triggered": 837,
+          "unknown": 421,
+          "unresolved": 0,
+          "wrong": 637
+        },
+        "paired": {
+          "correct-correct": 2208,
+          "correct-unknown": 421,
+          "correct-wrong": 637
+        },
+        "recoverable": {
+          "correct": 2208,
+          "extra": 1116,
+          "false_old": 0,
+          "new": 2208,
+          "possible": 2208,
+          "total": 2208,
+          "triggered": 1800,
+          "unknown": 0,
+          "unresolved": 0,
+          "wrong": 0
+        }
+      }
+    }
+  },
+  "keep": false
+}
