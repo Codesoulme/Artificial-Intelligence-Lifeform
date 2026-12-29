@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1420 · 跨进程恢复名称表与在线矩阵，隔离教学和末测](research/stateonly_1420/REVIEW.md)**　学到一半后换进程继续，两套终点状态均与连续学习逐字节一致，独立读回均答对 512/512 对。附[独立复算](research/stateonly_1420/audit.py)和[逐例对照](research/stateonly_1420/results/decisions.json.gz)。
+
 **[T1419 · 取消预置名称编号，在教学中分配记忆地址](research/nametable_1419/REVIEW.md)**　撤掉预置编号后，只登记选中名称在两种条件、两个起点均答对 512/512 对，陌生名均拒答 512/512 次。附[独立复算](research/nametable_1419/audit.py)和[逐例对照](research/nametable_1419/results/decisions.json.gz)。
 
 **[T1418 · 把位置共享和措辞变化分开检验](research/wordspan_1418/REVIEW.md)**　每套用 128 个最终答案从零学习，四种搭配加位置共享在六种表述下均答对 512/512 对。附[独立复算](research/wordspan_1418/audit.py)和[逐例对照](research/wordspan_1418/results/decisions.json.gz)。

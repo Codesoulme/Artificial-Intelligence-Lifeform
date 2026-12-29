@@ -1,0 +1,19 @@
+{
+  "research/learnupdate_1395/audit.py": "c32ddf1a0826675e779dcbe9d406f3f4b8f093e798255ded2fcf3d8153046055",
+  "research/learnupdate_1395/train.py": "b858353d814d0012487dd2f9093e313f49f319b5d256fa19c5e706f1c66a4d5f",
+  "research/nametable_1419/PLAN.md": "b55be2f8b5a0c70baa981685fb48f365a30dbd57548a8ba6ba68fda7e49fe68f",
+  "research/nametable_1419/results/fit.json": "48c46a1aa7f8128d5044a40a64e81e700a9c7fa52515412bc5a45803c33370d3",
+  "research/nametable_1419/results/records.json": "8e76ad8195dda8e608ef86d9bc781f267a75868e25a2359a9340f79badd841be",
+  "research/nametable_1419/train.py": "dac4a2ddaeb4cce1c7ee0490160ac0fabb099953c694547318cfbd8c879dfe3e",
+  "research/negcross_1417/train.py": "7ff471c28011b1909e9389c47ba12adb3fb17cc422290f728d2c4a26a256cc1a",
+  "research/newpairs_1415/train.py": "631de385888fb20e5e4cdf7bd4f8ac2299f5ecd720480c88cd261ce225953711",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/stateonly_1420/PLAN.md": "2dd6f941904abd69d1636505b91aef4248bb0f222d6db507bfa4530fde65b611",
+  "research/stateonly_1420/audit.py": "5ac1055752beb9fff8cd1fcffbcd30bb876898141e91c9fe49d840473c302853",
+  "research/stateonly_1420/learner.py": "a2e694b15766e5d827003d942c1e1fa581cae3b0787fa5213f4f33142391b9d4",
+  "research/stateonly_1420/probe.py": "979215183a45f2810d4fe82483554089d2390ec77065976ca95ba50a63d9011c",
+  "research/stateonly_1420/score.py": "1c5c7dcdf467aebcb3ae75836198e9af9b85aac8a2c11846670a87a6e26b7b53",
+  "research/stateonly_1420/train.py": "097377d6297ca2e42a36425b97e94ddf57adb388922f527ba43d0e40c00fd4d8",
+  "research/textkeys_1414/train.py": "5c209f719804214064bc9621fac5474976d8e5868805f6958049770c55c3f1ea",
+  "research/wordspan_1418/train.py": "6ea55ab7df8bb0354160b1211b36ab9d08bf686baac79237d6717ccda1997cd5"
+}
