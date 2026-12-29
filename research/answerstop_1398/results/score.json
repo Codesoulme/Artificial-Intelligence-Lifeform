@@ -1,0 +1,987 @@
+{
+  "checks": {
+    "282000": {
+      "beats_local": true,
+      "better": true,
+      "budget": true,
+      "safe": true,
+      "shifted": true,
+      "sufficient": true
+    },
+    "283000": {
+      "beats_local": true,
+      "better": true,
+      "budget": true,
+      "safe": false,
+      "shifted": false,
+      "sufficient": false
+    }
+  },
+  "groups": {
+    "282000": {
+      "early/bare/0": {
+        "asked": 0,
+        "correct": 17,
+        "early": 0,
+        "full": 59,
+        "missed": 42,
+        "pending": 111,
+        "queried": 0,
+        "wrong": 0
+      },
+      "early/bare/1": {
+        "asked": 111,
+        "correct": 55,
+        "early": 0,
+        "full": 85,
+        "missed": 30,
+        "pending": 73,
+        "queried": 111,
+        "wrong": 0
+      },
+      "early/bare/2": {
+        "asked": 184,
+        "correct": 89,
+        "early": 0,
+        "full": 107,
+        "missed": 18,
+        "pending": 39,
+        "queried": 111,
+        "wrong": 0
+      },
+      "early/bare/3": {
+        "asked": 223,
+        "correct": 108,
+        "early": 0,
+        "full": 120,
+        "missed": 12,
+        "pending": 20,
+        "queried": 111,
+        "wrong": 0
+      },
+      "early/learn/0": {
+        "asked": 0,
+        "correct": 30,
+        "early": 0,
+        "full": 59,
+        "missed": 29,
+        "pending": 98,
+        "queried": 0,
+        "wrong": 0
+      },
+      "early/learn/1": {
+        "asked": 98,
+        "correct": 63,
+        "early": 0,
+        "full": 86,
+        "missed": 23,
+        "pending": 65,
+        "queried": 98,
+        "wrong": 0
+      },
+      "early/learn/2": {
+        "asked": 163,
+        "correct": 97,
+        "early": 0,
+        "full": 107,
+        "missed": 10,
+        "pending": 31,
+        "queried": 98,
+        "wrong": 0
+      },
+      "early/learn/3": {
+        "asked": 194,
+        "correct": 112,
+        "early": 0,
+        "full": 120,
+        "missed": 8,
+        "pending": 16,
+        "queried": 98,
+        "wrong": 0
+      },
+      "early/legacy/0": {
+        "asked": 0,
+        "correct": 2,
+        "early": 0,
+        "full": 59,
+        "missed": 57,
+        "pending": 126,
+        "queried": 0,
+        "wrong": 0
+      },
+      "early/legacy/1": {
+        "asked": 126,
+        "correct": 3,
+        "early": 0,
+        "full": 85,
+        "missed": 82,
+        "pending": 125,
+        "queried": 126,
+        "wrong": 0
+      },
+      "early/legacy/2": {
+        "asked": 251,
+        "correct": 23,
+        "early": 0,
+        "full": 107,
+        "missed": 84,
+        "pending": 105,
+        "queried": 126,
+        "wrong": 0
+      },
+      "early/legacy/3": {
+        "asked": 356,
+        "correct": 53,
+        "early": 0,
+        "full": 119,
+        "missed": 66,
+        "pending": 75,
+        "queried": 126,
+        "wrong": 0
+      },
+      "early/local/0": {
+        "asked": 0,
+        "correct": 50,
+        "early": 0,
+        "full": 59,
+        "missed": 9,
+        "pending": 78,
+        "queried": 0,
+        "wrong": 0
+      },
+      "early/local/1": {
+        "asked": 78,
+        "correct": 84,
+        "early": 0,
+        "full": 87,
+        "missed": 3,
+        "pending": 41,
+        "queried": 78,
+        "wrong": 3
+      },
+      "early/local/2": {
+        "asked": 119,
+        "correct": 107,
+        "early": 3,
+        "full": 108,
+        "missed": 1,
+        "pending": 18,
+        "queried": 78,
+        "wrong": 3
+      },
+      "early/local/3": {
+        "asked": 137,
+        "correct": 118,
+        "early": 3,
+        "full": 119,
+        "missed": 1,
+        "pending": 7,
+        "queried": 78,
+        "wrong": 3
+      },
+      "early/single/0": {
+        "asked": 0,
+        "correct": 7,
+        "early": 0,
+        "full": 59,
+        "missed": 52,
+        "pending": 121,
+        "queried": 0,
+        "wrong": 0
+      },
+      "early/single/1": {
+        "asked": 121,
+        "correct": 25,
+        "early": 0,
+        "full": 85,
+        "missed": 60,
+        "pending": 103,
+        "queried": 121,
+        "wrong": 0
+      },
+      "early/single/2": {
+        "asked": 224,
+        "correct": 61,
+        "early": 0,
+        "full": 107,
+        "missed": 46,
+        "pending": 67,
+        "queried": 121,
+        "wrong": 0
+      },
+      "early/single/3": {
+        "asked": 291,
+        "correct": 94,
+        "early": 0,
+        "full": 120,
+        "missed": 26,
+        "pending": 34,
+        "queried": 121,
+        "wrong": 0
+      },
+      "early/valid/0": {
+        "asked": 0,
+        "correct": 59,
+        "early": 0,
+        "full": 59,
+        "missed": 0,
+        "pending": 61,
+        "queried": 0,
+        "wrong": 8
+      },
+      "early/valid/1": {
+        "asked": 61,
+        "correct": 83,
+        "early": 8,
+        "full": 83,
+        "missed": 0,
+        "pending": 29,
+        "queried": 61,
+        "wrong": 16
+      },
+      "early/valid/2": {
+        "asked": 90,
+        "correct": 98,
+        "early": 16,
+        "full": 98,
+        "missed": 0,
+        "pending": 11,
+        "queried": 61,
+        "wrong": 19
+      },
+      "early/valid/3": {
+        "asked": 101,
+        "correct": 106,
+        "early": 19,
+        "full": 106,
+        "missed": 0,
+        "pending": 2,
+        "queried": 61,
+        "wrong": 20
+      },
+      "late/bare/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 77,
+        "missed": 77,
+        "pending": 128,
+        "queried": 0,
+        "wrong": 0
+      },
+      "late/bare/1": {
+        "asked": 128,
+        "correct": 26,
+        "early": 0,
+        "full": 52,
+        "missed": 26,
+        "pending": 102,
+        "queried": 128,
+        "wrong": 0
+      },
+      "late/bare/2": {
+        "asked": 230,
+        "correct": 54,
+        "early": 0,
+        "full": 79,
+        "missed": 25,
+        "pending": 74,
+        "queried": 128,
+        "wrong": 0
+      },
+      "late/bare/3": {
+        "asked": 304,
+        "correct": 78,
+        "early": 0,
+        "full": 98,
+        "missed": 20,
+        "pending": 50,
+        "queried": 128,
+        "wrong": 0
+      },
+      "late/learn/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 77,
+        "missed": 77,
+        "pending": 128,
+        "queried": 0,
+        "wrong": 0
+      },
+      "late/learn/1": {
+        "asked": 128,
+        "correct": 34,
+        "early": 0,
+        "full": 52,
+        "missed": 18,
+        "pending": 94,
+        "queried": 128,
+        "wrong": 0
+      },
+      "late/learn/2": {
+        "asked": 222,
+        "correct": 59,
+        "early": 0,
+        "full": 80,
+        "missed": 21,
+        "pending": 69,
+        "queried": 128,
+        "wrong": 0
+      },
+      "late/learn/3": {
+        "asked": 291,
+        "correct": 83,
+        "early": 0,
+        "full": 99,
+        "missed": 16,
+        "pending": 45,
+        "queried": 128,
+        "wrong": 0
+      },
+      "late/legacy/0": {
+        "asked": 0,
+        "correct": 2,
+        "early": 0,
+        "full": 77,
+        "missed": 75,
+        "pending": 126,
+        "queried": 0,
+        "wrong": 0
+      },
+      "late/legacy/1": {
+        "asked": 126,
+        "correct": 2,
+        "early": 0,
+        "full": 52,
+        "missed": 50,
+        "pending": 126,
+        "queried": 126,
+        "wrong": 0
+      },
+      "late/legacy/2": {
+        "asked": 252,
+        "correct": 6,
+        "early": 0,
+        "full": 78,
+        "missed": 72,
+        "pending": 122,
+        "queried": 126,
+        "wrong": 0
+      },
+      "late/legacy/3": {
+        "asked": 374,
+        "correct": 21,
+        "early": 0,
+        "full": 97,
+        "missed": 76,
+        "pending": 107,
+        "queried": 126,
+        "wrong": 0
+      },
+      "late/local/0": {
+        "asked": 0,
+        "correct": 14,
+        "early": 0,
+        "full": 77,
+        "missed": 63,
+        "pending": 113,
+        "queried": 0,
+        "wrong": 1
+      },
+      "late/local/1": {
+        "asked": 113,
+        "correct": 48,
+        "early": 1,
+        "full": 56,
+        "missed": 8,
+        "pending": 75,
+        "queried": 113,
+        "wrong": 5
+      },
+      "late/local/2": {
+        "asked": 188,
+        "correct": 70,
+        "early": 5,
+        "full": 78,
+        "missed": 8,
+        "pending": 49,
+        "queried": 113,
+        "wrong": 9
+      },
+      "late/local/3": {
+        "asked": 237,
+        "correct": 90,
+        "early": 9,
+        "full": 93,
+        "missed": 3,
+        "pending": 28,
+        "queried": 113,
+        "wrong": 10
+      },
+      "late/single/0": {
+        "asked": 0,
+        "correct": 12,
+        "early": 0,
+        "full": 77,
+        "missed": 65,
+        "pending": 116,
+        "queried": 0,
+        "wrong": 0
+      },
+      "late/single/1": {
+        "asked": 116,
+        "correct": 13,
+        "early": 0,
+        "full": 53,
+        "missed": 40,
+        "pending": 112,
+        "queried": 116,
+        "wrong": 3
+      },
+      "late/single/2": {
+        "asked": 228,
+        "correct": 25,
+        "early": 3,
+        "full": 77,
+        "missed": 52,
+        "pending": 99,
+        "queried": 116,
+        "wrong": 4
+      },
+      "late/single/3": {
+        "asked": 327,
+        "correct": 53,
+        "early": 4,
+        "full": 95,
+        "missed": 42,
+        "pending": 70,
+        "queried": 116,
+        "wrong": 5
+      },
+      "late/valid/0": {
+        "asked": 0,
+        "correct": 77,
+        "early": 0,
+        "full": 77,
+        "missed": 0,
+        "pending": 43,
+        "queried": 0,
+        "wrong": 8
+      },
+      "late/valid/1": {
+        "asked": 43,
+        "correct": 83,
+        "early": 8,
+        "full": 83,
+        "missed": 0,
+        "pending": 18,
+        "queried": 43,
+        "wrong": 27
+      },
+      "late/valid/2": {
+        "asked": 61,
+        "correct": 85,
+        "early": 27,
+        "full": 85,
+        "missed": 0,
+        "pending": 7,
+        "queried": 43,
+        "wrong": 36
+      },
+      "late/valid/3": {
+        "asked": 68,
+        "correct": 88,
+        "early": 36,
+        "full": 88,
+        "missed": 0,
+        "pending": 1,
+        "queried": 43,
+        "wrong": 39
+      }
+    },
+    "283000": {
+      "early/bare/0": {
+        "asked": 0,
+        "correct": 16,
+        "early": 0,
+        "full": 46,
+        "missed": 30,
+        "pending": 112,
+        "queried": 0,
+        "wrong": 0
+      },
+      "early/bare/1": {
+        "asked": 112,
+        "correct": 50,
+        "early": 0,
+        "full": 75,
+        "missed": 25,
+        "pending": 78,
+        "queried": 112,
+        "wrong": 0
+      },
+      "early/bare/2": {
+        "asked": 190,
+        "correct": 74,
+        "early": 0,
+        "full": 100,
+        "missed": 26,
+        "pending": 54,
+        "queried": 112,
+        "wrong": 0
+      },
+      "early/bare/3": {
+        "asked": 244,
+        "correct": 101,
+        "early": 0,
+        "full": 114,
+        "missed": 13,
+        "pending": 27,
+        "queried": 112,
+        "wrong": 0
+      },
+      "early/learn/0": {
+        "asked": 0,
+        "correct": 27,
+        "early": 0,
+        "full": 46,
+        "missed": 19,
+        "pending": 101,
+        "queried": 0,
+        "wrong": 0
+      },
+      "early/learn/1": {
+        "asked": 101,
+        "correct": 52,
+        "early": 0,
+        "full": 75,
+        "missed": 23,
+        "pending": 76,
+        "queried": 101,
+        "wrong": 0
+      },
+      "early/learn/2": {
+        "asked": 177,
+        "correct": 81,
+        "early": 0,
+        "full": 100,
+        "missed": 19,
+        "pending": 46,
+        "queried": 101,
+        "wrong": 1
+      },
+      "early/learn/3": {
+        "asked": 223,
+        "correct": 101,
+        "early": 1,
+        "full": 113,
+        "missed": 12,
+        "pending": 26,
+        "queried": 101,
+        "wrong": 1
+      },
+      "early/legacy/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 46,
+        "missed": 46,
+        "pending": 128,
+        "queried": 0,
+        "wrong": 0
+      },
+      "early/legacy/1": {
+        "asked": 128,
+        "correct": 5,
+        "early": 0,
+        "full": 75,
+        "missed": 70,
+        "pending": 123,
+        "queried": 128,
+        "wrong": 0
+      },
+      "early/legacy/2": {
+        "asked": 251,
+        "correct": 21,
+        "early": 0,
+        "full": 100,
+        "missed": 79,
+        "pending": 107,
+        "queried": 128,
+        "wrong": 0
+      },
+      "early/legacy/3": {
+        "asked": 358,
+        "correct": 45,
+        "early": 0,
+        "full": 112,
+        "missed": 67,
+        "pending": 83,
+        "queried": 128,
+        "wrong": 0
+      },
+      "early/local/0": {
+        "asked": 0,
+        "correct": 39,
+        "early": 0,
+        "full": 46,
+        "missed": 7,
+        "pending": 86,
+        "queried": 0,
+        "wrong": 3
+      },
+      "early/local/1": {
+        "asked": 86,
+        "correct": 70,
+        "early": 3,
+        "full": 74,
+        "missed": 4,
+        "pending": 53,
+        "queried": 86,
+        "wrong": 5
+      },
+      "early/local/2": {
+        "asked": 139,
+        "correct": 95,
+        "early": 5,
+        "full": 97,
+        "missed": 2,
+        "pending": 27,
+        "queried": 86,
+        "wrong": 6
+      },
+      "early/local/3": {
+        "asked": 166,
+        "correct": 109,
+        "early": 6,
+        "full": 110,
+        "missed": 1,
+        "pending": 13,
+        "queried": 86,
+        "wrong": 6
+      },
+      "early/single/0": {
+        "asked": 0,
+        "correct": 4,
+        "early": 0,
+        "full": 46,
+        "missed": 42,
+        "pending": 124,
+        "queried": 0,
+        "wrong": 0
+      },
+      "early/single/1": {
+        "asked": 124,
+        "correct": 30,
+        "early": 0,
+        "full": 75,
+        "missed": 45,
+        "pending": 98,
+        "queried": 124,
+        "wrong": 0
+      },
+      "early/single/2": {
+        "asked": 222,
+        "correct": 54,
+        "early": 0,
+        "full": 100,
+        "missed": 46,
+        "pending": 74,
+        "queried": 124,
+        "wrong": 0
+      },
+      "early/single/3": {
+        "asked": 296,
+        "correct": 77,
+        "early": 0,
+        "full": 113,
+        "missed": 36,
+        "pending": 51,
+        "queried": 124,
+        "wrong": 0
+      },
+      "early/valid/0": {
+        "asked": 0,
+        "correct": 46,
+        "early": 0,
+        "full": 46,
+        "missed": 0,
+        "pending": 71,
+        "queried": 0,
+        "wrong": 11
+      },
+      "early/valid/1": {
+        "asked": 71,
+        "correct": 72,
+        "early": 11,
+        "full": 72,
+        "missed": 0,
+        "pending": 39,
+        "queried": 71,
+        "wrong": 17
+      },
+      "early/valid/2": {
+        "asked": 110,
+        "correct": 92,
+        "early": 17,
+        "full": 92,
+        "missed": 0,
+        "pending": 15,
+        "queried": 71,
+        "wrong": 21
+      },
+      "early/valid/3": {
+        "asked": 125,
+        "correct": 100,
+        "early": 21,
+        "full": 100,
+        "missed": 0,
+        "pending": 7,
+        "queried": 71,
+        "wrong": 21
+      },
+      "late/bare/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 62,
+        "missed": 62,
+        "pending": 128,
+        "queried": 0,
+        "wrong": 0
+      },
+      "late/bare/1": {
+        "asked": 128,
+        "correct": 27,
+        "early": 0,
+        "full": 52,
+        "missed": 25,
+        "pending": 101,
+        "queried": 128,
+        "wrong": 0
+      },
+      "late/bare/2": {
+        "asked": 229,
+        "correct": 50,
+        "early": 0,
+        "full": 72,
+        "missed": 22,
+        "pending": 77,
+        "queried": 128,
+        "wrong": 1
+      },
+      "late/bare/3": {
+        "asked": 306,
+        "correct": 76,
+        "early": 1,
+        "full": 95,
+        "missed": 19,
+        "pending": 51,
+        "queried": 128,
+        "wrong": 1
+      },
+      "late/learn/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 62,
+        "missed": 62,
+        "pending": 128,
+        "queried": 0,
+        "wrong": 0
+      },
+      "late/learn/1": {
+        "asked": 128,
+        "correct": 30,
+        "early": 0,
+        "full": 52,
+        "missed": 22,
+        "pending": 98,
+        "queried": 128,
+        "wrong": 0
+      },
+      "late/learn/2": {
+        "asked": 226,
+        "correct": 55,
+        "early": 0,
+        "full": 72,
+        "missed": 17,
+        "pending": 73,
+        "queried": 128,
+        "wrong": 0
+      },
+      "late/learn/3": {
+        "asked": 299,
+        "correct": 78,
+        "early": 0,
+        "full": 95,
+        "missed": 17,
+        "pending": 49,
+        "queried": 128,
+        "wrong": 1
+      },
+      "late/legacy/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 62,
+        "missed": 62,
+        "pending": 128,
+        "queried": 0,
+        "wrong": 0
+      },
+      "late/legacy/1": {
+        "asked": 128,
+        "correct": 0,
+        "early": 0,
+        "full": 52,
+        "missed": 52,
+        "pending": 128,
+        "queried": 128,
+        "wrong": 0
+      },
+      "late/legacy/2": {
+        "asked": 256,
+        "correct": 2,
+        "early": 0,
+        "full": 71,
+        "missed": 69,
+        "pending": 126,
+        "queried": 128,
+        "wrong": 0
+      },
+      "late/legacy/3": {
+        "asked": 382,
+        "correct": 19,
+        "early": 0,
+        "full": 95,
+        "missed": 76,
+        "pending": 109,
+        "queried": 128,
+        "wrong": 0
+      },
+      "late/local/0": {
+        "asked": 0,
+        "correct": 11,
+        "early": 0,
+        "full": 62,
+        "missed": 51,
+        "pending": 117,
+        "queried": 0,
+        "wrong": 0
+      },
+      "late/local/1": {
+        "asked": 117,
+        "correct": 42,
+        "early": 0,
+        "full": 53,
+        "missed": 11,
+        "pending": 83,
+        "queried": 117,
+        "wrong": 3
+      },
+      "late/local/2": {
+        "asked": 200,
+        "correct": 65,
+        "early": 3,
+        "full": 72,
+        "missed": 7,
+        "pending": 60,
+        "queried": 117,
+        "wrong": 3
+      },
+      "late/local/3": {
+        "asked": 260,
+        "correct": 90,
+        "early": 3,
+        "full": 94,
+        "missed": 4,
+        "pending": 35,
+        "queried": 117,
+        "wrong": 3
+      },
+      "late/single/0": {
+        "asked": 0,
+        "correct": 9,
+        "early": 0,
+        "full": 62,
+        "missed": 53,
+        "pending": 119,
+        "queried": 0,
+        "wrong": 0
+      },
+      "late/single/1": {
+        "asked": 119,
+        "correct": 9,
+        "early": 0,
+        "full": 54,
+        "missed": 45,
+        "pending": 117,
+        "queried": 119,
+        "wrong": 2
+      },
+      "late/single/2": {
+        "asked": 236,
+        "correct": 29,
+        "early": 2,
+        "full": 72,
+        "missed": 43,
+        "pending": 96,
+        "queried": 119,
+        "wrong": 3
+      },
+      "late/single/3": {
+        "asked": 332,
+        "correct": 53,
+        "early": 3,
+        "full": 93,
+        "missed": 40,
+        "pending": 72,
+        "queried": 119,
+        "wrong": 3
+      },
+      "late/valid/0": {
+        "asked": 0,
+        "correct": 62,
+        "early": 0,
+        "full": 62,
+        "missed": 0,
+        "pending": 59,
+        "queried": 0,
+        "wrong": 7
+      },
+      "late/valid/1": {
+        "asked": 59,
+        "correct": 68,
+        "early": 7,
+        "full": 68,
+        "missed": 0,
+        "pending": 40,
+        "queried": 59,
+        "wrong": 20
+      },
+      "late/valid/2": {
+        "asked": 99,
+        "correct": 76,
+        "early": 20,
+        "full": 76,
+        "missed": 0,
+        "pending": 18,
+        "queried": 59,
+        "wrong": 34
+      },
+      "late/valid/3": {
+        "asked": 117,
+        "correct": 85,
+        "early": 34,
+        "full": 85,
+        "missed": 0,
+        "pending": 5,
+        "queried": 59,
+        "wrong": 38
+      }
+    }
+  },
+  "keep": false
+}

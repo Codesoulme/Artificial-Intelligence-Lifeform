@@ -1,0 +1,23 @@
+{
+  "research/answerstop_1398/PLAN.md": "cfab87d802baf3a3407b6e37567d54505eaec8df6dcb3339fb947dfcc05c5425",
+  "research/answerstop_1398/audit.py": "370ee9113686c7df1fef3dfc35790696f8970874f5b43fc95e2d9f759fa77a1b",
+  "research/answerstop_1398/probe.py": "a976955e1205994ee1b49dc01e6b257e151f3ad605cc38378a1686e42db84c4d",
+  "research/answerstop_1398/score.py": "d9307f2e082c6cd4dababffc91bcc6a5508e69cadda09c81a29a2f36103fb27a",
+  "research/answerstop_1398/train.py": "1e6df5b2e0e8ff755215d3537e400bdfa83e2e3d2863ee5757ce6dd5af817b5f",
+  "research/askbelief_1397/PLAN.md": "2817397599a049a604371eda12fa9559998567127f5716af71da0cfea7b13b51",
+  "research/askbelief_1397/probe.py": "4470794f6900c5d3dc1ef31ddd063c6b4542ad0776bdc02a5172909bb62e0b47",
+  "research/askbelief_1397/results/fit.json": "f23aafe3216c9c407da24b2219d8ef6aa07f718a363a915823e7c5d7141d6c48",
+  "research/askbelief_1397/results/records.json": "781d62761a53ad6fae5c6b40fe0c4fa1362982d29a3a14edbee34931690864ba",
+  "research/askbelief_1397/train.py": "e62c44eb66ef005d6d1f21c32502547b1f54249709c743a582c50bff4cb08bb7",
+  "research/learnupdate_1395/audit.py": "c32ddf1a0826675e779dcbe9d406f3f4b8f093e798255ded2fcf3d8153046055",
+  "research/learnupdate_1395/probe.py": "c6af28622d2f2f333d00096a95dd153603c7877278372c54b2ccc3b2f3030ca0",
+  "research/learnupdate_1395/results/fit.json": "79410d60c571f7de8fe5fa2eba1c6a25dc92c2137400fde0810d405454b5fc5e",
+  "research/learnupdate_1395/results/records.json": "e8b396d9e96f1ae0acb981a8d650325ffc28ae74ad103753efa47a939d750ae9",
+  "research/learnupdate_1395/train.py": "b858353d814d0012487dd2f9093e313f49f319b5d256fa19c5e706f1c66a4d5f",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/softassign_1386/train.py": "6a11eb0cb4f1de58314e9f6f19597c21fcbcf209b8fe715cac2a8136f9faf706",
+  "research/softbind_1384/train.py": "f6cbd08fc183b608f13698a7b8e6be2de39c4bb485de74fc57c1e6ff225e9596",
+  "research/sparseproof_1396/results/fit.json": "f23aafe3216c9c407da24b2219d8ef6aa07f718a363a915823e7c5d7141d6c48",
+  "research/sparseproof_1396/results/records.json": "b3ddcced0109267b77e7a3e661ed8cb36a48987ad5f47e2c35e9e8df7a823668",
+  "research/sparseproof_1396/train.py": "57928190235b8494a41244a7ebba98aff10f6536e1ddca4cb02bd5ab5b81c8a1"
+}

@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1398 · 用后续回答学习何时确认](research/answerstop_1398/REVIEW.md)**　首轮错误时，学习法在两套中各正确确认 112、101/128，原门槛为 53、45/128，追问从 356、358 次降至 194、223 次。附[独立复算](research/answerstop_1398/audit.py)和[逐例对照](research/answerstop_1398/results/decisions.json.gz)。
+
 **[T1397 · 让地址概率决定何时追问和问什么](research/askbelief_1397/REVIEW.md)**　最多追问三题时，学习法主动选题使两套完整恢复数达到 115、119/128，逐例同问数的随机法为 68、81/128。附[独立复算](research/askbelief_1397/audit.py)和[逐例对照](research/askbelief_1397/results/decisions.json.gz)。
 
 **[T1396 · 短观察下区分证据不足与推断失败](research/sparseproof_1396/REVIEW.md)**　八轮稀疏观察下，学习法和固定法都解出了全部唯一解，两套分别为 54/54 和 63/63。附[独立复算](research/sparseproof_1396/audit.py)和[逐例对照](research/sparseproof_1396/results/decisions.json.gz)。
