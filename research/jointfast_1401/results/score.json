@@ -1,0 +1,141 @@
+{
+  "checks": {
+    "282000": {
+      "advantage": true,
+      "cost": true,
+      "intact": false,
+      "matched": true,
+      "transfer": false,
+      "writes": false
+    },
+    "283000": {
+      "advantage": false,
+      "cost": true,
+      "intact": true,
+      "matched": true,
+      "transfer": false,
+      "writes": false
+    }
+  },
+  "groups": {
+    "282000": {
+      "early": {
+        "accumulated": 413,
+        "answers": 928,
+        "blank": 858,
+        "checks": 0,
+        "direct": 32,
+        "direct_answers": 2048,
+        "disagreement": 1120,
+        "erased": 0,
+        "native": 0,
+        "neighbor": 35,
+        "pairs": 266,
+        "relative": 1.0000000015605262,
+        "residual": 3.706482432974667e-06,
+        "reverse": 0,
+        "same": 0,
+        "upstream": 7,
+        "written": 248
+      },
+      "joint": {
+        "accumulated": 365,
+        "answers": 944,
+        "blank": 858,
+        "checks": 2,
+        "direct": 32,
+        "direct_answers": 2048,
+        "disagreement": 1104,
+        "erased": 0,
+        "native": 0,
+        "neighbor": 52,
+        "pairs": 271,
+        "relative": 1.000000001034944,
+        "residual": 3.924259445398093e-06,
+        "reverse": 0,
+        "same": 0,
+        "upstream": 7,
+        "written": 217
+      },
+      "late": {
+        "accumulated": 386,
+        "answers": 923,
+        "blank": 858,
+        "checks": 0,
+        "direct": 32,
+        "direct_answers": 2048,
+        "disagreement": 1125,
+        "erased": 0,
+        "native": 0,
+        "neighbor": 37,
+        "pairs": 269,
+        "relative": 1.0000000015719757,
+        "residual": 3.071565329193504e-06,
+        "reverse": 0,
+        "same": 0,
+        "upstream": 7,
+        "written": 229
+      }
+    },
+    "283000": {
+      "early": {
+        "accumulated": 482,
+        "answers": 927,
+        "blank": 927,
+        "checks": 0,
+        "direct": 32,
+        "direct_answers": 2048,
+        "disagreement": 1121,
+        "erased": 0,
+        "native": 0,
+        "neighbor": 0,
+        "pairs": 288,
+        "relative": 1.00000000093447,
+        "residual": 3.714374552821198e-06,
+        "reverse": 0,
+        "same": 0,
+        "upstream": 4,
+        "written": 289
+      },
+      "joint": {
+        "accumulated": 482,
+        "answers": 927,
+        "blank": 927,
+        "checks": 0,
+        "direct": 32,
+        "direct_answers": 2048,
+        "disagreement": 1121,
+        "erased": 0,
+        "native": 0,
+        "neighbor": 0,
+        "pairs": 288,
+        "relative": 1.0000000013226387,
+        "residual": 2.7127965571693835e-06,
+        "reverse": 0,
+        "same": 0,
+        "upstream": 4,
+        "written": 289
+      },
+      "late": {
+        "accumulated": 482,
+        "answers": 927,
+        "blank": 927,
+        "checks": 0,
+        "direct": 32,
+        "direct_answers": 2048,
+        "disagreement": 1121,
+        "erased": 0,
+        "native": 0,
+        "neighbor": 0,
+        "pairs": 288,
+        "relative": 1.000000001590709,
+        "residual": 3.5643385967176755e-06,
+        "reverse": 0,
+        "same": 0,
+        "upstream": 4,
+        "written": 289
+      }
+    }
+  },
+  "keep": false
+}

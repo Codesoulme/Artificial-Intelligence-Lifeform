@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1401 · 同一预算下联合更新第二层和第四层](research/jointfast_1401/REVIEW.md)**　相对预算为一时，两套联合写入各恢复 0/32 张完整表，直接记表各为 32/32。附[独立复算](research/jointfast_1401/audit.py)和[逐例对照](research/jointfast_1401/results/decisions.json.gz)。
+
 **[T1400 · 只要求正确选项领先时的写入代价](research/rankwrite_1400/REVIEW.md)**　只要求正确选项领先且允许回放后，两套最大相对偏移降至 4.31 和 23.40 倍，仍超出一倍预算。附[独立复算](research/rankwrite_1400/audit.py)和[逐例对照](research/rankwrite_1400/results/decisions.json.gz)。
 
 **[T1399 · 让四层模型直接读出两个环境的地址](research/directfour_1399/REVIEW.md)**　完整保护时，四层模型原输出在两套中各恢复 32/32 张最终表，七层题各为 2048/2048，直接记表也全对。附[独立复算](research/directfour_1399/audit.py)和[逐例对照](research/directfour_1399/results/decisions.json.gz)。
