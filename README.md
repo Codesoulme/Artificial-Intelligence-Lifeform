@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1419 · 取消预置名称编号，在教学中分配记忆地址](research/nametable_1419/REVIEW.md)**　撤掉预置编号后，只登记选中名称在两种条件、两个起点均答对 512/512 对，陌生名均拒答 512/512 次。附[独立复算](research/nametable_1419/audit.py)和[逐例对照](research/nametable_1419/results/decisions.json.gz)。
+
 **[T1418 · 把位置共享和措辞变化分开检验](research/wordspan_1418/REVIEW.md)**　每套用 128 个最终答案从零学习，四种搭配加位置共享在六种表述下均答对 512/512 对。附[独立复算](research/wordspan_1418/audit.py)和[逐例对照](research/wordspan_1418/results/decisions.json.gz)。
 
 **[T1417 · 交叉替换否定词和后半句，定位新读法的作用范围](research/negcross_1417/REVIEW.md)**　不带否定的“就查”在答案会改变的题上只答对 141/392、155/379 对，移除含“就”的双字后两套全对。附[独立复算](research/negcross_1417/audit.py)和[逐例对照](research/negcross_1417/results/decisions.json.gz)。

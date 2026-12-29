@@ -1,0 +1,17 @@
+{
+  "research/learnupdate_1395/audit.py": "c32ddf1a0826675e779dcbe9d406f3f4b8f093e798255ded2fcf3d8153046055",
+  "research/learnupdate_1395/train.py": "b858353d814d0012487dd2f9093e313f49f319b5d256fa19c5e706f1c66a4d5f",
+  "research/nametable_1419/PLAN.md": "b55be2f8b5a0c70baa981685fb48f365a30dbd57548a8ba6ba68fda7e49fe68f",
+  "research/nametable_1419/audit.py": "31a37d8f716811e162cfbe584570697bd70e0e7451abff35816a3ba10b9736e5",
+  "research/nametable_1419/probe.py": "775a59c371d8602c70b124330605b16cdb33cfecbba5fdfa6489bdc9a4621586",
+  "research/nametable_1419/score.py": "6baacd8aede41bc7c2dcd9b8e7ea530acdf695865f29b096b322838ac8734877",
+  "research/nametable_1419/train.py": "dac4a2ddaeb4cce1c7ee0490160ac0fabb099953c694547318cfbd8c879dfe3e",
+  "research/negcross_1417/train.py": "7ff471c28011b1909e9389c47ba12adb3fb17cc422290f728d2c4a26a256cc1a",
+  "research/newpairs_1415/train.py": "631de385888fb20e5e4cdf7bd4f8ac2299f5ecd720480c88cd261ce225953711",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/textkeys_1414/train.py": "5c209f719804214064bc9621fac5474976d8e5868805f6958049770c55c3f1ea",
+  "research/wordspan_1418/PLAN.md": "b77acd70138bba05e43b3fa9aba4ac952c05f41a8ad9566e922408899db20230",
+  "research/wordspan_1418/results/fit.json": "3e698958910e634eac49b8a3fc669518cc845c06f99861a2be8e9fa961ab3bf3",
+  "research/wordspan_1418/results/records.json": "37215fc3eee615dd9387346ab225738d3e55b2c472aa2ed681208188a7890c24",
+  "research/wordspan_1418/train.py": "6ea55ab7df8bb0354160b1211b36ab9d08bf686baac79237d6717ccda1997cd5"
+}
