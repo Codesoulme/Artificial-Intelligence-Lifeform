@@ -1,0 +1,553 @@
+{
+  "checks": {
+    "282000": {
+      "advantage": true,
+      "budget": false,
+      "competitive": true,
+      "safe": true,
+      "sufficient": false
+    },
+    "283000": {
+      "advantage": true,
+      "budget": false,
+      "competitive": true,
+      "safe": true,
+      "sufficient": false
+    }
+  },
+  "groups": {
+    "282000": {
+      "fixed/active/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 44,
+        "new": 0,
+        "old_correct": 44,
+        "old_wrong": 11,
+        "pending": 128,
+        "wrong": 0
+      },
+      "fixed/active/1": {
+        "asked": 128,
+        "correct": 4,
+        "early": 0,
+        "full": 80,
+        "new": 4,
+        "old_correct": 44,
+        "old_wrong": 11,
+        "pending": 124,
+        "wrong": 0
+      },
+      "fixed/active/2": {
+        "asked": 252,
+        "correct": 19,
+        "early": 0,
+        "full": 104,
+        "new": 19,
+        "old_correct": 44,
+        "old_wrong": 11,
+        "pending": 109,
+        "wrong": 0
+      },
+      "fixed/active/3": {
+        "asked": 361,
+        "correct": 43,
+        "early": 0,
+        "full": 114,
+        "new": 43,
+        "old_correct": 44,
+        "old_wrong": 11,
+        "pending": 85,
+        "wrong": 0
+      },
+      "fixed/matched/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 44,
+        "new": 0,
+        "old_correct": 44,
+        "old_wrong": 11,
+        "pending": 128,
+        "wrong": 0
+      },
+      "fixed/matched/1": {
+        "asked": 128,
+        "correct": 0,
+        "early": 0,
+        "full": 54,
+        "new": 0,
+        "old_correct": 44,
+        "old_wrong": 11,
+        "pending": 128,
+        "wrong": 0
+      },
+      "fixed/matched/2": {
+        "asked": 252,
+        "correct": 0,
+        "early": 0,
+        "full": 60,
+        "new": 0,
+        "old_correct": 44,
+        "old_wrong": 11,
+        "pending": 128,
+        "wrong": 0
+      },
+      "fixed/matched/3": {
+        "asked": 361,
+        "correct": 1,
+        "early": 0,
+        "full": 66,
+        "new": 1,
+        "old_correct": 44,
+        "old_wrong": 11,
+        "pending": 127,
+        "wrong": 0
+      },
+      "fixed/random/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 44,
+        "new": 0,
+        "old_correct": 44,
+        "old_wrong": 11,
+        "pending": 128,
+        "wrong": 0
+      },
+      "fixed/random/1": {
+        "asked": 128,
+        "correct": 0,
+        "early": 0,
+        "full": 54,
+        "new": 0,
+        "old_correct": 44,
+        "old_wrong": 11,
+        "pending": 128,
+        "wrong": 0
+      },
+      "fixed/random/2": {
+        "asked": 256,
+        "correct": 0,
+        "early": 0,
+        "full": 60,
+        "new": 0,
+        "old_correct": 44,
+        "old_wrong": 11,
+        "pending": 128,
+        "wrong": 0
+      },
+      "fixed/random/3": {
+        "asked": 384,
+        "correct": 1,
+        "early": 0,
+        "full": 66,
+        "new": 1,
+        "old_correct": 44,
+        "old_wrong": 11,
+        "pending": 127,
+        "wrong": 0
+      },
+      "learn/active/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 47,
+        "new": 0,
+        "old_correct": 47,
+        "old_wrong": 14,
+        "pending": 128,
+        "wrong": 0
+      },
+      "learn/active/1": {
+        "asked": 128,
+        "correct": 4,
+        "early": 0,
+        "full": 81,
+        "new": 4,
+        "old_correct": 47,
+        "old_wrong": 14,
+        "pending": 124,
+        "wrong": 0
+      },
+      "learn/active/2": {
+        "asked": 252,
+        "correct": 22,
+        "early": 0,
+        "full": 101,
+        "new": 22,
+        "old_correct": 47,
+        "old_wrong": 14,
+        "pending": 106,
+        "wrong": 0
+      },
+      "learn/active/3": {
+        "asked": 358,
+        "correct": 46,
+        "early": 0,
+        "full": 115,
+        "new": 46,
+        "old_correct": 47,
+        "old_wrong": 14,
+        "pending": 82,
+        "wrong": 0
+      },
+      "learn/matched/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 47,
+        "new": 0,
+        "old_correct": 47,
+        "old_wrong": 14,
+        "pending": 128,
+        "wrong": 0
+      },
+      "learn/matched/1": {
+        "asked": 128,
+        "correct": 0,
+        "early": 0,
+        "full": 57,
+        "new": 0,
+        "old_correct": 47,
+        "old_wrong": 14,
+        "pending": 128,
+        "wrong": 0
+      },
+      "learn/matched/2": {
+        "asked": 252,
+        "correct": 0,
+        "early": 0,
+        "full": 63,
+        "new": 0,
+        "old_correct": 47,
+        "old_wrong": 14,
+        "pending": 128,
+        "wrong": 0
+      },
+      "learn/matched/3": {
+        "asked": 358,
+        "correct": 0,
+        "early": 0,
+        "full": 68,
+        "new": 0,
+        "old_correct": 47,
+        "old_wrong": 14,
+        "pending": 128,
+        "wrong": 0
+      },
+      "learn/random/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 47,
+        "new": 0,
+        "old_correct": 47,
+        "old_wrong": 14,
+        "pending": 128,
+        "wrong": 0
+      },
+      "learn/random/1": {
+        "asked": 128,
+        "correct": 0,
+        "early": 0,
+        "full": 57,
+        "new": 0,
+        "old_correct": 47,
+        "old_wrong": 14,
+        "pending": 128,
+        "wrong": 0
+      },
+      "learn/random/2": {
+        "asked": 256,
+        "correct": 0,
+        "early": 0,
+        "full": 63,
+        "new": 0,
+        "old_correct": 47,
+        "old_wrong": 14,
+        "pending": 128,
+        "wrong": 0
+      },
+      "learn/random/3": {
+        "asked": 384,
+        "correct": 0,
+        "early": 0,
+        "full": 68,
+        "new": 0,
+        "old_correct": 47,
+        "old_wrong": 14,
+        "pending": 128,
+        "wrong": 0
+      }
+    },
+    "283000": {
+      "fixed/active/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 62,
+        "new": 0,
+        "old_correct": 62,
+        "old_wrong": 8,
+        "pending": 128,
+        "wrong": 0
+      },
+      "fixed/active/1": {
+        "asked": 128,
+        "correct": 4,
+        "early": 0,
+        "full": 82,
+        "new": 4,
+        "old_correct": 62,
+        "old_wrong": 8,
+        "pending": 124,
+        "wrong": 0
+      },
+      "fixed/active/2": {
+        "asked": 252,
+        "correct": 21,
+        "early": 0,
+        "full": 109,
+        "new": 21,
+        "old_correct": 62,
+        "old_wrong": 8,
+        "pending": 107,
+        "wrong": 0
+      },
+      "fixed/active/3": {
+        "asked": 359,
+        "correct": 47,
+        "early": 0,
+        "full": 117,
+        "new": 47,
+        "old_correct": 62,
+        "old_wrong": 8,
+        "pending": 81,
+        "wrong": 0
+      },
+      "fixed/matched/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 62,
+        "new": 0,
+        "old_correct": 62,
+        "old_wrong": 8,
+        "pending": 128,
+        "wrong": 0
+      },
+      "fixed/matched/1": {
+        "asked": 128,
+        "correct": 0,
+        "early": 0,
+        "full": 68,
+        "new": 0,
+        "old_correct": 62,
+        "old_wrong": 8,
+        "pending": 128,
+        "wrong": 0
+      },
+      "fixed/matched/2": {
+        "asked": 252,
+        "correct": 1,
+        "early": 0,
+        "full": 75,
+        "new": 1,
+        "old_correct": 62,
+        "old_wrong": 8,
+        "pending": 127,
+        "wrong": 0
+      },
+      "fixed/matched/3": {
+        "asked": 359,
+        "correct": 1,
+        "early": 0,
+        "full": 78,
+        "new": 1,
+        "old_correct": 62,
+        "old_wrong": 8,
+        "pending": 127,
+        "wrong": 0
+      },
+      "fixed/random/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 62,
+        "new": 0,
+        "old_correct": 62,
+        "old_wrong": 8,
+        "pending": 128,
+        "wrong": 0
+      },
+      "fixed/random/1": {
+        "asked": 128,
+        "correct": 0,
+        "early": 0,
+        "full": 68,
+        "new": 0,
+        "old_correct": 62,
+        "old_wrong": 8,
+        "pending": 128,
+        "wrong": 0
+      },
+      "fixed/random/2": {
+        "asked": 256,
+        "correct": 1,
+        "early": 0,
+        "full": 75,
+        "new": 1,
+        "old_correct": 62,
+        "old_wrong": 8,
+        "pending": 127,
+        "wrong": 0
+      },
+      "fixed/random/3": {
+        "asked": 383,
+        "correct": 2,
+        "early": 0,
+        "full": 79,
+        "new": 2,
+        "old_correct": 62,
+        "old_wrong": 8,
+        "pending": 126,
+        "wrong": 0
+      },
+      "learn/active/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 62,
+        "new": 0,
+        "old_correct": 62,
+        "old_wrong": 10,
+        "pending": 128,
+        "wrong": 0
+      },
+      "learn/active/1": {
+        "asked": 128,
+        "correct": 4,
+        "early": 0,
+        "full": 87,
+        "new": 4,
+        "old_correct": 62,
+        "old_wrong": 10,
+        "pending": 124,
+        "wrong": 0
+      },
+      "learn/active/2": {
+        "asked": 252,
+        "correct": 23,
+        "early": 0,
+        "full": 108,
+        "new": 23,
+        "old_correct": 62,
+        "old_wrong": 10,
+        "pending": 105,
+        "wrong": 0
+      },
+      "learn/active/3": {
+        "asked": 357,
+        "correct": 50,
+        "early": 0,
+        "full": 119,
+        "new": 50,
+        "old_correct": 62,
+        "old_wrong": 10,
+        "pending": 78,
+        "wrong": 0
+      },
+      "learn/matched/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 62,
+        "new": 0,
+        "old_correct": 62,
+        "old_wrong": 10,
+        "pending": 128,
+        "wrong": 0
+      },
+      "learn/matched/1": {
+        "asked": 128,
+        "correct": 0,
+        "early": 0,
+        "full": 72,
+        "new": 0,
+        "old_correct": 62,
+        "old_wrong": 10,
+        "pending": 128,
+        "wrong": 0
+      },
+      "learn/matched/2": {
+        "asked": 252,
+        "correct": 1,
+        "early": 0,
+        "full": 75,
+        "new": 1,
+        "old_correct": 62,
+        "old_wrong": 10,
+        "pending": 127,
+        "wrong": 0
+      },
+      "learn/matched/3": {
+        "asked": 357,
+        "correct": 1,
+        "early": 0,
+        "full": 81,
+        "new": 1,
+        "old_correct": 62,
+        "old_wrong": 10,
+        "pending": 127,
+        "wrong": 0
+      },
+      "learn/random/0": {
+        "asked": 0,
+        "correct": 0,
+        "early": 0,
+        "full": 62,
+        "new": 0,
+        "old_correct": 62,
+        "old_wrong": 10,
+        "pending": 128,
+        "wrong": 0
+      },
+      "learn/random/1": {
+        "asked": 128,
+        "correct": 0,
+        "early": 0,
+        "full": 72,
+        "new": 0,
+        "old_correct": 62,
+        "old_wrong": 10,
+        "pending": 128,
+        "wrong": 0
+      },
+      "learn/random/2": {
+        "asked": 256,
+        "correct": 1,
+        "early": 0,
+        "full": 75,
+        "new": 1,
+        "old_correct": 62,
+        "old_wrong": 10,
+        "pending": 127,
+        "wrong": 0
+      },
+      "learn/random/3": {
+        "asked": 383,
+        "correct": 2,
+        "early": 0,
+        "full": 82,
+        "new": 2,
+        "old_correct": 62,
+        "old_wrong": 10,
+        "pending": 126,
+        "wrong": 0
+      }
+    }
+  },
+  "keep": false
+}

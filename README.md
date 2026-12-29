@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1397 · 让地址概率决定何时追问和问什么](research/askbelief_1397/REVIEW.md)**　最多追问三题时，学习法主动选题使两套完整恢复数达到 115、119/128，逐例同问数的随机法为 68、81/128。附[独立复算](research/askbelief_1397/audit.py)和[逐例对照](research/askbelief_1397/results/decisions.json.gz)。
+
 **[T1396 · 短观察下区分证据不足与推断失败](research/sparseproof_1396/REVIEW.md)**　八轮稀疏观察下，学习法和固定法都解出了全部唯一解，两套分别为 54/54 和 63/63。附[独立复算](research/sparseproof_1396/audit.py)和[逐例对照](research/sparseproof_1396/results/decisions.json.gz)。
 
 **[T1395 · 从回答学习跨环境的地址更新](research/learnupdate_1395/REVIEW.md)**　每个环境观察 12 轮并改错一次回答时，两套各完整恢复 32/32 个新环境，七层题各答对 2048/2048，但初始参数、固定更新和 80 步求解也都满分。附[独立复算](research/learnupdate_1395/audit.py)和[逐例对照](research/learnupdate_1395/results/decisions.json.gz)。
