@@ -1,0 +1,573 @@
+{
+  "checks": {
+    "282000": {
+      "correct": false,
+      "improve": false,
+      "protect": true,
+      "stable": true
+    },
+    "283000": {
+      "correct": false,
+      "improve": false,
+      "protect": true,
+      "stable": false
+    }
+  },
+  "groups": {
+    "282000": {
+      "change/context": {
+        "bad": 27,
+        "checks": 277,
+        "cost": 703,
+        "delivered": 268,
+        "lost": 5,
+        "net4": 3089,
+        "saved": 0,
+        "wait": 213,
+        "wrong": 98
+      },
+      "change/hard": {
+        "bad": 27,
+        "checks": 277,
+        "cost": 721,
+        "delivered": 268,
+        "lost": 17,
+        "net4": 3161,
+        "saved": 2,
+        "wait": 221,
+        "wrong": 100
+      },
+      "change/none": {
+        "bad": 0,
+        "checks": 0,
+        "cost": 694,
+        "delivered": 0,
+        "lost": 0,
+        "net4": 2776,
+        "saved": 0,
+        "wait": 209,
+        "wrong": 97
+      },
+      "change/pooled": {
+        "bad": 27,
+        "checks": 277,
+        "cost": 712,
+        "delivered": 268,
+        "lost": 10,
+        "net4": 3125,
+        "saved": 0,
+        "wait": 217,
+        "wrong": 99
+      },
+      "change/shift": {
+        "bad": 27,
+        "checks": 277,
+        "cost": 712,
+        "delivered": 268,
+        "lost": 11,
+        "net4": 3125,
+        "saved": 1,
+        "wait": 217,
+        "wrong": 99
+      },
+      "noise10/context": {
+        "bad": 31,
+        "checks": 293,
+        "cost": 631,
+        "delivered": 290,
+        "lost": 23,
+        "net4": 2817,
+        "saved": 110,
+        "wait": 316,
+        "wrong": 63
+      },
+      "noise10/hard": {
+        "bad": 31,
+        "checks": 293,
+        "cost": 553,
+        "delivered": 290,
+        "lost": 36,
+        "net4": 2505,
+        "saved": 145,
+        "wait": 308,
+        "wrong": 49
+      },
+      "noise10/none": {
+        "bad": 0,
+        "checks": 0,
+        "cost": 1078,
+        "delivered": 0,
+        "lost": 0,
+        "net4": 4312,
+        "saved": 0,
+        "wait": 313,
+        "wrong": 153
+      },
+      "noise10/pooled": {
+        "bad": 31,
+        "checks": 293,
+        "cost": 618,
+        "delivered": 290,
+        "lost": 24,
+        "net4": 2765,
+        "saved": 112,
+        "wait": 318,
+        "wrong": 60
+      },
+      "noise10/shift": {
+        "bad": 31,
+        "checks": 293,
+        "cost": 704,
+        "delivered": 290,
+        "lost": 26,
+        "net4": 3109,
+        "saved": 104,
+        "wait": 309,
+        "wrong": 79
+      },
+      "noise16/context": {
+        "bad": 32,
+        "checks": 341,
+        "cost": 1287,
+        "delivered": 315,
+        "lost": 39,
+        "net4": 5489,
+        "saved": 89,
+        "wait": 392,
+        "wrong": 179
+      },
+      "noise16/hard": {
+        "bad": 32,
+        "checks": 341,
+        "cost": 1118,
+        "delivered": 315,
+        "lost": 56,
+        "net4": 4813,
+        "saved": 143,
+        "wait": 388,
+        "wrong": 146
+      },
+      "noise16/none": {
+        "bad": 0,
+        "checks": 0,
+        "cost": 1837,
+        "delivered": 0,
+        "lost": 0,
+        "net4": 7348,
+        "saved": 0,
+        "wait": 317,
+        "wrong": 304
+      },
+      "noise16/pooled": {
+        "bad": 32,
+        "checks": 341,
+        "cost": 1309,
+        "delivered": 315,
+        "lost": 40,
+        "net4": 5577,
+        "saved": 84,
+        "wait": 394,
+        "wrong": 183
+      },
+      "noise16/shift": {
+        "bad": 32,
+        "checks": 341,
+        "cost": 1406,
+        "delivered": 315,
+        "lost": 37,
+        "net4": 5965,
+        "saved": 84,
+        "wait": 366,
+        "wrong": 208
+      },
+      "noise4/context": {
+        "bad": 15,
+        "checks": 131,
+        "cost": 164,
+        "delivered": 131,
+        "lost": 5,
+        "net4": 787,
+        "saved": 30,
+        "wait": 134,
+        "wrong": 6
+      },
+      "noise4/hard": {
+        "bad": 15,
+        "checks": 131,
+        "cost": 158,
+        "delivered": 131,
+        "lost": 11,
+        "net4": 763,
+        "saved": 38,
+        "wait": 133,
+        "wrong": 5
+      },
+      "noise4/none": {
+        "bad": 0,
+        "checks": 0,
+        "cost": 197,
+        "delivered": 0,
+        "lost": 0,
+        "net4": 788,
+        "saved": 0,
+        "wait": 157,
+        "wrong": 8
+      },
+      "noise4/pooled": {
+        "bad": 15,
+        "checks": 131,
+        "cost": 158,
+        "delivered": 131,
+        "lost": 6,
+        "net4": 763,
+        "saved": 33,
+        "wait": 133,
+        "wrong": 5
+      },
+      "noise4/shift": {
+        "bad": 15,
+        "checks": 131,
+        "cost": 165,
+        "delivered": 131,
+        "lost": 6,
+        "net4": 791,
+        "saved": 30,
+        "wait": 135,
+        "wrong": 6
+      },
+      "static/context": {
+        "bad": 2,
+        "checks": 31,
+        "cost": 12,
+        "delivered": 31,
+        "lost": 0,
+        "net4": 79,
+        "saved": 0,
+        "wait": 12,
+        "wrong": 0
+      },
+      "static/hard": {
+        "bad": 2,
+        "checks": 31,
+        "cost": 12,
+        "delivered": 31,
+        "lost": 0,
+        "net4": 79,
+        "saved": 0,
+        "wait": 12,
+        "wrong": 0
+      },
+      "static/none": {
+        "bad": 0,
+        "checks": 0,
+        "cost": 12,
+        "delivered": 0,
+        "lost": 0,
+        "net4": 48,
+        "saved": 0,
+        "wait": 12,
+        "wrong": 0
+      },
+      "static/pooled": {
+        "bad": 2,
+        "checks": 31,
+        "cost": 12,
+        "delivered": 31,
+        "lost": 0,
+        "net4": 79,
+        "saved": 0,
+        "wait": 12,
+        "wrong": 0
+      },
+      "static/shift": {
+        "bad": 2,
+        "checks": 31,
+        "cost": 12,
+        "delivered": 31,
+        "lost": 0,
+        "net4": 79,
+        "saved": 0,
+        "wait": 12,
+        "wrong": 0
+      }
+    },
+    "283000": {
+      "change/context": {
+        "bad": 28,
+        "checks": 275,
+        "cost": 736,
+        "delivered": 262,
+        "lost": 12,
+        "net4": 3219,
+        "saved": 5,
+        "wait": 211,
+        "wrong": 105
+      },
+      "change/hard": {
+        "bad": 28,
+        "checks": 275,
+        "cost": 756,
+        "delivered": 262,
+        "lost": 21,
+        "net4": 3299,
+        "saved": 6,
+        "wait": 216,
+        "wrong": 108
+      },
+      "change/none": {
+        "bad": 0,
+        "checks": 0,
+        "cost": 717,
+        "delivered": 0,
+        "lost": 0,
+        "net4": 2868,
+        "saved": 0,
+        "wait": 207,
+        "wrong": 102
+      },
+      "change/pooled": {
+        "bad": 28,
+        "checks": 275,
+        "cost": 752,
+        "delivered": 262,
+        "lost": 16,
+        "net4": 3283,
+        "saved": 5,
+        "wait": 212,
+        "wrong": 108
+      },
+      "change/shift": {
+        "bad": 28,
+        "checks": 275,
+        "cost": 752,
+        "delivered": 262,
+        "lost": 16,
+        "net4": 3283,
+        "saved": 5,
+        "wait": 212,
+        "wrong": 108
+      },
+      "noise10/context": {
+        "bad": 28,
+        "checks": 279,
+        "cost": 768,
+        "delivered": 274,
+        "lost": 24,
+        "net4": 3351,
+        "saved": 87,
+        "wait": 288,
+        "wrong": 96
+      },
+      "noise10/hard": {
+        "bad": 28,
+        "checks": 279,
+        "cost": 673,
+        "delivered": 274,
+        "lost": 34,
+        "net4": 2971,
+        "saved": 124,
+        "wait": 278,
+        "wrong": 79
+      },
+      "noise10/none": {
+        "bad": 0,
+        "checks": 0,
+        "cost": 979,
+        "delivered": 0,
+        "lost": 0,
+        "net4": 3916,
+        "saved": 0,
+        "wait": 314,
+        "wrong": 133
+      },
+      "noise10/pooled": {
+        "bad": 28,
+        "checks": 279,
+        "cost": 745,
+        "delivered": 274,
+        "lost": 20,
+        "net4": 3259,
+        "saved": 98,
+        "wait": 275,
+        "wrong": 94
+      },
+      "noise10/shift": {
+        "bad": 28,
+        "checks": 279,
+        "cost": 739,
+        "delivered": 274,
+        "lost": 22,
+        "net4": 3235,
+        "saved": 102,
+        "wait": 274,
+        "wrong": 93
+      },
+      "noise16/context": {
+        "bad": 31,
+        "checks": 342,
+        "cost": 1531,
+        "delivered": 314,
+        "lost": 35,
+        "net4": 6466,
+        "saved": 90,
+        "wait": 361,
+        "wrong": 234
+      },
+      "noise16/hard": {
+        "bad": 31,
+        "checks": 342,
+        "cost": 1352,
+        "delivered": 314,
+        "lost": 49,
+        "net4": 5750,
+        "saved": 135,
+        "wait": 367,
+        "wrong": 197
+      },
+      "noise16/none": {
+        "bad": 0,
+        "checks": 0,
+        "cost": 1946,
+        "delivered": 0,
+        "lost": 0,
+        "net4": 7784,
+        "saved": 0,
+        "wait": 326,
+        "wrong": 324
+      },
+      "noise16/pooled": {
+        "bad": 31,
+        "checks": 342,
+        "cost": 1543,
+        "delivered": 314,
+        "lost": 34,
+        "net4": 6514,
+        "saved": 93,
+        "wait": 353,
+        "wrong": 238
+      },
+      "noise16/shift": {
+        "bad": 31,
+        "checks": 342,
+        "cost": 1517,
+        "delivered": 314,
+        "lost": 36,
+        "net4": 6410,
+        "saved": 97,
+        "wait": 357,
+        "wrong": 232
+      },
+      "noise4/context": {
+        "bad": 12,
+        "checks": 123,
+        "cost": 205,
+        "delivered": 123,
+        "lost": 5,
+        "net4": 943,
+        "saved": 21,
+        "wait": 130,
+        "wrong": 15
+      },
+      "noise4/hard": {
+        "bad": 12,
+        "checks": 123,
+        "cost": 200,
+        "delivered": 123,
+        "lost": 9,
+        "net4": 923,
+        "saved": 34,
+        "wait": 120,
+        "wrong": 16
+      },
+      "noise4/none": {
+        "bad": 0,
+        "checks": 0,
+        "cost": 237,
+        "delivered": 0,
+        "lost": 0,
+        "net4": 948,
+        "saved": 0,
+        "wait": 142,
+        "wrong": 19
+      },
+      "noise4/pooled": {
+        "bad": 12,
+        "checks": 123,
+        "cost": 196,
+        "delivered": 123,
+        "lost": 5,
+        "net4": 907,
+        "saved": 30,
+        "wait": 121,
+        "wrong": 15
+      },
+      "noise4/shift": {
+        "bad": 12,
+        "checks": 123,
+        "cost": 196,
+        "delivered": 123,
+        "lost": 5,
+        "net4": 907,
+        "saved": 30,
+        "wait": 121,
+        "wrong": 15
+      },
+      "static/context": {
+        "bad": 2,
+        "checks": 26,
+        "cost": 16,
+        "delivered": 26,
+        "lost": 0,
+        "net4": 90,
+        "saved": 1,
+        "wait": 16,
+        "wrong": 0
+      },
+      "static/hard": {
+        "bad": 2,
+        "checks": 26,
+        "cost": 16,
+        "delivered": 26,
+        "lost": 0,
+        "net4": 90,
+        "saved": 1,
+        "wait": 16,
+        "wrong": 0
+      },
+      "static/none": {
+        "bad": 0,
+        "checks": 0,
+        "cost": 17,
+        "delivered": 0,
+        "lost": 0,
+        "net4": 68,
+        "saved": 0,
+        "wait": 17,
+        "wrong": 0
+      },
+      "static/pooled": {
+        "bad": 2,
+        "checks": 26,
+        "cost": 16,
+        "delivered": 26,
+        "lost": 0,
+        "net4": 90,
+        "saved": 1,
+        "wait": 16,
+        "wrong": 0
+      },
+      "static/shift": {
+        "bad": 2,
+        "checks": 26,
+        "cost": 16,
+        "delivered": 26,
+        "lost": 0,
+        "net4": 90,
+        "saved": 1,
+        "wait": 16,
+        "wrong": 0
+      }
+    }
+  },
+  "keep": false
+}

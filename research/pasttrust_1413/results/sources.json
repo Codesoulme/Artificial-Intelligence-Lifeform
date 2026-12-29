@@ -1,0 +1,21 @@
+{
+  "research/learnupdate_1395/audit.py": "c32ddf1a0826675e779dcbe9d406f3f4b8f093e798255ded2fcf3d8153046055",
+  "research/learnupdate_1395/train.py": "b858353d814d0012487dd2f9093e313f49f319b5d256fa19c5e706f1c66a4d5f",
+  "research/pasttrust_1413/PLAN.md": "06779fcb7b5630f69b5e3dc2bfd7a138c1c48e4d9b8282b17a73a44da9395c5c",
+  "research/pasttrust_1413/audit.py": "9633433db93886903ea8da0d9ef8ccc7a47b584b915f7cf1dbef6aac678693d9",
+  "research/pasttrust_1413/probe.py": "bd2311b39ba26acbb764eb4f574a2233abab9d2e9379f3203cc15dc9b6faea21",
+  "research/pasttrust_1413/score.py": "8711eb3ad3ba93361feac6777cab189e4fc28ee52b510d5a2fa56a0949470cbd",
+  "research/pasttrust_1413/train.py": "e39e0183ec0b71530ca0c46ae40b6ed55656d2b529c28bf6475d236ee0392da2",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/skipcheck_1410/PLAN.md": "d7867dc629a4f639cbba29f3a35bf47b9cf3ae6133d4bb07dad78caf3b1835c0",
+  "research/skipcheck_1410/probe.py": "710b2bc2c20a42dff2697325b8b19b5d6c94e8f338a9414ead1184572eddeccd",
+  "research/skipcheck_1410/results/282000.json.gz": "123d4946220959f036024e6d2b01c0b192cd99d3a09c4ca37ce5e07962bfbfd0",
+  "research/skipcheck_1410/results/283000.json.gz": "39b44ea50d64359655308c010eaf67b8f4c04b1ca07aadfd8cc66dccabc10d2c",
+  "research/skipcheck_1410/results/fit.json": "f5762460e8afcaec7497c9140a8dbb43a5234c0761661bfa7e47da75c6053729",
+  "research/skipcheck_1410/results/records.json": "0553fe21fc043ea57821c2350395bd05d3bbc8065a50367e1c856c2230c403c1",
+  "research/skipcheck_1410/train.py": "a481368f63e89d78b5781caf17c3cfd610cc5f9aabccd61042f0809bcf25c4e9",
+  "research/softproof_1412/PLAN.md": "bb9b344abfa84e65428947a765155853133c5d3ea3c76b8bdae013cad43c5ca7",
+  "research/softproof_1412/results/fit.json": "2b71c279e4e5fd70b0721dcd8bfb355dc2c92c67c7f101723037f488929000dc",
+  "research/softproof_1412/results/records.json": "36f1c560632f21d36cffaadea05c4a6a40420400e8ace1348bef0b5502aba500",
+  "research/softproof_1412/train.py": "e44f264d033c938b6a3b0eefb8232c81ad14bf3535a66860f16382aebfb77498"
+}
