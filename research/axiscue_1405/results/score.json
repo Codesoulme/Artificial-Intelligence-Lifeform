@@ -1,0 +1,221 @@
+{
+  "checks": {
+    "282000": {
+      "benefit": true,
+      "depth": true,
+      "empty": true,
+      "recall": true,
+      "retain": true
+    },
+    "283000": {
+      "benefit": true,
+      "depth": true,
+      "empty": true,
+      "recall": true,
+      "retain": true
+    }
+  },
+  "groups": {
+    "282000": {
+      "axis": {
+        "abstain": 0,
+        "correct": 2048,
+        "deleted": 64,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 0,
+        "extra": 0,
+        "fit": 1088,
+        "full": 32,
+        "miss": 0,
+        "ok": 1088,
+        "pairs": 1024
+      },
+      "joint": {
+        "abstain": 0,
+        "correct": 2048,
+        "deleted": 64,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 80,
+        "extra": 0,
+        "fit": 0,
+        "full": 32,
+        "miss": 0,
+        "ok": 1088,
+        "pairs": 1024
+      },
+      "plain": {
+        "abstain": 1608,
+        "correct": 215,
+        "deleted": 63,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 0,
+        "extra": 81,
+        "fit": 689,
+        "full": 0,
+        "miss": 480,
+        "ok": 225,
+        "pairs": 62
+      },
+      "random": {
+        "abstain": 599,
+        "correct": 950,
+        "deleted": 64,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 0,
+        "extra": 76,
+        "fit": 955,
+        "full": 2,
+        "miss": 135,
+        "ok": 674,
+        "pairs": 334
+      },
+      "scale": {
+        "abstain": 0,
+        "correct": 2048,
+        "deleted": 64,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 0,
+        "extra": 0,
+        "fit": 675,
+        "full": 32,
+        "miss": 0,
+        "ok": 1088,
+        "pairs": 1024
+      },
+      "shallow": {
+        "abstain": 0,
+        "correct": 2048,
+        "deleted": 64,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 80,
+        "extra": 0,
+        "fit": 0,
+        "full": 32,
+        "miss": 0,
+        "ok": 1088,
+        "pairs": 1024
+      },
+      "shift": {
+        "abstain": 0,
+        "correct": 886,
+        "deleted": 19,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 0,
+        "extra": 111,
+        "fit": 0,
+        "full": 0,
+        "miss": 111,
+        "ok": 237,
+        "pairs": 248
+      }
+    },
+    "283000": {
+      "axis": {
+        "abstain": 0,
+        "correct": 2048,
+        "deleted": 64,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 0,
+        "extra": 0,
+        "fit": 1088,
+        "full": 32,
+        "miss": 0,
+        "ok": 1088,
+        "pairs": 1024
+      },
+      "joint": {
+        "abstain": 0,
+        "correct": 2048,
+        "deleted": 64,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 80,
+        "extra": 0,
+        "fit": 0,
+        "full": 32,
+        "miss": 0,
+        "ok": 1088,
+        "pairs": 1024
+      },
+      "plain": {
+        "abstain": 0,
+        "correct": 955,
+        "deleted": 64,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 0,
+        "extra": 128,
+        "fit": 1024,
+        "full": 0,
+        "miss": 192,
+        "ok": 225,
+        "pairs": 298
+      },
+      "random": {
+        "abstain": 1860,
+        "correct": 159,
+        "deleted": 62,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 0,
+        "extra": 31,
+        "fit": 590,
+        "full": 0,
+        "miss": 423,
+        "ok": 570,
+        "pairs": 41
+      },
+      "scale": {
+        "abstain": 0,
+        "correct": 2048,
+        "deleted": 64,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 76,
+        "extra": 0,
+        "fit": 4,
+        "full": 32,
+        "miss": 0,
+        "ok": 1088,
+        "pairs": 1024
+      },
+      "shallow": {
+        "abstain": 0,
+        "correct": 2048,
+        "deleted": 64,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 80,
+        "extra": 0,
+        "fit": 0,
+        "full": 32,
+        "miss": 0,
+        "ok": 1088,
+        "pairs": 1024
+      },
+      "shift": {
+        "abstain": 0,
+        "correct": 939,
+        "deleted": 17,
+        "direct": 2048,
+        "directfull": 32,
+        "exact": 0,
+        "extra": 115,
+        "fit": 0,
+        "full": 0,
+        "miss": 115,
+        "ok": 288,
+        "pairs": 260
+      }
+    }
+  },
+  "keep": true
+}
