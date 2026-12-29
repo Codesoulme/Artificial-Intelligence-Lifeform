@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1391 · 从第一问开始保留可能被错答排除的解释](research/earlyask_1391/REVIEW.md)**　从首问开始容错后，两套新题各 3266 个预定事件全部恢复。附[独立复算](research/earlyask_1391/audit.py)和[逐例对照](research/earlyask_1391/results/decisions.json.gz)。
+
 **[T1390 · 区分收到错误回答与写后改动](research/faultreview_1390/REVIEW.md)**　两套复核均未误选，写后改动分别恢复 1229、1237/1278，初始回答出错只恢复 573、579/825，无错时恢复 64、65/71。附[独立复算](research/faultreview_1390/audit.py)和[逐例对照](research/faultreview_1390/results/decisions.json.gz)。
 
 **[T1389 · 在四层临时状态里保存追加答案并据此继续提问](research/askstate_1389/REVIEW.md)**　两套四层起点各用 21 次提问恢复 6 条相容流，另 2 条无解时弃答。附[独立复算](research/askstate_1389/audit.py)和[逐例对照](research/askstate_1389/results/decisions.json.gz)。

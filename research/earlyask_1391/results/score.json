@@ -1,0 +1,447 @@
+{
+  "checks": {
+    "282000": {
+      "clean": true,
+      "early": true,
+      "errors": true,
+      "full": true,
+      "safe": true,
+      "total": true
+    },
+    "283000": {
+      "clean": true,
+      "early": true,
+      "errors": true,
+      "full": true,
+      "safe": true,
+      "total": true
+    }
+  },
+  "groups": {
+    "282000": {
+      "clean": {
+        "extend": {
+          "abstain": 9,
+          "ambiguous": 70,
+          "asked": 426,
+          "correct": 62,
+          "extra": 119,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 58,
+          "ambiguous": 70,
+          "asked": 426,
+          "correct": 13,
+          "extra": 196,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "robust": {
+          "abstain": 0,
+          "ambiguous": 28,
+          "asked": 426,
+          "correct": 71,
+          "extra": 30,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "stop": {
+          "abstain": 9,
+          "ambiguous": 71,
+          "asked": 275,
+          "correct": 62,
+          "extra": 121,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        }
+      },
+      "feedback": {
+        "extend": {
+          "abstain": 118,
+          "ambiguous": 824,
+          "asked": 7668,
+          "correct": 1160,
+          "extra": 1846,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 454,
+          "ambiguous": 1202,
+          "asked": 7668,
+          "correct": 824,
+          "extra": 3076,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "robust": {
+          "abstain": 0,
+          "ambiguous": 373,
+          "asked": 7668,
+          "correct": 1278,
+          "extra": 560,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "stop": {
+          "abstain": 297,
+          "ambiguous": 1278,
+          "asked": 4076,
+          "correct": 981,
+          "extra": 2825,
+          "total": 1278,
+          "triggered": 825,
+          "wrong": 0
+        }
+      },
+      "paired": {
+        "extend": {
+          "abstain": 118,
+          "ambiguous": 798,
+          "asked": 4950,
+          "correct": 707,
+          "extra": 1814,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 337,
+          "ambiguous": 784,
+          "asked": 4950,
+          "correct": 488,
+          "extra": 2088,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        },
+        "robust": {
+          "abstain": 0,
+          "ambiguous": 263,
+          "asked": 4950,
+          "correct": 825,
+          "extra": 414,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        },
+        "stop": {
+          "abstain": 246,
+          "ambiguous": 825,
+          "asked": 2495,
+          "correct": 579,
+          "extra": 2090,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        }
+      },
+      "review": {
+        "extend": {
+          "abstain": 14,
+          "ambiguous": 630,
+          "asked": 3834,
+          "correct": 625,
+          "extra": 1066,
+          "total": 639,
+          "triggered": 357,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 419,
+          "ambiguous": 630,
+          "asked": 3834,
+          "correct": 220,
+          "extra": 1765,
+          "total": 639,
+          "triggered": 588,
+          "wrong": 0
+        },
+        "robust": {
+          "abstain": 0,
+          "ambiguous": 252,
+          "asked": 3834,
+          "correct": 639,
+          "extra": 299,
+          "total": 639,
+          "triggered": 90,
+          "wrong": 0
+        },
+        "stop": {
+          "abstain": 21,
+          "ambiguous": 639,
+          "asked": 2475,
+          "correct": 618,
+          "extra": 1087,
+          "total": 639,
+          "triggered": 363,
+          "wrong": 0
+        }
+      },
+      "storage": {
+        "extend": {
+          "abstain": 26,
+          "ambiguous": 484,
+          "asked": 7668,
+          "correct": 1252,
+          "extra": 797,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 454,
+          "ambiguous": 1202,
+          "asked": 7668,
+          "correct": 824,
+          "extra": 3076,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "robust": {
+          "abstain": 0,
+          "ambiguous": 380,
+          "asked": 7668,
+          "correct": 1278,
+          "extra": 475,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "stop": {
+          "abstain": 43,
+          "ambiguous": 601,
+          "asked": 4950,
+          "correct": 1235,
+          "extra": 1085,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        }
+      }
+    },
+    "283000": {
+      "clean": {
+        "extend": {
+          "abstain": 8,
+          "ambiguous": 70,
+          "asked": 426,
+          "correct": 63,
+          "extra": 114,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 55,
+          "ambiguous": 70,
+          "asked": 426,
+          "correct": 16,
+          "extra": 185,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "robust": {
+          "abstain": 0,
+          "ambiguous": 39,
+          "asked": 426,
+          "correct": 71,
+          "extra": 44,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        },
+        "stop": {
+          "abstain": 8,
+          "ambiguous": 71,
+          "asked": 275,
+          "correct": 63,
+          "extra": 123,
+          "total": 71,
+          "triggered": 0,
+          "wrong": 0
+        }
+      },
+      "feedback": {
+        "extend": {
+          "abstain": 109,
+          "ambiguous": 817,
+          "asked": 7668,
+          "correct": 1169,
+          "extra": 1839,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 192,
+          "ambiguous": 1150,
+          "asked": 7668,
+          "correct": 1086,
+          "extra": 2827,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "robust": {
+          "abstain": 0,
+          "ambiguous": 381,
+          "asked": 7668,
+          "correct": 1278,
+          "extra": 579,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "stop": {
+          "abstain": 294,
+          "ambiguous": 1278,
+          "asked": 4092,
+          "correct": 984,
+          "extra": 2873,
+          "total": 1278,
+          "triggered": 825,
+          "wrong": 0
+        }
+      },
+      "paired": {
+        "extend": {
+          "abstain": 109,
+          "ambiguous": 790,
+          "asked": 4950,
+          "correct": 716,
+          "extra": 1810,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 129,
+          "ambiguous": 763,
+          "asked": 4950,
+          "correct": 696,
+          "extra": 1882,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        },
+        "robust": {
+          "abstain": 0,
+          "ambiguous": 275,
+          "asked": 4950,
+          "correct": 825,
+          "extra": 440,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        },
+        "stop": {
+          "abstain": 246,
+          "ambiguous": 825,
+          "asked": 2511,
+          "correct": 579,
+          "extra": 2108,
+          "total": 825,
+          "triggered": 825,
+          "wrong": 0
+        }
+      },
+      "review": {
+        "extend": {
+          "abstain": 25,
+          "ambiguous": 630,
+          "asked": 3834,
+          "correct": 614,
+          "extra": 1031,
+          "total": 639,
+          "triggered": 342,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 365,
+          "ambiguous": 630,
+          "asked": 3834,
+          "correct": 274,
+          "extra": 1661,
+          "total": 639,
+          "triggered": 555,
+          "wrong": 0
+        },
+        "robust": {
+          "abstain": 0,
+          "ambiguous": 351,
+          "asked": 3834,
+          "correct": 639,
+          "extra": 431,
+          "total": 639,
+          "triggered": 132,
+          "wrong": 0
+        },
+        "stop": {
+          "abstain": 32,
+          "ambiguous": 639,
+          "asked": 2475,
+          "correct": 607,
+          "extra": 1103,
+          "total": 639,
+          "triggered": 369,
+          "wrong": 0
+        }
+      },
+      "storage": {
+        "extend": {
+          "abstain": 29,
+          "ambiguous": 450,
+          "asked": 7668,
+          "correct": 1249,
+          "extra": 712,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "random": {
+          "abstain": 192,
+          "ambiguous": 1150,
+          "asked": 7668,
+          "correct": 1086,
+          "extra": 2827,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "robust": {
+          "abstain": 0,
+          "ambiguous": 363,
+          "asked": 7668,
+          "correct": 1278,
+          "extra": 459,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        },
+        "stop": {
+          "abstain": 42,
+          "ambiguous": 576,
+          "asked": 4950,
+          "correct": 1236,
+          "extra": 1006,
+          "total": 1278,
+          "triggered": 1278,
+          "wrong": 0
+        }
+      }
+    }
+  },
+  "keep": true
+}
