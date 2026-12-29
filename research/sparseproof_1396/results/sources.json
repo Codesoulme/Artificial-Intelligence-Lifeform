@@ -1,0 +1,15 @@
+{
+  "research/learnupdate_1395/audit.py": "c32ddf1a0826675e779dcbe9d406f3f4b8f093e798255ded2fcf3d8153046055",
+  "research/learnupdate_1395/probe.py": "c6af28622d2f2f333d00096a95dd153603c7877278372c54b2ccc3b2f3030ca0",
+  "research/learnupdate_1395/results/fit.json": "79410d60c571f7de8fe5fa2eba1c6a25dc92c2137400fde0810d405454b5fc5e",
+  "research/learnupdate_1395/results/records.json": "e8b396d9e96f1ae0acb981a8d650325ffc28ae74ad103753efa47a939d750ae9",
+  "research/learnupdate_1395/train.py": "b858353d814d0012487dd2f9093e313f49f319b5d256fa19c5e706f1c66a4d5f",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/softassign_1386/train.py": "6a11eb0cb4f1de58314e9f6f19597c21fcbcf209b8fe715cac2a8136f9faf706",
+  "research/softbind_1384/train.py": "f6cbd08fc183b608f13698a7b8e6be2de39c4bb485de74fc57c1e6ff225e9596",
+  "research/sparseproof_1396/PLAN.md": "3e81e74c893cc8968f717cacf85f479793154969fc2e389b3a9e0f003a2ec4f3",
+  "research/sparseproof_1396/audit.py": "ad76b1a424f7e87041b917b3b3d68b387c33c812f0794fa478dd46ae519cb2c8",
+  "research/sparseproof_1396/probe.py": "aff8d958eae46beeff5e8b68795208c97c5583496cdd0b7a500d736d44c0b951",
+  "research/sparseproof_1396/score.py": "252d24b0da0be38a32d31d8c59beac001ec6fbd65147a4cb2d6d62b9f981e3e3",
+  "research/sparseproof_1396/train.py": "57928190235b8494a41244a7ebba98aff10f6536e1ddca4cb02bd5ab5b81c8a1"
+}

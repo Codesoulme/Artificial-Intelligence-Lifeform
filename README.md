@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1396 · 短观察下区分证据不足与推断失败](research/sparseproof_1396/REVIEW.md)**　八轮稀疏观察下，学习法和固定法都解出了全部唯一解，两套分别为 54/54 和 63/63。附[独立复算](research/sparseproof_1396/audit.py)和[逐例对照](research/sparseproof_1396/results/decisions.json.gz)。
+
 **[T1395 · 从回答学习跨环境的地址更新](research/learnupdate_1395/REVIEW.md)**　每个环境观察 12 轮并改错一次回答时，两套各完整恢复 32/32 个新环境，七层题各答对 2048/2048，但初始参数、固定更新和 80 步求解也都满分。附[独立复算](research/learnupdate_1395/audit.py)和[逐例对照](research/learnupdate_1395/results/decisions.json.gz)。
 
 **[T1394 · 用提议构造九道复核题](research/pathchecktree_1394/REVIEW.md)**　事实地址固定时，两套九问各保证确认 23/23 个正确提议，排除 1518/1518 个操作交换、10120/10120 个三循环及 23/23 个历史误认，原随机树加搜索各保证确认 0 组。附[独立复算](research/pathchecktree_1394/audit.py)和[逐例对照](research/pathchecktree_1394/results/decisions.json.gz)。
