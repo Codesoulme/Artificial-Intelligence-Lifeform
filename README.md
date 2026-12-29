@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1415 · 从少量最终答案学习新措辞并保留旧句读法](research/newpairs_1415/REVIEW.md)**　每套补充 128 个最终答案后，主组保留了全旧句的 512/512 对，但全新句仅答对 132、140 对，混合句为 187、178 对。附[独立复算](research/newpairs_1415/audit.py)和[逐例对照](research/newpairs_1415/results/decisions.json.gz)。
+
 **[T1414 · 让中文角色选择直接驱动在线记忆](research/textkeys_1414/REVIEW.md)**　熟悉表达重新组合后，两套中文均答对 512/512 对。附[独立复算](research/textkeys_1414/audit.py)和[逐例对照](research/textkeys_1414/results/decisions.json.gz)。
 
 **[T1413 · 从已到达的复核分歧学习如何更正记忆](research/pasttrust_1413/REVIEW.md)**　同环境核实历史把两套原本正确的答案损失从全采信的 120、113 次减至 72、76 次，但只改对 229、204 次，低于全采信的 328、300 次。附[独立复算](research/pasttrust_1413/audit.py)和[逐例对照](research/pasttrust_1413/results/decisions.json.gz)。
