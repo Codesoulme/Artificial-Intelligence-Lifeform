@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1400 · 只要求正确选项领先时的写入代价](research/rankwrite_1400/REVIEW.md)**　只要求正确选项领先且允许回放后，两套最大相对偏移降至 4.31 和 23.40 倍，仍超出一倍预算。附[独立复算](research/rankwrite_1400/audit.py)和[逐例对照](research/rankwrite_1400/results/decisions.json.gz)。
+
 **[T1399 · 让四层模型直接读出两个环境的地址](research/directfour_1399/REVIEW.md)**　完整保护时，四层模型原输出在两套中各恢复 32/32 张最终表，七层题各为 2048/2048，直接记表也全对。附[独立复算](research/directfour_1399/audit.py)和[逐例对照](research/directfour_1399/results/decisions.json.gz)。
 
 **[T1398 · 用后续回答学习何时确认](research/answerstop_1398/REVIEW.md)**　首轮错误时，学习法在两套中各正确确认 112、101/128，原门槛为 53、45/128，追问从 356、358 次降至 194、223 次。附[独立复算](research/answerstop_1398/audit.py)和[逐例对照](research/answerstop_1398/results/decisions.json.gz)。
