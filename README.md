@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1394 · 用提议构造九道复核题](research/pathchecktree_1394/REVIEW.md)**　事实地址固定时，两套九问各保证确认 23/23 个正确提议，排除 1518/1518 个操作交换、10120/10120 个三循环及 23/23 个历史误认，原随机树加搜索各保证确认 0 组。附[独立复算](research/pathchecktree_1394/audit.py)和[逐例对照](research/pathchecktree_1394/results/decisions.json.gz)。
+
 **[T1393 · 用组合问题复核错误确认](research/challengeprior_1393/REVIEW.md)**　最多九道七层组合题，在允许一次反馈错误时，两套分别能保证否定 23/23 和 21/23 个历史误认，单层各 4/23。附[独立复算](research/challengeprior_1393/audit.py)和[逐例对照](research/challengeprior_1393/results/decisions.json.gz)。
 
 **[T1392 · 真表被移除后能否识别未知](research/absentmap_1392/REVIEW.md)**　两套题在保留真表时各恢复 3266/3266。附[独立复算](research/absentmap_1392/audit.py)和[逐例对照](research/absentmap_1392/results/decisions.json.gz)。
