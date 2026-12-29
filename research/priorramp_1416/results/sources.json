@@ -1,0 +1,18 @@
+{
+  "research/learnupdate_1395/audit.py": "c32ddf1a0826675e779dcbe9d406f3f4b8f093e798255ded2fcf3d8153046055",
+  "research/learnupdate_1395/train.py": "b858353d814d0012487dd2f9093e313f49f319b5d256fa19c5e706f1c66a4d5f",
+  "research/newpairs_1415/PLAN.md": "a20a0885c222d42df7881bd76641ee9c20d2739455f537f4a2f1a3c3551bbf8d",
+  "research/newpairs_1415/results/fit.json": "2cb844916d9ebf3c7666e1fb52461218e008043979a49ceaaa07c3161fc32be0",
+  "research/newpairs_1415/results/records.json": "87d872401183f60d19b7bd4dfefb1699e6d0113bc2fe66a074ff095a9881a4a3",
+  "research/newpairs_1415/train.py": "631de385888fb20e5e4cdf7bd4f8ac2299f5ecd720480c88cd261ce225953711",
+  "research/priorramp_1416/PLAN.md": "319c9bc98bc10dcca9742759b971f08f64f981e2092e0233ebdbf1ecdfaf3bbe",
+  "research/priorramp_1416/audit.py": "10af8ea308580ec57930d35c054364177335ffe35900d3d3b0c4c99ce2efc555",
+  "research/priorramp_1416/probe.py": "b360136274d65f743bf92ba4ca577efc570e4119f7b7821e0e4b7966fba080fb",
+  "research/priorramp_1416/score.py": "41ac7e12cfce1e10fc0a29757433ccf2b64611a417408f5d07c8d9f190497568",
+  "research/priorramp_1416/train.py": "4eacb0a72669107c295ba5c86cec56093733a432eb4fd701f1801b6d0d1b8e15",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/textkeys_1414/PLAN.md": "8ad079bca7e8c3000e0546acac395e53ebe9166c7701544960a42c5b05a88a63",
+  "research/textkeys_1414/results/fit.json": "423f3cf210fe5c7f99a314c90005c642ae9dbf3e82c5f59d14e773056cd95995",
+  "research/textkeys_1414/results/records.json": "8a49cee01bd6ad4d9cbaac1f5141f56c85c15233ba605959330b3b141729ff77",
+  "research/textkeys_1414/train.py": "5c209f719804214064bc9621fac5474976d8e5868805f6958049770c55c3f1ea"
+}
