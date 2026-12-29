@@ -1,0 +1,16 @@
+{
+  "research/learnupdate_1395/audit.py": "c32ddf1a0826675e779dcbe9d406f3f4b8f093e798255ded2fcf3d8153046055",
+  "research/learnupdate_1395/train.py": "b858353d814d0012487dd2f9093e313f49f319b5d256fa19c5e706f1c66a4d5f",
+  "research/negcross_1417/PLAN.md": "26109d6e8ce5a66f5e0a57540319877672eb8b30db80da47da4349701ba9a23e",
+  "research/negcross_1417/audit.py": "c0d55aed38fe565c2d8a0fe20553cf62277881d4a9fb8f837d661f4dbc79279a",
+  "research/negcross_1417/probe.py": "eaf3fe4d88a7e0e33fce0f236cb7af08dc46f991fad1aa73dd8c91882d32c4c8",
+  "research/negcross_1417/score.py": "75094b8885dee6aea97088bc7c036d3598c6155ce39503b37bbdbb0114c1a5dd",
+  "research/negcross_1417/train.py": "7ff471c28011b1909e9389c47ba12adb3fb17cc422290f728d2c4a26a256cc1a",
+  "research/newpairs_1415/train.py": "631de385888fb20e5e4cdf7bd4f8ac2299f5ecd720480c88cd261ce225953711",
+  "research/priorramp_1416/PLAN.md": "319c9bc98bc10dcca9742759b971f08f64f981e2092e0233ebdbf1ecdfaf3bbe",
+  "research/priorramp_1416/results/fit.json": "2518f3068400af3f03fd9416b92aa0e9ef6028123ec889518e59a781bfa25a5a",
+  "research/priorramp_1416/results/records.json": "a5cd7ea303ea1cf564574ec59b956db4f903506f862991a277f0a1e4f4b489c2",
+  "research/priorramp_1416/train.py": "4eacb0a72669107c295ba5c86cec56093733a432eb4fd701f1801b6d0d1b8e15",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/textkeys_1414/train.py": "5c209f719804214064bc9621fac5474976d8e5868805f6958049770c55c3f1ea"
+}

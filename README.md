@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1417 · 交叉替换否定词和后半句，定位新读法的作用范围](research/negcross_1417/REVIEW.md)**　不带否定的“就查”在答案会改变的题上只答对 141/392、155/379 对，移除含“就”的双字后两套全对。附[独立复算](research/negcross_1417/audit.py)和[逐例对照](research/negcross_1417/results/decisions.json.gz)。
+
 **[T1416 · 适应初期暂时减弱旧打分，检验灯与盘的误读](research/priorramp_1416/REVIEW.md)**　训练初期逐步恢复旧打分，两套环境在全旧、已适应的新句和混合句中均答对 512/512 对。附[独立复算](research/priorramp_1416/audit.py)和[逐例对照](research/priorramp_1416/results/decisions.json.gz)。
 
 **[T1415 · 从少量最终答案学习新措辞并保留旧句读法](research/newpairs_1415/REVIEW.md)**　每套补充 128 个最终答案后，主组保留了全旧句的 512/512 对，但全新句仅答对 132、140 对，混合句为 187、178 对。附[独立复算](research/newpairs_1415/audit.py)和[逐例对照](research/newpairs_1415/results/decisions.json.gz)。
