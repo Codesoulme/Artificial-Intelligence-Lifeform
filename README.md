@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1393 · 用组合问题复核错误确认](research/challengeprior_1393/REVIEW.md)**　最多九道七层组合题，在允许一次反馈错误时，两套分别能保证否定 23/23 和 21/23 个历史误认，单层各 4/23。附[独立复算](research/challengeprior_1393/audit.py)和[逐例对照](research/challengeprior_1393/results/decisions.json.gz)。
+
 **[T1392 · 真表被移除后能否识别未知](research/absentmap_1392/REVIEW.md)**　两套题在保留真表时各恢复 3266/3266。附[独立复算](research/absentmap_1392/audit.py)和[逐例对照](research/absentmap_1392/results/decisions.json.gz)。
 
 **[T1391 · 从第一问开始保留可能被错答排除的解释](research/earlyask_1391/REVIEW.md)**　从首问开始容错后，两套新题各 3266 个预定事件全部恢复。附[独立复算](research/earlyask_1391/audit.py)和[逐例对照](research/earlyask_1391/results/decisions.json.gz)。
