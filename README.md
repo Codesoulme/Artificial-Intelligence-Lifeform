@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1412 · 复核冲突时用下一轮观察给两种记忆加权](research/softproof_1412/REVIEW.md)**　按下一轮普通回执加权后，两套损伤由全采信的 69、65 次降至 22、33 次，但改对数也从 290、319 降至 102、130。附[独立复算](research/softproof_1412/audit.py)和[逐例对照](research/softproof_1412/results/decisions.json.gz)。
+
 **[T1411 · 晚一轮到达的核实能否改善后续回答](research/lateproof_1411/REVIEW.md)**　核实晚一轮到达且不补改已交答案时，无错替换将两套五支含费总成本从 3629、3264 降至 2500.5、2344.75，带错替换为 2601.5、2466.75。附[独立复算](research/lateproof_1411/audit.py)和[逐例对照](research/lateproof_1411/results/decisions.json.gz)。
 
 **[T1410 · 冻结选择规则后允许跳过不值得的核实](research/skipcheck_1410/REVIEW.md)**　新环境中，允许跳过核实把两套五支合计成本从强制组的 2735、2466 降到 2543.5、2255.75，核实次数由各 1920 次降为 1014、979 次，保留了 198/205、173/180 次错答纠正。附[独立复算](research/skipcheck_1410/audit.py)和[逐例对照](research/skipcheck_1410/results/decisions.json.gz)。
