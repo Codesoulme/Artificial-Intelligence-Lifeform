@@ -1,0 +1,18 @@
+{
+  "research/answerstop_1398/results/fit.json": "0d7912af648d283bd1edb11512d2041e45f61ff47e7e17c754b06f82bc4329ae",
+  "research/answerstop_1398/results/records.json": "a99c5f64d25958063c9e8fbb0de70506bfcb9080f8dbd3f214e49f8b1677dadf",
+  "research/axiscue_1405/PLAN.md": "b598812a6c2a13729f229375f9c9320c9caafd9deecbbb5cc5d8323368202aac",
+  "research/axiscue_1405/probe.py": "ddff321ad22c9c1457a479cac8bf4ffb70585f4607e02214807e4990218341da",
+  "research/axiscue_1405/results/282000.json.gz": "3e2312d9d251cabd8601669e9f8c13c7e6479bc91ff4d7609ebd041b7d444dbd",
+  "research/axiscue_1405/results/283000.json.gz": "8191e1f3337dd4a276014e0fc544d27d875e587ae4566f1ec877755e54a5d0a7",
+  "research/axiscue_1405/results/records.json": "aa661cc3953b1b1b8c061c3f6fbb9ec9f8082ddaf5c4fa41d6ffefef895dff69",
+  "research/axiscue_1405/train.py": "9810d07636b26f9581ee592065721f621aa24d331251b3d86048c2ad95f5b9b2",
+  "research/learnupdate_1395/audit.py": "c32ddf1a0826675e779dcbe9d406f3f4b8f093e798255ded2fcf3d8153046055",
+  "research/learnupdate_1395/train.py": "b858353d814d0012487dd2f9093e313f49f319b5d256fa19c5e706f1c66a4d5f",
+  "research/onlinekeys_1406/PLAN.md": "a6b85a177139d676256c53a1e44499d8087b587bfcd96f4a66abeead3c72af37",
+  "research/onlinekeys_1406/audit.py": "a842919cca19b8066689a777ab69536e701cccee93258e33b4ced8a79adb4959",
+  "research/onlinekeys_1406/probe.py": "023f0d6296ec60320d63dba90e26801dbc0dfc30418652f0dfff5c80f900c079",
+  "research/onlinekeys_1406/score.py": "67f8344ec3e11b34eb7650069e1bd952bfaef03a0f6b848db13ae8c700229010",
+  "research/onlinekeys_1406/train.py": "4757ae408c178e10cb80582f6f33db6fdda56221103b7b9ae2251b7c63731f23",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078"
+}

@@ -1,0 +1,163 @@
+{
+  "checks": {
+    "282000": {
+      "caution": true,
+      "control": true,
+      "gap": true,
+      "recover": true
+    },
+    "283000": {
+      "caution": true,
+      "control": true,
+      "gap": true,
+      "recover": true
+    }
+  },
+  "groups": {
+    "282000": {
+      "batch": {
+        "allfour": 16,
+        "correct": 4096,
+        "full": 64,
+        "lost": 0,
+        "ok": 512,
+        "pairs": 2048,
+        "sure": 512,
+        "wrong": 0
+      },
+      "blank": {
+        "allfour": 0,
+        "correct": 1763,
+        "full": 0,
+        "lost": 0,
+        "ok": 128,
+        "pairs": 523,
+        "sure": 0,
+        "wrong": 0
+      },
+      "exact": {
+        "allfour": 16,
+        "correct": 4096,
+        "full": 64,
+        "lost": 0,
+        "ok": 512,
+        "pairs": 2048,
+        "sure": 512,
+        "wrong": 0
+      },
+      "joint": {
+        "allfour": 16,
+        "correct": 4096,
+        "full": 64,
+        "lost": 0,
+        "ok": 512,
+        "pairs": 2048,
+        "sure": 512,
+        "wrong": 0
+      },
+      "random": {
+        "allfour": 0,
+        "correct": 2113,
+        "full": 0,
+        "lost": 1,
+        "ok": 238,
+        "pairs": 646,
+        "sure": 443,
+        "wrong": 232
+      },
+      "shallow": {
+        "allfour": 16,
+        "correct": 4096,
+        "full": 64,
+        "lost": 0,
+        "ok": 512,
+        "pairs": 2048,
+        "sure": 512,
+        "wrong": 0
+      },
+      "shuffle": {
+        "allfour": 0,
+        "correct": 1768,
+        "full": 0,
+        "lost": 0,
+        "ok": 121,
+        "pairs": 484,
+        "sure": 115,
+        "wrong": 88
+      }
+    },
+    "283000": {
+      "batch": {
+        "allfour": 16,
+        "correct": 4096,
+        "full": 64,
+        "lost": 0,
+        "ok": 512,
+        "pairs": 2048,
+        "sure": 512,
+        "wrong": 0
+      },
+      "blank": {
+        "allfour": 0,
+        "correct": 1780,
+        "full": 0,
+        "lost": 0,
+        "ok": 128,
+        "pairs": 539,
+        "sure": 0,
+        "wrong": 0
+      },
+      "exact": {
+        "allfour": 16,
+        "correct": 4096,
+        "full": 64,
+        "lost": 0,
+        "ok": 512,
+        "pairs": 2048,
+        "sure": 512,
+        "wrong": 0
+      },
+      "joint": {
+        "allfour": 9,
+        "correct": 3932,
+        "full": 54,
+        "lost": 1,
+        "ok": 501,
+        "pairs": 1912,
+        "sure": 502,
+        "wrong": 5
+      },
+      "random": {
+        "allfour": 0,
+        "correct": 2191,
+        "full": 1,
+        "lost": 0,
+        "ok": 250,
+        "pairs": 686,
+        "sure": 437,
+        "wrong": 216
+      },
+      "shallow": {
+        "allfour": 16,
+        "correct": 4096,
+        "full": 64,
+        "lost": 0,
+        "ok": 512,
+        "pairs": 2048,
+        "sure": 512,
+        "wrong": 0
+      },
+      "shuffle": {
+        "allfour": 0,
+        "correct": 1858,
+        "full": 0,
+        "lost": 0,
+        "ok": 134,
+        "pairs": 523,
+        "sure": 94,
+        "wrong": 66
+      }
+    }
+  },
+  "keep": true
+}

@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1406 · 只用每题的最终答案在线更新四个环境的记忆](research/onlinekeys_1406/REVIEW.md)**　只给最终答案，浅层在线更新在第 24 轮两套各恢复 64/64 张表，七层题均为 4096/4096。附[独立复算](research/onlinekeys_1406/audit.py)和[逐例对照](research/onlinekeys_1406/results/decisions.json.gz)。
+
 **[T1405 · 分开检验位置缩放和符号区分训练](research/axiscue_1405/REVIEW.md)**　联合缩放和符号监督后，两套各读对 1088/1088 次，1472 次空白检查均无误报，删除和恢复均通过，浅层加符号监督也全对。附[独立复算](research/axiscue_1405/audit.py)和[逐例对照](research/axiscue_1405/results/decisions.json.gz)。
 
 **[T1404 · 从延迟读回误差学习临时记忆的寻址](research/keylearn_1404/REVIEW.md)**　第四层投影两套各读对 199、223/1088 次，完整表都是 0/32，未超过随机投影的 297、223 次。附[独立复算](research/keylearn_1404/audit.py)和[逐例对照](research/keylearn_1404/results/decisions.json.gz)。
