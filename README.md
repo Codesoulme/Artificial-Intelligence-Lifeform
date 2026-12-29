@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1399 · 让四层模型直接读出两个环境的地址](research/directfour_1399/REVIEW.md)**　完整保护时，四层模型原输出在两套中各恢复 32/32 张最终表，七层题各为 2048/2048，直接记表也全对。附[独立复算](research/directfour_1399/audit.py)和[逐例对照](research/directfour_1399/results/decisions.json.gz)。
+
 **[T1398 · 用后续回答学习何时确认](research/answerstop_1398/REVIEW.md)**　首轮错误时，学习法在两套中各正确确认 112、101/128，原门槛为 53、45/128，追问从 356、358 次降至 194、223 次。附[独立复算](research/answerstop_1398/audit.py)和[逐例对照](research/answerstop_1398/results/decisions.json.gz)。
 
 **[T1397 · 让地址概率决定何时追问和问什么](research/askbelief_1397/REVIEW.md)**　最多追问三题时，学习法主动选题使两套完整恢复数达到 115、119/128，逐例同问数的随机法为 68、81/128。附[独立复算](research/askbelief_1397/audit.py)和[逐例对照](research/askbelief_1397/results/decisions.json.gz)。
