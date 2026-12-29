@@ -1,0 +1,129 @@
+{
+  "checks": {
+    "282000": {
+      "advantage": true,
+      "budget": true,
+      "recall": true,
+      "scope": false,
+      "stable": true,
+      "transfer": true
+    },
+    "283000": {
+      "advantage": true,
+      "budget": true,
+      "recall": true,
+      "scope": false,
+      "stable": true,
+      "transfer": true
+    }
+  },
+  "groups": {
+    "282000": {
+      "delta": {
+        "blank": 1,
+        "changed": 0,
+        "correct": 2048,
+        "direct": 2048,
+        "full": 32,
+        "ok": 640,
+        "outside": 268,
+        "pairs": 1024,
+        "reverse": 6
+      },
+      "native": {
+        "blank": 0,
+        "changed": 1131,
+        "correct": 917,
+        "direct": 2048,
+        "full": 0,
+        "ok": 164,
+        "outside": 24,
+        "pairs": 278,
+        "reverse": 0
+      },
+      "shape": {
+        "blank": 0,
+        "changed": 0,
+        "correct": 2048,
+        "direct": 2048,
+        "empty": 0,
+        "erased": 0,
+        "extra": 3,
+        "full": 32,
+        "ok": 640,
+        "outside": 3,
+        "pairs": 1024,
+        "peak": 0.33498242730080274,
+        "reset": 0,
+        "reverse": 0,
+        "seen": 640,
+        "unstable": 0
+      },
+      "shift": {
+        "blank": 0,
+        "changed": 1166,
+        "correct": 882,
+        "direct": 2048,
+        "full": 0,
+        "ok": 174,
+        "outside": 3,
+        "pairs": 227,
+        "reverse": 0
+      }
+    },
+    "283000": {
+      "delta": {
+        "blank": 0,
+        "changed": 0,
+        "correct": 2034,
+        "direct": 2034,
+        "full": 31,
+        "ok": 640,
+        "outside": 272,
+        "pairs": 1013,
+        "reverse": 0
+      },
+      "native": {
+        "blank": 0,
+        "changed": 1151,
+        "correct": 895,
+        "direct": 2034,
+        "full": 0,
+        "ok": 163,
+        "outside": 0,
+        "pairs": 277,
+        "reverse": 0
+      },
+      "shape": {
+        "blank": 0,
+        "changed": 0,
+        "correct": 2034,
+        "direct": 2034,
+        "empty": 0,
+        "erased": 0,
+        "extra": 4,
+        "full": 31,
+        "ok": 640,
+        "outside": 2,
+        "pairs": 1013,
+        "peak": 0.4611200153456747,
+        "reset": 0,
+        "reverse": 0,
+        "seen": 640,
+        "unstable": 0
+      },
+      "shift": {
+        "blank": 0,
+        "changed": 1188,
+        "correct": 851,
+        "direct": 2034,
+        "full": 0,
+        "ok": 150,
+        "outside": 2,
+        "pairs": 214,
+        "reverse": 0
+      }
+    }
+  },
+  "keep": false
+}
