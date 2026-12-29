@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1409 · 每十六题只能核实一次时如何选择](research/checkcost_1409/REVIEW.md)**　真实变化与误导合计，学习选择核实的含费成本为 930、912，低于不确定度法的 980、915，第二套只少 3。附[独立复算](research/checkcost_1409/audit.py)和[逐例对照](research/checkcost_1409/results/decisions.json.gz)。
+
 **[T1408 · 相同回执下区分真变化和短期误导的代价](research/mirrorcost_1408/REVIEW.md)**　两种记忆一致才回答时，真实变化与短期误导合计成本为 1350、1344，高于单用局部更新的 1065、1115。附[独立复算](research/mirrorcost_1408/audit.py)和[逐例对照](research/mirrorcost_1408/results/decisions.json.gz)。
 
 **[T1407 · 无变动提示时更正一处环境并保持其余记忆](research/pairedchange_1407/REVIEW.md)**　映射变化后，局部混合到第 40 轮两套均已改对 64/64 个变动位置，末轮保住另 448/448 项，全局衰减末轮也全对。附[独立复算](research/pairedchange_1407/audit.py)和[逐例对照](research/pairedchange_1407/results/decisions.json.gz)。

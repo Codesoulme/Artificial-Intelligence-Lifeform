@@ -1,0 +1,291 @@
+{
+  "checks": {
+    "282000": {
+      "cost": true,
+      "improve": true,
+      "overall": true
+    },
+    "283000": {
+      "cost": true,
+      "improve": true,
+      "overall": true
+    }
+  },
+  "groups": {
+    "282000": {
+      "change/first": {
+        "before": 712,
+        "checks": 384,
+        "errors": 6,
+        "gross": 165,
+        "net4": 2572,
+        "unused": 243,
+        "wait": 135
+      },
+      "change/oracle": {
+        "before": 712,
+        "checks": 384,
+        "errors": 69,
+        "gross": 451,
+        "net4": 1428,
+        "unused": 209,
+        "wait": 106
+      },
+      "change/random": {
+        "before": 712,
+        "checks": 384,
+        "errors": 7,
+        "gross": 50,
+        "net4": 3032,
+        "unused": 362,
+        "wait": 15
+      },
+      "change/risk": {
+        "before": 712,
+        "checks": 384,
+        "errors": 23,
+        "gross": 194,
+        "net4": 2456,
+        "unused": 282,
+        "wait": 79
+      },
+      "change/uncertain": {
+        "before": 712,
+        "checks": 384,
+        "errors": 17,
+        "gross": 176,
+        "net4": 2528,
+        "unused": 276,
+        "wait": 91
+      },
+      "mislead/first": {
+        "before": 353,
+        "checks": 384,
+        "errors": 1,
+        "gross": 129,
+        "net4": 1280,
+        "unused": 259,
+        "wait": 124
+      },
+      "mislead/oracle": {
+        "before": 353,
+        "checks": 384,
+        "errors": 23,
+        "gross": 225,
+        "net4": 896,
+        "unused": 251,
+        "wait": 110
+      },
+      "mislead/random": {
+        "before": 353,
+        "checks": 384,
+        "errors": 2,
+        "gross": 24,
+        "net4": 1700,
+        "unused": 368,
+        "wait": 14
+      },
+      "mislead/risk": {
+        "before": 353,
+        "checks": 384,
+        "errors": 11,
+        "gross": 133,
+        "net4": 1264,
+        "unused": 295,
+        "wait": 78
+      },
+      "mislead/uncertain": {
+        "before": 353,
+        "checks": 384,
+        "errors": 3,
+        "gross": 101,
+        "net4": 1392,
+        "unused": 295,
+        "wait": 86
+      },
+      "static/first": {
+        "before": 11,
+        "checks": 384,
+        "errors": 0,
+        "gross": 10,
+        "net4": 388,
+        "unused": 374,
+        "wait": 10
+      },
+      "static/oracle": {
+        "before": 11,
+        "checks": 384,
+        "errors": 0,
+        "gross": 10,
+        "net4": 388,
+        "unused": 374,
+        "wait": 10
+      },
+      "static/random": {
+        "before": 11,
+        "checks": 384,
+        "errors": 0,
+        "gross": 1,
+        "net4": 424,
+        "unused": 383,
+        "wait": 1
+      },
+      "static/risk": {
+        "before": 11,
+        "checks": 384,
+        "errors": 0,
+        "gross": 7,
+        "net4": 400,
+        "unused": 377,
+        "wait": 7
+      },
+      "static/uncertain": {
+        "before": 11,
+        "checks": 384,
+        "errors": 0,
+        "gross": 7,
+        "net4": 400,
+        "unused": 377,
+        "wait": 7
+      }
+    },
+    "283000": {
+      "change/first": {
+        "before": 745,
+        "checks": 384,
+        "errors": 3,
+        "gross": 165,
+        "net4": 2704,
+        "unused": 231,
+        "wait": 150
+      },
+      "change/oracle": {
+        "before": 745,
+        "checks": 384,
+        "errors": 83,
+        "gross": 517,
+        "net4": 1296,
+        "unused": 199,
+        "wait": 102
+      },
+      "change/random": {
+        "before": 745,
+        "checks": 384,
+        "errors": 8,
+        "gross": 51,
+        "net4": 3160,
+        "unused": 365,
+        "wait": 11
+      },
+      "change/risk": {
+        "before": 745,
+        "checks": 384,
+        "errors": 27,
+        "gross": 223,
+        "net4": 2472,
+        "unused": 269,
+        "wait": 88
+      },
+      "change/uncertain": {
+        "before": 745,
+        "checks": 384,
+        "errors": 28,
+        "gross": 256,
+        "net4": 2340,
+        "unused": 240,
+        "wait": 116
+      },
+      "mislead/first": {
+        "before": 370,
+        "checks": 384,
+        "errors": 0,
+        "gross": 135,
+        "net4": 1324,
+        "unused": 249,
+        "wait": 135
+      },
+      "mislead/oracle": {
+        "before": 370,
+        "checks": 384,
+        "errors": 32,
+        "gross": 269,
+        "net4": 788,
+        "unused": 243,
+        "wait": 109
+      },
+      "mislead/random": {
+        "before": 370,
+        "checks": 384,
+        "errors": 4,
+        "gross": 27,
+        "net4": 1756,
+        "unused": 373,
+        "wait": 7
+      },
+      "mislead/risk": {
+        "before": 370,
+        "checks": 384,
+        "errors": 18,
+        "gross": 172,
+        "net4": 1176,
+        "unused": 284,
+        "wait": 82
+      },
+      "mislead/uncertain": {
+        "before": 370,
+        "checks": 384,
+        "errors": 9,
+        "gross": 136,
+        "net4": 1320,
+        "unused": 284,
+        "wait": 91
+      },
+      "static/first": {
+        "before": 20,
+        "checks": 384,
+        "errors": 0,
+        "gross": 17,
+        "net4": 396,
+        "unused": 367,
+        "wait": 17
+      },
+      "static/oracle": {
+        "before": 20,
+        "checks": 384,
+        "errors": 0,
+        "gross": 17,
+        "net4": 396,
+        "unused": 367,
+        "wait": 17
+      },
+      "static/random": {
+        "before": 20,
+        "checks": 384,
+        "errors": 0,
+        "gross": 2,
+        "net4": 456,
+        "unused": 382,
+        "wait": 2
+      },
+      "static/risk": {
+        "before": 20,
+        "checks": 384,
+        "errors": 0,
+        "gross": 16,
+        "net4": 400,
+        "unused": 368,
+        "wait": 16
+      },
+      "static/uncertain": {
+        "before": 20,
+        "checks": 384,
+        "errors": 0,
+        "gross": 15,
+        "net4": 404,
+        "unused": 369,
+        "wait": 15
+      }
+    }
+  },
+  "keep": true
+}
