@@ -1,0 +1,16 @@
+{
+  "research/learnupdate_1395/audit.py": "c32ddf1a0826675e779dcbe9d406f3f4b8f093e798255ded2fcf3d8153046055",
+  "research/learnupdate_1395/train.py": "b858353d814d0012487dd2f9093e313f49f319b5d256fa19c5e706f1c66a4d5f",
+  "research/negcross_1417/PLAN.md": "26109d6e8ce5a66f5e0a57540319877672eb8b30db80da47da4349701ba9a23e",
+  "research/negcross_1417/results/fit.json": "111063a51f6f42e07061e839f7f71fbb470334ccf14e95f6ffb6bbdd2fefc27f",
+  "research/negcross_1417/results/records.json": "f3dc6e2dc8ace8bccf99cbaf0feadc3cc3856796bf4b0fab8899fb3c8aebd731",
+  "research/negcross_1417/train.py": "7ff471c28011b1909e9389c47ba12adb3fb17cc422290f728d2c4a26a256cc1a",
+  "research/newpairs_1415/train.py": "631de385888fb20e5e4cdf7bd4f8ac2299f5ecd720480c88cd261ce225953711",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/textkeys_1414/train.py": "5c209f719804214064bc9621fac5474976d8e5868805f6958049770c55c3f1ea",
+  "research/wordspan_1418/PLAN.md": "b77acd70138bba05e43b3fa9aba4ac952c05f41a8ad9566e922408899db20230",
+  "research/wordspan_1418/audit.py": "b5825203a529f9852036821c6a6e2ff40e869afa1e9b2c646b06170b3f4d2f60",
+  "research/wordspan_1418/probe.py": "3993b13f64ccf0d15346579ec2f7c2d57768848481b336cb7ddd08bc5a02a3eb",
+  "research/wordspan_1418/score.py": "7af1c9848390a880f431c0f1f67d14641a3d24b83e981bdc6cc20b195819b75e",
+  "research/wordspan_1418/train.py": "6ea55ab7df8bb0354160b1211b36ab9d08bf686baac79237d6717ccda1997cd5"
+}
