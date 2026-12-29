@@ -1,0 +1,14 @@
+{
+  "research/learnupdate_1395/audit.py": "c32ddf1a0826675e779dcbe9d406f3f4b8f093e798255ded2fcf3d8153046055",
+  "research/learnupdate_1395/train.py": "b858353d814d0012487dd2f9093e313f49f319b5d256fa19c5e706f1c66a4d5f",
+  "research/pasttrust_1413/PLAN.md": "06779fcb7b5630f69b5e3dc2bfd7a138c1c48e4d9b8282b17a73a44da9395c5c",
+  "research/pasttrust_1413/results/fit.json": "84c006c5fad75a4a41284430827f9a1c1a13f4c4b52317bcdaa7a2231383c5d0",
+  "research/pasttrust_1413/results/records.json": "9465ba3874f58177adfab89bfd96aaf8534eab89a0288c50dab3837cf3eafefc",
+  "research/pasttrust_1413/train.py": "e39e0183ec0b71530ca0c46ae40b6ed55656d2b529c28bf6475d236ee0392da2",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078",
+  "research/textkeys_1414/PLAN.md": "8ad079bca7e8c3000e0546acac395e53ebe9166c7701544960a42c5b05a88a63",
+  "research/textkeys_1414/audit.py": "05d4962df51e96e483b4d7ab4eca04808053a575b06f9adef4e16131626be01a",
+  "research/textkeys_1414/probe.py": "1537a99588715fd9e9bcae7e03f22dc769303ef918d204ca11c0e1d0ec012945",
+  "research/textkeys_1414/score.py": "327907a85e66ed08fde1b4c1cf2f29907b7a471fcc2592feaba2175128378e7c",
+  "research/textkeys_1414/train.py": "5c209f719804214064bc9621fac5474976d8e5868805f6958049770c55c3f1ea"
+}

@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1414 · 让中文角色选择直接驱动在线记忆](research/textkeys_1414/REVIEW.md)**　熟悉表达重新组合后，两套中文均答对 512/512 对。附[独立复算](research/textkeys_1414/audit.py)和[逐例对照](research/textkeys_1414/results/decisions.json.gz)。
+
 **[T1413 · 从已到达的复核分歧学习如何更正记忆](research/pasttrust_1413/REVIEW.md)**　同环境核实历史把两套原本正确的答案损失从全采信的 120、113 次减至 72、76 次，但只改对 229、204 次，低于全采信的 328、300 次。附[独立复算](research/pasttrust_1413/audit.py)和[逐例对照](research/pasttrust_1413/results/decisions.json.gz)。
 
 **[T1412 · 复核冲突时用下一轮观察给两种记忆加权](research/softproof_1412/REVIEW.md)**　按下一轮普通回执加权后，两套损伤由全采信的 69、65 次降至 22、33 次，但改对数也从 290、319 降至 102、130。附[独立复算](research/softproof_1412/audit.py)和[逐例对照](research/softproof_1412/results/decisions.json.gz)。
