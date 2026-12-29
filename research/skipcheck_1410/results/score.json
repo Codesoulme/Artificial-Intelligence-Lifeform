@@ -1,0 +1,473 @@
+{
+  "checks": {
+    "282000": {
+      "benefit": true,
+      "gain": true,
+      "retain": true,
+      "stable": true
+    },
+    "283000": {
+      "benefit": true,
+      "gain": true,
+      "retain": true,
+      "stable": true
+    }
+  },
+  "groups": {
+    "282000": {
+      "change/first": {
+        "before": 678,
+        "checks": 130,
+        "errors": 0,
+        "gross": 130,
+        "net4": 2322,
+        "unused": 0,
+        "wait": 130
+      },
+      "change/force": {
+        "before": 678,
+        "checks": 384,
+        "errors": 26,
+        "gross": 204,
+        "net4": 2280,
+        "unused": 284,
+        "wait": 74
+      },
+      "change/low": {
+        "before": 678,
+        "checks": 326,
+        "errors": 21,
+        "gross": 203,
+        "net4": 2226,
+        "unused": 207,
+        "wait": 98
+      },
+      "change/optional": {
+        "before": 678,
+        "checks": 281,
+        "errors": 25,
+        "gross": 199,
+        "net4": 2197,
+        "unused": 182,
+        "wait": 74
+      },
+      "change/oracle": {
+        "before": 678,
+        "checks": 163,
+        "errors": 72,
+        "gross": 451,
+        "net4": 1071,
+        "unused": 0,
+        "wait": 91
+      },
+      "noise15/first": {
+        "before": 1829,
+        "checks": 198,
+        "errors": 0,
+        "gross": 198,
+        "net4": 6722,
+        "unused": 0,
+        "wait": 198
+      },
+      "noise15/force": {
+        "before": 1829,
+        "checks": 384,
+        "errors": 120,
+        "gross": 711,
+        "net4": 4856,
+        "unused": 153,
+        "wait": 111
+      },
+      "noise15/low": {
+        "before": 1829,
+        "checks": 360,
+        "errors": 44,
+        "gross": 371,
+        "net4": 6192,
+        "unused": 165,
+        "wait": 151
+      },
+      "noise15/optional": {
+        "before": 1829,
+        "checks": 334,
+        "errors": 114,
+        "gross": 681,
+        "net4": 4926,
+        "unused": 109,
+        "wait": 111
+      },
+      "noise15/oracle": {
+        "before": 1829,
+        "checks": 317,
+        "errors": 202,
+        "gross": 1125,
+        "net4": 3133,
+        "unused": 0,
+        "wait": 115
+      },
+      "noise3/first": {
+        "before": 157,
+        "checks": 65,
+        "errors": 0,
+        "gross": 65,
+        "net4": 433,
+        "unused": 0,
+        "wait": 65
+      },
+      "noise3/force": {
+        "before": 157,
+        "checks": 384,
+        "errors": 6,
+        "gross": 66,
+        "net4": 748,
+        "unused": 342,
+        "wait": 36
+      },
+      "noise3/low": {
+        "before": 157,
+        "checks": 298,
+        "errors": 5,
+        "gross": 69,
+        "net4": 650,
+        "unused": 249,
+        "wait": 44
+      },
+      "noise3/optional": {
+        "before": 157,
+        "checks": 98,
+        "errors": 6,
+        "gross": 66,
+        "net4": 462,
+        "unused": 56,
+        "wait": 36
+      },
+      "noise3/oracle": {
+        "before": 157,
+        "checks": 69,
+        "errors": 12,
+        "gross": 117,
+        "net4": 229,
+        "unused": 0,
+        "wait": 57
+      },
+      "noise9/first": {
+        "before": 948,
+        "checks": 191,
+        "errors": 0,
+        "gross": 191,
+        "net4": 3219,
+        "unused": 0,
+        "wait": 191
+      },
+      "noise9/force": {
+        "before": 948,
+        "checks": 384,
+        "errors": 53,
+        "gross": 382,
+        "net4": 2648,
+        "unused": 214,
+        "wait": 117
+      },
+      "noise9/low": {
+        "before": 948,
+        "checks": 346,
+        "errors": 22,
+        "gross": 258,
+        "net4": 3106,
+        "unused": 176,
+        "wait": 148
+      },
+      "noise9/optional": {
+        "before": 948,
+        "checks": 269,
+        "errors": 53,
+        "gross": 382,
+        "net4": 2533,
+        "unused": 99,
+        "wait": 117
+      },
+      "noise9/oracle": {
+        "before": 948,
+        "checks": 235,
+        "errors": 103,
+        "gross": 647,
+        "net4": 1439,
+        "unused": 0,
+        "wait": 132
+      },
+      "static/first": {
+        "before": 17,
+        "checks": 16,
+        "errors": 0,
+        "gross": 16,
+        "net4": 20,
+        "unused": 0,
+        "wait": 16
+      },
+      "static/force": {
+        "before": 17,
+        "checks": 384,
+        "errors": 0,
+        "gross": 11,
+        "net4": 408,
+        "unused": 373,
+        "wait": 11
+      },
+      "static/low": {
+        "before": 17,
+        "checks": 281,
+        "errors": 0,
+        "gross": 13,
+        "net4": 297,
+        "unused": 268,
+        "wait": 13
+      },
+      "static/optional": {
+        "before": 17,
+        "checks": 32,
+        "errors": 0,
+        "gross": 11,
+        "net4": 56,
+        "unused": 21,
+        "wait": 11
+      },
+      "static/oracle": {
+        "before": 17,
+        "checks": 16,
+        "errors": 0,
+        "gross": 16,
+        "net4": 20,
+        "unused": 0,
+        "wait": 16
+      }
+    },
+    "283000": {
+      "change/first": {
+        "before": 708,
+        "checks": 134,
+        "errors": 0,
+        "gross": 134,
+        "net4": 2430,
+        "unused": 0,
+        "wait": 134
+      },
+      "change/force": {
+        "before": 708,
+        "checks": 384,
+        "errors": 24,
+        "gross": 200,
+        "net4": 2416,
+        "unused": 280,
+        "wait": 80
+      },
+      "change/low": {
+        "before": 708,
+        "checks": 318,
+        "errors": 21,
+        "gross": 211,
+        "net4": 2306,
+        "unused": 191,
+        "wait": 106
+      },
+      "change/optional": {
+        "before": 708,
+        "checks": 279,
+        "errors": 20,
+        "gross": 182,
+        "net4": 2383,
+        "unused": 177,
+        "wait": 82
+      },
+      "change/oracle": {
+        "before": 708,
+        "checks": 167,
+        "errors": 72,
+        "gross": 455,
+        "net4": 1179,
+        "unused": 0,
+        "wait": 95
+      },
+      "noise15/first": {
+        "before": 1611,
+        "checks": 216,
+        "errors": 0,
+        "gross": 216,
+        "net4": 5796,
+        "unused": 0,
+        "wait": 216
+      },
+      "noise15/force": {
+        "before": 1611,
+        "checks": 384,
+        "errors": 103,
+        "gross": 643,
+        "net4": 4256,
+        "unused": 153,
+        "wait": 128
+      },
+      "noise15/low": {
+        "before": 1611,
+        "checks": 358,
+        "errors": 41,
+        "gross": 370,
+        "net4": 5322,
+        "unused": 152,
+        "wait": 165
+      },
+      "noise15/optional": {
+        "before": 1611,
+        "checks": 332,
+        "errors": 100,
+        "gross": 630,
+        "net4": 4256,
+        "unused": 102,
+        "wait": 130
+      },
+      "noise15/oracle": {
+        "before": 1611,
+        "checks": 311,
+        "errors": 177,
+        "gross": 1019,
+        "net4": 2679,
+        "unused": 0,
+        "wait": 134
+      },
+      "noise3/first": {
+        "before": 109,
+        "checks": 57,
+        "errors": 0,
+        "gross": 57,
+        "net4": 265,
+        "unused": 0,
+        "wait": 57
+      },
+      "noise3/force": {
+        "before": 109,
+        "checks": 384,
+        "errors": 5,
+        "gross": 59,
+        "net4": 584,
+        "unused": 345,
+        "wait": 34
+      },
+      "noise3/low": {
+        "before": 109,
+        "checks": 283,
+        "errors": 2,
+        "gross": 52,
+        "net4": 511,
+        "unused": 239,
+        "wait": 42
+      },
+      "noise3/optional": {
+        "before": 109,
+        "checks": 84,
+        "errors": 5,
+        "gross": 61,
+        "net4": 276,
+        "unused": 43,
+        "wait": 36
+      },
+      "noise3/oracle": {
+        "before": 109,
+        "checks": 59,
+        "errors": 6,
+        "gross": 83,
+        "net4": 163,
+        "unused": 0,
+        "wait": 53
+      },
+      "noise9/first": {
+        "before": 820,
+        "checks": 187,
+        "errors": 0,
+        "gross": 187,
+        "net4": 2719,
+        "unused": 0,
+        "wait": 187
+      },
+      "noise9/force": {
+        "before": 820,
+        "checks": 384,
+        "errors": 48,
+        "gross": 365,
+        "net4": 2204,
+        "unused": 211,
+        "wait": 125
+      },
+      "noise9/low": {
+        "before": 820,
+        "checks": 337,
+        "errors": 22,
+        "gross": 259,
+        "net4": 2581,
+        "unused": 166,
+        "wait": 149
+      },
+      "noise9/optional": {
+        "before": 820,
+        "checks": 259,
+        "errors": 48,
+        "gross": 367,
+        "net4": 2071,
+        "unused": 84,
+        "wait": 127
+      },
+      "noise9/oracle": {
+        "before": 820,
+        "checks": 223,
+        "errors": 81,
+        "gross": 547,
+        "net4": 1315,
+        "unused": 0,
+        "wait": 142
+      },
+      "static/first": {
+        "before": 16,
+        "checks": 14,
+        "errors": 0,
+        "gross": 14,
+        "net4": 22,
+        "unused": 0,
+        "wait": 14
+      },
+      "static/force": {
+        "before": 16,
+        "checks": 384,
+        "errors": 0,
+        "gross": 11,
+        "net4": 404,
+        "unused": 373,
+        "wait": 11
+      },
+      "static/low": {
+        "before": 16,
+        "checks": 262,
+        "errors": 0,
+        "gross": 10,
+        "net4": 286,
+        "unused": 252,
+        "wait": 10
+      },
+      "static/optional": {
+        "before": 16,
+        "checks": 25,
+        "errors": 0,
+        "gross": 13,
+        "net4": 37,
+        "unused": 12,
+        "wait": 13
+      },
+      "static/oracle": {
+        "before": 16,
+        "checks": 14,
+        "errors": 0,
+        "gross": 14,
+        "net4": 22,
+        "unused": 0,
+        "wait": 14
+      }
+    }
+  },
+  "keep": true
+}

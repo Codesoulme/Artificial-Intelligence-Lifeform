@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1410 · 冻结选择规则后允许跳过不值得的核实](research/skipcheck_1410/REVIEW.md)**　新环境中，允许跳过核实把两套五支合计成本从强制组的 2735、2466 降到 2543.5、2255.75，核实次数由各 1920 次降为 1014、979 次，保留了 198/205、173/180 次错答纠正。附[独立复算](research/skipcheck_1410/audit.py)和[逐例对照](research/skipcheck_1410/results/decisions.json.gz)。
+
 **[T1409 · 每十六题只能核实一次时如何选择](research/checkcost_1409/REVIEW.md)**　真实变化与误导合计，学习选择核实的含费成本为 930、912，低于不确定度法的 980、915，第二套只少 3。附[独立复算](research/checkcost_1409/audit.py)和[逐例对照](research/checkcost_1409/results/decisions.json.gz)。
 
 **[T1408 · 相同回执下区分真变化和短期误导的代价](research/mirrorcost_1408/REVIEW.md)**　两种记忆一致才回答时，真实变化与短期误导合计成本为 1350、1344，高于单用局部更新的 1065、1115。附[独立复算](research/mirrorcost_1408/audit.py)和[逐例对照](research/mirrorcost_1408/results/decisions.json.gz)。
