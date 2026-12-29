@@ -1,0 +1,16 @@
+{
+  "research/jointfast_1401/PLAN.md": "dc2071e22bebd46f7b12251f590305db72e23e4414baa103167432aa1b64cd74",
+  "research/jointfast_1401/results/282000.json.gz": "afcf7e2ba94ae0046fcc09cf1423cb7c758be7d279bf2e68c3fd9fdfcf079b78",
+  "research/jointfast_1401/results/283000.json.gz": "34fdd23a7174a794312eec4b5562e9d7cfe7eac2e2549b2a345a2879cf8a3fae",
+  "research/jointfast_1401/results/fit.json": "b0f665820d71196b11206712091ed73342a7fe360deb024495d9420782cc2910",
+  "research/jointfast_1401/results/records.json": "64972003add494283a29b48c1b3a8328f76f16395a5a05947a1a3a29272ef92d",
+  "research/jointfast_1401/train.py": "65e87019ab91db924429a546a7baf08f3a688dd404a0160256f7535a7c227d3d",
+  "research/learnupdate_1395/audit.py": "c32ddf1a0826675e779dcbe9d406f3f4b8f093e798255ded2fcf3d8153046055",
+  "research/learnupdate_1395/train.py": "b858353d814d0012487dd2f9093e313f49f319b5d256fa19c5e706f1c66a4d5f",
+  "research/readchange_1402/PLAN.md": "ba1776138e9a501bac8f401bb566fdd40dbe451e4f27381c4236c49d8607eba7",
+  "research/readchange_1402/audit.py": "774199595bf3632c16e815d74d74059f95257b137ae9ea26df5a1376db50598d",
+  "research/readchange_1402/probe.py": "85bf90d972fc30f5ffe1d5bb46578e239e5448d44e8c2726bb987e17f81feb2a",
+  "research/readchange_1402/score.py": "9a690a3e70805fc99f52d43b355d75c091b3ef11dc1b16ed3f0be39fa8bba7bb",
+  "research/readchange_1402/train.py": "14a1e2009064579a5f194ca933de547f5f9b74a163e8ea8082b6875978b4cb24",
+  "research/reader_1269/train.py": "650f9607b1a5b5fecb6eb992a6bebbd7f636fbf424f3d6946593dd88dc8fb078"
+}

@@ -1,0 +1,553 @@
+{
+  "checks": {
+    "282000": {
+      "full": false,
+      "gain": true,
+      "intact": false,
+      "signal": true,
+      "task": false
+    },
+    "283000": {
+      "full": false,
+      "gain": false,
+      "intact": false,
+      "signal": true,
+      "task": false
+    }
+  },
+  "groups": {
+    "282000": {
+      "early/before": {
+        "answers": 858,
+        "changed": 0,
+        "damage": 0,
+        "full": 0,
+        "lost": 33,
+        "mismatch": 960,
+        "pairs": 246,
+        "saved": 5,
+        "taught": 64
+      },
+      "early/delta": {
+        "answers": 953,
+        "changed": 106,
+        "damage": 442,
+        "full": 0,
+        "lost": 74,
+        "mismatch": 950,
+        "pairs": 279,
+        "saved": 78,
+        "taught": 96
+      },
+      "early/delta_perm": {
+        "answers": 1201,
+        "changed": 106,
+        "damage": 442,
+        "full": 5,
+        "lost": 36,
+        "mismatch": 943,
+        "pairs": 421,
+        "saved": 84,
+        "taught": 140
+      },
+      "early/learn": {
+        "answers": 1029,
+        "changed": 29,
+        "damage": 205,
+        "full": 0,
+        "lost": 56,
+        "mismatch": 979,
+        "pairs": 317,
+        "saved": 93,
+        "taught": 129
+      },
+      "early/learn_perm": {
+        "answers": 1184,
+        "changed": 29,
+        "damage": 205,
+        "full": 5,
+        "lost": 35,
+        "mismatch": 946,
+        "pairs": 410,
+        "saved": 87,
+        "taught": 144
+      },
+      "early/native": {
+        "answers": 928,
+        "changed": 0,
+        "damage": 6,
+        "full": 0,
+        "lost": 0,
+        "mismatch": 1019,
+        "pairs": 266,
+        "saved": 0,
+        "taught": 92
+      },
+      "early/native_perm": {
+        "answers": 1122,
+        "changed": 0,
+        "damage": 6,
+        "full": 5,
+        "lost": 34,
+        "mismatch": 965,
+        "pairs": 388,
+        "saved": 80,
+        "taught": 138
+      },
+      "early/shuffle": {
+        "answers": 825,
+        "changed": 124,
+        "damage": 496,
+        "full": 0,
+        "lost": 89,
+        "mismatch": 940,
+        "pairs": 209,
+        "saved": 9,
+        "taught": 12
+      },
+      "joint/before": {
+        "answers": 858,
+        "changed": 0,
+        "damage": 0,
+        "full": 0,
+        "lost": 48,
+        "mismatch": 960,
+        "pairs": 246,
+        "saved": 6,
+        "taught": 64
+      },
+      "joint/delta": {
+        "answers": 938,
+        "changed": 103,
+        "damage": 398,
+        "full": 0,
+        "lost": 87,
+        "mismatch": 971,
+        "pairs": 271,
+        "saved": 73,
+        "taught": 92
+      },
+      "joint/delta_perm": {
+        "answers": 1089,
+        "changed": 103,
+        "damage": 398,
+        "full": 3,
+        "lost": 40,
+        "mismatch": 935,
+        "pairs": 362,
+        "saved": 71,
+        "taught": 137
+      },
+      "joint/learn": {
+        "answers": 1010,
+        "changed": 64,
+        "damage": 272,
+        "full": 0,
+        "lost": 63,
+        "mismatch": 980,
+        "pairs": 306,
+        "saved": 84,
+        "taught": 127
+      },
+      "joint/learn_perm": {
+        "answers": 1033,
+        "changed": 64,
+        "damage": 272,
+        "full": 2,
+        "lost": 46,
+        "mismatch": 903,
+        "pairs": 327,
+        "saved": 57,
+        "taught": 117
+      },
+      "joint/native": {
+        "answers": 944,
+        "changed": 0,
+        "damage": 14,
+        "full": 0,
+        "lost": 0,
+        "mismatch": 1014,
+        "pairs": 271,
+        "saved": 0,
+        "taught": 106
+      },
+      "joint/native_perm": {
+        "answers": 1123,
+        "changed": 0,
+        "damage": 14,
+        "full": 3,
+        "lost": 38,
+        "mismatch": 933,
+        "pairs": 382,
+        "saved": 72,
+        "taught": 140
+      },
+      "joint/shuffle": {
+        "answers": 900,
+        "changed": 112,
+        "damage": 458,
+        "full": 0,
+        "lost": 102,
+        "mismatch": 944,
+        "pairs": 256,
+        "saved": 18,
+        "taught": 22
+      },
+      "late/before": {
+        "answers": 858,
+        "changed": 0,
+        "damage": 0,
+        "full": 0,
+        "lost": 41,
+        "mismatch": 960,
+        "pairs": 246,
+        "saved": 4,
+        "taught": 64
+      },
+      "late/delta": {
+        "answers": 935,
+        "changed": 99,
+        "damage": 388,
+        "full": 0,
+        "lost": 80,
+        "mismatch": 989,
+        "pairs": 272,
+        "saved": 75,
+        "taught": 96
+      },
+      "late/delta_perm": {
+        "answers": 969,
+        "changed": 99,
+        "damage": 388,
+        "full": 1,
+        "lost": 53,
+        "mismatch": 928,
+        "pairs": 296,
+        "saved": 57,
+        "taught": 105
+      },
+      "late/learn": {
+        "answers": 992,
+        "changed": 71,
+        "damage": 276,
+        "full": 0,
+        "lost": 58,
+        "mismatch": 993,
+        "pairs": 297,
+        "saved": 70,
+        "taught": 113
+      },
+      "late/learn_perm": {
+        "answers": 983,
+        "changed": 71,
+        "damage": 276,
+        "full": 2,
+        "lost": 53,
+        "mismatch": 928,
+        "pairs": 307,
+        "saved": 55,
+        "taught": 103
+      },
+      "late/native": {
+        "answers": 923,
+        "changed": 0,
+        "damage": 10,
+        "full": 0,
+        "lost": 0,
+        "mismatch": 1012,
+        "pairs": 269,
+        "saved": 0,
+        "taught": 101
+      },
+      "late/native_perm": {
+        "answers": 964,
+        "changed": 0,
+        "damage": 10,
+        "full": 0,
+        "lost": 52,
+        "mismatch": 950,
+        "pairs": 277,
+        "saved": 57,
+        "taught": 106
+      },
+      "late/shuffle": {
+        "answers": 916,
+        "changed": 112,
+        "damage": 456,
+        "full": 0,
+        "lost": 94,
+        "mismatch": 945,
+        "pairs": 263,
+        "saved": 24,
+        "taught": 31
+      }
+    },
+    "283000": {
+      "early/before": {
+        "answers": 927,
+        "changed": 0,
+        "damage": 0,
+        "full": 0,
+        "lost": 0,
+        "mismatch": 960,
+        "pairs": 288,
+        "saved": 0,
+        "taught": 64
+      },
+      "early/delta": {
+        "answers": 964,
+        "changed": 122,
+        "damage": 482,
+        "full": 0,
+        "lost": 55,
+        "mismatch": 935,
+        "pairs": 285,
+        "saved": 99,
+        "taught": 108
+      },
+      "early/delta_perm": {
+        "answers": 1125,
+        "changed": 122,
+        "damage": 482,
+        "full": 1,
+        "lost": 33,
+        "mismatch": 943,
+        "pairs": 357,
+        "saved": 91,
+        "taught": 122
+      },
+      "early/learn": {
+        "answers": 966,
+        "changed": 7,
+        "damage": 57,
+        "full": 0,
+        "lost": 14,
+        "mismatch": 919,
+        "pairs": 290,
+        "saved": 41,
+        "taught": 91
+      },
+      "early/learn_perm": {
+        "answers": 1100,
+        "changed": 7,
+        "damage": 57,
+        "full": 2,
+        "lost": 34,
+        "mismatch": 932,
+        "pairs": 352,
+        "saved": 92,
+        "taught": 122
+      },
+      "early/native": {
+        "answers": 927,
+        "changed": 0,
+        "damage": 0,
+        "full": 0,
+        "lost": 0,
+        "mismatch": 960,
+        "pairs": 288,
+        "saved": 0,
+        "taught": 64
+      },
+      "early/native_perm": {
+        "answers": 1095,
+        "changed": 0,
+        "damage": 0,
+        "full": 1,
+        "lost": 35,
+        "mismatch": 949,
+        "pairs": 337,
+        "saved": 84,
+        "taught": 113
+      },
+      "early/shuffle": {
+        "answers": 922,
+        "changed": 77,
+        "damage": 251,
+        "full": 0,
+        "lost": 9,
+        "mismatch": 949,
+        "pairs": 280,
+        "saved": 0,
+        "taught": 55
+      },
+      "joint/before": {
+        "answers": 927,
+        "changed": 0,
+        "damage": 0,
+        "full": 0,
+        "lost": 0,
+        "mismatch": 960,
+        "pairs": 288,
+        "saved": 0,
+        "taught": 64
+      },
+      "joint/delta": {
+        "answers": 977,
+        "changed": 120,
+        "damage": 481,
+        "full": 0,
+        "lost": 60,
+        "mismatch": 915,
+        "pairs": 282,
+        "saved": 107,
+        "taught": 111
+      },
+      "joint/delta_perm": {
+        "answers": 1136,
+        "changed": 120,
+        "damage": 481,
+        "full": 1,
+        "lost": 31,
+        "mismatch": 942,
+        "pairs": 383,
+        "saved": 105,
+        "taught": 138
+      },
+      "joint/learn": {
+        "answers": 971,
+        "changed": 2,
+        "damage": 46,
+        "full": 0,
+        "lost": 8,
+        "mismatch": 922,
+        "pairs": 296,
+        "saved": 36,
+        "taught": 92
+      },
+      "joint/learn_perm": {
+        "answers": 1115,
+        "changed": 2,
+        "damage": 46,
+        "full": 2,
+        "lost": 41,
+        "mismatch": 917,
+        "pairs": 365,
+        "saved": 101,
+        "taught": 124
+      },
+      "joint/native": {
+        "answers": 927,
+        "changed": 0,
+        "damage": 0,
+        "full": 0,
+        "lost": 0,
+        "mismatch": 960,
+        "pairs": 288,
+        "saved": 0,
+        "taught": 64
+      },
+      "joint/native_perm": {
+        "answers": 1122,
+        "changed": 0,
+        "damage": 0,
+        "full": 1,
+        "lost": 31,
+        "mismatch": 945,
+        "pairs": 359,
+        "saved": 98,
+        "taught": 131
+      },
+      "joint/shuffle": {
+        "answers": 919,
+        "changed": 80,
+        "damage": 267,
+        "full": 0,
+        "lost": 12,
+        "mismatch": 970,
+        "pairs": 274,
+        "saved": 0,
+        "taught": 52
+      },
+      "late/before": {
+        "answers": 927,
+        "changed": 0,
+        "damage": 0,
+        "full": 0,
+        "lost": 0,
+        "mismatch": 960,
+        "pairs": 288,
+        "saved": 0,
+        "taught": 64
+      },
+      "late/delta": {
+        "answers": 952,
+        "changed": 115,
+        "damage": 474,
+        "full": 0,
+        "lost": 64,
+        "mismatch": 907,
+        "pairs": 274,
+        "saved": 107,
+        "taught": 107
+      },
+      "late/delta_perm": {
+        "answers": 1045,
+        "changed": 115,
+        "damage": 474,
+        "full": 0,
+        "lost": 35,
+        "mismatch": 898,
+        "pairs": 318,
+        "saved": 109,
+        "taught": 138
+      },
+      "late/learn": {
+        "answers": 920,
+        "changed": 2,
+        "damage": 19,
+        "full": 0,
+        "lost": 4,
+        "mismatch": 954,
+        "pairs": 285,
+        "saved": 0,
+        "taught": 60
+      },
+      "late/learn_perm": {
+        "answers": 994,
+        "changed": 2,
+        "damage": 19,
+        "full": 1,
+        "lost": 47,
+        "mismatch": 947,
+        "pairs": 292,
+        "saved": 83,
+        "taught": 100
+      },
+      "late/native": {
+        "answers": 927,
+        "changed": 0,
+        "damage": 0,
+        "full": 0,
+        "lost": 0,
+        "mismatch": 960,
+        "pairs": 288,
+        "saved": 0,
+        "taught": 64
+      },
+      "late/native_perm": {
+        "answers": 1127,
+        "changed": 0,
+        "damage": 0,
+        "full": 3,
+        "lost": 37,
+        "mismatch": 951,
+        "pairs": 378,
+        "saved": 106,
+        "taught": 133
+      },
+      "late/shuffle": {
+        "answers": 877,
+        "changed": 89,
+        "damage": 378,
+        "full": 0,
+        "lost": 51,
+        "mismatch": 1032,
+        "pairs": 238,
+        "saved": 11,
+        "taught": 24
+      }
+    }
+  },
+  "keep": false
+}

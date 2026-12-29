@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1402 · 从写入前后的答案分数读出新地址](research/readchange_1402/REVIEW.md)**　联合更新后，跨起点读出将两套最终地址正确数从 106、64 提高到 127、92/256，但各恢复 0/32 张完整表，未教位置偏移分别为 272、46/512。附[独立复算](research/readchange_1402/audit.py)和[逐例对照](research/readchange_1402/results/decisions.json.gz)。
+
 **[T1401 · 同一预算下联合更新第二层和第四层](research/jointfast_1401/REVIEW.md)**　相对预算为一时，两套联合写入各恢复 0/32 张完整表，直接记表各为 32/32。附[独立复算](research/jointfast_1401/audit.py)和[逐例对照](research/jointfast_1401/results/decisions.json.gz)。
 
 **[T1400 · 只要求正确选项领先时的写入代价](research/rankwrite_1400/REVIEW.md)**　只要求正确选项领先且允许回放后，两套最大相对偏移降至 4.31 和 23.40 倍，仍超出一倍预算。附[独立复算](research/rankwrite_1400/audit.py)和[逐例对照](research/rankwrite_1400/results/decisions.json.gz)。
