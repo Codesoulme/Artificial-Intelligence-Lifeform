@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1404 · 从延迟读回误差学习临时记忆的寻址](research/keylearn_1404/REVIEW.md)**　第四层投影两套各读对 199、223/1088 次，完整表都是 0/32，未超过随机投影的 297、223 次。附[独立复算](research/keylearn_1404/audit.py)和[逐例对照](research/keylearn_1404/results/decisions.json.gz)。
+
 **[T1403 · 用可识别的分数变化标记临时写入](research/shapewrite_1403/REVIEW.md)**　两套模板读出各正确识别全部 640 次已教内容，恢复 32、31/32 张完整表，但未登记输入分别误报 3、4/384 次。附[独立复算](research/shapewrite_1403/audit.py)和[逐例对照](research/shapewrite_1403/results/decisions.json.gz)。
 
 **[T1402 · 从写入前后的答案分数读出新地址](research/readchange_1402/REVIEW.md)**　联合更新后，跨起点读出将两套最终地址正确数从 106、64 提高到 127、92/256，但各恢复 0/32 张完整表，未教位置偏移分别为 272、46/512。附[独立复算](research/readchange_1402/audit.py)和[逐例对照](research/readchange_1402/results/decisions.json.gz)。
