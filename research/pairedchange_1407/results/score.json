@@ -1,0 +1,201 @@
+{
+  "checks": {
+    "282000": {
+      "comparison": true,
+      "early": true,
+      "preserve": true,
+      "recover": true,
+      "safe": true
+    },
+    "283000": {
+      "comparison": true,
+      "early": true,
+      "preserve": true,
+      "recover": true,
+      "safe": true
+    }
+  },
+  "groups": {
+    "282000": {
+      "change/accumulate": {
+        "affected": 0,
+        "confident": 503,
+        "correct": 3675,
+        "damage": 0,
+        "edited": 10,
+        "full": 48,
+        "pairs": 1720,
+        "untouched": 448,
+        "wrong": 47
+      },
+      "change/global": {
+        "affected": 16,
+        "confident": 382,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      },
+      "change/joint": {
+        "affected": 16,
+        "confident": 408,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      },
+      "change/local": {
+        "affected": 16,
+        "confident": 410,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      },
+      "static/accumulate": {
+        "affected": 16,
+        "confident": 512,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      },
+      "static/global": {
+        "affected": 16,
+        "confident": 392,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      },
+      "static/joint": {
+        "affected": 16,
+        "confident": 412,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      },
+      "static/local": {
+        "affected": 16,
+        "confident": 414,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      }
+    },
+    "283000": {
+      "change/accumulate": {
+        "affected": 0,
+        "confident": 502,
+        "correct": 3705,
+        "damage": 0,
+        "edited": 16,
+        "full": 48,
+        "pairs": 1745,
+        "untouched": 448,
+        "wrong": 43
+      },
+      "change/global": {
+        "affected": 16,
+        "confident": 376,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      },
+      "change/joint": {
+        "affected": 16,
+        "confident": 404,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      },
+      "change/local": {
+        "affected": 16,
+        "confident": 403,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      },
+      "static/accumulate": {
+        "affected": 16,
+        "confident": 512,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      },
+      "static/global": {
+        "affected": 16,
+        "confident": 372,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      },
+      "static/joint": {
+        "affected": 16,
+        "confident": 406,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      },
+      "static/local": {
+        "affected": 16,
+        "confident": 404,
+        "correct": 4096,
+        "damage": 0,
+        "edited": 64,
+        "full": 64,
+        "pairs": 2048,
+        "untouched": 448,
+        "wrong": 0
+      }
+    }
+  },
+  "keep": true
+}

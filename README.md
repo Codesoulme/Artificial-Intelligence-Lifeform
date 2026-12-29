@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1407 · 无变动提示时更正一处环境并保持其余记忆](research/pairedchange_1407/REVIEW.md)**　映射变化后，局部混合到第 40 轮两套均已改对 64/64 个变动位置，末轮保住另 448/448 项，全局衰减末轮也全对。附[独立复算](research/pairedchange_1407/audit.py)和[逐例对照](research/pairedchange_1407/results/decisions.json.gz)。
+
 **[T1406 · 只用每题的最终答案在线更新四个环境的记忆](research/onlinekeys_1406/REVIEW.md)**　只给最终答案，浅层在线更新在第 24 轮两套各恢复 64/64 张表，七层题均为 4096/4096。附[独立复算](research/onlinekeys_1406/audit.py)和[逐例对照](research/onlinekeys_1406/results/decisions.json.gz)。
 
 **[T1405 · 分开检验位置缩放和符号区分训练](research/axiscue_1405/REVIEW.md)**　联合缩放和符号监督后，两套各读对 1088/1088 次，1472 次空白检查均无误报，删除和恢复均通过，浅层加符号监督也全对。附[独立复算](research/axiscue_1405/audit.py)和[逐例对照](research/axiscue_1405/results/decisions.json.gz)。
