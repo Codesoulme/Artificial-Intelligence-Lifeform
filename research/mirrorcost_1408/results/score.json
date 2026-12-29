@@ -1,0 +1,233 @@
+{
+  "checks": {
+    "282000": {
+      "conflict": false,
+      "coverage": true,
+      "risk": false,
+      "stable": true
+    },
+    "283000": {
+      "conflict": false,
+      "coverage": true,
+      "risk": false,
+      "stable": true
+    }
+  },
+  "groups": {
+    "282000": {
+      "change/accumulate": {
+        "answer": 6120,
+        "cost": 3229,
+        "n": 6144,
+        "wait": 24,
+        "wrong": 641
+      },
+      "change/agree": {
+        "answer": 5513,
+        "cost": 1121,
+        "n": 6144,
+        "wait": 631,
+        "wrong": 98
+      },
+      "change/always": {
+        "answer": 6144,
+        "cost": 965,
+        "n": 6144,
+        "wait": 0,
+        "wrong": 193
+      },
+      "change/local": {
+        "answer": 5947,
+        "cost": 712,
+        "n": 6144,
+        "wait": 197,
+        "wrong": 103
+      },
+      "change/strict": {
+        "answer": 4299,
+        "cost": 2005,
+        "n": 6144,
+        "wait": 1845,
+        "wrong": 32
+      },
+      "mislead/accumulate": {
+        "answer": 6144,
+        "cost": 0,
+        "n": 6144,
+        "wait": 0,
+        "wrong": 0
+      },
+      "mislead/agree": {
+        "answer": 5915,
+        "cost": 229,
+        "n": 6144,
+        "wait": 229,
+        "wrong": 0
+      },
+      "mislead/always": {
+        "answer": 6144,
+        "cost": 515,
+        "n": 6144,
+        "wait": 0,
+        "wrong": 103
+      },
+      "mislead/local": {
+        "answer": 5946,
+        "cost": 353,
+        "n": 6144,
+        "wait": 198,
+        "wrong": 31
+      },
+      "mislead/strict": {
+        "answer": 4300,
+        "cost": 1879,
+        "n": 6144,
+        "wait": 1844,
+        "wrong": 7
+      },
+      "static/accumulate": {
+        "answer": 6144,
+        "cost": 0,
+        "n": 6144,
+        "wait": 0,
+        "wrong": 0
+      },
+      "static/agree": {
+        "answer": 6133,
+        "cost": 11,
+        "n": 6144,
+        "wait": 11,
+        "wrong": 0
+      },
+      "static/always": {
+        "answer": 6144,
+        "cost": 0,
+        "n": 6144,
+        "wait": 0,
+        "wrong": 0
+      },
+      "static/local": {
+        "answer": 6133,
+        "cost": 11,
+        "n": 6144,
+        "wait": 11,
+        "wrong": 0
+      },
+      "static/strict": {
+        "answer": 4590,
+        "cost": 1554,
+        "n": 6144,
+        "wait": 1554,
+        "wrong": 0
+      }
+    },
+    "283000": {
+      "change/accumulate": {
+        "answer": 6121,
+        "cost": 3093,
+        "n": 6144,
+        "wait": 23,
+        "wrong": 614
+      },
+      "change/agree": {
+        "answer": 5536,
+        "cost": 1118,
+        "n": 6144,
+        "wait": 608,
+        "wrong": 102
+      },
+      "change/always": {
+        "answer": 6144,
+        "cost": 950,
+        "n": 6144,
+        "wait": 0,
+        "wrong": 190
+      },
+      "change/local": {
+        "answer": 5944,
+        "cost": 745,
+        "n": 6144,
+        "wait": 200,
+        "wrong": 109
+      },
+      "change/strict": {
+        "answer": 4279,
+        "cost": 2020,
+        "n": 6144,
+        "wait": 1865,
+        "wrong": 31
+      },
+      "mislead/accumulate": {
+        "answer": 6140,
+        "cost": 9,
+        "n": 6144,
+        "wait": 4,
+        "wrong": 1
+      },
+      "mislead/agree": {
+        "answer": 5923,
+        "cost": 226,
+        "n": 6144,
+        "wait": 221,
+        "wrong": 1
+      },
+      "mislead/always": {
+        "answer": 6144,
+        "cost": 445,
+        "n": 6144,
+        "wait": 0,
+        "wrong": 89
+      },
+      "mislead/local": {
+        "answer": 5959,
+        "cost": 370,
+        "n": 6144,
+        "wait": 185,
+        "wrong": 37
+      },
+      "mislead/strict": {
+        "answer": 4299,
+        "cost": 1910,
+        "n": 6144,
+        "wait": 1845,
+        "wrong": 13
+      },
+      "static/accumulate": {
+        "answer": 6143,
+        "cost": 1,
+        "n": 6144,
+        "wait": 1,
+        "wrong": 0
+      },
+      "static/agree": {
+        "answer": 6124,
+        "cost": 20,
+        "n": 6144,
+        "wait": 20,
+        "wrong": 0
+      },
+      "static/always": {
+        "answer": 6144,
+        "cost": 0,
+        "n": 6144,
+        "wait": 0,
+        "wrong": 0
+      },
+      "static/local": {
+        "answer": 6124,
+        "cost": 20,
+        "n": 6144,
+        "wait": 20,
+        "wrong": 0
+      },
+      "static/strict": {
+        "answer": 4582,
+        "cost": 1562,
+        "n": 6144,
+        "wait": 1562,
+        "wrong": 0
+      }
+    }
+  },
+  "keep": false
+}

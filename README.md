@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1408 · 相同回执下区分真变化和短期误导的代价](research/mirrorcost_1408/REVIEW.md)**　两种记忆一致才回答时，真实变化与短期误导合计成本为 1350、1344，高于单用局部更新的 1065、1115。附[独立复算](research/mirrorcost_1408/audit.py)和[逐例对照](research/mirrorcost_1408/results/decisions.json.gz)。
+
 **[T1407 · 无变动提示时更正一处环境并保持其余记忆](research/pairedchange_1407/REVIEW.md)**　映射变化后，局部混合到第 40 轮两套均已改对 64/64 个变动位置，末轮保住另 448/448 项，全局衰减末轮也全对。附[独立复算](research/pairedchange_1407/audit.py)和[逐例对照](research/pairedchange_1407/results/decisions.json.gz)。
 
 **[T1406 · 只用每题的最终答案在线更新四个环境的记忆](research/onlinekeys_1406/REVIEW.md)**　只给最终答案，浅层在线更新在第 24 轮两套各恢复 64/64 张表，七层题均为 4096/4096。附[独立复算](research/onlinekeys_1406/audit.py)和[逐例对照](research/onlinekeys_1406/results/decisions.json.gz)。
