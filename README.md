@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1424 · 反馈受损时按时变可靠性缩放步长、减半步长与原更新在三种受损率下的比较](research/robust_1424/REVIEW.md)**　尺度规则 32 轮在干净条件为 229、226 对（原更新 250、250），三档受损下两图之和也都低于原更新，仅完整性通过，四项判据均未通过。附[独立复算](research/robust_1424/audit.py)和[逐例对照](research/robust_1424/results/decisions.json.gz)。
+
 **[T1423 · 同题取两次反馈、冲突弃权，能否在八分之一反馈出错的信道上守住熵选成绩](research/recheck_1423/REVIEW.md)**　弃权丢掉约 23% 的车道更新，四张受损图上两次规则 32 轮均略低于一次规则（185/184/178/171、194/193/190/199 对 201/205/211/184、197/201/192/204），三项判据未通过。附[独立复算](research/recheck_1423/audit.py)和[逐例对照](research/recheck_1423/results/decisions.json.gz)。
 
 **[T1422 · 候选题反馈定期出错与小预算下熵选是否保持领先](research/asknoise_1422/REVIEW.md)**　反馈受损后熵选 32 轮只答对 179、196/512 对（干净 250、250），容忍判据两套均未通过，五项判据未全部通过。附[独立复算](research/asknoise_1422/audit.py)和[逐例对照](research/asknoise_1422/results/decisions.json.gz)。
