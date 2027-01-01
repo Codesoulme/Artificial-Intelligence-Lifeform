@@ -1,0 +1,725 @@
+{
+  "checks": {
+    "282000": {
+      "clean_cost": false,
+      "gain_equal": false,
+      "integrity": true
+    },
+    "283000": {
+      "clean_cost": false,
+      "gain_equal": false,
+      "integrity": true
+    }
+  },
+  "groups": {
+    "282000": {
+      "clean": {
+        "0": {
+          "single96": {
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 83,
+              "live": 192,
+              "missing": 0,
+              "pairs": 191,
+              "right": 662,
+              "size": 43690
+            },
+            "48": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 231,
+              "live": 192,
+              "missing": 0,
+              "pairs": 354,
+              "right": 861,
+              "size": 43100
+            },
+            "72": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 356,
+              "live": 192,
+              "missing": 0,
+              "pairs": 484,
+              "right": 996,
+              "size": 42798
+            },
+            "96": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 384,
+              "live": 192,
+              "missing": 0,
+              "pairs": 512,
+              "right": 1024,
+              "size": 42614
+            }
+          },
+          "triple32": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 54,
+              "live": 192,
+              "missing": 0,
+              "pairs": 145,
+              "right": 574,
+              "size": 43904
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 83,
+              "live": 192,
+              "missing": 0,
+              "pairs": 191,
+              "right": 662,
+              "size": 43690
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 135,
+              "live": 192,
+              "missing": 0,
+              "pairs": 251,
+              "right": 737,
+              "size": 43450
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 29,
+              "live": 192,
+              "missing": 0,
+              "pairs": 113,
+              "right": 524,
+              "size": 44372
+            }
+          }
+        }
+      },
+      "d2": {
+        "0": {
+          "single96": {
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 61,
+              "live": 192,
+              "missing": 0,
+              "pairs": 165,
+              "right": 635,
+              "size": 43654
+            },
+            "48": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 182,
+              "live": 192,
+              "missing": 0,
+              "pairs": 296,
+              "right": 792,
+              "size": 43159
+            },
+            "72": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 290,
+              "live": 192,
+              "missing": 0,
+              "pairs": 412,
+              "right": 921,
+              "size": 42841
+            },
+            "96": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 366,
+              "live": 192,
+              "missing": 0,
+              "pairs": 491,
+              "right": 1003,
+              "size": 42725
+            }
+          },
+          "triple32": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 54,
+              "live": 192,
+              "missing": 0,
+              "pairs": 144,
+              "right": 572,
+              "size": 43890
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 83,
+              "live": 192,
+              "missing": 0,
+              "pairs": 190,
+              "right": 660,
+              "size": 43692
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 135,
+              "live": 192,
+              "missing": 0,
+              "pairs": 251,
+              "right": 737,
+              "size": 43464
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 29,
+              "live": 192,
+              "missing": 0,
+              "pairs": 113,
+              "right": 524,
+              "size": 44372
+            }
+          }
+        }
+      },
+      "d4": {
+        "0": {
+          "single96": {
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 61,
+              "live": 192,
+              "missing": 0,
+              "pairs": 163,
+              "right": 624,
+              "size": 43640
+            },
+            "48": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 160,
+              "live": 192,
+              "missing": 0,
+              "pairs": 273,
+              "right": 766,
+              "size": 43146
+            },
+            "72": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 260,
+              "live": 192,
+              "missing": 0,
+              "pairs": 380,
+              "right": 880,
+              "size": 43022
+            },
+            "96": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 355,
+              "live": 192,
+              "missing": 0,
+              "pairs": 482,
+              "right": 994,
+              "size": 42783
+            }
+          },
+          "triple32": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 54,
+              "live": 192,
+              "missing": 0,
+              "pairs": 148,
+              "right": 577,
+              "size": 43878
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 89,
+              "live": 192,
+              "missing": 0,
+              "pairs": 198,
+              "right": 674,
+              "size": 43654
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 141,
+              "live": 192,
+              "missing": 0,
+              "pairs": 256,
+              "right": 745,
+              "size": 43512
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 25,
+              "live": 192,
+              "missing": 0,
+              "pairs": 109,
+              "right": 520,
+              "size": 44447
+            }
+          }
+        }
+      },
+      "d8": {
+        "0": {
+          "single96": {
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 52,
+              "live": 192,
+              "missing": 0,
+              "pairs": 148,
+              "right": 598,
+              "size": 43706
+            },
+            "48": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 122,
+              "live": 192,
+              "missing": 0,
+              "pairs": 229,
+              "right": 709,
+              "size": 43230
+            },
+            "72": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 182,
+              "live": 192,
+              "missing": 0,
+              "pairs": 295,
+              "right": 793,
+              "size": 42996
+            },
+            "96": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 237,
+              "live": 192,
+              "missing": 0,
+              "pairs": 361,
+              "right": 868,
+              "size": 42953
+            }
+          },
+          "triple32": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 50,
+              "live": 192,
+              "missing": 0,
+              "pairs": 140,
+              "right": 570,
+              "size": 43954
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 69,
+              "live": 192,
+              "missing": 0,
+              "pairs": 167,
+              "right": 617,
+              "size": 43697
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 98,
+              "live": 192,
+              "missing": 0,
+              "pairs": 206,
+              "right": 674,
+              "size": 43504
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 27,
+              "live": 191,
+              "missing": 18,
+              "pairs": 109,
+              "right": 515,
+              "size": 44396
+            }
+          }
+        }
+      }
+    },
+    "283000": {
+      "clean": {
+        "0": {
+          "single96": {
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 78,
+              "live": 192,
+              "missing": 0,
+              "pairs": 190,
+              "right": 662,
+              "size": 43679
+            },
+            "48": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 219,
+              "live": 192,
+              "missing": 0,
+              "pairs": 339,
+              "right": 847,
+              "size": 43186
+            },
+            "72": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 333,
+              "live": 192,
+              "missing": 0,
+              "pairs": 463,
+              "right": 974,
+              "size": 42856
+            },
+            "96": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 375,
+              "live": 192,
+              "missing": 0,
+              "pairs": 507,
+              "right": 1019,
+              "size": 42623
+            }
+          },
+          "triple32": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 41,
+              "live": 192,
+              "missing": 0,
+              "pairs": 134,
+              "right": 585,
+              "size": 43876
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 78,
+              "live": 192,
+              "missing": 0,
+              "pairs": 190,
+              "right": 662,
+              "size": 43679
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 122,
+              "live": 192,
+              "missing": 0,
+              "pairs": 236,
+              "right": 724,
+              "size": 43452
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 21,
+              "live": 192,
+              "missing": 0,
+              "pairs": 106,
+              "right": 492,
+              "size": 44388
+            }
+          }
+        }
+      },
+      "d2": {
+        "0": {
+          "single96": {
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 63,
+              "live": 192,
+              "missing": 0,
+              "pairs": 173,
+              "right": 641,
+              "size": 43708
+            },
+            "48": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 181,
+              "live": 192,
+              "missing": 0,
+              "pairs": 301,
+              "right": 800,
+              "size": 43221
+            },
+            "72": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 309,
+              "live": 192,
+              "missing": 0,
+              "pairs": 439,
+              "right": 951,
+              "size": 42963
+            },
+            "96": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 368,
+              "live": 192,
+              "missing": 0,
+              "pairs": 500,
+              "right": 1012,
+              "size": 42748
+            }
+          },
+          "triple32": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 41,
+              "live": 192,
+              "missing": 0,
+              "pairs": 133,
+              "right": 585,
+              "size": 43885
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 76,
+              "live": 192,
+              "missing": 0,
+              "pairs": 186,
+              "right": 656,
+              "size": 43683
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 117,
+              "live": 192,
+              "missing": 0,
+              "pairs": 229,
+              "right": 716,
+              "size": 43440
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 21,
+              "live": 192,
+              "missing": 0,
+              "pairs": 104,
+              "right": 490,
+              "size": 44385
+            }
+          }
+        }
+      },
+      "d4": {
+        "0": {
+          "single96": {
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 62,
+              "live": 192,
+              "missing": 0,
+              "pairs": 165,
+              "right": 618,
+              "size": 43709
+            },
+            "48": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 135,
+              "live": 192,
+              "missing": 0,
+              "pairs": 257,
+              "right": 751,
+              "size": 43309
+            },
+            "72": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 252,
+              "live": 192,
+              "missing": 0,
+              "pairs": 380,
+              "right": 887,
+              "size": 43024
+            },
+            "96": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 335,
+              "live": 192,
+              "missing": 0,
+              "pairs": 465,
+              "right": 977,
+              "size": 42824
+            }
+          },
+          "triple32": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 36,
+              "live": 192,
+              "missing": 0,
+              "pairs": 123,
+              "right": 563,
+              "size": 43893
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 71,
+              "live": 192,
+              "missing": 0,
+              "pairs": 170,
+              "right": 637,
+              "size": 43686
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 124,
+              "live": 192,
+              "missing": 0,
+              "pairs": 237,
+              "right": 726,
+              "size": 43511
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 13,
+              "live": 192,
+              "missing": 0,
+              "pairs": 97,
+              "right": 481,
+              "size": 44389
+            }
+          }
+        }
+      },
+      "d8": {
+        "0": {
+          "single96": {
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 48,
+              "live": 192,
+              "missing": 0,
+              "pairs": 150,
+              "right": 606,
+              "size": 43767
+            },
+            "48": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 110,
+              "live": 192,
+              "missing": 0,
+              "pairs": 214,
+              "right": 695,
+              "size": 43360
+            },
+            "72": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 193,
+              "live": 192,
+              "missing": 0,
+              "pairs": 319,
+              "right": 820,
+              "size": 43169
+            },
+            "96": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 247,
+              "live": 192,
+              "missing": 0,
+              "pairs": 372,
+              "right": 880,
+              "size": 42988
+            }
+          },
+          "triple32": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 34,
+              "live": 192,
+              "missing": 0,
+              "pairs": 124,
+              "right": 556,
+              "size": 44016
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 66,
+              "live": 192,
+              "missing": 0,
+              "pairs": 159,
+              "right": 618,
+              "size": 43733
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 95,
+              "live": 192,
+              "missing": 0,
+              "pairs": 192,
+              "right": 669,
+              "size": 43578
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 17,
+              "live": 189,
+              "missing": 36,
+              "pairs": 98,
+              "right": 474,
+              "size": 44358
+            }
+          }
+        }
+      }
+    }
+  },
+  "keep": false
+}

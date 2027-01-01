@@ -1,0 +1,16 @@
+{
+  "a": {
+    "design.lock": {
+      "PLAN.md": "4adea1636a9f5d8fd631ed3e55342821f071b8b6b2adad4d9c39de3fc4e08067",
+      "audit.py": "56c2a8258ef30a90384248055ed859d828df1fc5c1b5629301d200453cd6cf9f",
+      "learner.py": "2c12c59281b642f0af14038a32da563371ab60cfbbed9247df661be32ac1c7c8",
+      "probe.py": "b5e2d8adffc1701c03a963e32837648121f3eb4d5400a1402dfc0aeb13c7f37e",
+      "score.py": "d91492db7ce50707d8102f33254e31cf5803d893a7b2c329acb08b32411d5052",
+      "supervise.py": "515e53a8aed0a8aba61f9e53f8bdc833c6e348f2c6d0ae797580b1472a390a4c",
+      "train.py": "55069510202493d501d7345fb02f60b9b32484570955b576e156a374c464c345"
+    }
+  },
+  "b": {
+    "note": "候选题面生成最初复用 nametable_1419.questions，96 轮展开到 768 行时触发其 t>=384 分支追加改写副本导致题面数量翻倍；改为在 train.py 内新增 questions96 只生成原始题面（随机数抽取顺序与原函数逐行一致），随后重做预检与全部 16 次正式作业；打分与复算代码未改"
+  }
+}
