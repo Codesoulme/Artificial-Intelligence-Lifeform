@@ -1,0 +1,25 @@
+{
+  "a": {
+    "design.lock": {
+      "PLAN.md": "82f9191315ffcca1614c9fbf396a8d634acd7343b4ce9877cce468cd53f53eeb",
+      "audit.py": "c7fd668437e02b37680fe3ee8c7ea21fb11a3b57b6a1cdb77551e2ba3a596141",
+      "learner.py": "c3532f0a7f5dbbc04cff641b1206c8133850ce51813c3742a86401f230ed4bb3",
+      "probe.py": "66b53c4233ec2381c74a2bb3d357ba6d947ea0eea3feccf045485e257be72822",
+      "score.py": "e0040e61741dcaf62e0e68578659814f4aa8ce0548a8934705b506bfd3f863e9",
+      "supervise.py": "51cb70544c2cc25e8a5be69930b9dfb33ca372af51df0f3c7867ee64fcda07d4",
+      "train.py": "7b0fb41dfdfbdb361acda75c427ae713d33214fa67d193808834368c74b09d6f"
+    }
+  },
+  "b": {
+    "note": "supervise.py 头两次作业发现 CPU 只在子进程存活时读取；改为循环内累计进程树 CPU，并把首两个作业重做（学习输出字节一致）"
+  },
+  "c": {
+    "note": "score.py 的行内 live/extra 从'最终状态套用到全部检查点'改为'各检查点的自身状态'，仅报告口径变化，判据与成绩不变，随后重打分两次并逐字节核对"
+  },
+  "d": {
+    "note": "audit.py 修正两处：行内 live/extra 按 c 的口径；score.json 检查键改为字符串。复算数据与判据未改，修正后两目录复算均通过"
+  },
+  "e": {
+    "note": "score.py 汇总字典改用字符串检查点键以与读回 JSON 一致（无参数自检由此通过），重新打分输出与已存文件逐字节一致"
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "checks": {
+    "282000": {
+      "dominance": true,
+      "efficiency": true,
+      "gain48": true,
+      "integrity": true
+    },
+    "283000": {
+      "dominance": true,
+      "efficiency": true,
+      "gain48": true,
+      "integrity": true
+    }
+  },
+  "groups": {
+    "282000": {
+      "active": {
+        "16": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 27,
+          "live": 192,
+          "missing": 0,
+          "pairs": 120,
+          "right": 537,
+          "size": 43877
+        },
+        "32": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 116,
+          "live": 192,
+          "missing": 0,
+          "pairs": 226,
+          "right": 707,
+          "size": 43486
+        },
+        "48": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 239,
+          "live": 192,
+          "missing": 0,
+          "pairs": 362,
+          "right": 871,
+          "size": 43190
+        },
+        "64": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 319,
+          "live": 192,
+          "missing": 0,
+          "pairs": 445,
+          "right": 956,
+          "size": 42905
+        },
+        "96": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 383,
+          "live": 192,
+          "missing": 0,
+          "pairs": 511,
+          "right": 1023,
+          "size": 42632
+        }
+      },
+      "first": {
+        "16": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 32,
+          "live": 192,
+          "missing": 0,
+          "pairs": 123,
+          "right": 549,
+          "size": 43922
+        },
+        "32": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 65,
+          "live": 192,
+          "missing": 0,
+          "pairs": 168,
+          "right": 638,
+          "size": 43472
+        },
+        "48": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 120,
+          "live": 192,
+          "missing": 0,
+          "pairs": 225,
+          "right": 715,
+          "size": 43245
+        },
+        "64": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 189,
+          "live": 192,
+          "missing": 0,
+          "pairs": 305,
+          "right": 803,
+          "size": 43136
+        },
+        "96": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 263,
+          "live": 192,
+          "missing": 0,
+          "pairs": 389,
+          "right": 900,
+          "size": 42883
+        }
+      },
+      "random": {
+        "16": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 43,
+          "live": 191,
+          "missing": 16,
+          "pairs": 125,
+          "right": 530,
+          "size": 43937
+        },
+        "32": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 77,
+          "live": 192,
+          "missing": 0,
+          "pairs": 169,
+          "right": 619,
+          "size": 43533
+        },
+        "48": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 151,
+          "live": 192,
+          "missing": 0,
+          "pairs": 255,
+          "right": 732,
+          "size": 43299
+        },
+        "64": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 208,
+          "live": 192,
+          "missing": 0,
+          "pairs": 319,
+          "right": 807,
+          "size": 43163
+        },
+        "96": {
+          "changed": 384,
+          "extra": 0,
+          "hit": 265,
+          "live": 192,
+          "missing": 0,
+          "pairs": 381,
+          "right": 889,
+          "size": 42808
+        }
+      }
+    },
+    "283000": {
+      "active": {
+        "16": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 59,
+          "live": 192,
+          "missing": 0,
+          "pairs": 160,
+          "right": 607,
+          "size": 43934
+        },
+        "32": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 126,
+          "live": 192,
+          "missing": 0,
+          "pairs": 241,
+          "right": 728,
+          "size": 43497
+        },
+        "48": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 215,
+          "live": 192,
+          "missing": 0,
+          "pairs": 342,
+          "right": 847,
+          "size": 43218
+        },
+        "64": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 311,
+          "live": 192,
+          "missing": 0,
+          "pairs": 443,
+          "right": 955,
+          "size": 42975
+        },
+        "96": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 377,
+          "live": 192,
+          "missing": 0,
+          "pairs": 509,
+          "right": 1021,
+          "size": 42718
+        }
+      },
+      "first": {
+        "16": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 22,
+          "live": 192,
+          "missing": 0,
+          "pairs": 116,
+          "right": 543,
+          "size": 43958
+        },
+        "32": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 75,
+          "live": 192,
+          "missing": 0,
+          "pairs": 182,
+          "right": 647,
+          "size": 43593
+        },
+        "48": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 131,
+          "live": 192,
+          "missing": 0,
+          "pairs": 240,
+          "right": 724,
+          "size": 43324
+        },
+        "64": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 199,
+          "live": 192,
+          "missing": 0,
+          "pairs": 314,
+          "right": 808,
+          "size": 43171
+        },
+        "96": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 276,
+          "live": 192,
+          "missing": 0,
+          "pairs": 404,
+          "right": 913,
+          "size": 42918
+        }
+      },
+      "random": {
+        "16": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 26,
+          "live": 191,
+          "missing": 14,
+          "pairs": 121,
+          "right": 541,
+          "size": 43969
+        },
+        "32": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 84,
+          "live": 192,
+          "missing": 0,
+          "pairs": 196,
+          "right": 664,
+          "size": 43529
+        },
+        "48": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 123,
+          "live": 192,
+          "missing": 0,
+          "pairs": 237,
+          "right": 722,
+          "size": 43310
+        },
+        "64": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 166,
+          "live": 192,
+          "missing": 0,
+          "pairs": 279,
+          "right": 769,
+          "size": 43153
+        },
+        "96": {
+          "changed": 380,
+          "extra": 0,
+          "hit": 261,
+          "live": 192,
+          "missing": 0,
+          "pairs": 388,
+          "right": 900,
+          "size": 42915
+        }
+      }
+    }
+  },
+  "keep": true
+}
