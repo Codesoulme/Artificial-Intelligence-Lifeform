@@ -1,0 +1,16 @@
+{
+  "a": {
+    "design.lock": {
+      "PLAN.md": "6fc8899f594279af2c632c85b86d0a797a469e259b07af6928e6b031599443f8",
+      "audit.py": "b7faf068d478604224b1f9b1f51a151d1f9a77e55396f4d663d4ab1588edeafe",
+      "learner.py": "2c12c59281b642f0af14038a32da563371ab60cfbbed9247df661be32ac1c7c8",
+      "probe.py": "0a2c4276af232fcb93aadd832ebc9f7ce80ebc491b1f6149f86f0224b92d4584",
+      "score.py": "fb7210f49ac64e8db1bbad6614eea31cc63535bd3c51560716d18ce7dd669eeb",
+      "supervise.py": "3279d3a7f4a449aa12e1d3496f63d342e79857fbb467d7101731d131b8bfd518",
+      "train.py": "7c15b0778fbfcbc6dc914bad223258298e8801589b1c86cd27471bf4afb65b44"
+    }
+  },
+  "b": {
+    "note": "首次监督运行在打分脚本报 KeyError：score.py 与 audit.py 读取按需规则消耗槽数时把汇总键名当成了检查点参数；修正两处取值路径后清空 results 并重做全部 44 次监督作业与打分、重复，本文与仓库只保留修正后的产物；学习代码未改"
+  }
+}

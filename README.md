@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1426 · 按需复询：反馈与当前预测冲突时才取两条补充反馈按多数写入](research/adaptive_1426/REVIEW.md)**　按需复询三档受损两图之和明显高于单次（+55 至 +95 对）且干净与单次逐项相同，但消耗槽是单次的 2.43 倍、超过 2 倍上限，反馈经济性未通过。附[独立复算](research/adaptive_1426/audit.py)和[逐例对照](research/adaptive_1426/results/decisions.json.gz)。
+
 **[T1425 · 同题取三次独立反馈按多数决定写入，能否在三种受损率下恢复熵选成绩](research/majority_1425/REVIEW.md)**　三次取多数在干净条件与单次逐字节等价（250、250 对），三档受损率下 32 轮两图之和均明显高于单次（+43 至 +128 对），五项判据全部通过；代价是每轮多用三倍反馈。附[独立复算](research/majority_1425/audit.py)和[逐例对照](research/majority_1425/results/decisions.json.gz)。
 
 **[T1424 · 反馈受损时按时变可靠性缩放步长、减半步长与原更新在三种受损率下的比较](research/robust_1424/REVIEW.md)**　尺度规则 32 轮在干净条件为 229、226 对（原更新 250、250），三档受损下两图之和也都低于原更新，仅完整性通过，四项判据均未通过。附[独立复算](research/robust_1424/audit.py)和[逐例对照](research/robust_1424/results/decisions.json.gz)。

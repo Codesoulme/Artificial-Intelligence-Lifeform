@@ -1,0 +1,1971 @@
+{
+  "checks": {
+    "282000": {
+      "clean_cost": true,
+      "consumed": {
+        "adaptive": 8696,
+        "single": 3584,
+        "triple": 10752
+      },
+      "economy": false,
+      "gain_d2": true,
+      "gain_d4": true,
+      "gain_d8": true,
+      "integrity": true
+    },
+    "283000": {
+      "clean_cost": true,
+      "consumed": {
+        "adaptive": 8724,
+        "single": 3584,
+        "triple": 10752
+      },
+      "economy": false,
+      "gain_d2": true,
+      "gain_d4": true,
+      "gain_d8": true,
+      "integrity": true
+    }
+  },
+  "groups": {
+    "282000": {
+      "clean": {
+        "0": {
+          "adaptive": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 55,
+              "live": 192,
+              "missing": 0,
+              "pairs": 148,
+              "right": 579,
+              "size": 43933
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 92,
+              "live": 192,
+              "missing": 0,
+              "pairs": 198,
+              "right": 670,
+              "size": 43641
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 144,
+              "live": 192,
+              "missing": 0,
+              "pairs": 250,
+              "right": 735,
+              "size": 43448
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 22,
+              "live": 192,
+              "missing": 0,
+              "pairs": 112,
+              "right": 527,
+              "size": 44371
+            },
+            "consumed": {
+              "total": 1228
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 55,
+              "live": 192,
+              "missing": 0,
+              "pairs": 148,
+              "right": 579,
+              "size": 43933
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 92,
+              "live": 192,
+              "missing": 0,
+              "pairs": 198,
+              "right": 670,
+              "size": 43641
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 144,
+              "live": 192,
+              "missing": 0,
+              "pairs": 250,
+              "right": 735,
+              "size": 43448
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 22,
+              "live": 192,
+              "missing": 0,
+              "pairs": 112,
+              "right": 527,
+              "size": 44371
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 55,
+              "live": 192,
+              "missing": 0,
+              "pairs": 148,
+              "right": 579,
+              "size": 43933
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 92,
+              "live": 192,
+              "missing": 0,
+              "pairs": 198,
+              "right": 670,
+              "size": 43641
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 144,
+              "live": 192,
+              "missing": 0,
+              "pairs": 250,
+              "right": 735,
+              "size": 43448
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 22,
+              "live": 192,
+              "missing": 0,
+              "pairs": 112,
+              "right": 527,
+              "size": 44371
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        }
+      },
+      "d2": {
+        "0": {
+          "adaptive": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 54,
+              "live": 192,
+              "missing": 0,
+              "pairs": 145,
+              "right": 569,
+              "size": 43915
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 87,
+              "live": 192,
+              "missing": 0,
+              "pairs": 192,
+              "right": 659,
+              "size": 43670
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 139,
+              "live": 192,
+              "missing": 0,
+              "pairs": 244,
+              "right": 723,
+              "size": 43494
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 19,
+              "live": 192,
+              "missing": 0,
+              "pairs": 108,
+              "right": 521,
+              "size": 44371
+            },
+            "consumed": {
+              "total": 1226
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 51,
+              "live": 192,
+              "missing": 0,
+              "pairs": 146,
+              "right": 561,
+              "size": 43920
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 81,
+              "live": 192,
+              "missing": 0,
+              "pairs": 186,
+              "right": 644,
+              "size": 43606
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 104,
+              "live": 192,
+              "missing": 0,
+              "pairs": 211,
+              "right": 692,
+              "size": 43475
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 17,
+              "live": 192,
+              "missing": 0,
+              "pairs": 107,
+              "right": 515,
+              "size": 44379
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 54,
+              "live": 192,
+              "missing": 0,
+              "pairs": 145,
+              "right": 569,
+              "size": 43915
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 90,
+              "live": 192,
+              "missing": 0,
+              "pairs": 194,
+              "right": 663,
+              "size": 43657
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 143,
+              "live": 192,
+              "missing": 0,
+              "pairs": 248,
+              "right": 730,
+              "size": 43459
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 19,
+              "live": 192,
+              "missing": 0,
+              "pairs": 108,
+              "right": 521,
+              "size": 44371
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        },
+        "1": {
+          "adaptive": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 56,
+              "live": 192,
+              "missing": 0,
+              "pairs": 151,
+              "right": 577,
+              "size": 43947
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 88,
+              "live": 192,
+              "missing": 0,
+              "pairs": 191,
+              "right": 662,
+              "size": 43662
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 136,
+              "live": 192,
+              "missing": 0,
+              "pairs": 240,
+              "right": 716,
+              "size": 43474
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 21,
+              "live": 192,
+              "missing": 0,
+              "pairs": 110,
+              "right": 524,
+              "size": 44368
+            },
+            "consumed": {
+              "total": 1242
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 45,
+              "live": 192,
+              "missing": 0,
+              "pairs": 139,
+              "right": 555,
+              "size": 43919
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 85,
+              "live": 192,
+              "missing": 0,
+              "pairs": 188,
+              "right": 649,
+              "size": 43703
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 115,
+              "live": 192,
+              "missing": 0,
+              "pairs": 218,
+              "right": 693,
+              "size": 43516
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 24,
+              "live": 192,
+              "missing": 0,
+              "pairs": 112,
+              "right": 521,
+              "size": 44388
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 54,
+              "live": 192,
+              "missing": 0,
+              "pairs": 147,
+              "right": 578,
+              "size": 43947
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 85,
+              "live": 192,
+              "missing": 0,
+              "pairs": 188,
+              "right": 661,
+              "size": 43641
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 140,
+              "live": 192,
+              "missing": 0,
+              "pairs": 245,
+              "right": 729,
+              "size": 43471
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 21,
+              "live": 192,
+              "missing": 0,
+              "pairs": 110,
+              "right": 525,
+              "size": 44379
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        }
+      },
+      "d4": {
+        "0": {
+          "adaptive": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 52,
+              "live": 192,
+              "missing": 0,
+              "pairs": 147,
+              "right": 572,
+              "size": 43979
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 88,
+              "live": 192,
+              "missing": 0,
+              "pairs": 191,
+              "right": 653,
+              "size": 43664
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 134,
+              "live": 192,
+              "missing": 0,
+              "pairs": 238,
+              "right": 716,
+              "size": 43512
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 23,
+              "live": 192,
+              "missing": 0,
+              "pairs": 109,
+              "right": 517,
+              "size": 44405
+            },
+            "consumed": {
+              "total": 1246
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 45,
+              "live": 192,
+              "missing": 0,
+              "pairs": 131,
+              "right": 546,
+              "size": 43939
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 54,
+              "live": 192,
+              "missing": 0,
+              "pairs": 154,
+              "right": 594,
+              "size": 43769
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 73,
+              "live": 192,
+              "missing": 0,
+              "pairs": 181,
+              "right": 644,
+              "size": 43547
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 18,
+              "live": 192,
+              "missing": 0,
+              "pairs": 99,
+              "right": 493,
+              "size": 44416
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 53,
+              "live": 192,
+              "missing": 0,
+              "pairs": 147,
+              "right": 570,
+              "size": 43995
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 93,
+              "live": 192,
+              "missing": 0,
+              "pairs": 200,
+              "right": 664,
+              "size": 43706
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 140,
+              "live": 192,
+              "missing": 0,
+              "pairs": 241,
+              "right": 725,
+              "size": 43484
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 23,
+              "live": 192,
+              "missing": 0,
+              "pairs": 109,
+              "right": 517,
+              "size": 44405
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        },
+        "1": {
+          "adaptive": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 52,
+              "live": 192,
+              "missing": 0,
+              "pairs": 140,
+              "right": 567,
+              "size": 43917
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 77,
+              "live": 192,
+              "missing": 0,
+              "pairs": 176,
+              "right": 637,
+              "size": 43695
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 133,
+              "live": 192,
+              "missing": 0,
+              "pairs": 232,
+              "right": 706,
+              "size": 43475
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 22,
+              "live": 192,
+              "missing": 0,
+              "pairs": 111,
+              "right": 524,
+              "size": 44369
+            },
+            "consumed": {
+              "total": 1226
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 49,
+              "live": 192,
+              "missing": 0,
+              "pairs": 139,
+              "right": 563,
+              "size": 43969
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 59,
+              "live": 192,
+              "missing": 0,
+              "pairs": 154,
+              "right": 598,
+              "size": 43649
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 94,
+              "live": 192,
+              "missing": 0,
+              "pairs": 194,
+              "right": 659,
+              "size": 43514
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 28,
+              "live": 192,
+              "missing": 0,
+              "pairs": 111,
+              "right": 515,
+              "size": 44402
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 50,
+              "live": 192,
+              "missing": 0,
+              "pairs": 139,
+              "right": 570,
+              "size": 43927
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 87,
+              "live": 192,
+              "missing": 0,
+              "pairs": 190,
+              "right": 657,
+              "size": 43657
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 139,
+              "live": 192,
+              "missing": 0,
+              "pairs": 241,
+              "right": 722,
+              "size": 43475
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 22,
+              "live": 192,
+              "missing": 0,
+              "pairs": 111,
+              "right": 524,
+              "size": 44369
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        }
+      },
+      "d8": {
+        "0": {
+          "adaptive": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 46,
+              "live": 192,
+              "missing": 0,
+              "pairs": 140,
+              "right": 581,
+              "size": 44042
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 67,
+              "live": 192,
+              "missing": 0,
+              "pairs": 169,
+              "right": 635,
+              "size": 43686
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 109,
+              "live": 192,
+              "missing": 0,
+              "pairs": 211,
+              "right": 684,
+              "size": 43480
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 21,
+              "live": 192,
+              "missing": 0,
+              "pairs": 114,
+              "right": 518,
+              "size": 44367
+            },
+            "consumed": {
+              "total": 1274
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 27,
+              "live": 192,
+              "missing": 0,
+              "pairs": 111,
+              "right": 524,
+              "size": 43970
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 41,
+              "live": 192,
+              "missing": 0,
+              "pairs": 133,
+              "right": 552,
+              "size": 43706
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 64,
+              "live": 192,
+              "missing": 0,
+              "pairs": 159,
+              "right": 599,
+              "size": 43583
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 21,
+              "live": 192,
+              "missing": 0,
+              "pairs": 104,
+              "right": 505,
+              "size": 44420
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 46,
+              "live": 192,
+              "missing": 0,
+              "pairs": 138,
+              "right": 575,
+              "size": 44042
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 72,
+              "live": 192,
+              "missing": 0,
+              "pairs": 175,
+              "right": 644,
+              "size": 43732
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 109,
+              "live": 192,
+              "missing": 0,
+              "pairs": 213,
+              "right": 686,
+              "size": 43514
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 20,
+              "live": 192,
+              "missing": 0,
+              "pairs": 113,
+              "right": 517,
+              "size": 44367
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        },
+        "1": {
+          "adaptive": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 41,
+              "live": 192,
+              "missing": 0,
+              "pairs": 132,
+              "right": 552,
+              "size": 43956
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 58,
+              "live": 192,
+              "missing": 0,
+              "pairs": 156,
+              "right": 604,
+              "size": 43780
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 73,
+              "live": 192,
+              "missing": 0,
+              "pairs": 173,
+              "right": 630,
+              "size": 43463
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 26,
+              "live": 192,
+              "missing": 0,
+              "pairs": 115,
+              "right": 523,
+              "size": 44437
+            },
+            "consumed": {
+              "total": 1254
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 29,
+              "live": 192,
+              "missing": 0,
+              "pairs": 115,
+              "right": 519,
+              "size": 43940
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 44,
+              "live": 192,
+              "missing": 0,
+              "pairs": 141,
+              "right": 566,
+              "size": 43693
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 57,
+              "live": 192,
+              "missing": 0,
+              "pairs": 161,
+              "right": 610,
+              "size": 43553
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 14,
+              "live": 192,
+              "missing": 0,
+              "pairs": 91,
+              "right": 467,
+              "size": 44428
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 49,
+              "live": 192,
+              "missing": 0,
+              "pairs": 143,
+              "right": 565,
+              "size": 43979
+            },
+            "24": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 68,
+              "live": 192,
+              "missing": 0,
+              "pairs": 172,
+              "right": 634,
+              "size": 43743
+            },
+            "32": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 88,
+              "live": 192,
+              "missing": 0,
+              "pairs": 194,
+              "right": 657,
+              "size": 43486
+            },
+            "8": {
+              "changed": 384,
+              "extra": 0,
+              "hit": 21,
+              "live": 192,
+              "missing": 0,
+              "pairs": 109,
+              "right": 514,
+              "size": 44415
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        }
+      }
+    },
+    "283000": {
+      "clean": {
+        "0": {
+          "adaptive": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 44,
+              "live": 192,
+              "missing": 0,
+              "pairs": 141,
+              "right": 598,
+              "size": 43930
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 92,
+              "live": 192,
+              "missing": 0,
+              "pairs": 199,
+              "right": 673,
+              "size": 43684
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 142,
+              "live": 192,
+              "missing": 0,
+              "pairs": 250,
+              "right": 737,
+              "size": 43503
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 28,
+              "live": 192,
+              "missing": 0,
+              "pairs": 113,
+              "right": 529,
+              "size": 44336
+            },
+            "consumed": {
+              "total": 1222
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 44,
+              "live": 192,
+              "missing": 0,
+              "pairs": 141,
+              "right": 598,
+              "size": 43930
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 92,
+              "live": 192,
+              "missing": 0,
+              "pairs": 199,
+              "right": 673,
+              "size": 43684
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 142,
+              "live": 192,
+              "missing": 0,
+              "pairs": 250,
+              "right": 737,
+              "size": 43503
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 28,
+              "live": 192,
+              "missing": 0,
+              "pairs": 113,
+              "right": 529,
+              "size": 44336
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 44,
+              "live": 192,
+              "missing": 0,
+              "pairs": 141,
+              "right": 598,
+              "size": 43930
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 92,
+              "live": 192,
+              "missing": 0,
+              "pairs": 199,
+              "right": 673,
+              "size": 43684
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 142,
+              "live": 192,
+              "missing": 0,
+              "pairs": 250,
+              "right": 737,
+              "size": 43503
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 28,
+              "live": 192,
+              "missing": 0,
+              "pairs": 113,
+              "right": 529,
+              "size": 44336
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        }
+      },
+      "d2": {
+        "0": {
+          "adaptive": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 42,
+              "live": 192,
+              "missing": 0,
+              "pairs": 140,
+              "right": 595,
+              "size": 43932
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 86,
+              "live": 192,
+              "missing": 0,
+              "pairs": 194,
+              "right": 669,
+              "size": 43687
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 134,
+              "live": 192,
+              "missing": 0,
+              "pairs": 244,
+              "right": 732,
+              "size": 43535
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 28,
+              "live": 192,
+              "missing": 0,
+              "pairs": 111,
+              "right": 525,
+              "size": 44337
+            },
+            "consumed": {
+              "total": 1246
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 36,
+              "live": 192,
+              "missing": 0,
+              "pairs": 139,
+              "right": 583,
+              "size": 43913
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 68,
+              "live": 192,
+              "missing": 0,
+              "pairs": 179,
+              "right": 642,
+              "size": 43686
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 123,
+              "live": 192,
+              "missing": 0,
+              "pairs": 228,
+              "right": 707,
+              "size": 43509
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 30,
+              "live": 192,
+              "missing": 0,
+              "pairs": 114,
+              "right": 528,
+              "size": 44427
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 44,
+              "live": 192,
+              "missing": 0,
+              "pairs": 141,
+              "right": 599,
+              "size": 43944
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 91,
+              "live": 192,
+              "missing": 0,
+              "pairs": 198,
+              "right": 673,
+              "size": 43691
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 143,
+              "live": 192,
+              "missing": 0,
+              "pairs": 250,
+              "right": 737,
+              "size": 43518
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 28,
+              "live": 192,
+              "missing": 0,
+              "pairs": 111,
+              "right": 525,
+              "size": 44337
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        },
+        "1": {
+          "adaptive": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 41,
+              "live": 192,
+              "missing": 0,
+              "pairs": 140,
+              "right": 596,
+              "size": 43997
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 93,
+              "live": 192,
+              "missing": 0,
+              "pairs": 201,
+              "right": 674,
+              "size": 43684
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 132,
+              "live": 192,
+              "missing": 0,
+              "pairs": 246,
+              "right": 738,
+              "size": 43537
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 27,
+              "live": 190,
+              "missing": 44,
+              "pairs": 110,
+              "right": 508,
+              "size": 44322
+            },
+            "consumed": {
+              "total": 1236
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 49,
+              "live": 192,
+              "missing": 0,
+              "pairs": 140,
+              "right": 590,
+              "size": 43923
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 86,
+              "live": 192,
+              "missing": 0,
+              "pairs": 187,
+              "right": 655,
+              "size": 43665
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 100,
+              "live": 192,
+              "missing": 0,
+              "pairs": 205,
+              "right": 685,
+              "size": 43545
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 25,
+              "live": 192,
+              "missing": 0,
+              "pairs": 110,
+              "right": 523,
+              "size": 44335
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 40,
+              "live": 192,
+              "missing": 0,
+              "pairs": 137,
+              "right": 593,
+              "size": 43991
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 94,
+              "live": 192,
+              "missing": 0,
+              "pairs": 199,
+              "right": 668,
+              "size": 43702
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 139,
+              "live": 192,
+              "missing": 0,
+              "pairs": 249,
+              "right": 737,
+              "size": 43521
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 27,
+              "live": 190,
+              "missing": 44,
+              "pairs": 110,
+              "right": 507,
+              "size": 44323
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        }
+      },
+      "d4": {
+        "0": {
+          "adaptive": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 48,
+              "live": 192,
+              "missing": 0,
+              "pairs": 145,
+              "right": 592,
+              "size": 44001
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 89,
+              "live": 192,
+              "missing": 0,
+              "pairs": 202,
+              "right": 674,
+              "size": 43723
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 119,
+              "live": 192,
+              "missing": 0,
+              "pairs": 229,
+              "right": 710,
+              "size": 43487
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 26,
+              "live": 192,
+              "missing": 0,
+              "pairs": 113,
+              "right": 528,
+              "size": 44339
+            },
+            "consumed": {
+              "total": 1218
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 42,
+              "live": 192,
+              "missing": 0,
+              "pairs": 132,
+              "right": 580,
+              "size": 43916
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 83,
+              "live": 192,
+              "missing": 0,
+              "pairs": 194,
+              "right": 657,
+              "size": 43643
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 109,
+              "live": 192,
+              "missing": 0,
+              "pairs": 213,
+              "right": 682,
+              "size": 43448
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 21,
+              "live": 192,
+              "missing": 0,
+              "pairs": 106,
+              "right": 515,
+              "size": 44376
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 44,
+              "live": 192,
+              "missing": 0,
+              "pairs": 140,
+              "right": 583,
+              "size": 44000
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 87,
+              "live": 192,
+              "missing": 0,
+              "pairs": 198,
+              "right": 672,
+              "size": 43722
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 127,
+              "live": 192,
+              "missing": 0,
+              "pairs": 234,
+              "right": 720,
+              "size": 43497
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 27,
+              "live": 192,
+              "missing": 0,
+              "pairs": 114,
+              "right": 530,
+              "size": 44338
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        },
+        "1": {
+          "adaptive": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 38,
+              "live": 192,
+              "missing": 0,
+              "pairs": 132,
+              "right": 582,
+              "size": 43994
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 98,
+              "live": 192,
+              "missing": 0,
+              "pairs": 207,
+              "right": 674,
+              "size": 43684
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 125,
+              "live": 192,
+              "missing": 0,
+              "pairs": 233,
+              "right": 714,
+              "size": 43452
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 18,
+              "live": 189,
+              "missing": 46,
+              "pairs": 100,
+              "right": 503,
+              "size": 44309
+            },
+            "consumed": {
+              "total": 1264
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 34,
+              "live": 192,
+              "missing": 0,
+              "pairs": 126,
+              "right": 562,
+              "size": 43937
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 67,
+              "live": 192,
+              "missing": 0,
+              "pairs": 166,
+              "right": 629,
+              "size": 43662
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 88,
+              "live": 192,
+              "missing": 0,
+              "pairs": 188,
+              "right": 651,
+              "size": 43486
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 21,
+              "live": 192,
+              "missing": 0,
+              "pairs": 103,
+              "right": 502,
+              "size": 44392
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 38,
+              "live": 192,
+              "missing": 0,
+              "pairs": 132,
+              "right": 582,
+              "size": 43994
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 97,
+              "live": 192,
+              "missing": 0,
+              "pairs": 203,
+              "right": 671,
+              "size": 43713
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 128,
+              "live": 192,
+              "missing": 0,
+              "pairs": 236,
+              "right": 723,
+              "size": 43490
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 18,
+              "live": 189,
+              "missing": 46,
+              "pairs": 100,
+              "right": 503,
+              "size": 44309
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        }
+      },
+      "d8": {
+        "0": {
+          "adaptive": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 34,
+              "live": 192,
+              "missing": 0,
+              "pairs": 119,
+              "right": 557,
+              "size": 43967
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 41,
+              "live": 192,
+              "missing": 0,
+              "pairs": 136,
+              "right": 588,
+              "size": 43692
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 86,
+              "live": 192,
+              "missing": 0,
+              "pairs": 192,
+              "right": 660,
+              "size": 43517
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 12,
+              "live": 190,
+              "missing": 40,
+              "pairs": 91,
+              "right": 494,
+              "size": 44383
+            },
+            "consumed": {
+              "total": 1268
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 32,
+              "live": 192,
+              "missing": 0,
+              "pairs": 116,
+              "right": 540,
+              "size": 43997
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 36,
+              "live": 192,
+              "missing": 0,
+              "pairs": 126,
+              "right": 552,
+              "size": 43707
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 72,
+              "live": 192,
+              "missing": 0,
+              "pairs": 170,
+              "right": 617,
+              "size": 43543
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 11,
+              "live": 192,
+              "missing": 0,
+              "pairs": 89,
+              "right": 494,
+              "size": 44490
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 40,
+              "live": 192,
+              "missing": 0,
+              "pairs": 128,
+              "right": 568,
+              "size": 43988
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 45,
+              "live": 192,
+              "missing": 0,
+              "pairs": 138,
+              "right": 588,
+              "size": 43687
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 85,
+              "live": 192,
+              "missing": 0,
+              "pairs": 185,
+              "right": 650,
+              "size": 43520
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 12,
+              "live": 190,
+              "missing": 40,
+              "pairs": 91,
+              "right": 493,
+              "size": 44404
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        },
+        "1": {
+          "adaptive": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 44,
+              "live": 192,
+              "missing": 0,
+              "pairs": 139,
+              "right": 582,
+              "size": 43983
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 79,
+              "live": 192,
+              "missing": 0,
+              "pairs": 185,
+              "right": 655,
+              "size": 43720
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 114,
+              "live": 192,
+              "missing": 0,
+              "pairs": 220,
+              "right": 701,
+              "size": 43524
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 29,
+              "live": 187,
+              "missing": 80,
+              "pairs": 115,
+              "right": 512,
+              "size": 44418
+            },
+            "consumed": {
+              "total": 1270
+            }
+          },
+          "single": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 29,
+              "live": 192,
+              "missing": 0,
+              "pairs": 128,
+              "right": 555,
+              "size": 43973
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 54,
+              "live": 192,
+              "missing": 0,
+              "pairs": 150,
+              "right": 583,
+              "size": 43644
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 83,
+              "live": 192,
+              "missing": 0,
+              "pairs": 181,
+              "right": 638,
+              "size": 43540
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 23,
+              "live": 192,
+              "missing": 0,
+              "pairs": 101,
+              "right": 494,
+              "size": 44508
+            },
+            "consumed": {
+              "total": 512
+            }
+          },
+          "triple": {
+            "16": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 45,
+              "live": 192,
+              "missing": 0,
+              "pairs": 139,
+              "right": 589,
+              "size": 43958
+            },
+            "24": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 86,
+              "live": 192,
+              "missing": 0,
+              "pairs": 190,
+              "right": 662,
+              "size": 43751
+            },
+            "32": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 110,
+              "live": 192,
+              "missing": 0,
+              "pairs": 218,
+              "right": 691,
+              "size": 43508
+            },
+            "8": {
+              "changed": 380,
+              "extra": 0,
+              "hit": 29,
+              "live": 187,
+              "missing": 80,
+              "pairs": 115,
+              "right": 512,
+              "size": 44418
+            },
+            "consumed": {
+              "total": 1536
+            }
+          }
+        }
+      }
+    }
+  },
+  "keep": false
+}
