@@ -4,6 +4,8 @@
 
 ## Core 持续学习研究
 
+**[T1422 · 候选题反馈定期出错与小预算下熵选是否保持领先](research/asknoise_1422/REVIEW.md)**　反馈受损后熵选 32 轮只答对 179、196/512 对（干净 250、250），容忍判据两套均未通过，五项判据未全部通过。附[独立复算](research/asknoise_1422/audit.py)和[逐例对照](research/asknoise_1422/results/decisions.json.gz)。
+
 **[T1421 · 逐轮先选题再取所选反馈，比较相同反馈数下的学习效率](research/picknext_1421/REVIEW.md)**　逐轮先选题、再只取所选题的最终反馈后，两套起点在 96 次反馈时熵选答对 511、509/512 对，高于同量随机的 381、388 对和首项对照的 389、404 对；48 次反馈时为 362、342 对。附[独立复算](research/picknext_1421/audit.py)和[逐例对照](research/picknext_1421/results/decisions.json.gz)。
 
 **[T1420 · 跨进程恢复名称表与在线矩阵，隔离教学和末测](research/stateonly_1420/REVIEW.md)**　学到一半后换进程继续，两套终点状态均与连续学习逐字节一致，独立读回均答对 512/512 对。附[独立复算](research/stateonly_1420/audit.py)和[逐例对照](research/stateonly_1420/results/decisions.json.gz)。

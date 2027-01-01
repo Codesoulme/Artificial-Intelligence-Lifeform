@@ -1,0 +1,142 @@
+[
+  {
+    "name": "fitmain-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 0.7619548998773098,
+    "cpu": 0.65625,
+    "gap_ms": 39.49839994311333,
+    "job_peak_bytes": 39604224,
+    "error": null
+  },
+  {
+    "name": "probemain-282000-clean-active-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 3.855289800092578,
+    "cpu": 3.421875,
+    "gap_ms": 38.21210004389286,
+    "job_peak_bytes": 87838720,
+    "error": null
+  },
+  {
+    "name": "probemain-282000-clean-random-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 3.337460500188172,
+    "cpu": 2.984375,
+    "gap_ms": 38.512300001457334,
+    "job_peak_bytes": 92385280,
+    "error": null
+  },
+  {
+    "name": "probemain-282000-clean-first-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 3.3625360000878572,
+    "cpu": 2.984375,
+    "gap_ms": 45.25989992544055,
+    "job_peak_bytes": 88002560,
+    "error": null
+  },
+  {
+    "name": "probemain-282000-noisy-active-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 3.877173600019887,
+    "cpu": 3.59375,
+    "gap_ms": 38.58739999122918,
+    "job_peak_bytes": 88281088,
+    "error": null
+  },
+  {
+    "name": "probemain-282000-noisy-random-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 3.125477099791169,
+    "cpu": 2.84375,
+    "gap_ms": 39.103500079363585,
+    "job_peak_bytes": 91779072,
+    "error": null
+  },
+  {
+    "name": "probemain-282000-noisy-first-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 3.0750365001149476,
+    "cpu": 2.6875,
+    "gap_ms": 40.09550018236041,
+    "job_peak_bytes": 87932928,
+    "error": null
+  },
+  {
+    "name": "probemain-283000-clean-active-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 3.545466300100088,
+    "cpu": 3.265625,
+    "gap_ms": 40.080200182273984,
+    "job_peak_bytes": 87908352,
+    "error": null
+  },
+  {
+    "name": "probemain-283000-clean-random-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 3.0401973999105394,
+    "cpu": 2.8125,
+    "gap_ms": 39.02989998459816,
+    "job_peak_bytes": 91742208,
+    "error": null
+  },
+  {
+    "name": "probemain-283000-clean-first-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 3.042327100178227,
+    "cpu": 2.671875,
+    "gap_ms": 44.00270013138652,
+    "job_peak_bytes": 86740992,
+    "error": null
+  },
+  {
+    "name": "probemain-283000-noisy-active-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 3.703796199988574,
+    "cpu": 3.46875,
+    "gap_ms": 40.04459991119802,
+    "job_peak_bytes": 88113152,
+    "error": null
+  },
+  {
+    "name": "probemain-283000-noisy-random-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 3.084155200049281,
+    "cpu": 2.703125,
+    "gap_ms": 39.55879993736744,
+    "job_peak_bytes": 92303360,
+    "error": null
+  },
+  {
+    "name": "probemain-283000-noisy-first-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 3.0115912999026477,
+    "cpu": 2.703125,
+    "gap_ms": 37.96200011856854,
+    "job_peak_bytes": 88641536,
+    "error": null
+  },
+  {
+    "name": "scoremain-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1422-psutil-25ms",
+    "wall": 1.0238568999338895,
+    "cpu": 0.921875,
+    "gap_ms": 44.55360001884401,
+    "job_peak_bytes": 46419968,
+    "error": null
+  }
+]

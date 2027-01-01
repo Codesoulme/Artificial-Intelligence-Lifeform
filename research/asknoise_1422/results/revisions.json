@@ -1,0 +1,16 @@
+{
+  "a": {
+    "design.lock": {
+      "PLAN.md": "c2e17aba01a60bb4b70eb27efc9b70125b592cc1ccaf18d966910f337a6c4d2b",
+      "audit.py": "a48f617e671b21314935f6d761df615c2f105056ffe54624f81684b1c00c695b",
+      "learner.py": "c3532f0a7f5dbbc04cff641b1206c8133850ce51813c3742a86401f230ed4bb3",
+      "probe.py": "ff0f2c9dcd55dc87831b686d4356a94f8ff56672c9f7060e24314c586422054f",
+      "score.py": "815185160b45d496509c8ada6b4c683d222da0f56336300e83d57c80b8005bb8",
+      "supervise.py": "c832335a6c8d1f6471bd28369ae213c48e3cab2b8ba3d11c727c0a946643c7ef",
+      "train.py": "55a8eaee97dd92b7e60f7da5462ffac1ccc3912eacbba89f0cc71ece85987f06"
+    }
+  },
+  "b": {
+    "note": "audit.py 首次运行因局部汇总字典 data 与导入的 data 函数重名报错（NameError），把局部字典改名为 block；未改任何数据、输出或判据，修正后复算在 results 与 check-1422 均通过"
+  }
+}
