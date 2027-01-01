@@ -1,0 +1,16 @@
+{
+  "a": {
+    "design.lock": {
+      "PLAN.md": "bcf8e4804f3633f74774011fc85da26373c253ecd4ecaf7d29b92221cede1c1f",
+      "audit.py": "350cde323b4b91bc81879ee0edb86153ac7b7306ec7e243a3b6aca9b93e09193",
+      "learner.py": "63873125fb4aac1dadae26883e13096b183c9bf796a4810b38bba46076590f47",
+      "probe.py": "fe2f8dbc0be3baac1bebc233c0fb87c4d584e055bd09b7579a6073a4859778d1",
+      "score.py": "6b8bbc774075b9e4b41067a55c4c752bdafeb09b799c7a35cbebd4fe6099ffdd",
+      "supervise.py": "4c2a8cb5e10b619cc29678b79a4b02e51a5ff19e68c32335b1aea10b84bb2e3d",
+      "train.py": "3e2d3ef1798ef35024e61df01fd08d28bb7c13274acccbbfd73d35ca4a320c0e"
+    }
+  },
+  "b": {
+    "note": "首次正式运行与预检后独立复算在 d2 图 1 三次规则第 7 轮报矩阵差 0.705：probe.py 把三次规则无多数的弃权车道在发给子进程时编码成反馈 0 而不是 -1，教学会话因此把弃权车道当成答案 0 写入；改为原样发送 -1（learner.py 本就支持负值跳过登记与更新），删除旧产物并重做预检与全部 30 次正式作业、打分与重复，本文与仓库只保留修正后的结果"
+  }
+}

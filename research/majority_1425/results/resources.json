@@ -1,0 +1,302 @@
+[
+  {
+    "name": "fitmain-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 1.2851217000279576,
+    "cpu": 1.140625,
+    "gap_ms": 48.09060017578304,
+    "job_peak_bytes": 39047168,
+    "error": null
+  },
+  {
+    "name": "probe-282000-clean-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 6.458379999967292,
+    "cpu": 5.4375,
+    "gap_ms": 63.809100072830915,
+    "job_peak_bytes": 88215552,
+    "error": null
+  },
+  {
+    "name": "probe-282000-d2-0-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 6.0563838998787105,
+    "cpu": 5.328125,
+    "gap_ms": 66.54799985699356,
+    "job_peak_bytes": 87789568,
+    "error": null
+  },
+  {
+    "name": "probe-282000-d2-1-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 6.804340000031516,
+    "cpu": 5.859375,
+    "gap_ms": 65.9910999238491,
+    "job_peak_bytes": 87969792,
+    "error": null
+  },
+  {
+    "name": "probe-282000-d4-0-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 6.270204699831083,
+    "cpu": 5.59375,
+    "gap_ms": 54.18119998648763,
+    "job_peak_bytes": 87625728,
+    "error": null
+  },
+  {
+    "name": "probe-282000-d4-1-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 6.1971705998294055,
+    "cpu": 5.40625,
+    "gap_ms": 50.15820008702576,
+    "job_peak_bytes": 87638016,
+    "error": null
+  },
+  {
+    "name": "probe-282000-d8-0-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 6.37118859984912,
+    "cpu": 5.265625,
+    "gap_ms": 79.18529980815947,
+    "job_peak_bytes": 88408064,
+    "error": null
+  },
+  {
+    "name": "probe-282000-d8-1-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 5.663473499938846,
+    "cpu": 4.921875,
+    "gap_ms": 44.63150002993643,
+    "job_peak_bytes": 87449600,
+    "error": null
+  },
+  {
+    "name": "probe-282000-clean-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 5.359258399810642,
+    "cpu": 4.625,
+    "gap_ms": 61.954200034961104,
+    "job_peak_bytes": 87302144,
+    "error": null
+  },
+  {
+    "name": "probe-282000-d2-0-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 4.566324000013992,
+    "cpu": 3.890625,
+    "gap_ms": 64.7140999790281,
+    "job_peak_bytes": 87834624,
+    "error": null
+  },
+  {
+    "name": "probe-282000-d2-1-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 5.032607499975711,
+    "cpu": 4.21875,
+    "gap_ms": 48.21619996801019,
+    "job_peak_bytes": 88371200,
+    "error": null
+  },
+  {
+    "name": "probe-282000-d4-0-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 5.469704600051045,
+    "cpu": 4.671875,
+    "gap_ms": 82.37009984441102,
+    "job_peak_bytes": 88440832,
+    "error": null
+  },
+  {
+    "name": "probe-282000-d4-1-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 4.7262705999892205,
+    "cpu": 4.265625,
+    "gap_ms": 42.62920003384352,
+    "job_peak_bytes": 86933504,
+    "error": null
+  },
+  {
+    "name": "probe-282000-d8-0-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 5.347542900126427,
+    "cpu": 4.875,
+    "gap_ms": 47.2244000993669,
+    "job_peak_bytes": 87822336,
+    "error": null
+  },
+  {
+    "name": "probe-282000-d8-1-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 4.709254499990493,
+    "cpu": 4.234375,
+    "gap_ms": 54.05310005880892,
+    "job_peak_bytes": 88162304,
+    "error": null
+  },
+  {
+    "name": "probe-283000-clean-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 4.8344898000359535,
+    "cpu": 4.359375,
+    "gap_ms": 48.70180017314851,
+    "job_peak_bytes": 89153536,
+    "error": null
+  },
+  {
+    "name": "probe-283000-d2-0-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 5.631700099911541,
+    "cpu": 4.921875,
+    "gap_ms": 62.72599985823035,
+    "job_peak_bytes": 88440832,
+    "error": null
+  },
+  {
+    "name": "probe-283000-d2-1-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 4.595626299967989,
+    "cpu": 4.046875,
+    "gap_ms": 50.01919995993376,
+    "job_peak_bytes": 87842816,
+    "error": null
+  },
+  {
+    "name": "probe-283000-d4-0-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 4.038537299958989,
+    "cpu": 3.75,
+    "gap_ms": 40.56910006329417,
+    "job_peak_bytes": 88088576,
+    "error": null
+  },
+  {
+    "name": "probe-283000-d4-1-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 4.025999600067735,
+    "cpu": 3.640625,
+    "gap_ms": 39.55850005149841,
+    "job_peak_bytes": 87617536,
+    "error": null
+  },
+  {
+    "name": "probe-283000-d8-0-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 4.54848670004867,
+    "cpu": 4.03125,
+    "gap_ms": 45.744000002741814,
+    "job_peak_bytes": 87277568,
+    "error": null
+  },
+  {
+    "name": "probe-283000-d8-1-single",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 5.740452199941501,
+    "cpu": 4.859375,
+    "gap_ms": 104.14279997348785,
+    "job_peak_bytes": 87900160,
+    "error": null
+  },
+  {
+    "name": "probe-283000-clean-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 6.715868699830025,
+    "cpu": 5.40625,
+    "gap_ms": 88.62140006385744,
+    "job_peak_bytes": 88666112,
+    "error": null
+  },
+  {
+    "name": "probe-283000-d2-0-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 6.481953999958932,
+    "cpu": 5.71875,
+    "gap_ms": 56.27409997396171,
+    "job_peak_bytes": 87166976,
+    "error": null
+  },
+  {
+    "name": "probe-283000-d2-1-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 6.7380611000116915,
+    "cpu": 6.03125,
+    "gap_ms": 57.534300023689866,
+    "job_peak_bytes": 87957504,
+    "error": null
+  },
+  {
+    "name": "probe-283000-d4-0-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 4.701649599941447,
+    "cpu": 4.28125,
+    "gap_ms": 43.831200106069446,
+    "job_peak_bytes": 88449024,
+    "error": null
+  },
+  {
+    "name": "probe-283000-d4-1-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 4.350267099915072,
+    "cpu": 3.953125,
+    "gap_ms": 65.81830000504851,
+    "job_peak_bytes": 88141824,
+    "error": null
+  },
+  {
+    "name": "probe-283000-d8-0-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 4.627262599999085,
+    "cpu": 4.140625,
+    "gap_ms": 44.367800001055,
+    "job_peak_bytes": 87871488,
+    "error": null
+  },
+  {
+    "name": "probe-283000-d8-1-triple",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 3.9563788999803364,
+    "cpu": 3.65625,
+    "gap_ms": 43.04710007272661,
+    "job_peak_bytes": 88068096,
+    "error": null
+  },
+  {
+    "name": "scoremain-0",
+    "attempt": "a",
+    "supervisor": "monitored-launch-1425-psutil-25ms",
+    "wall": 1.2893471999559551,
+    "cpu": 1.078125,
+    "gap_ms": 41.591000044718385,
+    "job_peak_bytes": 45834240,
+    "error": null
+  }
+]
