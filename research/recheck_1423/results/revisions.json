@@ -1,0 +1,22 @@
+{
+  "a": {
+    "design.lock": {
+      "PLAN.md": "7de609643535adabf51cb008bcc7ce0b65f23b9bccf5c90dc5cf93394ba96fe8",
+      "audit.py": "5379167478063ecd7cc96bab9b2414ea21bcd47f774f59b70683d1db9ac36a12",
+      "learner.py": "16a6d856a59c651c82b5d27a8af918522a592ac3febf7f7d43df32a370c4ca8d",
+      "probe.py": "1c89ad857a9f1126c471fb3c4fb9153cf681248909ef949ce7a4a4c000d8f588",
+      "score.py": "04b3634abb86cfb17e69645ea7c32daf113af2326773ae27bb0a2ab6626dd99e",
+      "supervise.py": "e7eee2736c4b228803f9c3647a0f91c4ea2ca61ddc55458b39cff69b6c420b12",
+      "train.py": "74b1f81d06e68d6a7281d12132b0363f3377756e6b6b138634898d0ebb7bc6c3"
+    }
+  },
+  "b": {
+    "note": "learner.py 为按车道掩码教学改成逐车道更新后，首次正式运行前的预检发现干净条件成绩骤降（32 轮 86、95 对而 T1422 同条件为 250）；原因是 update(matrix,...) 传入全部 16 条车道的矩阵而 k 只有 1 条车道，广播后一次更新污染了全部车道。改为 update(matrix[i:i+1],...)，重做预检（干净 253 对）后清空 results 并重跑全部 20 次正式学习、打分与重复，本文与仓库只保留修正后的产物"
+  },
+  "c": {
+    "note": "probe.py 给两次规则的 teach 增加车道掩码字段 mask（形状 1×16）；learner.py 的 teach 支持可选 mask，未置位的车道不登记、不更新。干净条件下两次规则与一次规则状态逐字节一致，作为干净等价判据"
+  },
+  "d": {
+    "note": "score.py 与 audit.py 汇总里受损图号原用整数键，与读回 JSON 的字符串键不一致导致自检失败；改为字符串键后无参数自检与复算均通过，已存 score.json 内容与两遍字节一致未受影响"
+  }
+}
