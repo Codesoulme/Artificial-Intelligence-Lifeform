@@ -1,0 +1,8 @@
+{
+  "after": {},
+  "before": {
+    "PLAN.md": "6ebc051c8cd2d1c44166d282a3e910a0f9f6838bae8de0aafb8dd0c377017aa5",
+    "study.py": "71645d6b4e6ba7ed6c9ee758edf8ceaaddbe2e9270e81709661b0aa0fa8553fa",
+    "vote.py": "bea519668e776b0cc593b548757bd8cd5d205007a980d9fc5a25f719a4805ed2"
+  }
+}
