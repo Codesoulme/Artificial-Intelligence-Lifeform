@@ -1,0 +1,2846 @@
+{
+  "decisions": {
+    "gate_one": {
+      "checks": {
+        "each": true,
+        "gain": true,
+        "segments": true
+      },
+      "keep": true
+    },
+    "last_one": {
+      "checks": {
+        "each": true,
+        "gain": true,
+        "segments": true
+      },
+      "keep": true
+    },
+    "mean_one": {
+      "checks": {
+        "each": true,
+        "gain": true,
+        "segments": true
+      },
+      "keep": true
+    }
+  },
+  "dominant": [],
+  "totals": {
+    "shift_block": {
+      "gate": {
+        "bad": 19,
+        "collisions": 16,
+        "focus": 2958,
+        "pairs": 11964,
+        "rest": 9006,
+        "wrong_permutations": 0
+      },
+      "gate_one": {
+        "bad": 5,
+        "collisions": 0,
+        "focus": 3072,
+        "gained": 252,
+        "lost": 16,
+        "near": 0,
+        "pairs": 12200,
+        "rest": 9128,
+        "wrong_permutations": 2
+      },
+      "last": {
+        "bad": 22,
+        "collisions": 19,
+        "focus": 2958,
+        "pairs": 11892,
+        "rest": 8934,
+        "wrong_permutations": 0
+      },
+      "last_one": {
+        "bad": 5,
+        "collisions": 0,
+        "focus": 3072,
+        "gained": 324,
+        "lost": 16,
+        "near": 0,
+        "pairs": 12200,
+        "rest": 9128,
+        "wrong_permutations": 2
+      },
+      "mean": {
+        "bad": 117,
+        "collisions": 57,
+        "focus": 1040,
+        "pairs": 10172,
+        "rest": 9132,
+        "wrong_permutations": 4
+      },
+      "mean_one": {
+        "bad": 104,
+        "collisions": 0,
+        "focus": 1824,
+        "gained": 962,
+        "lost": 94,
+        "near": 0,
+        "pairs": 11040,
+        "rest": 9216,
+        "wrong_permutations": 26
+      }
+    },
+    "shift_clean": {
+      "gate": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      },
+      "gate_one": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "gained": 0,
+        "lost": 0,
+        "near": 0,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      },
+      "last": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      },
+      "last_one": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "gained": 0,
+        "lost": 0,
+        "near": 0,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      },
+      "mean": {
+        "bad": 132,
+        "collisions": 62,
+        "focus": 624,
+        "pairs": 9840,
+        "rest": 9216,
+        "wrong_permutations": 0
+      },
+      "mean_one": {
+        "bad": 144,
+        "collisions": 0,
+        "focus": 1344,
+        "gained": 912,
+        "lost": 192,
+        "near": 0,
+        "pairs": 10560,
+        "rest": 9216,
+        "wrong_permutations": 36
+      }
+    },
+    "shift_iid": {
+      "gate": {
+        "bad": 12,
+        "collisions": 12,
+        "focus": 2946,
+        "pairs": 12114,
+        "rest": 9168,
+        "wrong_permutations": 0
+      },
+      "gate_one": {
+        "bad": 2,
+        "collisions": 0,
+        "focus": 3032,
+        "gained": 150,
+        "lost": 16,
+        "near": 0,
+        "pairs": 12248,
+        "rest": 9216,
+        "wrong_permutations": 1
+      },
+      "last": {
+        "bad": 12,
+        "collisions": 12,
+        "focus": 2946,
+        "pairs": 12102,
+        "rest": 9156,
+        "wrong_permutations": 0
+      },
+      "last_one": {
+        "bad": 2,
+        "collisions": 0,
+        "focus": 3032,
+        "gained": 162,
+        "lost": 16,
+        "near": 0,
+        "pairs": 12248,
+        "rest": 9216,
+        "wrong_permutations": 1
+      },
+      "mean": {
+        "bad": 142,
+        "collisions": 66,
+        "focus": 618,
+        "pairs": 9786,
+        "rest": 9168,
+        "wrong_permutations": 4
+      },
+      "mean_one": {
+        "bad": 148,
+        "collisions": 0,
+        "focus": 1296,
+        "gained": 910,
+        "lost": 184,
+        "near": 0,
+        "pairs": 10512,
+        "rest": 9216,
+        "wrong_permutations": 37
+      }
+    },
+    "stable_block": {
+      "gate": {
+        "bad": 11,
+        "collisions": 8,
+        "focus": 3072,
+        "pairs": 12060,
+        "rest": 8988,
+        "wrong_permutations": 0
+      },
+      "gate_one": {
+        "bad": 4,
+        "collisions": 0,
+        "focus": 3072,
+        "gained": 148,
+        "lost": 0,
+        "near": 0,
+        "pairs": 12208,
+        "rest": 9136,
+        "wrong_permutations": 2
+      },
+      "last": {
+        "bad": 22,
+        "collisions": 18,
+        "focus": 3024,
+        "pairs": 11844,
+        "rest": 8820,
+        "wrong_permutations": 0
+      },
+      "last_one": {
+        "bad": 10,
+        "collisions": 0,
+        "focus": 3032,
+        "gained": 276,
+        "lost": 32,
+        "near": 0,
+        "pairs": 12088,
+        "rest": 9056,
+        "wrong_permutations": 5
+      },
+      "mean": {
+        "bad": 5,
+        "collisions": 4,
+        "focus": 3072,
+        "pairs": 12188,
+        "rest": 9116,
+        "wrong_permutations": 0
+      },
+      "mean_one": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "gained": 100,
+        "lost": 0,
+        "near": 0,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      }
+    },
+    "stable_clean": {
+      "gate": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      },
+      "gate_one": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "gained": 0,
+        "lost": 0,
+        "near": 0,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      },
+      "last": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      },
+      "last_one": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "gained": 0,
+        "lost": 0,
+        "near": 0,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      },
+      "mean": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      },
+      "mean_one": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "gained": 0,
+        "lost": 0,
+        "near": 0,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      }
+    },
+    "stable_iid": {
+      "gate": {
+        "bad": 5,
+        "collisions": 5,
+        "focus": 3036,
+        "pairs": 12228,
+        "rest": 9192,
+        "wrong_permutations": 0
+      },
+      "gate_one": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "gained": 60,
+        "lost": 0,
+        "near": 0,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      },
+      "last": {
+        "bad": 6,
+        "collisions": 6,
+        "focus": 3060,
+        "pairs": 12168,
+        "rest": 9108,
+        "wrong_permutations": 0
+      },
+      "last_one": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "gained": 120,
+        "lost": 0,
+        "near": 0,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      },
+      "mean": {
+        "bad": 5,
+        "collisions": 5,
+        "focus": 3036,
+        "pairs": 12228,
+        "rest": 9192,
+        "wrong_permutations": 0
+      },
+      "mean_one": {
+        "bad": 0,
+        "collisions": 0,
+        "focus": 3072,
+        "gained": 60,
+        "lost": 0,
+        "near": 0,
+        "pairs": 12288,
+        "rest": 9216,
+        "wrong_permutations": 0
+      }
+    }
+  },
+  "worlds": {
+    "841603": {
+      "scores": {
+        "shift_block": {
+          "gate": {
+            "bad": 7,
+            "collisions": 4,
+            "digest": "aaf005fd683aea8a1c917eec6e220a7540896e0ca8a8fd74bc32914fc6857436",
+            "focus": 744,
+            "pairs": 2964,
+            "rest": 2220,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 5,
+            "collisions": 0,
+            "digest": "d324501fa67de816e90bc692633aa31aaa655ab3089a3a981718693127d2b53a",
+            "focus": 768,
+            "gained": 36,
+            "lost": 16,
+            "near": 0,
+            "pairs": 2984,
+            "rest": 2216,
+            "wrong_permutations": 2
+          },
+          "last": {
+            "bad": 8,
+            "collisions": 5,
+            "digest": "ff0c40a9ba5b0fc5a1ceba1a12a3e2a540fb24d2d8b0d8a14abac78569688334",
+            "focus": 744,
+            "pairs": 2940,
+            "rest": 2196,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 5,
+            "collisions": 0,
+            "digest": "d324501fa67de816e90bc692633aa31aaa655ab3089a3a981718693127d2b53a",
+            "focus": 768,
+            "gained": 60,
+            "lost": 16,
+            "near": 0,
+            "pairs": 2984,
+            "rest": 2216,
+            "wrong_permutations": 2
+          },
+          "mean": {
+            "bad": 25,
+            "collisions": 12,
+            "digest": "7940e8c44b9042d459597184a600b5ba07788781e10a5f3deb860eaa64628fb8",
+            "focus": 312,
+            "pairs": 2616,
+            "rest": 2304,
+            "wrong_permutations": 1
+          },
+          "mean_one": {
+            "bad": 20,
+            "collisions": 0,
+            "digest": "98a6c7d1a3517735a2944e48f95e6bd21b073e49459ef2cbd0920637e5628ad4",
+            "focus": 528,
+            "gained": 224,
+            "lost": 8,
+            "near": 0,
+            "pairs": 2832,
+            "rest": 2304,
+            "wrong_permutations": 5
+          }
+        },
+        "shift_clean": {
+          "gate": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "2f82f52c908170c1bd4e641a18600f90f0425a8fd67990323faaecf3dd76bbae",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "2f82f52c908170c1bd4e641a18600f90f0425a8fd67990323faaecf3dd76bbae",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "2f82f52c908170c1bd4e641a18600f90f0425a8fd67990323faaecf3dd76bbae",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "2f82f52c908170c1bd4e641a18600f90f0425a8fd67990323faaecf3dd76bbae",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 32,
+            "collisions": 16,
+            "digest": "dfa53f39dc293b99239bfa804450946856fe26a575b8d7473da6808c468d44f8",
+            "focus": 168,
+            "pairs": 2472,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 24,
+            "collisions": 0,
+            "digest": "943e8fd875e92aa64acc714568199af489c82b14b796ed20a86ca701fa2476a9",
+            "focus": 480,
+            "gained": 352,
+            "lost": 40,
+            "near": 0,
+            "pairs": 2784,
+            "rest": 2304,
+            "wrong_permutations": 6
+          }
+        },
+        "shift_iid": {
+          "gate": {
+            "bad": 4,
+            "collisions": 4,
+            "digest": "4bbc919493371f9f96cc8b5fc04ac81dc168134b62d8d3335c97bd549094fc03",
+            "focus": 738,
+            "pairs": 3018,
+            "rest": 2280,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "2f82f52c908170c1bd4e641a18600f90f0425a8fd67990323faaecf3dd76bbae",
+            "focus": 768,
+            "gained": 54,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 3,
+            "collisions": 3,
+            "digest": "e47457c8d3ebd5006953f58e2c01f50c338ba57f73b7c8ac292daf04101bded0",
+            "focus": 738,
+            "pairs": 3030,
+            "rest": 2292,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "2f82f52c908170c1bd4e641a18600f90f0425a8fd67990323faaecf3dd76bbae",
+            "focus": 768,
+            "gained": 42,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 41,
+            "collisions": 16,
+            "digest": "6721752b911bd30cfc8e05a9a94a53f6fd8d1391fa6d80c9e5728d0a1a685412",
+            "focus": 112,
+            "pairs": 2392,
+            "rest": 2280,
+            "wrong_permutations": 2
+          },
+          "mean_one": {
+            "bad": 40,
+            "collisions": 0,
+            "digest": "b4e3136648459821bfd4d234cf42fa362431032d59af1c5b5699bc50d59baac1",
+            "focus": 288,
+            "gained": 232,
+            "lost": 32,
+            "near": 0,
+            "pairs": 2592,
+            "rest": 2304,
+            "wrong_permutations": 10
+          }
+        },
+        "stable_block": {
+          "gate": {
+            "bad": 3,
+            "collisions": 2,
+            "digest": "00a011343ec5806e2e03a785f091d94783152692cbfe9ab4af3e5b703c34813d",
+            "focus": 768,
+            "pairs": 3020,
+            "rest": 2252,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 2,
+            "collisions": 0,
+            "digest": "686090d623967154c5f5f0fdecfd1d426c858414c3bf182d55d88f7a94055b2e",
+            "focus": 768,
+            "gained": 12,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3032,
+            "rest": 2264,
+            "wrong_permutations": 1
+          },
+          "last": {
+            "bad": 7,
+            "collisions": 5,
+            "digest": "50593f5ec5aa67539cb0dccd0a6ace4463a6b8e304a0df7f9d794ad3c1f419f8",
+            "focus": 720,
+            "pairs": 2932,
+            "rest": 2212,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 4,
+            "collisions": 0,
+            "digest": "1c759e769359da83ad02df9412bd6a97e509d6d71aa6625e91aa9d7e192ace5c",
+            "focus": 728,
+            "gained": 76,
+            "lost": 16,
+            "near": 0,
+            "pairs": 2992,
+            "rest": 2264,
+            "wrong_permutations": 2
+          },
+          "mean": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "48ebdb8586d61af96d4f381572dc3eed4c0f818c0bcc41fc8e4858a0d075a2f9",
+            "focus": 768,
+            "pairs": 3060,
+            "rest": 2292,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "19bc5ff78172fa359c3087a52da26666f0162bcc98c8e97a08a4fd51349aea80",
+            "focus": 768,
+            "gained": 12,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          }
+        },
+        "stable_clean": {
+          "gate": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "19bc5ff78172fa359c3087a52da26666f0162bcc98c8e97a08a4fd51349aea80",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "19bc5ff78172fa359c3087a52da26666f0162bcc98c8e97a08a4fd51349aea80",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "19bc5ff78172fa359c3087a52da26666f0162bcc98c8e97a08a4fd51349aea80",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "19bc5ff78172fa359c3087a52da26666f0162bcc98c8e97a08a4fd51349aea80",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "19bc5ff78172fa359c3087a52da26666f0162bcc98c8e97a08a4fd51349aea80",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "19bc5ff78172fa359c3087a52da26666f0162bcc98c8e97a08a4fd51349aea80",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          }
+        },
+        "stable_iid": {
+          "gate": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "b68d26033d6532b995a9e0642aaff467e5cf90ac9cd6584a5ee57103554088a1",
+            "focus": 768,
+            "pairs": 3060,
+            "rest": 2292,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "19bc5ff78172fa359c3087a52da26666f0162bcc98c8e97a08a4fd51349aea80",
+            "focus": 768,
+            "gained": 12,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "62c51a66828b2fb3c5052567d9a66f783d3b5820d091c44df38e320bbfdec0bf",
+            "focus": 768,
+            "pairs": 3048,
+            "rest": 2280,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "19bc5ff78172fa359c3087a52da26666f0162bcc98c8e97a08a4fd51349aea80",
+            "focus": 768,
+            "gained": 24,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "b68d26033d6532b995a9e0642aaff467e5cf90ac9cd6584a5ee57103554088a1",
+            "focus": 768,
+            "pairs": 3060,
+            "rest": 2292,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "19bc5ff78172fa359c3087a52da26666f0162bcc98c8e97a08a4fd51349aea80",
+            "focus": 768,
+            "gained": 12,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          }
+        }
+      },
+      "stable_iid_differences": [
+        {
+          "agree": 16,
+          "expected": [
+            [
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              3,
+              0
+            ]
+          ],
+          "lane": 3,
+          "methods": {
+            "gate": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "pairs": 36
+            },
+            "gate_one": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  3,
+                  0
+                ]
+              ],
+              "pairs": 48
+            },
+            "last": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  3,
+                  0
+                ]
+              ],
+              "pairs": 48
+            },
+            "last_one": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  3,
+                  0
+                ]
+              ],
+              "pairs": 48
+            },
+            "mean": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "pairs": 36
+            },
+            "mean_one": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  3,
+                  0
+                ]
+              ],
+              "pairs": 48
+            }
+          },
+          "room": 1,
+          "use_last": false,
+          "visits": 21
+        },
+        {
+          "agree": 26,
+          "expected": [
+            [
+              0,
+              3,
+              2,
+              1
+            ],
+            [
+              2,
+              3,
+              0,
+              1
+            ]
+          ],
+          "lane": 9,
+          "methods": {
+            "gate": {
+              "addr": [
+                [
+                  0,
+                  3,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ]
+              ],
+              "pairs": 48
+            },
+            "gate_one": {
+              "addr": [
+                [
+                  0,
+                  3,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ]
+              ],
+              "pairs": 48
+            },
+            "last": {
+              "addr": [
+                [
+                  2,
+                  3,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ]
+              ],
+              "pairs": 24
+            },
+            "last_one": {
+              "addr": [
+                [
+                  0,
+                  3,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ]
+              ],
+              "pairs": 48
+            },
+            "mean": {
+              "addr": [
+                [
+                  0,
+                  3,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ]
+              ],
+              "pairs": 48
+            },
+            "mean_one": {
+              "addr": [
+                [
+                  0,
+                  3,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  0,
+                  1
+                ]
+              ],
+              "pairs": 48
+            }
+          },
+          "room": 2,
+          "use_last": false,
+          "visits": 37
+        }
+      ]
+    },
+    "842621": {
+      "scores": {
+        "shift_block": {
+          "gate": {
+            "bad": 3,
+            "collisions": 3,
+            "digest": "dba4df36293526a070451cc029f06e3f1ddb532f5767a8c1e63b43ec28cd539c",
+            "focus": 768,
+            "pairs": 3030,
+            "rest": 2262,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "02689de1274893742e2de7ac66de8706d698a7c739d08062e8aad8b237a5e525",
+            "focus": 768,
+            "gained": 42,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 2,
+            "collisions": 2,
+            "digest": "cd4992e95d9e97bf2b54ff855dd778768b83f35ccbb692402deb5a526ba072ce",
+            "focus": 768,
+            "pairs": 3042,
+            "rest": 2274,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "02689de1274893742e2de7ac66de8706d698a7c739d08062e8aad8b237a5e525",
+            "focus": 768,
+            "gained": 30,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 30,
+            "collisions": 14,
+            "digest": "c5505de86e91a87bfabfaf1a78ccc2505e42ad7ba8caf57e99abd0eb61bfa6db",
+            "focus": 266,
+            "pairs": 2558,
+            "rest": 2292,
+            "wrong_permutations": 2
+          },
+          "mean_one": {
+            "bad": 24,
+            "collisions": 0,
+            "digest": "3b67d4bd4a4e494696c29b2358ad85dcc84f393bac085592ae0876871d7a4fee",
+            "focus": 480,
+            "gained": 242,
+            "lost": 16,
+            "near": 0,
+            "pairs": 2784,
+            "rest": 2304,
+            "wrong_permutations": 6
+          }
+        },
+        "shift_clean": {
+          "gate": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "02689de1274893742e2de7ac66de8706d698a7c739d08062e8aad8b237a5e525",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "02689de1274893742e2de7ac66de8706d698a7c739d08062e8aad8b237a5e525",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "02689de1274893742e2de7ac66de8706d698a7c739d08062e8aad8b237a5e525",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "02689de1274893742e2de7ac66de8706d698a7c739d08062e8aad8b237a5e525",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 40,
+            "collisions": 16,
+            "digest": "74ca2806225d75dc6440a524185688ac4cbb162917178e35759d01c6e647944e",
+            "focus": 64,
+            "pairs": 2368,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 56,
+            "collisions": 0,
+            "digest": "6e39bc1004965c3ccb1c1226e2b4acdc5ffd3dd5759f25ebe4d79e76d5874757",
+            "focus": 96,
+            "gained": 80,
+            "lost": 48,
+            "near": 0,
+            "pairs": 2400,
+            "rest": 2304,
+            "wrong_permutations": 14
+          }
+        },
+        "shift_iid": {
+          "gate": {
+            "bad": 4,
+            "collisions": 4,
+            "digest": "4e4ff2ed55d13403024fe3ec77609d812ccdcc140975f610db92188d3aa3367f",
+            "focus": 708,
+            "pairs": 3012,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "02689de1274893742e2de7ac66de8706d698a7c739d08062e8aad8b237a5e525",
+            "focus": 768,
+            "gained": 60,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 4,
+            "collisions": 4,
+            "digest": "4e4ff2ed55d13403024fe3ec77609d812ccdcc140975f610db92188d3aa3367f",
+            "focus": 708,
+            "pairs": 3012,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "02689de1274893742e2de7ac66de8706d698a7c739d08062e8aad8b237a5e525",
+            "focus": 768,
+            "gained": 60,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 35,
+            "collisions": 16,
+            "digest": "e2d9a2126d33669178988c03a9533fe39e9d5f9bbcab5adee2d7b4fc0d6ee09b",
+            "focus": 168,
+            "pairs": 2472,
+            "rest": 2304,
+            "wrong_permutations": 1
+          },
+          "mean_one": {
+            "bad": 32,
+            "collisions": 0,
+            "digest": "9c73eb199879042769fd0a344eb979560513de629c451cc74095e1254c179bef",
+            "focus": 384,
+            "gained": 240,
+            "lost": 24,
+            "near": 0,
+            "pairs": 2688,
+            "rest": 2304,
+            "wrong_permutations": 8
+          }
+        },
+        "stable_block": {
+          "gate": {
+            "bad": 3,
+            "collisions": 2,
+            "digest": "2ee3ccb3943d8c60b3dae52042080cb92aa0e750aeb169c75f729473507a302d",
+            "focus": 768,
+            "pairs": 3008,
+            "rest": 2240,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 2,
+            "collisions": 0,
+            "digest": "4f2c2ba05be3b3f250027ef62efb8930221a9e9f341dbaaf9654180e9c563c71",
+            "focus": 768,
+            "gained": 24,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3032,
+            "rest": 2264,
+            "wrong_permutations": 1
+          },
+          "last": {
+            "bad": 3,
+            "collisions": 2,
+            "digest": "2ee3ccb3943d8c60b3dae52042080cb92aa0e750aeb169c75f729473507a302d",
+            "focus": 768,
+            "pairs": 3008,
+            "rest": 2240,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 2,
+            "collisions": 0,
+            "digest": "4f2c2ba05be3b3f250027ef62efb8930221a9e9f341dbaaf9654180e9c563c71",
+            "focus": 768,
+            "gained": 24,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3032,
+            "rest": 2264,
+            "wrong_permutations": 1
+          },
+          "mean": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "7876b129ffa47c4415cac3009825596260be9b2cc6300887bcd207fc9ebc87a2",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "7876b129ffa47c4415cac3009825596260be9b2cc6300887bcd207fc9ebc87a2",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          }
+        },
+        "stable_clean": {
+          "gate": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "7876b129ffa47c4415cac3009825596260be9b2cc6300887bcd207fc9ebc87a2",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "7876b129ffa47c4415cac3009825596260be9b2cc6300887bcd207fc9ebc87a2",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "7876b129ffa47c4415cac3009825596260be9b2cc6300887bcd207fc9ebc87a2",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "7876b129ffa47c4415cac3009825596260be9b2cc6300887bcd207fc9ebc87a2",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "7876b129ffa47c4415cac3009825596260be9b2cc6300887bcd207fc9ebc87a2",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "7876b129ffa47c4415cac3009825596260be9b2cc6300887bcd207fc9ebc87a2",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          }
+        },
+        "stable_iid": {
+          "gate": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "42c98ab48cf1ba1099f1a00023abe474d70d34c78527c55b0a7f187220cd5a7d",
+            "focus": 756,
+            "pairs": 3060,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "7876b129ffa47c4415cac3009825596260be9b2cc6300887bcd207fc9ebc87a2",
+            "focus": 768,
+            "gained": 12,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "b06aae62804ba857c83a868177b47ececdd4396295160a3fea1dc5680e78b1a5",
+            "focus": 768,
+            "pairs": 3048,
+            "rest": 2280,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "7876b129ffa47c4415cac3009825596260be9b2cc6300887bcd207fc9ebc87a2",
+            "focus": 768,
+            "gained": 24,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "42c98ab48cf1ba1099f1a00023abe474d70d34c78527c55b0a7f187220cd5a7d",
+            "focus": 756,
+            "pairs": 3060,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "7876b129ffa47c4415cac3009825596260be9b2cc6300887bcd207fc9ebc87a2",
+            "focus": 768,
+            "gained": 12,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          }
+        }
+      },
+      "stable_iid_differences": [
+        {
+          "agree": 11,
+          "expected": [
+            [
+              3,
+              2,
+              0,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              2
+            ]
+          ],
+          "lane": 12,
+          "methods": {
+            "gate": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  0,
+                  2
+                ]
+              ],
+              "pairs": 48
+            },
+            "gate_one": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  0,
+                  2
+                ]
+              ],
+              "pairs": 48
+            },
+            "last": {
+              "addr": [
+                [
+                  3,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  0,
+                  2
+                ]
+              ],
+              "pairs": 24
+            },
+            "last_one": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  0,
+                  2
+                ]
+              ],
+              "pairs": 48
+            },
+            "mean": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  0,
+                  2
+                ]
+              ],
+              "pairs": 48
+            },
+            "mean_one": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  0,
+                  2
+                ]
+              ],
+              "pairs": 48
+            }
+          },
+          "room": 1,
+          "use_last": false,
+          "visits": 16
+        },
+        {
+          "agree": 9,
+          "expected": [
+            [
+              2,
+              3,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              2,
+              1
+            ]
+          ],
+          "lane": 12,
+          "methods": {
+            "gate": {
+              "addr": [
+                [
+                  2,
+                  3,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  3,
+                  1
+                ]
+              ],
+              "pairs": 36
+            },
+            "gate_one": {
+              "addr": [
+                [
+                  2,
+                  3,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "pairs": 48
+            },
+            "last": {
+              "addr": [
+                [
+                  2,
+                  3,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "pairs": 48
+            },
+            "last_one": {
+              "addr": [
+                [
+                  2,
+                  3,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "pairs": 48
+            },
+            "mean": {
+              "addr": [
+                [
+                  2,
+                  3,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  3,
+                  1
+                ]
+              ],
+              "pairs": 36
+            },
+            "mean_one": {
+              "addr": [
+                [
+                  2,
+                  3,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "pairs": 48
+            }
+          },
+          "room": 2,
+          "use_last": false,
+          "visits": 18
+        }
+      ]
+    },
+    "843639": {
+      "scores": {
+        "shift_block": {
+          "gate": {
+            "bad": 6,
+            "collisions": 6,
+            "digest": "fe41264a62c065a1b0f3de0930f90b468e4bd95b5a1bc502cfcfdb9aa59aa6ba",
+            "focus": 714,
+            "pairs": 2946,
+            "rest": 2232,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "f3d2d085e798ae47290412d55337ab20603b1e12a1370d5f649a8085d1727914",
+            "focus": 768,
+            "gained": 126,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 6,
+            "collisions": 6,
+            "digest": "fe41264a62c065a1b0f3de0930f90b468e4bd95b5a1bc502cfcfdb9aa59aa6ba",
+            "focus": 714,
+            "pairs": 2946,
+            "rest": 2232,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "f3d2d085e798ae47290412d55337ab20603b1e12a1370d5f649a8085d1727914",
+            "focus": 768,
+            "gained": 126,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 30,
+            "collisions": 15,
+            "digest": "731114257b5a750693b7d24d7bcffbd4f99cd092f23e7122970c950562c202bf",
+            "focus": 232,
+            "pairs": 2512,
+            "rest": 2280,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 32,
+            "collisions": 0,
+            "digest": "c7e37a18f02b106c18b2c40d1485be74e7f48549798fdbc283ae54000109c09b",
+            "focus": 384,
+            "gained": 216,
+            "lost": 40,
+            "near": 0,
+            "pairs": 2688,
+            "rest": 2304,
+            "wrong_permutations": 8
+          }
+        },
+        "shift_clean": {
+          "gate": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "f3d2d085e798ae47290412d55337ab20603b1e12a1370d5f649a8085d1727914",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "f3d2d085e798ae47290412d55337ab20603b1e12a1370d5f649a8085d1727914",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "f3d2d085e798ae47290412d55337ab20603b1e12a1370d5f649a8085d1727914",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "f3d2d085e798ae47290412d55337ab20603b1e12a1370d5f649a8085d1727914",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 29,
+            "collisions": 15,
+            "digest": "3936c9b11e637fe386878238c81d7e5128e62a1452fc89dc4d3776ccaee48bb3",
+            "focus": 208,
+            "pairs": 2512,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 32,
+            "collisions": 0,
+            "digest": "3aecc906b081a0c973900f147e5b59942d01d6d935f4bc125c14ecc5f4bf1567",
+            "focus": 384,
+            "gained": 232,
+            "lost": 56,
+            "near": 0,
+            "pairs": 2688,
+            "rest": 2304,
+            "wrong_permutations": 8
+          }
+        },
+        "shift_iid": {
+          "gate": {
+            "bad": 3,
+            "collisions": 3,
+            "digest": "60ffbde45944eeb12618d10396b630357bf3c5ab9de58d20d50d83bd0c85564c",
+            "focus": 732,
+            "pairs": 3024,
+            "rest": 2292,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 2,
+            "collisions": 0,
+            "digest": "c767db581fe6129633d98fc10377796681fa954b2cb676af9c72270dd679fa27",
+            "focus": 728,
+            "gained": 24,
+            "lost": 16,
+            "near": 0,
+            "pairs": 3032,
+            "rest": 2304,
+            "wrong_permutations": 1
+          },
+          "last": {
+            "bad": 4,
+            "collisions": 4,
+            "digest": "da824ed464916c3563d2a6430f2b2ddab4bff3fc376b45a17a3d3e18d9b3daef",
+            "focus": 732,
+            "pairs": 3000,
+            "rest": 2268,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 2,
+            "collisions": 0,
+            "digest": "c767db581fe6129633d98fc10377796681fa954b2cb676af9c72270dd679fa27",
+            "focus": 728,
+            "gained": 48,
+            "lost": 16,
+            "near": 0,
+            "pairs": 3032,
+            "rest": 2304,
+            "wrong_permutations": 1
+          },
+          "mean": {
+            "bad": 36,
+            "collisions": 17,
+            "digest": "19cc7dc852c50338b9d3ae4f73ce3b2363e84f8991951a21aedd1e28abb7aa49",
+            "focus": 146,
+            "pairs": 2438,
+            "rest": 2292,
+            "wrong_permutations": 1
+          },
+          "mean_one": {
+            "bad": 36,
+            "collisions": 0,
+            "digest": "70a3b5c9ed5371a57c47cb4aab8701cf8833fb805446e237c616ce8fe9c13aaf",
+            "focus": 336,
+            "gained": 234,
+            "lost": 32,
+            "near": 0,
+            "pairs": 2640,
+            "rest": 2304,
+            "wrong_permutations": 9
+          }
+        },
+        "stable_block": {
+          "gate": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "dc9fee36f92dca0538b728989874242c4a4d2544e83f3a98a23512a25b3ef482",
+            "focus": 768,
+            "pairs": 3048,
+            "rest": 2280,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "ef018e59aa2403c910d71425d2c2ff691bbd86c9af1c38a2c552f65a09766c03",
+            "focus": 768,
+            "gained": 24,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 2,
+            "collisions": 2,
+            "digest": "2457872ab92c7cbd48fbc0b45ae6f077cd03cb40b620deda4eb80670222a247e",
+            "focus": 768,
+            "pairs": 3024,
+            "rest": 2256,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 2,
+            "collisions": 0,
+            "digest": "72952f9ce99c999749bb13f5be552fc8b00262f02ef2e9b9a33a127cbb19487a",
+            "focus": 768,
+            "gained": 24,
+            "lost": 16,
+            "near": 0,
+            "pairs": 3032,
+            "rest": 2264,
+            "wrong_permutations": 1
+          },
+          "mean": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "dc9fee36f92dca0538b728989874242c4a4d2544e83f3a98a23512a25b3ef482",
+            "focus": 768,
+            "pairs": 3048,
+            "rest": 2280,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "ef018e59aa2403c910d71425d2c2ff691bbd86c9af1c38a2c552f65a09766c03",
+            "focus": 768,
+            "gained": 24,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          }
+        },
+        "stable_clean": {
+          "gate": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "ef018e59aa2403c910d71425d2c2ff691bbd86c9af1c38a2c552f65a09766c03",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "ef018e59aa2403c910d71425d2c2ff691bbd86c9af1c38a2c552f65a09766c03",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "ef018e59aa2403c910d71425d2c2ff691bbd86c9af1c38a2c552f65a09766c03",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "ef018e59aa2403c910d71425d2c2ff691bbd86c9af1c38a2c552f65a09766c03",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "ef018e59aa2403c910d71425d2c2ff691bbd86c9af1c38a2c552f65a09766c03",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "ef018e59aa2403c910d71425d2c2ff691bbd86c9af1c38a2c552f65a09766c03",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          }
+        },
+        "stable_iid": {
+          "gate": {
+            "bad": 2,
+            "collisions": 2,
+            "digest": "29578ebad7f9011d813599fbeff71a067a82aef7f9a627e93c2aa63b10f2befb",
+            "focus": 744,
+            "pairs": 3048,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "ef018e59aa2403c910d71425d2c2ff691bbd86c9af1c38a2c552f65a09766c03",
+            "focus": 768,
+            "gained": 24,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "ad48df0f12ed52ca9a0705e5ec1f4768c208ff8a56d1b52452357b18a1b613a8",
+            "focus": 756,
+            "pairs": 3060,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "ef018e59aa2403c910d71425d2c2ff691bbd86c9af1c38a2c552f65a09766c03",
+            "focus": 768,
+            "gained": 12,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 2,
+            "collisions": 2,
+            "digest": "29578ebad7f9011d813599fbeff71a067a82aef7f9a627e93c2aa63b10f2befb",
+            "focus": 744,
+            "pairs": 3048,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "ef018e59aa2403c910d71425d2c2ff691bbd86c9af1c38a2c552f65a09766c03",
+            "focus": 768,
+            "gained": 24,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          }
+        }
+      },
+      "stable_iid_differences": [
+        {
+          "agree": 15,
+          "expected": [
+            [
+              3,
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3,
+              0
+            ]
+          ],
+          "lane": 0,
+          "methods": {
+            "gate": {
+              "addr": [
+                [
+                  3,
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "pairs": 36
+            },
+            "gate_one": {
+              "addr": [
+                [
+                  3,
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "pairs": 48
+            },
+            "last": {
+              "addr": [
+                [
+                  3,
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "pairs": 48
+            },
+            "last_one": {
+              "addr": [
+                [
+                  3,
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "pairs": 48
+            },
+            "mean": {
+              "addr": [
+                [
+                  3,
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "pairs": 36
+            },
+            "mean_one": {
+              "addr": [
+                [
+                  3,
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  0
+                ]
+              ],
+              "pairs": 48
+            }
+          },
+          "room": 0,
+          "use_last": false,
+          "visits": 23
+        }
+      ]
+    },
+    "844657": {
+      "scores": {
+        "shift_block": {
+          "gate": {
+            "bad": 3,
+            "collisions": 3,
+            "digest": "4c4644d4ad287f1f66d37c74bb7334a92cf04f36b61cd66bbf117027340818b9",
+            "focus": 732,
+            "pairs": 3024,
+            "rest": 2292,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "379ba9b907a826200f7caac532b8db30b3b41711b4c257bf5b542e44580ff97f",
+            "focus": 768,
+            "gained": 48,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 6,
+            "collisions": 6,
+            "digest": "4f36a90721ac82c2d70f75c80216596571f9bdfc7f74c4fd24a260967b902fef",
+            "focus": 732,
+            "pairs": 2964,
+            "rest": 2232,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "379ba9b907a826200f7caac532b8db30b3b41711b4c257bf5b542e44580ff97f",
+            "focus": 768,
+            "gained": 108,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 32,
+            "collisions": 16,
+            "digest": "260190096d1c546809babafcf8e240a0476d2e2c1b9cd0712bc60c42b3885af7",
+            "focus": 230,
+            "pairs": 2486,
+            "rest": 2256,
+            "wrong_permutations": 1
+          },
+          "mean_one": {
+            "bad": 28,
+            "collisions": 0,
+            "digest": "c83e5592fdb7a99979fbf06de1be8bcd3cd3f7005b851563a8e7552b8012832e",
+            "focus": 432,
+            "gained": 280,
+            "lost": 30,
+            "near": 0,
+            "pairs": 2736,
+            "rest": 2304,
+            "wrong_permutations": 7
+          }
+        },
+        "shift_clean": {
+          "gate": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "379ba9b907a826200f7caac532b8db30b3b41711b4c257bf5b542e44580ff97f",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "379ba9b907a826200f7caac532b8db30b3b41711b4c257bf5b542e44580ff97f",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "379ba9b907a826200f7caac532b8db30b3b41711b4c257bf5b542e44580ff97f",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "379ba9b907a826200f7caac532b8db30b3b41711b4c257bf5b542e44580ff97f",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 31,
+            "collisions": 15,
+            "digest": "0aa45bc0ae7b12b4bdb55599d39642ed3af5d5c56a93eca5af36a0fe67edb3e0",
+            "focus": 184,
+            "pairs": 2488,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 32,
+            "collisions": 0,
+            "digest": "3dfbb1639b71a00c40895e04280179b4a8084b9ca22d7e342e73416ee1fa634c",
+            "focus": 384,
+            "gained": 248,
+            "lost": 48,
+            "near": 0,
+            "pairs": 2688,
+            "rest": 2304,
+            "wrong_permutations": 8
+          }
+        },
+        "shift_iid": {
+          "gate": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "65b4d731750afb565d43b95e3c96018588d041d1651d875bbfbddb159c9f8255",
+            "focus": 768,
+            "pairs": 3060,
+            "rest": 2292,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "379ba9b907a826200f7caac532b8db30b3b41711b4c257bf5b542e44580ff97f",
+            "focus": 768,
+            "gained": 12,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "65b4d731750afb565d43b95e3c96018588d041d1651d875bbfbddb159c9f8255",
+            "focus": 768,
+            "pairs": 3060,
+            "rest": 2292,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "379ba9b907a826200f7caac532b8db30b3b41711b4c257bf5b542e44580ff97f",
+            "focus": 768,
+            "gained": 12,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 30,
+            "collisions": 17,
+            "digest": "7aae9e5ba6981bda632b7a44514e134e0ae3384090c93319dd2f12ac3223a316",
+            "focus": 192,
+            "pairs": 2484,
+            "rest": 2292,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 40,
+            "collisions": 0,
+            "digest": "657cc16ed420c968048ee016d14c6e54a31eabc70b253841c29469d2cd0f016f",
+            "focus": 288,
+            "gained": 204,
+            "lost": 96,
+            "near": 0,
+            "pairs": 2592,
+            "rest": 2304,
+            "wrong_permutations": 10
+          }
+        },
+        "stable_block": {
+          "gate": {
+            "bad": 4,
+            "collisions": 3,
+            "digest": "3068e4e7d677478b1265a25171a118fb32ea1e42232db510d0aee33f47e0fe52",
+            "focus": 768,
+            "pairs": 2984,
+            "rest": 2216,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "31eb495437d84f713a2d50d52c72e6bff5905f114b478e76304a97a0c3a22fde",
+            "focus": 768,
+            "gained": 88,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 10,
+            "collisions": 9,
+            "digest": "3afc9044507951aaf82f91e269b962a0faf7e7fa1f491cf00cf45fedc7561f48",
+            "focus": 768,
+            "pairs": 2880,
+            "rest": 2112,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 2,
+            "collisions": 0,
+            "digest": "a8bf8c876fd174349e00312dea2d18937aa4adfd310ba4c2d6b629f04a6b977a",
+            "focus": 768,
+            "gained": 152,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3032,
+            "rest": 2264,
+            "wrong_permutations": 1
+          },
+          "mean": {
+            "bad": 3,
+            "collisions": 2,
+            "digest": "80df03f4751d5cab293952a12400ec84280fddae13fd194e0432e0daba7e9f02",
+            "focus": 768,
+            "pairs": 3008,
+            "rest": 2240,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "31eb495437d84f713a2d50d52c72e6bff5905f114b478e76304a97a0c3a22fde",
+            "focus": 768,
+            "gained": 64,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          }
+        },
+        "stable_clean": {
+          "gate": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "31eb495437d84f713a2d50d52c72e6bff5905f114b478e76304a97a0c3a22fde",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "31eb495437d84f713a2d50d52c72e6bff5905f114b478e76304a97a0c3a22fde",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "31eb495437d84f713a2d50d52c72e6bff5905f114b478e76304a97a0c3a22fde",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "31eb495437d84f713a2d50d52c72e6bff5905f114b478e76304a97a0c3a22fde",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "31eb495437d84f713a2d50d52c72e6bff5905f114b478e76304a97a0c3a22fde",
+            "focus": 768,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "31eb495437d84f713a2d50d52c72e6bff5905f114b478e76304a97a0c3a22fde",
+            "focus": 768,
+            "gained": 0,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          }
+        },
+        "stable_iid": {
+          "gate": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "370e57e85c962625fb62785b3ad197bc468ac8b9f3f53cfd3db6cf6697293cf8",
+            "focus": 768,
+            "pairs": 3060,
+            "rest": 2292,
+            "wrong_permutations": 0
+          },
+          "gate_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "31eb495437d84f713a2d50d52c72e6bff5905f114b478e76304a97a0c3a22fde",
+            "focus": 768,
+            "gained": 12,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "last": {
+            "bad": 3,
+            "collisions": 3,
+            "digest": "faef0179dddecbcd2c95fd2b8dd3cc17ba8d22cef49c73e5802407e2645c7e84",
+            "focus": 768,
+            "pairs": 3012,
+            "rest": 2244,
+            "wrong_permutations": 0
+          },
+          "last_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "31eb495437d84f713a2d50d52c72e6bff5905f114b478e76304a97a0c3a22fde",
+            "focus": 768,
+            "gained": 60,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          },
+          "mean": {
+            "bad": 1,
+            "collisions": 1,
+            "digest": "370e57e85c962625fb62785b3ad197bc468ac8b9f3f53cfd3db6cf6697293cf8",
+            "focus": 768,
+            "pairs": 3060,
+            "rest": 2292,
+            "wrong_permutations": 0
+          },
+          "mean_one": {
+            "bad": 0,
+            "collisions": 0,
+            "digest": "31eb495437d84f713a2d50d52c72e6bff5905f114b478e76304a97a0c3a22fde",
+            "focus": 768,
+            "gained": 12,
+            "lost": 0,
+            "near": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "wrong_permutations": 0
+          }
+        }
+      },
+      "stable_iid_differences": [
+        {
+          "agree": 22,
+          "expected": [
+            [
+              3,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "lane": 6,
+          "methods": {
+            "gate": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "pairs": 48
+            },
+            "gate_one": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "pairs": 48
+            },
+            "last": {
+              "addr": [
+                [
+                  3,
+                  3,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "pairs": 24
+            },
+            "last_one": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "pairs": 48
+            },
+            "mean": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "pairs": 48
+            },
+            "mean_one": {
+              "addr": [
+                [
+                  3,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "pairs": 48
+            }
+          },
+          "room": 1,
+          "use_last": false,
+          "visits": 32
+        },
+        {
+          "agree": 17,
+          "expected": [
+            [
+              2,
+              1,
+              0,
+              3
+            ],
+            [
+              3,
+              0,
+              1,
+              2
+            ]
+          ],
+          "lane": 15,
+          "methods": {
+            "gate": {
+              "addr": [
+                [
+                  2,
+                  1,
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              "pairs": 48
+            },
+            "gate_one": {
+              "addr": [
+                [
+                  2,
+                  1,
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              "pairs": 48
+            },
+            "last": {
+              "addr": [
+                [
+                  2,
+                  1,
+                  3,
+                  3
+                ],
+                [
+                  3,
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              "pairs": 24
+            },
+            "last_one": {
+              "addr": [
+                [
+                  2,
+                  1,
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              "pairs": 48
+            },
+            "mean": {
+              "addr": [
+                [
+                  2,
+                  1,
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              "pairs": 48
+            },
+            "mean_one": {
+              "addr": [
+                [
+                  2,
+                  1,
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              "pairs": 48
+            }
+          },
+          "room": 0,
+          "use_last": false,
+          "visits": 29
+        }
+      ]
+    }
+  }
+}

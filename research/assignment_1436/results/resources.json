@@ -1,0 +1,24 @@
+[
+  {
+    "cpu": 5.921875,
+    "error": null,
+    "flags": 3420,
+    "gap_ms": 20.689199911430478,
+    "job_peak_bytes": 126758912,
+    "name": "read-first-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 13.60041439998895,
+    "watcher_offset": 1
+  },
+  {
+    "cpu": 6.3125,
+    "error": null,
+    "flags": 3420,
+    "gap_ms": 21.75440010614693,
+    "job_peak_bytes": 125644800,
+    "name": "read-second-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 13.676683000056073,
+    "watcher_offset": 1
+  }
+]
