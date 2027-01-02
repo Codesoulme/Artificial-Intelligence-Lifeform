@@ -1,0 +1,1121 @@
+{
+  "totals": {
+    "all": {
+      "diverge": {
+        "common_loss": 0,
+        "missed_gain": 166,
+        "new_gain": 406,
+        "new_loss": 0,
+        "old_correct_clean": 31359,
+        "old_correct_noise": 4462,
+        "old_wrong_clean": 810,
+        "old_wrong_noise": 233,
+        "recovered": 0,
+        "wrong_lamps": 0,
+        "wrong_pans": 0
+      },
+      "entropy": {
+        "common_loss": 0,
+        "missed_gain": 0,
+        "new_gain": 736,
+        "new_loss": 24,
+        "old_correct_clean": 31523,
+        "old_correct_noise": 4555,
+        "old_wrong_clean": 646,
+        "old_wrong_noise": 140,
+        "recovered": 0,
+        "wrong_lamps": 0,
+        "wrong_pans": 1
+      },
+      "first": {
+        "common_loss": 0,
+        "missed_gain": 0,
+        "new_gain": 0,
+        "new_loss": 0,
+        "old_correct_clean": 31927,
+        "old_correct_noise": 4623,
+        "old_wrong_clean": 242,
+        "old_wrong_noise": 72,
+        "recovered": 0,
+        "wrong_lamps": 0,
+        "wrong_pans": 0
+      }
+    },
+    "block": {
+      "diverge": {
+        "common_loss": 0,
+        "missed_gain": 166,
+        "new_gain": 370,
+        "new_loss": 0,
+        "old_correct_clean": 13003,
+        "old_correct_noise": 4462,
+        "old_wrong_clean": 734,
+        "old_wrong_noise": 233,
+        "recovered": 0,
+        "wrong_lamps": 0,
+        "wrong_pans": 0
+      },
+      "entropy": {
+        "common_loss": 0,
+        "missed_gain": 0,
+        "new_gain": 688,
+        "new_loss": 24,
+        "old_correct_clean": 13150,
+        "old_correct_noise": 4555,
+        "old_wrong_clean": 587,
+        "old_wrong_noise": 140,
+        "recovered": 0,
+        "wrong_lamps": 0,
+        "wrong_pans": 1
+      },
+      "first": {
+        "common_loss": 0,
+        "missed_gain": 0,
+        "new_gain": 0,
+        "new_loss": 0,
+        "old_correct_clean": 13519,
+        "old_correct_noise": 4623,
+        "old_wrong_clean": 218,
+        "old_wrong_noise": 72,
+        "recovered": 0,
+        "wrong_lamps": 0,
+        "wrong_pans": 0
+      }
+    },
+    "clean": {
+      "diverge": {
+        "common_loss": 0,
+        "missed_gain": 0,
+        "new_gain": 36,
+        "new_loss": 0,
+        "old_correct_clean": 18356,
+        "old_correct_noise": 0,
+        "old_wrong_clean": 76,
+        "old_wrong_noise": 0,
+        "recovered": 0,
+        "wrong_lamps": 0,
+        "wrong_pans": 0
+      },
+      "entropy": {
+        "common_loss": 0,
+        "missed_gain": 0,
+        "new_gain": 48,
+        "new_loss": 0,
+        "old_correct_clean": 18373,
+        "old_correct_noise": 0,
+        "old_wrong_clean": 59,
+        "old_wrong_noise": 0,
+        "recovered": 0,
+        "wrong_lamps": 0,
+        "wrong_pans": 0
+      },
+      "first": {
+        "common_loss": 0,
+        "missed_gain": 0,
+        "new_gain": 0,
+        "new_loss": 0,
+        "old_correct_clean": 18408,
+        "old_correct_noise": 0,
+        "old_wrong_clean": 24,
+        "old_wrong_noise": 0,
+        "recovered": 0,
+        "wrong_lamps": 0,
+        "wrong_pans": 0
+      }
+    }
+  },
+  "worlds": {
+    "1173203": {
+      "alias_block": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 18,
+          "new_gain": 48,
+          "new_loss": 0,
+          "old_correct_clean": 1115,
+          "old_correct_noise": 369,
+          "old_wrong_clean": 40,
+          "old_wrong_noise": 12,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 84,
+          "new_loss": 0,
+          "old_correct_clean": 1104,
+          "old_correct_noise": 367,
+          "old_wrong_clean": 51,
+          "old_wrong_noise": 14,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1141,
+          "old_correct_noise": 369,
+          "old_wrong_clean": 14,
+          "old_wrong_noise": 12,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "alias_clean": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1529,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 7,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1534,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 2,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "stable_block": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 24,
+          "new_loss": 0,
+          "old_correct_clean": 1118,
+          "old_correct_noise": 367,
+          "old_wrong_clean": 37,
+          "old_wrong_noise": 14,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 24,
+          "new_loss": 0,
+          "old_correct_clean": 1139,
+          "old_correct_noise": 375,
+          "old_wrong_clean": 16,
+          "old_wrong_noise": 6,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1147,
+          "old_correct_noise": 380,
+          "old_wrong_clean": 8,
+          "old_wrong_noise": 1,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "stable_clean": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "swap_block": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 72,
+          "new_gain": 48,
+          "new_loss": 0,
+          "old_correct_clean": 1055,
+          "old_correct_noise": 347,
+          "old_wrong_clean": 100,
+          "old_wrong_noise": 34,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 72,
+          "new_loss": 0,
+          "old_correct_clean": 1066,
+          "old_correct_noise": 355,
+          "old_wrong_clean": 89,
+          "old_wrong_noise": 26,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1117,
+          "old_correct_noise": 370,
+          "old_wrong_clean": 38,
+          "old_wrong_noise": 11,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "swap_clean": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 12,
+          "new_loss": 0,
+          "old_correct_clean": 1531,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 5,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1534,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 2,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      }
+    },
+    "1174217": {
+      "alias_block": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 12,
+          "new_loss": 0,
+          "old_correct_clean": 1088,
+          "old_correct_noise": 388,
+          "old_wrong_clean": 50,
+          "old_wrong_noise": 10,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 12,
+          "new_loss": 0,
+          "old_correct_clean": 1123,
+          "old_correct_noise": 393,
+          "old_wrong_clean": 15,
+          "old_wrong_noise": 5,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1129,
+          "old_correct_noise": 394,
+          "old_wrong_clean": 9,
+          "old_wrong_noise": 4,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "alias_clean": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 12,
+          "new_loss": 0,
+          "old_correct_clean": 1503,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 33,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 12,
+          "new_loss": 0,
+          "old_correct_clean": 1522,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 14,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1529,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 7,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "stable_block": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 24,
+          "new_loss": 0,
+          "old_correct_clean": 1088,
+          "old_correct_noise": 378,
+          "old_wrong_clean": 50,
+          "old_wrong_noise": 20,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 24,
+          "new_loss": 0,
+          "old_correct_clean": 1116,
+          "old_correct_noise": 390,
+          "old_wrong_clean": 22,
+          "old_wrong_noise": 8,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1130,
+          "old_correct_noise": 390,
+          "old_wrong_clean": 8,
+          "old_wrong_noise": 8,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "stable_clean": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "swap_block": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1077,
+          "old_correct_noise": 378,
+          "old_wrong_clean": 61,
+          "old_wrong_noise": 20,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1113,
+          "old_correct_noise": 392,
+          "old_wrong_clean": 25,
+          "old_wrong_noise": 6,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1127,
+          "old_correct_noise": 395,
+          "old_wrong_clean": 11,
+          "old_wrong_noise": 3,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "swap_clean": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      }
+    },
+    "1175231": {
+      "alias_block": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 12,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1100,
+          "old_correct_noise": 392,
+          "old_wrong_clean": 35,
+          "old_wrong_noise": 9,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 12,
+          "new_loss": 0,
+          "old_correct_clean": 1100,
+          "old_correct_noise": 386,
+          "old_wrong_clean": 35,
+          "old_wrong_noise": 15,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1121,
+          "old_correct_noise": 398,
+          "old_wrong_clean": 14,
+          "old_wrong_noise": 3,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "alias_clean": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1517,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 19,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1525,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 11,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1532,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 4,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "stable_block": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1135,
+          "old_correct_noise": 401,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1135,
+          "old_correct_noise": 401,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1135,
+          "old_correct_noise": 401,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "stable_clean": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "swap_block": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 36,
+          "new_gain": 24,
+          "new_loss": 0,
+          "old_correct_clean": 1093,
+          "old_correct_noise": 392,
+          "old_wrong_clean": 42,
+          "old_wrong_noise": 9,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 60,
+          "new_loss": 0,
+          "old_correct_clean": 1063,
+          "old_correct_noise": 382,
+          "old_wrong_clean": 72,
+          "old_wrong_noise": 19,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1109,
+          "old_correct_noise": 392,
+          "old_wrong_clean": 26,
+          "old_wrong_noise": 9,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "swap_clean": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 12,
+          "new_loss": 0,
+          "old_correct_clean": 1524,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 12,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 12,
+          "new_loss": 0,
+          "old_correct_clean": 1526,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 10,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1532,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 4,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      }
+    },
+    "1176245": {
+      "alias_block": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 16,
+          "new_gain": 100,
+          "new_loss": 0,
+          "old_correct_clean": 1048,
+          "old_correct_noise": 351,
+          "old_wrong_clean": 103,
+          "old_wrong_noise": 34,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 172,
+          "new_loss": 0,
+          "old_correct_clean": 1065,
+          "old_correct_noise": 369,
+          "old_wrong_clean": 86,
+          "old_wrong_noise": 16,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1119,
+          "old_correct_noise": 375,
+          "old_wrong_clean": 32,
+          "old_wrong_noise": 10,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "alias_clean": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 12,
+          "new_loss": 0,
+          "old_correct_clean": 1524,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 12,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 12,
+          "new_loss": 0,
+          "old_correct_clean": 1530,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 6,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1534,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 2,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "stable_block": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 48,
+          "new_loss": 0,
+          "old_correct_clean": 1051,
+          "old_correct_noise": 350,
+          "old_wrong_clean": 100,
+          "old_wrong_noise": 35,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 84,
+          "new_loss": 0,
+          "old_correct_clean": 1084,
+          "old_correct_noise": 375,
+          "old_wrong_clean": 67,
+          "old_wrong_noise": 10,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1129,
+          "old_correct_noise": 382,
+          "old_wrong_clean": 22,
+          "old_wrong_noise": 3,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "stable_clean": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "swap_block": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 12,
+          "new_gain": 42,
+          "new_loss": 0,
+          "old_correct_clean": 1035,
+          "old_correct_noise": 349,
+          "old_wrong_clean": 116,
+          "old_wrong_noise": 36,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 144,
+          "new_loss": 24,
+          "old_correct_clean": 1042,
+          "old_correct_noise": 370,
+          "old_wrong_clean": 109,
+          "old_wrong_noise": 15,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 1
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1115,
+          "old_correct_noise": 377,
+          "old_wrong_clean": 36,
+          "old_wrong_noise": 8,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      },
+      "swap_clean": {
+        "diverge": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1536,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 0,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "entropy": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1530,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 6,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        },
+        "first": {
+          "common_loss": 0,
+          "missed_gain": 0,
+          "new_gain": 0,
+          "new_loss": 0,
+          "old_correct_clean": 1533,
+          "old_correct_noise": 0,
+          "old_wrong_clean": 3,
+          "old_wrong_noise": 0,
+          "recovered": 0,
+          "wrong_lamps": 0,
+          "wrong_pans": 0
+        }
+      }
+    }
+  }
+}

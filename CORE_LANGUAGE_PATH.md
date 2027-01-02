@@ -1,5 +1,9 @@
 # SPORA 从经历到中文的研发路线
 
+## T1447 主动选题 · 2027 年 1 月 3 日（实验机日期）
+
+[T1447](research/active_1447/REVIEW.md) 中文八选一任务中，持续追问新旧预测分歧使反馈集中于较少的位置。熵选覆盖较广，仍有旧答损失。 [方案](research/active_1447/PLAN.md)
+
 ## T1446 复核 · 2027 年 1 月 3 日（实验机日期）
 
 [T1446](research/subsets_1446/REVIEW.md) 从中文重算组合选择，已知冲突得到解决，另外两次并列仍无法区分哪项该改。 [方案](research/subsets_1446/PLAN.md)

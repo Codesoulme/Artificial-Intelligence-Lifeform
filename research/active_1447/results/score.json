@@ -1,0 +1,6759 @@
+{
+  "dev": {
+    "checks": {
+      "alias_block_each": false,
+      "alias_block_focus": true,
+      "alias_block_rest": true,
+      "alias_clean_each": true,
+      "alias_clean_focus": true,
+      "alias_clean_rest": true,
+      "entropy_retention": true,
+      "entropy_total": false,
+      "first_retention": true,
+      "first_total": true,
+      "stable_block_each": true,
+      "stable_clean_each": true,
+      "swap_block_each": false,
+      "swap_block_focus": true,
+      "swap_block_rest": false,
+      "swap_clean_each": true,
+      "swap_clean_focus": true,
+      "swap_clean_rest": true
+    },
+    "choices": {
+      "alias_block": {
+        "diverge": {
+          "available": 978,
+          "drift": 1216.0777619161015,
+          "entropy": 2085.2798870059187,
+          "n": 6144,
+          "near_boundary": 18,
+          "rounded": 0,
+          "same_diverge": 6144,
+          "same_entropy": 1297,
+          "same_first": 765,
+          "selected": 965
+        },
+        "entropy": {
+          "available": 1368,
+          "drift": 1047.9919025036302,
+          "entropy": 2304.80403017958,
+          "n": 6144,
+          "near_boundary": 14,
+          "rounded": 0,
+          "same_diverge": 1297,
+          "same_entropy": 6144,
+          "same_first": 751,
+          "selected": 799
+        },
+        "first": {
+          "available": 831,
+          "drift": 398.8129188313404,
+          "entropy": 1538.9743516594585,
+          "n": 6144,
+          "near_boundary": 0,
+          "rounded": 0,
+          "same_diverge": 765,
+          "same_entropy": 751,
+          "same_first": 6144,
+          "selected": 131
+        }
+      },
+      "alias_clean": {
+        "diverge": {
+          "available": 53,
+          "drift": 183.79637112049517,
+          "entropy": 908.8054393783864,
+          "n": 6144,
+          "near_boundary": 19,
+          "rounded": 0,
+          "same_diverge": 6144,
+          "same_entropy": 1428,
+          "same_first": 823,
+          "selected": 53
+        },
+        "entropy": {
+          "available": 57,
+          "drift": 114.11123515372938,
+          "entropy": 916.2906802958543,
+          "n": 6144,
+          "near_boundary": 8,
+          "rounded": 0,
+          "same_diverge": 1428,
+          "same_entropy": 6144,
+          "same_first": 780,
+          "selected": 25
+        },
+        "first": {
+          "available": 11,
+          "drift": 114.08929620495405,
+          "entropy": 808.2685929280649,
+          "n": 6144,
+          "near_boundary": 0,
+          "rounded": 0,
+          "same_diverge": 823,
+          "same_entropy": 780,
+          "same_first": 6144,
+          "selected": 3
+        }
+      },
+      "stable_block": {
+        "diverge": {
+          "available": 976,
+          "drift": 1196.7237359168262,
+          "entropy": 2058.0620627223952,
+          "n": 6144,
+          "near_boundary": 15,
+          "rounded": 0,
+          "same_diverge": 6144,
+          "same_entropy": 1490,
+          "same_first": 814,
+          "selected": 971
+        },
+        "entropy": {
+          "available": 1231,
+          "drift": 1006.4874305527408,
+          "entropy": 2264.4398868439,
+          "n": 6144,
+          "near_boundary": 8,
+          "rounded": 0,
+          "same_diverge": 1490,
+          "same_entropy": 6144,
+          "same_first": 778,
+          "selected": 770
+        },
+        "first": {
+          "available": 789,
+          "drift": 387.4505044272547,
+          "entropy": 1507.2822259255295,
+          "n": 6144,
+          "near_boundary": 0,
+          "rounded": 0,
+          "same_diverge": 814,
+          "same_entropy": 778,
+          "same_first": 6144,
+          "selected": 127
+        }
+      },
+      "stable_clean": {
+        "diverge": {
+          "available": 0,
+          "drift": 132.30969140681202,
+          "entropy": 893.8717974705161,
+          "n": 6144,
+          "near_boundary": 16,
+          "rounded": 0,
+          "same_diverge": 6144,
+          "same_entropy": 1372,
+          "same_first": 797,
+          "selected": 0
+        },
+        "entropy": {
+          "available": 0,
+          "drift": 88.96635607875255,
+          "entropy": 902.8068526486379,
+          "n": 6144,
+          "near_boundary": 14,
+          "rounded": 0,
+          "same_diverge": 1372,
+          "same_entropy": 6144,
+          "same_first": 772,
+          "selected": 0
+        },
+        "first": {
+          "available": 0,
+          "drift": 109.1256154624384,
+          "entropy": 796.5162220550301,
+          "n": 6144,
+          "near_boundary": 0,
+          "rounded": 0,
+          "same_diverge": 797,
+          "same_entropy": 772,
+          "same_first": 6144,
+          "selected": 0
+        }
+      },
+      "swap_block": {
+        "diverge": {
+          "available": 1153,
+          "drift": 1287.9346885010812,
+          "entropy": 2127.9021521555514,
+          "n": 6144,
+          "near_boundary": 20,
+          "rounded": 0,
+          "same_diverge": 6144,
+          "same_entropy": 1457,
+          "same_first": 784,
+          "selected": 1133
+        },
+        "entropy": {
+          "available": 1576,
+          "drift": 1093.013937229811,
+          "entropy": 2353.234648668419,
+          "n": 6144,
+          "near_boundary": 12,
+          "rounded": 0,
+          "same_diverge": 1457,
+          "same_entropy": 6144,
+          "same_first": 768,
+          "selected": 909
+        },
+        "first": {
+          "available": 1014,
+          "drift": 418.62391072716235,
+          "entropy": 1570.3572707331662,
+          "n": 6144,
+          "near_boundary": 0,
+          "rounded": 0,
+          "same_diverge": 784,
+          "same_entropy": 768,
+          "same_first": 6144,
+          "selected": 177
+        }
+      },
+      "swap_clean": {
+        "diverge": {
+          "available": 10,
+          "drift": 145.8647351260434,
+          "entropy": 900.5365618322658,
+          "n": 6144,
+          "near_boundary": 22,
+          "rounded": 0,
+          "same_diverge": 6144,
+          "same_entropy": 1365,
+          "same_first": 758,
+          "selected": 10
+        },
+        "entropy": {
+          "available": 39,
+          "drift": 104.9082793867302,
+          "entropy": 911.8462310815477,
+          "n": 6144,
+          "near_boundary": 11,
+          "rounded": 0,
+          "same_diverge": 1365,
+          "same_entropy": 6144,
+          "same_first": 746,
+          "selected": 13
+        },
+        "first": {
+          "available": 22,
+          "drift": 113.0280047902557,
+          "entropy": 805.6898842014098,
+          "n": 6144,
+          "near_boundary": 0,
+          "rounded": 0,
+          "same_diverge": 758,
+          "same_entropy": 746,
+          "same_first": 6144,
+          "selected": 1
+        }
+      }
+    },
+    "counts": {
+      "diverge_avg": {
+        "bad": 49,
+        "focus": 17966,
+        "gain": 802,
+        "loss": 0,
+        "pairs": 72968,
+        "rest": 55002,
+        "vs_gain": 406,
+        "vs_loss": 166
+      },
+      "diverge_last": {
+        "bad": 60,
+        "focus": 17966,
+        "gain": 994,
+        "loss": 414,
+        "pairs": 72746,
+        "rest": 54780
+      },
+      "entropy_avg": {
+        "bad": 18,
+        "focus": 18264,
+        "gain": 1298,
+        "loss": 24,
+        "pairs": 73440,
+        "rest": 55176,
+        "vs_gain": 736,
+        "vs_loss": 24
+      },
+      "entropy_last": {
+        "bad": 69,
+        "focus": 18066,
+        "gain": 1490,
+        "loss": 1246,
+        "pairs": 72410,
+        "rest": 54344
+      },
+      "first_avg": {
+        "bad": 59,
+        "focus": 17840,
+        "gain": 562,
+        "loss": 0,
+        "pairs": 72728,
+        "rest": 54888,
+        "vs_gain": 0,
+        "vs_loss": 0
+      },
+      "first_last": {
+        "bad": 115,
+        "focus": 17766,
+        "gain": 1096,
+        "loss": 1802,
+        "pairs": 71460,
+        "rest": 53694
+      },
+      "old": {
+        "bad": 95,
+        "focus": 17590,
+        "gain": 0,
+        "loss": 0,
+        "pairs": 72166,
+        "rest": 54576
+      }
+    },
+    "keep": false,
+    "peak": 0.0,
+    "selection": {
+      "diverge": {
+        "available": 3170,
+        "drift": 4162.706983987359,
+        "entropy": 8974.457900565034,
+        "n": 36864,
+        "near_boundary": 110,
+        "rounded": 0,
+        "same_diverge": 36864,
+        "same_entropy": 8409,
+        "same_first": 4741,
+        "selected": 3132
+      },
+      "entropy": {
+        "available": 4271,
+        "drift": 3455.479140905394,
+        "entropy": 9653.422329717938,
+        "n": 36864,
+        "near_boundary": 67,
+        "rounded": 0,
+        "same_diverge": 8409,
+        "same_entropy": 36864,
+        "same_first": 4595,
+        "selected": 2516
+      },
+      "first": {
+        "available": 2667,
+        "drift": 1541.1302504434057,
+        "entropy": 7027.088547502659,
+        "n": 36864,
+        "near_boundary": 0,
+        "rounded": 0,
+        "same_diverge": 4741,
+        "same_entropy": 4595,
+        "same_first": 36864,
+        "selected": 439
+      }
+    },
+    "totals": {
+      "alias_block": {
+        "diverge_avg": {
+          "bad": 15,
+          "focus": 2936,
+          "gain": 264,
+          "loss": 0,
+          "pairs": 12050,
+          "rest": 9114,
+          "vs_gain": 160,
+          "vs_loss": 46
+        },
+        "diverge_last": {
+          "bad": 24,
+          "focus": 2888,
+          "gain": 264,
+          "loss": 168,
+          "pairs": 11882,
+          "rest": 8994
+        },
+        "entropy_avg": {
+          "bad": 5,
+          "focus": 3024,
+          "gain": 430,
+          "loss": 0,
+          "pairs": 12216,
+          "rest": 9192,
+          "vs_gain": 280,
+          "vs_loss": 0
+        },
+        "entropy_last": {
+          "bad": 24,
+          "focus": 3012,
+          "gain": 464,
+          "loss": 418,
+          "pairs": 11832,
+          "rest": 8820
+        },
+        "first_avg": {
+          "bad": 19,
+          "focus": 2888,
+          "gain": 150,
+          "loss": 0,
+          "pairs": 11936,
+          "rest": 9048,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "first_last": {
+          "bad": 40,
+          "focus": 2832,
+          "gain": 322,
+          "loss": 614,
+          "pairs": 11494,
+          "rest": 8662
+        },
+        "old": {
+          "bad": 30,
+          "focus": 2822,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 11786,
+          "rest": 8964
+        }
+      },
+      "alias_clean": {
+        "diverge_avg": {
+          "bad": 2,
+          "focus": 3048,
+          "gain": 36,
+          "loss": 0,
+          "pairs": 12264,
+          "rest": 9216,
+          "vs_gain": 24,
+          "vs_loss": 0
+        },
+        "diverge_last": {
+          "bad": 1,
+          "focus": 3060,
+          "gain": 48,
+          "loss": 0,
+          "pairs": 12276,
+          "rest": 9216
+        },
+        "entropy_avg": {
+          "bad": 2,
+          "focus": 3048,
+          "gain": 36,
+          "loss": 0,
+          "pairs": 12264,
+          "rest": 9216,
+          "vs_gain": 24,
+          "vs_loss": 0
+        },
+        "entropy_last": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 60,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        },
+        "first_avg": {
+          "bad": 4,
+          "focus": 3024,
+          "gain": 12,
+          "loss": 0,
+          "pairs": 12240,
+          "rest": 9216,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "first_last": {
+          "bad": 2,
+          "focus": 3048,
+          "gain": 36,
+          "loss": 0,
+          "pairs": 12264,
+          "rest": 9216
+        },
+        "old": {
+          "bad": 5,
+          "focus": 3012,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12228,
+          "rest": 9216
+        }
+      },
+      "stable_block": {
+        "diverge_avg": {
+          "bad": 3,
+          "focus": 3048,
+          "gain": 220,
+          "loss": 0,
+          "pairs": 12228,
+          "rest": 9180,
+          "vs_gain": 96,
+          "vs_loss": 0
+        },
+        "diverge_last": {
+          "bad": 7,
+          "focus": 3048,
+          "gain": 244,
+          "loss": 120,
+          "pairs": 12132,
+          "rest": 9084
+        },
+        "entropy_avg": {
+          "bad": 1,
+          "focus": 3072,
+          "gain": 256,
+          "loss": 0,
+          "pairs": 12264,
+          "rest": 9192,
+          "vs_gain": 132,
+          "vs_loss": 0
+        },
+        "entropy_last": {
+          "bad": 24,
+          "focus": 2982,
+          "gain": 260,
+          "loss": 448,
+          "pairs": 11820,
+          "rest": 8838
+        },
+        "first_avg": {
+          "bad": 7,
+          "focus": 3024,
+          "gain": 124,
+          "loss": 0,
+          "pairs": 12132,
+          "rest": 9108,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "first_last": {
+          "bad": 29,
+          "focus": 2952,
+          "gain": 238,
+          "loss": 584,
+          "pairs": 11662,
+          "rest": 8710
+        },
+        "old": {
+          "bad": 13,
+          "focus": 3008,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12008,
+          "rest": 9000
+        }
+      },
+      "stable_clean": {
+        "diverge_avg": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "diverge_last": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        },
+        "entropy_avg": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "entropy_last": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        },
+        "first_avg": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "first_last": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        },
+        "old": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        }
+      },
+      "swap_block": {
+        "diverge_avg": {
+          "bad": 27,
+          "focus": 2814,
+          "gain": 270,
+          "loss": 0,
+          "pairs": 11874,
+          "rest": 9060,
+          "vs_gain": 114,
+          "vs_loss": 120
+        },
+        "diverge_last": {
+          "bad": 26,
+          "focus": 2850,
+          "gain": 426,
+          "loss": 126,
+          "pairs": 11904,
+          "rest": 9054
+        },
+        "entropy_avg": {
+          "bad": 9,
+          "focus": 2988,
+          "gain": 552,
+          "loss": 24,
+          "pairs": 12132,
+          "rest": 9144,
+          "vs_gain": 276,
+          "vs_loss": 24
+        },
+        "entropy_last": {
+          "bad": 21,
+          "focus": 2856,
+          "gain": 670,
+          "loss": 380,
+          "pairs": 11894,
+          "rest": 9038
+        },
+        "first_avg": {
+          "bad": 26,
+          "focus": 2796,
+          "gain": 276,
+          "loss": 0,
+          "pairs": 11880,
+          "rest": 9084,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "first_last": {
+          "bad": 44,
+          "focus": 2790,
+          "gain": 464,
+          "loss": 604,
+          "pairs": 11464,
+          "rest": 8674
+        },
+        "old": {
+          "bad": 44,
+          "focus": 2640,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 11604,
+          "rest": 8964
+        }
+      },
+      "swap_clean": {
+        "diverge_avg": {
+          "bad": 2,
+          "focus": 3048,
+          "gain": 12,
+          "loss": 0,
+          "pairs": 12264,
+          "rest": 9216,
+          "vs_gain": 12,
+          "vs_loss": 0
+        },
+        "diverge_last": {
+          "bad": 2,
+          "focus": 3048,
+          "gain": 12,
+          "loss": 0,
+          "pairs": 12264,
+          "rest": 9216
+        },
+        "entropy_avg": {
+          "bad": 1,
+          "focus": 3060,
+          "gain": 24,
+          "loss": 0,
+          "pairs": 12276,
+          "rest": 9216,
+          "vs_gain": 24,
+          "vs_loss": 0
+        },
+        "entropy_last": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 36,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        },
+        "first_avg": {
+          "bad": 3,
+          "focus": 3036,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12252,
+          "rest": 9216,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "first_last": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 36,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        },
+        "old": {
+          "bad": 3,
+          "focus": 3036,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12252,
+          "rest": 9216
+        }
+      }
+    },
+    "trace": {
+      "1173203": {
+        "alias_block": {
+          "diverge": {
+            "available": 226,
+            "drift": 289.73849318429586,
+            "entropy": 514.5405817349509,
+            "n": 1536,
+            "near_boundary": 8,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 265,
+            "same_first": 199,
+            "selected": 222
+          },
+          "entropy": {
+            "available": 348,
+            "drift": 255.34411312399186,
+            "entropy": 569.2966370624691,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 265,
+            "same_entropy": 1536,
+            "same_first": 172,
+            "selected": 194
+          },
+          "first": {
+            "available": 255,
+            "drift": 95.05916381978183,
+            "entropy": 380.79641140992965,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 199,
+            "same_entropy": 172,
+            "same_first": 1536,
+            "selected": 29
+          }
+        },
+        "alias_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 32.30310781537884,
+            "entropy": 224.5511834320191,
+            "n": 1536,
+            "near_boundary": 7,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 335,
+            "same_first": 215,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 9,
+            "drift": 25.876677677592454,
+            "entropy": 228.572083461112,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 335,
+            "same_entropy": 1536,
+            "same_first": 196,
+            "selected": 4
+          },
+          "first": {
+            "available": 1,
+            "drift": 27.52955936233351,
+            "entropy": 201.35679552795622,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 215,
+            "same_entropy": 196,
+            "same_first": 1536,
+            "selected": 0
+          }
+        },
+        "stable_block": {
+          "diverge": {
+            "available": 227,
+            "drift": 283.77744588262993,
+            "entropy": 512.0876827858722,
+            "n": 1536,
+            "near_boundary": 8,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 361,
+            "same_first": 215,
+            "selected": 225
+          },
+          "entropy": {
+            "available": 288,
+            "drift": 240.74903675035122,
+            "entropy": 557.9009505855623,
+            "n": 1536,
+            "near_boundary": 3,
+            "rounded": 0,
+            "same_diverge": 361,
+            "same_entropy": 1536,
+            "same_first": 204,
+            "selected": 174
+          },
+          "first": {
+            "available": 253,
+            "drift": 96.48202908650632,
+            "entropy": 375.16925457646494,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 215,
+            "same_entropy": 204,
+            "same_first": 1536,
+            "selected": 33
+          }
+        },
+        "stable_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 32.58805978015067,
+            "entropy": 224.41695657623754,
+            "n": 1536,
+            "near_boundary": 7,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 329,
+            "same_first": 211,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 21.43554607444758,
+            "entropy": 227.1392109234068,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 329,
+            "same_entropy": 1536,
+            "same_first": 199,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 27.133625653410785,
+            "entropy": 200.51665837483307,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 211,
+            "same_entropy": 199,
+            "same_first": 1536,
+            "selected": 0
+          }
+        },
+        "swap_block": {
+          "diverge": {
+            "available": 295,
+            "drift": 325.8414341212815,
+            "entropy": 536.2986378251255,
+            "n": 1536,
+            "near_boundary": 8,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 369,
+            "same_first": 197,
+            "selected": 289
+          },
+          "entropy": {
+            "available": 423,
+            "drift": 281.6010372047415,
+            "entropy": 595.7910832734431,
+            "n": 1536,
+            "near_boundary": 7,
+            "rounded": 0,
+            "same_diverge": 369,
+            "same_entropy": 1536,
+            "same_first": 195,
+            "selected": 241
+          },
+          "first": {
+            "available": 334,
+            "drift": 108.6766339950922,
+            "entropy": 397.266660443084,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 197,
+            "same_entropy": 195,
+            "same_first": 1536,
+            "selected": 54
+          }
+        },
+        "swap_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 35.050792393033724,
+            "entropy": 224.3925777005451,
+            "n": 1536,
+            "near_boundary": 6,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 327,
+            "same_first": 210,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 12,
+            "drift": 26.536515180649662,
+            "entropy": 229.09925896263098,
+            "n": 1536,
+            "near_boundary": 1,
+            "rounded": 0,
+            "same_diverge": 327,
+            "same_entropy": 1536,
+            "same_first": 182,
+            "selected": 3
+          },
+          "first": {
+            "available": 7,
+            "drift": 28.27671788616354,
+            "entropy": 202.52320911627734,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 210,
+            "same_entropy": 182,
+            "same_first": 1536,
+            "selected": 0
+          }
+        }
+      },
+      "1174217": {
+        "alias_block": {
+          "diverge": {
+            "available": 244,
+            "drift": 297.10770880053724,
+            "entropy": 525.0425020900003,
+            "n": 1536,
+            "near_boundary": 1,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 363,
+            "same_first": 202,
+            "selected": 236
+          },
+          "entropy": {
+            "available": 279,
+            "drift": 240.1840724229553,
+            "entropy": 574.4165894637418,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 363,
+            "same_entropy": 1536,
+            "same_first": 194,
+            "selected": 174
+          },
+          "first": {
+            "available": 178,
+            "drift": 96.74494150945142,
+            "entropy": 379.8285788641215,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 202,
+            "same_entropy": 194,
+            "same_first": 1536,
+            "selected": 27
+          }
+        },
+        "alias_clean": {
+          "diverge": {
+            "available": 27,
+            "drift": 59.46370994365297,
+            "entropy": 229.98454246479315,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 401,
+            "same_first": 203,
+            "selected": 27
+          },
+          "entropy": {
+            "available": 22,
+            "drift": 30.370239888678444,
+            "entropy": 230.94656516559175,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 401,
+            "same_entropy": 1536,
+            "same_first": 188,
+            "selected": 9
+          },
+          "first": {
+            "available": 3,
+            "drift": 29.0563469881072,
+            "entropy": 203.36347804643293,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 203,
+            "same_entropy": 188,
+            "same_first": 1536,
+            "selected": 1
+          }
+        },
+        "stable_block": {
+          "diverge": {
+            "available": 243,
+            "drift": 287.6432741735882,
+            "entropy": 501.8405031648103,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 445,
+            "same_first": 221,
+            "selected": 241
+          },
+          "entropy": {
+            "available": 308,
+            "drift": 248.8015990019623,
+            "entropy": 556.3989537081519,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 445,
+            "same_entropy": 1536,
+            "same_first": 204,
+            "selected": 204
+          },
+          "first": {
+            "available": 196,
+            "drift": 95.75862014691366,
+            "entropy": 371.0820088792851,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 221,
+            "same_entropy": 204,
+            "same_first": 1536,
+            "selected": 36
+          }
+        },
+        "stable_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 33.31930396724784,
+            "entropy": 221.2994243633534,
+            "n": 1536,
+            "near_boundary": 6,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 345,
+            "same_first": 207,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 22.721509800907782,
+            "entropy": 224.86377925592404,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 345,
+            "same_entropy": 1536,
+            "same_first": 204,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 27.313462575877413,
+            "entropy": 198.36667147263128,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 207,
+            "same_entropy": 204,
+            "same_first": 1536,
+            "selected": 0
+          }
+        },
+        "swap_block": {
+          "diverge": {
+            "available": 291,
+            "drift": 321.4543183225874,
+            "entropy": 523.8128314268263,
+            "n": 1536,
+            "near_boundary": 6,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 371,
+            "same_first": 217,
+            "selected": 286
+          },
+          "entropy": {
+            "available": 318,
+            "drift": 242.91935994268474,
+            "entropy": 570.27123091486,
+            "n": 1536,
+            "near_boundary": 1,
+            "rounded": 0,
+            "same_diverge": 371,
+            "same_entropy": 1536,
+            "same_first": 201,
+            "selected": 189
+          },
+          "first": {
+            "available": 223,
+            "drift": 96.69439757525164,
+            "entropy": 378.73732545503486,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 217,
+            "same_entropy": 201,
+            "same_first": 1536,
+            "selected": 35
+          }
+        },
+        "swap_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 33.614641830390255,
+            "entropy": 224.1528241914779,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 329,
+            "same_first": 212,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 22.083382696165998,
+            "entropy": 226.14409377377604,
+            "n": 1536,
+            "near_boundary": 6,
+            "rounded": 0,
+            "same_diverge": 329,
+            "same_entropy": 1536,
+            "same_first": 190,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 26.815404187297748,
+            "entropy": 199.7775572134815,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 212,
+            "same_entropy": 190,
+            "same_first": 1536,
+            "selected": 0
+          }
+        }
+      },
+      "1175231": {
+        "alias_block": {
+          "diverge": {
+            "available": 259,
+            "drift": 315.83559694958643,
+            "entropy": 545.7742188799974,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 329,
+            "same_first": 191,
+            "selected": 258
+          },
+          "entropy": {
+            "available": 319,
+            "drift": 262.86686469428497,
+            "entropy": 585.4065300744437,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 329,
+            "same_entropy": 1536,
+            "same_first": 178,
+            "selected": 193
+          },
+          "first": {
+            "available": 144,
+            "drift": 95.5787154947586,
+            "entropy": 385.73213958844104,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 191,
+            "same_entropy": 178,
+            "same_first": 1536,
+            "selected": 26
+          }
+        },
+        "alias_clean": {
+          "diverge": {
+            "available": 17,
+            "drift": 48.568632197686824,
+            "entropy": 226.8266333391455,
+            "n": 1536,
+            "near_boundary": 6,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 358,
+            "same_first": 206,
+            "selected": 17
+          },
+          "entropy": {
+            "available": 17,
+            "drift": 31.040023158233385,
+            "entropy": 228.0172924782986,
+            "n": 1536,
+            "near_boundary": 3,
+            "rounded": 0,
+            "same_diverge": 358,
+            "same_entropy": 1536,
+            "same_first": 193,
+            "selected": 9
+          },
+          "first": {
+            "available": 7,
+            "drift": 29.49134779655132,
+            "entropy": 203.23451784576534,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 206,
+            "same_entropy": 193,
+            "same_first": 1536,
+            "selected": 2
+          }
+        },
+        "stable_block": {
+          "diverge": {
+            "available": 206,
+            "drift": 278.6885880903326,
+            "entropy": 533.7934084548621,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 319,
+            "same_first": 180,
+            "selected": 205
+          },
+          "entropy": {
+            "available": 251,
+            "drift": 237.39386302624237,
+            "entropy": 582.10468520147,
+            "n": 1536,
+            "near_boundary": 1,
+            "rounded": 0,
+            "same_diverge": 319,
+            "same_entropy": 1536,
+            "same_first": 176,
+            "selected": 169
+          },
+          "first": {
+            "available": 120,
+            "drift": 92.09345977383325,
+            "entropy": 376.43080229128213,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 180,
+            "same_entropy": 176,
+            "same_first": 1536,
+            "selected": 22
+          }
+        },
+        "stable_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 34.363559775264434,
+            "entropy": 224.210178860389,
+            "n": 1536,
+            "near_boundary": 1,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 348,
+            "same_first": 176,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 22.68183244817962,
+            "entropy": 225.99858947382074,
+            "n": 1536,
+            "near_boundary": 3,
+            "rounded": 0,
+            "same_diverge": 348,
+            "same_entropy": 1536,
+            "same_first": 187,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 27.59799003122041,
+            "entropy": 199.5821890898991,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 176,
+            "same_entropy": 187,
+            "same_first": 1536,
+            "selected": 0
+          }
+        },
+        "swap_block": {
+          "diverge": {
+            "available": 258,
+            "drift": 307.92157588761586,
+            "entropy": 548.2355109164397,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 352,
+            "same_first": 184,
+            "selected": 256
+          },
+          "entropy": {
+            "available": 385,
+            "drift": 279.7488376989023,
+            "entropy": 607.354529690631,
+            "n": 1536,
+            "near_boundary": 3,
+            "rounded": 0,
+            "same_diverge": 352,
+            "same_entropy": 1536,
+            "same_first": 186,
+            "selected": 233
+          },
+          "first": {
+            "available": 166,
+            "drift": 100.18960613976651,
+            "entropy": 392.3901565399741,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 184,
+            "same_entropy": 186,
+            "same_first": 1536,
+            "selected": 31
+          }
+        },
+        "swap_clean": {
+          "diverge": {
+            "available": 10,
+            "drift": 42.808894415523206,
+            "entropy": 225.83145123599687,
+            "n": 1536,
+            "near_boundary": 7,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 371,
+            "same_first": 169,
+            "selected": 10
+          },
+          "entropy": {
+            "available": 15,
+            "drift": 29.917707712085164,
+            "entropy": 226.62983588705143,
+            "n": 1536,
+            "near_boundary": 3,
+            "rounded": 0,
+            "same_diverge": 371,
+            "same_entropy": 1536,
+            "same_first": 163,
+            "selected": 7
+          },
+          "first": {
+            "available": 6,
+            "drift": 29.717311773705962,
+            "entropy": 201.51144158275142,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 169,
+            "same_entropy": 163,
+            "same_first": 1536,
+            "selected": 1
+          }
+        }
+      },
+      "1176245": {
+        "alias_block": {
+          "diverge": {
+            "available": 249,
+            "drift": 313.39596298168203,
+            "entropy": 499.92258430096973,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 340,
+            "same_first": 173,
+            "selected": 249
+          },
+          "entropy": {
+            "available": 422,
+            "drift": 289.59685226239804,
+            "entropy": 575.6842735789251,
+            "n": 1536,
+            "near_boundary": 3,
+            "rounded": 0,
+            "same_diverge": 340,
+            "same_entropy": 1536,
+            "same_first": 207,
+            "selected": 238
+          },
+          "first": {
+            "available": 254,
+            "drift": 111.43009800734856,
+            "entropy": 392.61722179696625,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 173,
+            "same_entropy": 207,
+            "same_first": 1536,
+            "selected": 49
+          }
+        },
+        "alias_clean": {
+          "diverge": {
+            "available": 9,
+            "drift": 43.46092116377652,
+            "entropy": 227.4430801424287,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 334,
+            "same_first": 199,
+            "selected": 9
+          },
+          "entropy": {
+            "available": 9,
+            "drift": 26.824294429225112,
+            "entropy": 228.7547391908519,
+            "n": 1536,
+            "near_boundary": 1,
+            "rounded": 0,
+            "same_diverge": 334,
+            "same_entropy": 1536,
+            "same_first": 203,
+            "selected": 3
+          },
+          "first": {
+            "available": 0,
+            "drift": 28.012042057962027,
+            "entropy": 200.31380150791043,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 199,
+            "same_entropy": 203,
+            "same_first": 1536,
+            "selected": 0
+          }
+        },
+        "stable_block": {
+          "diverge": {
+            "available": 300,
+            "drift": 346.6144277702754,
+            "entropy": 510.3404683168503,
+            "n": 1536,
+            "near_boundary": 1,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 365,
+            "same_first": 198,
+            "selected": 300
+          },
+          "entropy": {
+            "available": 384,
+            "drift": 279.5429317741849,
+            "entropy": 568.0352973487156,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 365,
+            "same_entropy": 1536,
+            "same_first": 194,
+            "selected": 223
+          },
+          "first": {
+            "available": 220,
+            "drift": 103.1163954200015,
+            "entropy": 384.6001601784973,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 198,
+            "same_entropy": 194,
+            "same_first": 1536,
+            "selected": 36
+          }
+        },
+        "stable_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 32.038767884149095,
+            "entropy": 223.9452376705361,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 350,
+            "same_first": 203,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 22.127467755217584,
+            "entropy": 224.80527299548638,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 350,
+            "same_entropy": 1536,
+            "same_first": 182,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 27.080537201929797,
+            "entropy": 198.05070311766673,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 203,
+            "same_entropy": 182,
+            "same_first": 1536,
+            "selected": 0
+          }
+        },
+        "swap_block": {
+          "diverge": {
+            "available": 309,
+            "drift": 332.7173601695965,
+            "entropy": 519.5551719871598,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 365,
+            "same_first": 186,
+            "selected": 302
+          },
+          "entropy": {
+            "available": 450,
+            "drift": 288.7447023834825,
+            "entropy": 579.8178047894852,
+            "n": 1536,
+            "near_boundary": 1,
+            "rounded": 0,
+            "same_diverge": 365,
+            "same_entropy": 1536,
+            "same_first": 186,
+            "selected": 246
+          },
+          "first": {
+            "available": 291,
+            "drift": 113.06327301705197,
+            "entropy": 401.9631282950733,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 186,
+            "same_entropy": 186,
+            "same_first": 1536,
+            "selected": 57
+          }
+        },
+        "swap_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 34.3904064870962,
+            "entropy": 226.1597087042459,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 338,
+            "same_first": 167,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 12,
+            "drift": 26.37067379782938,
+            "entropy": 229.97304245808925,
+            "n": 1536,
+            "near_boundary": 1,
+            "rounded": 0,
+            "same_diverge": 338,
+            "same_entropy": 1536,
+            "same_first": 211,
+            "selected": 3
+          },
+          "first": {
+            "available": 9,
+            "drift": 28.218570943088455,
+            "entropy": 201.87767628889944,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 167,
+            "same_entropy": 211,
+            "same_first": 1536,
+            "selected": 0
+          }
+        }
+      }
+    },
+    "worlds": {
+      "1173203": {
+        "alias_block": {
+          "diverge_avg": {
+            "bad": 6,
+            "digest": "ac961144fae71abdbbbd3b3af482c19c5578166635b650f6e1889a6f228be357",
+            "focus": 720,
+            "gain": 54,
+            "loss": 0,
+            "pairs": 2994,
+            "rest": 2274,
+            "vs_gain": 48,
+            "vs_loss": 18
+          },
+          "diverge_last": {
+            "bad": 8,
+            "digest": "949a08fed50e96df899a0b1cb702e2388b9426f6bcaf26c4fe1e9807f68aa695",
+            "focus": 720,
+            "gain": 46,
+            "loss": 28,
+            "pairs": 2958,
+            "rest": 2238
+          },
+          "entropy_avg": {
+            "bad": 2,
+            "digest": "c526985219876cfadd9e9b3d57ef0ec63c6c9742ca4b6a3b0c77ea61befa111c",
+            "focus": 744,
+            "gain": 108,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304,
+            "vs_gain": 84,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 4,
+            "digest": "7c4d9920d6d5e37ed81e759ac90b5f984beb2f614216f9dad5556cf9db0e738c",
+            "focus": 768,
+            "gain": 132,
+            "loss": 88,
+            "pairs": 2984,
+            "rest": 2216
+          },
+          "first_avg": {
+            "bad": 6,
+            "digest": "77f5f33639255cd7507ea418b1cbbe17e419eadf0dc8a0dc59e7d3f7118a40d9",
+            "focus": 732,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2232,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 10,
+            "digest": "be38a625ab687bc9c3a2acab0ec7e417b67575f7fab250068d3b8181f15ca030",
+            "focus": 714,
+            "gain": 52,
+            "loss": 118,
+            "pairs": 2874,
+            "rest": 2160
+          },
+          "old": {
+            "bad": 9,
+            "digest": "7b4e964ef15968c855be1f91eac2769f2f77a54cdc45053dc269860f0db4aa07",
+            "focus": 720,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2940,
+            "rest": 2220
+          }
+        },
+        "alias_clean": {
+          "diverge_avg": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "05165b918797f2ff77a596dd981b63d2c592741f7597995585eceaea3982e6b0",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        },
+        "stable_block": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 24,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 2,
+            "digest": "e7d12d2093face31996096df4a5a348c5a59975bd0840b9410ec9b71b634a121",
+            "focus": 768,
+            "gain": 48,
+            "loss": 48,
+            "pairs": 3024,
+            "rest": 2256
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 24,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 6,
+            "digest": "bc0b86e9023c68419fc0d1517bb25a0df92422cf2da8975098b6b9940e7ecf19",
+            "focus": 738,
+            "gain": 48,
+            "loss": 114,
+            "pairs": 2958,
+            "rest": 2220
+          },
+          "first_avg": {
+            "bad": 1,
+            "digest": "8e419bc42cfbea172b551950dc78c17edf4273fafb4d908cb345d62740fdfb06",
+            "focus": 768,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2280,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 7,
+            "digest": "6d773b541e2ed1a28375e5e32e4ea31cf54123ed5c2c8d79e50dc7f640a0fa63",
+            "focus": 744,
+            "gain": 24,
+            "loss": 144,
+            "pairs": 2904,
+            "rest": 2160
+          },
+          "old": {
+            "bad": 2,
+            "digest": "e0b1fdd0e8be8df0b3bc717d3bd1b888c924e8d3765dd21ff4b8190a1d9f0629",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3024,
+            "rest": 2256
+          }
+        },
+        "stable_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "swap_block": {
+          "diverge_avg": {
+            "bad": 8,
+            "digest": "deaee820e35dd6295bf5926494ede8052776939c87ae727945dd573274db2ad1",
+            "focus": 708,
+            "gain": 96,
+            "loss": 0,
+            "pairs": 2940,
+            "rest": 2232,
+            "vs_gain": 48,
+            "vs_loss": 72
+          },
+          "diverge_last": {
+            "bad": 6,
+            "digest": "13f3706e365ef2a3a21a4cdbd2c66fef0adf7f2795073e6fef2bfc75fe207a99",
+            "focus": 720,
+            "gain": 156,
+            "loss": 12,
+            "pairs": 2988,
+            "rest": 2268
+          },
+          "entropy_avg": {
+            "bad": 2,
+            "digest": "9c79c31c54c21738b73c54dfbf71b3a76426cdb83e6af3327feed5d947e4027a",
+            "focus": 756,
+            "gain": 192,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2280,
+            "vs_gain": 72,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 7,
+            "digest": "c4b67dcaff0737ef50baa0e7c0310a478a9a526d80b844649b6014b899df5d50",
+            "focus": 702,
+            "gain": 214,
+            "loss": 112,
+            "pairs": 2946,
+            "rest": 2244
+          },
+          "first_avg": {
+            "bad": 7,
+            "digest": "824521f3e71eda3374719cc302f2e9bf072434103c1f8f7cb4b802e2285e386e",
+            "focus": 708,
+            "gain": 120,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2256,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 11,
+            "digest": "51eafed1d818c18d95b4f856fc8cf9fd76e57a37a0ce8aedde6d3c902a6f7ccb",
+            "focus": 720,
+            "gain": 136,
+            "loss": 124,
+            "pairs": 2856,
+            "rest": 2136
+          },
+          "old": {
+            "bad": 14,
+            "digest": "70e5f320eb3a4665d9387ac89c4ed1a36a8b2be4c490eb2e90e469bc6c9e5869",
+            "focus": 660,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2844,
+            "rest": 2184
+          }
+        },
+        "swap_clean": {
+          "diverge_avg": {
+            "bad": 1,
+            "digest": "47f3a73d9e16aef548ba61de50fb0f2846f50d8eb104c8d1db7617cc5d21e7d2",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 1,
+            "digest": "47f3a73d9e16aef548ba61de50fb0f2846f50d8eb104c8d1db7617cc5d21e7d2",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "9dc1419afc2f73ab66340ad993289dee7a619555edd9bec7dd01d96b356735c4",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 12,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "9dc1419afc2f73ab66340ad993289dee7a619555edd9bec7dd01d96b356735c4",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 1,
+            "digest": "47f3a73d9e16aef548ba61de50fb0f2846f50d8eb104c8d1db7617cc5d21e7d2",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "9dc1419afc2f73ab66340ad993289dee7a619555edd9bec7dd01d96b356735c4",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 1,
+            "digest": "47f3a73d9e16aef548ba61de50fb0f2846f50d8eb104c8d1db7617cc5d21e7d2",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        }
+      },
+      "1174217": {
+        "alias_block": {
+          "diverge_avg": {
+            "bad": 1,
+            "digest": "d37e978153a2a50544fded507f9469e4f55f972a11d0da1b1b74ba36b2855b3f",
+            "focus": 756,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 12,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 4,
+            "digest": "9bfb83d8c4cb79277a0dbbe1bb6f5d5aad76d2e33a7db4b8eb9304dccde6f4c3",
+            "focus": 726,
+            "gain": 48,
+            "loss": 54,
+            "pairs": 3006,
+            "rest": 2280
+          },
+          "entropy_avg": {
+            "bad": 1,
+            "digest": "d37e978153a2a50544fded507f9469e4f55f972a11d0da1b1b74ba36b2855b3f",
+            "focus": 756,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 12,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 6,
+            "digest": "ebb23d3f03c27560a39bbe6056358b5833c937c4330ffc6b38fd33dba9c0b928",
+            "focus": 708,
+            "gain": 42,
+            "loss": 106,
+            "pairs": 2948,
+            "rest": 2240
+          },
+          "first_avg": {
+            "bad": 2,
+            "digest": "d2aa8661953b8d67727e2bcf3ceb561257271e03baaeb9fcd894fdd04d76a269",
+            "focus": 744,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 9,
+            "digest": "4c3af79a1954da1e889eff326caa698d5a12f861aa2889f35fd8104ba632fe72",
+            "focus": 708,
+            "gain": 36,
+            "loss": 144,
+            "pairs": 2904,
+            "rest": 2196
+          },
+          "old": {
+            "bad": 4,
+            "digest": "12d775778a407391df70d37b9dd2af6a135bf5f61181a765a4674d389c16cd96",
+            "focus": 732,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3012,
+            "rest": 2280
+          }
+        },
+        "alias_clean": {
+          "diverge_avg": {
+            "bad": 1,
+            "digest": "9592637c4225c49f6f205d1fecde27e342124f8193586de078ac27be51a28daa",
+            "focus": 756,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 12,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "d9799e1f2a3e2df4f99f7e50b440e9522741ee950c94a444c75c9b774e8e41b0",
+            "focus": 768,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 1,
+            "digest": "9592637c4225c49f6f205d1fecde27e342124f8193586de078ac27be51a28daa",
+            "focus": 756,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 12,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "d9799e1f2a3e2df4f99f7e50b440e9522741ee950c94a444c75c9b774e8e41b0",
+            "focus": 768,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 2,
+            "digest": "393ecdd9cc635f9392c43187f07f16068fe8d2f4deb54a2661d6c5448829b88d",
+            "focus": 744,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "d9799e1f2a3e2df4f99f7e50b440e9522741ee950c94a444c75c9b774e8e41b0",
+            "focus": 768,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 2,
+            "digest": "393ecdd9cc635f9392c43187f07f16068fe8d2f4deb54a2661d6c5448829b88d",
+            "focus": 744,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          }
+        },
+        "stable_block": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 24,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 24,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 8,
+            "digest": "acab5fb1bd8c15fef328962be3444c4a7d160edf789462fcd8f8c0ceb40ecdea",
+            "focus": 744,
+            "gain": 48,
+            "loss": 142,
+            "pairs": 2918,
+            "rest": 2174
+          },
+          "first_avg": {
+            "bad": 1,
+            "digest": "ef87516b287a7df2801df1c0dcddb163f7b489dacb90a3b6c85fdd5cafeb750d",
+            "focus": 768,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2280,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 6,
+            "digest": "7a1158560a4ae4d478c4bcb2505f3204068c546895bc4a3e546eb166ce9dcc1c",
+            "focus": 732,
+            "gain": 54,
+            "loss": 126,
+            "pairs": 2940,
+            "rest": 2208
+          },
+          "old": {
+            "bad": 3,
+            "digest": "9e38862963a30f7d4c928a2f6a349a63a05a546b15f9e5fd9ce1883a0c88ca12",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3012,
+            "rest": 2244
+          }
+        },
+        "stable_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "swap_block": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 66,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 1,
+            "digest": "5ea690649a25125e3ce6dc5ec2544a7d6a365540927804fb4115bdf7adb49c3c",
+            "focus": 744,
+            "gain": 66,
+            "loss": 24,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 66,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 4,
+            "digest": "e5670a6fa68972ca73fdaacc5136514d2e99ca2e9172ac280ddec06e29b0714d",
+            "focus": 690,
+            "gain": 66,
+            "loss": 78,
+            "pairs": 2994,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 66,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 8,
+            "digest": "0805993f69d2a43e4b1868fa775d168d6283c499c6e991567d6b27955bf99ecd",
+            "focus": 708,
+            "gain": 46,
+            "loss": 148,
+            "pairs": 2904,
+            "rest": 2196
+          },
+          "old": {
+            "bad": 4,
+            "digest": "274e133d8fc8b80c247d5ad390e191a87c32522ab23fde694b9bdbfd810b7ce6",
+            "focus": 726,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3006,
+            "rest": 2280
+          }
+        },
+        "swap_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        }
+      },
+      "1175231": {
+        "alias_block": {
+          "diverge_avg": {
+            "bad": 3,
+            "digest": "e7d9c545e8cf7adba1b54ab9f31a5f57553b2ec8388c8a2f32e86c3499b35c7d",
+            "focus": 732,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 12
+          },
+          "diverge_last": {
+            "bad": 2,
+            "digest": "d89a8c073b8faeb2669935568c4aae86d1fce82ae38f440c479deb9f02184411",
+            "focus": 744,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 1,
+            "digest": "cea8611d13781c58105d1d7d0944b4e55ce885e7c40486ec882107236bbc5f5a",
+            "focus": 756,
+            "gain": 72,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 12,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 5,
+            "digest": "8f03bb1e8e3814c4638711091b577710e77281862c7fbaf9b51044f907f6341b",
+            "focus": 768,
+            "gain": 76,
+            "loss": 94,
+            "pairs": 2970,
+            "rest": 2202
+          },
+          "first_avg": {
+            "bad": 2,
+            "digest": "12485b08c2ee3f33f1321f1db45c3c0be5084d2af7bf61e4e95755dabc7045ff",
+            "focus": 744,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 4,
+            "digest": "2be5e9b0113688bb4d37ccef870d016c1e474fe5ec09747f744ec3d2c72e15b6",
+            "focus": 756,
+            "gain": 72,
+            "loss": 72,
+            "pairs": 2988,
+            "rest": 2232
+          },
+          "old": {
+            "bad": 5,
+            "digest": "b037176541243293844ee64d68a415cc734138a2050503b995f3aef0b4f9f476",
+            "focus": 732,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2988,
+            "rest": 2256
+          }
+        },
+        "alias_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "1d000cbee1171918290a79266f484f9bc2f2aaaad49daa672cf0fb8fd25bd537",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "1d000cbee1171918290a79266f484f9bc2f2aaaad49daa672cf0fb8fd25bd537",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "1d000cbee1171918290a79266f484f9bc2f2aaaad49daa672cf0fb8fd25bd537",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "1d000cbee1171918290a79266f484f9bc2f2aaaad49daa672cf0fb8fd25bd537",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "1d000cbee1171918290a79266f484f9bc2f2aaaad49daa672cf0fb8fd25bd537",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "1d000cbee1171918290a79266f484f9bc2f2aaaad49daa672cf0fb8fd25bd537",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 1,
+            "digest": "4baeec44d9cac1c55f85b365e4cd4465bec2327887b43b54873d08c14cece955",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        },
+        "stable_block": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 2,
+            "digest": "59c82952aed5ecb9d3b7be980300cf9f1c05e763642e282e0979f7208ab78069",
+            "focus": 744,
+            "gain": 0,
+            "loss": 48,
+            "pairs": 3024,
+            "rest": 2280
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 2,
+            "digest": "26a49cf8c37309a98d0d912bafa78d0d7e342e66fa41ccbf93c3e51c051b625c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 48,
+            "pairs": 3024,
+            "rest": 2256
+          },
+          "old": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "stable_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "swap_block": {
+          "diverge_avg": {
+            "bad": 8,
+            "digest": "4d957de64fbe6f6e5f6ff34057ef322ee98659d793e17a0b76ea0823f4d71d05",
+            "focus": 684,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2280,
+            "vs_gain": 24,
+            "vs_loss": 36
+          },
+          "diverge_last": {
+            "bad": 6,
+            "digest": "7b5fba8cc80e0a003d445237e4174742fc352a8511ef8ae5096e31f3df3387ca",
+            "focus": 708,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 2988,
+            "rest": 2280
+          },
+          "entropy_avg": {
+            "bad": 3,
+            "digest": "656f2b6f97c3096e036052ccacc448b8671a2112d427ff2eea001c77f8f4f447",
+            "focus": 732,
+            "gain": 108,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2304,
+            "vs_gain": 60,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 3,
+            "digest": "6c37fdedbee1a6c8e06eadf77fba166f1dfeb0679cf192958fb1ae45d63d1cd9",
+            "focus": 744,
+            "gain": 144,
+            "loss": 60,
+            "pairs": 3012,
+            "rest": 2268
+          },
+          "first_avg": {
+            "bad": 7,
+            "digest": "6c34bf49b9c59fd06ff15e5692c084d482a020d22066ee58d6da732c2ac47202",
+            "focus": 696,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 2976,
+            "rest": 2280,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 7,
+            "digest": "7d677b701bad40f7ca3dc0c1f7e050db247659fc99799762d1d6d66377059711",
+            "focus": 696,
+            "gain": 102,
+            "loss": 78,
+            "pairs": 2952,
+            "rest": 2256
+          },
+          "old": {
+            "bad": 10,
+            "digest": "5d6451e7b5925b1b99cae516ba557911129546da1221fe352adbe172cf33e2f9",
+            "focus": 672,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2928,
+            "rest": 2256
+          }
+        },
+        "swap_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "e99844be59ba5b38ba422d2f357bc787b368d4227287f964ec012b9379374a69",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 12,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "e99844be59ba5b38ba422d2f357bc787b368d4227287f964ec012b9379374a69",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "e99844be59ba5b38ba422d2f357bc787b368d4227287f964ec012b9379374a69",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 12,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "e99844be59ba5b38ba422d2f357bc787b368d4227287f964ec012b9379374a69",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 1,
+            "digest": "b7c9d18deaa5a771fcd94a8fcec24b0c99a924ae4bd7d4f3c21ad20014010d5f",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "e99844be59ba5b38ba422d2f357bc787b368d4227287f964ec012b9379374a69",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 1,
+            "digest": "b7c9d18deaa5a771fcd94a8fcec24b0c99a924ae4bd7d4f3c21ad20014010d5f",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        }
+      },
+      "1176245": {
+        "alias_block": {
+          "diverge_avg": {
+            "bad": 5,
+            "digest": "928b640e9bdc4db32140f57212829fd02ce70b9f8871495461591ec10c542081",
+            "focus": 728,
+            "gain": 114,
+            "loss": 0,
+            "pairs": 2960,
+            "rest": 2232,
+            "vs_gain": 100,
+            "vs_loss": 16
+          },
+          "diverge_last": {
+            "bad": 10,
+            "digest": "f30cea84a39dd68120509a49c9e912e54441fd4a0f4daed921e64ead15b36e03",
+            "focus": 698,
+            "gain": 110,
+            "loss": 86,
+            "pairs": 2870,
+            "rest": 2172
+          },
+          "entropy_avg": {
+            "bad": 1,
+            "digest": "ac1b852ae14b36a848138206582eaa279ebbbabebb1a2844b1a7be58f08a0f92",
+            "focus": 768,
+            "gain": 202,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2280,
+            "vs_gain": 172,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 9,
+            "digest": "c50d104c36787bf51f463b768f19c9fd385fc36a4be52d5e938708145bbf8caf",
+            "focus": 768,
+            "gain": 214,
+            "loss": 130,
+            "pairs": 2930,
+            "rest": 2162
+          },
+          "first_avg": {
+            "bad": 9,
+            "digest": "dcb61ea83200cb67127ed88fbd15104e226a4da5a7e49a1bc414ae2f245d4b12",
+            "focus": 668,
+            "gain": 30,
+            "loss": 0,
+            "pairs": 2876,
+            "rest": 2208,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 17,
+            "digest": "e02a4467c47d2f849349f987767c21ab2c187c3a8724a3beb236cf2bc51318d5",
+            "focus": 654,
+            "gain": 162,
+            "loss": 280,
+            "pairs": 2728,
+            "rest": 2074
+          },
+          "old": {
+            "bad": 12,
+            "digest": "0879ca207eeadaf5be0a2e6eb919fae133a23ab213c28a85836fe988611dafd2",
+            "focus": 638,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2846,
+            "rest": 2208
+          }
+        },
+        "alias_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "f56d6a6c042d9f323d820b70b5fef099e48c5f28c65e1e32d71c57b2af5797e9",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 12,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "f56d6a6c042d9f323d820b70b5fef099e48c5f28c65e1e32d71c57b2af5797e9",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "f56d6a6c042d9f323d820b70b5fef099e48c5f28c65e1e32d71c57b2af5797e9",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 12,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "f56d6a6c042d9f323d820b70b5fef099e48c5f28c65e1e32d71c57b2af5797e9",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 1,
+            "digest": "5b97d733934fc06e8655103c7226ce54fa9818950cc9b7a934f72344683987e1",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 1,
+            "digest": "5b97d733934fc06e8655103c7226ce54fa9818950cc9b7a934f72344683987e1",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 1,
+            "digest": "5b97d733934fc06e8655103c7226ce54fa9818950cc9b7a934f72344683987e1",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        },
+        "stable_block": {
+          "diverge_avg": {
+            "bad": 3,
+            "digest": "6f70f7bad877f14399963b0d047a4ab3b6725a4e2efc20b580a2e5aed92722c1",
+            "focus": 744,
+            "gain": 112,
+            "loss": 0,
+            "pairs": 3012,
+            "rest": 2268,
+            "vs_gain": 48,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 5,
+            "digest": "909e3887b2971ab54c3c500152626fce766251d1b233dd125801bca6a66137a4",
+            "focus": 744,
+            "gain": 136,
+            "loss": 72,
+            "pairs": 2964,
+            "rest": 2220
+          },
+          "entropy_avg": {
+            "bad": 1,
+            "digest": "eac9264ba2d38a0e98978abaeab0e1783faa15a1b4bd38567fdc730d45ba7252",
+            "focus": 768,
+            "gain": 148,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2280,
+            "vs_gain": 84,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 8,
+            "digest": "216dd16cd2d93b0b9dc45995864a10cafc8082216e6fbea2d30e87482d57845c",
+            "focus": 756,
+            "gain": 164,
+            "loss": 144,
+            "pairs": 2920,
+            "rest": 2164
+          },
+          "first_avg": {
+            "bad": 5,
+            "digest": "0f82c1215cab720e0f2eff0915887554e80ee5e034df19890a4a1313fa259195",
+            "focus": 720,
+            "gain": 64,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2244,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 14,
+            "digest": "ff8d9519fe618d9411bdd23e6de44ea5700788917839b87bd8ea9cef762dfd2a",
+            "focus": 708,
+            "gain": 160,
+            "loss": 266,
+            "pairs": 2794,
+            "rest": 2086
+          },
+          "old": {
+            "bad": 8,
+            "digest": "ad64d140a4cb03ca282030b2799b291e31bedc082a3fddca10657aaca2a8a9a2",
+            "focus": 704,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2900,
+            "rest": 2196
+          }
+        },
+        "stable_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "swap_block": {
+          "diverge_avg": {
+            "bad": 11,
+            "digest": "409c74610f623db193a591aee025fe95d714126809fe80f506609801c33b4132",
+            "focus": 654,
+            "gain": 72,
+            "loss": 0,
+            "pairs": 2898,
+            "rest": 2244,
+            "vs_gain": 42,
+            "vs_loss": 12
+          },
+          "diverge_last": {
+            "bad": 13,
+            "digest": "df17d25f5b2576189f4a874392e909346536df851de776fa39f89f4e714eedab",
+            "focus": 678,
+            "gain": 144,
+            "loss": 90,
+            "pairs": 2880,
+            "rest": 2202
+          },
+          "entropy_avg": {
+            "bad": 4,
+            "digest": "a6b13ef8ddb6b7862cc09b6b0b2945c6b10bfc30812f2e08afb52a2b81d55a6e",
+            "focus": 732,
+            "gain": 186,
+            "loss": 24,
+            "pairs": 2988,
+            "rest": 2256,
+            "vs_gain": 144,
+            "vs_loss": 24
+          },
+          "entropy_last": {
+            "bad": 7,
+            "digest": "83ad090a849aab815538cae2276aa8bc96e94bcc905073069579c2ac3f078bbd",
+            "focus": 720,
+            "gain": 246,
+            "loss": 130,
+            "pairs": 2942,
+            "rest": 2222
+          },
+          "first_avg": {
+            "bad": 12,
+            "digest": "091e52e0554b38bd6dc1936f7466c9833d37c8af59b78be2ce6debbb69bf0944",
+            "focus": 624,
+            "gain": 42,
+            "loss": 0,
+            "pairs": 2868,
+            "rest": 2244,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 18,
+            "digest": "d493ad840cd2ed12200a25a2d1c2a2bb871b6a20b11c7fc00d27953e42894c90",
+            "focus": 666,
+            "gain": 180,
+            "loss": 254,
+            "pairs": 2752,
+            "rest": 2086
+          },
+          "old": {
+            "bad": 16,
+            "digest": "0a351e024b2e3d3eb41539c8ffa084b7441f37c799a02f7ecda9fa91648a287a",
+            "focus": 582,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2826,
+            "rest": 2244
+          }
+        },
+        "swap_clean": {
+          "diverge_avg": {
+            "bad": 1,
+            "digest": "c4a288c546f0340a0e6e3b2636cf5de8af614fcaa0574eb1fa2017021e8ffee0",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 1,
+            "digest": "c4a288c546f0340a0e6e3b2636cf5de8af614fcaa0574eb1fa2017021e8ffee0",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 1,
+            "digest": "c4a288c546f0340a0e6e3b2636cf5de8af614fcaa0574eb1fa2017021e8ffee0",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "dac05ee269a3eed509090441a5aeed4ce69bdf5655efd8f27bac341024c7e585",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 1,
+            "digest": "c4a288c546f0340a0e6e3b2636cf5de8af614fcaa0574eb1fa2017021e8ffee0",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "dac05ee269a3eed509090441a5aeed4ce69bdf5655efd8f27bac341024c7e585",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 1,
+            "digest": "c4a288c546f0340a0e6e3b2636cf5de8af614fcaa0574eb1fa2017021e8ffee0",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        }
+      }
+    }
+  },
+  "history": {
+    "checks": {
+      "alias_block_each": false,
+      "alias_block_focus": true,
+      "alias_block_rest": true,
+      "alias_clean_each": true,
+      "alias_clean_focus": true,
+      "alias_clean_rest": true,
+      "entropy_retention": false,
+      "entropy_total": false,
+      "first_retention": false,
+      "first_total": true,
+      "stable_block_each": false,
+      "stable_clean_each": true,
+      "strict_history": false,
+      "swap_block_each": false,
+      "swap_block_focus": true,
+      "swap_block_rest": true,
+      "swap_clean_each": true,
+      "swap_clean_focus": true,
+      "swap_clean_rest": true
+    },
+    "choices": {
+      "alias_block": {
+        "diverge": {
+          "available": 1189,
+          "drift": 1360.0913655143042,
+          "entropy": 2103.1706523505336,
+          "n": 6144,
+          "near_boundary": 20,
+          "rounded": 0,
+          "same_diverge": 6144,
+          "same_entropy": 1569,
+          "same_first": 802,
+          "selected": 1176
+        },
+        "entropy": {
+          "available": 1574,
+          "drift": 1083.883443080834,
+          "entropy": 2307.1095649517947,
+          "n": 6144,
+          "near_boundary": 11,
+          "rounded": 0,
+          "same_diverge": 1569,
+          "same_entropy": 6144,
+          "same_first": 714,
+          "selected": 911
+        },
+        "first": {
+          "available": 979,
+          "drift": 398.29920186607814,
+          "entropy": 1526.9864485552691,
+          "n": 6144,
+          "near_boundary": 0,
+          "rounded": 0,
+          "same_diverge": 802,
+          "same_entropy": 714,
+          "same_first": 6144,
+          "selected": 136
+        }
+      },
+      "alias_clean": {
+        "diverge": {
+          "available": 9,
+          "drift": 137.3242003899975,
+          "entropy": 898.739674902924,
+          "n": 6144,
+          "near_boundary": 14,
+          "rounded": 0,
+          "same_diverge": 6144,
+          "same_entropy": 1493,
+          "same_first": 763,
+          "selected": 9
+        },
+        "entropy": {
+          "available": 20,
+          "drift": 98.9668698082475,
+          "entropy": 909.1096444067089,
+          "n": 6144,
+          "near_boundary": 4,
+          "rounded": 0,
+          "same_diverge": 1493,
+          "same_entropy": 6144,
+          "same_first": 771,
+          "selected": 12
+        },
+        "first": {
+          "available": 12,
+          "drift": 110.45266782404398,
+          "entropy": 796.1016825695998,
+          "n": 6144,
+          "near_boundary": 0,
+          "rounded": 0,
+          "same_diverge": 763,
+          "same_entropy": 771,
+          "same_first": 6144,
+          "selected": 3
+        }
+      },
+      "stable_block": {
+        "diverge": {
+          "available": 1048,
+          "drift": 1251.5289624926409,
+          "entropy": 2075.2472823338358,
+          "n": 6144,
+          "near_boundary": 18,
+          "rounded": 0,
+          "same_diverge": 6144,
+          "same_entropy": 1541,
+          "same_first": 784,
+          "selected": 1037
+        },
+        "entropy": {
+          "available": 1412,
+          "drift": 1024.4200335272114,
+          "entropy": 2296.279173942249,
+          "n": 6144,
+          "near_boundary": 9,
+          "rounded": 0,
+          "same_diverge": 1541,
+          "same_entropy": 6144,
+          "same_first": 746,
+          "selected": 808
+        },
+        "first": {
+          "available": 898,
+          "drift": 389.3152461229932,
+          "entropy": 1505.9071987036427,
+          "n": 6144,
+          "near_boundary": 0,
+          "rounded": 0,
+          "same_diverge": 784,
+          "same_entropy": 746,
+          "same_first": 6144,
+          "selected": 122
+        }
+      },
+      "stable_clean": {
+        "diverge": {
+          "available": 0,
+          "drift": 129.466357874343,
+          "entropy": 895.1495714560825,
+          "n": 6144,
+          "near_boundary": 22,
+          "rounded": 0,
+          "same_diverge": 6144,
+          "same_entropy": 1478,
+          "same_first": 749,
+          "selected": 0
+        },
+        "entropy": {
+          "available": 0,
+          "drift": 89.4328787960428,
+          "entropy": 903.2035588550372,
+          "n": 6144,
+          "near_boundary": 14,
+          "rounded": 0,
+          "same_diverge": 1478,
+          "same_entropy": 6144,
+          "same_first": 750,
+          "selected": 0
+        },
+        "first": {
+          "available": 0,
+          "drift": 108.16653716706386,
+          "entropy": 790.5471767420249,
+          "n": 6144,
+          "near_boundary": 0,
+          "rounded": 0,
+          "same_diverge": 749,
+          "same_entropy": 750,
+          "same_first": 6144,
+          "selected": 0
+        }
+      },
+      "swap_block": {
+        "diverge": {
+          "available": 1257,
+          "drift": 1391.939959205168,
+          "entropy": 2134.5722887468864,
+          "n": 6144,
+          "near_boundary": 28,
+          "rounded": 0,
+          "same_diverge": 6144,
+          "same_entropy": 1410,
+          "same_first": 757,
+          "selected": 1241
+        },
+        "entropy": {
+          "available": 1568,
+          "drift": 1060.4065783467297,
+          "entropy": 2340.377728793754,
+          "n": 6144,
+          "near_boundary": 14,
+          "rounded": 0,
+          "same_diverge": 1410,
+          "same_entropy": 6144,
+          "same_first": 784,
+          "selected": 891
+        },
+        "first": {
+          "available": 1017,
+          "drift": 403.9522721663185,
+          "entropy": 1556.6527878932916,
+          "n": 6144,
+          "near_boundary": 0,
+          "rounded": 0,
+          "same_diverge": 757,
+          "same_entropy": 784,
+          "same_first": 6144,
+          "selected": 151
+        }
+      },
+      "swap_clean": {
+        "diverge": {
+          "available": 22,
+          "drift": 153.76096585774462,
+          "entropy": 895.6133463112106,
+          "n": 6144,
+          "near_boundary": 14,
+          "rounded": 0,
+          "same_diverge": 6144,
+          "same_entropy": 1384,
+          "same_first": 751,
+          "selected": 22
+        },
+        "entropy": {
+          "available": 36,
+          "drift": 102.98735112221522,
+          "entropy": 910.3559302153847,
+          "n": 6144,
+          "near_boundary": 10,
+          "rounded": 0,
+          "same_diverge": 1384,
+          "same_entropy": 6144,
+          "same_first": 725,
+          "selected": 16
+        },
+        "first": {
+          "available": 6,
+          "drift": 110.83813394413826,
+          "entropy": 796.5696130199194,
+          "n": 6144,
+          "near_boundary": 0,
+          "rounded": 0,
+          "same_diverge": 751,
+          "same_entropy": 725,
+          "same_first": 6144,
+          "selected": 3
+        }
+      }
+    },
+    "counts": {
+      "diverge_avg": {
+        "bad": 53,
+        "focus": 18032,
+        "gain": 1432,
+        "loss": 102,
+        "pairs": 72796,
+        "rest": 54764,
+        "vs_gain": 658,
+        "vs_loss": 386
+      },
+      "diverge_last": {
+        "bad": 99,
+        "focus": 17722,
+        "gain": 1506,
+        "loss": 1034,
+        "pairs": 71938,
+        "rest": 54216
+      },
+      "entropy_avg": {
+        "bad": 20,
+        "focus": 18264,
+        "gain": 1982,
+        "loss": 72,
+        "pairs": 73376,
+        "rest": 55112,
+        "vs_gain": 972,
+        "vs_loss": 120
+      },
+      "entropy_last": {
+        "bad": 105,
+        "focus": 17912,
+        "gain": 2054,
+        "loss": 1564,
+        "pairs": 71956,
+        "rest": 54044
+      },
+      "first_avg": {
+        "bad": 74,
+        "focus": 17904,
+        "gain": 1076,
+        "loss": 18,
+        "pairs": 72524,
+        "rest": 54620,
+        "vs_gain": 0,
+        "vs_loss": 0
+      },
+      "first_last": {
+        "bad": 158,
+        "focus": 17720,
+        "gain": 1588,
+        "loss": 2364,
+        "pairs": 70690,
+        "rest": 52970
+      },
+      "old": {
+        "bad": 136,
+        "focus": 17564,
+        "gain": 0,
+        "loss": 0,
+        "pairs": 71466,
+        "rest": 53902
+      }
+    },
+    "keep": false,
+    "peak": 0.0,
+    "selection": {
+      "diverge": {
+        "available": 3525,
+        "drift": 4424.111811334198,
+        "entropy": 9002.492816101472,
+        "n": 36864,
+        "near_boundary": 116,
+        "rounded": 0,
+        "same_diverge": 36864,
+        "same_entropy": 8875,
+        "same_first": 4606,
+        "selected": 3485
+      },
+      "entropy": {
+        "available": 4610,
+        "drift": 3460.0971546812807,
+        "entropy": 9666.435601164929,
+        "n": 36864,
+        "near_boundary": 62,
+        "rounded": 0,
+        "same_diverge": 8875,
+        "same_entropy": 36864,
+        "same_first": 4490,
+        "selected": 2638
+      },
+      "first": {
+        "available": 2912,
+        "drift": 1521.024059090636,
+        "entropy": 6972.764907483747,
+        "n": 36864,
+        "near_boundary": 0,
+        "rounded": 0,
+        "same_diverge": 4606,
+        "same_entropy": 4490,
+        "same_first": 36864,
+        "selected": 415
+      }
+    },
+    "totals": {
+      "alias_block": {
+        "diverge_avg": {
+          "bad": 18,
+          "focus": 2888,
+          "gain": 486,
+          "loss": 0,
+          "pairs": 11972,
+          "rest": 9084,
+          "vs_gain": 248,
+          "vs_loss": 108
+        },
+        "diverge_last": {
+          "bad": 33,
+          "focus": 2766,
+          "gain": 526,
+          "loss": 288,
+          "pairs": 11724,
+          "rest": 8958
+        },
+        "entropy_avg": {
+          "bad": 8,
+          "focus": 2988,
+          "gain": 670,
+          "loss": 0,
+          "pairs": 12156,
+          "rest": 9168,
+          "vs_gain": 348,
+          "vs_loss": 24
+        },
+        "entropy_last": {
+          "bad": 34,
+          "focus": 2920,
+          "gain": 726,
+          "loss": 496,
+          "pairs": 11716,
+          "rest": 8796
+        },
+        "first_avg": {
+          "bad": 28,
+          "focus": 2832,
+          "gain": 358,
+          "loss": 12,
+          "pairs": 11832,
+          "rest": 9000,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "first_last": {
+          "bad": 56,
+          "focus": 2790,
+          "gain": 542,
+          "loss": 802,
+          "pairs": 11226,
+          "rest": 8436
+        },
+        "old": {
+          "bad": 48,
+          "focus": 2714,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 11486,
+          "rest": 8772
+        }
+      },
+      "alias_clean": {
+        "diverge_avg": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 24,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216,
+          "vs_gain": 24,
+          "vs_loss": 0
+        },
+        "diverge_last": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 24,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        },
+        "entropy_avg": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 24,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216,
+          "vs_gain": 24,
+          "vs_loss": 0
+        },
+        "entropy_last": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 24,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        },
+        "first_avg": {
+          "bad": 2,
+          "focus": 3048,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12264,
+          "rest": 9216,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "first_last": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 24,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        },
+        "old": {
+          "bad": 2,
+          "focus": 3048,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12264,
+          "rest": 9216
+        }
+      },
+      "stable_block": {
+        "diverge_avg": {
+          "bad": 11,
+          "focus": 3036,
+          "gain": 362,
+          "loss": 24,
+          "pairs": 12044,
+          "rest": 9008,
+          "vs_gain": 156,
+          "vs_loss": 120
+        },
+        "diverge_last": {
+          "bad": 31,
+          "focus": 2912,
+          "gain": 372,
+          "loss": 404,
+          "pairs": 11674,
+          "rest": 8762
+        },
+        "entropy_avg": {
+          "bad": 3,
+          "focus": 3048,
+          "gain": 558,
+          "loss": 48,
+          "pairs": 12216,
+          "rest": 9168,
+          "vs_gain": 256,
+          "vs_loss": 48
+        },
+        "entropy_last": {
+          "bad": 37,
+          "focus": 2892,
+          "gain": 546,
+          "loss": 588,
+          "pairs": 11664,
+          "rest": 8772
+        },
+        "first_avg": {
+          "bad": 13,
+          "focus": 3036,
+          "gain": 308,
+          "loss": 6,
+          "pairs": 12008,
+          "rest": 8972,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "first_last": {
+          "bad": 38,
+          "focus": 2970,
+          "gain": 510,
+          "loss": 726,
+          "pairs": 11490,
+          "rest": 8520
+        },
+        "old": {
+          "bad": 27,
+          "focus": 2976,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 11706,
+          "rest": 8730
+        }
+      },
+      "stable_clean": {
+        "diverge_avg": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "diverge_last": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        },
+        "entropy_avg": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "entropy_last": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        },
+        "first_avg": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "first_last": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        },
+        "old": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        }
+      },
+      "swap_block": {
+        "diverge_avg": {
+          "bad": 23,
+          "focus": 2904,
+          "gain": 536,
+          "loss": 78,
+          "pairs": 11928,
+          "rest": 9024,
+          "vs_gain": 206,
+          "vs_loss": 146
+        },
+        "diverge_last": {
+          "bad": 34,
+          "focus": 2840,
+          "gain": 560,
+          "loss": 342,
+          "pairs": 11688,
+          "rest": 8848
+        },
+        "entropy_avg": {
+          "bad": 9,
+          "focus": 3012,
+          "gain": 694,
+          "loss": 24,
+          "pairs": 12140,
+          "rest": 9128,
+          "vs_gain": 320,
+          "vs_loss": 48
+        },
+        "entropy_last": {
+          "bad": 34,
+          "focus": 2884,
+          "gain": 722,
+          "loss": 480,
+          "pairs": 11712,
+          "rest": 8828
+        },
+        "first_avg": {
+          "bad": 29,
+          "focus": 2868,
+          "gain": 398,
+          "loss": 0,
+          "pairs": 11868,
+          "rest": 9000,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "first_last": {
+          "bad": 62,
+          "focus": 2768,
+          "gain": 500,
+          "loss": 836,
+          "pairs": 11134,
+          "rest": 8366
+        },
+        "old": {
+          "bad": 56,
+          "focus": 2718,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 11470,
+          "rest": 8752
+        }
+      },
+      "swap_clean": {
+        "diverge_avg": {
+          "bad": 1,
+          "focus": 3060,
+          "gain": 24,
+          "loss": 0,
+          "pairs": 12276,
+          "rest": 9216,
+          "vs_gain": 24,
+          "vs_loss": 12
+        },
+        "diverge_last": {
+          "bad": 1,
+          "focus": 3060,
+          "gain": 24,
+          "loss": 0,
+          "pairs": 12276,
+          "rest": 9216
+        },
+        "entropy_avg": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 36,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216,
+          "vs_gain": 24,
+          "vs_loss": 0
+        },
+        "entropy_last": {
+          "bad": 0,
+          "focus": 3072,
+          "gain": 36,
+          "loss": 0,
+          "pairs": 12288,
+          "rest": 9216
+        },
+        "first_avg": {
+          "bad": 2,
+          "focus": 3048,
+          "gain": 12,
+          "loss": 0,
+          "pairs": 12264,
+          "rest": 9216,
+          "vs_gain": 0,
+          "vs_loss": 0
+        },
+        "first_last": {
+          "bad": 2,
+          "focus": 3048,
+          "gain": 12,
+          "loss": 0,
+          "pairs": 12264,
+          "rest": 9216
+        },
+        "old": {
+          "bad": 3,
+          "focus": 3036,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 12252,
+          "rest": 9216
+        }
+      }
+    },
+    "trace": {
+      "1062119": {
+        "alias_block": {
+          "diverge": {
+            "available": 332,
+            "drift": 376.91883260723085,
+            "entropy": 557.38135000791,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 357,
+            "same_first": 208,
+            "selected": 328
+          },
+          "entropy": {
+            "available": 418,
+            "drift": 278.97781847630154,
+            "entropy": 604.4748116199032,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 357,
+            "same_entropy": 1536,
+            "same_first": 194,
+            "selected": 230
+          },
+          "first": {
+            "available": 286,
+            "drift": 107.84017312564454,
+            "entropy": 397.889916207446,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 208,
+            "same_entropy": 194,
+            "same_first": 1536,
+            "selected": 43
+          }
+        },
+        "alias_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 32.44085821509439,
+            "entropy": 223.31110053767853,
+            "n": 1536,
+            "near_boundary": 1,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 373,
+            "same_first": 202,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 21.187492454209107,
+            "entropy": 226.05091351920194,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 373,
+            "same_entropy": 1536,
+            "same_first": 179,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 27.046185836961975,
+            "entropy": 199.64475630533752,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 202,
+            "same_entropy": 179,
+            "same_first": 1536,
+            "selected": 0
+          }
+        },
+        "stable_block": {
+          "diverge": {
+            "available": 302,
+            "drift": 356.99647416021946,
+            "entropy": 538.3812224108356,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 381,
+            "same_first": 209,
+            "selected": 299
+          },
+          "entropy": {
+            "available": 431,
+            "drift": 287.6112484192084,
+            "entropy": 606.9817788217676,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 381,
+            "same_entropy": 1536,
+            "same_first": 195,
+            "selected": 232
+          },
+          "first": {
+            "available": 269,
+            "drift": 108.23035253464535,
+            "entropy": 394.81342741591214,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 209,
+            "same_entropy": 195,
+            "same_first": 1536,
+            "selected": 44
+          }
+        },
+        "stable_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 32.06798843535059,
+            "entropy": 223.24070814773992,
+            "n": 1536,
+            "near_boundary": 8,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 347,
+            "same_first": 184,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 21.899603611492424,
+            "entropy": 225.981968573004,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 347,
+            "same_entropy": 1536,
+            "same_first": 197,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 27.615397941327753,
+            "entropy": 199.0865408260513,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 184,
+            "same_entropy": 197,
+            "same_first": 1536,
+            "selected": 0
+          }
+        },
+        "swap_block": {
+          "diverge": {
+            "available": 399,
+            "drift": 405.5224659525331,
+            "entropy": 560.1004284246193,
+            "n": 1536,
+            "near_boundary": 9,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 369,
+            "same_first": 195,
+            "selected": 395
+          },
+          "entropy": {
+            "available": 454,
+            "drift": 291.50561579888154,
+            "entropy": 606.9870397375447,
+            "n": 1536,
+            "near_boundary": 3,
+            "rounded": 0,
+            "same_diverge": 369,
+            "same_entropy": 1536,
+            "same_first": 212,
+            "selected": 268
+          },
+          "first": {
+            "available": 285,
+            "drift": 106.99058347467879,
+            "entropy": 405.45672030522064,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 195,
+            "same_entropy": 212,
+            "same_first": 1536,
+            "selected": 46
+          }
+        },
+        "swap_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 33.30015856308874,
+            "entropy": 221.9926769207568,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 346,
+            "same_first": 189,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 22.165934895908364,
+            "entropy": 225.7160075416094,
+            "n": 1536,
+            "near_boundary": 1,
+            "rounded": 0,
+            "same_diverge": 346,
+            "same_entropy": 1536,
+            "same_first": 180,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 27.427346097516832,
+            "entropy": 199.01582290855305,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 189,
+            "same_entropy": 180,
+            "same_first": 1536,
+            "selected": 0
+          }
+        }
+      },
+      "1063133": {
+        "alias_block": {
+          "diverge": {
+            "available": 359,
+            "drift": 372.2802958422546,
+            "entropy": 529.852879066636,
+            "n": 1536,
+            "near_boundary": 6,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 468,
+            "same_first": 214,
+            "selected": 358
+          },
+          "entropy": {
+            "available": 434,
+            "drift": 273.3173842182423,
+            "entropy": 576.8801319181249,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 468,
+            "same_entropy": 1536,
+            "same_first": 202,
+            "selected": 244
+          },
+          "first": {
+            "available": 279,
+            "drift": 95.34928914931362,
+            "entropy": 384.3751502623788,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 214,
+            "same_entropy": 202,
+            "same_first": 1536,
+            "selected": 32
+          }
+        },
+        "alias_clean": {
+          "diverge": {
+            "available": 9,
+            "drift": 39.726240885759104,
+            "entropy": 227.5593628722421,
+            "n": 1536,
+            "near_boundary": 3,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 411,
+            "same_first": 196,
+            "selected": 9
+          },
+          "entropy": {
+            "available": 20,
+            "drift": 32.98107621614848,
+            "entropy": 229.45747607069418,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 411,
+            "same_entropy": 1536,
+            "same_first": 238,
+            "selected": 12
+          },
+          "first": {
+            "available": 12,
+            "drift": 29.97488628305549,
+            "entropy": 202.9974110093,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 196,
+            "same_entropy": 238,
+            "same_first": 1536,
+            "selected": 3
+          }
+        },
+        "stable_block": {
+          "diverge": {
+            "available": 254,
+            "drift": 296.94859206688005,
+            "entropy": 514.0204171535141,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 429,
+            "same_first": 186,
+            "selected": 252
+          },
+          "entropy": {
+            "available": 354,
+            "drift": 248.3308680887511,
+            "entropy": 574.450578482512,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 429,
+            "same_entropy": 1536,
+            "same_first": 206,
+            "selected": 201
+          },
+          "first": {
+            "available": 223,
+            "drift": 95.31368735846917,
+            "entropy": 379.35837533985034,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 186,
+            "same_entropy": 206,
+            "same_first": 1536,
+            "selected": 26
+          }
+        },
+        "stable_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 32.44412111238532,
+            "entropy": 224.63056001355156,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 396,
+            "same_first": 200,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 22.785498918208116,
+            "entropy": 226.70084233307963,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 396,
+            "same_entropy": 1536,
+            "same_first": 189,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 27.32206520110758,
+            "entropy": 198.76366268099483,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 200,
+            "same_entropy": 189,
+            "same_first": 1536,
+            "selected": 0
+          }
+        },
+        "swap_block": {
+          "diverge": {
+            "available": 289,
+            "drift": 329.4728128188259,
+            "entropy": 535.2645236997778,
+            "n": 1536,
+            "near_boundary": 6,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 332,
+            "same_first": 191,
+            "selected": 285
+          },
+          "entropy": {
+            "available": 330,
+            "drift": 235.4366012540505,
+            "entropy": 584.2838121141413,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 332,
+            "same_entropy": 1536,
+            "same_first": 204,
+            "selected": 183
+          },
+          "first": {
+            "available": 246,
+            "drift": 90.88486536141887,
+            "entropy": 389.7775969537301,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 191,
+            "same_entropy": 204,
+            "same_first": 1536,
+            "selected": 28
+          }
+        },
+        "swap_clean": {
+          "diverge": {
+            "available": 22,
+            "drift": 50.27624119078839,
+            "entropy": 228.07777107782528,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 340,
+            "same_first": 166,
+            "selected": 22
+          },
+          "entropy": {
+            "available": 36,
+            "drift": 34.51330557598211,
+            "entropy": 231.38034200701745,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 340,
+            "same_entropy": 1536,
+            "same_first": 196,
+            "selected": 16
+          },
+          "first": {
+            "available": 6,
+            "drift": 29.605433851238292,
+            "entropy": 203.47231731888584,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 166,
+            "same_entropy": 196,
+            "same_first": 1536,
+            "selected": 3
+          }
+        }
+      },
+      "1064147": {
+        "alias_block": {
+          "diverge": {
+            "available": 220,
+            "drift": 280.6696831894064,
+            "entropy": 494.75522690060575,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 319,
+            "same_first": 177,
+            "selected": 218
+          },
+          "entropy": {
+            "available": 386,
+            "drift": 268.94556453305745,
+            "entropy": 554.7716804595188,
+            "n": 1536,
+            "near_boundary": 3,
+            "rounded": 0,
+            "same_diverge": 319,
+            "same_entropy": 1536,
+            "same_first": 159,
+            "selected": 220
+          },
+          "first": {
+            "available": 215,
+            "drift": 93.74070461933375,
+            "entropy": 369.9816313549933,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 177,
+            "same_entropy": 159,
+            "same_first": 1536,
+            "selected": 28
+          }
+        },
+        "alias_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 32.55565251303859,
+            "entropy": 225.45213067008987,
+            "n": 1536,
+            "near_boundary": 6,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 358,
+            "same_first": 171,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 21.987542673422883,
+            "entropy": 227.07170508726384,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 358,
+            "same_entropy": 1536,
+            "same_first": 177,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 26.675242919203864,
+            "entropy": 197.73658700184012,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 171,
+            "same_entropy": 177,
+            "same_first": 1536,
+            "selected": 0
+          }
+        },
+        "stable_block": {
+          "diverge": {
+            "available": 227,
+            "drift": 278.10143547396353,
+            "entropy": 502.12505409631643,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 368,
+            "same_first": 198,
+            "selected": 226
+          },
+          "entropy": {
+            "available": 311,
+            "drift": 237.83931635069297,
+            "entropy": 539.237861772163,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 368,
+            "same_entropy": 1536,
+            "same_first": 178,
+            "selected": 185
+          },
+          "first": {
+            "available": 204,
+            "drift": 91.3200321101577,
+            "entropy": 362.9419725528985,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 198,
+            "same_entropy": 178,
+            "same_first": 1536,
+            "selected": 26
+          }
+        },
+        "stable_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 32.59786799672219,
+            "entropy": 222.97862779417673,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 353,
+            "same_first": 174,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 22.057808981765188,
+            "entropy": 224.9408870509001,
+            "n": 1536,
+            "near_boundary": 3,
+            "rounded": 0,
+            "same_diverge": 353,
+            "same_entropy": 1536,
+            "same_first": 175,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 26.774447684687367,
+            "entropy": 197.92650051633686,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 174,
+            "same_entropy": 175,
+            "same_first": 1536,
+            "selected": 0
+          }
+        },
+        "swap_block": {
+          "diverge": {
+            "available": 285,
+            "drift": 328.1014767185967,
+            "entropy": 519.2304748233569,
+            "n": 1536,
+            "near_boundary": 7,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 323,
+            "same_first": 178,
+            "selected": 281
+          },
+          "entropy": {
+            "available": 358,
+            "drift": 249.2036343921077,
+            "entropy": 558.8823051600958,
+            "n": 1536,
+            "near_boundary": 3,
+            "rounded": 0,
+            "same_diverge": 323,
+            "same_entropy": 1536,
+            "same_first": 184,
+            "selected": 203
+          },
+          "first": {
+            "available": 236,
+            "drift": 99.41456830188628,
+            "entropy": 377.91256756570203,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 178,
+            "same_entropy": 184,
+            "same_first": 1536,
+            "selected": 33
+          }
+        },
+        "swap_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 33.602410656249326,
+            "entropy": 223.69628478425352,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 333,
+            "same_first": 193,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 22.201313253575293,
+            "entropy": 226.5296589629769,
+            "n": 1536,
+            "near_boundary": 2,
+            "rounded": 0,
+            "same_diverge": 333,
+            "same_entropy": 1536,
+            "same_first": 175,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 26.951174653898395,
+            "entropy": 198.6836566785469,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 193,
+            "same_entropy": 175,
+            "same_first": 1536,
+            "selected": 0
+          }
+        }
+      },
+      "1065161": {
+        "alias_block": {
+          "diverge": {
+            "available": 278,
+            "drift": 330.2225538754123,
+            "entropy": 521.181196375382,
+            "n": 1536,
+            "near_boundary": 7,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 425,
+            "same_first": 203,
+            "selected": 272
+          },
+          "entropy": {
+            "available": 336,
+            "drift": 262.6426758532328,
+            "entropy": 570.9829409542474,
+            "n": 1536,
+            "near_boundary": 1,
+            "rounded": 0,
+            "same_diverge": 425,
+            "same_entropy": 1536,
+            "same_first": 159,
+            "selected": 217
+          },
+          "first": {
+            "available": 199,
+            "drift": 101.36903497178622,
+            "entropy": 374.739750730451,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 203,
+            "same_entropy": 159,
+            "same_first": 1536,
+            "selected": 33
+          }
+        },
+        "alias_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 32.601448776105414,
+            "entropy": 222.4170808229135,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 351,
+            "same_first": 194,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 22.810758464467032,
+            "entropy": 226.5295497295489,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 351,
+            "same_entropy": 1536,
+            "same_first": 177,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 26.756352784822656,
+            "entropy": 195.72292825312215,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 194,
+            "same_entropy": 177,
+            "same_first": 1536,
+            "selected": 0
+          }
+        },
+        "stable_block": {
+          "diverge": {
+            "available": 265,
+            "drift": 319.482460791578,
+            "entropy": 520.7205886731693,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 363,
+            "same_first": 191,
+            "selected": 260
+          },
+          "entropy": {
+            "available": 316,
+            "drift": 250.63860066855912,
+            "entropy": 575.6089548658067,
+            "n": 1536,
+            "near_boundary": 3,
+            "rounded": 0,
+            "same_diverge": 363,
+            "same_entropy": 1536,
+            "same_first": 167,
+            "selected": 190
+          },
+          "first": {
+            "available": 202,
+            "drift": 94.45117411972099,
+            "entropy": 368.79342339498174,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 191,
+            "same_entropy": 167,
+            "same_first": 1536,
+            "selected": 26
+          }
+        },
+        "stable_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 32.35638032988489,
+            "entropy": 224.29967550061428,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 382,
+            "same_first": 191,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 22.689967284577065,
+            "entropy": 225.5798608980534,
+            "n": 1536,
+            "near_boundary": 1,
+            "rounded": 0,
+            "same_diverge": 382,
+            "same_entropy": 1536,
+            "same_first": 189,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 26.45462633994117,
+            "entropy": 194.77047271864188,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 191,
+            "same_entropy": 189,
+            "same_first": 1536,
+            "selected": 0
+          }
+        },
+        "swap_block": {
+          "diverge": {
+            "available": 284,
+            "drift": 328.84320371521227,
+            "entropy": 519.9768617991326,
+            "n": 1536,
+            "near_boundary": 6,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 386,
+            "same_first": 193,
+            "selected": 280
+          },
+          "entropy": {
+            "available": 426,
+            "drift": 284.26072690169,
+            "entropy": 590.2245717819724,
+            "n": 1536,
+            "near_boundary": 4,
+            "rounded": 0,
+            "same_diverge": 386,
+            "same_entropy": 1536,
+            "same_first": 184,
+            "selected": 237
+          },
+          "first": {
+            "available": 250,
+            "drift": 106.66225502833458,
+            "entropy": 383.5059030686388,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 193,
+            "same_entropy": 184,
+            "same_first": 1536,
+            "selected": 44
+          }
+        },
+        "swap_clean": {
+          "diverge": {
+            "available": 0,
+            "drift": 36.58215544761815,
+            "entropy": 221.84661352837512,
+            "n": 1536,
+            "near_boundary": 3,
+            "rounded": 0,
+            "same_diverge": 1536,
+            "same_entropy": 365,
+            "same_first": 203,
+            "selected": 0
+          },
+          "entropy": {
+            "available": 0,
+            "drift": 24.106797396749442,
+            "entropy": 226.72992170378097,
+            "n": 1536,
+            "near_boundary": 5,
+            "rounded": 0,
+            "same_diverge": 365,
+            "same_entropy": 1536,
+            "same_first": 174,
+            "selected": 0
+          },
+          "first": {
+            "available": 0,
+            "drift": 26.85417934148475,
+            "entropy": 195.39781611393374,
+            "n": 1536,
+            "near_boundary": 0,
+            "rounded": 0,
+            "same_diverge": 203,
+            "same_entropy": 174,
+            "same_first": 1536,
+            "selected": 0
+          }
+        }
+      }
+    },
+    "worlds": {
+      "1062119": {
+        "alias_block": {
+          "diverge_avg": {
+            "bad": 5,
+            "digest": "10458c4d62e93ca776092c0efddaedf758eb2813e9784f4eaf8e9ed391945d44",
+            "focus": 732,
+            "gain": 152,
+            "loss": 0,
+            "pairs": 2976,
+            "rest": 2244,
+            "vs_gain": 72,
+            "vs_loss": 24
+          },
+          "diverge_last": {
+            "bad": 6,
+            "digest": "589b951c25a50cec1dbc387e3a4324f2dd3cc287c6e6b53ac60244672a24d26b",
+            "focus": 720,
+            "gain": 164,
+            "loss": 12,
+            "pairs": 2976,
+            "rest": 2256
+          },
+          "entropy_avg": {
+            "bad": 2,
+            "digest": "873d6940a272fc1ca091ce039f469d0fc26d15cd3330113e89abbd6dae3443fe",
+            "focus": 756,
+            "gain": 212,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2280,
+            "vs_gain": 108,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 7,
+            "digest": "3982f9214f5490d3955ce1997c0e4bb92bc8ad89126829fb50887ab9ced4badf",
+            "focus": 744,
+            "gain": 226,
+            "loss": 116,
+            "pairs": 2934,
+            "rest": 2190
+          },
+          "first_avg": {
+            "bad": 8,
+            "digest": "f5775870359aeeb82730f21e457b7b469f9e704f6171c7afa3a0eaf2826a71b5",
+            "focus": 744,
+            "gain": 104,
+            "loss": 0,
+            "pairs": 2928,
+            "rest": 2184,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 11,
+            "digest": "2497f30260df7cec48966c41747eab2a7b3e193e436df0254ac1e7332c039527",
+            "focus": 720,
+            "gain": 180,
+            "loss": 124,
+            "pairs": 2880,
+            "rest": 2160
+          },
+          "old": {
+            "bad": 15,
+            "digest": "8c0cff6d5b597847e91644a05c88b4919ee5d4a61b7990023758e12d0395d5e7",
+            "focus": 692,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2824,
+            "rest": 2132
+          }
+        },
+        "alias_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "9455c252e4804d87cb506764ef462ec90a9728c4fafcebdd4ad0fb4a197e39c1",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "9455c252e4804d87cb506764ef462ec90a9728c4fafcebdd4ad0fb4a197e39c1",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "9455c252e4804d87cb506764ef462ec90a9728c4fafcebdd4ad0fb4a197e39c1",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "9455c252e4804d87cb506764ef462ec90a9728c4fafcebdd4ad0fb4a197e39c1",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "9455c252e4804d87cb506764ef462ec90a9728c4fafcebdd4ad0fb4a197e39c1",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "9455c252e4804d87cb506764ef462ec90a9728c4fafcebdd4ad0fb4a197e39c1",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "9455c252e4804d87cb506764ef462ec90a9728c4fafcebdd4ad0fb4a197e39c1",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "stable_block": {
+          "diverge_avg": {
+            "bad": 2,
+            "digest": "cbc9888465c84764439e2f2b70f31eb8bd44ff3530e1af4f4fe73ab64fbcb529",
+            "focus": 768,
+            "gain": 152,
+            "loss": 0,
+            "pairs": 3024,
+            "rest": 2256,
+            "vs_gain": 72,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 4,
+            "digest": "52ec46e76eaa96f482657649ab64865c45fad3eb77797dc3a3d23d15fbd7f034",
+            "focus": 768,
+            "gain": 168,
+            "loss": 64,
+            "pairs": 2976,
+            "rest": 2208
+          },
+          "entropy_avg": {
+            "bad": 2,
+            "digest": "3710b4360ac92a90b2db73c886185a5f72486d127eaff5ac700f20026a3c394f",
+            "focus": 768,
+            "gain": 176,
+            "loss": 24,
+            "pairs": 3024,
+            "rest": 2256,
+            "vs_gain": 96,
+            "vs_loss": 24
+          },
+          "entropy_last": {
+            "bad": 9,
+            "digest": "574fdcffab503f27edc4f294e7f42a4ce780650c4fdba912fe86445d313720f0",
+            "focus": 714,
+            "gain": 176,
+            "loss": 158,
+            "pairs": 2890,
+            "rest": 2176
+          },
+          "first_avg": {
+            "bad": 5,
+            "digest": "5eede7cd1521402f950055d60f77003cd276a3dd9d3a73c8594391f58f55e6d4",
+            "focus": 768,
+            "gain": 80,
+            "loss": 0,
+            "pairs": 2952,
+            "rest": 2184,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 8,
+            "digest": "1aa7a4380076237f5af55a019a6bdfd4e197d2858a681afb724c646db05c8faa",
+            "focus": 738,
+            "gain": 168,
+            "loss": 130,
+            "pairs": 2910,
+            "rest": 2172
+          },
+          "old": {
+            "bad": 9,
+            "digest": "656747a9d03505adff85571a3f17aea1ba6f38ea7981ec654f4939c86d1a3476",
+            "focus": 744,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2872,
+            "rest": 2128
+          }
+        },
+        "stable_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "65dcf8682fbf66372cb1f90656c0eff7571116e73c15696d73f4a149c3e19e17",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "65dcf8682fbf66372cb1f90656c0eff7571116e73c15696d73f4a149c3e19e17",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "65dcf8682fbf66372cb1f90656c0eff7571116e73c15696d73f4a149c3e19e17",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "65dcf8682fbf66372cb1f90656c0eff7571116e73c15696d73f4a149c3e19e17",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "65dcf8682fbf66372cb1f90656c0eff7571116e73c15696d73f4a149c3e19e17",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "65dcf8682fbf66372cb1f90656c0eff7571116e73c15696d73f4a149c3e19e17",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "65dcf8682fbf66372cb1f90656c0eff7571116e73c15696d73f4a149c3e19e17",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "swap_block": {
+          "diverge_avg": {
+            "bad": 4,
+            "digest": "9ba43ad885bff44015d675d195ed288212f104435872808b57160a890394f117",
+            "focus": 756,
+            "gain": 212,
+            "loss": 0,
+            "pairs": 3012,
+            "rest": 2256,
+            "vs_gain": 72,
+            "vs_loss": 24
+          },
+          "diverge_last": {
+            "bad": 6,
+            "digest": "114e44f9f45a6b3a54d8cacc5b263c1e0fc8dec97b070eccdcbf6d20c3092e08",
+            "focus": 744,
+            "gain": 204,
+            "loss": 40,
+            "pairs": 2964,
+            "rest": 2220
+          },
+          "entropy_avg": {
+            "bad": 3,
+            "digest": "0d611146bd75ab936a68879f6dec079497083fd3f71bc1ef29b5c406864a071a",
+            "focus": 756,
+            "gain": 220,
+            "loss": 0,
+            "pairs": 3020,
+            "rest": 2264,
+            "vs_gain": 80,
+            "vs_loss": 24
+          },
+          "entropy_last": {
+            "bad": 7,
+            "digest": "7382ff4b9b1cd61390236c205b78ec9819b9a67bd12573f0f35b7422e334a9f5",
+            "focus": 732,
+            "gain": 236,
+            "loss": 90,
+            "pairs": 2946,
+            "rest": 2214
+          },
+          "first_avg": {
+            "bad": 6,
+            "digest": "4100b0674981715e75e89a1323a1795b0cc68a68bb9d0cce0cefded9ad8a43bc",
+            "focus": 756,
+            "gain": 164,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2208,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 12,
+            "digest": "670278c89fad2ad9c0a447ebeb9846ec885b42176f62a15b491f285084e167dc",
+            "focus": 732,
+            "gain": 174,
+            "loss": 110,
+            "pairs": 2864,
+            "rest": 2132
+          },
+          "old": {
+            "bad": 19,
+            "digest": "6f996c1623322fec089a2ed7ba79bc9ca8f69e219dc44ed31d0d3d07d0914966",
+            "focus": 708,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2800,
+            "rest": 2092
+          }
+        },
+        "swap_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "7bb3943052027b95047be8552171ab3b9611f7015d1b2bbded853a9db561d9e4",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "7bb3943052027b95047be8552171ab3b9611f7015d1b2bbded853a9db561d9e4",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "7bb3943052027b95047be8552171ab3b9611f7015d1b2bbded853a9db561d9e4",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "7bb3943052027b95047be8552171ab3b9611f7015d1b2bbded853a9db561d9e4",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "7bb3943052027b95047be8552171ab3b9611f7015d1b2bbded853a9db561d9e4",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "7bb3943052027b95047be8552171ab3b9611f7015d1b2bbded853a9db561d9e4",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "7bb3943052027b95047be8552171ab3b9611f7015d1b2bbded853a9db561d9e4",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        }
+      },
+      "1063133": {
+        "alias_block": {
+          "diverge_avg": {
+            "bad": 6,
+            "digest": "c3804f41be625a089c5cae14099cb89947ad9fd28ec497b8163ba3dafeff8b4b",
+            "focus": 692,
+            "gain": 174,
+            "loss": 0,
+            "pairs": 2972,
+            "rest": 2280,
+            "vs_gain": 104,
+            "vs_loss": 36
+          },
+          "diverge_last": {
+            "bad": 12,
+            "digest": "6a596d356e2be46c51d90b1e48440dae7c115a84c3e73f59aabcfbe8917ab7f7",
+            "focus": 672,
+            "gain": 202,
+            "loss": 120,
+            "pairs": 2880,
+            "rest": 2208
+          },
+          "entropy_avg": {
+            "bad": 3,
+            "digest": "80dbcccbc9cd6c2f42c92b2caa95a142a31c21c3a087d0498f42397cf4d4df56",
+            "focus": 720,
+            "gain": 226,
+            "loss": 0,
+            "pairs": 3024,
+            "rest": 2304,
+            "vs_gain": 120,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 10,
+            "digest": "92ca12b3390670659028f7311fe2aca63922c73641fd21ab47c556fc40998abf",
+            "focus": 732,
+            "gain": 262,
+            "loss": 124,
+            "pairs": 2936,
+            "rest": 2204
+          },
+          "first_avg": {
+            "bad": 10,
+            "digest": "452028c2e9cceb1168a5fd8bcd2d748b74b30c4035091d4de31a981a9a774261",
+            "focus": 648,
+            "gain": 106,
+            "loss": 0,
+            "pairs": 2904,
+            "rest": 2256,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 21,
+            "digest": "eee76ea70b7430b9dd7117109620ba36d85f5b82fa2def4f9f31ba9e79654fa7",
+            "focus": 654,
+            "gain": 166,
+            "loss": 306,
+            "pairs": 2658,
+            "rest": 2004
+          },
+          "old": {
+            "bad": 16,
+            "digest": "572ff706a1cd6cdebd25e2f8804285f6506fe8e2ffbb1e8bd78baa5e46280dbf",
+            "focus": 630,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2798,
+            "rest": 2168
+          }
+        },
+        "alias_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "b1c3b8f36b13f9cd5c6261759e9a3ca223d1240678c84bc937c0c9e88472fc5c",
+            "focus": 768,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 24,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "b1c3b8f36b13f9cd5c6261759e9a3ca223d1240678c84bc937c0c9e88472fc5c",
+            "focus": 768,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "b1c3b8f36b13f9cd5c6261759e9a3ca223d1240678c84bc937c0c9e88472fc5c",
+            "focus": 768,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 24,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "b1c3b8f36b13f9cd5c6261759e9a3ca223d1240678c84bc937c0c9e88472fc5c",
+            "focus": 768,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 2,
+            "digest": "95fecf2745b578e358731b6b903e45aeccc4cb5153ad78b2c291e8794a2e275f",
+            "focus": 744,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "b1c3b8f36b13f9cd5c6261759e9a3ca223d1240678c84bc937c0c9e88472fc5c",
+            "focus": 768,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 2,
+            "digest": "95fecf2745b578e358731b6b903e45aeccc4cb5153ad78b2c291e8794a2e275f",
+            "focus": 744,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          }
+        },
+        "stable_block": {
+          "diverge_avg": {
+            "bad": 6,
+            "digest": "8869a018f235ff1217291906449e9e51baff86741c62cc00aa5f748d437e4b59",
+            "focus": 744,
+            "gain": 72,
+            "loss": 24,
+            "pairs": 2936,
+            "rest": 2192,
+            "vs_gain": 24,
+            "vs_loss": 72
+          },
+          "diverge_last": {
+            "bad": 12,
+            "digest": "1cb2abea6d46eb38467c4f3187d961092af36a255c7edc291692b26f7f2c8094",
+            "focus": 738,
+            "gain": 66,
+            "loss": 108,
+            "pairs": 2846,
+            "rest": 2108
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "4b33f05be83fb13842fc08a4886ed68f2945e42ca2d47afa6bcce7384d02234c",
+            "focus": 768,
+            "gain": 184,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 88,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 10,
+            "digest": "00a95216d829b2e9fd73705d15e091d6903698db90ddeaeeb3b383c39c2812c7",
+            "focus": 720,
+            "gain": 184,
+            "loss": 144,
+            "pairs": 2928,
+            "rest": 2208
+          },
+          "first_avg": {
+            "bad": 4,
+            "digest": "8d45155945c07d0c65bf23a1b3184b06ea7273242c277142343fb0d4da045735",
+            "focus": 744,
+            "gain": 96,
+            "loss": 0,
+            "pairs": 2984,
+            "rest": 2240,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 14,
+            "digest": "dee5a65d748d962545edfef793d5011be2dd5b01d072efbb2a75224b7f7c5adf",
+            "focus": 732,
+            "gain": 170,
+            "loss": 286,
+            "pairs": 2772,
+            "rest": 2040
+          },
+          "old": {
+            "bad": 8,
+            "digest": "fbe7785f76040a99f31d2c1132f17438d6a66d5578c05a7cf7e3c1d046367b65",
+            "focus": 720,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2888,
+            "rest": 2168
+          }
+        },
+        "stable_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "4b33f05be83fb13842fc08a4886ed68f2945e42ca2d47afa6bcce7384d02234c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "4b33f05be83fb13842fc08a4886ed68f2945e42ca2d47afa6bcce7384d02234c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "4b33f05be83fb13842fc08a4886ed68f2945e42ca2d47afa6bcce7384d02234c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "4b33f05be83fb13842fc08a4886ed68f2945e42ca2d47afa6bcce7384d02234c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "4b33f05be83fb13842fc08a4886ed68f2945e42ca2d47afa6bcce7384d02234c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "4b33f05be83fb13842fc08a4886ed68f2945e42ca2d47afa6bcce7384d02234c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "4b33f05be83fb13842fc08a4886ed68f2945e42ca2d47afa6bcce7384d02234c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "swap_block": {
+          "diverge_avg": {
+            "bad": 11,
+            "digest": "6f217fd7b0d881c00744b4fdd25cfb4e78478eefe63e8ec6f4e7e0909e6f0b66",
+            "focus": 666,
+            "gain": 66,
+            "loss": 48,
+            "pairs": 2898,
+            "rest": 2232,
+            "vs_gain": 38,
+            "vs_loss": 80
+          },
+          "diverge_last": {
+            "bad": 12,
+            "digest": "bbca86e7ae39b58d08a5f467ece505e4b6a322cb0ea2d18b7fd7b12b97d0a9e2",
+            "focus": 672,
+            "gain": 102,
+            "loss": 112,
+            "pairs": 2870,
+            "rest": 2198
+          },
+          "entropy_avg": {
+            "bad": 3,
+            "digest": "ea2d048ecf19053ec2ab9520db36e8b267b6366323fd5ecf535a79e9b607b88e",
+            "focus": 744,
+            "gain": 168,
+            "loss": 24,
+            "pairs": 3024,
+            "rest": 2280,
+            "vs_gain": 108,
+            "vs_loss": 24
+          },
+          "entropy_last": {
+            "bad": 11,
+            "digest": "2b602f88c622daa5db9a87c92d69272c4222c60e3e757cd87a7806c1566f3c4d",
+            "focus": 720,
+            "gain": 162,
+            "loss": 114,
+            "pairs": 2928,
+            "rest": 2208
+          },
+          "first_avg": {
+            "bad": 11,
+            "digest": "cef694e311c683fb44a746e961c326631c11a28fb8d4e9b2d3a82670c314bbfb",
+            "focus": 648,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 2940,
+            "rest": 2292,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 24,
+            "digest": "0ac43bb168d66cb5fc7bca2582e6ca7fdc88760f5c7693ee75273133a726b556",
+            "focus": 624,
+            "gain": 90,
+            "loss": 324,
+            "pairs": 2646,
+            "rest": 2022
+          },
+          "old": {
+            "bad": 15,
+            "digest": "4873f2e485014eed89e0f5c6a489d5a10b1bf58637bf319aa48e0b79035a0e3a",
+            "focus": 636,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2880,
+            "rest": 2244
+          }
+        },
+        "swap_clean": {
+          "diverge_avg": {
+            "bad": 1,
+            "digest": "1370564769bc67b6ab2ded06630647e9200461114c787041390821fcc786ad68",
+            "focus": 756,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 24,
+            "vs_loss": 12
+          },
+          "diverge_last": {
+            "bad": 1,
+            "digest": "1370564769bc67b6ab2ded06630647e9200461114c787041390821fcc786ad68",
+            "focus": 756,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "6d2b067fe71f54f9851c96bcb76640ba76aea9f08c96f48e26b4c2c202aa3fa5",
+            "focus": 768,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 24,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "6d2b067fe71f54f9851c96bcb76640ba76aea9f08c96f48e26b4c2c202aa3fa5",
+            "focus": 768,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 2,
+            "digest": "6511d34e93ed4097a18911926f12c1ec552e8b2d920e8ef1f093b1b5ec43bf44",
+            "focus": 744,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 2,
+            "digest": "6511d34e93ed4097a18911926f12c1ec552e8b2d920e8ef1f093b1b5ec43bf44",
+            "focus": 744,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 3,
+            "digest": "691cc058a3e3dc67c4480dfdf39e28cb0463b563b0fba8113ce92b0ad4d49c31",
+            "focus": 732,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2304
+          }
+        }
+      },
+      "1064147": {
+        "alias_block": {
+          "diverge_avg": {
+            "bad": 6,
+            "digest": "247bbbe0a309bc777a41cbdcf45f323ac841f19d15f62cbd8b9a31cc2c0dbf8e",
+            "focus": 708,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2256,
+            "vs_gain": 36,
+            "vs_loss": 48
+          },
+          "diverge_last": {
+            "bad": 13,
+            "digest": "ab7a1f4dff5f1171ea7d622bcfa83f7aa64228a0061afb5e1aca342a09c2f051",
+            "focus": 618,
+            "gain": 60,
+            "loss": 132,
+            "pairs": 2832,
+            "rest": 2214
+          },
+          "entropy_avg": {
+            "bad": 2,
+            "digest": "12d98fef443a33ded810f1a070950698737d01ebf04cb4ae23a4cfd8e4199cae",
+            "focus": 756,
+            "gain": 132,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2280,
+            "vs_gain": 84,
+            "vs_loss": 24
+          },
+          "entropy_last": {
+            "bad": 11,
+            "digest": "012f364331266059614da6b3b32f750b0c830e32f101bb816fd79a0d793f06c7",
+            "focus": 700,
+            "gain": 138,
+            "loss": 156,
+            "pairs": 2886,
+            "rest": 2186
+          },
+          "first_avg": {
+            "bad": 6,
+            "digest": "f51e502bac8fdd35d80afa4d25a1ec20d7f84bfad4d99a712a31795d9d9aa98c",
+            "focus": 696,
+            "gain": 72,
+            "loss": 0,
+            "pairs": 2976,
+            "rest": 2280,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 14,
+            "digest": "2d13d91b63a48aa9b6137185c31cd8f9c2ed6e5ce13233d06ea1649d6426973d",
+            "focus": 672,
+            "gain": 126,
+            "loss": 222,
+            "pairs": 2808,
+            "rest": 2136
+          },
+          "old": {
+            "bad": 10,
+            "digest": "091de14a23ecb91e81d7f441b038f8b24138ffd302362ab25da33199f39a2445",
+            "focus": 672,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2904,
+            "rest": 2232
+          }
+        },
+        "alias_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "a9cc539901bf58bae6889c3204f36f525e4b348b4905e54fede01ef7dfd81dd5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "a9cc539901bf58bae6889c3204f36f525e4b348b4905e54fede01ef7dfd81dd5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "a9cc539901bf58bae6889c3204f36f525e4b348b4905e54fede01ef7dfd81dd5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "a9cc539901bf58bae6889c3204f36f525e4b348b4905e54fede01ef7dfd81dd5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "a9cc539901bf58bae6889c3204f36f525e4b348b4905e54fede01ef7dfd81dd5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "a9cc539901bf58bae6889c3204f36f525e4b348b4905e54fede01ef7dfd81dd5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "a9cc539901bf58bae6889c3204f36f525e4b348b4905e54fede01ef7dfd81dd5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "stable_block": {
+          "diverge_avg": {
+            "bad": 3,
+            "digest": "ab02eab832205c1e3cb62eab50a1986d330ec0cf622be4973650c73a4c691469",
+            "focus": 756,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3012,
+            "rest": 2256,
+            "vs_gain": 48,
+            "vs_loss": 48
+          },
+          "diverge_last": {
+            "bad": 13,
+            "digest": "c05e37b48576b3e9943b8519f79bf40ce702a1a9fe0af3b5c37a3a9e6f454a0b",
+            "focus": 638,
+            "gain": 48,
+            "loss": 184,
+            "pairs": 2828,
+            "rest": 2190
+          },
+          "entropy_avg": {
+            "bad": 1,
+            "digest": "9ed99f30b67239e4878bdd7a5999fb7964fd18689529622cfd106e3a6a7fafbe",
+            "focus": 744,
+            "gain": 108,
+            "loss": 24,
+            "pairs": 3048,
+            "rest": 2304,
+            "vs_gain": 60,
+            "vs_loss": 24
+          },
+          "entropy_last": {
+            "bad": 11,
+            "digest": "46de5b26b367be94121d2225ca42b64952a8260f09a57fb659b7dc986d6b0a63",
+            "focus": 690,
+            "gain": 96,
+            "loss": 174,
+            "pairs": 2886,
+            "rest": 2196
+          },
+          "first_avg": {
+            "bad": 3,
+            "digest": "f25317a7f5ef0fd80b6254242c7210d07f8651d77ffc2d94c67ef42d0750d9f6",
+            "focus": 756,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3012,
+            "rest": 2256,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 9,
+            "digest": "6ed6e9d804aee8b6012ce05f8092c07e67b52026dd87797c9152e9a69ec14f17",
+            "focus": 732,
+            "gain": 96,
+            "loss": 168,
+            "pairs": 2892,
+            "rest": 2160
+          },
+          "old": {
+            "bad": 5,
+            "digest": "7cb5fec89c55dbf8c4135bf8605bc4eda71d4bf96902d322444663105883ee23",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2208
+          }
+        },
+        "stable_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "952b3952a3c38c2fcd14dde48a50432895866fd58a5e5d7122ae27d48cc47fa5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "952b3952a3c38c2fcd14dde48a50432895866fd58a5e5d7122ae27d48cc47fa5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "952b3952a3c38c2fcd14dde48a50432895866fd58a5e5d7122ae27d48cc47fa5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "952b3952a3c38c2fcd14dde48a50432895866fd58a5e5d7122ae27d48cc47fa5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "952b3952a3c38c2fcd14dde48a50432895866fd58a5e5d7122ae27d48cc47fa5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "952b3952a3c38c2fcd14dde48a50432895866fd58a5e5d7122ae27d48cc47fa5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "952b3952a3c38c2fcd14dde48a50432895866fd58a5e5d7122ae27d48cc47fa5",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "swap_block": {
+          "diverge_avg": {
+            "bad": 4,
+            "digest": "9e558a5a433d11e9607cf18cce20004bec08ee653f5a00b70148e223b7a816c2",
+            "focus": 726,
+            "gain": 126,
+            "loss": 18,
+            "pairs": 3018,
+            "rest": 2292,
+            "vs_gain": 84,
+            "vs_loss": 30
+          },
+          "diverge_last": {
+            "bad": 9,
+            "digest": "f0f049a193204bed57d2f3a7cbe5a9d1d4b9be21427e1445395d9e99c08cd345",
+            "focus": 668,
+            "gain": 122,
+            "loss": 136,
+            "pairs": 2896,
+            "rest": 2228
+          },
+          "entropy_avg": {
+            "bad": 2,
+            "digest": "ed594f68dbbdd27efce1c86ab96baf1ffcf1d19bd648842886426d078e25e834",
+            "focus": 744,
+            "gain": 138,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304,
+            "vs_gain": 84,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 13,
+            "digest": "a3e6428e7df1002e95784237a94d699594c0b1c2a0460d8af1106bffb445fc66",
+            "focus": 704,
+            "gain": 132,
+            "loss": 212,
+            "pairs": 2830,
+            "rest": 2126
+          },
+          "first_avg": {
+            "bad": 8,
+            "digest": "ec5ecc050ea63912276da95c4b580356628a6ee12357f5a3742c73cf7308e49a",
+            "focus": 708,
+            "gain": 54,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2256,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 16,
+            "digest": "c4b72560a1d0723acbf17115a5b7ea6f6034eba16d9a39c90810ba9179da0573",
+            "focus": 656,
+            "gain": 108,
+            "loss": 250,
+            "pairs": 2768,
+            "rest": 2112
+          },
+          "old": {
+            "bad": 11,
+            "digest": "c3f4fefc73c000dd1358c2bf74848d0a4146966aa8bd42006b22c0930081f1a7",
+            "focus": 654,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2910,
+            "rest": 2256
+          }
+        },
+        "swap_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "5362e194285c047b1001987a4cc051de2b696b8336df4dafc273681d0886e221",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "5362e194285c047b1001987a4cc051de2b696b8336df4dafc273681d0886e221",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "5362e194285c047b1001987a4cc051de2b696b8336df4dafc273681d0886e221",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "5362e194285c047b1001987a4cc051de2b696b8336df4dafc273681d0886e221",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "5362e194285c047b1001987a4cc051de2b696b8336df4dafc273681d0886e221",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "5362e194285c047b1001987a4cc051de2b696b8336df4dafc273681d0886e221",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "5362e194285c047b1001987a4cc051de2b696b8336df4dafc273681d0886e221",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        }
+      },
+      "1065161": {
+        "alias_block": {
+          "diverge_avg": {
+            "bad": 1,
+            "digest": "da96bb55a0b8f5442dff390f16c833569bc5e0b85a442dc60f366a2b64ffb325",
+            "focus": 756,
+            "gain": 100,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 36,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 2,
+            "digest": "8d0b76b45191faf8692a2b55a8b745b263be1bb1829f4954f37f23022ed7a367",
+            "focus": 756,
+            "gain": 100,
+            "loss": 24,
+            "pairs": 3036,
+            "rest": 2280
+          },
+          "entropy_avg": {
+            "bad": 1,
+            "digest": "da96bb55a0b8f5442dff390f16c833569bc5e0b85a442dc60f366a2b64ffb325",
+            "focus": 756,
+            "gain": 100,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304,
+            "vs_gain": 36,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 6,
+            "digest": "1e42750e94989d37aee43a95942bf63f909150e154f8c4c174c3bde750b948e7",
+            "focus": 744,
+            "gain": 100,
+            "loss": 100,
+            "pairs": 2960,
+            "rest": 2216
+          },
+          "first_avg": {
+            "bad": 4,
+            "digest": "d1da13ae7d1be3d074e7cfd4f9b1157927c4423e8f3843972e3d735448652a6f",
+            "focus": 744,
+            "gain": 76,
+            "loss": 12,
+            "pairs": 3024,
+            "rest": 2280,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 10,
+            "digest": "b80a04bb99e27c1d7583dada56d2c3fd9b15ac463c77e21cd24296150424cd2a",
+            "focus": 744,
+            "gain": 70,
+            "loss": 150,
+            "pairs": 2880,
+            "rest": 2136
+          },
+          "old": {
+            "bad": 7,
+            "digest": "b568a8f6bd794936fdf46943911dc2e7850c4b342965a18beab34368774d64fb",
+            "focus": 720,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2960,
+            "rest": 2240
+          }
+        },
+        "alias_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "078de99b65c83d4e6d0dd6fa3c4395f532afe9cf60306af60066a6ecd38577bd",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "078de99b65c83d4e6d0dd6fa3c4395f532afe9cf60306af60066a6ecd38577bd",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "078de99b65c83d4e6d0dd6fa3c4395f532afe9cf60306af60066a6ecd38577bd",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "078de99b65c83d4e6d0dd6fa3c4395f532afe9cf60306af60066a6ecd38577bd",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "078de99b65c83d4e6d0dd6fa3c4395f532afe9cf60306af60066a6ecd38577bd",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "078de99b65c83d4e6d0dd6fa3c4395f532afe9cf60306af60066a6ecd38577bd",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "078de99b65c83d4e6d0dd6fa3c4395f532afe9cf60306af60066a6ecd38577bd",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "stable_block": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "54805588d3fc4a154a2ce37fbd91a13de102fb3f4c4453fd6721144007cb36f3",
+            "focus": 768,
+            "gain": 90,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 12,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 2,
+            "digest": "7764a384bd1fa3e179d7154692a6990473ad0ff0d94fc71a3148079ce71f9d36",
+            "focus": 768,
+            "gain": 90,
+            "loss": 48,
+            "pairs": 3024,
+            "rest": 2256
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "54805588d3fc4a154a2ce37fbd91a13de102fb3f4c4453fd6721144007cb36f3",
+            "focus": 768,
+            "gain": 90,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 12,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 7,
+            "digest": "5faeaa572cc610f9bb80fee28d880a0786bf2da6f13850d8c0d78c64a4124186",
+            "focus": 768,
+            "gain": 90,
+            "loss": 112,
+            "pairs": 2960,
+            "rest": 2192
+          },
+          "first_avg": {
+            "bad": 1,
+            "digest": "4a9ae3d9a8939562a80885120960621ef7a51e4227116d0abd937d1a5c06f0cd",
+            "focus": 768,
+            "gain": 84,
+            "loss": 6,
+            "pairs": 3060,
+            "rest": 2292,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 7,
+            "digest": "cb107193aea814c5e100b33a3e5382862823f9f388d8f01c3361f37905149d0e",
+            "focus": 768,
+            "gain": 76,
+            "loss": 142,
+            "pairs": 2916,
+            "rest": 2148
+          },
+          "old": {
+            "bad": 5,
+            "digest": "0ae0b3b4e2aabb5361aa847ee331d0ff72ee8edb047c765f2bf8128391195525",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2982,
+            "rest": 2226
+          }
+        },
+        "stable_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "54805588d3fc4a154a2ce37fbd91a13de102fb3f4c4453fd6721144007cb36f3",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "54805588d3fc4a154a2ce37fbd91a13de102fb3f4c4453fd6721144007cb36f3",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "54805588d3fc4a154a2ce37fbd91a13de102fb3f4c4453fd6721144007cb36f3",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "54805588d3fc4a154a2ce37fbd91a13de102fb3f4c4453fd6721144007cb36f3",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "54805588d3fc4a154a2ce37fbd91a13de102fb3f4c4453fd6721144007cb36f3",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "54805588d3fc4a154a2ce37fbd91a13de102fb3f4c4453fd6721144007cb36f3",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "54805588d3fc4a154a2ce37fbd91a13de102fb3f4c4453fd6721144007cb36f3",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "swap_block": {
+          "diverge_avg": {
+            "bad": 4,
+            "digest": "32aabd12d964ecd92abb6a0d3eab7d9ea6def1b68661ff86b69d93b81befb00f",
+            "focus": 756,
+            "gain": 132,
+            "loss": 12,
+            "pairs": 3000,
+            "rest": 2244,
+            "vs_gain": 12,
+            "vs_loss": 12
+          },
+          "diverge_last": {
+            "bad": 7,
+            "digest": "22f3f907252c0b83c4a1cb483810307071492e01840bb1ef66e238f88176fc76",
+            "focus": 756,
+            "gain": 132,
+            "loss": 54,
+            "pairs": 2958,
+            "rest": 2202
+          },
+          "entropy_avg": {
+            "bad": 1,
+            "digest": "03485e8dbcc6fffe99740e589e561b40b0c68eee4d04685ce3c7832982d59b91",
+            "focus": 768,
+            "gain": 168,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2280,
+            "vs_gain": 48,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 3,
+            "digest": "a05ade76f289a6605673305fc61d4ca065fa8c9c9736d133d5a583c20d67afd4",
+            "focus": 728,
+            "gain": 192,
+            "loss": 64,
+            "pairs": 3008,
+            "rest": 2280
+          },
+          "first_avg": {
+            "bad": 4,
+            "digest": "742479b0785b083956cd99f8cd7d9c0faa319141886265abc83d806b5d82f59e",
+            "focus": 756,
+            "gain": 120,
+            "loss": 0,
+            "pairs": 3000,
+            "rest": 2244,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 10,
+            "digest": "3723341ea6e4a71f477b504a02dcf0578831eb20f56ac1ed5864e34e8087d086",
+            "focus": 756,
+            "gain": 128,
+            "loss": 152,
+            "pairs": 2856,
+            "rest": 2100
+          },
+          "old": {
+            "bad": 11,
+            "digest": "3063463c8a3b8234287ca1fcfb8700ac00bdda75d92e308b5a19b0798e4f9278",
+            "focus": 720,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 2880,
+            "rest": 2160
+          }
+        },
+        "swap_clean": {
+          "diverge_avg": {
+            "bad": 0,
+            "digest": "7d223a59f1f7ea364478f0c32a4010c1976422edc99b18b6830acc9e323f761d",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "diverge_last": {
+            "bad": 0,
+            "digest": "7d223a59f1f7ea364478f0c32a4010c1976422edc99b18b6830acc9e323f761d",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "entropy_avg": {
+            "bad": 0,
+            "digest": "7d223a59f1f7ea364478f0c32a4010c1976422edc99b18b6830acc9e323f761d",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "entropy_last": {
+            "bad": 0,
+            "digest": "7d223a59f1f7ea364478f0c32a4010c1976422edc99b18b6830acc9e323f761d",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "first_avg": {
+            "bad": 0,
+            "digest": "7d223a59f1f7ea364478f0c32a4010c1976422edc99b18b6830acc9e323f761d",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304,
+            "vs_gain": 0,
+            "vs_loss": 0
+          },
+          "first_last": {
+            "bad": 0,
+            "digest": "7d223a59f1f7ea364478f0c32a4010c1976422edc99b18b6830acc9e323f761d",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "old": {
+            "bad": 0,
+            "digest": "7d223a59f1f7ea364478f0c32a4010c1976422edc99b18b6830acc9e323f761d",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        }
+      }
+    }
+  }
+}

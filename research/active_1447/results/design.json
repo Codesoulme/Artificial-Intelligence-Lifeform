@@ -1,0 +1,18 @@
+{
+  "correction": {
+    "score.py": "4fbac015bb7d50756a2f268fdbac9f54bb061fbffcb45d2beab0208294257125"
+  },
+  "grade": {
+    "grade.py": "629f66bae099a437ea35600dfb1f2c9b59b69cd30e495d8d635a271c5479a13d",
+    "score_initial.py": "888b8eaec473cee7135a26531dc0f9a70f245ae04cbc7292e348ea572547f56e"
+  },
+  "learn": {
+    "learn.py": "f7f2405f30ebcd1dc949d8c28835106165371237c55497b40217539dda8b584a",
+    "policy.py": "779a927ca51287f18a2bf096f421afd11eb15422179887fedef1b3311b9c0312"
+  },
+  "prepare": {
+    "PLAN.md": "45e0a92354aadd0584a50665d4a218fb98d9f0196222a7ec4d925fbb73c263f4",
+    "parser.py": "1e48bb8488d10fecde88858f7917d4176f2d9babe8f1be3b29d910b960922b86",
+    "prepare.py": "3aecd23962a525bdfe4d081095d552c59a31f4e79a6919f82807e6d76896ddb5"
+  }
+}

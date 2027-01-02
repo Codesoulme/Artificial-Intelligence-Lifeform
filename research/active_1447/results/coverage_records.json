@@ -1,0 +1,56 @@
+{
+  "inputs": {
+    "coverage.py": "8b4486044fe397228d630abea80e3a2071a98c550a6220452098b474015ea7a4",
+    "records.json": "b0e1d5506ead1596c570beac111a9089606ef29a301a42ee8bb849b3cc5904f6"
+  },
+  "outputs": {
+    "coverage_dev.json": "4de3e75b8beef323bdda3b6ce6fd5995c5cbc355902f0ed5c009ea5b301f6415",
+    "coverage_history.json": "0086a2c74f1d387f2d99ec5b85d9477c8fa109fc775c4f205b2b42fb9dc5578b"
+  },
+  "receipts": [
+    {
+      "cpu": 1.234375,
+      "error": null,
+      "flags": 3489,
+      "gap_ms": 51.02179991081357,
+      "job_peak_bytes": 67682304,
+      "name": "coverage-dev-first-0",
+      "supervisor": "monitored-launch-48-8ms-attributes",
+      "wall": 5.2916292999871075,
+      "watcher_offset": 1
+    },
+    {
+      "cpu": 1.25,
+      "error": null,
+      "flags": 3489,
+      "gap_ms": 45.6986001227051,
+      "job_peak_bytes": 68255744,
+      "name": "coverage-dev-second-0",
+      "supervisor": "monitored-launch-48-8ms-attributes",
+      "wall": 6.01121860020794,
+      "watcher_offset": 1
+    },
+    {
+      "cpu": 1.46875,
+      "error": null,
+      "flags": 3489,
+      "gap_ms": 62.56370013579726,
+      "job_peak_bytes": 67698688,
+      "name": "coverage-history-first-0",
+      "supervisor": "monitored-launch-48-8ms-attributes",
+      "wall": 5.553866499802098,
+      "watcher_offset": 1
+    },
+    {
+      "cpu": 1.53125,
+      "error": null,
+      "flags": 3489,
+      "gap_ms": 39.63860007934272,
+      "job_peak_bytes": 68046848,
+      "name": "coverage-history-second-0",
+      "supervisor": "monitored-launch-48-8ms-attributes",
+      "wall": 5.27310029999353,
+      "watcher_offset": 1
+    }
+  ]
+}
