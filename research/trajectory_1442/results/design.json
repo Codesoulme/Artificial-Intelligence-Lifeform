@@ -1,0 +1,14 @@
+{
+  "prefix": {
+    "PLAN.md": "8b1a0e4d7255c0bb721f271e58d62529520947513326cc6dbfcfbaf8545f309d",
+    "prefix.py": "7f2286a2c9b84ef3a1e79d8422b3af44f6fb46bff7f3a55e6f84cb50fba8e85e",
+    "worker.py": "b2164e5947d636f295b55aefbf7b1a1c309ad2ff0f7b74aebb339074adb7cdbd"
+  },
+  "study": {
+    "PLAN.md": "8b1a0e4d7255c0bb721f271e58d62529520947513326cc6dbfcfbaf8545f309d",
+    "prefix.py": "7f2286a2c9b84ef3a1e79d8422b3af44f6fb46bff7f3a55e6f84cb50fba8e85e",
+    "score.py": "efc2244a351e3a3a7dc33a5cc0a3b4fe3f762551be03a0daec62da75f34fb0f7",
+    "study.py": "86004430e1ca76860406c3b442ab741685b5fd8b47500d9586493fccdf65e460",
+    "worker.py": "b2164e5947d636f295b55aefbf7b1a1c309ad2ff0f7b74aebb339074adb7cdbd"
+  }
+}

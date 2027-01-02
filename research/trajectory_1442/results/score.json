@@ -1,0 +1,3521 @@
+{
+  "peak": [
+    0.0,
+    0.0,
+    8.881784197001252e-15
+  ],
+  "summary": {
+    "random": {
+      "checks": {
+        "freeze": {
+          "alias_block_each": true,
+          "alias_block_focus": false,
+          "alias_block_rest": true,
+          "alias_clean_each": false,
+          "alias_clean_focus": false,
+          "alias_clean_rest": true,
+          "stable_block_each": true,
+          "stable_clean_each": true,
+          "swap_block_each": true,
+          "swap_block_focus": true,
+          "swap_block_rest": true,
+          "swap_clean_each": false,
+          "swap_clean_focus": false,
+          "swap_clean_rest": true,
+          "total": true
+        },
+        "trajectory": {
+          "alias_block_each": true,
+          "alias_block_focus": true,
+          "alias_block_rest": true,
+          "alias_clean_each": false,
+          "alias_clean_focus": false,
+          "alias_clean_rest": true,
+          "retention": false,
+          "stable_block_each": true,
+          "stable_clean_each": true,
+          "swap_block_each": true,
+          "swap_block_focus": true,
+          "swap_block_rest": true,
+          "swap_clean_each": false,
+          "swap_clean_focus": false,
+          "swap_clean_rest": true,
+          "total": false
+        }
+      },
+      "counts": {
+        "avg": {
+          "bad": 59,
+          "gain": 562,
+          "loss": 0,
+          "pairs": 72728
+        },
+        "freeze": {
+          "bad": 48,
+          "gain": 854,
+          "loss": 12,
+          "pairs": 73008
+        },
+        "last": {
+          "bad": 115,
+          "gain": 1096,
+          "loss": 1802,
+          "pairs": 71460
+        },
+        "last_one": {
+          "bad": 150,
+          "gain": 1222,
+          "loss": 1572,
+          "pairs": 71816
+        },
+        "soft": {
+          "bad": 44,
+          "gain": 1260,
+          "loss": 456,
+          "pairs": 72970
+        },
+        "trajectory": {
+          "bad": 60,
+          "gain": 672,
+          "loss": 96,
+          "pairs": 72742
+        }
+      },
+      "keep": {
+        "freeze": false,
+        "trajectory": false
+      },
+      "totals": {
+        "alias_block": {
+          "avg": {
+            "bad": 19,
+            "focus": 2888,
+            "gain": 150,
+            "loss": 0,
+            "pairs": 11936,
+            "rest": 9048
+          },
+          "freeze": {
+            "bad": 22,
+            "focus": 2810,
+            "gain": 180,
+            "loss": 12,
+            "pairs": 11954,
+            "rest": 9144
+          },
+          "last": {
+            "bad": 40,
+            "focus": 2832,
+            "gain": 322,
+            "loss": 614,
+            "pairs": 11494,
+            "rest": 8662
+          },
+          "last_one": {
+            "bad": 70,
+            "focus": 2304,
+            "gain": 320,
+            "loss": 706,
+            "pairs": 11400,
+            "rest": 9096
+          },
+          "soft": {
+            "bad": 18,
+            "focus": 2928,
+            "gain": 360,
+            "loss": 154,
+            "pairs": 11992,
+            "rest": 9064
+          },
+          "trajectory": {
+            "bad": 18,
+            "focus": 2888,
+            "gain": 222,
+            "loss": 24,
+            "pairs": 11984,
+            "rest": 9096
+          }
+        },
+        "alias_clean": {
+          "avg": {
+            "bad": 4,
+            "focus": 3024,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 12240,
+            "rest": 9216
+          },
+          "freeze": {
+            "bad": 5,
+            "focus": 3012,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12228,
+            "rest": 9216
+          },
+          "last": {
+            "bad": 2,
+            "focus": 3048,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 12264,
+            "rest": 9216
+          },
+          "last_one": {
+            "bad": 64,
+            "focus": 2304,
+            "gain": 12,
+            "loss": 720,
+            "pairs": 11520,
+            "rest": 9216
+          },
+          "soft": {
+            "bad": 2,
+            "focus": 3048,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 12264,
+            "rest": 9216
+          },
+          "trajectory": {
+            "bad": 5,
+            "focus": 3012,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12228,
+            "rest": 9216
+          }
+        },
+        "stable_block": {
+          "avg": {
+            "bad": 7,
+            "focus": 3024,
+            "gain": 124,
+            "loss": 0,
+            "pairs": 12132,
+            "rest": 9108
+          },
+          "freeze": {
+            "bad": 3,
+            "focus": 3032,
+            "gain": 216,
+            "loss": 0,
+            "pairs": 12224,
+            "rest": 9192
+          },
+          "last": {
+            "bad": 29,
+            "focus": 2952,
+            "gain": 238,
+            "loss": 584,
+            "pairs": 11662,
+            "rest": 8710
+          },
+          "last_one": {
+            "bad": 4,
+            "focus": 3072,
+            "gain": 270,
+            "loss": 70,
+            "pairs": 12208,
+            "rest": 9136
+          },
+          "soft": {
+            "bad": 7,
+            "focus": 3048,
+            "gain": 268,
+            "loss": 118,
+            "pairs": 12158,
+            "rest": 9110
+          },
+          "trajectory": {
+            "bad": 9,
+            "focus": 3008,
+            "gain": 132,
+            "loss": 48,
+            "pairs": 12092,
+            "rest": 9084
+          }
+        },
+        "stable_clean": {
+          "avg": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "freeze": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "last": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "last_one": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "soft": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "trajectory": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          }
+        },
+        "swap_block": {
+          "avg": {
+            "bad": 26,
+            "focus": 2796,
+            "gain": 276,
+            "loss": 0,
+            "pairs": 11880,
+            "rest": 9084
+          },
+          "freeze": {
+            "bad": 17,
+            "focus": 2870,
+            "gain": 434,
+            "loss": 0,
+            "pairs": 12038,
+            "rest": 9168
+          },
+          "last": {
+            "bad": 44,
+            "focus": 2790,
+            "gain": 464,
+            "loss": 604,
+            "pairs": 11464,
+            "rest": 8674
+          },
+          "last_one": {
+            "bad": 12,
+            "focus": 2976,
+            "gain": 584,
+            "loss": 76,
+            "pairs": 12112,
+            "rest": 9136
+          },
+          "soft": {
+            "bad": 17,
+            "focus": 2916,
+            "gain": 560,
+            "loss": 184,
+            "pairs": 11980,
+            "rest": 9064
+          },
+          "trajectory": {
+            "bad": 26,
+            "focus": 2802,
+            "gain": 306,
+            "loss": 24,
+            "pairs": 11886,
+            "rest": 9084
+          }
+        },
+        "swap_clean": {
+          "avg": {
+            "bad": 3,
+            "focus": 3036,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12252,
+            "rest": 9216
+          },
+          "freeze": {
+            "bad": 1,
+            "focus": 3060,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 12276,
+            "rest": 9216
+          },
+          "last": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "last_one": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "soft": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "trajectory": {
+            "bad": 2,
+            "focus": 3048,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 12264,
+            "rest": 9216
+          }
+        }
+      }
+    },
+    "retry": {
+      "checks": {
+        "freeze": {
+          "alias_block_each": true,
+          "alias_block_focus": true,
+          "alias_block_rest": true,
+          "alias_clean_each": true,
+          "alias_clean_focus": true,
+          "alias_clean_rest": true,
+          "stable_block_each": true,
+          "stable_clean_each": true,
+          "swap_block_each": true,
+          "swap_block_focus": true,
+          "swap_block_rest": true,
+          "swap_clean_each": true,
+          "swap_clean_focus": true,
+          "swap_clean_rest": true,
+          "total": false
+        },
+        "trajectory": {
+          "alias_block_each": true,
+          "alias_block_focus": true,
+          "alias_block_rest": true,
+          "alias_clean_each": true,
+          "alias_clean_focus": true,
+          "alias_clean_rest": true,
+          "retention": false,
+          "stable_block_each": true,
+          "stable_clean_each": true,
+          "swap_block_each": true,
+          "swap_block_focus": true,
+          "swap_block_rest": true,
+          "swap_clean_each": true,
+          "swap_clean_focus": true,
+          "swap_clean_rest": true,
+          "total": false
+        }
+      },
+      "counts": {
+        "avg": {
+          "bad": 48,
+          "gain": 848,
+          "loss": 0,
+          "pairs": 73014
+        },
+        "freeze": {
+          "bad": 58,
+          "gain": 780,
+          "loss": 52,
+          "pairs": 72894
+        },
+        "last": {
+          "bad": 116,
+          "gain": 924,
+          "loss": 1506,
+          "pairs": 71584
+        },
+        "last_one": {
+          "bad": 152,
+          "gain": 1184,
+          "loss": 1542,
+          "pairs": 71808
+        },
+        "soft": {
+          "bad": 60,
+          "gain": 1092,
+          "loss": 534,
+          "pairs": 72724
+        },
+        "trajectory": {
+          "bad": 50,
+          "gain": 914,
+          "loss": 84,
+          "pairs": 72996
+        }
+      },
+      "keep": {
+        "freeze": false,
+        "trajectory": false
+      },
+      "totals": {
+        "alias_block": {
+          "avg": {
+            "bad": 11,
+            "focus": 2952,
+            "gain": 334,
+            "loss": 0,
+            "pairs": 12120,
+            "rest": 9168
+          },
+          "freeze": {
+            "bad": 27,
+            "focus": 2770,
+            "gain": 180,
+            "loss": 52,
+            "pairs": 11914,
+            "rest": 9144
+          },
+          "last": {
+            "bad": 33,
+            "focus": 2744,
+            "gain": 320,
+            "loss": 482,
+            "pairs": 11624,
+            "rest": 8880
+          },
+          "last_one": {
+            "bad": 66,
+            "focus": 2280,
+            "gain": 346,
+            "loss": 636,
+            "pairs": 11496,
+            "rest": 9216
+          },
+          "soft": {
+            "bad": 14,
+            "focus": 2916,
+            "gain": 350,
+            "loss": 76,
+            "pairs": 12060,
+            "rest": 9144
+          },
+          "trajectory": {
+            "bad": 15,
+            "focus": 2910,
+            "gain": 292,
+            "loss": 24,
+            "pairs": 12054,
+            "rest": 9144
+          }
+        },
+        "alias_clean": {
+          "avg": {
+            "bad": 5,
+            "focus": 3012,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12228,
+            "rest": 9216
+          },
+          "freeze": {
+            "bad": 5,
+            "focus": 3012,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12228,
+            "rest": 9216
+          },
+          "last": {
+            "bad": 5,
+            "focus": 3012,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12228,
+            "rest": 9216
+          },
+          "last_one": {
+            "bad": 64,
+            "focus": 2304,
+            "gain": 0,
+            "loss": 708,
+            "pairs": 11520,
+            "rest": 9216
+          },
+          "soft": {
+            "bad": 5,
+            "focus": 3012,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12228,
+            "rest": 9216
+          },
+          "trajectory": {
+            "bad": 5,
+            "focus": 3012,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12228,
+            "rest": 9216
+          }
+        },
+        "stable_block": {
+          "avg": {
+            "bad": 6,
+            "focus": 3024,
+            "gain": 148,
+            "loss": 0,
+            "pairs": 12156,
+            "rest": 9132
+          },
+          "freeze": {
+            "bad": 4,
+            "focus": 3008,
+            "gain": 192,
+            "loss": 0,
+            "pairs": 12200,
+            "rest": 9192
+          },
+          "last": {
+            "bad": 30,
+            "focus": 2892,
+            "gain": 172,
+            "loss": 514,
+            "pairs": 11666,
+            "rest": 8774
+          },
+          "last_one": {
+            "bad": 6,
+            "focus": 2992,
+            "gain": 280,
+            "loss": 120,
+            "pairs": 12168,
+            "rest": 9176
+          },
+          "soft": {
+            "bad": 14,
+            "focus": 2976,
+            "gain": 246,
+            "loss": 250,
+            "pairs": 12004,
+            "rest": 9028
+          },
+          "trajectory": {
+            "bad": 5,
+            "focus": 3048,
+            "gain": 220,
+            "loss": 36,
+            "pairs": 12192,
+            "rest": 9144
+          }
+        },
+        "stable_clean": {
+          "avg": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "freeze": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "last": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "last_one": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "soft": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "trajectory": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          }
+        },
+        "swap_block": {
+          "avg": {
+            "bad": 23,
+            "focus": 2814,
+            "gain": 366,
+            "loss": 0,
+            "pairs": 11970,
+            "rest": 9156
+          },
+          "freeze": {
+            "bad": 20,
+            "focus": 2832,
+            "gain": 396,
+            "loss": 0,
+            "pairs": 12000,
+            "rest": 9168
+          },
+          "last": {
+            "bad": 45,
+            "focus": 2574,
+            "gain": 432,
+            "loss": 510,
+            "pairs": 11526,
+            "rest": 8952
+          },
+          "last_one": {
+            "bad": 16,
+            "focus": 2872,
+            "gain": 522,
+            "loss": 78,
+            "pairs": 12048,
+            "rest": 9176
+          },
+          "soft": {
+            "bad": 25,
+            "focus": 2704,
+            "gain": 484,
+            "loss": 208,
+            "pairs": 11880,
+            "rest": 9176
+          },
+          "trajectory": {
+            "bad": 22,
+            "focus": 2814,
+            "gain": 402,
+            "loss": 24,
+            "pairs": 11982,
+            "rest": 9168
+          }
+        },
+        "swap_clean": {
+          "avg": {
+            "bad": 3,
+            "focus": 3036,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12252,
+            "rest": 9216
+          },
+          "freeze": {
+            "bad": 2,
+            "focus": 3048,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 12264,
+            "rest": 9216
+          },
+          "last": {
+            "bad": 3,
+            "focus": 3036,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12252,
+            "rest": 9216
+          },
+          "last_one": {
+            "bad": 0,
+            "focus": 3072,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 12288,
+            "rest": 9216
+          },
+          "soft": {
+            "bad": 2,
+            "focus": 3048,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 12264,
+            "rest": 9216
+          },
+          "trajectory": {
+            "bad": 3,
+            "focus": 3036,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 12252,
+            "rest": 9216
+          }
+        }
+      }
+    }
+  },
+  "worlds": {
+    "1173203": {
+      "alias_block": {
+        "random": {
+          "avg": {
+            "bad": 6,
+            "digest": "77f5f33639255cd7507ea418b1cbbe17e419eadf0dc8a0dc59e7d3f7118a40d9",
+            "focus": 732,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2232
+          },
+          "freeze": {
+            "bad": 4,
+            "digest": "0d6c3a4915593b397eb88da18fd59a89f2978e7d48bfba97de5ba48fef1a4f09",
+            "focus": 720,
+            "gain": 84,
+            "loss": 0,
+            "pairs": 3024,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 10,
+            "digest": "be38a625ab687bc9c3a2acab0ec7e417b67575f7fab250068d3b8181f15ca030",
+            "focus": 714,
+            "gain": 52,
+            "loss": 118,
+            "pairs": 2874,
+            "rest": 2160
+          },
+          "last_one": {
+            "bad": 16,
+            "digest": "1299a01b097f233cf254437fd152e7c4134dadbd222cd165246c60b016d5a3d9",
+            "focus": 576,
+            "gain": 84,
+            "loss": 144,
+            "pairs": 2880,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 5,
+            "digest": "3aaf4d82451d1959e4a169e875dcde317f347e4fc1667dd675eba82f85578a54",
+            "focus": 720,
+            "gain": 72,
+            "loss": 12,
+            "pairs": 3000,
+            "rest": 2280
+          },
+          "trajectory": {
+            "bad": 6,
+            "digest": "787908f1565414739e3cb75dcd052b46cdd16d78e4c7b93064c44d3e71501de1",
+            "focus": 732,
+            "gain": 48,
+            "loss": 24,
+            "pairs": 2964,
+            "rest": 2232
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 3,
+            "digest": "dd7d8027cdc8f5df3573acb05a10f8305a6c22902428564faf726838a347deea",
+            "focus": 732,
+            "gain": 96,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 6,
+            "digest": "3d60cebd0d032a432953ba54d38088f25a6388fe6c1741a3d8b5fd7bb111d5af",
+            "focus": 696,
+            "gain": 84,
+            "loss": 24,
+            "pairs": 3000,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 9,
+            "digest": "a09d21b3fe9e50fa6b7b76bcbcddf38c1741b587a832f940cbe9eb1d068a0daa",
+            "focus": 660,
+            "gain": 108,
+            "loss": 132,
+            "pairs": 2916,
+            "rest": 2256
+          },
+          "last_one": {
+            "bad": 17,
+            "digest": "5d3fddfbb321383555a2019ca1f51881b5185790ee8570232c301e248a7a3cb2",
+            "focus": 564,
+            "gain": 84,
+            "loss": 156,
+            "pairs": 2868,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 5,
+            "digest": "a01e447884b05b8e6bfd1b9681d22f9cabb3b1f52d751cb4cf06b2272b600ae7",
+            "focus": 720,
+            "gain": 96,
+            "loss": 36,
+            "pairs": 3000,
+            "rest": 2280
+          },
+          "trajectory": {
+            "bad": 4,
+            "digest": "0d6c3a4915593b397eb88da18fd59a89f2978e7d48bfba97de5ba48fef1a4f09",
+            "focus": 720,
+            "gain": 84,
+            "loss": 0,
+            "pairs": 3024,
+            "rest": 2304
+          }
+        }
+      },
+      "alias_clean": {
+        "random": {
+          "avg": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 16,
+            "digest": "b89cdaea6c6901ef34a925724937ef7b3fdc20234049eb4c61d18fbb918aa063",
+            "focus": 576,
+            "gain": 0,
+            "loss": 180,
+            "pairs": 2880,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 16,
+            "digest": "001899f060b94d2a23548c0d74f09a8fe044a5dd857f879f384e0aeacec6df53",
+            "focus": 576,
+            "gain": 0,
+            "loss": 180,
+            "pairs": 2880,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "a4b7e2b59fd21a27369506d07935a492ef7fa34c56cbdfa8e3ff3b4e7b60e50a",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        }
+      },
+      "stable_block": {
+        "random": {
+          "avg": {
+            "bad": 1,
+            "digest": "8e419bc42cfbea172b551950dc78c17edf4273fafb4d908cb345d62740fdfb06",
+            "focus": 768,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2280
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 7,
+            "digest": "6d773b541e2ed1a28375e5e32e4ea31cf54123ed5c2c8d79e50dc7f640a0fa63",
+            "focus": 744,
+            "gain": 24,
+            "loss": 144,
+            "pairs": 2904,
+            "rest": 2160
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 2,
+            "digest": "c5df16762f80ff9240c1bfe21109505efd5d3815a68a08dcda9ac76ec8dafd54",
+            "focus": 768,
+            "gain": 24,
+            "loss": 24,
+            "pairs": 3024,
+            "rest": 2256
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 5,
+            "digest": "a105752a75619e1c748c0ae56f49e2df6ddb6a386b0832d9f0568c28182d1b84",
+            "focus": 720,
+            "gain": 48,
+            "loss": 108,
+            "pairs": 2964,
+            "rest": 2244
+          },
+          "last_one": {
+            "bad": 4,
+            "digest": "930369d4977f849821316fe352f451ad4233c10dfe289f8ef420df2f37f17cd8",
+            "focus": 688,
+            "gain": 48,
+            "loss": 80,
+            "pairs": 2992,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 4,
+            "digest": "8944bea41e1a720692daa6e861259d3c674eb8ee0683f87073cd0ed01df59df6",
+            "focus": 720,
+            "gain": 48,
+            "loss": 96,
+            "pairs": 2976,
+            "rest": 2256
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        }
+      },
+      "stable_clean": {
+        "random": {
+          "avg": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "ab37a6241a61600dad8698ddff47c643a99f8f249a9c1036ac20157a573e06cf",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        }
+      },
+      "swap_block": {
+        "random": {
+          "avg": {
+            "bad": 7,
+            "digest": "824521f3e71eda3374719cc302f2e9bf072434103c1f8f7cb4b802e2285e386e",
+            "focus": 708,
+            "gain": 120,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2256
+          },
+          "freeze": {
+            "bad": 7,
+            "digest": "5675f4bd0b5a15ed9e2719a7a871b6e95ba6356b6ce116469fb49118cb42e086",
+            "focus": 708,
+            "gain": 120,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2256
+          },
+          "last": {
+            "bad": 11,
+            "digest": "51eafed1d818c18d95b4f856fc8cf9fd76e57a37a0ce8aedde6d3c902a6f7ccb",
+            "focus": 720,
+            "gain": 136,
+            "loss": 124,
+            "pairs": 2856,
+            "rest": 2136
+          },
+          "last_one": {
+            "bad": 2,
+            "digest": "d7b0dd1c09be9676621b7c744c1fe3951c72c86d2da9e85093d76ec6f14a55de",
+            "focus": 744,
+            "gain": 204,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 3,
+            "digest": "3dbecea24f90874163c627cf5d37dd060e89a912bbd6dace45aa5d4d65db425f",
+            "focus": 756,
+            "gain": 192,
+            "loss": 24,
+            "pairs": 3012,
+            "rest": 2256
+          },
+          "trajectory": {
+            "bad": 9,
+            "digest": "2bb5a1c1343c60ffed45f6cb3fcd7a8726d1bb890e71e2f6bb0e4952b0fb4637",
+            "focus": 696,
+            "gain": 108,
+            "loss": 24,
+            "pairs": 2928,
+            "rest": 2232
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 6,
+            "digest": "5ed070d02a09fbbf27c65d3020cb4dfab6b45cc3a7aa5b9df9c42215d1e00e4a",
+            "focus": 708,
+            "gain": 144,
+            "loss": 0,
+            "pairs": 2988,
+            "rest": 2280
+          },
+          "freeze": {
+            "bad": 7,
+            "digest": "5675f4bd0b5a15ed9e2719a7a871b6e95ba6356b6ce116469fb49118cb42e086",
+            "focus": 708,
+            "gain": 120,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2256
+          },
+          "last": {
+            "bad": 12,
+            "digest": "2a7c7ebeddb95f9f34b3d9801537e92ecde81aee7dc25c1b44bd4c02bac8325f",
+            "focus": 584,
+            "gain": 182,
+            "loss": 150,
+            "pairs": 2876,
+            "rest": 2292
+          },
+          "last_one": {
+            "bad": 2,
+            "digest": "d7b0dd1c09be9676621b7c744c1fe3951c72c86d2da9e85093d76ec6f14a55de",
+            "focus": 744,
+            "gain": 204,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 7,
+            "digest": "acb286eb0d25125bfbea0236f3ef6f6a2fb396270345731d9a2b039a746a7d7b",
+            "focus": 656,
+            "gain": 182,
+            "loss": 66,
+            "pairs": 2960,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 8,
+            "digest": "dc03f39def5104e1f67f45be2a3ce717637d9d02cd0afb83e14e3b82608f3e66",
+            "focus": 684,
+            "gain": 120,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2280
+          }
+        }
+      },
+      "swap_clean": {
+        "random": {
+          "avg": {
+            "bad": 1,
+            "digest": "47f3a73d9e16aef548ba61de50fb0f2846f50d8eb104c8d1db7617cc5d21e7d2",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "9dc1419afc2f73ab66340ad993289dee7a619555edd9bec7dd01d96b356735c4",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "9dc1419afc2f73ab66340ad993289dee7a619555edd9bec7dd01d96b356735c4",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "9dc1419afc2f73ab66340ad993289dee7a619555edd9bec7dd01d96b356735c4",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "9dc1419afc2f73ab66340ad993289dee7a619555edd9bec7dd01d96b356735c4",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "9dc1419afc2f73ab66340ad993289dee7a619555edd9bec7dd01d96b356735c4",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 1,
+            "digest": "47f3a73d9e16aef548ba61de50fb0f2846f50d8eb104c8d1db7617cc5d21e7d2",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "9dc1419afc2f73ab66340ad993289dee7a619555edd9bec7dd01d96b356735c4",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 1,
+            "digest": "47f3a73d9e16aef548ba61de50fb0f2846f50d8eb104c8d1db7617cc5d21e7d2",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "9dc1419afc2f73ab66340ad993289dee7a619555edd9bec7dd01d96b356735c4",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "9dc1419afc2f73ab66340ad993289dee7a619555edd9bec7dd01d96b356735c4",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "47f3a73d9e16aef548ba61de50fb0f2846f50d8eb104c8d1db7617cc5d21e7d2",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        }
+      }
+    },
+    "1174217": {
+      "alias_block": {
+        "random": {
+          "avg": {
+            "bad": 2,
+            "digest": "d2aa8661953b8d67727e2bcf3ceb561257271e03baaeb9fcd894fdd04d76a269",
+            "focus": 744,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 3,
+            "digest": "d7e8f093113e2e39aab57cbb9946d345b83d7cd4c061ebc84af45442b54f4fdf",
+            "focus": 732,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 9,
+            "digest": "4c3af79a1954da1e889eff326caa698d5a12f861aa2889f35fd8104ba632fe72",
+            "focus": 708,
+            "gain": 36,
+            "loss": 144,
+            "pairs": 2904,
+            "rest": 2196
+          },
+          "last_one": {
+            "bad": 16,
+            "digest": "be4f2382e0816e83f560867e22550bed46129ad352e577ae0db4c39649e89753",
+            "focus": 576,
+            "gain": 36,
+            "loss": 168,
+            "pairs": 2880,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 4,
+            "digest": "0b6b138b5d923dfdb32d076b85a4d8c4eb695a958d2bfe87699297e48c090aea",
+            "focus": 708,
+            "gain": 36,
+            "loss": 36,
+            "pairs": 3012,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 3,
+            "digest": "d7e8f093113e2e39aab57cbb9946d345b83d7cd4c061ebc84af45442b54f4fdf",
+            "focus": 732,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 2,
+            "digest": "d2aa8661953b8d67727e2bcf3ceb561257271e03baaeb9fcd894fdd04d76a269",
+            "focus": 744,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 3,
+            "digest": "d7e8f093113e2e39aab57cbb9946d345b83d7cd4c061ebc84af45442b54f4fdf",
+            "focus": 732,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 7,
+            "digest": "6c820c5a25e922517c2b4c05eeae1cc15eb32e9a912f672436620da61860acc2",
+            "focus": 720,
+            "gain": 28,
+            "loss": 112,
+            "pairs": 2928,
+            "rest": 2208
+          },
+          "last_one": {
+            "bad": 16,
+            "digest": "7b3a7e716ae734d2ab9696d3eedd88db14fd17a99ace2ad8c1ec83470b30b4b6",
+            "focus": 576,
+            "gain": 36,
+            "loss": 168,
+            "pairs": 2880,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 3,
+            "digest": "cc8fd0d30e959ec1067e7819a745cf8edb189d32509b47a909055c054b5970e6",
+            "focus": 744,
+            "gain": 28,
+            "loss": 16,
+            "pairs": 3024,
+            "rest": 2280
+          },
+          "trajectory": {
+            "bad": 3,
+            "digest": "8bdb2ad09c5880924bf1556ccddd00cd633b2a445b676489792e6bc6f6b328c0",
+            "focus": 744,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3024,
+            "rest": 2280
+          }
+        }
+      },
+      "alias_clean": {
+        "random": {
+          "avg": {
+            "bad": 2,
+            "digest": "393ecdd9cc635f9392c43187f07f16068fe8d2f4deb54a2661d6c5448829b88d",
+            "focus": 744,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 2,
+            "digest": "393ecdd9cc635f9392c43187f07f16068fe8d2f4deb54a2661d6c5448829b88d",
+            "focus": 744,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "d9799e1f2a3e2df4f99f7e50b440e9522741ee950c94a444c75c9b774e8e41b0",
+            "focus": 768,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 16,
+            "digest": "4b8019953178357c58d51d79ba45131ef56a56ba7586b1f35e200ba5f14f6f29",
+            "focus": 576,
+            "gain": 0,
+            "loss": 168,
+            "pairs": 2880,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "d9799e1f2a3e2df4f99f7e50b440e9522741ee950c94a444c75c9b774e8e41b0",
+            "focus": 768,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 2,
+            "digest": "393ecdd9cc635f9392c43187f07f16068fe8d2f4deb54a2661d6c5448829b88d",
+            "focus": 744,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 2,
+            "digest": "393ecdd9cc635f9392c43187f07f16068fe8d2f4deb54a2661d6c5448829b88d",
+            "focus": 744,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 2,
+            "digest": "393ecdd9cc635f9392c43187f07f16068fe8d2f4deb54a2661d6c5448829b88d",
+            "focus": 744,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 2,
+            "digest": "393ecdd9cc635f9392c43187f07f16068fe8d2f4deb54a2661d6c5448829b88d",
+            "focus": 744,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 16,
+            "digest": "dae8f38cae622d1abf3658ece3bda50c4db5c978c191b2d58c3124f5cda44cdf",
+            "focus": 576,
+            "gain": 0,
+            "loss": 168,
+            "pairs": 2880,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 2,
+            "digest": "393ecdd9cc635f9392c43187f07f16068fe8d2f4deb54a2661d6c5448829b88d",
+            "focus": 744,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 2,
+            "digest": "393ecdd9cc635f9392c43187f07f16068fe8d2f4deb54a2661d6c5448829b88d",
+            "focus": 744,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          }
+        }
+      },
+      "stable_block": {
+        "random": {
+          "avg": {
+            "bad": 1,
+            "digest": "ef87516b287a7df2801df1c0dcddb163f7b489dacb90a3b6c85fdd5cafeb750d",
+            "focus": 768,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2280
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 6,
+            "digest": "7a1158560a4ae4d478c4bcb2505f3204068c546895bc4a3e546eb166ce9dcc1c",
+            "focus": 732,
+            "gain": 54,
+            "loss": 126,
+            "pairs": 2940,
+            "rest": 2208
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 1,
+            "digest": "95d6c74807af754c2639b0884d5e5022fc8cd87447a9e0daadce2e61c682698b",
+            "focus": 744,
+            "gain": 60,
+            "loss": 24,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "4fa7f0925fb34c7ba2f4984ec08ef007343a720de509e724335b97024b3ae6a6",
+            "focus": 768,
+            "gain": 60,
+            "loss": 24,
+            "pairs": 3048,
+            "rest": 2280
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 7,
+            "digest": "20dce801a6f57cf2bbef6cfcc5d9f3baa9b1fbb3cdf99eb7283287e561e64796",
+            "focus": 696,
+            "gain": 60,
+            "loss": 156,
+            "pairs": 2916,
+            "rest": 2220
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 2,
+            "digest": "d150c3c441a5eea122b9afe62cd741c2c65da00e87c3e69e8127cf540c797e36",
+            "focus": 744,
+            "gain": 60,
+            "loss": 36,
+            "pairs": 3036,
+            "rest": 2292
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "ef87516b287a7df2801df1c0dcddb163f7b489dacb90a3b6c85fdd5cafeb750d",
+            "focus": 768,
+            "gain": 36,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2280
+          }
+        }
+      },
+      "stable_clean": {
+        "random": {
+          "avg": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "bc58f87fdc34fab3990ecd21e34320ec89bf643d5248abcd6d76a51c96c22950",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        }
+      },
+      "swap_block": {
+        "random": {
+          "avg": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 66,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 66,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 8,
+            "digest": "0805993f69d2a43e4b1868fa775d168d6283c499c6e991567d6b27955bf99ecd",
+            "focus": 708,
+            "gain": 46,
+            "loss": 148,
+            "pairs": 2904,
+            "rest": 2196
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 66,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 2,
+            "digest": "78d93b9a7db2899b1f7f065522a68a7771887b07a6e205373792ac4d0ddccd3b",
+            "focus": 720,
+            "gain": 54,
+            "loss": 36,
+            "pairs": 3024,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 66,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 1,
+            "digest": "2fd532142b464cd770592987d40badd3bb794f877fa4ceba0a1c7345f0dd8f19",
+            "focus": 756,
+            "gain": 54,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 66,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 7,
+            "digest": "9a5fc0023529e185a74a2eb2158a2e5d10a209491fbc13c73c5d65212accff04",
+            "focus": 692,
+            "gain": 54,
+            "loss": 136,
+            "pairs": 2924,
+            "rest": 2232
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 66,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 3,
+            "digest": "977c4529c50dd298772a562f63dc8ef6de60c54a46b346df42e28b81c36e4a77",
+            "focus": 704,
+            "gain": 66,
+            "loss": 64,
+            "pairs": 3008,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "8ee38655b896190614b025b9fa0e800c96530ec96d4492765e2d7142cfe91284",
+            "focus": 768,
+            "gain": 66,
+            "loss": 24,
+            "pairs": 3048,
+            "rest": 2280
+          }
+        }
+      },
+      "swap_clean": {
+        "random": {
+          "avg": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "d73ff80a2a82cb8554cfb92b32cd6f0b0d4fe8c12e7595f295f50bb365d43214",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        }
+      }
+    },
+    "1175231": {
+      "alias_block": {
+        "random": {
+          "avg": {
+            "bad": 2,
+            "digest": "12485b08c2ee3f33f1321f1db45c3c0be5084d2af7bf61e4e95755dabc7045ff",
+            "focus": 744,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 3048,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 4,
+            "digest": "a12ce2b0a91427d9cae3494e27040c37ff281da504a7f9fc32bce555656d36e6",
+            "focus": 720,
+            "gain": 48,
+            "loss": 12,
+            "pairs": 3024,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 4,
+            "digest": "2be5e9b0113688bb4d37ccef870d016c1e474fe5ec09747f744ec3d2c72e15b6",
+            "focus": 756,
+            "gain": 72,
+            "loss": 72,
+            "pairs": 2988,
+            "rest": 2232
+          },
+          "last_one": {
+            "bad": 16,
+            "digest": "a56cfce14f83ead98c96eef8ff9e8e70d4604a96adbf9ab4b0db5034e5473b99",
+            "focus": 576,
+            "gain": 48,
+            "loss": 156,
+            "pairs": 2880,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 1,
+            "digest": "cea8611d13781c58105d1d7d0944b4e55ce885e7c40486ec882107236bbc5f5a",
+            "focus": 756,
+            "gain": 72,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 3,
+            "digest": "e7d9c545e8cf7adba1b54ab9f31a5f57553b2ec8388c8a2f32e86c3499b35c7d",
+            "focus": 732,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 3,
+            "digest": "e7d9c545e8cf7adba1b54ab9f31a5f57553b2ec8388c8a2f32e86c3499b35c7d",
+            "focus": 732,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 5,
+            "digest": "c55c3f16bad37f08971ea33237a7ce42ea0ce72992efb3ec99adc588d4016734",
+            "focus": 708,
+            "gain": 48,
+            "loss": 24,
+            "pairs": 3012,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 4,
+            "digest": "a8a6be3947e883425751c9ca5748ff580da9e201e2cafd3b29fc8204451b15ef",
+            "focus": 732,
+            "gain": 48,
+            "loss": 24,
+            "pairs": 3012,
+            "rest": 2280
+          },
+          "last_one": {
+            "bad": 16,
+            "digest": "cec450d13cd570a9720ea452474f003b269f7e5a53e43855f04a37546c380212",
+            "focus": 576,
+            "gain": 48,
+            "loss": 156,
+            "pairs": 2880,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 3,
+            "digest": "e7d9c545e8cf7adba1b54ab9f31a5f57553b2ec8388c8a2f32e86c3499b35c7d",
+            "focus": 732,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 4,
+            "digest": "2e7464aa59dd5312bcf05aa740bd60345ac305499e579d87c797c26852750667",
+            "focus": 732,
+            "gain": 48,
+            "loss": 24,
+            "pairs": 3012,
+            "rest": 2280
+          }
+        }
+      },
+      "alias_clean": {
+        "random": {
+          "avg": {
+            "bad": 0,
+            "digest": "1d000cbee1171918290a79266f484f9bc2f2aaaad49daa672cf0fb8fd25bd537",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 1,
+            "digest": "4baeec44d9cac1c55f85b365e4cd4465bec2327887b43b54873d08c14cece955",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "1d000cbee1171918290a79266f484f9bc2f2aaaad49daa672cf0fb8fd25bd537",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 16,
+            "digest": "fe487e4c6ac5c8c5d35489f5cfb1e24561e2ee1c3879800cac53fc5ee0a615f8",
+            "focus": 576,
+            "gain": 12,
+            "loss": 192,
+            "pairs": 2880,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "1d000cbee1171918290a79266f484f9bc2f2aaaad49daa672cf0fb8fd25bd537",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "4baeec44d9cac1c55f85b365e4cd4465bec2327887b43b54873d08c14cece955",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 1,
+            "digest": "4baeec44d9cac1c55f85b365e4cd4465bec2327887b43b54873d08c14cece955",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 1,
+            "digest": "4baeec44d9cac1c55f85b365e4cd4465bec2327887b43b54873d08c14cece955",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 1,
+            "digest": "4baeec44d9cac1c55f85b365e4cd4465bec2327887b43b54873d08c14cece955",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 16,
+            "digest": "3659445c8afce451adc2b8127cb05bd9882a57be23a609010afc467186618b78",
+            "focus": 576,
+            "gain": 0,
+            "loss": 180,
+            "pairs": 2880,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 1,
+            "digest": "4baeec44d9cac1c55f85b365e4cd4465bec2327887b43b54873d08c14cece955",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "4baeec44d9cac1c55f85b365e4cd4465bec2327887b43b54873d08c14cece955",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        }
+      },
+      "stable_block": {
+        "random": {
+          "avg": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 2,
+            "digest": "26a49cf8c37309a98d0d912bafa78d0d7e342e66fa41ccbf93c3e51c051b625c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 48,
+            "pairs": 3024,
+            "rest": 2256
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 6,
+            "digest": "6076c66b7a35989ad3de142cf64478fded1a7e6698ac7700810bc5893175a0c4",
+            "focus": 732,
+            "gain": 0,
+            "loss": 120,
+            "pairs": 2952,
+            "rest": 2220
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 2,
+            "digest": "05e1c1f8f950bf9bbaf043a496768bd001882170a5a15c5b250a4c4ae3a769ab",
+            "focus": 768,
+            "gain": 0,
+            "loss": 36,
+            "pairs": 3036,
+            "rest": 2268
+          },
+          "trajectory": {
+            "bad": 2,
+            "digest": "8d0978ed20900cb174aa21fe5130640eed18a6e7cec9f54281df43e4ce5fbfb4",
+            "focus": 768,
+            "gain": 0,
+            "loss": 36,
+            "pairs": 3036,
+            "rest": 2268
+          }
+        }
+      },
+      "stable_clean": {
+        "random": {
+          "avg": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "2e25840e564df282f4c6bf56fb492e2cf8f61403123f784656fd81c24af629d9",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        }
+      },
+      "swap_block": {
+        "random": {
+          "avg": {
+            "bad": 7,
+            "digest": "6c34bf49b9c59fd06ff15e5692c084d482a020d22066ee58d6da732c2ac47202",
+            "focus": 696,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 2976,
+            "rest": 2280
+          },
+          "freeze": {
+            "bad": 6,
+            "digest": "52fbfd269326689940eaa2956847526bd372f5818260df6311f1ae0340454071",
+            "focus": 696,
+            "gain": 72,
+            "loss": 0,
+            "pairs": 3000,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 7,
+            "digest": "7d677b701bad40f7ca3dc0c1f7e050db247659fc99799762d1d6d66377059711",
+            "focus": 696,
+            "gain": 102,
+            "loss": 78,
+            "pairs": 2952,
+            "rest": 2256
+          },
+          "last_one": {
+            "bad": 4,
+            "digest": "343828a21b6ec9c8c5b8a1ef0e209d2854036380556fb1632d55d0c2abc3f16e",
+            "focus": 720,
+            "gain": 96,
+            "loss": 0,
+            "pairs": 3024,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 3,
+            "digest": "656f2b6f97c3096e036052ccacc448b8671a2112d427ff2eea001c77f8f4f447",
+            "focus": 732,
+            "gain": 108,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 7,
+            "digest": "6c34bf49b9c59fd06ff15e5692c084d482a020d22066ee58d6da732c2ac47202",
+            "focus": 696,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 2976,
+            "rest": 2280
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 7,
+            "digest": "24cb2deee9f97767b524f39183d2e8a04a78efb1550203ff89968f546ef02cb1",
+            "focus": 684,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 2988,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 6,
+            "digest": "52fbfd269326689940eaa2956847526bd372f5818260df6311f1ae0340454071",
+            "focus": 696,
+            "gain": 72,
+            "loss": 0,
+            "pairs": 3000,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 8,
+            "digest": "e8a2490fa4bb7a90fb19bdab475aca3302562339d57d0a3e43b2a02ecf53d4b7",
+            "focus": 684,
+            "gain": 72,
+            "loss": 36,
+            "pairs": 2964,
+            "rest": 2280
+          },
+          "last_one": {
+            "bad": 6,
+            "digest": "52fbfd269326689940eaa2956847526bd372f5818260df6311f1ae0340454071",
+            "focus": 696,
+            "gain": 72,
+            "loss": 0,
+            "pairs": 3000,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 6,
+            "digest": "52fbfd269326689940eaa2956847526bd372f5818260df6311f1ae0340454071",
+            "focus": 696,
+            "gain": 72,
+            "loss": 0,
+            "pairs": 3000,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 7,
+            "digest": "24cb2deee9f97767b524f39183d2e8a04a78efb1550203ff89968f546ef02cb1",
+            "focus": 684,
+            "gain": 60,
+            "loss": 0,
+            "pairs": 2988,
+            "rest": 2304
+          }
+        }
+      },
+      "swap_clean": {
+        "random": {
+          "avg": {
+            "bad": 1,
+            "digest": "b7c9d18deaa5a771fcd94a8fcec24b0c99a924ae4bd7d4f3c21ad20014010d5f",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "e99844be59ba5b38ba422d2f357bc787b368d4227287f964ec012b9379374a69",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "e99844be59ba5b38ba422d2f357bc787b368d4227287f964ec012b9379374a69",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "e99844be59ba5b38ba422d2f357bc787b368d4227287f964ec012b9379374a69",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "e99844be59ba5b38ba422d2f357bc787b368d4227287f964ec012b9379374a69",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "b7c9d18deaa5a771fcd94a8fcec24b0c99a924ae4bd7d4f3c21ad20014010d5f",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 1,
+            "digest": "b7c9d18deaa5a771fcd94a8fcec24b0c99a924ae4bd7d4f3c21ad20014010d5f",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 1,
+            "digest": "b7c9d18deaa5a771fcd94a8fcec24b0c99a924ae4bd7d4f3c21ad20014010d5f",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 1,
+            "digest": "b7c9d18deaa5a771fcd94a8fcec24b0c99a924ae4bd7d4f3c21ad20014010d5f",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "e99844be59ba5b38ba422d2f357bc787b368d4227287f964ec012b9379374a69",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 1,
+            "digest": "b7c9d18deaa5a771fcd94a8fcec24b0c99a924ae4bd7d4f3c21ad20014010d5f",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "b7c9d18deaa5a771fcd94a8fcec24b0c99a924ae4bd7d4f3c21ad20014010d5f",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        }
+      }
+    },
+    "1176245": {
+      "alias_block": {
+        "random": {
+          "avg": {
+            "bad": 9,
+            "digest": "dcb61ea83200cb67127ed88fbd15104e226a4da5a7e49a1bc414ae2f245d4b12",
+            "focus": 668,
+            "gain": 30,
+            "loss": 0,
+            "pairs": 2876,
+            "rest": 2208
+          },
+          "freeze": {
+            "bad": 11,
+            "digest": "31d229dc8ecd030e6baaeda7c610edf741863d91765528eecda500f3c8853ffd",
+            "focus": 638,
+            "gain": 24,
+            "loss": 0,
+            "pairs": 2870,
+            "rest": 2232
+          },
+          "last": {
+            "bad": 17,
+            "digest": "e02a4467c47d2f849349f987767c21ab2c187c3a8724a3beb236cf2bc51318d5",
+            "focus": 654,
+            "gain": 162,
+            "loss": 280,
+            "pairs": 2728,
+            "rest": 2074
+          },
+          "last_one": {
+            "bad": 22,
+            "digest": "ed72bbcb2ecd2200b334cf75f5d548db5428541a46214cfdebbc6930b99e4f26",
+            "focus": 576,
+            "gain": 152,
+            "loss": 238,
+            "pairs": 2760,
+            "rest": 2184
+          },
+          "soft": {
+            "bad": 8,
+            "digest": "c3c49ec44e853631c8ac61156349065a8e33275ddbff5a45313916d553f4102d",
+            "focus": 744,
+            "gain": 180,
+            "loss": 106,
+            "pairs": 2920,
+            "rest": 2176
+          },
+          "trajectory": {
+            "bad": 6,
+            "digest": "12ffadc53451913823275b6b89870075da6f4870c836d2be1e6f23b38d2e9b47",
+            "focus": 692,
+            "gain": 102,
+            "loss": 0,
+            "pairs": 2948,
+            "rest": 2256
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 3,
+            "digest": "0fbb8339f3d0939a5ce27c2a4cb5e7f8adbdec09f2cb5695852ad573853a43d7",
+            "focus": 744,
+            "gain": 154,
+            "loss": 0,
+            "pairs": 3000,
+            "rest": 2256
+          },
+          "freeze": {
+            "bad": 13,
+            "digest": "187adf6691490aea3b35d53fe8f6bbb7171e4272cb219a107b42776aaabd6509",
+            "focus": 634,
+            "gain": 24,
+            "loss": 4,
+            "pairs": 2866,
+            "rest": 2232
+          },
+          "last": {
+            "bad": 13,
+            "digest": "5b90cd46fc845248b265d176cb00e182065aae95aae28634c7d36b28ead336cc",
+            "focus": 632,
+            "gain": 136,
+            "loss": 214,
+            "pairs": 2768,
+            "rest": 2136
+          },
+          "last_one": {
+            "bad": 17,
+            "digest": "3b6bb1dcbce7adcf39ec04bf3ec68298e62d06da0d0ea5351c7574d122d2d185",
+            "focus": 564,
+            "gain": 178,
+            "loss": 156,
+            "pairs": 2868,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 3,
+            "digest": "733921168f6d4c125b27459160d403c0ff22314e15473a3106e87a58a67a69e5",
+            "focus": 720,
+            "gain": 178,
+            "loss": 24,
+            "pairs": 3000,
+            "rest": 2280
+          },
+          "trajectory": {
+            "bad": 4,
+            "digest": "259e3cf8759bc593cd8226ac2eb3aa8fbc5c104b77a188009ea635550be03e16",
+            "focus": 714,
+            "gain": 148,
+            "loss": 0,
+            "pairs": 2994,
+            "rest": 2280
+          }
+        }
+      },
+      "alias_clean": {
+        "random": {
+          "avg": {
+            "bad": 1,
+            "digest": "5b97d733934fc06e8655103c7226ce54fa9818950cc9b7a934f72344683987e1",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 1,
+            "digest": "5b97d733934fc06e8655103c7226ce54fa9818950cc9b7a934f72344683987e1",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 1,
+            "digest": "5b97d733934fc06e8655103c7226ce54fa9818950cc9b7a934f72344683987e1",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 16,
+            "digest": "e0d350b509cee312b89512ee3f1d5e936213e6428dbb3062db1957bd8ed0416c",
+            "focus": 576,
+            "gain": 0,
+            "loss": 180,
+            "pairs": 2880,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 1,
+            "digest": "5b97d733934fc06e8655103c7226ce54fa9818950cc9b7a934f72344683987e1",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "5b97d733934fc06e8655103c7226ce54fa9818950cc9b7a934f72344683987e1",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 1,
+            "digest": "5b97d733934fc06e8655103c7226ce54fa9818950cc9b7a934f72344683987e1",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 1,
+            "digest": "5b97d733934fc06e8655103c7226ce54fa9818950cc9b7a934f72344683987e1",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 1,
+            "digest": "5b97d733934fc06e8655103c7226ce54fa9818950cc9b7a934f72344683987e1",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 16,
+            "digest": "8fad69d66ff9fa05c1ff56b2b7201f12d277411b7dfe36dede039f79443aaa48",
+            "focus": 576,
+            "gain": 0,
+            "loss": 180,
+            "pairs": 2880,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 1,
+            "digest": "5b97d733934fc06e8655103c7226ce54fa9818950cc9b7a934f72344683987e1",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "5b97d733934fc06e8655103c7226ce54fa9818950cc9b7a934f72344683987e1",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        }
+      },
+      "stable_block": {
+        "random": {
+          "avg": {
+            "bad": 5,
+            "digest": "0f82c1215cab720e0f2eff0915887554e80ee5e034df19890a4a1313fa259195",
+            "focus": 720,
+            "gain": 64,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2244
+          },
+          "freeze": {
+            "bad": 3,
+            "digest": "65bd17466317baf30a5ad40a6f2538657d0ac7ad1085370a416e7689b1aded39",
+            "focus": 728,
+            "gain": 108,
+            "loss": 0,
+            "pairs": 3008,
+            "rest": 2280
+          },
+          "last": {
+            "bad": 14,
+            "digest": "ff8d9519fe618d9411bdd23e6de44ea5700788917839b87bd8ea9cef762dfd2a",
+            "focus": 708,
+            "gain": 160,
+            "loss": 266,
+            "pairs": 2794,
+            "rest": 2086
+          },
+          "last_one": {
+            "bad": 4,
+            "digest": "07d7fdfdf66b799ee24bd273f4de3f8dffd614b01f9f2bdfbf9467f2fab7b523",
+            "focus": 768,
+            "gain": 162,
+            "loss": 70,
+            "pairs": 2992,
+            "rest": 2224
+          },
+          "soft": {
+            "bad": 6,
+            "digest": "83ada83ca31872942309a6d4856ea9c779a2b9634f612564c013e32ae7650fde",
+            "focus": 768,
+            "gain": 160,
+            "loss": 94,
+            "pairs": 2966,
+            "rest": 2198
+          },
+          "trajectory": {
+            "bad": 6,
+            "digest": "ec64f0e5eae10a6ca11c257314ecd17449f31028bd5dfeec13d9d6f98ee4db13",
+            "focus": 704,
+            "gain": 48,
+            "loss": 0,
+            "pairs": 2948,
+            "rest": 2244
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 6,
+            "digest": "b13e7c9ea0e6aed4466c2040b475badccb425c2a6983e2dad41a2383b07c7e5d",
+            "focus": 720,
+            "gain": 40,
+            "loss": 0,
+            "pairs": 2940,
+            "rest": 2220
+          },
+          "freeze": {
+            "bad": 4,
+            "digest": "fabe68a938f7e9a91e376dd70d3210994181a7e27ec5a240bfcac8752abbd86c",
+            "focus": 704,
+            "gain": 84,
+            "loss": 0,
+            "pairs": 2984,
+            "rest": 2280
+          },
+          "last": {
+            "bad": 12,
+            "digest": "2916097f29bc5b4164483c6b45bdbb47631c135205306c3f7a7ff2ae8519cd7e",
+            "focus": 744,
+            "gain": 64,
+            "loss": 130,
+            "pairs": 2834,
+            "rest": 2090
+          },
+          "last_one": {
+            "bad": 2,
+            "digest": "f938c9c961c7c3e8ebc5cfa75de0c5fcec57d731be71bed9186a72e031fca299",
+            "focus": 768,
+            "gain": 172,
+            "loss": 40,
+            "pairs": 3032,
+            "rest": 2264
+          },
+          "soft": {
+            "bad": 6,
+            "digest": "363a2f08298f0a886011af79c2e16253913508ff003289ca1d32bf0fb7205219",
+            "focus": 744,
+            "gain": 138,
+            "loss": 82,
+            "pairs": 2956,
+            "rest": 2212
+          },
+          "trajectory": {
+            "bad": 2,
+            "digest": "a75f1eb26aa49ffd28c62a29042c23f2feeb62c28c1f4d805d94647c3d213b37",
+            "focus": 744,
+            "gain": 136,
+            "loss": 0,
+            "pairs": 3036,
+            "rest": 2292
+          }
+        }
+      },
+      "stable_clean": {
+        "random": {
+          "avg": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 0,
+            "digest": "214c1f375f2825fcb7e920ff3233c72e59aa7ba5ca5d8ad2b1674f78f461571c",
+            "focus": 768,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          }
+        }
+      },
+      "swap_block": {
+        "random": {
+          "avg": {
+            "bad": 12,
+            "digest": "091e52e0554b38bd6dc1936f7466c9833d37c8af59b78be2ce6debbb69bf0944",
+            "focus": 624,
+            "gain": 42,
+            "loss": 0,
+            "pairs": 2868,
+            "rest": 2244
+          },
+          "freeze": {
+            "bad": 4,
+            "digest": "2ade610435466786b902d208b67d57ee8da67edfa3a12a27d6cce6807274132e",
+            "focus": 698,
+            "gain": 176,
+            "loss": 0,
+            "pairs": 3002,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 18,
+            "digest": "d493ad840cd2ed12200a25a2d1c2a2bb871b6a20b11c7fc00d27953e42894c90",
+            "focus": 666,
+            "gain": 180,
+            "loss": 254,
+            "pairs": 2752,
+            "rest": 2086
+          },
+          "last_one": {
+            "bad": 6,
+            "digest": "3e94db1e256d587dd74c8cd045d39618585f7dadadcf804cdb248333fe10d2cc",
+            "focus": 744,
+            "gain": 218,
+            "loss": 76,
+            "pairs": 2968,
+            "rest": 2224
+          },
+          "soft": {
+            "bad": 9,
+            "digest": "8de5bbcfdb1fc22d2f12422b1be1136b9654d15663f190700499baf0c9579e08",
+            "focus": 708,
+            "gain": 206,
+            "loss": 124,
+            "pairs": 2908,
+            "rest": 2200
+          },
+          "trajectory": {
+            "bad": 10,
+            "digest": "e0fae7e942145504407a8134fe6dde97ca7bd80aac0b4e8ec5deec9be507ac6f",
+            "focus": 642,
+            "gain": 84,
+            "loss": 0,
+            "pairs": 2910,
+            "rest": 2268
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 9,
+            "digest": "36cef45f4fc4f5df27dd97688ac9c7d4f42bd32c654eaf5173a89299c6155e19",
+            "focus": 666,
+            "gain": 108,
+            "loss": 0,
+            "pairs": 2934,
+            "rest": 2268
+          },
+          "freeze": {
+            "bad": 7,
+            "digest": "2116b849952703d5e27eada8862ead3d0690602f27f8ea6713e790c059e3bcdb",
+            "focus": 660,
+            "gain": 138,
+            "loss": 0,
+            "pairs": 2964,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 18,
+            "digest": "901e1fa19a23bfd93ceda58bdf2f1ed4a9808d45d71d5b24d6ecf3c286410cff",
+            "focus": 614,
+            "gain": 124,
+            "loss": 188,
+            "pairs": 2762,
+            "rest": 2148
+          },
+          "last_one": {
+            "bad": 8,
+            "digest": "6f7b76a666761dcdc6b4c43e5700527699a531db798f02dbeebdbc55608c72ef",
+            "focus": 664,
+            "gain": 180,
+            "loss": 78,
+            "pairs": 2928,
+            "rest": 2264
+          },
+          "soft": {
+            "bad": 9,
+            "digest": "bebb7e1a252b926b8d74320229dbfe69eb4d83a6de48bd8f9ff058eaa31cc9db",
+            "focus": 648,
+            "gain": 164,
+            "loss": 78,
+            "pairs": 2912,
+            "rest": 2264
+          },
+          "trajectory": {
+            "bad": 6,
+            "digest": "0daabd35b2ffaecdba03a9cbceccfd303c8287d13a3f1a8ba315f6c3eacb47b2",
+            "focus": 678,
+            "gain": 156,
+            "loss": 0,
+            "pairs": 2982,
+            "rest": 2304
+          }
+        }
+      },
+      "swap_clean": {
+        "random": {
+          "avg": {
+            "bad": 1,
+            "digest": "c4a288c546f0340a0e6e3b2636cf5de8af614fcaa0574eb1fa2017021e8ffee0",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 1,
+            "digest": "c4a288c546f0340a0e6e3b2636cf5de8af614fcaa0574eb1fa2017021e8ffee0",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 0,
+            "digest": "dac05ee269a3eed509090441a5aeed4ce69bdf5655efd8f27bac341024c7e585",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "dac05ee269a3eed509090441a5aeed4ce69bdf5655efd8f27bac341024c7e585",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 0,
+            "digest": "dac05ee269a3eed509090441a5aeed4ce69bdf5655efd8f27bac341024c7e585",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "c4a288c546f0340a0e6e3b2636cf5de8af614fcaa0574eb1fa2017021e8ffee0",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        },
+        "retry": {
+          "avg": {
+            "bad": 1,
+            "digest": "c4a288c546f0340a0e6e3b2636cf5de8af614fcaa0574eb1fa2017021e8ffee0",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "freeze": {
+            "bad": 1,
+            "digest": "c4a288c546f0340a0e6e3b2636cf5de8af614fcaa0574eb1fa2017021e8ffee0",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last": {
+            "bad": 1,
+            "digest": "c4a288c546f0340a0e6e3b2636cf5de8af614fcaa0574eb1fa2017021e8ffee0",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "last_one": {
+            "bad": 0,
+            "digest": "dac05ee269a3eed509090441a5aeed4ce69bdf5655efd8f27bac341024c7e585",
+            "focus": 768,
+            "gain": 12,
+            "loss": 0,
+            "pairs": 3072,
+            "rest": 2304
+          },
+          "soft": {
+            "bad": 1,
+            "digest": "c4a288c546f0340a0e6e3b2636cf5de8af614fcaa0574eb1fa2017021e8ffee0",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          },
+          "trajectory": {
+            "bad": 1,
+            "digest": "c4a288c546f0340a0e6e3b2636cf5de8af614fcaa0574eb1fa2017021e8ffee0",
+            "focus": 756,
+            "gain": 0,
+            "loss": 0,
+            "pairs": 3060,
+            "rest": 2304
+          }
+        }
+      }
+    }
+  }
+}
