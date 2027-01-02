@@ -1,0 +1,31 @@
+{
+  "inputs": {
+    "records.json": "f30284ffc269c8c042c2619c8d6fb1b0d80f2afeab700235b213b14796d03837",
+    "transitions.py": "48c7736b50e66ed0760a55fae5bdc18392dff8d9a54f7910d0d02c496b03deee"
+  },
+  "jobs": [
+    {
+      "cpu": 1.796875,
+      "error": null,
+      "flags": 3469,
+      "gap_ms": 43.38349984027445,
+      "job_peak_bytes": 79851520,
+      "name": "trace-first-0",
+      "supervisor": "monitored-launch-48-8ms-attributes",
+      "wall": 8.606761999893934,
+      "watcher_offset": 1
+    },
+    {
+      "cpu": 1.765625,
+      "error": null,
+      "flags": 3469,
+      "gap_ms": 56.35150009766221,
+      "job_peak_bytes": 79810560,
+      "name": "trace-second-0",
+      "supervisor": "monitored-launch-48-8ms-attributes",
+      "wall": 6.956315600080416,
+      "watcher_offset": 1
+    }
+  ],
+  "output": "78a406c60988ea627627505b464daa0ae2af3740118101fb042e1c493bfe3300"
+}

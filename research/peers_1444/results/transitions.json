@@ -1,0 +1,3525 @@
+{
+  "totals": {
+    "random": {
+      "damaged_skip": 23,
+      "fixed_fixed": 30,
+      "fixed_skip": 2,
+      "other_skip": 2,
+      "skip_fixed": 5
+    },
+    "retry": {
+      "damaged_damaged": 1,
+      "damaged_skip": 11,
+      "fixed_fixed": 10,
+      "fixed_skip": 1,
+      "other_skip": 2,
+      "skip_fixed": 4
+    }
+  },
+  "worlds": {
+    "1173203": [
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "damaged",
+        "first": 0,
+        "local": [
+          5,
+          0,
+          1
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "damaged",
+        "first": 2,
+        "local": [
+          0,
+          3,
+          7
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "damaged",
+        "first": 3,
+        "local": [
+          5,
+          2,
+          3
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "damaged",
+        "first": 3,
+        "local": [
+          9,
+          2,
+          0
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_clean",
+        "before": "fixed",
+        "first": 0,
+        "local": [
+          13,
+          3,
+          7
+        ],
+        "second": 0,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": []
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          9,
+          3,
+          4
+        ],
+        "second": 2,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            0,
+            1,
+            1
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 1,
+        "local": [
+          12,
+          1,
+          1
+        ],
+        "second": 1,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            2,
+            0,
+            2
+          ],
+          "filtered": [
+            0,
+            0,
+            -2
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            3
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 0,
+        "local": [
+          12,
+          3,
+          4
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "damaged",
+        "first": 2,
+        "local": [
+          0,
+          3,
+          7
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "damaged",
+        "first": 3,
+        "local": [
+          5,
+          2,
+          3
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "damaged",
+        "first": 3,
+        "local": [
+          9,
+          2,
+          0
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          9,
+          3,
+          4
+        ],
+        "second": 2,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            0,
+            1
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "damaged",
+        "first": 2,
+        "local": [
+          15,
+          2,
+          0
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 0,
+        "local": [
+          15,
+          2,
+          5
+        ],
+        "second": 0,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            3
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_clean",
+        "before": "fixed",
+        "first": 0,
+        "local": [
+          13,
+          3,
+          7
+        ],
+        "second": 0,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": []
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "alias_block",
+        "before": "damaged",
+        "first": 3,
+        "local": [
+          11,
+          2,
+          1
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "skip",
+        "arm": "alias_block",
+        "before": "damaged",
+        "first": 2,
+        "local": [
+          0,
+          3,
+          7
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "skip",
+        "first": -1,
+        "local": [
+          5,
+          1,
+          0
+        ],
+        "second": 3,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            0,
+            1
+          ],
+          "filtered": [
+            -1,
+            -1,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "fixed",
+        "first": 0,
+        "local": [
+          7,
+          3,
+          0
+        ],
+        "second": 0,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            2,
+            0,
+            1
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "alias_block",
+        "before": "damaged",
+        "first": 3,
+        "local": [
+          9,
+          2,
+          0
+        ],
+        "second": -1,
+        "stream": "random"
+      }
+    ],
+    "1174217": [
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "damaged",
+        "first": 0,
+        "local": [
+          9,
+          2,
+          2
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "damaged",
+        "first": 3,
+        "local": [
+          2,
+          0,
+          7
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "damaged",
+        "first": 2,
+        "local": [
+          15,
+          0,
+          7
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 1,
+        "local": [
+          15,
+          1,
+          6
+        ],
+        "second": 1,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            4,
+            3,
+            0
+          ],
+          "filtered": [
+            0,
+            -1,
+            -2
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "damaged",
+        "first": 2,
+        "local": [
+          15,
+          0,
+          7
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_clean",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          3,
+          0,
+          6
+        ],
+        "second": 3,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            0,
+            1,
+            3
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": []
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_clean",
+        "before": "fixed",
+        "first": 0,
+        "local": [
+          14,
+          0,
+          7
+        ],
+        "second": 0,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            1
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": []
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          1,
+          2,
+          7
+        ],
+        "second": 2,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "alias_block",
+        "before": "damaged",
+        "first": 2,
+        "local": [
+          15,
+          0,
+          7
+        ],
+        "second": -1,
+        "stream": "random"
+      }
+    ],
+    "1175231": [
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "damaged",
+        "first": 1,
+        "local": [
+          1,
+          2,
+          6
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "damaged",
+        "first": 1,
+        "local": [
+          9,
+          1,
+          7
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "damaged",
+        "first": 2,
+        "local": [
+          14,
+          3,
+          2
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_clean",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          0,
+          3,
+          4
+        ],
+        "second": 3,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            0,
+            2,
+            2
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": []
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "damaged",
+        "first": 2,
+        "local": [
+          1,
+          2,
+          6
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "damaged",
+        "first": 1,
+        "local": [
+          14,
+          1,
+          2
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          4,
+          3,
+          2
+        ],
+        "second": 3,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "damaged",
+        "first": 3,
+        "local": [
+          10,
+          2,
+          0
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 1,
+        "local": [
+          10,
+          2,
+          4
+        ],
+        "second": 1,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            0,
+            1
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "skip",
+        "first": -1,
+        "local": [
+          12,
+          0,
+          6
+        ],
+        "second": 2,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            0,
+            2
+          ],
+          "filtered": [
+            -1,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 1,
+        "local": [
+          13,
+          3,
+          5
+        ],
+        "second": 1,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            0,
+            1,
+            1
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          13,
+          3,
+          6
+        ],
+        "second": 3,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            0,
+            1,
+            1
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "damaged",
+        "first": 2,
+        "local": [
+          14,
+          3,
+          2
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "skip",
+        "arm": "alias_block",
+        "before": "damaged",
+        "first": 1,
+        "local": [
+          1,
+          2,
+          6
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "skip",
+        "arm": "alias_block",
+        "before": "damaged",
+        "first": 1,
+        "local": [
+          14,
+          1,
+          2
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "skip",
+        "arm": "alias_block",
+        "before": "damaged",
+        "first": 1,
+        "local": [
+          9,
+          1,
+          7
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "skip",
+        "first": -1,
+        "local": [
+          12,
+          0,
+          6
+        ],
+        "second": 2,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            0,
+            2
+          ],
+          "filtered": [
+            -1,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "fixed",
+        "first": 1,
+        "local": [
+          13,
+          3,
+          5
+        ],
+        "second": 1,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            0,
+            1,
+            1
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "alias_block",
+        "before": "damaged",
+        "first": 2,
+        "local": [
+          14,
+          3,
+          2
+        ],
+        "second": -1,
+        "stream": "random"
+      }
+    ],
+    "1176245": [
+      {
+        "after": "fixed",
+        "arm": "stable_block",
+        "before": "skip",
+        "first": -1,
+        "local": [
+          4,
+          1,
+          3
+        ],
+        "second": 1,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            3,
+            0,
+            1
+          ],
+          "filtered": [
+            0,
+            -2,
+            -1
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "stable_block",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          7,
+          3,
+          1
+        ],
+        "second": 3,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            1,
+            2,
+            3
+          ],
+          "filtered": [
+            0,
+            -1,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            1,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "damaged",
+        "first": 3,
+        "local": [
+          10,
+          3,
+          2
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "other",
+        "first": 1,
+        "local": [
+          10,
+          3,
+          4
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "damaged",
+        "first": 1,
+        "local": [
+          11,
+          2,
+          2
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "fixed",
+        "arm": "stable_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          13,
+          1,
+          3
+        ],
+        "second": 2,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            2,
+            10,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            -1
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            -1,
+            0
+          ],
+          "wrong_steps": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "stable_block",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          4,
+          3,
+          1
+        ],
+        "second": 3,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "stable_block",
+        "before": "fixed",
+        "first": 1,
+        "local": [
+          7,
+          3,
+          3
+        ],
+        "second": 1,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            1
+          ],
+          "filtered": [
+            0,
+            -1,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "damaged",
+        "first": 0,
+        "local": [
+          10,
+          3,
+          1
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "skip",
+        "arm": "stable_block",
+        "before": "other",
+        "first": 1,
+        "local": [
+          10,
+          3,
+          4
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "fixed",
+        "arm": "stable_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          13,
+          1,
+          3
+        ],
+        "second": 2,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            0,
+            1
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_clean",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          10,
+          0,
+          7
+        ],
+        "second": 3,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            2,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": []
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          0,
+          0,
+          1
+        ],
+        "second": 2,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            0,
+            3,
+            3
+          ],
+          "filtered": [
+            0,
+            -1,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "other",
+        "first": 3,
+        "local": [
+          0,
+          0,
+          6
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "skip",
+        "first": -1,
+        "local": [
+          4,
+          3,
+          1
+        ],
+        "second": 3,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            2,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            -3,
+            -2
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          7,
+          3,
+          4
+        ],
+        "second": 3,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            0,
+            1,
+            1
+          ],
+          "filtered": [
+            0,
+            -2,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "damaged",
+        "first": 3,
+        "local": [
+          10,
+          3,
+          2
+        ],
+        "second": -1,
+        "stream": "retry"
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "skip",
+        "first": -1,
+        "local": [
+          10,
+          3,
+          4
+        ],
+        "second": 3,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            1,
+            2,
+            0
+          ],
+          "filtered": [
+            0,
+            -1,
+            -1
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89
+          ]
+        }
+      },
+      {
+        "after": "damaged",
+        "arm": "swap_block",
+        "before": "damaged",
+        "first": 3,
+        "local": [
+          12,
+          2,
+          1
+        ],
+        "second": 3,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            1,
+            0,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            1
+          ],
+          "kept_wrong_support": [
+            65
+          ],
+          "lost": [
+            0,
+            0,
+            -1
+          ],
+          "noisy": [
+            0,
+            0,
+            1
+          ],
+          "wrong_steps": [
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 0,
+        "local": [
+          12,
+          2,
+          6
+        ],
+        "second": 0,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            1,
+            2,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          13,
+          1,
+          3
+        ],
+        "second": 2,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            1,
+            9,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            -1,
+            -1
+          ],
+          "wrong_steps": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          0,
+          0,
+          1
+        ],
+        "second": 2,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "damaged",
+        "first": 0,
+        "local": [
+          0,
+          0,
+          7
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          1,
+          2,
+          7
+        ],
+        "second": 3,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          4,
+          3,
+          1
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          7,
+          3,
+          4
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "damaged",
+        "first": 0,
+        "local": [
+          10,
+          3,
+          1
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "skip",
+        "arm": "swap_block",
+        "before": "other",
+        "first": 1,
+        "local": [
+          10,
+          3,
+          4
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 0,
+        "local": [
+          12,
+          2,
+          6
+        ],
+        "second": 0,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          13,
+          1,
+          3
+        ],
+        "second": 2,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            0,
+            1
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          14,
+          1,
+          1
+        ],
+        "second": 2,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            6,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "swap_block",
+        "before": "skip",
+        "first": -1,
+        "local": [
+          14,
+          2,
+          0
+        ],
+        "second": 2,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            2,
+            0,
+            1
+          ],
+          "filtered": [
+            0,
+            0,
+            -1
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_clean",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          1,
+          2,
+          7
+        ],
+        "second": 3,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": []
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "skip",
+        "first": -1,
+        "local": [
+          4,
+          2,
+          2
+        ],
+        "second": 0,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            1,
+            0,
+            1
+          ],
+          "filtered": [
+            0,
+            -3,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          13,
+          1,
+          3
+        ],
+        "second": 2,
+        "stream": "retry",
+        "votes": {
+          "clean": [
+            2,
+            8,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            -1
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            1,
+            0
+          ],
+          "noisy": [
+            0,
+            -1,
+            0
+          ],
+          "wrong_steps": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          0,
+          0,
+          1
+        ],
+        "second": 2,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "fixed",
+        "first": 0,
+        "local": [
+          0,
+          0,
+          3
+        ],
+        "second": 0,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            0,
+            1
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "skip",
+        "first": -1,
+        "local": [
+          4,
+          2,
+          2
+        ],
+        "second": 0,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            3,
+            1,
+            1
+          ],
+          "filtered": [
+            0,
+            -1,
+            -1
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          4,
+          3,
+          1
+        ],
+        "second": 3,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "fixed",
+        "first": 3,
+        "local": [
+          7,
+          3,
+          1
+        ],
+        "second": 3,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            0,
+            1,
+            2
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56
+          ]
+        }
+      },
+      {
+        "after": "skip",
+        "arm": "alias_block",
+        "before": "damaged",
+        "first": 0,
+        "local": [
+          10,
+          3,
+          1
+        ],
+        "second": -1,
+        "stream": "random"
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          13,
+          1,
+          3
+        ],
+        "second": 2,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            1,
+            0,
+            1
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ]
+        }
+      },
+      {
+        "after": "fixed",
+        "arm": "alias_block",
+        "before": "fixed",
+        "first": 2,
+        "local": [
+          14,
+          1,
+          1
+        ],
+        "second": 2,
+        "stream": "random",
+        "votes": {
+          "clean": [
+            6,
+            1,
+            0
+          ],
+          "filtered": [
+            0,
+            0,
+            0
+          ],
+          "kept_wrong_support": [],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "noisy": [
+            0,
+            0,
+            0
+          ],
+          "wrong_steps": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76
+          ]
+        }
+      }
+    ]
+  }
+}
