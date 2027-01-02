@@ -1,0 +1,1101 @@
+{
+  "checks": {
+    "alias_block_each": false,
+    "alias_block_focus": true,
+    "alias_block_rest": true,
+    "alias_block_vs_one": true,
+    "alias_clean_each": true,
+    "alias_clean_focus": true,
+    "alias_clean_rest": true,
+    "alias_clean_vs_one": true,
+    "stable_block_each": true,
+    "stable_clean_each": true,
+    "swap_block_each": true,
+    "swap_block_focus": true,
+    "swap_block_rest": true,
+    "swap_clean_each": true,
+    "swap_clean_focus": true,
+    "swap_clean_rest": true,
+    "total": true
+  },
+  "keep": false,
+  "total": {
+    "last": 71552,
+    "last_one": 71248,
+    "soft": 71914
+  },
+  "totals": {
+    "alias_block": {
+      "last": {
+        "bad": 50,
+        "bad_lamps": 14,
+        "focus": 2734,
+        "gain": 0,
+        "loss": 0,
+        "pairs": 11436,
+        "repeat_groups": 77,
+        "rest": 8702
+      },
+      "last_one": {
+        "bad": 85,
+        "bad_lamps": 64,
+        "focus": 2268,
+        "gain": 374,
+        "loss": 646,
+        "pairs": 11164,
+        "repeat_groups": 0,
+        "rest": 8896
+      },
+      "soft": {
+        "bad": 43,
+        "bad_lamps": 17,
+        "focus": 2786,
+        "gain": 172,
+        "loss": 26,
+        "near": 0,
+        "pairs": 11582,
+        "repeat_groups": 66,
+        "rest": 8796
+      }
+    },
+    "alias_clean": {
+      "last": {
+        "bad": 7,
+        "bad_lamps": 7,
+        "focus": 2988,
+        "gain": 0,
+        "loss": 0,
+        "pairs": 12204,
+        "repeat_groups": 57,
+        "rest": 9216
+      },
+      "last_one": {
+        "bad": 64,
+        "bad_lamps": 64,
+        "focus": 2304,
+        "gain": 0,
+        "loss": 684,
+        "pairs": 11520,
+        "repeat_groups": 0,
+        "rest": 9216
+      },
+      "soft": {
+        "bad": 7,
+        "bad_lamps": 7,
+        "focus": 2988,
+        "gain": 0,
+        "loss": 0,
+        "near": 0,
+        "pairs": 12204,
+        "repeat_groups": 57,
+        "rest": 9216
+      }
+    },
+    "stable_block": {
+      "last": {
+        "bad": 25,
+        "bad_lamps": 2,
+        "focus": 3030,
+        "gain": 0,
+        "loss": 0,
+        "pairs": 11828,
+        "repeat_groups": 17,
+        "rest": 8798
+      },
+      "last_one": {
+        "bad": 9,
+        "bad_lamps": 0,
+        "focus": 3072,
+        "gain": 316,
+        "loss": 24,
+        "pairs": 12120,
+        "repeat_groups": 0,
+        "rest": 9048
+      },
+      "soft": {
+        "bad": 17,
+        "bad_lamps": 1,
+        "focus": 3036,
+        "gain": 138,
+        "loss": 0,
+        "near": 0,
+        "pairs": 11966,
+        "repeat_groups": 10,
+        "rest": 8930
+      }
+    },
+    "stable_clean": {
+      "last": {
+        "bad": 0,
+        "bad_lamps": 0,
+        "focus": 3072,
+        "gain": 0,
+        "loss": 0,
+        "pairs": 12288,
+        "repeat_groups": 0,
+        "rest": 9216
+      },
+      "last_one": {
+        "bad": 0,
+        "bad_lamps": 0,
+        "focus": 3072,
+        "gain": 0,
+        "loss": 0,
+        "pairs": 12288,
+        "repeat_groups": 0,
+        "rest": 9216
+      },
+      "soft": {
+        "bad": 0,
+        "bad_lamps": 0,
+        "focus": 3072,
+        "gain": 0,
+        "loss": 0,
+        "near": 0,
+        "pairs": 12288,
+        "repeat_groups": 0,
+        "rest": 9216
+      }
+    },
+    "swap_block": {
+      "last": {
+        "bad": 54,
+        "bad_lamps": 24,
+        "focus": 2588,
+        "gain": 0,
+        "loss": 0,
+        "pairs": 11532,
+        "repeat_groups": 36,
+        "rest": 8944
+      },
+      "last_one": {
+        "bad": 28,
+        "bad_lamps": 16,
+        "focus": 2820,
+        "gain": 424,
+        "loss": 64,
+        "pairs": 11892,
+        "repeat_groups": 0,
+        "rest": 9072
+      },
+      "soft": {
+        "bad": 46,
+        "bad_lamps": 23,
+        "focus": 2616,
+        "gain": 78,
+        "loss": 0,
+        "near": 0,
+        "pairs": 11610,
+        "repeat_groups": 27,
+        "rest": 8994
+      }
+    },
+    "swap_clean": {
+      "last": {
+        "bad": 2,
+        "bad_lamps": 2,
+        "focus": 3048,
+        "gain": 0,
+        "loss": 0,
+        "pairs": 12264,
+        "repeat_groups": 0,
+        "rest": 9216
+      },
+      "last_one": {
+        "bad": 2,
+        "bad_lamps": 2,
+        "focus": 3048,
+        "gain": 0,
+        "loss": 0,
+        "pairs": 12264,
+        "repeat_groups": 0,
+        "rest": 9216
+      },
+      "soft": {
+        "bad": 2,
+        "bad_lamps": 2,
+        "focus": 3048,
+        "gain": 0,
+        "loss": 0,
+        "near": 0,
+        "pairs": 12264,
+        "repeat_groups": 0,
+        "rest": 9216
+      }
+    }
+  },
+  "worlds": {
+    "951701": {
+      "alias_block": {
+        "last": {
+          "bad": 16,
+          "bad_lamps": 2,
+          "digest": "73e3c2a021b20f6f6c84b9bfe84bddfcc21011b9e7457e28e225ecfe2d4a137b",
+          "focus": 622,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 2772,
+          "repeat_groups": 24,
+          "rest": 2150
+        },
+        "last_one": {
+          "bad": 21,
+          "bad_lamps": 16,
+          "digest": "760ee3767e30c0fe76ff2a3bb9eeda533103d7bee24dd0a4ab11cd93ca26ec17",
+          "focus": 540,
+          "gain": 196,
+          "loss": 164,
+          "pairs": 2804,
+          "repeat_groups": 0,
+          "rest": 2264
+        },
+        "soft": {
+          "bad": 12,
+          "bad_lamps": 3,
+          "digest": "6855906b9301d4da0163ed6dc2e9ad2f805dcd967cde991acf294e2d474533bc",
+          "focus": 674,
+          "gain": 102,
+          "loss": 2,
+          "near": 0,
+          "pairs": 2872,
+          "repeat_groups": 19,
+          "rest": 2198
+        }
+      },
+      "alias_clean": {
+        "last": {
+          "bad": 3,
+          "bad_lamps": 3,
+          "digest": "6f312c76a28c91d6fd3d417c91e1c63e2ec97ea25a63245f1f7d6c7897329941",
+          "focus": 732,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3036,
+          "repeat_groups": 13,
+          "rest": 2304
+        },
+        "last_one": {
+          "bad": 16,
+          "bad_lamps": 16,
+          "digest": "b2384b8b7ad27bcb4043e667981a278fda3d1354dc84bc80eac9cf8b083931a9",
+          "focus": 576,
+          "gain": 0,
+          "loss": 156,
+          "pairs": 2880,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 3,
+          "bad_lamps": 3,
+          "digest": "6f312c76a28c91d6fd3d417c91e1c63e2ec97ea25a63245f1f7d6c7897329941",
+          "focus": 732,
+          "gain": 0,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3036,
+          "repeat_groups": 13,
+          "rest": 2304
+        }
+      },
+      "stable_block": {
+        "last": {
+          "bad": 12,
+          "bad_lamps": 1,
+          "digest": "c8ad020aeb306d53fe54af4bd43a6e09a8d7e97c4a410addb1acb42204352d6d",
+          "focus": 738,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 2860,
+          "repeat_groups": 9,
+          "rest": 2122
+        },
+        "last_one": {
+          "bad": 3,
+          "bad_lamps": 0,
+          "digest": "d890c897322f025d1e8feb8b4fd16f2c2398afff83c61e19d20c3df4b9b1866d",
+          "focus": 768,
+          "gain": 172,
+          "loss": 8,
+          "pairs": 3024,
+          "repeat_groups": 0,
+          "rest": 2256
+        },
+        "soft": {
+          "bad": 8,
+          "bad_lamps": 0,
+          "digest": "b6e553b1abfbcc65507d46cf2f10127d4956bc868ff6e11050b3cd34b5a15f67",
+          "focus": 744,
+          "gain": 54,
+          "loss": 0,
+          "near": 0,
+          "pairs": 2914,
+          "repeat_groups": 6,
+          "rest": 2170
+        }
+      },
+      "stable_clean": {
+        "last": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "01ba8f21005d3f9131df6b3f762eeaa65a8a22f711a755ae02c10f3b0d07b278",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "last_one": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "01ba8f21005d3f9131df6b3f762eeaa65a8a22f711a755ae02c10f3b0d07b278",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "01ba8f21005d3f9131df6b3f762eeaa65a8a22f711a755ae02c10f3b0d07b278",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        }
+      },
+      "swap_block": {
+        "last": {
+          "bad": 14,
+          "bad_lamps": 3,
+          "digest": "7212870820816738ed1079ed1f2a818c414dda756f2b9deca35692484aec7f46",
+          "focus": 712,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 2890,
+          "repeat_groups": 10,
+          "rest": 2178
+        },
+        "last_one": {
+          "bad": 6,
+          "bad_lamps": 2,
+          "digest": "5f25c6ed504d3a09a8e3e258e753fdc0b7a76ed59536008ac8798d3a8706c738",
+          "focus": 744,
+          "gain": 90,
+          "loss": 12,
+          "pairs": 2968,
+          "repeat_groups": 0,
+          "rest": 2224
+        },
+        "soft": {
+          "bad": 11,
+          "bad_lamps": 3,
+          "digest": "07b1112969fa2858818eff4ac0c8eb66c3799d8876dd10ac503ed4c7e0d7c8fe",
+          "focus": 712,
+          "gain": 24,
+          "loss": 0,
+          "near": 0,
+          "pairs": 2914,
+          "repeat_groups": 6,
+          "rest": 2202
+        }
+      },
+      "swap_clean": {
+        "last": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "ffb402c8ca6ee898d938b077ce857d4a824a009932f67a39bf161ff6fce45eda",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "last_one": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "ffb402c8ca6ee898d938b077ce857d4a824a009932f67a39bf161ff6fce45eda",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "ffb402c8ca6ee898d938b077ce857d4a824a009932f67a39bf161ff6fce45eda",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        }
+      }
+    },
+    "952733": {
+      "alias_block": {
+        "last": {
+          "bad": 9,
+          "bad_lamps": 5,
+          "digest": "49a4de3b06bde2b4b672acf3bdc7a252b4dd1bd4301d5ee77158e533727d3f85",
+          "focus": 708,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 2924,
+          "repeat_groups": 15,
+          "rest": 2216
+        },
+        "last_one": {
+          "bad": 21,
+          "bad_lamps": 16,
+          "digest": "d17daf0e59e3b6ae676c198b2dad545d3a585f5824d6c8e3b17ef90548e18180",
+          "focus": 576,
+          "gain": 24,
+          "loss": 156,
+          "pairs": 2792,
+          "repeat_groups": 0,
+          "rest": 2216
+        },
+        "soft": {
+          "bad": 10,
+          "bad_lamps": 6,
+          "digest": "5ad6f389ed56678be54779793890a6780dfaa35927cb47c91b3a794b47dd1eef",
+          "focus": 696,
+          "gain": 0,
+          "loss": 12,
+          "near": 0,
+          "pairs": 2912,
+          "repeat_groups": 14,
+          "rest": 2216
+        }
+      },
+      "alias_clean": {
+        "last": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "f0a8fbdb6f3c9d8557aee747d5887474e744e85204f31b003479d7c14b385166",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 16,
+          "rest": 2304
+        },
+        "last_one": {
+          "bad": 16,
+          "bad_lamps": 16,
+          "digest": "08f391148a0098ce768be686543438aae2c43122e8fedb478dfe5e840a38228c",
+          "focus": 576,
+          "gain": 0,
+          "loss": 192,
+          "pairs": 2880,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "f0a8fbdb6f3c9d8557aee747d5887474e744e85204f31b003479d7c14b385166",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3072,
+          "repeat_groups": 16,
+          "rest": 2304
+        }
+      },
+      "stable_block": {
+        "last": {
+          "bad": 3,
+          "bad_lamps": 0,
+          "digest": "99bf00485095a6cec16c9d580694d243b38b5dc464d448713a3d11161645769b",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3024,
+          "repeat_groups": 1,
+          "rest": 2256
+        },
+        "last_one": {
+          "bad": 2,
+          "bad_lamps": 0,
+          "digest": "b0017732b7aea7b7ffb913e3e9a9f507470e26f995d6a784f6016d4cd81d9936",
+          "focus": 768,
+          "gain": 8,
+          "loss": 0,
+          "pairs": 3032,
+          "repeat_groups": 0,
+          "rest": 2264
+        },
+        "soft": {
+          "bad": 3,
+          "bad_lamps": 0,
+          "digest": "99bf00485095a6cec16c9d580694d243b38b5dc464d448713a3d11161645769b",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3024,
+          "repeat_groups": 1,
+          "rest": 2256
+        }
+      },
+      "stable_clean": {
+        "last": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "d9ab6c0e761200a8a1b8ad913c2915d027d42326566967b6d52de1085db0650c",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "last_one": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "d9ab6c0e761200a8a1b8ad913c2915d027d42326566967b6d52de1085db0650c",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "d9ab6c0e761200a8a1b8ad913c2915d027d42326566967b6d52de1085db0650c",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        }
+      },
+      "swap_block": {
+        "last": {
+          "bad": 11,
+          "bad_lamps": 7,
+          "digest": "8e12cebd76fc96e7ac975db04c3ccd5925948d6f3ba4d55c93feaf637404f1ab",
+          "focus": 684,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 2944,
+          "repeat_groups": 7,
+          "rest": 2260
+        },
+        "last_one": {
+          "bad": 6,
+          "bad_lamps": 4,
+          "digest": "0d5eb77d94bf4645bcf489ff3a36f53334e886b5bf2799b97facf28a753ea612",
+          "focus": 720,
+          "gain": 68,
+          "loss": 12,
+          "pairs": 3000,
+          "repeat_groups": 0,
+          "rest": 2280
+        },
+        "soft": {
+          "bad": 9,
+          "bad_lamps": 7,
+          "digest": "c9bd92f73290ddbaadec6a3206358a9eb60af7a3f7d1351ddd2731d327a35c66",
+          "focus": 684,
+          "gain": 20,
+          "loss": 0,
+          "near": 0,
+          "pairs": 2964,
+          "repeat_groups": 6,
+          "rest": 2280
+        }
+      },
+      "swap_clean": {
+        "last": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "1aa10a8a0798571288bfb8773ff50bdc14c13134d86d346082b224019bace429",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "last_one": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "1aa10a8a0798571288bfb8773ff50bdc14c13134d86d346082b224019bace429",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "1aa10a8a0798571288bfb8773ff50bdc14c13134d86d346082b224019bace429",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        }
+      }
+    },
+    "953765": {
+      "alias_block": {
+        "last": {
+          "bad": 16,
+          "bad_lamps": 2,
+          "digest": "014a9c29ba31681d0f8dfba6aab20bf4e1dbfb9242f632187b4458f5ed2c622f",
+          "focus": 696,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 2808,
+          "repeat_groups": 26,
+          "rest": 2112
+        },
+        "last_one": {
+          "bad": 23,
+          "bad_lamps": 16,
+          "digest": "534591c3c85264edc4bf417cf935895a17ff2964280b17902039b3189f8554ed",
+          "focus": 576,
+          "gain": 146,
+          "loss": 186,
+          "pairs": 2768,
+          "repeat_groups": 0,
+          "rest": 2192
+        },
+        "soft": {
+          "bad": 12,
+          "bad_lamps": 2,
+          "digest": "5dc864ba6c8eafc86d25c584f10ebca4faf3c410d0c76067b5d7be704f9bcdba",
+          "focus": 720,
+          "gain": 54,
+          "loss": 0,
+          "near": 0,
+          "pairs": 2862,
+          "repeat_groups": 22,
+          "rest": 2142
+        }
+      },
+      "alias_clean": {
+        "last": {
+          "bad": 2,
+          "bad_lamps": 2,
+          "digest": "0cfe705193556d8819650c38fe14c45c8bebb41db958001ed005af7a6c771a95",
+          "focus": 744,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3048,
+          "repeat_groups": 14,
+          "rest": 2304
+        },
+        "last_one": {
+          "bad": 16,
+          "bad_lamps": 16,
+          "digest": "44ff11c88d5f9ee09f03317c6da10712c57d80b009cb25c8cce05b473cb5000a",
+          "focus": 576,
+          "gain": 0,
+          "loss": 168,
+          "pairs": 2880,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 2,
+          "bad_lamps": 2,
+          "digest": "0cfe705193556d8819650c38fe14c45c8bebb41db958001ed005af7a6c771a95",
+          "focus": 744,
+          "gain": 0,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3048,
+          "repeat_groups": 14,
+          "rest": 2304
+        }
+      },
+      "stable_block": {
+        "last": {
+          "bad": 6,
+          "bad_lamps": 1,
+          "digest": "18ea1e28bf5bec05c866d999fdcf0c4a7f57513f1d10b618bdd21acaae74eb78",
+          "focus": 756,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 2948,
+          "repeat_groups": 4,
+          "rest": 2192
+        },
+        "last_one": {
+          "bad": 4,
+          "bad_lamps": 0,
+          "digest": "3ad6867f160e6a6b22311ca7804e1c061c7fae7471a817a328fb8a34230132f9",
+          "focus": 768,
+          "gain": 60,
+          "loss": 16,
+          "pairs": 2992,
+          "repeat_groups": 0,
+          "rest": 2224
+        },
+        "soft": {
+          "bad": 4,
+          "bad_lamps": 1,
+          "digest": "ef7f7d651b370206a28a369d68128ba714c53a2c03355c78fe02c3c02952d80f",
+          "focus": 756,
+          "gain": 48,
+          "loss": 0,
+          "near": 0,
+          "pairs": 2996,
+          "repeat_groups": 2,
+          "rest": 2240
+        }
+      },
+      "stable_clean": {
+        "last": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "5e8b616dee22b3dfcdafcd71885594aed5ca47002e2f3164be11217575b7d67e",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "last_one": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "5e8b616dee22b3dfcdafcd71885594aed5ca47002e2f3164be11217575b7d67e",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "5e8b616dee22b3dfcdafcd71885594aed5ca47002e2f3164be11217575b7d67e",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        }
+      },
+      "swap_block": {
+        "last": {
+          "bad": 11,
+          "bad_lamps": 2,
+          "digest": "b45f868e948cfe63ab86d40d719826562cf3f543f9d24e00948912372d01caa5",
+          "focus": 624,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 2850,
+          "repeat_groups": 11,
+          "rest": 2226
+        },
+        "last_one": {
+          "bad": 4,
+          "bad_lamps": 0,
+          "digest": "55f442b62b0f25d2dc22f8a781e3723ee5e7823e56a1c2c052e11ecff829dccd",
+          "focus": 728,
+          "gain": 170,
+          "loss": 28,
+          "pairs": 2992,
+          "repeat_groups": 0,
+          "rest": 2264
+        },
+        "soft": {
+          "bad": 10,
+          "bad_lamps": 2,
+          "digest": "551865aefb2e51846a37e3e418a388c027843f6be1a077303b14f3df0f7d5500",
+          "focus": 624,
+          "gain": 6,
+          "loss": 0,
+          "near": 0,
+          "pairs": 2856,
+          "repeat_groups": 10,
+          "rest": 2232
+        }
+      },
+      "swap_clean": {
+        "last": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "1a28ee7db74cf86bf1feaeda5695cd37ebffcfe0f099f6c2146192959991751b",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "last_one": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "1a28ee7db74cf86bf1feaeda5695cd37ebffcfe0f099f6c2146192959991751b",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "1a28ee7db74cf86bf1feaeda5695cd37ebffcfe0f099f6c2146192959991751b",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        }
+      }
+    },
+    "954797": {
+      "alias_block": {
+        "last": {
+          "bad": 9,
+          "bad_lamps": 5,
+          "digest": "5cac75d5c208566e1b3e7fcabbcec4586b5fdbf536d82b9c84fc6753d3c5eb23",
+          "focus": 708,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 2932,
+          "repeat_groups": 12,
+          "rest": 2224
+        },
+        "last_one": {
+          "bad": 20,
+          "bad_lamps": 16,
+          "digest": "152e3b34cc7b393a23f2a5f633b583255e78a4d851bb703283520805328ecb15",
+          "focus": 576,
+          "gain": 8,
+          "loss": 140,
+          "pairs": 2800,
+          "repeat_groups": 0,
+          "rest": 2224
+        },
+        "soft": {
+          "bad": 9,
+          "bad_lamps": 6,
+          "digest": "e66e13c6ae0fb23e3ddd823cc4e00fcc50f771ec9a57263404770e7bcd9d9572",
+          "focus": 696,
+          "gain": 16,
+          "loss": 12,
+          "near": 0,
+          "pairs": 2936,
+          "repeat_groups": 11,
+          "rest": 2240
+        }
+      },
+      "alias_clean": {
+        "last": {
+          "bad": 2,
+          "bad_lamps": 2,
+          "digest": "66cd8c5dcc29ee76b4078d57b0f45717cfa795345c4b81e334c4af440de589d2",
+          "focus": 744,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3048,
+          "repeat_groups": 14,
+          "rest": 2304
+        },
+        "last_one": {
+          "bad": 16,
+          "bad_lamps": 16,
+          "digest": "9474cab9984bc804b2332c8ab59560857949f0cd5d8578398e747c63b3303a8c",
+          "focus": 576,
+          "gain": 0,
+          "loss": 168,
+          "pairs": 2880,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 2,
+          "bad_lamps": 2,
+          "digest": "66cd8c5dcc29ee76b4078d57b0f45717cfa795345c4b81e334c4af440de589d2",
+          "focus": 744,
+          "gain": 0,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3048,
+          "repeat_groups": 14,
+          "rest": 2304
+        }
+      },
+      "stable_block": {
+        "last": {
+          "bad": 4,
+          "bad_lamps": 0,
+          "digest": "9e556f7309ebb978f29a2097059cf692fb5104015027107f82eeca61d2de3696",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 2996,
+          "repeat_groups": 3,
+          "rest": 2228
+        },
+        "last_one": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "e3110f4035ed5573fb451ec9f204154f82c93ca8704115210dba11e989671f4e",
+          "focus": 768,
+          "gain": 76,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 2,
+          "bad_lamps": 0,
+          "digest": "d498bfffcbe329a4f39f27fe6fcadaa7359ccd6e0c4a37e97226d3a527daa8a3",
+          "focus": 768,
+          "gain": 36,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3032,
+          "repeat_groups": 1,
+          "rest": 2264
+        }
+      },
+      "stable_clean": {
+        "last": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "e3110f4035ed5573fb451ec9f204154f82c93ca8704115210dba11e989671f4e",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "last_one": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "e3110f4035ed5573fb451ec9f204154f82c93ca8704115210dba11e989671f4e",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 0,
+          "bad_lamps": 0,
+          "digest": "e3110f4035ed5573fb451ec9f204154f82c93ca8704115210dba11e989671f4e",
+          "focus": 768,
+          "gain": 0,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3072,
+          "repeat_groups": 0,
+          "rest": 2304
+        }
+      },
+      "swap_block": {
+        "last": {
+          "bad": 18,
+          "bad_lamps": 12,
+          "digest": "72d0654806769b1d39c35180d524558d84429f204eeac3c42d499fd84135dac9",
+          "focus": 568,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 2848,
+          "repeat_groups": 8,
+          "rest": 2280
+        },
+        "last_one": {
+          "bad": 12,
+          "bad_lamps": 10,
+          "digest": "c65ddd2003419faac444650f82de5002a9b61602d3d8fa0cc1fcbd54be01a826",
+          "focus": 628,
+          "gain": 96,
+          "loss": 12,
+          "pairs": 2932,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 16,
+          "bad_lamps": 11,
+          "digest": "43a868445a6da51792cd9b3ed2152b998191b433abc14d77770936f43c8bd907",
+          "focus": 596,
+          "gain": 28,
+          "loss": 0,
+          "near": 0,
+          "pairs": 2876,
+          "repeat_groups": 5,
+          "rest": 2280
+        }
+      },
+      "swap_clean": {
+        "last": {
+          "bad": 2,
+          "bad_lamps": 2,
+          "digest": "2a9318e2c4104cfc7c9f592132c9ef691fe8869a22b50970c94ceeae178e68a1",
+          "focus": 744,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3048,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "last_one": {
+          "bad": 2,
+          "bad_lamps": 2,
+          "digest": "2a9318e2c4104cfc7c9f592132c9ef691fe8869a22b50970c94ceeae178e68a1",
+          "focus": 744,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 3048,
+          "repeat_groups": 0,
+          "rest": 2304
+        },
+        "soft": {
+          "bad": 2,
+          "bad_lamps": 2,
+          "digest": "2a9318e2c4104cfc7c9f592132c9ef691fe8869a22b50970c94ceeae178e68a1",
+          "focus": 744,
+          "gain": 0,
+          "loss": 0,
+          "near": 0,
+          "pairs": 3048,
+          "repeat_groups": 0,
+          "rest": 2304
+        }
+      }
+    }
+  }
+}
