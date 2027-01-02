@@ -1,5 +1,9 @@
 # SPORA 从经历到中文的研发路线
 
+## T1446 复核 · 2027 年 1 月 3 日（实验机日期）
+
+[T1446](research/subsets_1446/REVIEW.md) 从中文重算组合选择，已知冲突得到解决，另外两次并列仍无法区分哪项该改。 [方案](research/subsets_1446/PLAN.md)
+
 ## T1445 诊断 · 2027 年 1 月 3 日（实验机日期）
 
 [T1445](research/conditional_1445/REVIEW.md) 同馆盘位和灯位的改动会互相削弱支持。一次性撤回会丢掉有效修正。 [方案](research/conditional_1445/PLAN.md)

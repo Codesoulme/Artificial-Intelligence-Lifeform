@@ -1,0 +1,656 @@
+{
+  "summary": {
+    "random": {
+      "inherited": 0,
+      "introduced": 0,
+      "lost_new": 0,
+      "old_broken": 0,
+      "old_left_eligible": 0,
+      "old_restored": 0,
+      "recovered": 0
+    },
+    "retry": {
+      "inherited": 0,
+      "introduced": 0,
+      "lost_new": 0,
+      "old_broken": 0,
+      "old_left_eligible": 0,
+      "old_restored": 0,
+      "recovered": 0
+    }
+  },
+  "worlds": {
+    "1173203": {
+      "alias_block": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "alias_clean": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "stable_block": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "stable_clean": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "swap_block": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "swap_clean": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      }
+    },
+    "1174217": {
+      "alias_block": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "alias_clean": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "stable_block": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "stable_clean": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "swap_block": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "swap_clean": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      }
+    },
+    "1175231": {
+      "alias_block": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "alias_clean": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "stable_block": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "stable_clean": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "swap_block": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "swap_clean": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      }
+    },
+    "1176245": {
+      "alias_block": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "alias_clean": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "stable_block": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "stable_clean": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "swap_block": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      },
+      "swap_clean": {
+        "random": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        },
+        "retry": {
+          "breaks": [],
+          "counts": {
+            "inherited": 0,
+            "introduced": 0,
+            "lost_new": 0,
+            "old_broken": 0,
+            "old_left_eligible": 0,
+            "old_restored": 0,
+            "recovered": 0
+          }
+        }
+      }
+    }
+  }
+}

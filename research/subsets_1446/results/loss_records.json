@@ -1,0 +1,67 @@
+{
+  "inputs": {
+    "losses.py": "ff0ac2fd77b381839918336f6b45a7f407b2453558740b1931e33c3a582b2f2e",
+    "records.json": "f878d404aae6fedfdbff811a1e745c9819af76d5a17838660e7849aef81283ac"
+  },
+  "outputs": {
+    "losses_dev.json": "f0c7a9652301973dcf9f2df66129d8e0046c64873c138d3235e501a2e1ac8560",
+    "losses_history.json": "ef15b3251c123d702596102c0a85d1f049f570b279835e1682f54910c287680a"
+  },
+  "receipts": [
+    {
+      "cpu": 1.5625,
+      "error": null,
+      "flags": 3483,
+      "gap_ms": 48.13749995082617,
+      "job_peak_bytes": 80056320,
+      "name": "loss-dev-first-0",
+      "supervisor": "monitored-launch-48-8ms-attributes",
+      "wall": 8.834582900162786,
+      "watcher_offset": 1
+    },
+    {
+      "cpu": 1.5,
+      "error": null,
+      "flags": 3483,
+      "gap_ms": 38.374500116333365,
+      "job_peak_bytes": 80072704,
+      "name": "loss-dev-second-0",
+      "supervisor": "monitored-launch-48-8ms-attributes",
+      "wall": 6.602416899986565,
+      "watcher_offset": 1
+    },
+    {
+      "cpu": 1.03125,
+      "error": "limit",
+      "flags": 3483,
+      "gap_ms": 122.29379988275468,
+      "job_peak_bytes": 77385728,
+      "name": "loss-history-first-0",
+      "supervisor": "monitored-launch-48-8ms-attributes",
+      "wall": 5.189019300043583,
+      "watcher_offset": 1
+    },
+    {
+      "cpu": 1.8125,
+      "error": null,
+      "flags": 3483,
+      "gap_ms": 70.03200007602572,
+      "job_peak_bytes": 79138816,
+      "name": "loss-history-first-1",
+      "supervisor": "monitored-launch-48-8ms-attributes",
+      "wall": 8.898024499882013,
+      "watcher_offset": 1
+    },
+    {
+      "cpu": 2.359375,
+      "error": null,
+      "flags": 3483,
+      "gap_ms": 72.34750012867153,
+      "job_peak_bytes": 78639104,
+      "name": "loss-history-second-0",
+      "supervisor": "monitored-launch-48-8ms-attributes",
+      "wall": 8.195620199898258,
+      "watcher_offset": 1
+    }
+  ]
+}

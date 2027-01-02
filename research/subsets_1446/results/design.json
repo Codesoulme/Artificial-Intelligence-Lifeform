@@ -1,0 +1,11 @@
+{
+  "prepare": {
+    "PLAN.md": "67227acf52a5fae1f4db7e848245a56edc0b014b5819d3c7fa70fe1957d3abec",
+    "prepare.py": "4243842d6abab715b185f669fcedec0770061311d042bb78e70154dad5c06f6c"
+  },
+  "study": {
+    "choose.py": "53883461fe942af4361a26908e97f34b73a1f2458a9827cba2cef3886fe2c76f",
+    "score.py": "c76a6ccaa097418b37011aad0b96073826d2c3663d81291bb90e3578b4033fae",
+    "study.py": "b518586bd01fc7da175e4bfa8e278a9476e34a26b235c14a433336f6a65bd215"
+  }
+}
