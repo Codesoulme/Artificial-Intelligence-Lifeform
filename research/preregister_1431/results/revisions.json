@@ -1,0 +1,13 @@
+{
+  "a": {
+    "PLAN.md": "a938bb176eba2c055d5c2dd36e5c7c467be4117310f2c02ab6dc504b15a867ba",
+    "study.py": "12227b95a1542fcdf3bd979d8d3e4f54b39ad0ead41da313e6488a5c93bfac58",
+    "worker.py": "63cabce864e2ae3e0560537fb5dfb8848c8e44dcb1a9984186e1a37fae57b9bb"
+  },
+  "b": {
+    "PLAN.md": "a938bb176eba2c055d5c2dd36e5c7c467be4117310f2c02ab6dc504b15a867ba",
+    "study.py": "1edfda5e2a86d8975a676e38498906c292e9dd14aab8a02c89ff43328a8e4b4f",
+    "worker.py": "63cabce864e2ae3e0560537fb5dfb8848c8e44dcb1a9984186e1a37fae57b9bb"
+  },
+  "note": "初版标量复算读取灯地址漏加 4，原选择核对中止。修正后完整双跑，未改工作进程与判据。"
+}

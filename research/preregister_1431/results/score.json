@@ -1,0 +1,458 @@
+{
+  "cases": {
+    "282000-clean-0": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 0
+      },
+      "fixed": [
+        111,
+        150,
+        198,
+        254
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 56
+      },
+      "plain": [
+        112,
+        148,
+        198,
+        250
+      ],
+      "scaled": [
+        114,
+        135,
+        186,
+        229
+      ]
+    },
+    "282000-d2-0": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 0
+      },
+      "fixed": [
+        108,
+        142,
+        188,
+        223
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 61
+      },
+      "plain": [
+        109,
+        130,
+        187,
+        231
+      ],
+      "scaled": [
+        113,
+        125,
+        183,
+        219
+      ]
+    },
+    "282000-d2-1": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 0
+      },
+      "fixed": [
+        110,
+        144,
+        171,
+        217
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 59
+      },
+      "plain": [
+        110,
+        144,
+        182,
+        221
+      ],
+      "scaled": [
+        115,
+        138,
+        177,
+        209
+      ]
+    },
+    "282000-d4-0": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 0
+      },
+      "fixed": [
+        109,
+        133,
+        164,
+        192
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 55
+      },
+      "plain": [
+        109,
+        132,
+        181,
+        208
+      ],
+      "scaled": [
+        110,
+        129,
+        158,
+        178
+      ]
+    },
+    "282000-d4-1": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 0
+      },
+      "fixed": [
+        107,
+        127,
+        165,
+        187
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 56
+      },
+      "plain": [
+        108,
+        141,
+        162,
+        189
+      ],
+      "scaled": [
+        99,
+        117,
+        156,
+        192
+      ]
+    },
+    "282000-d8-0": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 0
+      },
+      "fixed": [
+        100,
+        119,
+        138,
+        157
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 59
+      },
+      "plain": [
+        100,
+        108,
+        137,
+        169
+      ],
+      "scaled": [
+        104,
+        114,
+        124,
+        142
+      ]
+    },
+    "282000-d8-1": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 0
+      },
+      "fixed": [
+        104,
+        117,
+        129,
+        130
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 99,
+        "penalized": 63
+      },
+      "plain": [
+        103,
+        128,
+        123,
+        134
+      ],
+      "scaled": [
+        105,
+        111,
+        132,
+        146
+      ]
+    },
+    "283000-clean-0": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 0
+      },
+      "fixed": [
+        112,
+        144,
+        201,
+        235
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 57
+      },
+      "plain": [
+        113,
+        141,
+        199,
+        250
+      ],
+      "scaled": [
+        115,
+        150,
+        182,
+        226
+      ]
+    },
+    "283000-d2-0": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 0
+      },
+      "fixed": [
+        101,
+        137,
+        161,
+        194
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 57
+      },
+      "plain": [
+        101,
+        133,
+        191,
+        213
+      ],
+      "scaled": [
+        105,
+        140,
+        146,
+        181
+      ]
+    },
+    "283000-d2-1": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 0
+      },
+      "fixed": [
+        110,
+        130,
+        180,
+        213
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 58
+      },
+      "plain": [
+        111,
+        127,
+        184,
+        222
+      ],
+      "scaled": [
+        110,
+        136,
+        164,
+        188
+      ]
+    },
+    "283000-d4-0": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 0
+      },
+      "fixed": [
+        102,
+        120,
+        160,
+        193
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 61
+      },
+      "plain": [
+        102,
+        125,
+        162,
+        189
+      ],
+      "scaled": [
+        103,
+        135,
+        164,
+        192
+      ]
+    },
+    "283000-d4-1": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 0
+      },
+      "fixed": [
+        110,
+        139,
+        162,
+        186
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 56
+      },
+      "plain": [
+        111,
+        135,
+        169,
+        203
+      ],
+      "scaled": [
+        117,
+        141,
+        154,
+        190
+      ]
+    },
+    "283000-d8-0": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 0
+      },
+      "fixed": [
+        103,
+        126,
+        154,
+        171
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 65
+      },
+      "plain": [
+        104,
+        121,
+        169,
+        180
+      ],
+      "scaled": [
+        105,
+        117,
+        140,
+        170
+      ]
+    },
+    "283000-d8-1": {
+      "corrected": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 0
+      },
+      "fixed": [
+        110,
+        118,
+        149,
+        169
+      ],
+      "original": {
+        "max_matrix_error": 0.0,
+        "novel": 105,
+        "penalized": 66
+      },
+      "plain": [
+        108,
+        113,
+        152,
+        161
+      ],
+      "scaled": [
+        107,
+        116,
+        144,
+        157
+      ]
+    }
+  },
+  "summary": {
+    "282000": {
+      "checks": {
+        "clean": true,
+        "d2": false,
+        "d4": false,
+        "d8": false,
+        "integrity": true
+      },
+      "gains": {
+        "clean": 4,
+        "d2": -12,
+        "d4": -18,
+        "d8": -16
+      },
+      "keep": false
+    },
+    "283000": {
+      "checks": {
+        "clean": false,
+        "d2": false,
+        "d4": false,
+        "d8": false,
+        "integrity": true
+      },
+      "gains": {
+        "clean": -15,
+        "d2": -28,
+        "d4": -13,
+        "d8": -1
+      },
+      "keep": false
+    }
+  }
+}
