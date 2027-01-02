@@ -1,0 +1,3398 @@
+{
+  "checks": {
+    "removes_damage": true,
+    "retains_answers": true,
+    "retains_fixes": false,
+    "stable": true
+  },
+  "summary": {
+    "random": {
+      "counts": {
+        "changed_votes": 0,
+        "kept_fixed": 35,
+        "proposals": 35
+      },
+      "scores": {
+        "avg": {
+          "bad": 59,
+          "focus": 17840,
+          "gain": 562,
+          "loss": 0,
+          "pairs": 72728
+        },
+        "conditional": {
+          "bad": 24,
+          "focus": 18234,
+          "gain": 1172,
+          "loss": 0,
+          "pairs": 73338,
+          "vs_gain": 610,
+          "vs_loss": 0
+        },
+        "old": {
+          "bad": 95,
+          "focus": 17590,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 72166
+        },
+        "peers": {
+          "bad": 24,
+          "focus": 18234,
+          "gain": 1172,
+          "loss": 0,
+          "pairs": 73338,
+          "vs_gain": 610,
+          "vs_loss": 0
+        }
+      }
+    },
+    "retry": {
+      "counts": {
+        "changed_votes": 2,
+        "kept_fixed": 13,
+        "proposals": 15,
+        "removed_damaged": 1,
+        "removed_fixed": 1,
+        "requalified": 2
+      },
+      "scores": {
+        "avg": {
+          "bad": 48,
+          "focus": 17910,
+          "gain": 848,
+          "loss": 0,
+          "pairs": 73014
+        },
+        "conditional": {
+          "bad": 35,
+          "focus": 18012,
+          "gain": 1106,
+          "loss": 0,
+          "pairs": 73272,
+          "vs_gain": 258,
+          "vs_loss": 0
+        },
+        "old": {
+          "bad": 95,
+          "focus": 17590,
+          "gain": 0,
+          "loss": 0,
+          "pairs": 72166
+        },
+        "peers": {
+          "bad": 35,
+          "focus": 18000,
+          "gain": 1106,
+          "loss": 12,
+          "pairs": 73260,
+          "vs_gain": 264,
+          "vs_loss": 18
+        }
+      }
+    }
+  },
+  "worlds": {
+    "1173203": {
+      "alias_block": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                1,
+                0,
+                1
+              ],
+              "joint": [
+                1,
+                0,
+                1
+              ],
+              "keep": true,
+              "key": [
+                5,
+                0,
+                1
+              ],
+              "kind": "fixed",
+              "local": [
+                5,
+                1,
+                0
+              ],
+              "solo": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "final": [
+                2,
+                0,
+                1
+              ],
+              "joint": [
+                2,
+                0,
+                1
+              ],
+              "keep": true,
+              "key": [
+                7,
+                3,
+                1
+              ],
+              "kind": "fixed",
+              "local": [
+                7,
+                3,
+                0
+              ],
+              "solo": [
+                2,
+                0,
+                1
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 6,
+              "focus": 732,
+              "gain": 24,
+              "loss": 0,
+              "pairs": 2964
+            },
+            "conditional": {
+              "bad": 4,
+              "focus": 732,
+              "gain": 72,
+              "loss": 0,
+              "pairs": 3012,
+              "vs_gain": 48,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 9,
+              "focus": 720,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2940
+            },
+            "peers": {
+              "bad": 4,
+              "focus": 732,
+              "gain": 72,
+              "loss": 0,
+              "pairs": 3012,
+              "vs_gain": 48,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 3,
+              "focus": 732,
+              "gain": 96,
+              "loss": 0,
+              "pairs": 3036
+            },
+            "conditional": {
+              "bad": 3,
+              "focus": 732,
+              "gain": 96,
+              "loss": 0,
+              "pairs": 3036,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 9,
+              "focus": 720,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2940
+            },
+            "peers": {
+              "bad": 3,
+              "focus": 732,
+              "gain": 96,
+              "loss": 0,
+              "pairs": 3036,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "alias_clean": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                1,
+                1,
+                0
+              ],
+              "joint": [
+                1,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                13,
+                3,
+                6
+              ],
+              "kind": "fixed",
+              "local": [
+                13,
+                3,
+                7
+              ],
+              "solo": [
+                1,
+                1,
+                0
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 12,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 12,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 12,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 12,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "conditional": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "peers": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "stable_block": {
+        "random": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 768,
+              "gain": 24,
+              "loss": 0,
+              "pairs": 3048
+            },
+            "conditional": {
+              "bad": 1,
+              "focus": 768,
+              "gain": 24,
+              "loss": 0,
+              "pairs": 3048,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 2,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3024
+            },
+            "peers": {
+              "bad": 1,
+              "focus": 768,
+              "gain": 24,
+              "loss": 0,
+              "pairs": 3048,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 48,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 48,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 2,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3024
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 48,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "stable_clean": {
+        "random": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "swap_block": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                1,
+                0,
+                1
+              ],
+              "joint": [
+                1,
+                0,
+                1
+              ],
+              "keep": true,
+              "key": [
+                9,
+                3,
+                4
+              ],
+              "kind": "fixed",
+              "local": [
+                9,
+                3,
+                4
+              ],
+              "solo": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "final": [
+                1,
+                1,
+                3
+              ],
+              "joint": [
+                1,
+                1,
+                3
+              ],
+              "keep": true,
+              "key": [
+                15,
+                1,
+                5
+              ],
+              "kind": "fixed",
+              "local": [
+                15,
+                2,
+                5
+              ],
+              "solo": [
+                1,
+                1,
+                3
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 7,
+              "focus": 708,
+              "gain": 120,
+              "loss": 0,
+              "pairs": 2964
+            },
+            "conditional": {
+              "bad": 5,
+              "focus": 732,
+              "gain": 144,
+              "loss": 0,
+              "pairs": 2988,
+              "vs_gain": 24,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 14,
+              "focus": 660,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2844
+            },
+            "peers": {
+              "bad": 5,
+              "focus": 732,
+              "gain": 144,
+              "loss": 0,
+              "pairs": 2988,
+              "vs_gain": 24,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [
+            {
+              "final": [
+                0,
+                1,
+                1
+              ],
+              "joint": [
+                0,
+                1,
+                1
+              ],
+              "keep": true,
+              "key": [
+                9,
+                3,
+                4
+              ],
+              "kind": "fixed",
+              "local": [
+                9,
+                3,
+                4
+              ],
+              "solo": [
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "final": [
+                2,
+                0,
+                2
+              ],
+              "joint": [
+                2,
+                0,
+                2
+              ],
+              "keep": true,
+              "key": [
+                12,
+                0,
+                2
+              ],
+              "kind": "fixed",
+              "local": [
+                12,
+                1,
+                1
+              ],
+              "solo": [
+                2,
+                0,
+                2
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 6,
+              "focus": 708,
+              "gain": 144,
+              "loss": 0,
+              "pairs": 2988
+            },
+            "conditional": {
+              "bad": 4,
+              "focus": 720,
+              "gain": 180,
+              "loss": 0,
+              "pairs": 3024,
+              "vs_gain": 36,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 14,
+              "focus": 660,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2844
+            },
+            "peers": {
+              "bad": 4,
+              "focus": 720,
+              "gain": 180,
+              "loss": 0,
+              "pairs": 3024,
+              "vs_gain": 36,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "swap_clean": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                1,
+                1,
+                0
+              ],
+              "joint": [
+                1,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                13,
+                3,
+                6
+              ],
+              "kind": "fixed",
+              "local": [
+                13,
+                3,
+                7
+              ],
+              "solo": [
+                1,
+                1,
+                0
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 12,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 12,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 12,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 12,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "conditional": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "peers": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      }
+    },
+    "1174217": {
+      "alias_block": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                1,
+                1,
+                0
+              ],
+              "joint": [
+                1,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                1,
+                0,
+                5
+              ],
+              "kind": "fixed",
+              "local": [
+                1,
+                2,
+                7
+              ],
+              "solo": [
+                1,
+                1,
+                0
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 2,
+              "focus": 744,
+              "gain": 36,
+              "loss": 0,
+              "pairs": 3048
+            },
+            "conditional": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 48,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 12,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 4,
+              "focus": 732,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3012
+            },
+            "peers": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 48,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 12,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 2,
+              "focus": 744,
+              "gain": 36,
+              "loss": 0,
+              "pairs": 3048
+            },
+            "conditional": {
+              "bad": 2,
+              "focus": 744,
+              "gain": 36,
+              "loss": 0,
+              "pairs": 3048,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 4,
+              "focus": 732,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3012
+            },
+            "peers": {
+              "bad": 2,
+              "focus": 744,
+              "gain": 36,
+              "loss": 0,
+              "pairs": 3048,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "alias_clean": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                0,
+                1,
+                3
+              ],
+              "joint": [
+                0,
+                1,
+                3
+              ],
+              "keep": true,
+              "key": [
+                3,
+                1,
+                7
+              ],
+              "kind": "fixed",
+              "local": [
+                3,
+                0,
+                6
+              ],
+              "solo": [
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "final": [
+                1,
+                1,
+                1
+              ],
+              "joint": [
+                1,
+                1,
+                1
+              ],
+              "keep": true,
+              "key": [
+                14,
+                1,
+                5
+              ],
+              "kind": "fixed",
+              "local": [
+                14,
+                0,
+                7
+              ],
+              "solo": [
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 2,
+              "focus": 744,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3048
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 24,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 24,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 2,
+              "focus": 744,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3048
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 24,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 24,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 2,
+              "focus": 744,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3048
+            },
+            "conditional": {
+              "bad": 2,
+              "focus": 744,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3048,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 2,
+              "focus": 744,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3048
+            },
+            "peers": {
+              "bad": 2,
+              "focus": 744,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3048,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "stable_block": {
+        "random": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 768,
+              "gain": 36,
+              "loss": 0,
+              "pairs": 3048
+            },
+            "conditional": {
+              "bad": 1,
+              "focus": 768,
+              "gain": 36,
+              "loss": 0,
+              "pairs": 3048,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 3,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3012
+            },
+            "peers": {
+              "bad": 1,
+              "focus": 768,
+              "gain": 36,
+              "loss": 0,
+              "pairs": 3048,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 60,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 60,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 3,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3012
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 60,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "stable_clean": {
+        "random": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "swap_block": {
+        "random": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 66,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 66,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 4,
+              "focus": 726,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3006
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 66,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [
+            {
+              "final": [
+                4,
+                3,
+                0
+              ],
+              "joint": [
+                4,
+                3,
+                0
+              ],
+              "keep": true,
+              "key": [
+                15,
+                3,
+                7
+              ],
+              "kind": "fixed",
+              "local": [
+                15,
+                1,
+                6
+              ],
+              "solo": [
+                4,
+                3,
+                0
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 54,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 66,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 12,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 4,
+              "focus": 726,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3006
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 66,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 12,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "swap_clean": {
+        "random": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      }
+    },
+    "1175231": {
+      "alias_block": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                1,
+                0,
+                2
+              ],
+              "joint": [
+                1,
+                0,
+                2
+              ],
+              "keep": true,
+              "key": [
+                12,
+                2,
+                4
+              ],
+              "kind": "fixed",
+              "local": [
+                12,
+                0,
+                6
+              ],
+              "solo": [
+                1,
+                0,
+                2
+              ]
+            },
+            {
+              "final": [
+                0,
+                1,
+                1
+              ],
+              "joint": [
+                0,
+                1,
+                1
+              ],
+              "keep": true,
+              "key": [
+                13,
+                1,
+                7
+              ],
+              "kind": "fixed",
+              "local": [
+                13,
+                3,
+                5
+              ],
+              "solo": [
+                0,
+                1,
+                1
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 2,
+              "focus": 744,
+              "gain": 60,
+              "loss": 0,
+              "pairs": 3048
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 84,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 24,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 5,
+              "focus": 732,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2988
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 84,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 24,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 3,
+              "focus": 732,
+              "gain": 48,
+              "loss": 0,
+              "pairs": 3036
+            },
+            "conditional": {
+              "bad": 3,
+              "focus": 732,
+              "gain": 48,
+              "loss": 0,
+              "pairs": 3036,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 5,
+              "focus": 732,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2988
+            },
+            "peers": {
+              "bad": 3,
+              "focus": 732,
+              "gain": 48,
+              "loss": 0,
+              "pairs": 3036,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "alias_clean": {
+        "random": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 12,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 12,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 12,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "conditional": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "peers": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "stable_block": {
+        "random": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "stable_clean": {
+        "random": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "swap_block": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                1,
+                1,
+                0
+              ],
+              "joint": [
+                1,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                4,
+                1,
+                1
+              ],
+              "kind": "fixed",
+              "local": [
+                4,
+                3,
+                2
+              ],
+              "solo": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "final": [
+                1,
+                0,
+                1
+              ],
+              "joint": [
+                1,
+                0,
+                1
+              ],
+              "keep": true,
+              "key": [
+                10,
+                0,
+                5
+              ],
+              "kind": "fixed",
+              "local": [
+                10,
+                2,
+                4
+              ],
+              "solo": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "final": [
+                1,
+                0,
+                2
+              ],
+              "joint": [
+                1,
+                0,
+                2
+              ],
+              "keep": true,
+              "key": [
+                12,
+                2,
+                4
+              ],
+              "kind": "fixed",
+              "local": [
+                12,
+                0,
+                6
+              ],
+              "solo": [
+                1,
+                0,
+                2
+              ]
+            },
+            {
+              "final": [
+                0,
+                1,
+                1
+              ],
+              "joint": [
+                0,
+                1,
+                1
+              ],
+              "keep": true,
+              "key": [
+                13,
+                1,
+                4
+              ],
+              "kind": "fixed",
+              "local": [
+                13,
+                3,
+                6
+              ],
+              "solo": [
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "final": [
+                0,
+                1,
+                1
+              ],
+              "joint": [
+                0,
+                1,
+                1
+              ],
+              "keep": true,
+              "key": [
+                13,
+                1,
+                7
+              ],
+              "kind": "fixed",
+              "local": [
+                13,
+                3,
+                5
+              ],
+              "solo": [
+                0,
+                1,
+                1
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 7,
+              "focus": 696,
+              "gain": 48,
+              "loss": 0,
+              "pairs": 2976
+            },
+            "conditional": {
+              "bad": 2,
+              "focus": 744,
+              "gain": 120,
+              "loss": 0,
+              "pairs": 3048,
+              "vs_gain": 72,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 10,
+              "focus": 672,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2928
+            },
+            "peers": {
+              "bad": 2,
+              "focus": 744,
+              "gain": 120,
+              "loss": 0,
+              "pairs": 3048,
+              "vs_gain": 72,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 7,
+              "focus": 684,
+              "gain": 60,
+              "loss": 0,
+              "pairs": 2988
+            },
+            "conditional": {
+              "bad": 7,
+              "focus": 684,
+              "gain": 60,
+              "loss": 0,
+              "pairs": 2988,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 10,
+              "focus": 672,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2928
+            },
+            "peers": {
+              "bad": 7,
+              "focus": 684,
+              "gain": 60,
+              "loss": 0,
+              "pairs": 2988,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "swap_clean": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                0,
+                2,
+                2
+              ],
+              "joint": [
+                0,
+                2,
+                2
+              ],
+              "keep": true,
+              "key": [
+                0,
+                1,
+                5
+              ],
+              "kind": "fixed",
+              "local": [
+                0,
+                3,
+                4
+              ],
+              "solo": [
+                0,
+                2,
+                2
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 12,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 12,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 12,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 12,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "conditional": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "peers": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      }
+    },
+    "1176245": {
+      "alias_block": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                1,
+                1,
+                0
+              ],
+              "joint": [
+                1,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                0,
+                1,
+                0
+              ],
+              "kind": "fixed",
+              "local": [
+                0,
+                0,
+                1
+              ],
+              "solo": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "final": [
+                1,
+                0,
+                1
+              ],
+              "joint": [
+                1,
+                0,
+                1
+              ],
+              "keep": true,
+              "key": [
+                0,
+                1,
+                1
+              ],
+              "kind": "fixed",
+              "local": [
+                0,
+                0,
+                3
+              ],
+              "solo": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "final": [
+                3,
+                1,
+                1
+              ],
+              "joint": [
+                3,
+                1,
+                1
+              ],
+              "keep": true,
+              "key": [
+                4,
+                0,
+                0
+              ],
+              "kind": "fixed",
+              "local": [
+                4,
+                2,
+                2
+              ],
+              "solo": [
+                3,
+                1,
+                1
+              ]
+            },
+            {
+              "final": [
+                1,
+                1,
+                0
+              ],
+              "joint": [
+                1,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                4,
+                2,
+                1
+              ],
+              "kind": "fixed",
+              "local": [
+                4,
+                3,
+                1
+              ],
+              "solo": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "final": [
+                0,
+                1,
+                2
+              ],
+              "joint": [
+                0,
+                1,
+                2
+              ],
+              "keep": true,
+              "key": [
+                7,
+                2,
+                2
+              ],
+              "kind": "fixed",
+              "local": [
+                7,
+                3,
+                1
+              ],
+              "solo": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "final": [
+                1,
+                0,
+                1
+              ],
+              "joint": [
+                1,
+                0,
+                1
+              ],
+              "keep": true,
+              "key": [
+                13,
+                3,
+                2
+              ],
+              "kind": "fixed",
+              "local": [
+                13,
+                1,
+                3
+              ],
+              "solo": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "final": [
+                6,
+                1,
+                0
+              ],
+              "joint": [
+                6,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                14,
+                3,
+                1
+              ],
+              "kind": "fixed",
+              "local": [
+                14,
+                1,
+                1
+              ],
+              "solo": [
+                6,
+                1,
+                0
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 9,
+              "focus": 668,
+              "gain": 30,
+              "loss": 0,
+              "pairs": 2876
+            },
+            "conditional": {
+              "bad": 2,
+              "focus": 756,
+              "gain": 190,
+              "loss": 0,
+              "pairs": 3036,
+              "vs_gain": 160,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 12,
+              "focus": 638,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2846
+            },
+            "peers": {
+              "bad": 2,
+              "focus": 756,
+              "gain": 190,
+              "loss": 0,
+              "pairs": 3036,
+              "vs_gain": 160,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [
+            {
+              "final": [
+                1,
+                0,
+                1
+              ],
+              "joint": [
+                1,
+                0,
+                1
+              ],
+              "keep": true,
+              "key": [
+                4,
+                0,
+                0
+              ],
+              "kind": "fixed",
+              "local": [
+                4,
+                2,
+                2
+              ],
+              "solo": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "final": [
+                2,
+                7,
+                0
+              ],
+              "joint": [
+                2,
+                7,
+                0
+              ],
+              "keep": true,
+              "key": [
+                13,
+                3,
+                2
+              ],
+              "kind": "fixed",
+              "local": [
+                13,
+                1,
+                3
+              ],
+              "solo": [
+                2,
+                7,
+                0
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 3,
+              "focus": 744,
+              "gain": 154,
+              "loss": 0,
+              "pairs": 3000
+            },
+            "conditional": {
+              "bad": 1,
+              "focus": 744,
+              "gain": 202,
+              "loss": 0,
+              "pairs": 3048,
+              "vs_gain": 48,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 12,
+              "focus": 638,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2846
+            },
+            "peers": {
+              "bad": 1,
+              "focus": 744,
+              "gain": 202,
+              "loss": 0,
+              "pairs": 3048,
+              "vs_gain": 48,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "alias_clean": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                1,
+                1,
+                0
+              ],
+              "joint": [
+                1,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                1,
+                0,
+                4
+              ],
+              "kind": "fixed",
+              "local": [
+                1,
+                2,
+                7
+              ],
+              "solo": [
+                1,
+                1,
+                0
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 12,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 12,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 12,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 12,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "conditional": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "peers": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "stable_block": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                1,
+                1,
+                0
+              ],
+              "joint": [
+                1,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                4,
+                2,
+                1
+              ],
+              "kind": "fixed",
+              "local": [
+                4,
+                3,
+                1
+              ],
+              "solo": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "final": [
+                1,
+                1,
+                1
+              ],
+              "joint": [
+                1,
+                1,
+                1
+              ],
+              "keep": true,
+              "key": [
+                7,
+                2,
+                1
+              ],
+              "kind": "fixed",
+              "local": [
+                7,
+                3,
+                3
+              ],
+              "solo": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "final": [
+                1,
+                0,
+                1
+              ],
+              "joint": [
+                1,
+                0,
+                1
+              ],
+              "keep": true,
+              "key": [
+                13,
+                3,
+                2
+              ],
+              "kind": "fixed",
+              "local": [
+                13,
+                1,
+                3
+              ],
+              "solo": [
+                1,
+                0,
+                1
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 5,
+              "focus": 720,
+              "gain": 64,
+              "loss": 0,
+              "pairs": 2964
+            },
+            "conditional": {
+              "bad": 2,
+              "focus": 768,
+              "gain": 136,
+              "loss": 0,
+              "pairs": 3036,
+              "vs_gain": 72,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 8,
+              "focus": 704,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2900
+            },
+            "peers": {
+              "bad": 2,
+              "focus": 768,
+              "gain": 136,
+              "loss": 0,
+              "pairs": 3036,
+              "vs_gain": 72,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [
+            {
+              "final": [
+                3,
+                0,
+                1
+              ],
+              "joint": [
+                3,
+                0,
+                1
+              ],
+              "keep": true,
+              "key": [
+                4,
+                3,
+                3
+              ],
+              "kind": "fixed",
+              "local": [
+                4,
+                1,
+                3
+              ],
+              "solo": [
+                3,
+                0,
+                1
+              ]
+            },
+            {
+              "final": [
+                1,
+                2,
+                3
+              ],
+              "joint": [
+                1,
+                2,
+                3
+              ],
+              "keep": true,
+              "key": [
+                7,
+                2,
+                2
+              ],
+              "kind": "fixed",
+              "local": [
+                7,
+                3,
+                1
+              ],
+              "solo": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "final": [
+                2,
+                9,
+                0
+              ],
+              "joint": [
+                2,
+                9,
+                0
+              ],
+              "keep": true,
+              "key": [
+                13,
+                3,
+                2
+              ],
+              "kind": "fixed",
+              "local": [
+                13,
+                1,
+                3
+              ],
+              "solo": [
+                2,
+                9,
+                0
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 6,
+              "focus": 720,
+              "gain": 40,
+              "loss": 0,
+              "pairs": 2940
+            },
+            "conditional": {
+              "bad": 3,
+              "focus": 744,
+              "gain": 112,
+              "loss": 0,
+              "pairs": 3012,
+              "vs_gain": 72,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 8,
+              "focus": 704,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2900
+            },
+            "peers": {
+              "bad": 3,
+              "focus": 744,
+              "gain": 112,
+              "loss": 0,
+              "pairs": 3012,
+              "vs_gain": 72,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "stable_clean": {
+        "random": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      },
+      "swap_block": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                1,
+                1,
+                0
+              ],
+              "joint": [
+                1,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                0,
+                1,
+                0
+              ],
+              "kind": "fixed",
+              "local": [
+                0,
+                0,
+                1
+              ],
+              "solo": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "final": [
+                1,
+                1,
+                0
+              ],
+              "joint": [
+                1,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                1,
+                0,
+                4
+              ],
+              "kind": "fixed",
+              "local": [
+                1,
+                2,
+                7
+              ],
+              "solo": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "final": [
+                1,
+                1,
+                0
+              ],
+              "joint": [
+                1,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                12,
+                0,
+                5
+              ],
+              "kind": "fixed",
+              "local": [
+                12,
+                2,
+                6
+              ],
+              "solo": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "final": [
+                1,
+                0,
+                1
+              ],
+              "joint": [
+                1,
+                0,
+                1
+              ],
+              "keep": true,
+              "key": [
+                13,
+                3,
+                2
+              ],
+              "kind": "fixed",
+              "local": [
+                13,
+                1,
+                3
+              ],
+              "solo": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "final": [
+                2,
+                0,
+                1
+              ],
+              "joint": [
+                2,
+                0,
+                1
+              ],
+              "keep": true,
+              "key": [
+                14,
+                0,
+                0
+              ],
+              "kind": "fixed",
+              "local": [
+                14,
+                2,
+                0
+              ],
+              "solo": [
+                2,
+                0,
+                1
+              ]
+            },
+            {
+              "final": [
+                6,
+                1,
+                0
+              ],
+              "joint": [
+                6,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                14,
+                3,
+                1
+              ],
+              "kind": "fixed",
+              "local": [
+                14,
+                1,
+                1
+              ],
+              "solo": [
+                6,
+                1,
+                0
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 12,
+              "focus": 624,
+              "gain": 42,
+              "loss": 0,
+              "pairs": 2868
+            },
+            "conditional": {
+              "bad": 6,
+              "focus": 690,
+              "gain": 156,
+              "loss": 0,
+              "pairs": 2982,
+              "vs_gain": 114,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 16,
+              "focus": 582,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2826
+            },
+            "peers": {
+              "bad": 6,
+              "focus": 690,
+              "gain": 156,
+              "loss": 0,
+              "pairs": 2982,
+              "vs_gain": 114,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [
+            {
+              "final": [
+                0,
+                3,
+                3
+              ],
+              "joint": [
+                0,
+                3,
+                3
+              ],
+              "keep": true,
+              "key": [
+                0,
+                1,
+                0
+              ],
+              "kind": "fixed",
+              "local": [
+                0,
+                0,
+                1
+              ],
+              "solo": [
+                0,
+                3,
+                3
+              ]
+            },
+            {
+              "final": [
+                2,
+                1,
+                0
+              ],
+              "joint": [
+                2,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                4,
+                2,
+                1
+              ],
+              "kind": "fixed",
+              "local": [
+                4,
+                3,
+                1
+              ],
+              "solo": [
+                2,
+                1,
+                0
+              ]
+            },
+            {
+              "final": [
+                0,
+                1,
+                1
+              ],
+              "joint": [
+                0,
+                1,
+                1
+              ],
+              "keep": true,
+              "key": [
+                7,
+                2,
+                6
+              ],
+              "kind": "fixed",
+              "local": [
+                7,
+                3,
+                4
+              ],
+              "solo": [
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "final": [
+                1,
+                2,
+                0
+              ],
+              "joint": [
+                1,
+                2,
+                0
+              ],
+              "keep": true,
+              "key": [
+                10,
+                2,
+                6
+              ],
+              "kind": "fixed",
+              "local": [
+                10,
+                3,
+                4
+              ],
+              "solo": [
+                1,
+                2,
+                0
+              ]
+            },
+            {
+              "final": [
+                1,
+                0,
+                1
+              ],
+              "joint": [
+                0,
+                -1,
+                1
+              ],
+              "keep": false,
+              "key": [
+                12,
+                0,
+                1
+              ],
+              "kind": "damaged",
+              "local": [
+                12,
+                2,
+                1
+              ],
+              "solo": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "final": [
+                1,
+                2,
+                0
+              ],
+              "joint": [
+                0,
+                1,
+                0
+              ],
+              "keep": false,
+              "key": [
+                12,
+                0,
+                5
+              ],
+              "kind": "fixed",
+              "local": [
+                12,
+                2,
+                6
+              ],
+              "solo": [
+                1,
+                2,
+                0
+              ]
+            },
+            {
+              "final": [
+                1,
+                8,
+                -1
+              ],
+              "joint": [
+                1,
+                8,
+                -1
+              ],
+              "keep": true,
+              "key": [
+                13,
+                3,
+                2
+              ],
+              "kind": "fixed",
+              "local": [
+                13,
+                1,
+                3
+              ],
+              "solo": [
+                1,
+                8,
+                -1
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 9,
+              "focus": 666,
+              "gain": 108,
+              "loss": 0,
+              "pairs": 2934
+            },
+            "conditional": {
+              "bad": 4,
+              "focus": 720,
+              "gain": 198,
+              "loss": 0,
+              "pairs": 3024,
+              "vs_gain": 90,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 16,
+              "focus": 582,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 2826
+            },
+            "peers": {
+              "bad": 4,
+              "focus": 708,
+              "gain": 198,
+              "loss": 12,
+              "pairs": 3012,
+              "vs_gain": 96,
+              "vs_loss": 18
+            }
+          }
+        }
+      },
+      "swap_clean": {
+        "random": {
+          "changes": [
+            {
+              "final": [
+                2,
+                1,
+                0
+              ],
+              "joint": [
+                2,
+                1,
+                0
+              ],
+              "keep": true,
+              "key": [
+                10,
+                1,
+                4
+              ],
+              "kind": "fixed",
+              "local": [
+                10,
+                0,
+                7
+              ],
+              "solo": [
+                2,
+                1,
+                0
+              ]
+            }
+          ],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "conditional": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 12,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 12,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "peers": {
+              "bad": 0,
+              "focus": 768,
+              "gain": 12,
+              "loss": 0,
+              "pairs": 3072,
+              "vs_gain": 12,
+              "vs_loss": 0
+            }
+          }
+        },
+        "retry": {
+          "changes": [],
+          "scores": {
+            "avg": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "conditional": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 0,
+              "vs_loss": 0
+            },
+            "old": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060
+            },
+            "peers": {
+              "bad": 1,
+              "focus": 756,
+              "gain": 0,
+              "loss": 0,
+              "pairs": 3060,
+              "vs_gain": 0,
+              "vs_loss": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

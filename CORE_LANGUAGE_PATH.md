@@ -1,5 +1,9 @@
 # SPORA 从经历到中文的研发路线
 
+## T1445 诊断 · 2027 年 1 月 3 日（实验机日期）
+
+[T1445](research/conditional_1445/REVIEW.md) 同馆盘位和灯位的改动会互相削弱支持。一次性撤回会丢掉有效修正。 [方案](research/conditional_1445/PLAN.md)
+
 ## T1444 复核 · 2027 年 1 月 3 日（实验机日期）
 
 [T1444](research/peers_1444/REVIEW.md) 用其他馆的分歧筛选反馈，拦下 34 次误改，也丢掉 3 次有效纠正。仍有一处错改，需要检查同馆多项改动之间的影响。 [方案](research/peers_1444/PLAN.md)
