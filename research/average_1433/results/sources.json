@@ -1,0 +1,8 @@
+{
+  "research/blindread_1430/reader.py": "b6abdab0513a2b2433ba26ca8f44edf71c0c9d402bbbd2315839a58e006c8097",
+  "research/blindread_1430/verify.py": "95f7ae145ad965b404dc95b67a1f13bf93b422d540c0dcc69036e68cc24ee2c3",
+  "research/prefix_1432/results/records.json": "2ab00b6e3ac533ebc4c58bb67c824c52fbd1a1f7d068a3b9b2e01fc4a638a491",
+  "research/prefix_1432/score.py": "c16b6a71a5ddef0d9a7637ac54daea21d096cc50b9ae58b48141b936e1e89c34",
+  "research/stateonly_1420/learner.py": "a2e694b15766e5d827003d942c1e1fa581cae3b0787fa5213f4f33142391b9d4",
+  "research/stateonly_1420/results/fit.json": "24abd88c0d0b3eb8f865176d7463a62cb16afda5659709adf0965c5efefdd4dd"
+}

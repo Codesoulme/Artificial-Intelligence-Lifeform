@@ -1,0 +1,90 @@
+[
+  {
+    "cpu": 20.0625,
+    "error": null,
+    "flags": 3396,
+    "gap_ms": 44.32599991559982,
+    "job_peak_bytes": 133894144,
+    "name": "631024-first-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 45.07914779987186,
+    "watcher_offset": 1
+  },
+  {
+    "cpu": 20.375,
+    "error": null,
+    "flags": 3396,
+    "gap_ms": 33.29790011048317,
+    "job_peak_bytes": 133320704,
+    "name": "631024-second-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 44.33601520000957,
+    "watcher_offset": 1
+  },
+  {
+    "cpu": 19.953125,
+    "error": null,
+    "flags": 3396,
+    "gap_ms": 29.093600111082196,
+    "job_peak_bytes": 133914624,
+    "name": "632051-first-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 42.090316200163215,
+    "watcher_offset": 1
+  },
+  {
+    "cpu": 20.90625,
+    "error": null,
+    "flags": 3396,
+    "gap_ms": 43.09520008973777,
+    "job_peak_bytes": 133087232,
+    "name": "632051-second-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 43.26998970005661,
+    "watcher_offset": 1
+  },
+  {
+    "cpu": 20.40625,
+    "error": null,
+    "flags": 3396,
+    "gap_ms": 47.92709997855127,
+    "job_peak_bytes": 134189056,
+    "name": "633078-first-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 44.71711679990403,
+    "watcher_offset": 1
+  },
+  {
+    "cpu": 20.640625,
+    "error": null,
+    "flags": 3396,
+    "gap_ms": 34.14589981548488,
+    "job_peak_bytes": 133001216,
+    "name": "633078-second-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 43.572400599950925,
+    "watcher_offset": 1
+  },
+  {
+    "cpu": 20.015625,
+    "error": null,
+    "flags": 3396,
+    "gap_ms": 54.96570002287626,
+    "job_peak_bytes": 133812224,
+    "name": "634105-first-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 43.01603449997492,
+    "watcher_offset": 1
+  },
+  {
+    "cpu": 21.03125,
+    "error": null,
+    "flags": 3396,
+    "gap_ms": 81.32790005765855,
+    "job_peak_bytes": 133730304,
+    "name": "634105-second-0",
+    "supervisor": "monitored-launch-48-8ms-watchclean",
+    "wall": 42.6673689999152,
+    "watcher_offset": 1
+  }
+]

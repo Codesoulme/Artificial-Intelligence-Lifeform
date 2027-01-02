@@ -1,0 +1,627 @@
+{
+  "criteria": {
+    "block_benefit": true,
+    "block_less_loss": true,
+    "block_no_drop": true,
+    "clean_no_drop": true,
+    "iid_benefit": true,
+    "iid_less_loss": true,
+    "iid_no_drop": true
+  },
+  "keep": true,
+  "totals": {
+    "block": {
+      "last": {
+        "bad": 37,
+        "full": 226,
+        "gained": 1018,
+        "lost": 704,
+        "pairs": 11534
+      },
+      "margin": {
+        "bad": 6,
+        "full": 250,
+        "gained": 996,
+        "lost": 24,
+        "pairs": 12192
+      },
+      "mean": {
+        "bad": 6,
+        "full": 250,
+        "gained": 996,
+        "lost": 24,
+        "pairs": 12192
+      },
+      "mismatch": {
+        "bad": 546,
+        "full": 41,
+        "gained": 376,
+        "lost": 6586,
+        "pairs": 5010
+      },
+      "stop": {
+        "bad": 67,
+        "full": 205,
+        "gained": 0,
+        "lost": 0,
+        "pairs": 11220
+      }
+    },
+    "clean": {
+      "last": {
+        "bad": 0,
+        "full": 256,
+        "gained": 0,
+        "lost": 0,
+        "pairs": 12288
+      },
+      "margin": {
+        "bad": 0,
+        "full": 256,
+        "gained": 0,
+        "lost": 0,
+        "pairs": 12288
+      },
+      "mean": {
+        "bad": 0,
+        "full": 256,
+        "gained": 0,
+        "lost": 0,
+        "pairs": 12288
+      },
+      "mismatch": {
+        "bad": 729,
+        "full": 7,
+        "gained": 0,
+        "lost": 9014,
+        "pairs": 3274
+      },
+      "stop": {
+        "bad": 0,
+        "full": 256,
+        "gained": 0,
+        "lost": 0,
+        "pairs": 12288
+      }
+    },
+    "iid": {
+      "last": {
+        "bad": 8,
+        "full": 248,
+        "gained": 424,
+        "lost": 160,
+        "pairs": 12120
+      },
+      "margin": {
+        "bad": 1,
+        "full": 255,
+        "gained": 420,
+        "lost": 0,
+        "pairs": 12276
+      },
+      "mean": {
+        "bad": 0,
+        "full": 256,
+        "gained": 432,
+        "lost": 0,
+        "pairs": 12288
+      },
+      "mismatch": {
+        "bad": 569,
+        "full": 33,
+        "gained": 200,
+        "lost": 7324,
+        "pairs": 4732
+      },
+      "stop": {
+        "bad": 31,
+        "full": 229,
+        "gained": 0,
+        "lost": 0,
+        "pairs": 11856
+      }
+    }
+  },
+  "worlds": {
+    "631024": {
+      "block": {
+        "last": {
+          "bad": 6,
+          "digest": "373e168cb4438feabe1466811a417b4a93f31cba8c726ca7e34c80493881d4ef",
+          "full": 59,
+          "gained": 254,
+          "lost": 72,
+          "pairs": 2960
+        },
+        "margin": {
+          "bad": 2,
+          "full": 62,
+          "gained": 270,
+          "lost": 0,
+          "pairs": 3048
+        },
+        "mean": {
+          "bad": 2,
+          "digest": "d905dfa7365009e086994a1fb43802e4b9f2565da225fbbdeb74809201e7eee5",
+          "full": 62,
+          "gained": 270,
+          "lost": 0,
+          "pairs": 3048
+        },
+        "mismatch": {
+          "bad": 129,
+          "digest": "2156ab3b4b909651816c177723a39755ba517d4e266c83f9a930cffcb50a6020",
+          "full": 11,
+          "gained": 66,
+          "lost": 1510,
+          "pairs": 1334
+        },
+        "stop": {
+          "bad": 19,
+          "digest": "0aaf8db5c26428ec3ae90a75662c4cda6ff22a44698369d4033dd18e1bd1c6b1",
+          "full": 47,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 2778
+        }
+      },
+      "clean": {
+        "last": {
+          "bad": 0,
+          "digest": "1164c1764291d8bb2eed04bd9ffafe194c1cd4c9881529001d97bf818a925feb",
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "margin": {
+          "bad": 0,
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mean": {
+          "bad": 0,
+          "digest": "1164c1764291d8bb2eed04bd9ffafe194c1cd4c9881529001d97bf818a925feb",
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mismatch": {
+          "bad": 177,
+          "digest": "d74677f7b5884e9b1998560482ad814f3950f4ed2e5dfb7e7f6f5abd172049dd",
+          "full": 2,
+          "gained": 0,
+          "lost": 2206,
+          "pairs": 866
+        },
+        "stop": {
+          "bad": 0,
+          "digest": "1164c1764291d8bb2eed04bd9ffafe194c1cd4c9881529001d97bf818a925feb",
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        }
+      },
+      "iid": {
+        "last": {
+          "bad": 4,
+          "digest": "556ed22e9638bfd61dc69373d5aab0693177f5ca9762865381107c643cee17f2",
+          "full": 60,
+          "gained": 112,
+          "lost": 76,
+          "pairs": 2988
+        },
+        "margin": {
+          "bad": 0,
+          "full": 64,
+          "gained": 120,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mean": {
+          "bad": 0,
+          "digest": "1164c1764291d8bb2eed04bd9ffafe194c1cd4c9881529001d97bf818a925feb",
+          "full": 64,
+          "gained": 120,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mismatch": {
+          "bad": 151,
+          "digest": "5e81c68ca90374391e53c61fb0b8fe3d895a0a72ee4eb5687bf1d00b03cdf56a",
+          "full": 7,
+          "gained": 54,
+          "lost": 1864,
+          "pairs": 1142
+        },
+        "stop": {
+          "bad": 8,
+          "digest": "60793b167a3491a10e5944c78680c6492a7729b65d95940a56e7a4dbb4628356",
+          "full": 56,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 2952
+        }
+      }
+    },
+    "632051": {
+      "block": {
+        "last": {
+          "bad": 9,
+          "digest": "0bc48e90dc7a2c9bc9952c0b9c9d4b50ecb535c8a673c15bca612e2fe4b34feb",
+          "full": 55,
+          "gained": 148,
+          "lost": 204,
+          "pairs": 2868
+        },
+        "margin": {
+          "bad": 2,
+          "full": 62,
+          "gained": 136,
+          "lost": 24,
+          "pairs": 3036
+        },
+        "mean": {
+          "bad": 2,
+          "digest": "2a3ebab8ca1ad96109bd4aa820f1f70252741a4112ee87a3d96b466feecd3bb9",
+          "full": 62,
+          "gained": 136,
+          "lost": 24,
+          "pairs": 3036
+        },
+        "mismatch": {
+          "bad": 147,
+          "digest": "de743243863e5a720aa1feb1d569df1aab4ddf808a08b44989268e0d4e2006ed",
+          "full": 7,
+          "gained": 76,
+          "lost": 1868,
+          "pairs": 1132
+        },
+        "stop": {
+          "bad": 10,
+          "digest": "42150f2901e17adbd8cbd6d2d5b8ce26fd101eddad34dcb110a028cac2bcb9ed",
+          "full": 57,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 2924
+        }
+      },
+      "clean": {
+        "last": {
+          "bad": 0,
+          "digest": "ed6b3adab262ec083310efb8e8f11267932c277cb44eec496c9c00bb6127c1e9",
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "margin": {
+          "bad": 0,
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mean": {
+          "bad": 0,
+          "digest": "ed6b3adab262ec083310efb8e8f11267932c277cb44eec496c9c00bb6127c1e9",
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mismatch": {
+          "bad": 181,
+          "digest": "e340e4a7228490d96d8a97e513a7200c0b686abfecaef2f72057f9df0abad7ea",
+          "full": 3,
+          "gained": 0,
+          "lost": 2302,
+          "pairs": 770
+        },
+        "stop": {
+          "bad": 0,
+          "digest": "ed6b3adab262ec083310efb8e8f11267932c277cb44eec496c9c00bb6127c1e9",
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        }
+      },
+      "iid": {
+        "last": {
+          "bad": 0,
+          "digest": "ed6b3adab262ec083310efb8e8f11267932c277cb44eec496c9c00bb6127c1e9",
+          "full": 64,
+          "gained": 108,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "margin": {
+          "bad": 0,
+          "full": 64,
+          "gained": 108,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mean": {
+          "bad": 0,
+          "digest": "ed6b3adab262ec083310efb8e8f11267932c277cb44eec496c9c00bb6127c1e9",
+          "full": 64,
+          "gained": 108,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mismatch": {
+          "bad": 144,
+          "digest": "e13ffc459fce9ec5c24273179f5977a82f8e4c1e5af62b189a515312e6d03d66",
+          "full": 10,
+          "gained": 60,
+          "lost": 1834,
+          "pairs": 1190
+        },
+        "stop": {
+          "bad": 9,
+          "digest": "c90b9d4747a2eeac98b2a104b9f4deb323cbc714e7d0f44cb61205b5dc2d061d",
+          "full": 57,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 2964
+        }
+      }
+    },
+    "633078": {
+      "block": {
+        "last": {
+          "bad": 7,
+          "digest": "0b602d8b91cfdaeed44956d531cb0a29e3187bd04183e2a69c024b2cfb056d0b",
+          "full": 58,
+          "gained": 250,
+          "lost": 126,
+          "pairs": 2936
+        },
+        "margin": {
+          "bad": 1,
+          "full": 63,
+          "gained": 236,
+          "lost": 0,
+          "pairs": 3048
+        },
+        "mean": {
+          "bad": 2,
+          "digest": "9006a071da5c9a057d8bfb2c800c5651d71e553a442afe23d0de3c8734870063",
+          "full": 62,
+          "gained": 224,
+          "lost": 0,
+          "pairs": 3036
+        },
+        "mismatch": {
+          "bad": 123,
+          "digest": "d0bdbcba1bd68330484712dbc79145a8c281d6a18ab1438e36aecf30fe4031aa",
+          "full": 14,
+          "gained": 88,
+          "lost": 1484,
+          "pairs": 1416
+        },
+        "stop": {
+          "bad": 15,
+          "digest": "09b344809da9b6d984d833d2deda56fbb9603ba1b027f06af76bacde7b6e8ae5",
+          "full": 53,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 2812
+        }
+      },
+      "clean": {
+        "last": {
+          "bad": 0,
+          "digest": "76c70007dbdfe668b890a70b5d569ee890d0ff908feb1d08116175d905cd8ecd",
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "margin": {
+          "bad": 0,
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mean": {
+          "bad": 0,
+          "digest": "76c70007dbdfe668b890a70b5d569ee890d0ff908feb1d08116175d905cd8ecd",
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mismatch": {
+          "bad": 189,
+          "digest": "70870a36665856389a3625634e5907245d3e4dd5262065d7f86f25aa22e6ec1b",
+          "full": 1,
+          "gained": 0,
+          "lost": 2286,
+          "pairs": 786
+        },
+        "stop": {
+          "bad": 0,
+          "digest": "76c70007dbdfe668b890a70b5d569ee890d0ff908feb1d08116175d905cd8ecd",
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        }
+      },
+      "iid": {
+        "last": {
+          "bad": 3,
+          "digest": "ebe4664556289dce424d908e3c42ea09a8d8c62e070d597a1fee3f4941349079",
+          "full": 61,
+          "gained": 72,
+          "lost": 60,
+          "pairs": 3012
+        },
+        "margin": {
+          "bad": 1,
+          "full": 63,
+          "gained": 60,
+          "lost": 0,
+          "pairs": 3060
+        },
+        "mean": {
+          "bad": 0,
+          "digest": "76c70007dbdfe668b890a70b5d569ee890d0ff908feb1d08116175d905cd8ecd",
+          "full": 64,
+          "gained": 72,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mismatch": {
+          "bad": 128,
+          "digest": "16ef21e5b4c9293dfb3f97ac3168925b15c182cdb0fa7185cc615c688bcd72c1",
+          "full": 11,
+          "gained": 22,
+          "lost": 1736,
+          "pairs": 1286
+        },
+        "stop": {
+          "bad": 5,
+          "digest": "3c36269877081a9fd41653f1ad48b61040760572efde1f2714b09c2cb5338fc6",
+          "full": 60,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3000
+        }
+      }
+    },
+    "634105": {
+      "block": {
+        "last": {
+          "bad": 15,
+          "digest": "98cf1922e3f6908cbc13f044453b7a26ba59499add699c44671ac692146b7509",
+          "full": 54,
+          "gained": 366,
+          "lost": 302,
+          "pairs": 2770
+        },
+        "margin": {
+          "bad": 1,
+          "full": 63,
+          "gained": 354,
+          "lost": 0,
+          "pairs": 3060
+        },
+        "mean": {
+          "bad": 0,
+          "digest": "10b74146ca2ab7fa87c8f494855c96242ec1fee98f855c7b3cff0703a8b46282",
+          "full": 64,
+          "gained": 366,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mismatch": {
+          "bad": 147,
+          "digest": "fc44bf418a67b7ea595c048b39d8f89b5480ca8e06ca280dec2df142c60372a7",
+          "full": 9,
+          "gained": 146,
+          "lost": 1724,
+          "pairs": 1128
+        },
+        "stop": {
+          "bad": 23,
+          "digest": "c83d8c62eb25006925a1895a2e9e35b8b49210ea0efdb53f0525b261ef16ae34",
+          "full": 48,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 2706
+        }
+      },
+      "clean": {
+        "last": {
+          "bad": 0,
+          "digest": "10b74146ca2ab7fa87c8f494855c96242ec1fee98f855c7b3cff0703a8b46282",
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "margin": {
+          "bad": 0,
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mean": {
+          "bad": 0,
+          "digest": "10b74146ca2ab7fa87c8f494855c96242ec1fee98f855c7b3cff0703a8b46282",
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mismatch": {
+          "bad": 182,
+          "digest": "481820c5ca17691df7867aba96f18b092dd7f05a8e4f33069169b218dd9a1305",
+          "full": 1,
+          "gained": 0,
+          "lost": 2220,
+          "pairs": 852
+        },
+        "stop": {
+          "bad": 0,
+          "digest": "10b74146ca2ab7fa87c8f494855c96242ec1fee98f855c7b3cff0703a8b46282",
+          "full": 64,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 3072
+        }
+      },
+      "iid": {
+        "last": {
+          "bad": 1,
+          "digest": "ae8b86c8aea6ad2e6d4dd521a647dc27055f89ab097255c54958a02874c452ef",
+          "full": 63,
+          "gained": 132,
+          "lost": 24,
+          "pairs": 3048
+        },
+        "margin": {
+          "bad": 0,
+          "full": 64,
+          "gained": 132,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mean": {
+          "bad": 0,
+          "digest": "10b74146ca2ab7fa87c8f494855c96242ec1fee98f855c7b3cff0703a8b46282",
+          "full": 64,
+          "gained": 132,
+          "lost": 0,
+          "pairs": 3072
+        },
+        "mismatch": {
+          "bad": 146,
+          "digest": "a2b947c1b5105d5e5efbda24838c494c35b9e426764e3d294dd3f60901129bea",
+          "full": 5,
+          "gained": 64,
+          "lost": 1890,
+          "pairs": 1114
+        },
+        "stop": {
+          "bad": 9,
+          "digest": "b96ac49a892f3c15a3c558e79df21986bc673da2ab78c73e6fdd1682f17222b3",
+          "full": 56,
+          "gained": 0,
+          "lost": 0,
+          "pairs": 2940
+        }
+      }
+    }
+  }
+}
