@@ -1,0 +1,10 @@
+{
+  "added": "score.py after first launch, before corrected launch",
+  "change": "worker.py: if t%96==0: -> if t in (192,288):",
+  "original": {
+    "PLAN.md": "b5d77fd513be2b82cf2d1fa5a258507ee312458a1a874cdb9c33cf0d3026e868",
+    "study.py": "6a780e1f87600128f0b5ad4f2b8b45adad18498d233913c9015d7f7fb5eff869",
+    "worker.py": "c4d91fa727974fc5de414f4fd7c95c52bb9fc8965cea57ccbdc7c116f6a916b5"
+  },
+  "reason": "Driver reads two snapshots. Extra output at 96 can block pipes. Initial attempts stopped before producing records."
+}
