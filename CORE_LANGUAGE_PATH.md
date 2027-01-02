@@ -1,5 +1,9 @@
 # SPORA 从经历到中文的研发路线
 
+## T1443 复核 · 2027 年 1 月 3 日（实验机日期）
+
+[T1443](research/repair_1443/REVIEW.md) 两段反馈支持的地址仍可能是错的，需检查成段错误越过窗口的影响。 [方案](research/repair_1443/PLAN.md)
+
 ## T1442 复核 · 2027 年 1 月 3 日（实验机日期）
 
 [T1442](research/trajectory_1442/REVIEW.md) 四个新世界中，两端平均保住第 288 轮已答对的全部题对，却在干净新题上漏学部分变化。轨迹平均与冻结选读均未通过全部要求。 [方案](research/trajectory_1442/PLAN.md)

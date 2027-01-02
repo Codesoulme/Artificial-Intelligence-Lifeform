@@ -1,0 +1,28 @@
+{
+  "code": "cc856fcdea1b2cb68261e21753b3f0a1805d349ef27a1868f5a559e8a1cf3aee",
+  "result": "82be4cc417d5cd5febc013c46acd2e2a7d6e5b31d15023f293e34181fd28f712",
+  "receipts": [
+    {
+      "name": "diagnosis-first-0",
+      "wall": 11.516857399838045,
+      "cpu": 4.53125,
+      "job_peak_bytes": 79298560,
+      "gap_ms": 54.61289989762008,
+      "flags": 3462,
+      "error": null,
+      "supervisor": "monitored-launch-48-8ms-watchclean",
+      "watcher_offset": 1
+    },
+    {
+      "name": "diagnosis-second-0",
+      "wall": 11.133813999826089,
+      "cpu": 4.546875,
+      "job_peak_bytes": 79089664,
+      "gap_ms": 27.063800022006035,
+      "flags": 3462,
+      "error": null,
+      "supervisor": "monitored-launch-48-8ms-watchclean",
+      "watcher_offset": 1
+    }
+  ]
+}
